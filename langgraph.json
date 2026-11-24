@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "analyst_agent": "analyst_agent.graph:graph"
+  },
+  "python_version": "3.13"
+}

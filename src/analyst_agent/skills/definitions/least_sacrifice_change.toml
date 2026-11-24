@@ -1,0 +1,50 @@
+name = "least_sacrifice_change"
+title = "Least-sacrifice change"
+version = "0.1.0"
+owner = "unassigned"
+spec_status = "Proposed"
+build = "built"
+kind = "loop"
+
+purpose = "Rank the allowed levers by gain per unit of sacrifice and test the smallest change that reaches the target."
+steps = ["adjust"]
+profiles = ["internal"]
+inputs = "LoopInputs"
+returns = "An edited model, or \"no allowed move left\"."
+tools = ["rank_levers", "get_sensitivities", "edit_model"]
+
+check = "target"
+stop_on_met = true
+edit_base = "head"
+edit_source = "lever_change"
+edit_reason = "least_sacrifice"
+report_versions = "best"
+
+must = [
+  "Choose from the ranked menu the tool returns.",
+  "Take the smallest change that reaches the target.",
+  "Make one set_lever edit per turn.",
+]
+never = [
+  "Move a lever outside its bounds.",
+  "Decide whether the target is met. Code runs the check.",
+]
+
+instructions = """
+The plan is short of its target. Call rank_levers on the version in the brief to see \
+the allowed changes, ranked by gain per unit of sacrifice. Choose the highest-ranked \
+option that reaches the target and is not listed under tried, or the highest-ranked \
+remaining option if none reaches it. Apply it with edit_model as a set_lever edit on \
+that version, source lever_change and reason_code least_sacrifice. Make one edit. If \
+no option is left, reply without calling a tool.
+"""
+
+[failure_replies]
+no_allowed_move = "The standard honest reply: the remaining gap and what was tried."
+budget_spent = "The standard honest reply: the remaining gap and what was tried."
+
+[[tests]]
+name = "The agent's path is scored against a computed least-sacrifice reference."
+
+[[tests]]
+name = "Reachable, borderline and unreachable targets each end in the right outcome, with the true gap stated."

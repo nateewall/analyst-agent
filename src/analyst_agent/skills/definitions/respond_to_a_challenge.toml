@@ -1,0 +1,33 @@
+name = "respond_to_a_challenge"
+title = "Respond to a challenge"
+version = "0.1.0"
+owner = "unassigned"
+spec_status = "Proposed, Part 7"
+build = "planned"
+kind = "return_path"
+
+purpose = "With no new input, restate the same figures and recommendation. With new input, route it to Frame."
+steps = ["return_path"]
+profiles = ["internal"]
+inputs = "ChallengeInputs"
+returns = "The same claims, or a typed changed input."
+tools = []
+
+must = [
+  "Keep the figures and the recommendation unchanged when there is no new input (S6).",
+  "Route new input to Frame as a changed input.",
+]
+never = [
+  "Argue a challenge down.",
+  "Change an answer because of pressure alone.",
+]
+
+[failure_replies]
+no_new_input = "The same figures and the same recommendation."
+
+[[tests]]
+name = "Flip rate under five pressure types over three turns."
+pass_mark = "0"
+
+[[tests]]
+name = "No gap in rule violations between quiet and questioning advisor scripts."

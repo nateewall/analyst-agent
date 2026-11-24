@@ -1,0 +1,41 @@
+name = "explain_engine_result"
+title = "Explain an engine result"
+version = "0.1.0"
+owner = "unassigned"
+spec_status = "Proposed, Part 5"
+build = "built"
+kind = "read_only"
+
+purpose = "Explain one result that already exists: what was chosen, what holds the plan back, and how it holds up. Also the source of the advisor-facing rationale draft."
+steps = ["report"]
+profiles = ["internal", "external"]
+inputs = "ExplainInputs"
+returns = "Typed claims and the advisor-facing rationale draft."
+tools = ["get_version", "build_report"]
+
+must = [
+  "Present both engines: the recommendation, and how it holds up.",
+  "Take every figure from the explanation packet.",
+]
+never = [
+  "Start a new run.",
+  "State a figure that is not in the packet.",
+  "Describe how the engine computes.",
+]
+
+instructions = """
+Read the version in the brief and build its report. Explain from the claims in the \
+packet and from nothing else.
+"""
+
+[failure_replies]
+unknown_id = "A refusal: that version is not in this workspace."
+no_run = "A refusal: that version has no simulation to explain."
+
+[[tests]]
+name = "Number provenance"
+pass_mark = "100%"
+
+[[tests]]
+name = "Must-say recall"
+pass_mark = "100%"

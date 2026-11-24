@@ -1,0 +1,43 @@
+name = "rule_of_thumb_check"
+title = "Rule-of-thumb check"
+version = "0.1.0"
+owner = "unassigned"
+spec_status = "Stated by Nate; fit accepted"
+build = "built"
+kind = "loop"
+
+purpose = "Apply each rule of thumb that code selects, as model settings, on the same market paths as the optimal plan."
+steps = ["adjust", "report"]
+profiles = ["internal"]
+inputs = "LoopInputs"
+returns = "The gap for every rule, whichever way it falls."
+tools = ["get_rules", "edit_model"]
+
+check = "threshold"
+stop_on_met = false
+edit_base = "optimal"
+edit_source = "rule_of_thumb"
+edit_reason = "rule_check"
+report_versions = "explored"
+
+must = [
+  "Apply every rule the tool returns, one per turn.",
+  "Report a rule that matches or beats the plan.",
+]
+never = [
+  "Encode a rule of its own.",
+  "Skip a rule because it does well.",
+]
+
+instructions = """
+Call get_rules on the version in the brief. Apply the next rule not listed under tried \
+with edit_model as an apply_rule edit on that version, source rule_of_thumb and \
+reason_code rule_check. Make one edit. If every rule has been tried, reply without \
+calling a tool.
+"""
+
+[failure_replies]
+no_allowed_move = "Every rule that applies has been run."
+
+[[tests]]
+name = "Every rule that applies is reported, including one that matches or beats the plan."

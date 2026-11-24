@@ -1,0 +1,35 @@
+name = "compare_two_strategies"
+title = "Compare two strategies"
+version = "0.1.0"
+owner = "unassigned"
+spec_status = "Proposed, Part 5"
+build = "built"
+kind = "read_only"
+
+purpose = "Compare the recommended strategy with the current plan, or two named versions, on the same market paths."
+steps = ["adjust", "report"]
+profiles = ["internal", "external"]
+inputs = "CompareInputs"
+returns = "Comparison claims."
+tools = ["get_version", "build_report"]
+
+must = [
+  "Compare the two versions on the same market set.",
+  "Report the difference whichever way it falls.",
+]
+never = [
+  "Start a new run.",
+  "Compare figures from different market sets.",
+]
+
+instructions = """
+Read both versions in the brief and build one report that compares them. Say which \
+holds up better and by how much, using only the figures in the packet.
+"""
+
+[failure_replies]
+unknown_id = "A refusal: one of those versions is not in this workspace."
+no_run = "A refusal: one of those versions has no simulation to compare."
+
+[[tests]]
+name = "Both versions are scored on the same market paths."
