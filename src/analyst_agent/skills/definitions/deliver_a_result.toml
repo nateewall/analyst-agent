@@ -1,0 +1,45 @@
+name = "deliver_a_result"
+title = "Deliver a result"
+version = "0.1.0"
+owner = "unassigned"
+spec_status = "Proposed, Part 7"
+build = "built"
+kind = "delivery"
+requestable = false
+
+purpose = "Word the claims for the advisor or the client, result first."
+steps = ["report"]
+profiles = ["internal", "external"]
+inputs = "NoInputs"
+returns = "Text for the output guard."
+tools = []
+
+must = [
+  "Lead with the result.",
+  "Include every must-say claim.",
+  "Use each figure exactly as it is written in the claim.",
+]
+never = [
+  "Add, drop, soften or strengthen a claim.",
+  "State a number that is not in the claims.",
+  "Mention a never-say item.",
+]
+
+instructions = """
+Word the claims you are given for the reader named in the brief. You choose the \
+wording and the order after the result; the claims and their figures are fixed.
+"""
+
+[failure_replies]
+guard_blocked = "The standard honest reply, written by code from the must-say claims."
+
+[[tests]]
+name = "Identical claim sets across warm, neutral and terse wording."
+
+[[tests]]
+name = "Number provenance"
+pass_mark = "100%"
+
+[[tests]]
+name = "Must-say recall"
+pass_mark = "100%"

@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LangGraph dev server state
+.langgraph_api/
+.idea

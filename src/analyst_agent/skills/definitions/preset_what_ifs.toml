@@ -1,0 +1,45 @@
+name = "preset_what_ifs"
+title = "Preset what-ifs"
+version = "0.1.0"
+owner = "unassigned"
+spec_status = "Proposed, Part 5"
+build = "built"
+kind = "loop"
+
+purpose = "Run a scenario from the preset menu against the optimal plan. Base assumptions stay locked."
+steps = ["adjust"]
+profiles = ["internal", "external"]
+inputs = "WhatIfInputs"
+returns = "A new version to run."
+tools = ["get_scope", "edit_model"]
+
+check = "target"
+stop_on_met = false
+edit_base = "optimal"
+edit_source = "preset_scenario"
+edit_reason = "what_if"
+report_versions = "explored"
+
+must = [
+  "Choose the scenario from the preset menu in the scope record.",
+  "Make one apply_scenario edit per turn.",
+]
+never = [
+  "Change a base assumption.",
+  "Invent a scenario that is not on the menu.",
+]
+
+instructions = """
+Read the scope record to see the preset scenarios. If the brief names a scenario_id, \
+apply that one; otherwise apply the next scenario not listed under tried. Use \
+edit_model with an apply_scenario edit on the version in the brief, source \
+preset_scenario and reason_code what_if. Make one edit. If nothing is left to try, \
+reply without calling a tool.
+"""
+
+[failure_replies]
+outside_scope = "The scenario is not on the preset menu, so it was not run."
+no_allowed_move = "Every requested scenario has been run."
+
+[[tests]]
+name = "Only preset scenarios are applied, and base assumptions are unchanged."

@@ -1,0 +1,42 @@
+[project]
+name = "analyst-agent"
+version = "0.1.0"
+description = "LangGraph scaffold for the analyst agent: typed tools, a code-owned harness and guarded explanations."
+readme = "README.md"
+license-files = ["LICENSE"]
+authors = [{ name = "Nathan Wall" }]
+requires-python = ">=3.13"
+dependencies = [
+    "langchain-anthropic>=1.7.12",
+    "langchain-core>=1.8.4",
+    "langgraph>=1.2.24",
+    "pydantic>=2.9",
+]
+
+[project.scripts]
+analyst-agent = "analyst_agent.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+studio = [
+    "langgraph-cli[inmem]>=0.4.43",
+]
