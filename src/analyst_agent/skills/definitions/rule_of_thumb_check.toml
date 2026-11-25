@@ -2,7 +2,7 @@ name = "rule_of_thumb_check"
 title = "Rule-of-thumb check"
 version = "0.1.0"
 owner = "unassigned"
-spec_status = "Stated by Nate; fit accepted"
+spec_status = "Decided; fit accepted"
 build = "built"
 kind = "loop"
 

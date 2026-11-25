@@ -8,7 +8,7 @@ from .scope import Dimension, LeverName, OptimizerObjective
 
 
 class Figures(Frozen):
-    """The seven Part 6 dimensions for one strategy on one market set."""
+    """The seven evaluation dimensions for one strategy on one market set."""
 
     probability_of_success: float
     shortfall_severity: float

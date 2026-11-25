@@ -19,3 +19,6 @@ class Deps:
     log: LogSink = field(default_factory=MemoryLog)
     skills: Mapping[str, SkillContract] = field(default_factory=load_skills)
     tools: Mapping[str, ToolSpec] = field(default_factory=lambda: TOOLS)
+    # Where the model is served, for the version manifest: "local", "anthropic",
+    # "llm_gateway", or whatever ANALYST_AGENT_SERVING says.
+    serving: str = "local"

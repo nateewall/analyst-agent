@@ -41,8 +41,14 @@ class SimulateOut(Frozen):
 def simulate_strategy(ctx: ToolContext, args: SimulateIn) -> SimulateOut:
     workspace = ctx.workspace
     strategy = workspace.strategy(args.strategy_id)
+    solution = None
+    if strategy.optimized:
+        solved = workspace.run_for_strategy(strategy.strategy_id, "optimize")
+        if solved is None:
+            raise ToolRejected("no_run", f"{strategy.strategy_id} has no optimizer run")
+        solution = solved.optimize
     try:
-        result = ctx.engines.simulator.run(strategy, ctx.market_set)
+        result = ctx.engines.simulator.run(strategy, ctx.market_set, solution)
     except CannotRepresent as error:
         raise ToolRejected("cannot_represent", str(error)) from None
     run = workspace.record_run(

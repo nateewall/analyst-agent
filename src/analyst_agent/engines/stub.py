@@ -153,7 +153,10 @@ class StubEngine:
 
     # simulator ------------------------------------------------------------
 
-    def run(self, strategy: Strategy, market_set: MarketSet) -> SimulateResult:
+    def run(
+        self, strategy: Strategy, market_set: MarketSet, solution: OptimizeResult | None = None
+    ) -> SimulateResult:
+        # The toy re-derives its figures from the plan model, so it ignores `solution`.
         model = strategy.model
         self._check(model)
         success = self._success(model, optimized=strategy.optimized)

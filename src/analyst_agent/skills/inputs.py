@@ -37,7 +37,7 @@ class ChallengeInputs(NoInputs):
 
 
 class PreferenceInputs(NoInputs):
-    # The six routes from Part 7.
+    # The six preference routes.
     route: (
         Literal[
             "new_fact",
