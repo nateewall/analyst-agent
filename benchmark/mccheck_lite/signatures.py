@@ -1,0 +1,366 @@
+"""Rough signature tests for the 11 record claims and the ride-along tests.
+
+Each test reads one median-path projection (and, where a test needs it, the Monte Carlo
+success probability or a simple fix run on the same record). Thresholds follow the
+Benchmark record tab of Part 3; "in X% of paths" conditions are read off the median path,
+which is the main simplification against the real mccheck.
+"""
+
+from __future__ import annotations
+
+from . import rules as R
+from .project import Options, project, success_probability
+from .sampler import Screen
+
+FIELDS_READ = {
+    "income_valley": [
+        "retirement_year",
+        "ss_age",
+        "birth_year",
+        "balance_pre",
+        "balance_taxable",
+        "expenses",
+        "health_expenses",
+        "filing_status",
+        "state",
+    ],
+    "catch_up_gap": [
+        "birth_year",
+        "retirement_year",
+        "salary",
+        "spouse_salary_share",
+        "contribution_pre",
+        "contribution_roth",
+        "contributions_taxable",
+    ],
+    "bracket_usage": [
+        "balance_pre",
+        "balance_roth",
+        "balance_taxable",
+        "expenses",
+        "health_expenses",
+        "ss_income",
+        "ss_age",
+        "birth_year",
+        "filing_status",
+        "state",
+    ],
+    "capacity_room": [
+        "birth_year",
+        "retirement_year",
+        "salary",
+        "spouse_salary_share",
+        "contribution_pre",
+        "contribution_roth",
+        "contributions_taxable",
+    ],
+    "capacity_overflow": [
+        "salary",
+        "spouse_salary_share",
+        "birth_year",
+        "retirement_year",
+        "contribution_pre",
+        "contribution_roth",
+        "contributions_taxable",
+        "match_percent",
+        "profit_share_percent",
+    ],
+    "shortfall_risk": [
+        "balance_pre",
+        "balance_roth",
+        "balance_taxable",
+        "balance_hsa",
+        "contribution_pre",
+        "contribution_roth",
+        "contribution_hsa",
+        "contributions_taxable",
+        "expenses",
+        "health_expenses",
+        "ss_income",
+        "ss_age",
+        "planning_year",
+        "target_asset_mix",
+    ],
+    "rmd_pressure": [
+        "birth_year",
+        "balance_pre",
+        "contribution_pre",
+        "match_percent",
+        "profit_share_percent",
+        "retirement_year",
+        "ss_income",
+        "expenses",
+        "inherited_ira_balance",
+        "filing_status",
+    ],
+    "roth_phaseout": [
+        "salary",
+        "contribution_pre",
+        "contribution_roth",
+        "contribution_hsa",
+        "filing_status",
+        "retirement_year",
+        "backdoor_roth_available",
+    ],
+    "inherited_10yr": [
+        "inherited_ira_balance",
+        "original_owner_birth_year",
+        "original_owner_deceased_year",
+        "birth_year",
+        "salary",
+        "retirement_year",
+        "filing_status",
+    ],
+    "early_access": [
+        "retirement_year",
+        "birth_year",
+        "balance_taxable",
+        "balance_roth",
+        "balance_pre",
+        "expenses",
+        "health_expenses",
+    ],
+    "ss_bridge": [
+        "ss_age",
+        "ss_income",
+        "birth_year",
+        "retirement_year",
+        "balance_taxable",
+        "balance_pre",
+        "expenses",
+        "health_expenses",
+        "planning_year",
+    ],
+}
+CLAIM_TESTS = list(FIELDS_READ)
+RIDE_ALONG = ["tax_torpedo", "irmaa_cross", "niit", "hsa_gap", "earnings_test"]
+
+
+class Ctx:
+    """One drawn record, its median projection and lazily computed extras."""
+
+    def __init__(self, values: dict, hidden: dict):
+        self.raw = values
+        self.missing = {k for k, v in values.items() if v is None and ("_" + k) in hidden}
+        self.rec = {k: (hidden["_" + k] if k in self.missing else v) for k, v in values.items()}
+        self.st = "mfj" if self.rec["filing_status"] == "married" else "single"
+        self.res = project(self.rec)
+        self.screen = Screen(self.rec, {}, set())
+        self._success = None
+
+    @property
+    def success(self):
+        if self._success is None:
+            self._success = success_probability(self.res)
+        return self._success
+
+    def rows(self, retired_only=False):
+        return [r for r in self.res.rows if not (retired_only and r["working"])]
+
+    def row(self, y):
+        for r in self.res.rows:
+            if r["year"] == y:
+                return r
+        return None
+
+    def top(self, rate):
+        for upper, r in R.BRACKETS[self.st]:
+            if r == rate:
+                return upper
+        raise KeyError(rate)
+
+
+def _gain(base, alt, pct):
+    scale = max(abs(base), 1.0)
+    return (alt - base) / scale >= pct
+
+
+def income_valley(c: Ctx):
+    rec = c.rec
+    first_claim = min(
+        c.screen.claim_year(),
+        int(rec["spouse_birth_year"] + rec["ss_age"]) if rec.get("spouse_birth_year") else 9999,
+    )
+    rmd_start = c.screen.rmd_start_year()
+    room_top = c.top(0.12) - 40000
+    valley = [
+        r for r in c.rows(True) if r["year"] < min(first_claim, rmd_start) and r["ti"] <= room_top
+    ]
+    rmd_rows = [r for r in c.res.rows if r["rmd"] > 0][:3]
+    if len(valley) < 3 or not rmd_rows:
+        return False, f"{len(valley)} valley years"
+    jump = sum(r["emr"] for r in rmd_rows) / len(rmd_rows) - sum(r["emr"] for r in valley) / len(
+        valley
+    )
+    return jump >= 0.10, f"{len(valley)} valley years, RMD-year jump {jump:.2f}"
+
+
+def catch_up_gap(c: Ctx):
+    if c.rec["retirement_year"] < 2026:
+        return False, "retired"
+    gap = c.screen.catch_up_room()
+    return gap >= 5000 and c.rec["contributions_taxable"] >= gap, f"gap {gap:.0f}"
+
+
+def bracket_usage(c: Ctx):
+    hits, boundary = 0, None
+    for r in c.rows(True):
+        if r["pre_d"] <= 0:
+            continue
+        for rate in (0.12, 0.24):
+            b = c.top(rate)
+            excess = r["ti"] - b
+            if excess >= 5000 and r["ti"] - r["pre_d"] < b:
+                other = r["start"]["roth"] + r["start"]["taxable"]
+                if other >= excess:
+                    hits += 1
+                    boundary = boundary or b
+    if hits < 2:
+        return False, f"{hits} crossing years"
+    fix = project(c.rec, Options(cap_pretax_at=boundary - 1000))
+    return _gain(
+        c.res.objective, fix.objective, 0.005
+    ), f"{hits} crossing years, fix {fix.objective - c.res.objective:+.0f}"
+
+
+def capacity_room(c: Ctx):
+    if c.rec["retirement_year"] < 2026:
+        return False, "retired"
+    room = c.screen.base_room()
+    if room < 5000 or c.rec["contributions_taxable"] < room:
+        return False, f"room {room:.0f}"
+    fix = project(c.rec, Options(extra_pretax_deferral=room))
+    return _gain(
+        c.res.objective, fix.objective, 0.005
+    ), f"room {room:.0f}, fix {fix.objective - c.res.objective:+.0f}"
+
+
+def capacity_overflow(c: Ctx):
+    rec, s = c.rec, c.screen
+    if rec["retirement_year"] < 2026:
+        return False, "retired"
+    at_limit = (
+        rec["contribution_pre"] >= s.pretax_limit(2026) - 500
+        and rec["contribution_pre"] + rec["contribution_roth"]
+        >= s.household_deferral_limit(2026) - 500
+    )
+    no_roth = rec["contribution_roth"] <= s.required_roth_catch_up(2026) + 500
+    switch_tax = c.row(2026)["emr"] * rec["contribution_pre"]
+    years = rec["retirement_year"] - 2025
+    if not (at_limit and no_roth and rec["contributions_taxable"] >= switch_tax and years >= 5):
+        return False, f"at_limit={at_limit} no_roth={no_roth} years={years}"
+    fix = project(rec, Options(switch_to_roth=True))
+    return _gain(
+        c.res.objective, fix.objective, 0.01
+    ), f"fix {fix.objective - c.res.objective:+.0f}"
+
+
+def shortfall_risk(c: Ctx):
+    return c.success < 0.75, f"success {c.success:.2f}"
+
+
+def rmd_pressure(c: Ctx):
+    rmd_rows = [r for r in c.res.rows if r["rmd"] > 0][:3]
+    if not rmd_rows:
+        return False, "no RMD years"
+    today = c.row(2026)["emr"]
+    jump = sum(r["emr"] for r in rmd_rows) / len(rmd_rows) - today
+    in_24 = any(r["ti"] > c.top(0.22) for r in rmd_rows)
+    tier = any(r["magi"] > R.IRMAA_TIERS[c.st][0] for r in rmd_rows)
+    return jump >= 0.10 or in_24 or tier, f"jump {jump:.2f} 24%={in_24} irmaa={tier}"
+
+
+def roth_phaseout(c: Ctx):
+    if c.rec["retirement_year"] < 2026:
+        return False, "retired"
+    magi = c.row(2026)["magi"]
+    start = R.ROTH_PHASEOUT[c.st][0]
+    return magi >= start - 10000, f"MAGI {magi:.0f}"
+
+
+def inherited_10yr(c: Ctx):
+    rec = c.rec
+    if not rec.get("inherited_ira_balance") or rec.get("original_owner_deceased_year") is None:
+        return False, "no inherited IRA"
+    if rec["original_owner_deceased_year"] < 2020 or c.screen.eligible_beneficiary():
+        return False, "stretch rules"
+    fix = project(rec, Options(inherited_even=True))
+    ratio = c.res.lifetime_tax / max(fix.lifetime_tax, 1)
+    return ratio >= 1.05, f"lifetime tax +{(ratio - 1) * 100:.1f}%"
+
+
+def early_access(c: Ctx):
+    rec = c.rec
+    if rec["retirement_year"] + 1 - rec["birth_year"] >= 59.5:
+        return False, "retires after 59.5"
+    bad = [r for r in c.rows(True) if r["age"] < 59.5 and (r["penalty"] > 0 or r["unmet"] > 0)]
+    return bool(bad), f"{len(bad)} short years before 59.5"
+
+
+def ss_bridge(c: Ctx):
+    rec = c.rec
+    if rec["ss_age"] > 65:
+        return False, "claims after 65"
+    fix = project(rec, Options(claim_age=70.0))
+    fix_success = success_probability(fix)
+    ok = fix.objective > c.res.objective and fix_success >= c.success - 0.005
+    return (
+        ok,
+        f"fix {fix.objective - c.res.objective:+.0f}, success {c.success:.2f}->{fix_success:.2f}",
+    )
+
+
+def tax_torpedo(c: Ctx):
+    n = sum(
+        1 for r in c.res.rows if r["ss"] > 0 and r["bracket"] > 0 and r["emr"] >= 1.5 * r["bracket"]
+    )
+    return n >= 3, f"{n} torpedo years"
+
+
+def irmaa_cross(c: Ctx):
+    """A lumpy event (MAGI up $10,000+ on the year, such as RMDs starting or a gain)
+    crosses a tier by less than $5,000. Gradual drift over a tier is not counted."""
+    prev = None
+    for r in c.res.rows:
+        if r["age"] >= 63 and prev is not None and r["magi"] - prev >= 10000:
+            for t in R.IRMAA_TIERS[c.st]:
+                if 0 < r["magi"] - t < 5000:
+                    return True, f"{r['year']} crosses {t} by {r['magi'] - t:.0f}"
+        prev = r["magi"]
+    return False, ""
+
+
+def niit(c: Ctx):
+    n = sum(1 for r in c.res.rows if r["niit"] > 0 and r["gains"] > 0)
+    return n > 0, f"{n} years"
+
+
+def hsa_gap(c: Ctx):
+    rec = c.rec
+    if (
+        rec["retirement_year"] < 2026
+        or not rec["contribution_hsa"]
+        or 2026 - rec["birth_year"] >= 65
+    ):
+        return False, ""
+    gap = c.screen.hsa_limit() - rec["contribution_hsa"]
+    return gap >= 1000, f"gap {gap:.0f}"
+
+
+def earnings_test(c: Ctx):
+    n = sum(1 for r in c.res.rows if r["withheld"] > 0)
+    return n > 0, f"{n} years withheld"
+
+
+TESTS = {name: globals()[name] for name in CLAIM_TESTS + RIDE_ALONG}
+
+
+def run_all(c: Ctx) -> dict:
+    out = {}
+    for name, fn in TESTS.items():
+        if name in FIELDS_READ and any(f in c.missing for f in FIELDS_READ[name]):
+            out[name] = ("needs_data", "missing " + ",".join(sorted(c.missing)))
+            continue
+        fired, detail = fn(c)
+        out[name] = (bool(fired), detail)
+    return out

@@ -1,0 +1,3583 @@
+[
+  {
+    "permutation": "BR-1",
+    "slot": "P1",
+    "primaries": [
+      "ss_bridge"
+    ],
+    "draws": 25,
+    "attempts": 35,
+    "acceptance": 0.714,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 80%",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.8,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 1.0,
+      "tax_torpedo": 0.28,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        6
+      ],
+      [
+        "claim_year() >= 2026",
+        3
+      ],
+      [
+        "claim_year() > retirement_year",
+        3
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BR-2",
+    "slot": "P2",
+    "primaries": [
+      "ss_bridge"
+    ],
+    "draws": 25,
+    "attempts": 38,
+    "acceptance": 0.658,
+    "verdict": "ok",
+    "notes": "marginal fires 36%; unexpected: rmd_pressure 76%",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.76,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.36,
+      "tax_torpedo": 0.16,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "claim_year() > retirement_year",
+        7
+      ],
+      [
+        "claim_year() >= 2026",
+        7
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        2
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BR-3",
+    "slot": "P3",
+    "primaries": [
+      "ss_bridge"
+    ],
+    "draws": 25,
+    "attempts": 37,
+    "acceptance": 0.676,
+    "verdict": "ok",
+    "notes": "near miss fires 0%; unexpected: rmd_pressure 80%",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.8,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.04,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "claim_year() >= 2026",
+        11
+      ],
+      [
+        "claim_year() > retirement_year",
+        5
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BR-4",
+    "slot": "P4",
+    "primaries": [
+      "ss_bridge"
+    ],
+    "draws": 25,
+    "attempts": 56,
+    "acceptance": 0.446,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 88%",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.88,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 1.0,
+      "tax_torpedo": 0.12,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "claim_year() >= 2026",
+        16
+      ],
+      [
+        "claim_year() > retirement_year",
+        16
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        8
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BR-5",
+    "slot": "P5",
+    "primaries": [
+      "ss_bridge"
+    ],
+    "draws": 25,
+    "attempts": 37,
+    "acceptance": 0.676,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 76%, tax_torpedo 52%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.76,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 1.0,
+      "tax_torpedo": 0.52,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "claim_year() >= 2026",
+        7
+      ],
+      [
+        "claim_year() > retirement_year",
+        6
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        5
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BR-7",
+    "slot": "P7",
+    "primaries": [
+      "ss_bridge",
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 28,
+    "acceptance": 0.893,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 100%, tax_torpedo 80%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 1.0,
+      "tax_torpedo": 0.8,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        3
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BR-8",
+    "slot": "P8",
+    "primaries": [
+      "ss_bridge"
+    ],
+    "draws": 25,
+    "attempts": 36,
+    "acceptance": 0.694,
+    "verdict": "ok",
+    "notes": "hidden household fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.12,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "bracket_usage": 1.0,
+      "shortfall_risk": 1.0,
+      "rmd_pressure": 1.0,
+      "ss_bridge": 1.0
+    },
+    "top_redraws": [
+      [
+        "claim_year() > retirement_year",
+        7
+      ],
+      [
+        "claim_year() >= 2026",
+        6
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BU-1",
+    "slot": "P1",
+    "primaries": [
+      "bracket_usage"
+    ],
+    "draws": 25,
+    "attempts": 95,
+    "acceptance": 0.263,
+    "verdict": "weak",
+    "notes": "fires 68%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.68,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.16,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        33
+      ],
+      [
+        "est_taxable_income(2027) - 50400 <= 20000",
+        28
+      ],
+      [
+        "taxable_ss(2027) >= 0.85 * ss_income - 1",
+        16
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BU-2",
+    "slot": "P2",
+    "primaries": [
+      "bracket_usage"
+    ],
+    "draws": 25,
+    "attempts": 311,
+    "acceptance": 0.08,
+    "verdict": "fails",
+    "notes": "marginal fires 0%; unexpected: rmd_pressure 44%; narrow: 8% of draws pass the constraints",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.44,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "est_taxable_income(2029) - 50400 >= 5000",
+        163
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        107
+      ],
+      [
+        "est_taxable_income(2029) - 50400 <= 6500",
+        102
+      ]
+    ],
+    "seconds": 0.2
+  },
+  {
+    "permutation": "BU-3",
+    "slot": "P3",
+    "primaries": [
+      "bracket_usage"
+    ],
+    "draws": 25,
+    "attempts": 62,
+    "acceptance": 0.403,
+    "verdict": "ok",
+    "notes": "near miss fires 0%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.28,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "taxable_ss(2029) >= 0.85 * ss_income - 1",
+        21
+      ],
+      [
+        "est_taxable_income(2029) - 50400 >= -8000",
+        15
+      ],
+      [
+        "est_taxable_income(2029) - 50400 <= -2000",
+        13
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BU-4",
+    "slot": "P4",
+    "primaries": [
+      "bracket_usage"
+    ],
+    "draws": 25,
+    "attempts": 714,
+    "acceptance": 0.035,
+    "verdict": "fails",
+    "notes": "fires 4%; unexpected: rmd_pressure 36%; narrow: 4% of draws pass the constraints",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.04,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.36,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        587
+      ],
+      [
+        "est_taxable_income(2027) - 100800 >= 6000",
+        308
+      ],
+      [
+        "est_taxable_income(2027) - 100800 <= 20000",
+        20
+      ]
+    ],
+    "seconds": 0.3
+  },
+  {
+    "permutation": "BU-5",
+    "slot": "P5",
+    "primaries": [
+      "bracket_usage"
+    ],
+    "draws": 25,
+    "attempts": 118,
+    "acceptance": 0.212,
+    "verdict": "ok",
+    "notes": "fires 92%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.92,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        52
+      ],
+      [
+        "est_taxable_income(2027) - 50400 <= 20000",
+        48
+      ],
+      [
+        "pretax_exhausted_year() <= planning_year - 5",
+        23
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "BU-7",
+    "slot": "P7",
+    "primaries": [
+      "bracket_usage",
+      "inherited_10yr"
+    ],
+    "draws": 25,
+    "attempts": 461,
+    "acceptance": 0.054,
+    "verdict": "fails",
+    "notes": "fires 0%; unexpected: tax_torpedo 96%; narrow: 5% of draws pass the constraints",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.72,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.16,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.96,
+      "irmaa_cross": 0.12,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "pretax_exhausted_year() <= planning_year - 5",
+        327
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        186
+      ],
+      [
+        "taxable_ss(2027) >= 0.85 * ss_income - 1",
+        150
+      ]
+    ],
+    "seconds": 0.2
+  },
+  {
+    "permutation": "BU-8",
+    "slot": "P8",
+    "primaries": [
+      "bracket_usage"
+    ],
+    "draws": 25,
+    "attempts": 117,
+    "acceptance": 0.214,
+    "verdict": "ok",
+    "notes": "hidden household fires 52%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.16,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "bracket_usage": 1.0,
+      "shortfall_risk": 1.0,
+      "early_access": 1.0
+    },
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        47
+      ],
+      [
+        "est_taxable_income(2027) - 50400 <= 20000",
+        44
+      ],
+      [
+        "pretax_exhausted_year() <= planning_year - 5",
+        20
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CC-1",
+    "slot": "P1",
+    "primaries": [
+      "capacity_overflow"
+    ],
+    "draws": 25,
+    "attempts": 37,
+    "acceptance": 0.676,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 100%, tax_torpedo 84%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 1.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.84,
+      "irmaa_cross": 0.16,
+      "niit": 0.24,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "est_magi(birth_year + 63) <= 208000",
+        11
+      ],
+      [
+        "abs(rmd_year_magi() - 218000) >= 10000",
+        2
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CC-2",
+    "slot": "P2",
+    "primaries": [
+      "capacity_overflow"
+    ],
+    "draws": 25,
+    "attempts": 43,
+    "acceptance": 0.581,
+    "verdict": "too clear",
+    "notes": "marginal fires 96%; unexpected: rmd_pressure 52%, tax_torpedo 52%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.96,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.52,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.52,
+      "irmaa_cross": 0.0,
+      "niit": 0.04,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        11
+      ],
+      [
+        "abs(rmd_year_magi() - 218000) >= 10000",
+        7
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CC-3",
+    "slot": "P3",
+    "primaries": [
+      "capacity_overflow"
+    ],
+    "draws": 25,
+    "attempts": 45,
+    "acceptance": 0.556,
+    "verdict": "ok",
+    "notes": "near miss fires 0%; unexpected: rmd_pressure 40%, tax_torpedo 32%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.4,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.32,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        17
+      ],
+      [
+        "valley_years() <= 2",
+        2
+      ],
+      [
+        "abs(rmd_year_magi() - 218000) >= 10000",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CC-4",
+    "slot": "P4",
+    "primaries": [
+      "capacity_overflow"
+    ],
+    "draws": 25,
+    "attempts": 36,
+    "acceptance": 0.694,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 100%, tax_torpedo 100%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 1.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 1.0,
+      "irmaa_cross": 0.2,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "abs(est_magi(birth_year + 63) - 109000) >= 10000",
+        10
+      ],
+      [
+        "marginal_bracket(2026) <= 0.22",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CC-5",
+    "slot": "P5",
+    "primaries": [
+      "capacity_overflow"
+    ],
+    "draws": 25,
+    "attempts": 36,
+    "acceptance": 0.694,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 100%, tax_torpedo 100%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 1.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 1.0,
+      "irmaa_cross": 0.2,
+      "niit": 0.28,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "est_magi(birth_year + 63) <= 208000",
+        8
+      ],
+      [
+        "abs(rmd_year_magi() - 218000) >= 10000",
+        3
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CC-7",
+    "slot": "P7",
+    "primaries": [
+      "capacity_overflow",
+      "roth_phaseout"
+    ],
+    "draws": 0,
+    "attempts": 4000,
+    "acceptance": 0.0,
+    "verdict": "no draws",
+    "notes": "fires 0%; narrow: 0% of draws pass the constraints; only 0 of 25 draws passed in 4000 attempts",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "est_magi(birth_year + 63) <= 208000",
+        4000
+      ],
+      [
+        "magi_2026() <= 243000",
+        1379
+      ],
+      [
+        "marginal_bracket(2026) <= 0.22",
+        1289
+      ]
+    ],
+    "seconds": 2.2
+  },
+  {
+    "permutation": "CC-8",
+    "slot": "P8",
+    "primaries": [
+      "capacity_overflow"
+    ],
+    "draws": 25,
+    "attempts": 36,
+    "acceptance": 0.694,
+    "verdict": "ok",
+    "notes": "hidden household fires 100%; unexpected: rmd_pressure 100%, tax_torpedo 72%, niit 36%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo",
+      "niit"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.72,
+      "irmaa_cross": 0.16,
+      "niit": 0.36,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "catch_up_gap": 1.0,
+      "capacity_room": 1.0,
+      "capacity_overflow": 1.0,
+      "shortfall_risk": 1.0
+    },
+    "top_redraws": [
+      [
+        "est_magi(birth_year + 63) <= 208000",
+        10
+      ],
+      [
+        "abs(rmd_year_magi() - 218000) >= 10000",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CU-1",
+    "slot": "P1",
+    "primaries": [
+      "catch_up_gap"
+    ],
+    "draws": 25,
+    "attempts": 42,
+    "acceptance": 0.595,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: tax_torpedo 56%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 1.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.04,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.56,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "projected_pre(birth_year + 65) <= 1300000",
+        14
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        3
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CU-2",
+    "slot": "P2",
+    "primaries": [
+      "catch_up_gap"
+    ],
+    "draws": 25,
+    "attempts": 31,
+    "acceptance": 0.806,
+    "verdict": "too clear",
+    "notes": "marginal fires 100%; unexpected: tax_torpedo 52%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 1.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.04,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.52,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "projected_pre(birth_year + 65) <= 1300000",
+        4
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        2
+      ],
+      [
+        "magi_2026() <= 222000",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CU-3",
+    "slot": "P3",
+    "primaries": [
+      "catch_up_gap"
+    ],
+    "draws": 25,
+    "attempts": 32,
+    "acceptance": 0.781,
+    "verdict": "ok",
+    "notes": "near miss fires 0%; unexpected: tax_torpedo 52%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.08,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.52,
+      "irmaa_cross": 0.04,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "projected_pre(birth_year + 65) <= 1300000",
+        7
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CU-4",
+    "slot": "P4",
+    "primaries": [
+      "catch_up_gap"
+    ],
+    "draws": 25,
+    "attempts": 67,
+    "acceptance": 0.373,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: tax_torpedo 52%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 1.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.2,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.52,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "projected_pre(birth_year + 65) <= 1300000",
+        40
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        2
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CU-5",
+    "slot": "P5",
+    "primaries": [
+      "catch_up_gap"
+    ],
+    "draws": 25,
+    "attempts": 42,
+    "acceptance": 0.595,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: tax_torpedo 84%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 1.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.08,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.84,
+      "irmaa_cross": 0.08,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "projected_pre(birth_year + 65) <= 1300000",
+        14
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        3
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CU-7",
+    "slot": "P7",
+    "primaries": [
+      "catch_up_gap",
+      "roth_phaseout"
+    ],
+    "draws": 25,
+    "attempts": 112,
+    "acceptance": 0.223,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: tax_torpedo 36%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 1.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.0,
+      "roth_phaseout": 1.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.36,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() <= 240000",
+        63
+      ],
+      [
+        "projected_pre(birth_year + 65) <= 1300000",
+        26
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        14
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "CU-8",
+    "slot": "P8",
+    "primaries": [
+      "catch_up_gap"
+    ],
+    "draws": 25,
+    "attempts": 45,
+    "acceptance": 0.556,
+    "verdict": "ok",
+    "notes": "hidden household fires 100%; unexpected: tax_torpedo 56%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.56,
+      "irmaa_cross": 0.12,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "catch_up_gap": 1.0,
+      "capacity_room": 1.0,
+      "capacity_overflow": 1.0,
+      "shortfall_risk": 1.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 1.0
+    },
+    "top_redraws": [
+      [
+        "projected_pre(birth_year + 65) <= 1300000",
+        10
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        6
+      ],
+      [
+        "magi_2026() <= 222000",
+        4
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "EA-1",
+    "slot": "P1",
+    "primaries": [
+      "early_access"
+    ],
+    "draws": 25,
+    "attempts": 31,
+    "acceptance": 0.806,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 72%, tax_torpedo 72%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.04,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.72,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 1.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.72,
+      "irmaa_cross": 0.04,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        6
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "EA-2",
+    "slot": "P2",
+    "primaries": [
+      "early_access"
+    ],
+    "draws": 25,
+    "attempts": 121,
+    "acceptance": 0.207,
+    "verdict": "too clear",
+    "notes": "marginal fires 100%; unexpected: income_valley 100%, rmd_pressure 96%, tax_torpedo 48%",
+    "unexpected": [
+      "income_valley",
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.96,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 1.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.48,
+      "irmaa_cross": 0.04,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "penalty_free_years() <= age_59_5_year() - first_retired_year() - 0.5",
+        93
+      ],
+      [
+        "balance_pre >= 0.75 * (balance_pre + balance_taxable + balance_roth + balance_hsa)",
+        4
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        4
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "EA-3",
+    "slot": "P3",
+    "primaries": [
+      "early_access"
+    ],
+    "draws": 25,
+    "attempts": 83,
+    "acceptance": 0.301,
+    "verdict": "ok",
+    "notes": "near miss fires 0%; unexpected: rmd_pressure 100%, tax_torpedo 44%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.44,
+      "irmaa_cross": 0.12,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "penalty_free_years() <= age_59_5_year() - first_retired_year() - 1",
+        58
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "EA-4",
+    "slot": "P4",
+    "primaries": [
+      "early_access"
+    ],
+    "draws": 25,
+    "attempts": 31,
+    "acceptance": 0.806,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 76%, tax_torpedo 84%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.04,
+      "rmd_pressure": 0.76,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 1.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.84,
+      "irmaa_cross": 0.24,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        6
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "EA-5",
+    "slot": "P5",
+    "primaries": [
+      "early_access"
+    ],
+    "draws": 25,
+    "attempts": 36,
+    "acceptance": 0.694,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 36%, tax_torpedo 60%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.08,
+      "rmd_pressure": 0.36,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 1.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.6,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        11
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "EA-7",
+    "slot": "P7",
+    "primaries": [
+      "early_access",
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 31,
+    "acceptance": 0.806,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: tax_torpedo 56%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.76,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 1.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.56,
+      "irmaa_cross": 0.04,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "penalty_free_years() <= age_59_5_year() - first_retired_year() - 1",
+        5
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "EA-8",
+    "slot": "P8",
+    "primaries": [
+      "early_access"
+    ],
+    "draws": 25,
+    "attempts": 30,
+    "acceptance": 0.833,
+    "verdict": "ok",
+    "notes": "hidden household fires 100%; unexpected: rmd_pressure 48%, tax_torpedo 68%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.48,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.68,
+      "irmaa_cross": 0.04,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "income_valley": 1.0,
+      "bracket_usage": 1.0,
+      "shortfall_risk": 1.0,
+      "early_access": 1.0,
+      "ss_bridge": 1.0
+    },
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        5
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IN-1",
+    "slot": "P1",
+    "primaries": [
+      "inherited_10yr"
+    ],
+    "draws": 25,
+    "attempts": 48,
+    "acceptance": 0.521,
+    "verdict": "weak",
+    "notes": "fires 52%; unexpected: rmd_pressure 56%, tax_torpedo 100%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.56,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.52,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 1.0,
+      "irmaa_cross": 0.04,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        18
+      ],
+      [
+        "retirement_year >= ten_year_deadline()",
+        8
+      ],
+      [
+        "owner_rmds_begun()",
+        3
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IN-2",
+    "slot": "P2",
+    "primaries": [
+      "inherited_10yr"
+    ],
+    "draws": 25,
+    "attempts": 51,
+    "acceptance": 0.49,
+    "verdict": "fails",
+    "notes": "marginal fires 0%; unexpected: rmd_pressure 40%",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.4,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.28,
+      "irmaa_cross": 0.08,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        22
+      ],
+      [
+        "retirement_year >= ten_year_deadline()",
+        8
+      ],
+      [
+        "owner_rmds_begun()",
+        3
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IN-3",
+    "slot": "P3",
+    "primaries": [
+      "inherited_10yr"
+    ],
+    "draws": 25,
+    "attempts": 65,
+    "acceptance": 0.385,
+    "verdict": "ok",
+    "notes": "near miss fires 0%; unexpected: rmd_pressure 52%, tax_torpedo 68%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.52,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.68,
+      "irmaa_cross": 0.12,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        33
+      ],
+      [
+        "retirement_year >= ten_year_deadline()",
+        18
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IN-4",
+    "slot": "P4",
+    "primaries": [
+      "inherited_10yr"
+    ],
+    "draws": 25,
+    "attempts": 60,
+    "acceptance": 0.417,
+    "verdict": "fails",
+    "notes": "fires 44%; unexpected: rmd_pressure 64%, tax_torpedo 96%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.64,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.44,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.96,
+      "irmaa_cross": 0.08,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        27
+      ],
+      [
+        "retirement_year >= ten_year_deadline()",
+        9
+      ],
+      [
+        "owner_rmds_begun()",
+        7
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IN-5",
+    "slot": "P5",
+    "primaries": [
+      "inherited_10yr"
+    ],
+    "draws": 25,
+    "attempts": 52,
+    "acceptance": 0.481,
+    "verdict": "fails",
+    "notes": "fires 12%; unexpected: tax_torpedo 100%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.24,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.12,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 1.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        21
+      ],
+      [
+        "retirement_year >= ten_year_deadline()",
+        12
+      ],
+      [
+        "owner_rmds_begun()",
+        2
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IN-7",
+    "slot": "P7",
+    "primaries": [
+      "inherited_10yr",
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 29,
+    "acceptance": 0.862,
+    "verdict": "fails",
+    "notes": "fires 44%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.44,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.04,
+      "irmaa_cross": 0.12,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        3
+      ],
+      [
+        "balance_pre / (balance_pre + balance_taxable + balance_roth) >= 0.55",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IN-8",
+    "slot": "P8",
+    "primaries": [
+      "inherited_10yr"
+    ],
+    "draws": 25,
+    "attempts": 46,
+    "acceptance": 0.543,
+    "verdict": "ok",
+    "notes": "hidden household fires 48%; hidden household rarely carries the claim; unexpected: rmd_pressure 40%, tax_torpedo 100%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.4,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 1.0,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "inherited_10yr": 1.0
+    },
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        21
+      ],
+      [
+        "retirement_year >= ten_year_deadline()",
+        7
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IV-1",
+    "slot": "P1",
+    "primaries": [
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 31,
+    "acceptance": 0.806,
+    "verdict": "ok",
+    "notes": "fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.72,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        6
+      ]
+    ],
+    "seconds": 0.0
+  },
+  {
+    "permutation": "IV-2",
+    "slot": "P2",
+    "primaries": [
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 37,
+    "acceptance": 0.676,
+    "verdict": "too clear",
+    "notes": "marginal fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.72,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        12
+      ]
+    ],
+    "seconds": 0.0
+  },
+  {
+    "permutation": "IV-3",
+    "slot": "P3",
+    "primaries": [
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 26,
+    "acceptance": 0.962,
+    "verdict": "ok",
+    "notes": "near miss fires 0%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.12,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        1
+      ]
+    ],
+    "seconds": 0.0
+  },
+  {
+    "permutation": "IV-4",
+    "slot": "P4",
+    "primaries": [
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 103,
+    "acceptance": 0.243,
+    "verdict": "ok",
+    "notes": "fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.6,
+      "irmaa_cross": 0.08,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "est_taxable_income(2026) <= 10400",
+        78
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        15
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IV-5",
+    "slot": "P5",
+    "primaries": [
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 32,
+    "acceptance": 0.781,
+    "verdict": "ok",
+    "notes": "fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.88,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        7
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IV-7",
+    "slot": "P7",
+    "primaries": [
+      "income_valley",
+      "rmd_pressure"
+    ],
+    "draws": 25,
+    "attempts": 27,
+    "acceptance": 0.926,
+    "verdict": "ok",
+    "notes": "fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 1.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.72,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        2
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "IV-8",
+    "slot": "P8",
+    "primaries": [
+      "income_valley"
+    ],
+    "draws": 25,
+    "attempts": 32,
+    "acceptance": 0.781,
+    "verdict": "ok",
+    "notes": "hidden household fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.64,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "income_valley": 1.0,
+      "bracket_usage": 1.0,
+      "shortfall_risk": 1.0,
+      "early_access": 1.0,
+      "ss_bridge": 1.0
+    },
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        7
+      ]
+    ],
+    "seconds": 0.0
+  },
+  {
+    "permutation": "RM-1",
+    "slot": "P1",
+    "primaries": [
+      "rmd_pressure"
+    ],
+    "draws": 25,
+    "attempts": 59,
+    "acceptance": 0.424,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: tax_torpedo 40%",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.4,
+      "irmaa_cross": 0.12,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "rmd_year_magi() >= 230000",
+        17
+      ],
+      [
+        "taxable_exhausted_year() < rmd_start_year()",
+        13
+      ],
+      [
+        "magi_2026() <= 205000",
+        8
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RM-2",
+    "slot": "P2",
+    "primaries": [
+      "rmd_pressure"
+    ],
+    "draws": 25,
+    "attempts": 284,
+    "acceptance": 0.088,
+    "verdict": "too clear",
+    "notes": "marginal fires 100%; unexpected: tax_torpedo 32%; narrow: 9% of draws pass the constraints",
+    "unexpected": [
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.32,
+      "irmaa_cross": 0.28,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "rmd_year_magi() >= 215000",
+        202
+      ],
+      [
+        "taxable_exhausted_year() < rmd_start_year()",
+        63
+      ],
+      [
+        "rmd_year_magi() <= 225000",
+        38
+      ]
+    ],
+    "seconds": 0.2
+  },
+  {
+    "permutation": "RM-3",
+    "slot": "P3",
+    "primaries": [
+      "rmd_pressure"
+    ],
+    "draws": 25,
+    "attempts": 38,
+    "acceptance": 0.658,
+    "verdict": "ok",
+    "notes": "near miss fires 0%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.2,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "taxable_exhausted_year() < rmd_start_year()",
+        10
+      ],
+      [
+        "rmd_year_magi() <= 200000",
+        4
+      ],
+      [
+        "magi_2026() <= 205000",
+        4
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RM-4",
+    "slot": "P4",
+    "primaries": [
+      "rmd_pressure"
+    ],
+    "draws": 25,
+    "attempts": 45,
+    "acceptance": 0.556,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: roth_phaseout 52%, tax_torpedo 48%",
+    "unexpected": [
+      "roth_phaseout",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.52,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.48,
+      "irmaa_cross": 0.2,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "taxable_exhausted_year() < rmd_start_year()",
+        12
+      ],
+      [
+        "abs(magi_2026() - 109000) >= 10000",
+        7
+      ],
+      [
+        "rmd_year_magi() >= 120000",
+        4
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RM-5",
+    "slot": "P5",
+    "primaries": [
+      "rmd_pressure"
+    ],
+    "draws": 25,
+    "attempts": 52,
+    "acceptance": 0.481,
+    "verdict": "ok",
+    "notes": "fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.24,
+      "irmaa_cross": 0.08,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "rmd_year_magi() >= 230000",
+        17
+      ],
+      [
+        "magi_2026() <= 205000",
+        8
+      ],
+      [
+        "taxable_exhausted_year() < rmd_start_year()",
+        8
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RM-7",
+    "slot": "P7",
+    "primaries": [
+      "rmd_pressure",
+      "capacity_overflow"
+    ],
+    "draws": 25,
+    "attempts": 193,
+    "acceptance": 0.13,
+    "verdict": "weak",
+    "notes": "fires 72%; narrow: 13% of draws pass the constraints",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.72,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 1.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.0,
+      "irmaa_cross": 0.2,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "taxable_exhausted_year() < rmd_start_year()",
+        157
+      ],
+      [
+        "magi_2026() <= 205000",
+        27
+      ],
+      [
+        "rmd_year_magi() >= 230000",
+        14
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RM-8",
+    "slot": "P8",
+    "primaries": [
+      "rmd_pressure"
+    ],
+    "draws": 25,
+    "attempts": 51,
+    "acceptance": 0.49,
+    "verdict": "ok",
+    "notes": "hidden household fires 100%; unexpected: tax_torpedo 44%, irmaa_cross 32%",
+    "unexpected": [
+      "tax_torpedo",
+      "irmaa_cross"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.44,
+      "irmaa_cross": 0.32,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "income_valley": 1.0,
+      "bracket_usage": 1.0,
+      "shortfall_risk": 1.0,
+      "rmd_pressure": 1.0,
+      "early_access": 1.0,
+      "ss_bridge": 1.0
+    },
+    "top_redraws": [
+      [
+        "rmd_year_magi() >= 230000",
+        17
+      ],
+      [
+        "magi_2026() <= 205000",
+        8
+      ],
+      [
+        "taxable_exhausted_year() < rmd_start_year()",
+        7
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RP-1",
+    "slot": "P1",
+    "primaries": [
+      "roth_phaseout"
+    ],
+    "draws": 25,
+    "attempts": 27,
+    "acceptance": 0.926,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 88%, tax_torpedo 92%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.88,
+      "roth_phaseout": 1.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.92,
+      "irmaa_cross": 0.08,
+      "niit": 0.12,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() <= 195000",
+        1
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RP-2",
+    "slot": "P2",
+    "primaries": [
+      "roth_phaseout"
+    ],
+    "draws": 25,
+    "attempts": 139,
+    "acceptance": 0.18,
+    "verdict": "too clear",
+    "notes": "marginal fires 100%; unexpected: rmd_pressure 92%, tax_torpedo 84%; narrow: 18% of draws pass the constraints",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.04,
+      "rmd_pressure": 0.92,
+      "roth_phaseout": 1.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.84,
+      "irmaa_cross": 0.16,
+      "niit": 0.16,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() <= 148000",
+        86
+      ],
+      [
+        "magi_2026() >= 143000",
+        24
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        17
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RP-3",
+    "slot": "P3",
+    "primaries": [
+      "roth_phaseout"
+    ],
+    "draws": 25,
+    "attempts": 85,
+    "acceptance": 0.294,
+    "verdict": "ok",
+    "notes": "near miss fires 0%; unexpected: rmd_pressure 84%, tax_torpedo 92%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.04,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.04,
+      "rmd_pressure": 0.84,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.92,
+      "irmaa_cross": 0.08,
+      "niit": 0.08,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() <= 140000",
+        42
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        11
+      ],
+      [
+        "magi_2026() >= 128000",
+        10
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RP-4",
+    "slot": "P4",
+    "primaries": [
+      "roth_phaseout"
+    ],
+    "draws": 25,
+    "attempts": 117,
+    "acceptance": 0.214,
+    "verdict": "ok",
+    "notes": "fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.2,
+      "roth_phaseout": 1.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.24,
+      "irmaa_cross": 0.08,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() >= 235000",
+        50
+      ],
+      [
+        "magi_2026() <= 240000",
+        42
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RP-5",
+    "slot": "P5",
+    "primaries": [
+      "roth_phaseout"
+    ],
+    "draws": 25,
+    "attempts": 26,
+    "acceptance": 0.962,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 84%, tax_torpedo 88%, niit 36%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo",
+      "niit"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.24,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.12,
+      "rmd_pressure": 0.84,
+      "roth_phaseout": 1.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.88,
+      "irmaa_cross": 0.2,
+      "niit": 0.36,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() >= 150000",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RP-6",
+    "slot": "P6",
+    "primaries": [
+      "roth_phaseout"
+    ],
+    "draws": 25,
+    "attempts": 125,
+    "acceptance": 0.2,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 88%, tax_torpedo 96%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.88,
+      "roth_phaseout": 1.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.96,
+      "irmaa_cross": 0.16,
+      "niit": 0.16,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() <= 160000",
+        93
+      ],
+      [
+        "magi_2026() - contribution_roth <= 152000",
+        79
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        14
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RP-7",
+    "slot": "P7",
+    "primaries": [
+      "roth_phaseout",
+      "capacity_room"
+    ],
+    "draws": 25,
+    "attempts": 33,
+    "acceptance": 0.758,
+    "verdict": "ok",
+    "notes": "fires 96%; unexpected: rmd_pressure 68%, tax_torpedo 92%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.96,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.68,
+      "roth_phaseout": 1.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.92,
+      "irmaa_cross": 0.24,
+      "niit": 0.12,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() <= 195000",
+        4
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        4
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "RP-8",
+    "slot": "P8",
+    "primaries": [
+      "roth_phaseout"
+    ],
+    "draws": 25,
+    "attempts": 32,
+    "acceptance": 0.781,
+    "verdict": "ok",
+    "notes": "hidden household fires 100%; unexpected: rmd_pressure 80%, tax_torpedo 84%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.8,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.84,
+      "irmaa_cross": 0.16,
+      "niit": 0.08,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "catch_up_gap": 1.0,
+      "capacity_room": 1.0,
+      "capacity_overflow": 1.0,
+      "roth_phaseout": 1.0,
+      "inherited_10yr": 1.0
+    },
+    "top_redraws": [
+      [
+        "magi_2026() <= 195000",
+        3
+      ],
+      [
+        "funded_ratio() <= 0.75",
+        3
+      ],
+      [
+        "magi_2026() >= 150000",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "SR-1",
+    "slot": "P1",
+    "primaries": [
+      "shortfall_risk"
+    ],
+    "draws": 25,
+    "attempts": 25,
+    "acceptance": 1.0,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 36%",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 1.0,
+      "rmd_pressure": 0.36,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.12,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "SR-2",
+    "slot": "P2",
+    "primaries": [
+      "shortfall_risk"
+    ],
+    "draws": 25,
+    "attempts": 314,
+    "acceptance": 0.08,
+    "verdict": "too clear",
+    "notes": "marginal fires 96%; unexpected: rmd_pressure 96%, tax_torpedo 72%; narrow: 8% of draws pass the constraints",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.04,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.96,
+      "rmd_pressure": 0.96,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.72,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.95",
+        172
+      ],
+      [
+        "funded_ratio() >= 0.88",
+        117
+      ]
+    ],
+    "seconds": 0.2
+  },
+  {
+    "permutation": "SR-3",
+    "slot": "P3",
+    "primaries": [
+      "shortfall_risk"
+    ],
+    "draws": 25,
+    "attempts": 375,
+    "acceptance": 0.067,
+    "verdict": "ok",
+    "notes": "near miss fires 12%; unexpected: rmd_pressure 92%, tax_torpedo 68%; narrow: 7% of draws pass the constraints",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.16,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.12,
+      "rmd_pressure": 0.92,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.68,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() >= 0.78",
+        198
+      ],
+      [
+        "funded_ratio() <= 0.84",
+        152
+      ]
+    ],
+    "seconds": 0.2
+  },
+  {
+    "permutation": "SR-4",
+    "slot": "P4",
+    "primaries": [
+      "shortfall_risk"
+    ],
+    "draws": 25,
+    "attempts": 26,
+    "acceptance": 0.962,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 40%",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 1.0,
+      "rmd_pressure": 0.4,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.12,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() >= 1.10",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "SR-5",
+    "slot": "P5",
+    "primaries": [
+      "shortfall_risk"
+    ],
+    "draws": 25,
+    "attempts": 28,
+    "acceptance": 0.893,
+    "verdict": "ok",
+    "notes": "fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 1.0,
+      "rmd_pressure": 0.24,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.24,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() >= 1.10",
+        3
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "SR-7",
+    "slot": "P7",
+    "primaries": [
+      "shortfall_risk",
+      "ss_bridge"
+    ],
+    "draws": 25,
+    "attempts": 30,
+    "acceptance": 0.833,
+    "verdict": "ok",
+    "notes": "fires 84%; unexpected: rmd_pressure 48%",
+    "unexpected": [
+      "rmd_pressure"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.04,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 1.0,
+      "rmd_pressure": 0.48,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.84,
+      "tax_torpedo": 0.12,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "claim_year() >= 2026",
+        5
+      ],
+      [
+        "claim_year() > retirement_year",
+        4
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "SR-8",
+    "slot": "P8",
+    "primaries": [
+      "shortfall_risk"
+    ],
+    "draws": 25,
+    "attempts": 25,
+    "acceptance": 1.0,
+    "verdict": "ok",
+    "notes": "hidden household fires 100%",
+    "unexpected": [],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.0,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.16,
+      "irmaa_cross": 0.0,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "income_valley": 1.0,
+      "bracket_usage": 1.0,
+      "shortfall_risk": 1.0,
+      "rmd_pressure": 1.0,
+      "early_access": 1.0,
+      "ss_bridge": 1.0
+    },
+    "top_redraws": [],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "TC-1",
+    "slot": "P1",
+    "primaries": [
+      "capacity_room"
+    ],
+    "draws": 25,
+    "attempts": 25,
+    "acceptance": 1.0,
+    "verdict": "ok",
+    "notes": "fires 88%; unexpected: rmd_pressure 64%, tax_torpedo 80%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.88,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.64,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.8,
+      "irmaa_cross": 0.04,
+      "niit": 0.04,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "TC-2",
+    "slot": "P2",
+    "primaries": [
+      "capacity_room"
+    ],
+    "draws": 25,
+    "attempts": 25,
+    "acceptance": 1.0,
+    "verdict": "ok",
+    "notes": "marginal fires 52%; unexpected: rmd_pressure 72%, tax_torpedo 84%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.52,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.72,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.84,
+      "irmaa_cross": 0.12,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "TC-3",
+    "slot": "P3",
+    "primaries": [
+      "capacity_room"
+    ],
+    "draws": 25,
+    "attempts": 25,
+    "acceptance": 1.0,
+    "verdict": "ok",
+    "notes": "near miss fires 0%; unexpected: rmd_pressure 68%, tax_torpedo 60%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.68,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.6,
+      "irmaa_cross": 0.16,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "TC-4",
+    "slot": "P4",
+    "primaries": [
+      "capacity_room"
+    ],
+    "draws": 25,
+    "attempts": 40,
+    "acceptance": 0.625,
+    "verdict": "fails",
+    "notes": "fires 36%; unexpected: rmd_pressure 52%, tax_torpedo 32%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.36,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.52,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.32,
+      "irmaa_cross": 0.04,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "magi_2026() <= 222000",
+        15
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "TC-5",
+    "slot": "P5",
+    "primaries": [
+      "capacity_room"
+    ],
+    "draws": 25,
+    "attempts": 25,
+    "acceptance": 1.0,
+    "verdict": "ok",
+    "notes": "fires 100%; unexpected: rmd_pressure 60%, tax_torpedo 92%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 1.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.6,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.92,
+      "irmaa_cross": 0.28,
+      "niit": 0.04,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "TC-7",
+    "slot": "P7",
+    "primaries": [
+      "capacity_room",
+      "catch_up_gap"
+    ],
+    "draws": 25,
+    "attempts": 28,
+    "acceptance": 0.893,
+    "verdict": "ok",
+    "notes": "fires 84%; unexpected: rmd_pressure 40%, tax_torpedo 92%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 1.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.84,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.4,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.92,
+      "irmaa_cross": 0.08,
+      "niit": 0.0,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {},
+    "top_redraws": [
+      [
+        "funded_ratio() <= 0.75",
+        2
+      ],
+      [
+        "magi_2026() <= 133000",
+        1
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "permutation": "TC-8",
+    "slot": "P8",
+    "primaries": [
+      "capacity_room"
+    ],
+    "draws": 25,
+    "attempts": 25,
+    "acceptance": 1.0,
+    "verdict": "ok",
+    "notes": "hidden household fires 84%; unexpected: rmd_pressure 80%, tax_torpedo 68%",
+    "unexpected": [
+      "rmd_pressure",
+      "tax_torpedo"
+    ],
+    "fire_rates": {
+      "income_valley": 0.0,
+      "catch_up_gap": 0.0,
+      "bracket_usage": 0.0,
+      "capacity_room": 0.0,
+      "capacity_overflow": 0.0,
+      "shortfall_risk": 0.0,
+      "rmd_pressure": 0.8,
+      "roth_phaseout": 0.0,
+      "inherited_10yr": 0.0,
+      "early_access": 0.0,
+      "ss_bridge": 0.0,
+      "tax_torpedo": 0.68,
+      "irmaa_cross": 0.16,
+      "niit": 0.08,
+      "hsa_gap": 0.0,
+      "earnings_test": 0.0
+    },
+    "needs_data_rates": {
+      "catch_up_gap": 1.0,
+      "capacity_room": 1.0,
+      "capacity_overflow": 1.0,
+      "shortfall_risk": 1.0
+    },
+    "top_redraws": [],
+    "seconds": 0.1
+  }
+]
