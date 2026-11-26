@@ -1,0 +1,10 @@
+plan_id_pattern: TC-2-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: capacity_room, role: primary, expected: present, strength: marginal}
+opportunities:
+- {scenario: capacity_room, action: raise_deferral, years: [2026, retirement_year], size_per_year: [6000, 14000]}
+interactions: []
+difficulty: 2
+traps: []
+expected_verdict: marginal

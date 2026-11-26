@@ -1,0 +1,14 @@
+plan_id_pattern: BR-5-{seed}
+record_version: 0.1.0
+scenarios:
+- id: ss_bridge
+  role: primary
+  expected: present
+  strength: clear
+  note: state flip; size range changes
+opportunities:
+- {scenario: ss_bridge, action: delay_claim, years: [claim_year, birth_year + 70], note: 'delay to 70 and bridge from taxable, then pre-tax'}
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

@@ -87,6 +87,7 @@ check. `frame`, `optimize`, `simulate` and `adjust` can also leave straight to
 | `src/analyst_agent/libraries.py` | Placeholder finding, data-gap and rule-of-thumb libraries |
 | `src/analyst_agent/fixtures.py` | The job-loss-at-58 example used by the demo and the tests |
 | `src/analyst_agent/graph.py`, `langgraph.json` | The graph LangGraph Studio loads |
+| `benchmark/` | The `retirement-scenario-synth` skill and the 78 synthetic benchmark range specs it produces for the mccheck checker |
 
 ## Where each rule is enforced
 

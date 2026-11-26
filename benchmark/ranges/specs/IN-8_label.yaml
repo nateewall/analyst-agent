@@ -1,0 +1,9 @@
+plan_id_pattern: IN-8-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: inherited_10yr, role: primary, expected: present, strength: clear}
+opportunities: []
+interactions: []
+difficulty: 3
+traps: []
+expected_verdict: needs_data

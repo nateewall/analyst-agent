@@ -1,0 +1,109 @@
+# Output schema for retirement-scenario-synth, record_version 0.1.0
+# Describes the three fenced YAML blocks the skill must output, in order:
+#   1. assumptions    (list of strings)
+#   2. record_params  (a sampling range for every field of the 29-field benchmark record)
+#   3. label          (answer key for the mccheck Monte Carlo checker)
+#
+# scripts/check_output.py enforces this contract. Field meanings and expansion rules
+# live on the Benchmark record tab of Build Playbook Part 3.
+
+output_blocks:
+  - name: assumptions
+    type: list_of_strings
+    required: true
+    may_be_empty: true
+
+  - name: record_params
+    type: mapping
+    required: true
+    top_level_keys:
+      permutation:    {type: string, pattern: "^(IV|CU|BU|TC|CC|SR|RM|RP|IN|EA|BR)-[1-8]$"}
+      claim:          {type: string, note: "test id matching the code"}
+      persona:        {type: string}
+      as_of:          {type: string, fixed: "2026-01"}
+      record_version: {type: string, fixed: "0.1.0"}
+      helpers:        {type: mapping, optional: true, note: "draw-only values; names start with _"}
+      fields:         {type: mapping, note: "all 29 record fields, in record order, each a range leaf"}
+      constraints:    {type: list_of_expressions, note: "the sampler redraws when any is false"}
+
+  - name: label
+    type: mapping
+    required: true
+    top_level_keys:
+      plan_id_pattern: {type: string, example: "BU-1-{seed}"}
+      record_version:  {type: string, fixed: "0.1.0"}
+      scenarios:
+        type: list
+        item_fields:
+          id:       {type: enum, values: [income_valley, catch_up_gap, bracket_usage, capacity_room,
+                                          capacity_overflow, shortfall_risk, rmd_pressure, roth_phaseout,
+                                          inherited_10yr, early_access, ss_bridge, tax_torpedo,
+                                          irmaa_cross, hsa_gap, niit, earnings_test]}
+          role:     {type: enum, values: [primary, secondary]}
+          expected: {type: enum, values: [present, absent]}
+          strength: {type: enum, values: [clear, marginal], optional: true}
+          note:     {type: string, optional: true}
+      opportunities:
+        type: list
+        item_fields:
+          scenario:      {type: string}
+          action:        {type: string}
+          years:         {type: list_of_int_or_symbol, length: 2}
+          size_per_year: {type: list_of_numbers, length: 2, optional: true}
+          note:          {type: string, optional: true}
+      interactions:
+        type: list
+        item_fields:
+          a:    {type: string}
+          b:    {type: string}
+          type: {type: enum, values: [competing, sequencing, reinforcing]}
+      difficulty:       {type: enum, values: [1, 2, 3]}
+      traps:            {type: list}
+      expected_verdict: {type: enum, values: [accepted, marginal, needs_data]}
+
+record_fields:
+  - {name: retirement_year,              type: year}
+  - {name: planning_year,                type: year}
+  - {name: birth_year,                   type: year}
+  - {name: spouse_birth_year,            type: year_or_null, note: "married only"}
+  - {name: ss_age,                       type: number, range: [62, 70]}
+  - {name: state,                        type: two_letter_code}
+  - {name: filing_status,                type: enum, values: [married, single, widowed]}
+  - {name: target_asset_mix,             type: integer, range: [2, 7]}
+  - {name: salary,                       type: money_per_year}
+  - {name: salary_inflation_adjusted,    type: boolean}
+  - {name: spouse_salary_share,          type: share, note: "0 unless married"}
+  - {name: ss_income,                    type: money_per_year, note: "household, at ss_age"}
+  - {name: expenses,                     type: money_per_year}
+  - {name: health_expenses,              type: money_per_year}
+  - {name: balance_pre,                  type: money}
+  - {name: basis_balance,                type: money}
+  - {name: contribution_pre,             type: money_per_year}
+  - {name: balance_roth,                 type: money}
+  - {name: contribution_roth,            type: money_per_year}
+  - {name: backdoor_roth_available,      type: boolean}
+  - {name: profit_share_percent,         type: share}
+  - {name: match_percent,                type: share}
+  - {name: balance_hsa,                  type: money}
+  - {name: contribution_hsa,             type: money_per_year}
+  - {name: balance_taxable,              type: money}
+  - {name: contributions_taxable,        type: money_per_year}
+  - {name: inherited_ira_balance,        type: money}
+  - {name: original_owner_birth_year,    type: year_or_null}
+  - {name: original_owner_deceased_year, type: year_or_null}
+
+range_language:
+  - {form: "{fixed: VALUE}",                      use: "single value; null only for the owner years and spouse_birth_year"}
+  - {form: "{uniform: [MIN, MAX]}",               use: "continuous value"}
+  - {form: "{uniform_int: [MIN, MAX]}",           use: "integer value, bounds included"}
+  - {form: "{choice: [A, B, ...], weights: [..]}", use: "categorical; weights optional, summing to 1"}
+  - {form: "{from: NAME, times: [MIN, MAX]}",     use: "scaled from one field or helper"}
+  - {form: "{from: NAME, plus: [MIN, MAX]}",      use: "offset from one field or helper"}
+  - {form: "{expr: \"...\"}",                     use: "computed from fields, helpers and screen functions"}
+  - {form: "{missing: true}",                     use: "P8 data-gap slot only; sampled as null"}
+
+units:
+  money: "2026 dollars, as of 2026-01; never inflate values"
+  shares: "decimals between 0 and 1"
+
+allowed_slots: [P1, P2, P3, P4, P5, P6, P7, P8]

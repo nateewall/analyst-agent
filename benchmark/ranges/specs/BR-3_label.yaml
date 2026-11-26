@@ -1,0 +1,9 @@
+plan_id_pattern: BR-3-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: ss_bridge, role: primary, expected: absent}
+opportunities: []
+interactions: []
+difficulty: 3
+traps: []
+expected_verdict: accepted

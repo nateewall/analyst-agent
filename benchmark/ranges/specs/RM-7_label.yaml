@@ -1,0 +1,21 @@
+plan_id_pattern: RM-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: rmd_pressure, role: primary, expected: present, strength: clear}
+- {id: capacity_overflow, role: primary, expected: present, strength: clear}
+opportunities:
+- scenario: rmd_pressure
+  action: convert
+  years: [claim_year, rmd_start_year]
+  size_per_year: [60000, 150000]
+  note: to the 22% top
+- scenario: capacity_overflow
+  action: switch_deferrals_to_roth
+  years: [2026, retirement_year]
+  size_per_year: [24500, 24500]
+  note: the catch-up is already Roth
+interactions:
+- {a: rmd_pressure, b: capacity_overflow, type: reinforcing}
+difficulty: 2
+traps: []
+expected_verdict: accepted

@@ -1,0 +1,14 @@
+plan_id_pattern: EA-5-{seed}
+record_version: 0.1.0
+scenarios:
+- id: early_access
+  role: primary
+  expected: present
+  strength: clear
+  note: state flip; size range changes
+opportunities:
+- {scenario: early_access, action: sepp_72t, years: [taxable_exhausted_year, age_59_5_year], size_per_year: [40000, 110000]}
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

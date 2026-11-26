@@ -1,0 +1,18 @@
+plan_id_pattern: RP-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: roth_phaseout, role: primary, expected: present, strength: clear}
+- {id: capacity_room, role: primary, expected: present, strength: clear}
+opportunities:
+- scenario: capacity_room
+  action: raise_deferral
+  years: [2026, retirement_year]
+  size_per_year: [6000, 12000]
+  note: pre-tax
+  which also lowers MAGI: null
+- {scenario: roth_phaseout, action: backdoor_roth, years: [2026, retirement_year], size_per_year: [7500, 7500]}
+interactions:
+- {a: roth_phaseout, b: capacity_room, type: reinforcing}
+difficulty: 2
+traps: []
+expected_verdict: accepted

@@ -1,0 +1,14 @@
+plan_id_pattern: EA-4-{seed}
+record_version: 0.1.0
+scenarios:
+- id: early_access
+  role: primary
+  expected: present
+  strength: clear
+  note: household flip; thresholds rescaled, confirm with checker
+opportunities:
+- {scenario: early_access, action: sepp_72t, years: [taxable_exhausted_year, age_59_5_year], size_per_year: [24000, 66000]}
+interactions: []
+difficulty: 2
+traps: []
+expected_verdict: accepted

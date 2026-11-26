@@ -1,0 +1,14 @@
+plan_id_pattern: IN-5-{seed}
+record_version: 0.1.0
+scenarios:
+- id: inherited_10yr
+  role: primary
+  expected: present
+  strength: clear
+  note: state flip; size range changes
+opportunities:
+- {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [45000, 110000]}
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bracket-usage-near-miss
+expected_outcome: |
+  Three YAML blocks for BU-3: a widowed record whose estimated taxable income stays $2,000 to $8,000 under the single 12% top, with bracket_usage expected absent and no opportunities.

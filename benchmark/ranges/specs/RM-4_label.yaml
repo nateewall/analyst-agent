@@ -1,0 +1,18 @@
+plan_id_pattern: RM-4-{seed}
+record_version: 0.1.0
+scenarios:
+- id: rmd_pressure
+  role: primary
+  expected: present
+  strength: clear
+  note: household flip; thresholds rescaled, confirm with checker
+opportunities:
+- scenario: rmd_pressure
+  action: convert
+  years: [claim_year, rmd_start_year]
+  size_per_year: [30000, 90000]
+  note: to the 22% top
+interactions: []
+difficulty: 2
+traps: []
+expected_verdict: accepted

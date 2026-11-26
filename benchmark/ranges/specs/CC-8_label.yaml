@@ -1,0 +1,9 @@
+plan_id_pattern: CC-8-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: capacity_overflow, role: primary, expected: present, strength: clear}
+opportunities: []
+interactions: []
+difficulty: 3
+traps: []
+expected_verdict: needs_data

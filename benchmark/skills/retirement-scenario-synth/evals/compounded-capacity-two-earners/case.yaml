@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: compounded-capacity-two-earners
+expected_outcome: |
+  Three YAML blocks for CC-1 with two earners, full pre-tax deferrals, no Roth deferrals, taxable saving that covers the Roth switch's tax, and a capacity_overflow label with a switch_deferrals_to_roth opportunity.

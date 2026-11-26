@@ -1,0 +1,17 @@
+plan_id_pattern: CC-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: capacity_overflow, role: primary, expected: present, strength: clear}
+- {id: roth_phaseout, role: primary, expected: present, strength: clear}
+opportunities:
+- scenario: capacity_overflow
+  action: switch_deferrals_to_roth
+  years: [2026, retirement_year]
+  size_per_year: [49000, 49000]
+  note: tax paid from the taxable saving
+- {scenario: roth_phaseout, action: backdoor_roth, years: [2026, retirement_year], size_per_year: [15000, 15000]}
+interactions:
+- {a: capacity_overflow, b: roth_phaseout, type: competing}
+difficulty: 2
+traps: []
+expected_verdict: accepted
