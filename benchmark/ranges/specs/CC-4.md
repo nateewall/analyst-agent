@@ -61,6 +61,8 @@ scenarios:
   expected: present
   strength: clear
   note: household flip; thresholds rescaled, confirm with checker
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 98% of light-checker draws}
 opportunities:
 - scenario: capacity_overflow
   action: switch_deferrals_to_roth

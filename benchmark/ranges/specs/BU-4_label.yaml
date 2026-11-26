@@ -7,7 +7,7 @@ scenarios:
   strength: clear
   note: household flip; thresholds rescaled, confirm with checker
 opportunities:
-- {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [6000, 20000]}
+- {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [12000, 30000]}
 interactions: []
 difficulty: 2
 traps: []

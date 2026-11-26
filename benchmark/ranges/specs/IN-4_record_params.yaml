@@ -16,7 +16,7 @@ fields:
   state: {choice: [TX, FL, NV, WA, TN]}
   filing_status: {fixed: single}
   target_asset_mix: {uniform_int: [3, 6]}
-  salary: {uniform: [72000.0, 132000.0]}
+  salary: {uniform: [60000.0, 102000.0]}
   salary_inflation_adjusted: {choice: [true, false], weights: [0.7, 0.3]}
   spouse_salary_share: {fixed: 0}
   ss_income: {uniform: [30000.0, 51000.0]}
@@ -34,7 +34,7 @@ fields:
   contribution_hsa: {expr: _hsa_on * hsa_limit()}
   balance_taxable: {uniform: [30000.0, 180000.0]}
   contributions_taxable: {fixed: 0}
-  inherited_ira_balance: {uniform: [240000.0, 540000.0]}
+  inherited_ira_balance: {uniform: [420000.0, 720000.0]}
   original_owner_birth_year: {expr: birth_year - _owner_gap}
   original_owner_deceased_year: {uniform_int: [2024, 2026]}
 constraints:

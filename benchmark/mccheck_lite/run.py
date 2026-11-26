@@ -91,6 +91,7 @@ def check_spec(pid: str, draws: int, verbose: bool = False) -> dict:
     verdict, unexpected, notes = judge(slot, primaries, rates, acceptance, listed)
     result = dict(
         permutation=pid,
+        listed=sorted(listed),
         slot=f"P{slot}",
         primaries=primaries,
         draws=len(recs),
@@ -167,6 +168,11 @@ def main() -> None:
     ap.add_argument("specs", nargs="*")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--draws", type=int, default=25)
+    ap.add_argument(
+        "--write-ride-alongs",
+        action="store_true",
+        help="write benchmark/ranges/ride_alongs.yaml: side claims that fired in 70%+ of draws",
+    )
     args = ap.parse_args()
     ids = (
         sorted(p.name.split("_")[0] for p in SPECS.glob("*_label.yaml")) if args.all else args.specs
@@ -185,6 +191,22 @@ def main() -> None:
             print("        top redraws:", r["top_redraws"])
             for ex in r.get("examples", []):
                 print("        e.g.", {k: v[1] for k, v in ex.items()})
+    if args.write_ride_alongs:
+        ride = {}
+        for r in results:
+            listed = set(r.get("listed", []))
+            extra = [
+                {"id": t, "rate": rate}
+                for t, rate in r["fire_rates"].items()
+                if rate >= 0.70 and t not in r["primaries"] and t not in listed
+            ]
+            if extra:
+                ride[r["permutation"]] = extra
+        path = HERE.parent / "ranges" / "ride_alongs.yaml"
+        header = "# Side claims mccheck_lite saw fire in 70%+ of each spec's draws.\n"
+        header += "# build.py adds them to the labels as secondary, to be confirmed by mccheck.\n"
+        path.write_text(header + yaml.safe_dump(ride, sort_keys=True))
+        print(f"wrote {path}")
     if args.all:
         write_report(results, args.draws)
         print(f"report: {OUT / 'report.md'}")

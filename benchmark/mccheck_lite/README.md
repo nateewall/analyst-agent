@@ -4,7 +4,8 @@ A rough first checker for the benchmark range specs. It draws records from each 
 
 ```bash
 python3 -m benchmark.mccheck_lite.run IV-1 BU-3           # a few specs, with example details
-python3 -m benchmark.mccheck_lite.run --all --draws 25    # every spec; writes results/
+python3 -m benchmark.mccheck_lite.run --all --draws 50    # every spec; writes results/
+python3 -m benchmark.mccheck_lite.run --all --draws 50 --write-ride-alongs  # also refresh ranges/ride_alongs.yaml
 python3 -m pytest benchmark/mccheck_lite/test_tax.py -q   # hand-worked tax checks
 ```
 
@@ -24,4 +25,5 @@ python3 -m pytest benchmark/mccheck_lite/test_tax.py -q   # hand-worked tax chec
 - Real dollars throughout; indexed thresholds stay constant, and unindexed ones shrink by 2.5% a year.
 - Flat state rates, approximate IRMAA surcharges above the first tier, and a sampled Single Life Table.
 - `irmaa_cross` counts only lumpy crossings, where MAGI rises $10,000 or more on the year.
+- The `capacity_room` fix fills the room with whichever deferral type, pre-tax or Roth, does better; both fixes credit or charge the year's tax change to the taxable saving.
 - Pre-retirement spending is not modeled: wages pay for taxes and living costs, and only the record's contributions are saved.

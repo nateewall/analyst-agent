@@ -59,6 +59,7 @@ scenarios:
   expected: present
   strength: clear
   note: state flip; size range changes
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 74% of light-checker draws}
 opportunities:
 - {scenario: early_access, action: sepp_72t, years: [taxable_exhausted_year, age_59_5_year], size_per_year: [40000, 110000]}
 interactions: []

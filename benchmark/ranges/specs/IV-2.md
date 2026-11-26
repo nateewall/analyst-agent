@@ -9,21 +9,21 @@ persona: newly_retired_couple
 as_of: 2026-01
 record_version: 0.1.0
 helpers:
-  _runway: {uniform: [4.5, 5.5]}
+  _runway: {uniform: [5.5, 8.0]}
   _spouse_gap: {uniform_int: [0, 4]}
 fields:
   retirement_year: {uniform_int: [2024, 2025]}
   planning_year: {expr: birth_year + 95}
-  birth_year: {uniform_int: [1964, 1966]}
+  birth_year: {fixed: 1962}
   spouse_birth_year: {expr: birth_year + _spouse_gap}
-  ss_age: {choice: [70, 69], weights: [0.8, 0.2]}
+  ss_age: {uniform: [66.0, 68.0]}
   state: {choice: [TX, FL, NV, WA, TN]}
   filing_status: {fixed: married}
   target_asset_mix: {uniform_int: [3, 6]}
   salary: {uniform: [150000, 300000]}
   salary_inflation_adjusted: {choice: [true, false], weights: [0.7, 0.3]}
   spouse_salary_share: {uniform: [0.0, 0.5]}
-  ss_income: {uniform: [55000, 100000]}
+  ss_income: {uniform: [45000, 80000]}
   expenses: {uniform: [75000, 120000]}
   health_expenses: {uniform: [10000, 24000]}
   balance_pre: {uniform: [1200000, 2200000]}

@@ -229,10 +229,13 @@ def capacity_room(c: Ctx):
     room = c.screen.base_room()
     if room < 5000 or c.rec["contributions_taxable"] < room:
         return False, f"room {room:.0f}"
-    fix = project(c.rec, Options(extra_pretax_deferral=room))
-    return _gain(
-        c.res.objective, fix.objective, 0.005
-    ), f"room {room:.0f}, fix {fix.objective - c.res.objective:+.0f}"
+    # the fix fills the room with whichever deferral type does better
+    pre = project(c.rec, Options(extra_pretax_deferral=room))
+    roth = project(c.rec, Options(extra_roth_deferral=room))
+    best = max(pre.objective, roth.objective)
+    kind = "pre-tax" if pre.objective >= roth.objective else "Roth"
+    gained = _gain(c.res.objective, best, 0.005)
+    return gained, f"room {room:.0f}, {kind} fix {best - c.res.objective:+.0f}"
 
 
 def capacity_overflow(c: Ctx):

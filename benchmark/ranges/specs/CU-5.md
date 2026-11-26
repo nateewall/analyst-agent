@@ -62,6 +62,7 @@ scenarios:
   expected: present
   strength: clear
   note: state flip; size range changes
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 82% of light-checker draws}
 opportunities:
 - scenario: catch_up_gap
   action: raise_deferral

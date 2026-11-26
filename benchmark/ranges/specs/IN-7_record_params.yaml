@@ -34,7 +34,7 @@ fields:
   contribution_hsa: {fixed: 0}
   balance_taxable: {expr: _runway * (expenses + health_expenses)}
   contributions_taxable: {fixed: 0}
-  inherited_ira_balance: {uniform: [300000, 700000]}
+  inherited_ira_balance: {uniform: [600000, 1000000]}
   original_owner_birth_year: {expr: birth_year - _owner_gap}
   original_owner_deceased_year: {uniform_int: [2024, 2026]}
 constraints:

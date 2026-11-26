@@ -60,6 +60,7 @@ scenarios:
   expected: present
   strength: clear
   note: state flip; size range changes
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 76% of light-checker draws}
 opportunities:
 - {scenario: ss_bridge, action: delay_claim, years: [claim_year, birth_year + 70], note: 'delay to 70 and bridge from taxable, then pre-tax'}
 interactions: []

@@ -24,7 +24,7 @@ fields:
   salary_inflation_adjusted: {choice: [true, false], weights: [0.7, 0.3]}
   spouse_salary_share: {uniform: [0.0, 0.5]}
   ss_income: {uniform: [40000, 70000]}
-  expenses: {uniform: [65000, 95000]}
+  expenses: {uniform: [62000, 90000]}
   health_expenses: {uniform: [12000, 20000]}
   balance_pre: {uniform: [1000000, 1700000]}
   basis_balance: {fixed: 0}
@@ -52,6 +52,8 @@ plan_id_pattern: SR-3-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: shortfall_risk, role: primary, expected: absent}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 98% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 74% of light-checker draws}
 opportunities: []
 interactions: []
 difficulty: 3

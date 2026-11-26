@@ -25,6 +25,7 @@ HEIRS_RATE = 0.24
 class Options:
     cap_pretax_at: float | None = None  # cap pre-tax draws so taxable income stays under this
     extra_pretax_deferral: float = 0.0  # move this much of taxable saving into pre-tax (2026 $)
+    extra_roth_deferral: float = 0.0  # move this much of taxable saving into Roth deferrals
     switch_to_roth: bool = False  # pre-tax deferrals go Roth; extra tax comes out of taxable saving
     claim_age: float | None = None  # override ss_age
     inherited_even: bool = False  # spread the inherited IRA evenly to the deadline
@@ -138,8 +139,13 @@ def project(rec: dict, opt: Options | None = None) -> Result:
             pre_cap = sum(v[0] for v in lims.values())
             all_cap = sum(v[1] for v in lims.values())
             c_pre = min(g("contribution_pre") + opt.extra_pretax_deferral, pre_cap)
-            c_roth = min(g("contribution_roth"), max(0.0, all_cap - c_pre))
-            c_tax = max(0.0, g("contributions_taxable") - opt.extra_pretax_deferral)
+            c_roth = min(
+                g("contribution_roth") + opt.extra_roth_deferral, max(0.0, all_cap - c_pre)
+            )
+            c_tax = max(
+                0.0,
+                g("contributions_taxable") - opt.extra_pretax_deferral - opt.extra_roth_deferral,
+            )
             if opt.switch_to_roth:
                 c_roth, c_pre = min(c_roth + c_pre, all_cap), 0.0
             employer = (g("match_percent") + g("profit_share_percent")) * sal

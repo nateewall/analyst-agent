@@ -55,6 +55,8 @@ plan_id_pattern: RP-8-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: roth_phaseout, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 84% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 90% of light-checker draws}
 opportunities: []
 interactions: []
 difficulty: 3

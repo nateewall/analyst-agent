@@ -55,7 +55,7 @@ fields:
 
 **Slots.** Key dial: the number of valley years.
 
-- **P2:** `_runway: {uniform: [4.5, 5.5]}`. Part 3 found about one plan in eight runs short of valley years at a 4- to 5-year runway.
+- **P2:** two to three valley years: `birth_year: {fixed: 1962}`, `ss_age: {uniform: [66.0, 68.0]}`, `ss_income: {uniform: [45000, 80000]}`. A shorter runway does not make the valley marginal, because modest pre-tax draws keep income low after taxable money runs out.
 - **P3:** a 1- to 2-year valley: `birth_year: {fixed: 1961}`, `ss_age: {uniform: [66.0, 67.0]}`, `ss_income: {uniform: [45000, 80000]}`, so the claim lands in 2027 or 2028.
 - **P4:** single halves the valley's room, so the 2026 constraint becomes `est_taxable_income(2026) <= 10400`. Scale spending and balances by about 0.6.
 - **P6:** not expressible. A conversion cap needs a preference field the record does not have.
@@ -143,11 +143,11 @@ fields:
   retirement_year: {uniform_int: [2018, 2023]}
   salary: {uniform: [60000, 120000]}           # last salary; retired before the look-back
   ss_age: {uniform: [66.5, 67.0]}             # already claimed
-  ss_income: {uniform: [38000, 46000]}         # survivor benefit
-  expenses: {uniform: [78000, 88000]}
+  ss_income: {uniform: [40000, 48000]}         # survivor benefit
+  expenses: {uniform: [82000, 90000]}
   health_expenses: {uniform: [7000, 9000]}
-  balance_pre: {uniform: [600000, 900000]}
-  balance_roth: {uniform: [450000, 800000]}
+  balance_pre: {uniform: [650000, 950000]}
+  balance_roth: {uniform: [500000, 850000]}
   balance_hsa: {uniform: [0, 15000]}
   balance_taxable: {expr: "_taxable_years * (expenses + health_expenses)"}
 ```
@@ -155,8 +155,8 @@ fields:
 **Constraints:**
 
 ```yaml
-- est_taxable_income(2027) - 50400 >= 6000     # over the single 12% top by $6,000 or more
-- est_taxable_income(2027) - 50400 <= 20000
+- est_taxable_income(2027) - 50400 >= 12000    # over the single 12% top by $12,000 or more
+- est_taxable_income(2027) - 50400 <= 24000
 - est_magi(2027) <= 99000                      # $10,000 under the first IRMAA tier
 - taxable_ss(2027) >= 0.85 * ss_income - 1     # past the torpedo band
 - pretax_exhausted_year() <= planning_year - 5 # later Roth-only years leave low brackets empty
@@ -169,16 +169,17 @@ The senior deduction ends after 2028, which lifts taxable income by about $6,000
 
 **Rides along:** none expected. `tax_torpedo` can appear in low-spending draws; leave it to the checker.
 
-**Opportunity:** `{scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [6000, 20000]}`.
+**Opportunity:** `{scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [12000, 30000]}`. A crossing of $12,000 or more is what makes the cap worth 0.5% of end assets; smaller crossings rarely clear the value test.
 
 **Slots.** Key dial: how far taxable income lands over the boundary.
 
 P2 and P3 work on 2029, the first year without the senior deduction, because that year sets the crossing for the rest of the plan. Both need a smaller survivor benefit: at $38,000 to $46,000 of benefits, any draw small enough to stay near the boundary falls inside the torpedo band.
 
-- **P2:** `ss_income: {uniform: [26000, 30000]}`, `expenses: {uniform: [60000, 68000]}`, `balance_pre: {uniform: [550000, 750000]}`. Replace the first two constraints with `est_taxable_income(2029) - 50400 >= 5000` and `<= 6500`, and test the torpedo band in 2029.
+- **P2:** `ss_income: {uniform: [30000, 35000]}`, `expenses: {uniform: [68000, 76000]}`, `balance_pre: {uniform: [550000, 750000]}`. Replace the first two constraints with `est_taxable_income(2029) - 50400 >= 12000` and `<= 16000`, and test the torpedo band in 2029. The light checker fires this about half the time, on the value test.
 - **P3:** `ss_income: {uniform: [24000, 28000]}`, `expenses: {uniform: [52000, 58000]}`, `balance_pre: {uniform: [500000, 700000]}`. Replace the first two constraints with `est_taxable_income(2029) - 50400 >= -8000` and `<= -2000`, test the torpedo band in 2029, and drop the `pretax_exhausted_year()` constraint, which only matters when the fix has value. Years before 2029 sit further under the boundary.
-- **P4:** married, against the $100,800 boundary. Scale `expenses` to $130,000 to $150,000, `health_expenses` to $11,000 to $14,000, `ss_income` to $62,000 to $74,000, and balances by 1.5. Use `est_magi(2027) <= 208000`.
+- **P4:** married, against the $100,800 boundary: `expenses: {uniform: [150000, 165000]}`, `health_expenses: {uniform: [12000, 15000]}`, `ss_income: {uniform: [70000, 84000]}`, `balance_pre: {uniform: [1200000, 1700000]}`, `balance_roth: {uniform: [900000, 1500000]}`. The crossing constraints become `est_taxable_income(2027) - 100800 >= 15000` and `<= 30000`, with `est_magi(2027) <= 208000`.
 - **P6:** not expressible. A Roth too small to cover the excess also fails the funding constraint, and the record has no withdrawal-order field.
+- **P7:** not expressible. Every partner either needs a large pre-tax balance (RM, IV, IN), which keeps the bracket-usage fix from paying, or is a working household. The light checker found the BU and IN composite fires one claim or the other, not both.
 - **P8:** `balance_roth: {missing: true}`.
 
 ---
@@ -236,7 +237,7 @@ fields:
 
 - **P2:** `_room: {uniform: [5000, 5800]}`.
 - **P3:** `_room: {uniform: [2000, 4000]}`.
-- **P4:** married with `spouse_salary_share: {fixed: 0.5}`, salary $170,000 to $280,000, `contribution_pre: {expr: "household_deferral_limit(2026) - 2 * _room"}` and `contributions_taxable: {expr: "2 * _room * _cover"}`. Use `magi_2026() <= 222000`.
+- **P4:** married with `spouse_salary_share: {fixed: 0.5}`, salary $170,000 to $280,000, `contribution_pre: {expr: "household_deferral_limit(2026) - 2 * _room"}` and `contributions_taxable: {expr: "2 * _room * _cover"}`. Use `magi_2026() <= 222000`, and scale spending, `ss_income` and balances by 1.6 for the couple.
 - **P6:** not expressible. The record has no plan-feature field that could cap deferrals.
 - **P8:** `contributions_taxable: {missing: true}`.
 
@@ -347,8 +348,8 @@ fields:
 
 **Slots.** Key dial: `funded_ratio()`.
 
-- **P2:** `funded_ratio()` between 0.88 and 0.95.
-- **P3:** `funded_ratio()` between 0.78 and 0.84.
+- **P2:** `funded_ratio()` between 0.85 and 0.90, with `expenses: {uniform: [64000, 90000]}` and `balance_pre: {uniform: [900000, 1500000]}`. In the light checker's Monte Carlo, success falls under 0.75 in about 45% of draws at a ratio of 0.85 to 0.90, and 90% at 0.90 to 0.95.
+- **P3:** `funded_ratio()` between 0.78 and 0.84, with `expenses: {uniform: [62000, 90000]}` and `balance_pre: {uniform: [1000000, 1700000]}`.
 - **P4:** single: scale spending, `ss_income` and balances by about 0.6.
 - **P6:** not expressible. Blocking a spending cut needs an essential and discretionary split.
 - **P8:** `expenses: {missing: true}`.
@@ -489,7 +490,7 @@ fields:
   filing_status: {fixed: married}
   birth_year: {uniform_int: [1968, 1978]}      # heir aged 48 to 58
   retirement_year: {expr: "birth_year + _ret_age"}
-  salary: {uniform: [120000, 220000]}
+  salary: {uniform: [100000, 170000]}
   spouse_salary_share: {uniform: [0.0, 0.4]}
   ss_age: {uniform: [67.0, 68.0]}
   ss_income: {uniform: [50000, 85000]}
@@ -505,7 +506,7 @@ fields:
   contribution_hsa: {expr: "_hsa_on * hsa_limit()"}
   balance_taxable: {uniform: [50000, 300000]}
   contributions_taxable: {fixed: 0}
-  inherited_ira_balance: {uniform: [400000, 900000]}
+  inherited_ira_balance: {uniform: [700000, 1200000]}
   original_owner_birth_year: {expr: "birth_year - _owner_gap"}
   original_owner_deceased_year: {uniform_int: [2024, 2026]}
 ```
@@ -523,11 +524,11 @@ fields:
 
 **Rides along:** none.
 
-**Opportunity:** `{scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [45000, 110000]}`, sized as the balance spread over the years left, with growth.
+**Opportunity:** `{scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [70000, 140000]}`, sized as the balance spread over the years left, with growth. Against the 5% lifetime-tax threshold, a working heir needs an inheritance this large relative to salary; at $400,000 to $900,000 the light checker fired only about half the time.
 
 **Slots.** Key dial: the beneficiary rule.
 
-- **P2:** `inherited_ira_balance: {uniform: [150000, 250000]}`, where lumping costs close to 5% more lifetime tax.
+- **P2:** `inherited_ira_balance: {uniform: [350000, 550000]}`, where lumping costs close to 5% more lifetime tax.
 - **P3:** an eligible beneficiary, who can stretch: `_owner_gap: {uniform_int: [6, 10]}`, and drop the `owner_rmds_begun()` constraint. A death before 2020 is another near miss.
 - **P4:** single: scale spending, `ss_income` and balances by about 0.6, and use `magi_2026() <= 130000`.
 - **P6:** not expressible.

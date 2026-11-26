@@ -56,6 +56,7 @@ plan_id_pattern: BR-3-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: ss_bridge, role: primary, expected: absent}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 78% of light-checker draws}
 opportunities: []
 interactions: []
 difficulty: 3

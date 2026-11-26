@@ -2,6 +2,8 @@ plan_id_pattern: IN-8-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: inherited_10yr, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 88% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 96% of light-checker draws}
 opportunities: []
 interactions: []
 difficulty: 3

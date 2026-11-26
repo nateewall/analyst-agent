@@ -18,7 +18,6 @@ BU-2,bracket_usage,P2,widowed_retiree,bracket_usage,present,marginal,2,6,pass
 BU-3,bracket_usage,P3,widowed_retiree,bracket_usage,absent,accepted,3,5,pass
 BU-4,bracket_usage,P4,widowed_retiree (flipped to married),bracket_usage,present,accepted,2,6,pass
 BU-5,bracket_usage,P5,widowed_retiree,bracket_usage,present,accepted,1,6,pass
-BU-7,bracket_usage,P7,widowed_retiree,bracket_usage + inherited_10yr,present,accepted,2,7,pass
 BU-8,bracket_usage,P8,widowed_retiree,bracket_usage,present,needs_data,3,6,pass
 TC-1,capacity_room,P1,early_career_saver,capacity_room,present,accepted,1,3,pass
 TC-2,capacity_room,P2,early_career_saver,capacity_room,present,marginal,2,3,pass

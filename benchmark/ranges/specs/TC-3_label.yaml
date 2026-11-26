@@ -2,6 +2,7 @@ plan_id_pattern: TC-3-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: capacity_room, role: primary, expected: absent}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 74% of light-checker draws}
 opportunities: []
 interactions: []
 difficulty: 3

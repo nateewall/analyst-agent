@@ -22,13 +22,13 @@ fields:
   salary: {uniform: [60000, 120000]}
   salary_inflation_adjusted: {choice: [true, false], weights: [0.7, 0.3]}
   spouse_salary_share: {fixed: 0}
-  ss_income: {uniform: [26000, 30000]}
-  expenses: {uniform: [60000, 68000]}
+  ss_income: {uniform: [30000, 35000]}
+  expenses: {uniform: [68000, 76000]}
   health_expenses: {uniform: [7000, 9000]}
   balance_pre: {uniform: [550000, 750000]}
   basis_balance: {fixed: 0}
   contribution_pre: {fixed: 0}
-  balance_roth: {uniform: [450000, 800000]}
+  balance_roth: {uniform: [500000, 850000]}
   contribution_roth: {fixed: 0}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
   profit_share_percent: {fixed: 0}
@@ -41,8 +41,8 @@ fields:
   original_owner_birth_year: {fixed: null}
   original_owner_deceased_year: {fixed: null}
 constraints:
-- est_taxable_income(2029) - 50400 >= 5000
-- est_taxable_income(2029) - 50400 <= 6500
+- est_taxable_income(2029) - 50400 >= 12000
+- est_taxable_income(2029) - 50400 <= 16000
 - est_magi(2027) <= 99000
 - taxable_ss(2029) >= 0.85 * ss_income - 1
 - pretax_exhausted_year() <= planning_year - 5
@@ -55,7 +55,7 @@ record_version: 0.1.0
 scenarios:
 - {id: bracket_usage, role: primary, expected: present, strength: marginal}
 opportunities:
-- {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [6000, 20000]}
+- {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [12000, 30000]}
 interactions: []
 difficulty: 2
 traps: []

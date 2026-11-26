@@ -60,6 +60,8 @@ plan_id_pattern: CC-8-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: capacity_overflow, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 80% of light-checker draws}
 opportunities: []
 interactions: []
 difficulty: 3

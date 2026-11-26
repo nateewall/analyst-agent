@@ -6,8 +6,10 @@ scenarios:
   expected: present
   strength: clear
   note: state flip; size range changes
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 76% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
 opportunities:
-- {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [45000, 110000]}
+- {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [70000, 140000]}
 interactions: []
 difficulty: 1
 traps: []

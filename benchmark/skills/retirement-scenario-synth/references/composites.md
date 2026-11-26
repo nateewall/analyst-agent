@@ -1,6 +1,6 @@
 # P7 composites
 
-Each claim has one P7 partner. Start from the requested claim's P1 dials and constraints in `references/claims.md`, then apply the block below:
+Every claim except BU has one P7 partner; BU has none that is coherent (see its section in `claims.md`). Start from the requested claim's P1 dials and constraints in `references/claims.md`, then apply the block below:
 
 - `set`: helpers and fields to add or replace.
 - `drop_constraints`: P1 constraints to remove, quoted exactly as `claims.md` writes them, without the comment.
@@ -87,7 +87,7 @@ set:
   contribution_hsa: {fixed: 0}
   match_percent: {fixed: 0}
   profit_share_percent: {fixed: 0}
-  inherited_ira_balance: {uniform: [300000, 700000]}
+  inherited_ira_balance: {uniform: [600000, 1000000]}
   _owner_gap: {uniform_int: [24, 34]}
 drop_constraints:
   - retirement_year >= ten_year_deadline()
@@ -224,9 +224,11 @@ set:
   backdoor_roth_available: {fixed: true}
 drop_constraints:
   - magi_2026() <= 222000
+  - est_magi(birth_year + 63) <= 208000
 add_constraints:
   - magi_2026() >= 233000
   - magi_2026() <= 243000
+  - abs(est_magi(birth_year + 63) - 218000) >= 10000   # this couple is over the tier at 63
 label:
   scenarios:
     - {id: capacity_overflow, role: primary, expected: present, strength: clear}
@@ -285,30 +287,4 @@ label:
     - {scenario: capacity_overflow, action: switch_deferrals_to_roth, years: [2026, retirement_year], size_per_year: [24500, 24500], note: the catch-up is already Roth}
   interactions:
     - {a: rmd_pressure, b: capacity_overflow, type: reinforcing}
-```
-
-## BU-7: tax bracket usage with an inherited IRA
-
-A widowed retiree inherits from a parent, and the inherited distributions push pre-tax income further over the boundary.
-
-```yaml
-claim: BU
-partner: IN
-set:
-  inherited_ira_balance: {uniform: [150000, 350000]}
-  _owner_gap: {uniform_int: [22, 30]}
-  original_owner_birth_year: {expr: "birth_year - _owner_gap"}
-  original_owner_deceased_year: {uniform_int: [2024, 2026]}
-drop_constraints: []
-add_constraints:
-  - owner_rmds_begun()
-label:
-  scenarios:
-    - {id: bracket_usage, role: primary, expected: present, strength: clear}
-    - {id: inherited_10yr, role: primary, expected: present, strength: clear}
-  opportunities:
-    - {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [6000, 20000]}
-    - {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [20000, 45000]}
-  interactions:
-    - {a: bracket_usage, b: inherited_10yr, type: competing}
 ```

@@ -11,9 +11,10 @@ Synthetic benchmark inputs for the mccheck Monte Carlo checker (Build Playbook P
 | `ranges/specs/` | 78 range specs, each as the skill's three YAML blocks plus separate `record_params` and `label` files |
 | `ranges/manifest.csv` | One row per spec: claim, slot, primary claims, expected verdict, difficulty |
 | `ranges/build.py` | Rebuilds every spec from the catalog and validates each one |
+| `ranges/ride_alongs.yaml` | Side claims `mccheck_lite` saw fire in 70%+ of a spec's draws; `build.py` adds them to the labels as secondary |
 | `mccheck_lite/` | A rough first checker: draws records from each spec, projects them at median returns, runs rough signature tests and writes `results/report.md` |
 
-The 78 specs cover the 11 claims in slots P1 to P5, P7 and P8, plus P6 for IRA phase-out pressure. At three draws per spec they give 234 sampled records before mccheck accepts or rejects any.
+The 77 specs cover the 11 claims in slots P1 to P5 and P8, P7 for every claim except tax bracket usage (no coherent partner), and P6 for IRA phase-out pressure. At three draws per spec they give 231 sampled records before mccheck accepts or rejects any.
 
 Rebuild after changing the catalog:
 
@@ -27,4 +28,4 @@ Check one skill output by hand:
 python3 benchmark/skills/retirement-scenario-synth/scripts/check_output.py OUTPUT.md
 ```
 
-Every spec passes the structure checks, and `mccheck_lite` has drawn and screened 25 records from each one (`mccheck_lite/results/report.md`). Whether each claim enters the benchmark set is still mccheck's call.
+Every spec passes the structure checks, and `mccheck_lite` has drawn and screened 50 records from each one (`mccheck_lite/results/report.md`). Whether each claim enters the benchmark set is still mccheck's call.

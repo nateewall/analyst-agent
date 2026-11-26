@@ -109,7 +109,7 @@ CLAIMS = {
                 "scenario": "bracket_usage",
                 "action": "cap_pretax_at_boundary",
                 "years": ["taxable_exhausted_year", "pretax_exhausted_year"],
-                "size_per_year": [6000, 20000],
+                "size_per_year": [12000, 30000],
             }
         ],
         interactions=[],
@@ -201,7 +201,7 @@ CLAIMS = {
                 "scenario": "inherited_10yr",
                 "action": "spread_distributions",
                 "years": [2026, "ten_year_deadline"],
-                "size_per_year": [45000, 110000],
+                "size_per_year": [70000, 140000],
             }
         ],
         interactions=[],
@@ -426,21 +426,27 @@ class Spec:
 def p2(s: Spec):
     c = s.code
     if c == "IV":
-        s.set(_runway={"uniform": [4.5, 5.5]})
+        s.set(
+            birth_year={"fixed": 1962},
+            ss_age={"uniform": [66.0, 68.0]},
+            ss_income={"uniform": [45000, 80000]},
+        )
     elif c == "CU":
         s.helpers.pop("_gap_share", None)
         s.set(_gap={"uniform": [5000, 5600]})
     elif c == "BU":
         s.set(
-            ss_income={"uniform": [26000, 30000]},
-            expenses={"uniform": [60000, 68000]},
+            ss_income={"uniform": [30000, 35000]},
+            expenses={"uniform": [68000, 76000]},
             balance_pre={"uniform": [550000, 750000]},
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 >= 6000", "est_taxable_income(2029) - 50400 >= 5000"
+            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2029) - 50400 >= 12000",
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 <= 20000", "est_taxable_income(2029) - 50400 <= 6500"
+            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2029) - 50400 <= 16000",
         )
         s.replace_constraint(
             "taxable_ss(2027) >= 0.85 * ss_income - 1", "taxable_ss(2029) >= 0.85 * ss_income - 1"
@@ -457,9 +463,9 @@ def p2(s: Spec):
             balance_taxable={"uniform": [200000, 500000]},
         )
     elif c == "SR":
-        s.set(expenses={"uniform": [70000, 100000]}, balance_pre={"uniform": [900000, 1600000]})
+        s.set(expenses={"uniform": [64000, 90000]}, balance_pre={"uniform": [900000, 1500000]})
         s.replace_constraint(
-            "funded_ratio() >= 1.10", "funded_ratio() >= 0.88", "funded_ratio() <= 0.95"
+            "funded_ratio() >= 1.10", "funded_ratio() >= 0.85", "funded_ratio() <= 0.90"
         )
     elif c == "RM":
         s.set(balance_pre={"uniform": [2000000, 2800000]})
@@ -471,7 +477,7 @@ def p2(s: Spec):
         s.replace_constraint("magi_2026() >= 150000", "magi_2026() >= 143000")
         s.replace_constraint("magi_2026() <= 195000", "magi_2026() <= 148000")
     elif c == "IN":
-        s.set(inherited_ira_balance={"uniform": [150000, 250000]})
+        s.set(inherited_ira_balance={"uniform": [350000, 550000]})
     elif c == "EA":
         s.helpers.pop("_taxable_years", None)
         s.set(
@@ -511,10 +517,12 @@ def p3(s: Spec):
             balance_pre={"uniform": [500000, 700000]},
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 >= 6000", "est_taxable_income(2029) - 50400 >= -8000"
+            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2029) - 50400 >= -8000",
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 <= 20000", "est_taxable_income(2029) - 50400 <= -2000"
+            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2029) - 50400 <= -2000",
         )
         s.replace_constraint(
             "taxable_ss(2027) >= 0.85 * ss_income - 1", "taxable_ss(2029) >= 0.85 * ss_income - 1"
@@ -532,7 +540,7 @@ def p3(s: Spec):
             balance_taxable={"uniform": [200000, 500000]},
         )
     elif c == "SR":
-        s.set(expenses={"uniform": [65000, 95000]}, balance_pre={"uniform": [1000000, 1700000]})
+        s.set(expenses={"uniform": [62000, 90000]}, balance_pre={"uniform": [1000000, 1700000]})
         s.replace_constraint(
             "funded_ratio() >= 1.10", "funded_ratio() >= 0.78", "funded_ratio() <= 0.84"
         )
@@ -578,19 +586,19 @@ def p4(s: Spec):
     elif c == "BU":
         s.to_married()
         s.set(
-            expenses={"uniform": [130000, 150000]},
-            health_expenses={"uniform": [11000, 14000]},
-            ss_income={"uniform": [62000, 74000]},
-        )
-        for k in ("balance_pre", "balance_roth", "balance_hsa"):
-            lo, hi = s.fields[k]["uniform"]
-            s.fields[k] = {"uniform": [round(lo * 1.5, -3), round(hi * 1.5, -3)]}
-        s.replace_constraint(
-            "est_taxable_income(2027) - 50400 >= 6000", "est_taxable_income(2027) - 100800 >= 6000"
+            expenses={"uniform": [150000, 165000]},
+            health_expenses={"uniform": [12000, 15000]},
+            ss_income={"uniform": [70000, 84000]},
+            balance_pre={"uniform": [1200000, 1700000]},
+            balance_roth={"uniform": [900000, 1500000]},
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 <= 20000",
-            "est_taxable_income(2027) - 100800 <= 20000",
+            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2027) - 100800 >= 15000",
+        )
+        s.replace_constraint(
+            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2027) - 100800 <= 30000",
         )
         s.replace_constraint("est_magi(2027) <= 99000", "est_magi(2027) <= 208000")
     elif c == "TC":
@@ -601,6 +609,7 @@ def p4(s: Spec):
             contributions_taxable={"expr": "2 * _room * _cover"},
         )
         s.replace_constraint("magi_2026() <= 133000", "magi_2026() <= 222000")
+        s.scale_money(1.6, include_salary=False)
         s.label["opportunities"][0]["size_per_year"] = [12000, 28000]
     elif c == "CC":
         s.to_single(0.6)
@@ -642,7 +651,7 @@ def p4(s: Spec):
     elif c == "IN":
         s.to_single(0.6)
         s.replace_constraint("magi_2026() <= 205000", "magi_2026() <= 130000")
-        s.label["opportunities"][0]["size_per_year"] = [27000, 66000]
+        s.label["opportunities"][0]["size_per_year"] = [42000, 84000]
     elif c == "EA":
         s.to_single(0.6)
         s.label["opportunities"][0]["size_per_year"] = [24000, 66000]
@@ -745,7 +754,7 @@ def build(code, slot, cat, comp):
 def plan():
     for code in CLAIMS:
         for slot in range(1, 9):
-            if slot == 6 and code != "RP":
+            if (slot == 6 and code != "RP") or (slot == 7 and code == "BU"):
                 continue
             yield code, slot
 
@@ -775,6 +784,29 @@ def dump(obj):
     return yaml.dump(obj, Dumper=Dumper, sort_keys=False, width=200, allow_unicode=True)
 
 
+def load_ride_alongs(path: Path) -> dict:
+    """Side claims the light checker saw fire in 70%+ of a spec's draws."""
+    if not path.exists():
+        return {}
+    return yaml.safe_load(path.read_text()) or {}
+
+
+def add_ride_alongs(label: dict, extra: list) -> None:
+    have = {s["id"] for s in label["scenarios"]}
+    for item in extra:
+        if item["id"] not in have:
+            label["scenarios"].append(
+                {
+                    "id": item["id"],
+                    "role": "secondary",
+                    "expected": "present",
+                    "note": (
+                        f"confirm with checker; fired in {item['rate']:.0%} of light-checker draws"
+                    ),
+                }
+            )
+
+
 def main():
     ap = argparse.ArgumentParser()
     here = Path(__file__).resolve().parent
@@ -784,12 +816,14 @@ def main():
     skill, out = Path(args.skill), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     cat, comp = load_catalog(skill)
+    ride = load_ride_alongs(Path(__file__).resolve().parent / "ride_alongs.yaml")
     check = skill / "scripts" / "check_output.py"
     rows, failures = [], 0
     for code, slot in plan():
         s = build(code, slot, cat, comp)
         params, label = s.finish()
         perm = params["permutation"]
+        add_ride_alongs(label, ride.get(perm, []))
         md = (
             "```yaml\n"
             + dump(s.assumptions)

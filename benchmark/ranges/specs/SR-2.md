@@ -24,9 +24,9 @@ fields:
   salary_inflation_adjusted: {choice: [true, false], weights: [0.7, 0.3]}
   spouse_salary_share: {uniform: [0.0, 0.5]}
   ss_income: {uniform: [40000, 70000]}
-  expenses: {uniform: [70000, 100000]}
+  expenses: {uniform: [64000, 90000]}
   health_expenses: {uniform: [12000, 20000]}
-  balance_pre: {uniform: [900000, 1600000]}
+  balance_pre: {uniform: [900000, 1500000]}
   basis_balance: {fixed: 0}
   contribution_pre: {fixed: 0}
   balance_roth: {uniform: [0, 100000]}
@@ -42,8 +42,8 @@ fields:
   original_owner_birth_year: {fixed: null}
   original_owner_deceased_year: {fixed: null}
 constraints:
-- funded_ratio() >= 0.88
-- funded_ratio() <= 0.95
+- funded_ratio() >= 0.85
+- funded_ratio() <= 0.90
 - valley_years() <= 2
 ```
 
@@ -52,6 +52,8 @@ plan_id_pattern: SR-2-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: shortfall_risk, role: primary, expected: present, strength: marginal}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 90% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 88% of light-checker draws}
 opportunities:
 - {scenario: shortfall_risk, action: reduce_spending, years: [2026, planning_year], size_per_year: [20000, 60000]}
 interactions: []

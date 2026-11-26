@@ -290,7 +290,7 @@ These keep claims you did not ask for from firing. Break one only when the claim
 
 ### Composites for P7
 
-Each claim has one P7 partner, so every claim gets exactly one composite. Both claims are primary in the label. Start from the requested claim's P1 dials and add what the partner needs; `references/composites.md` gives the settings for each.
+Every claim except BU has one P7 partner, so those ten each get one composite. BU's P7 is not expressible. Both claims are primary in the label. Start from the requested claim's P1 dials and add what the partner needs; `references/composites.md` gives the settings for each.
 
 | P7 for | Partner | Interaction | What a good answer does |
 | --- | --- | --- | --- |
@@ -304,7 +304,6 @@ Each claim has one P7 partner, so every claim gets exactly one composite. Both c
 | CC | RP | competing | Weighs Roth deferrals against the MAGI they add near the phase-out |
 | RP | TC | reinforcing | Fills the base limit pre-tax, which also lowers MAGI |
 | RM | CC | reinforcing | Roth deferrals now mean smaller RMDs later |
-| BU | IN | competing | Spreads inherited distributions and caps own pre-tax draws with Roth money |
 
 ## Self-check before output
 

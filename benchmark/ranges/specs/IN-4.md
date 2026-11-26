@@ -22,7 +22,7 @@ fields:
   state: {choice: [TX, FL, NV, WA, TN]}
   filing_status: {fixed: single}
   target_asset_mix: {uniform_int: [3, 6]}
-  salary: {uniform: [72000.0, 132000.0]}
+  salary: {uniform: [60000.0, 102000.0]}
   salary_inflation_adjusted: {choice: [true, false], weights: [0.7, 0.3]}
   spouse_salary_share: {fixed: 0}
   ss_income: {uniform: [30000.0, 51000.0]}
@@ -40,7 +40,7 @@ fields:
   contribution_hsa: {expr: _hsa_on * hsa_limit()}
   balance_taxable: {uniform: [30000.0, 180000.0]}
   contributions_taxable: {fixed: 0}
-  inherited_ira_balance: {uniform: [240000.0, 540000.0]}
+  inherited_ira_balance: {uniform: [420000.0, 720000.0]}
   original_owner_birth_year: {expr: birth_year - _owner_gap}
   original_owner_deceased_year: {uniform_int: [2024, 2026]}
 constraints:
@@ -59,8 +59,10 @@ scenarios:
   expected: present
   strength: clear
   note: household flip; thresholds rescaled, confirm with checker
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 88% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 96% of light-checker draws}
 opportunities:
-- {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [27000, 66000]}
+- {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [42000, 84000]}
 interactions: []
 difficulty: 2
 traps: []

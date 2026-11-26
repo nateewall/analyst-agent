@@ -58,6 +58,8 @@ scenarios:
   expected: present
   strength: clear
   note: household flip; thresholds rescaled, confirm with checker
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 84% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 82% of light-checker draws}
 opportunities:
 - {scenario: early_access, action: sepp_72t, years: [taxable_exhausted_year, age_59_5_year], size_per_year: [24000, 66000]}
 interactions: []

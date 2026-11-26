@@ -47,12 +47,12 @@ constraints:
 - contributions_taxable >= switch_tax()
 - marginal_bracket(2026) <= 0.22
 - earner_salary(p2) >= 24500
-- est_magi(birth_year + 63) <= 208000
 - abs(rmd_year_magi() - 218000) >= 10000
 - valley_years() <= 2
 - funded_ratio() <= 0.75
 - magi_2026() >= 233000
 - magi_2026() <= 243000
+- abs(est_magi(birth_year + 63) - 218000) >= 10000
 ```
 
 ```yaml
@@ -61,6 +61,8 @@ record_version: 0.1.0
 scenarios:
 - {id: capacity_overflow, role: primary, expected: present, strength: clear}
 - {id: roth_phaseout, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 80% of light-checker draws}
 opportunities:
 - scenario: capacity_overflow
   action: switch_deferrals_to_roth
