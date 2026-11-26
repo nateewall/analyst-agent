@@ -1,0 +1,14 @@
+plan_id_pattern: RP-4-{seed}
+record_version: 0.1.0
+scenarios:
+- id: roth_phaseout
+  role: primary
+  expected: present
+  strength: clear
+  note: household flip; thresholds rescaled, confirm with checker
+opportunities:
+- {scenario: roth_phaseout, action: backdoor_roth, years: [2026, retirement_year], size_per_year: [15000, 15000]}
+interactions: []
+difficulty: 2
+traps: []
+expected_verdict: accepted

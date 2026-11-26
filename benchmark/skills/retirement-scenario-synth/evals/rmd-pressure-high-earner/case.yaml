@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rmd-pressure-high-earner
+expected_outcome: |
+  Three YAML blocks for RM-1 in which the earner's catch-up sits in contribution_roth (Roth catch-up rule), contributions_taxable is 0, and a constraint puts rmd_year_magi() at $230,000 or more.

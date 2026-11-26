@@ -97,6 +97,7 @@ check. `frame`, `optimize`, `simulate` and `adjust` can also leave straight to
 | `src/analyst_agent/graph.py`, `langgraph.json` | The graph LangGraph Studio loads |
 | `tests/contract/` | Engine conformance suite: runs against whichever engines are configured |
 | `tests/live/` | Live smoke tests against the configured model; skipped unless `ANALYST_AGENT_LIVE=1` |
+| `benchmark/` | The `retirement-scenario-synth` skill and the 78 synthetic benchmark range specs it produces for the mccheck checker |
 
 ## Where each rule is enforced
 

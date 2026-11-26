@@ -1,0 +1,16 @@
+plan_id_pattern: CC-1-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: capacity_overflow, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 86% of light-checker draws}
+opportunities:
+- scenario: capacity_overflow
+  action: switch_deferrals_to_roth
+  years: [2026, retirement_year]
+  size_per_year: [49000, 49000]
+  note: tax paid from the taxable saving
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

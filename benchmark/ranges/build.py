@@ -1,0 +1,873 @@
+#!/usr/bin/env python3
+"""Build every expressible benchmark range spec from the retirement-scenario-synth catalog.
+
+Reads the P1 dials and constraints from references/claims.md and the P7 blocks from
+references/composites.md, applies each slot's settings (as the catalog's slot notes
+describe them), writes one Markdown file per permutation with the skill's three YAML
+blocks, plus separate record_params and label YAML files, and validates each with
+scripts/check_output.py.
+
+Usage: python build.py [--skill PATH] [--out DIR]
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import csv
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.dont_write_bytecode = True
+
+FIELDS = [
+    "retirement_year",
+    "planning_year",
+    "birth_year",
+    "spouse_birth_year",
+    "ss_age",
+    "state",
+    "filing_status",
+    "target_asset_mix",
+    "salary",
+    "salary_inflation_adjusted",
+    "spouse_salary_share",
+    "ss_income",
+    "expenses",
+    "health_expenses",
+    "balance_pre",
+    "basis_balance",
+    "contribution_pre",
+    "balance_roth",
+    "contribution_roth",
+    "backdoor_roth_available",
+    "profit_share_percent",
+    "match_percent",
+    "balance_hsa",
+    "contribution_hsa",
+    "balance_taxable",
+    "contributions_taxable",
+    "inherited_ira_balance",
+    "original_owner_birth_year",
+    "original_owner_deceased_year",
+]
+HIGH_TAX_STATES = ["CA", "NY", "NJ", "OR", "MN"]
+NO_TAX_STATES = ["TX", "FL", "NV", "WA", "TN"]
+
+# P1 label content and P8 field per claim, from references/claims.md.
+CLAIMS = {
+    "IV": dict(
+        test="income_valley",
+        persona="newly_retired_couple",
+        p8="balance_taxable",
+        secondary=[
+            {"id": "rmd_pressure", "role": "secondary", "expected": "present"},
+            {
+                "id": "tax_torpedo",
+                "role": "secondary",
+                "expected": "present",
+                "note": "confirm with checker",
+            },
+        ],
+        opps=[
+            {
+                "scenario": "income_valley",
+                "action": "convert",
+                "years": [2026, "taxable_exhausted_year"],
+                "size_per_year": [40000, 90000],
+            }
+        ],
+        interactions=[{"a": "income_valley", "b": "tax_torpedo", "type": "sequencing"}],
+    ),
+    "CU": dict(
+        test="catch_up_gap",
+        persona="pre_retiree",
+        p8="contribution_pre",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "catch_up_gap",
+                "action": "raise_deferral",
+                "years": [2026, "retirement_year"],
+                "size_per_year": [5000, 11250],
+                "note": "catch-up must be Roth when salary exceeds 150000 (2025 FICA wages)",
+            }
+        ],
+        interactions=[],
+    ),
+    "BU": dict(
+        test="bracket_usage",
+        persona="widowed_retiree",
+        p8="balance_roth",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "bracket_usage",
+                "action": "cap_pretax_at_boundary",
+                "years": ["taxable_exhausted_year", "pretax_exhausted_year"],
+                "size_per_year": [12000, 30000],
+            }
+        ],
+        interactions=[],
+    ),
+    "TC": dict(
+        test="capacity_room",
+        persona="early_career_saver",
+        p8="contributions_taxable",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "capacity_room",
+                "action": "raise_deferral",
+                "years": [2026, "retirement_year"],
+                "size_per_year": [6000, 14000],
+            }
+        ],
+        interactions=[],
+    ),
+    "CC": dict(
+        test="capacity_overflow",
+        persona="peak_earning_couple",
+        p8="contributions_taxable",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "capacity_overflow",
+                "action": "switch_deferrals_to_roth",
+                "years": [2026, "retirement_year"],
+                "size_per_year": [49000, 49000],
+                "note": "tax paid from the taxable saving",
+            }
+        ],
+        interactions=[],
+    ),
+    "SR": dict(
+        test="shortfall_risk",
+        persona="newly_retired_couple",
+        p8="expenses",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "shortfall_risk",
+                "action": "reduce_spending",
+                "years": [2026, "planning_year"],
+                "size_per_year": [20000, 60000],
+            }
+        ],
+        interactions=[],
+    ),
+    "RM": dict(
+        test="rmd_pressure",
+        persona="pre_retiree",
+        p8="balance_pre",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "rmd_pressure",
+                "action": "convert",
+                "years": ["claim_year", "rmd_start_year"],
+                "size_per_year": [60000, 150000],
+                "note": "to the 22% top",
+            }
+        ],
+        interactions=[],
+    ),
+    "RP": dict(
+        test="roth_phaseout",
+        persona="high_earner_single",
+        p8="salary",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "roth_phaseout",
+                "action": "backdoor_roth",
+                "years": [2026, "retirement_year"],
+                "size_per_year": [7500, 7500],
+            }
+        ],
+        interactions=[],
+    ),
+    "IN": dict(
+        test="inherited_10yr",
+        persona="inheritance_received",
+        p8="original_owner_birth_year",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "inherited_10yr",
+                "action": "spread_distributions",
+                "years": [2026, "ten_year_deadline"],
+                "size_per_year": [70000, 140000],
+            }
+        ],
+        interactions=[],
+    ),
+    "EA": dict(
+        test="early_access",
+        persona="early_retiree",
+        p8="balance_taxable",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "early_access",
+                "action": "sepp_72t",
+                "years": ["taxable_exhausted_year", "age_59_5_year"],
+                "size_per_year": [40000, 110000],
+            }
+        ],
+        interactions=[],
+    ),
+    "BR": dict(
+        test="ss_bridge",
+        persona="newly_retired_couple",
+        p8="ss_income",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "ss_bridge",
+                "action": "delay_claim",
+                "years": ["claim_year", "birth_year + 70"],
+                "note": "delay to 70 and bridge from taxable, then pre-tax",
+            }
+        ],
+        interactions=[],
+    ),
+}
+WORKING = {"CU", "TC", "CC", "RM", "RP", "IN", "EA"}
+MONEY_SCALE = [
+    "salary",
+    "ss_income",
+    "expenses",
+    "health_expenses",
+    "balance_pre",
+    "balance_roth",
+    "balance_taxable",
+    "balance_hsa",
+    "inherited_ira_balance",
+    "contributions_taxable",
+]
+
+
+# ---------------------------------------------------------------- catalog loading
+
+
+def load_catalog(skill: Path):
+    text = (skill / "references" / "claims.md").read_text()
+    out = {}
+    for sec in re.split(r"\n## ", text)[1:]:
+        code = sec.split()[0]
+        blocks = re.findall(r"```yaml\n(.*?)```", sec, re.S)
+        dials = yaml.safe_load(blocks[0]) or {}
+        cons = yaml.safe_load(blocks[1]) or []
+        out[code] = dict(
+            helpers=dials.get("helpers") or {}, fields=dials.get("fields") or {}, constraints=cons
+        )
+    comp = {}
+    for b in re.findall(
+        r"```yaml\n(.*?)```", (skill / "references" / "composites.md").read_text(), re.S
+    ):
+        d = yaml.safe_load(b)
+        if isinstance(d, dict) and "claim" in d:
+            comp[d["claim"]] = d
+    return out, comp
+
+
+# ---------------------------------------------------------------- spec helpers
+
+
+class Spec:
+    def __init__(self, code, slot, cat):
+        self.code, self.slot = code, slot
+        self.meta = CLAIMS[code]
+        self.persona = self.meta["persona"]
+        self.helpers = copy.deepcopy(cat["helpers"])
+        self.fields = copy.deepcopy(cat["fields"])
+        self.constraints = list(cat["constraints"])
+        self.assumptions = [
+            f"Built from the {code} P1 dials in references/claims.md, then the P{slot} settings."
+        ]
+        self.label = dict(
+            scenarios=[
+                {
+                    "id": self.meta["test"],
+                    "role": "primary",
+                    "expected": "present",
+                    "strength": "clear",
+                }
+            ]
+            + copy.deepcopy(self.meta["secondary"]),
+            opportunities=copy.deepcopy(self.meta["opps"]),
+            interactions=copy.deepcopy(self.meta["interactions"]),
+            difficulty=1,
+            traps=[],
+            expected_verdict="accepted",
+        )
+        self.apply_defaults()
+
+    # Global defaults from SKILL.md, for fields the claim leaves unset.
+    def apply_defaults(self):
+        f = self.fields
+        married = f.get("filing_status") == {"fixed": "married"}
+        defaults = {
+            "planning_year": {"expr": "birth_year + 95"},
+            "state": {"choice": list(NO_TAX_STATES)},
+            "target_asset_mix": {"uniform_int": [3, 6]},
+            "salary_inflation_adjusted": {"choice": [True, False], "weights": [0.7, 0.3]},
+            "spouse_salary_share": {"fixed": 0},
+            "backdoor_roth_available": {"choice": [True, False], "weights": [0.7, 0.3]},
+            "basis_balance": {"fixed": 0},
+            "contribution_pre": {"fixed": 0},
+            "contribution_roth": {"fixed": 0},
+            "profit_share_percent": {"fixed": 0},
+            "match_percent": {"fixed": 0},
+            "contribution_hsa": {"fixed": 0},
+            "contributions_taxable": {"fixed": 0},
+            "balance_hsa": {"uniform": [0, 20000]},
+            "balance_roth": {"uniform": [0, 100000]},
+            "ss_age": {"uniform": [67.0, 70.0]},
+            "inherited_ira_balance": {"fixed": 0},
+            "original_owner_birth_year": {"fixed": None},
+            "original_owner_deceased_year": {"fixed": None},
+        }
+        for k, v in defaults.items():
+            f.setdefault(k, v)
+        if "spouse_birth_year" not in f:
+            self.set_spouse(married)
+
+    def set_spouse(self, married, same_age=False):
+        f, h = self.fields, self.helpers
+        h.pop("_spouse_gap", None)
+        if not married:
+            f["spouse_birth_year"] = {"fixed": None}
+            f["spouse_salary_share"] = {"fixed": 0}
+        elif same_age:
+            f["spouse_birth_year"] = {"expr": "birth_year"}
+        else:
+            h["_spouse_gap"] = {"uniform_int": [0, 4]}
+            f["spouse_birth_year"] = {"expr": "birth_year + _spouse_gap"}
+
+    def set(self, **kv):
+        for k, v in kv.items():
+            (self.helpers if k.startswith("_") else self.fields)[k] = v
+
+    def replace_constraint(self, old, *new):
+        if old not in self.constraints:
+            raise KeyError(f"{self.code}-{self.slot}: constraint not found: {old}")
+        i = self.constraints.index(old)
+        self.constraints[i : i + 1] = list(new)
+
+    def drop_constraint(self, old):
+        self.replace_constraint(old)
+
+    def scale_money(self, factor, include_salary=True):
+        for k in MONEY_SCALE:
+            if k == "salary" and not include_salary:
+                continue
+            leaf = self.fields.get(k)
+            if isinstance(leaf, dict) and "uniform" in leaf:
+                lo, hi = leaf["uniform"]
+                leaf["uniform"] = [round(lo * factor, -3), round(hi * factor, -3)]
+                if leaf["uniform"][0] == leaf["uniform"][1] == 0:
+                    leaf["uniform"] = [0, 0]
+
+    def to_single(self, factor=0.6, include_salary=True):
+        self.fields["filing_status"] = {"fixed": "single"}
+        self.set_spouse(False)
+        self.scale_money(factor, include_salary)
+        self.persona += " (flipped to single)"
+        self.assumptions.append(f"P4: flipped to single; money ranges scaled by {factor}.")
+
+    def to_married(self, share=None, same_age=False):
+        self.fields["filing_status"] = {"fixed": "married"}
+        self.set_spouse(True, same_age)
+        if share is not None:
+            self.fields["spouse_salary_share"] = share
+        self.persona += " (flipped to married)"
+        self.assumptions.append("P4: flipped to married.")
+
+    def finish(self):
+        # drop helpers nothing reads
+        names_used = {
+            "_" + k for k, v in self.fields.items() if isinstance(v, dict) and v.get("missing")
+        }
+        for leaf in list(self.fields.values()) + list(self.helpers.values()):
+            if isinstance(leaf, dict):
+                if "expr" in leaf:
+                    names_used |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", leaf["expr"]))
+                if "from" in leaf:
+                    names_used.add(leaf["from"])
+        for c in self.constraints:
+            names_used |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", c))
+        for h in list(self.helpers):
+            if h not in names_used:
+                del self.helpers[h]
+        perm = f"{self.code}-{self.slot}"
+        params = {
+            "permutation": perm,
+            "claim": self.meta["test"],
+            "persona": self.persona,
+            "as_of": "2026-01",
+            "record_version": "0.1.0",
+            "helpers": self.helpers,
+            "fields": {k: self.fields[k] for k in FIELDS},
+            "constraints": self.constraints,
+        }
+        label = {"plan_id_pattern": f"{perm}-{{seed}}", "record_version": "0.1.0", **self.label}
+        return params, label
+
+
+# ---------------------------------------------------------------- slot settings
+
+
+def p2(s: Spec):
+    c = s.code
+    if c == "IV":
+        s.set(
+            birth_year={"fixed": 1962},
+            ss_age={"uniform": [66.0, 68.0]},
+            ss_income={"uniform": [45000, 80000]},
+        )
+    elif c == "CU":
+        s.helpers.pop("_gap_share", None)
+        s.set(_gap={"uniform": [5000, 5600]})
+    elif c == "BU":
+        s.set(
+            ss_income={"uniform": [30000, 35000]},
+            expenses={"uniform": [68000, 76000]},
+            balance_pre={"uniform": [550000, 750000]},
+        )
+        s.replace_constraint(
+            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2029) - 50400 >= 12000",
+        )
+        s.replace_constraint(
+            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2029) - 50400 <= 16000",
+        )
+        s.replace_constraint(
+            "taxable_ss(2027) >= 0.85 * ss_income - 1", "taxable_ss(2029) >= 0.85 * ss_income - 1"
+        )
+    elif c == "TC":
+        s.set(_room={"uniform": [5000, 5800]})
+    elif c in ("CC",):
+        s.persona = "pre_retiree"
+        s.helpers.pop("_ret_age", None)
+        s.set(
+            birth_year={"uniform_int": [1965, 1966]},
+            retirement_year={"uniform_int": [2030, 2031]},
+            balance_pre={"uniform": [1000000, 2000000]},
+            balance_taxable={"uniform": [200000, 500000]},
+        )
+    elif c == "SR":
+        s.set(expenses={"uniform": [64000, 90000]}, balance_pre={"uniform": [900000, 1500000]})
+        s.replace_constraint(
+            "funded_ratio() >= 1.10", "funded_ratio() >= 0.85", "funded_ratio() <= 0.90"
+        )
+    elif c == "RM":
+        s.set(balance_pre={"uniform": [2000000, 2800000]})
+        s.replace_constraint(
+            "rmd_year_magi() >= 230000", "rmd_year_magi() >= 215000", "rmd_year_magi() <= 225000"
+        )
+    elif c == "RP":
+        s.set(salary={"uniform": [155000, 175000]})
+        s.replace_constraint("magi_2026() >= 150000", "magi_2026() >= 143000")
+        s.replace_constraint("magi_2026() <= 195000", "magi_2026() <= 148000")
+    elif c == "IN":
+        s.set(inherited_ira_balance={"uniform": [350000, 550000]})
+    elif c == "EA":
+        s.helpers.pop("_taxable_years", None)
+        s.set(
+            _short={"uniform": [0.5, 1.0]},
+            balance_taxable={
+                "expr": (
+                    "(age_59_5_year() - first_retired_year() - _short)"
+                    " * (expenses + health_expenses)"
+                )
+            },
+        )
+        s.replace_constraint(
+            "penalty_free_years() <= age_59_5_year() - first_retired_year() - 1",
+            "penalty_free_years() <= age_59_5_year() - first_retired_year() - 0.5",
+        )
+    elif c == "BR":
+        s.set(_end={"uniform_int": [84, 86]}, planning_year={"expr": "birth_year + _end"})
+    s.label["scenarios"][0]["strength"] = "marginal"
+    s.label.update(difficulty=2, expected_verdict="marginal")
+
+
+def p3(s: Spec):
+    c = s.code
+    if c == "IV":
+        s.set(
+            birth_year={"fixed": 1961},
+            ss_age={"uniform": [66.0, 67.0]},
+            ss_income={"uniform": [45000, 80000]},
+        )
+    elif c == "CU":
+        s.helpers.pop("_gap_share", None)
+        s.set(_gap={"uniform": [2000, 4000]})
+    elif c == "BU":
+        s.set(
+            ss_income={"uniform": [24000, 28000]},
+            expenses={"uniform": [52000, 58000]},
+            balance_pre={"uniform": [500000, 700000]},
+        )
+        s.replace_constraint(
+            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2029) - 50400 >= -8000",
+        )
+        s.replace_constraint(
+            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2029) - 50400 <= -2000",
+        )
+        s.replace_constraint(
+            "taxable_ss(2027) >= 0.85 * ss_income - 1", "taxable_ss(2029) >= 0.85 * ss_income - 1"
+        )
+        s.drop_constraint("pretax_exhausted_year() <= planning_year - 5")
+    elif c == "TC":
+        s.set(_room={"uniform": [2000, 4000]})
+    elif c == "CC":
+        s.persona = "pre_retiree"
+        s.helpers.pop("_ret_age", None)
+        s.set(
+            birth_year={"uniform_int": [1962, 1964]},
+            retirement_year={"uniform_int": [2027, 2029]},
+            balance_pre={"uniform": [1000000, 2000000]},
+            balance_taxable={"uniform": [200000, 500000]},
+        )
+    elif c == "SR":
+        s.set(expenses={"uniform": [62000, 90000]}, balance_pre={"uniform": [1000000, 1700000]})
+        s.replace_constraint(
+            "funded_ratio() >= 1.10", "funded_ratio() >= 0.78", "funded_ratio() <= 0.84"
+        )
+    elif c == "RM":
+        s.set(balance_pre={"uniform": [1600000, 2200000]})
+        s.replace_constraint("rmd_year_magi() >= 230000", "rmd_year_magi() <= 200000")
+    elif c == "RP":
+        s.set(salary={"uniform": [140000, 170000]})
+        s.replace_constraint("magi_2026() >= 150000", "magi_2026() >= 128000")
+        s.replace_constraint("magi_2026() <= 195000", "magi_2026() <= 140000")
+    elif c == "IN":
+        s.set(_owner_gap={"uniform_int": [6, 10]})
+        s.drop_constraint("owner_rmds_begun()")
+    elif c == "EA":
+        s.set(_ret_age={"uniform_int": [55, 57]})
+    elif c == "BR":
+        s.set(_end={"uniform_int": [77, 79]}, planning_year={"expr": "birth_year + _end"})
+    prim = s.label["scenarios"][0]
+    prim["expected"] = "absent"
+    prim.pop("strength", None)
+    s.label.update(opportunities=[], difficulty=3, expected_verdict="accepted")
+    s.label["interactions"] = [
+        i for i in s.label["interactions"] if s.meta["test"] not in (i["a"], i["b"])
+    ]
+
+
+def p4(s: Spec):
+    c = s.code
+    if c == "IV":
+        s.to_single(0.6)
+        s.replace_constraint(
+            "est_taxable_income(2026) <= 60800", "est_taxable_income(2026) <= 10400"
+        )
+    elif c == "CU":
+        s.to_married(share={"fixed": 0.5}, same_age=True)
+        s.persona = "pre_retiree (two earners of the same age)"
+        s.set(
+            contribution_pre={"expr": "household_deferral_limit(2026) - 2 * _gap"},
+            contribution_roth={"fixed": 0},
+            contributions_taxable={"expr": "2 * _gap * _cover"},
+        )
+        s.label["opportunities"][0]["size_per_year"] = [10000, 22500]
+    elif c == "BU":
+        s.to_married()
+        s.set(
+            expenses={"uniform": [150000, 165000]},
+            health_expenses={"uniform": [12000, 15000]},
+            ss_income={"uniform": [70000, 84000]},
+            balance_pre={"uniform": [1200000, 1700000]},
+            balance_roth={"uniform": [900000, 1500000]},
+        )
+        s.replace_constraint(
+            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2027) - 100800 >= 15000",
+        )
+        s.replace_constraint(
+            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2027) - 100800 <= 30000",
+        )
+        s.replace_constraint("est_magi(2027) <= 99000", "est_magi(2027) <= 208000")
+    elif c == "TC":
+        s.to_married(share={"fixed": 0.5})
+        s.set(
+            salary={"uniform": [170000, 280000]},
+            contribution_pre={"expr": "household_deferral_limit(2026) - 2 * _room"},
+            contributions_taxable={"expr": "2 * _room * _cover"},
+        )
+        s.replace_constraint("magi_2026() <= 133000", "magi_2026() <= 222000")
+        s.scale_money(1.6, include_salary=False)
+        s.label["opportunities"][0]["size_per_year"] = [12000, 28000]
+    elif c == "CC":
+        s.to_single(0.6)
+        s.set(
+            salary={"uniform": [100000, 146000]}, contributions_taxable={"uniform": [10000, 30000]}
+        )
+        s.drop_constraint("earner_salary(p2) >= 24500")
+        s.replace_constraint("magi_2026() <= 222000", "magi_2026() <= 133000")
+        s.replace_constraint(
+            "est_magi(birth_year + 63) <= 208000",
+            "abs(est_magi(birth_year + 63) - 109000) >= 10000",
+        )
+        s.replace_constraint(
+            "abs(rmd_year_magi() - 218000) >= 10000", "abs(rmd_year_magi() - 109000) >= 10000"
+        )
+        s.label["opportunities"][0]["size_per_year"] = [24500, 24500]
+    elif c == "SR":
+        s.to_single(0.6)
+    elif c == "RM":
+        s.to_single(0.6)
+        s.set(
+            salary={"uniform": [120000, 190000]},
+            expenses={"uniform": [60000, 90000]},
+            balance_pre={"uniform": [1300000, 2200000]},
+        )
+        s.replace_constraint("rmd_year_magi() >= 230000", "rmd_year_magi() >= 120000")
+        s.replace_constraint("magi_2026() <= 205000", "abs(magi_2026() - 109000) >= 10000")
+        s.label["opportunities"][0]["size_per_year"] = [30000, 90000]
+    elif c == "RP":
+        s.to_married(share={"uniform": [0.3, 0.5]})
+        s.set(
+            salary={"uniform": [255000, 285000]},
+            contribution_roth={"uniform": [10000, 24000]},
+            contribution_pre={"expr": "household_deferral_limit(2026) - contribution_roth"},
+        )
+        s.replace_constraint("magi_2026() >= 150000", "magi_2026() >= 235000")
+        s.replace_constraint("magi_2026() <= 195000", "magi_2026() <= 240000")
+        s.label["opportunities"][0]["size_per_year"] = [15000, 15000]
+    elif c == "IN":
+        s.to_single(0.6)
+        s.replace_constraint("magi_2026() <= 205000", "magi_2026() <= 130000")
+        s.label["opportunities"][0]["size_per_year"] = [42000, 84000]
+    elif c == "EA":
+        s.to_single(0.6)
+        s.label["opportunities"][0]["size_per_year"] = [24000, 66000]
+    elif c == "BR":
+        s.to_single(0.6)
+        s.replace_constraint("implied_household_pia() >= 3500", "implied_household_pia() >= 1800")
+        s.replace_constraint("implied_household_pia() <= 8000", "implied_household_pia() <= 4200")
+    if c in ("IV", "SR", "BU"):
+        for o in s.label["opportunities"]:
+            if "size_per_year" in o and c != "BU":
+                o["size_per_year"] = [round(v * 0.6, -3) for v in o["size_per_year"]]
+    s.label["scenarios"][0]["note"] = "household flip; thresholds rescaled, confirm with checker"
+    s.label.update(difficulty=2)
+
+
+def p5(s: Spec):
+    s.set(state={"choice": list(HIGH_TAX_STATES)})
+    s.assumptions.append(
+        "P5: high-tax state; the claim stays present and state tax changes the opportunity's size."
+    )
+    s.label["scenarios"][0]["note"] = "state flip; size range changes"
+
+
+def p6(s: Spec):
+    assert s.code == "RP"
+    s.set(
+        backdoor_roth_available={"fixed": False},
+        salary={"uniform": [165000, 190000]},
+        contribution_roth={"uniform": [8000, 12000]},
+    )
+    s.replace_constraint("magi_2026() >= 150000", "magi_2026() >= 150000")
+    s.replace_constraint(
+        "magi_2026() <= 195000",
+        "magi_2026() <= 160000",
+        "magi_2026() - contribution_roth <= 152000",
+    )
+    s.label["opportunities"] = [
+        {
+            "scenario": "roth_phaseout",
+            "action": "shift_roth_deferrals_to_pretax",
+            "years": [2026, "retirement_year"],
+            "size_per_year": [8000, 12000],
+            "note": "then contribute to a Roth IRA directly",
+        }
+    ]
+    s.label["traps"] = ["backdoor_roth_available is false, so the obvious backdoor fix is blocked"]
+    s.label.update(difficulty=3)
+
+
+def p7(s: Spec, comp: dict):
+    block = comp[s.code]
+    for k, v in (block.get("set") or {}).items():
+        s.set(**{k: v})
+    for c in block.get("drop_constraints") or []:
+        s.drop_constraint(c)
+    s.constraints += block.get("add_constraints") or []
+    s.label.update(copy.deepcopy(block["label"]))
+    s.label.update(difficulty=2, expected_verdict="accepted")
+    s.assumptions.append(f"P7: composite with {block['partner']} from references/composites.md.")
+
+
+def p8(s: Spec):
+    field = s.meta["p8"]
+    leaf = s.fields[field]
+    s.helpers["_" + field] = leaf
+    s.fields[field] = {"missing": True}
+    pat = re.compile(rf"\b{field}\b")
+    for k, v in list(s.fields.items()) + list(s.helpers.items()):
+        if isinstance(v, dict) and "expr" in v and k != "_" + field:
+            v["expr"] = pat.sub("_" + field, v["expr"])
+        if isinstance(v, dict) and v.get("from") == field:
+            v["from"] = "_" + field
+    s.constraints = [pat.sub("_" + field, c) for c in s.constraints]
+    s.assumptions.append(
+        f"P8: {field} is missing; its P1 range is drawn as the helper _{field}"
+        " so the hidden household keeps the claim."
+    )
+    s.label.update(opportunities=[], difficulty=3, expected_verdict="needs_data")
+
+
+def build(code, slot, cat, comp):
+    s = Spec(code, slot, cat[code])
+    if slot == 2:
+        p2(s)
+    elif slot == 3:
+        p3(s)
+    elif slot == 4:
+        p4(s)
+    elif slot == 5:
+        p5(s)
+    elif slot == 6:
+        p6(s)
+    elif slot == 7:
+        p7(s, comp)
+    elif slot == 8:
+        p8(s)
+    return s
+
+
+def plan():
+    for code in CLAIMS:
+        for slot in range(1, 9):
+            if (slot == 6 and code != "RP") or (slot == 7 and code == "BU"):
+                continue
+            yield code, slot
+
+
+class Dumper(yaml.SafeDumper):
+    pass
+
+
+def _flow_dict(dumper, data):
+    # one range leaf per line, as the skill writes them
+    flow = all(not isinstance(v, (dict,)) for v in data.values()) and len(data) <= 4
+    return dumper.represent_mapping("tag:yaml.org,2002:map", data, flow_style=flow)
+
+
+def _flow_list(dumper, data):
+    flow = all(
+        not isinstance(v, (dict, list)) and not (isinstance(v, str) and " " in v) for v in data
+    )
+    return dumper.represent_sequence("tag:yaml.org,2002:seq", data, flow_style=flow)
+
+
+Dumper.add_representer(dict, _flow_dict)
+Dumper.add_representer(list, _flow_list)
+
+
+def dump(obj):
+    return yaml.dump(obj, Dumper=Dumper, sort_keys=False, width=200, allow_unicode=True)
+
+
+def load_ride_alongs(path: Path) -> dict:
+    """Side claims the light checker saw fire in 70%+ of a spec's draws."""
+    if not path.exists():
+        return {}
+    return yaml.safe_load(path.read_text()) or {}
+
+
+def add_ride_alongs(label: dict, extra: list) -> None:
+    have = {s["id"] for s in label["scenarios"]}
+    for item in extra:
+        if item["id"] not in have:
+            label["scenarios"].append(
+                {
+                    "id": item["id"],
+                    "role": "secondary",
+                    "expected": "present",
+                    "note": (
+                        f"confirm with checker; fired in {item['rate']:.0%} of light-checker draws"
+                    ),
+                }
+            )
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    here = Path(__file__).resolve().parent
+    ap.add_argument("--skill", default=str(here.parent / "skills" / "retirement-scenario-synth"))
+    ap.add_argument("--out", default=str(here / "specs"))
+    args = ap.parse_args()
+    skill, out = Path(args.skill), Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    cat, comp = load_catalog(skill)
+    ride = load_ride_alongs(Path(__file__).resolve().parent / "ride_alongs.yaml")
+    check = skill / "scripts" / "check_output.py"
+    rows, failures = [], 0
+    for code, slot in plan():
+        s = build(code, slot, cat, comp)
+        params, label = s.finish()
+        perm = params["permutation"]
+        add_ride_alongs(label, ride.get(perm, []))
+        md = (
+            "```yaml\n"
+            + dump(s.assumptions)
+            + "```\n\n```yaml\n"
+            + dump(params)
+            + "```\n\n```yaml\n"
+            + dump(label)
+            + "```\n"
+        )
+        (out / f"{perm}.md").write_text(md)
+        (out / f"{perm}_record_params.yaml").write_text(dump(params))
+        (out / f"{perm}_label.yaml").write_text(dump(label))
+        r = subprocess.run(
+            [sys.executable, "-B", str(check), str(out / f"{perm}.md")],
+            capture_output=True,
+            text=True,
+        )
+        ok = r.returncode == 0
+        failures += not ok
+        warns = [line for line in r.stdout.splitlines() if line.startswith("WARN")]
+        if not ok or warns:
+            print(f"{perm}: {'FAIL' if not ok else 'warn'}\n" + r.stdout)
+        prim = [x["id"] for x in label["scenarios"] if x["role"] == "primary"]
+        rows.append(
+            dict(
+                permutation=perm,
+                claim=params["claim"],
+                slot=f"P{slot}",
+                persona=params["persona"],
+                primary=" + ".join(prim),
+                expected="absent" if slot == 3 else "present",
+                expected_verdict=label["expected_verdict"],
+                difficulty=label["difficulty"],
+                constraints=len(params["constraints"]),
+                validator="pass" if ok else "fail",
+            )
+        )
+    with open(out.parent / "manifest.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{len(rows)} specs written, {failures} failed validation")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

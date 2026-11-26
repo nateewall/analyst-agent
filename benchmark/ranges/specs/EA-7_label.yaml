@@ -1,0 +1,14 @@
+plan_id_pattern: EA-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: early_access, role: primary, expected: present, strength: clear}
+- {id: income_valley, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: secondary, expected: present}
+opportunities:
+- {scenario: early_access, action: sepp_72t, years: [taxable_exhausted_year, age_59_5_year], size_per_year: [40000, 110000]}
+- {scenario: income_valley, action: convert, years: [retirement_year + 1, taxable_exhausted_year], size_per_year: [30000, 80000]}
+interactions:
+- {a: early_access, b: income_valley, type: competing}
+difficulty: 2
+traps: []
+expected_verdict: accepted

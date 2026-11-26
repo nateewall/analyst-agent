@@ -1,0 +1,13 @@
+plan_id_pattern: SR-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: shortfall_risk, role: primary, expected: present, strength: clear}
+- {id: ss_bridge, role: primary, expected: present, strength: clear}
+opportunities:
+- {scenario: shortfall_risk, action: reduce_spending, years: [2026, planning_year], size_per_year: [15000, 50000]}
+- {scenario: ss_bridge, action: delay_claim, years: [claim_year, birth_year + 70], note: delay to 70}
+interactions:
+- {a: shortfall_risk, b: ss_bridge, type: reinforcing}
+difficulty: 2
+traps: []
+expected_verdict: accepted
