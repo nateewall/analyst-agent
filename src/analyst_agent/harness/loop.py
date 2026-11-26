@@ -291,7 +291,7 @@ class Harness:
             else "explain_engine_result"
         )
         packet = self._as(gate, reporter, "build_report", {"version_ids": version_ids})
-        # The analyst agent words the explanation, with the Part 7 persona.
+        # The analyst agent words the explanation, with the agent persona (see docs/agent-spec).
         text = self.deps.policy.word_claims(packet, request.render)
         self._log(
             state,

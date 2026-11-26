@@ -23,6 +23,7 @@ from .contracts import (
 from .harness import Deps, build_graph
 from .manifest import build_manifest
 from .skills import INPUT_MODELS, validate_skills
+from .tracing import run_config
 from .workspace import UnknownId
 
 
@@ -146,7 +147,9 @@ class Gateway:
             render=request.render,
             inputs=request.inputs,
         )
-        state = self.graph.invoke({"request": envelope})
+        # LangSmith, when enabled: the run is named after the skill and carries the
+        # request ID and the version manifest.
+        state = self.graph.invoke({"request": envelope}, config=run_config(envelope))
         # Each pass counts against the caller's budget; a read-only request counts once.
         passes = max(1, state.get("passes", 0))
         self._spent[token.subject] = self._spent.get(token.subject, 0) + passes

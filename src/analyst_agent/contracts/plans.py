@@ -31,7 +31,10 @@ ReasonCode = Literal[
 
 
 class PlanModel(Frozen):
-    """The engine inputs for one plan version. Stands in for the Part 3 plan schema."""
+    """The engine inputs for one plan version.
+
+    Stands in for the full plan schema, a JSON document in 14 parts.
+    """
 
     retirement_age: float
     take_home_pay: float

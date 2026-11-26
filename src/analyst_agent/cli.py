@@ -1,17 +1,37 @@
 """A small command line for trying the scaffold: `analyst-agent demo`."""
 
 import argparse
+import dataclasses
 import json
 import sys
 
-from .agent import LLMPolicy, ScriptedPolicy
-from .fixtures import EXPERIENCE_AGENT, WORKSPACE_ID, job_loss_at_58
+from . import tracing
+from .bootstrap import build_demo_deps
+from .config import Settings
+from .fixtures import EXPERIENCE_AGENT, WORKSPACE_ID
 from .gateway import Gateway, SkillRequest
 from .skills import load_skills
 
 
+def _settings(args: argparse.Namespace) -> Settings:
+    settings = Settings.from_env()
+    if getattr(args, "live", False):
+        settings = dataclasses.replace(settings, policy="llm")
+    return settings
+
+
 def _demo(args: argparse.Namespace) -> int:
-    deps = job_loss_at_58(policy=LLMPolicy() if args.live else ScriptedPolicy())
+    try:
+        return _run_demo(args)
+    finally:
+        tracing.flush()
+
+
+def _run_demo(args: argparse.Namespace) -> int:
+    # The demo prints its own log, so it always keeps one in memory.
+    from .logs import MemoryLog
+
+    deps = build_demo_deps(_settings(args), log=MemoryLog())
     gateway = Gateway(deps)
     inputs = json.loads(args.inputs)
     response = gateway.handle(
@@ -51,7 +71,7 @@ def _envelope(args: argparse.Namespace) -> int:
 
     envelope = RequestEnvelope(
         request_id="req-studio",
-        manifest=Gateway(job_loss_at_58()).manifest,
+        manifest=Gateway(build_demo_deps(_settings(args))).manifest,
         caller=Caller(
             caller_type=EXPERIENCE_AGENT.caller_type,
             tier=EXPERIENCE_AGENT.tier,
@@ -76,6 +96,63 @@ def _skills(_: argparse.Namespace) -> int:
     return 0
 
 
+def _doctor(args: argparse.Namespace) -> int:
+    """Show what each plug-in point resolves to, and build each component once."""
+    import os
+
+    settings = _settings(args)
+    print("settings (no secrets are read or shown)")
+    for item in dataclasses.fields(settings):
+        if item.name != "extra":
+            print(f"  {item.name:22} {getattr(settings, item.name)}")
+    print("keys present in the environment")
+    for name in (
+        "ANTHROPIC_API_KEY",
+        "ANALYST_AGENT_LLM_GATEWAY_API_KEY",
+        "LANGSMITH_API_KEY",
+        "LANGSMITH_ENDPOINT",
+    ):
+        print(f"  {name:34} {'set' if os.environ.get(name) else 'not set'}")
+    print(f"  tracing enabled                    {tracing.tracing_enabled()}")
+    try:
+        deps = build_demo_deps(settings)
+        manifest = Gateway(deps).manifest
+    except Exception as error:  # report, do not hide, a plug-in that fails to load
+        print(f"\nFAILED to build the harness: {type(error).__name__}: {error}")
+        return 1
+    print("manifest")
+    for key, value in manifest.model_dump().items():
+        if not isinstance(value, dict):
+            print(f"  {key:22} {value}")
+    print("\nok: every component built. Run `analyst-agent demo` to send one request.")
+    return 0
+
+
+def _contracts(args: argparse.Namespace) -> int:
+    """Print the draft wire contracts as JSON schema, to hand to the owning teams."""
+    from .contracts import OptimizeResult, SimulateResult
+    from .engines import ENGINE_CONTRACT_VERSION, OptimizeRequest, SimulateRequest
+    from .llm_gateway import GATEWAY_CONTRACT_VERSION, GatewayRequest, GatewayResponse
+
+    schemas = {
+        "engines": {
+            "contract_version": ENGINE_CONTRACT_VERSION,
+            "optimize_request": OptimizeRequest.model_json_schema(),
+            "optimize_response": OptimizeResult.model_json_schema(),
+            "simulate_request": SimulateRequest.model_json_schema(),
+            "simulate_response": SimulateResult.model_json_schema(),
+        },
+        "llm_gateway": {
+            "contract_version": GATEWAY_CONTRACT_VERSION,
+            "request": GatewayRequest.model_json_schema(),
+            "response": GatewayResponse.model_json_schema(),
+        },
+    }
+    chosen = schemas if args.which == "all" else {args.which: schemas[args.which]}
+    print(json.dumps(chosen, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="analyst-agent", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -84,7 +161,9 @@ def main(argv: list[str] | None = None) -> int:
     demo.add_argument("--skill", default="least_sacrifice_change")
     demo.add_argument("--inputs", default="{}", help="typed skill inputs as JSON")
     demo.add_argument(
-        "--live", action="store_true", help="use the chat model (needs ANTHROPIC_API_KEY)"
+        "--live",
+        action="store_true",
+        help="use the chat model (same as ANALYST_AGENT_POLICY=llm)",
     )
     demo.add_argument("--json", action="store_true", help="print the response envelope")
     demo.add_argument("--log", action="store_true", help="print the log records")
@@ -99,6 +178,20 @@ def main(argv: list[str] | None = None) -> int:
 
     skills = commands.add_parser("skills", help="list the skills and the tools each one sees")
     skills.set_defaults(run=_skills)
+
+    doctor = commands.add_parser(
+        "doctor", help="show the configured model, engines, log and tracing, and build them"
+    )
+    doctor.add_argument("--live", action="store_true", help="check the model-backed policy")
+    doctor.set_defaults(run=_doctor)
+
+    contracts = commands.add_parser(
+        "contracts", help="print the engine and LLM gateway wire contracts as JSON schema"
+    )
+    contracts.add_argument(
+        "which", nargs="?", default="all", choices=["all", "engines", "llm_gateway"]
+    )
+    contracts.set_defaults(run=_contracts)
 
     args = parser.parse_args(argv)
     return args.run(args)
