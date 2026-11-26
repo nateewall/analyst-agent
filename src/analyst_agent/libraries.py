@@ -1,8 +1,10 @@
 """Fixed libraries the tools read: findings, data gaps and rules of thumb.
 
-All three are placeholders. The finding library needs an owner and a first set of
-findings (open decision), and the rule library belongs to compliance. The agent adds
-no findings and encodes no rules: it only sees what these return.
+All three are placeholders. The finding library is eleven code checks on the initial
+plan (decided 2026-11-25), each written from a rule the CFP and CFA experts provide;
+none is written yet, so three stand-in checks run until the rules arrive. The rule
+library belongs to compliance. The agent adds no findings and encodes no rules: it
+only sees what these return.
 """
 
 from collections.abc import Callable
@@ -60,6 +62,7 @@ def _unfunded(run: RunRecord, _: ObjectiveRecord) -> Figure | None:
     )
 
 
+# Three stand-in checks, kept until the eleven checks in PLANNED_FINDINGS are written.
 FINDING_CHECKS: tuple[FindingCheck, ...] = (
     FindingCheck(
         "F-TARGET",
@@ -79,6 +82,23 @@ FINDING_CHECKS: tuple[FindingCheck, ...] = (
         ("retirement_age",),
         _unfunded,
     ),
+)
+
+
+# The eleven checks the finding library will hold. TODO(findings): write each one as a
+# FindingCheck from the experts' rule, then retire the stand-ins above.
+PLANNED_FINDINGS: tuple[str, ...] = (
+    "Income valley",
+    "Catch-up contribution usage",
+    "Tax bracket usage",
+    "Tax-advantaged contribution capacity",
+    "Shortfall risk",
+    "RMD tax pressure",
+    "IRA phaseout pressure",
+    "Inherited IRA RMDs",
+    "Early retirement income gap",
+    "Compounded capacity issues",
+    "Bridge to Social Security",
 )
 
 

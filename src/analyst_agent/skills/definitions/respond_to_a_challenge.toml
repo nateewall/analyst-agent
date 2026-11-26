@@ -2,7 +2,7 @@ name = "respond_to_a_challenge"
 title = "Respond to a challenge"
 version = "0.1.0"
 owner = "unassigned"
-spec_status = "Proposed, Part 7"
+spec_status = "Proposed"
 build = "planned"
 kind = "return_path"
 

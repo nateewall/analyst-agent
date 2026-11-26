@@ -15,6 +15,7 @@ from pydantic import BaseModel, ValidationError
 
 from ..contracts import Manifest
 from ..logs import LogSink
+from ..tracing import tool_span
 from ..workspace import UnknownId
 from .base import Actor, Rejection, ToolContext, ToolRejected, ToolSpec
 
@@ -55,24 +56,31 @@ class ToolGate:
         allowed: tuple[str, ...] | None = None,
     ) -> BaseModel:
         """Run one tool call. Returns the tool's output or a Rejection."""
-        code = self._denied(name, actor, allowed)
-        if code:
-            result: BaseModel = Rejection(code=code, detail=f"{name} is not available here")
-        else:
-            spec = self.tools[name]
-            try:
-                parsed = spec.input_model.model_validate(args)
-                result = spec.handler(self.ctx, parsed)
-            except ValidationError as error:
-                first = error.errors()[0]
-                where = ".".join(str(part) for part in first["loc"])
-                result = Rejection(code="invalid_input", detail=f"{where}: {first['msg']}")
-            except ToolRejected as error:
-                result = Rejection(code=error.code, detail=error.detail)
-            except UnknownId as error:
-                result = Rejection(code="unknown_id", detail=str(error.args[0]))
+        with tool_span(name, args, actor=actor, skill=skill) as span:
+            result = self._run(name, args, actor, allowed)
+            rejected = result.code if isinstance(result, Rejection) else None
+            span.end(result.model_dump(mode="json"), rejected=rejected)
         self._record(name, args, actor, skill, result)
         return result
+
+    def _run(
+        self, name: str, args: dict[str, Any], actor: Actor, allowed: tuple[str, ...] | None
+    ) -> BaseModel:
+        code = self._denied(name, actor, allowed)
+        if code:
+            return Rejection(code=code, detail=f"{name} is not available here")
+        spec = self.tools[name]
+        try:
+            parsed = spec.input_model.model_validate(args)
+            return spec.handler(self.ctx, parsed)
+        except ValidationError as error:
+            first = error.errors()[0]
+            where = ".".join(str(part) for part in first["loc"])
+            return Rejection(code="invalid_input", detail=f"{where}: {first['msg']}")
+        except ToolRejected as error:
+            return Rejection(code=error.code, detail=error.detail)
+        except UnknownId as error:
+            return Rejection(code="unknown_id", detail=str(error.args[0]))
 
     def _record(
         self, name: str, args: dict[str, Any], actor: Actor, skill: str | None, result: BaseModel

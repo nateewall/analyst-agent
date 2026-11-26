@@ -2,7 +2,7 @@ name = "data_gap_report"
 title = "Data-gap report"
 version = "0.1.0"
 owner = "unassigned"
-spec_status = "Proposed, Part 5"
+spec_status = "Proposed"
 build = "built"
 kind = "frame"
 

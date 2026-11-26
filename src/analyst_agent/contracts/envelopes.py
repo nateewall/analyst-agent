@@ -26,6 +26,7 @@ class Manifest(Frozen):
     engine: str
     rules: str
     guard_policy: str
+    engine_contract: str = "0.1.0"
 
 
 class Caller(Frozen):

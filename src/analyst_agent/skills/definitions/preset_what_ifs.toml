@@ -2,7 +2,7 @@ name = "preset_what_ifs"
 title = "Preset what-ifs"
 version = "0.1.0"
 owner = "unassigned"
-spec_status = "Proposed, Part 5"
+spec_status = "Proposed"
 build = "built"
 kind = "loop"
 

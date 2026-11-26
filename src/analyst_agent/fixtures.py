@@ -110,10 +110,25 @@ def job_loss_at_58(
     *,
     plan: PlanModel | None = None,
     scope: ScopeRecord | None = None,
+    engines: Engines | None = None,
+    serving: str = "local",
 ) -> Deps:
-    """Everything the harness needs, in memory, over the stub engines."""
+    """Everything the harness needs, in memory. The stub engines unless others are given."""
     plan = plan or current_plan()
     scope = scope or scope_record()
+    store = InMemoryWorkspaceStore()
+    store.add(Workspace(WORKSPACE_ID, ADVISOR_ID, HOUSEHOLD_KEY, scope, plan))
+    return Deps(
+        workspaces=store,
+        engines=engines or stub_engines(plan, scope),
+        policy=policy or ScriptedPolicy(),
+        log=log or MemoryLog(),
+        serving=serving,
+    )
+
+
+def stub_engines(plan: PlanModel, scope: ScopeRecord) -> Engines:
+    """The toy engines, calibrated to the job-loss example's figures."""
     engine = StubEngine(
         StubCalibration(
             base=plan,
@@ -132,11 +147,4 @@ def job_loss_at_58(
             objective_shift={"sustainable_spending": -0.02},
         )
     )
-    store = InMemoryWorkspaceStore()
-    store.add(Workspace(WORKSPACE_ID, ADVISOR_ID, HOUSEHOLD_KEY, scope, plan))
-    return Deps(
-        workspaces=store,
-        engines=Engines(optimizer=engine, simulator=engine),
-        policy=policy or ScriptedPolicy(),
-        log=log or MemoryLog(),
-    )
+    return Engines(optimizer=engine, simulator=engine)
