@@ -1,0 +1,314 @@
+"""The single run as a LangGraph graph.
+
+    1 Evaluate   engine + library  simulate the base plan as it stands, find its weaknesses
+    2 Optimize   engine            solve for the best strategy for the base plan
+    3 Simulate   engine            run that strategy on the same market set
+    4 Compare    library + code    find the optimized plan's weaknesses, compare the two plans
+    5 Explain    code + agent      build the locked claims; the agent words them
+    6 Guard      code              check the wording; send the code-written reply if it fails
+
+The harness attaches the market set and seed and makes every call. The agent acts
+only at step 5, and only to word claims that code wrote.
+"""
+
+import hashlib
+import json
+from typing import Any
+
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.state import CompiledStateGraph
+
+from ..contracts import OptimizeResult, PlanResponse, RunRecord, SimulateResult, Subject
+from ..engines import CannotRepresent
+from ..explain.claims import build_packet
+from ..explain.guard import output_guard
+from ..explain.render import standard_honest_reply
+from ..placeholders import MARKET_SETS, METRICS
+from ..weaknesses import PlanSubject, compare
+from .deps import Deps
+from .state import RunState
+
+STRATEGY_ID = "s1"
+
+
+class HarnessError(RuntimeError):
+    """A supplied component broke its contract. A bug, not a plan finding."""
+
+
+def input_hash(*parts: object) -> str:
+    payload = json.dumps(parts, sort_keys=True, default=str)
+    return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+class Harness:
+    """The code around the model. It makes every engine and library call."""
+
+    def __init__(self, deps: Deps) -> None:
+        self.deps = deps
+
+    # plumbing -------------------------------------------------------------
+
+    def _log(self, state: RunState, kind: str, **body: Any) -> None:
+        envelope = state.envelope
+        self.deps.log.write(kind, envelope.request_id, envelope.manifest, **body)
+
+    def _record(self, state: RunState, **fields: Any) -> tuple[RunRecord, dict[str, RunRecord]]:
+        record = RunRecord(
+            run_id=f"r{len(state.runs) + 1}", plan_id=state.envelope.plan.plan_id, **fields
+        )
+        if record.kind == "weakness":
+            self._log(
+                state,
+                "weakness_evaluation",
+                run_id=record.run_id,
+                subject=record.subject,
+                library_version=record.version,
+                input_hash=record.input_hash,
+                measures=[m.model_dump() for m in record.weaknesses],
+            )
+        else:
+            self._log(
+                state,
+                "engine_run",
+                run_id=record.run_id,
+                run_kind=record.kind,
+                subject=record.subject,
+                engine_version=record.version,
+                input_hash=record.input_hash,
+                market_set=record.market_set,
+                seed=record.seed,
+                metrics=record.simulate.metrics if record.simulate else None,
+                unfunded_rate=record.simulate.unfunded_rate if record.simulate else None,
+                objective_value=record.optimize.objective_value if record.optimize else None,
+            )
+        return record, {**state.runs, record.run_id: record}
+
+    def _simulate(
+        self, state: RunState, subject: Subject, solution: OptimizeResult | None
+    ) -> tuple[RunRecord, dict[str, RunRecord]]:
+        plan = state.envelope.plan
+        # The harness, not the caller or the agent, attaches the market set and seed.
+        market = MARKET_SETS[state.envelope.market_set]
+        simulator = self.deps.engines.simulator
+        result = simulator.simulate(plan, solution, market)
+        self._check_simulation(result, plan.plan_id, solution)
+        return self._record(
+            state,
+            kind="simulate",
+            subject=subject,
+            input_hash=input_hash(
+                plan.model_dump(mode="json"),
+                solution.model_dump(mode="json") if solution else None,
+                market.name,
+                market.seed,
+            ),
+            version=simulator.version,
+            market_set=market.name,
+            seed=market.seed,
+            simulate=result,
+        )
+
+    @staticmethod
+    def _check_simulation(
+        result: SimulateResult, plan_id: str, solution: OptimizeResult | None
+    ) -> None:
+        expected = solution.strategy_id if solution else None
+        if (result.plan_id, result.strategy_id) != (plan_id, expected):
+            raise HarnessError("the simulator answered for a different plan or strategy")
+        missing = sorted(set(METRICS) - set(result.metrics))
+        if missing:
+            raise HarnessError(f"the simulator did not return {', '.join(missing)}")
+
+    def _weaknesses(
+        self,
+        state: RunState,
+        subject: Subject,
+        solution: OptimizeResult | None,
+        simulation: RunRecord,
+    ) -> tuple[RunRecord, dict[str, RunRecord]]:
+        library = self.deps.weaknesses
+        plan = state.envelope.plan
+        measures = library.evaluate(
+            PlanSubject(
+                subject=subject, plan=plan, solution=solution, simulation=simulation.simulate
+            )
+        )
+        return self._record(
+            state,
+            kind="weakness",
+            subject=subject,
+            input_hash=input_hash(plan.model_dump(mode="json"), simulation.run_id, library.version),
+            version=library.version,
+            weaknesses=measures,
+        )
+
+    # 1 Evaluate -----------------------------------------------------------
+
+    def evaluate(self, state: RunState) -> dict[str, Any]:
+        plan = state.envelope.plan
+        self._log(
+            state,
+            "input_snapshot",
+            plan_id=plan.plan_id,
+            schema_version=plan.schema_version,
+            plan_hash=input_hash(plan.model_dump(mode="json")),
+            market_set=state.envelope.market_set,
+        )
+        try:
+            simulated, runs = self._simulate(state, "base", None)
+        except CannotRepresent as error:
+            return {"handoff": "cannot_represent", "handoff_detail": str(error), "route": "respond"}
+        state = state.model_copy(update={"runs": runs})
+        found, runs = self._weaknesses(state, "base", None, simulated)
+        return {
+            "runs": runs,
+            "base_simulation": simulated.run_id,
+            "base_weaknesses": found.run_id,
+            "route": "optimize",
+        }
+
+    # 2 Optimize and 3 Simulate ---------------------------------------------
+
+    def optimize(self, state: RunState) -> dict[str, Any]:
+        plan = state.envelope.plan
+        optimizer = self.deps.engines.optimizer
+        try:
+            result = optimizer.optimize(plan, STRATEGY_ID)
+        except CannotRepresent as error:
+            return {"handoff": "cannot_represent", "handoff_detail": str(error), "route": "respond"}
+        if (result.plan_id, result.strategy_id) != (plan.plan_id, STRATEGY_ID):
+            raise HarnessError("the optimizer answered for a different plan or strategy")
+        solved, runs = self._record(
+            state,
+            kind="optimize",
+            subject="optimized",
+            input_hash=input_hash(plan.model_dump(mode="json"), STRATEGY_ID),
+            version=optimizer.version,
+            optimize=result,
+        )
+        return {"runs": runs, "optimization": solved.run_id, "route": "simulate"}
+
+    def simulate(self, state: RunState) -> dict[str, Any]:
+        solution = state.runs[state.optimization].optimize
+        try:
+            simulated, runs = self._simulate(state, "optimized", solution)
+        except CannotRepresent as error:
+            return {"handoff": "cannot_represent", "handoff_detail": str(error), "route": "respond"}
+        return {"runs": runs, "optimized_simulation": simulated.run_id, "route": "compare"}
+
+    # 4 Compare ------------------------------------------------------------
+
+    def compare(self, state: RunState) -> dict[str, Any]:
+        solution = state.runs[state.optimization].optimize
+        simulated = state.runs[state.optimized_simulation]
+        found, runs = self._weaknesses(state, "optimized", solution, simulated)
+        comparison = compare(
+            base_sim=runs[state.base_simulation],
+            optimized_sim=simulated,
+            base_weaknesses=runs[state.base_weaknesses],
+            optimized_weaknesses=found,
+        )
+        self._log(state, "comparison", **comparison.model_dump(mode="json"))
+        return {
+            "runs": runs,
+            "optimized_weaknesses": found.run_id,
+            "comparison": comparison,
+            "route": "explain",
+        }
+
+    # 5 Explain and 6 Guard -------------------------------------------------
+
+    def explain(self, state: RunState) -> dict[str, Any]:
+        envelope = state.envelope
+        packet = build_packet(
+            state.comparison,
+            request_id=envelope.request_id,
+            packet_id=f"{envelope.request_id}-p1",
+            market_set=envelope.market_set,
+        )
+        # The analyst agent words the explanation, with the agent persona.
+        wording = self.deps.policy.word_claims(packet, envelope.render)
+        self._log(
+            state,
+            "render",
+            packet_id=packet.packet_id,
+            render=envelope.render,
+            model=wording.model,
+            declined=wording.declined,
+            input_tokens=wording.input_tokens,
+            output_tokens=wording.output_tokens,
+            seconds=wording.seconds,
+        )
+        return {"packet": packet, "wording": wording, "text": wording.text, "route": "guard"}
+
+    def guard(self, state: RunState) -> dict[str, Any]:
+        """Check the last text before a person reads it. Blocked wording is replaced."""
+        decision = output_guard(state.text or "", state.packet)
+        text = state.text
+        if not decision.passed:
+            text = standard_honest_reply(state.packet)
+            fallback = output_guard(text, state.packet)
+            if not fallback.passed:
+                raise HarnessError(f"the standard reply failed the guard: {fallback.failed()}")
+        self._log(
+            state,
+            "guard_decision",
+            passed=decision.passed,
+            failed=decision.failed(),
+            policy_version=decision.policy_version,
+            standard_reply_used=not decision.passed,
+        )
+        return {"guard_decision": decision, "text": text}
+
+    def respond(self, state: RunState) -> dict[str, Any]:
+        envelope = state.envelope
+        if state.handoff:
+            response = PlanResponse(
+                request_id=envelope.request_id,
+                status="handed_to_advisor",
+                reason_code=state.handoff,
+                plan_id=envelope.plan.plan_id,
+                run_ids=tuple(state.runs),
+            )
+        else:
+            response = PlanResponse(
+                request_id=envelope.request_id,
+                status="answered",
+                plan_id=envelope.plan.plan_id,
+                comparison=state.comparison,
+                claims=state.packet,
+                text=state.text,
+                standard_reply_used=not state.guard_decision.passed,
+                run_ids=tuple(state.runs),
+            )
+        self._log(
+            state,
+            "final_output",
+            status=response.status,
+            reason_code=response.reason_code,
+            detail=state.handoff_detail,
+            text=response.text,
+            standard_reply_used=response.standard_reply_used,
+        )
+        return {"response": response}
+
+
+def _route(state: RunState) -> str:
+    return state.route
+
+
+def build_graph(deps: Deps) -> CompiledStateGraph:
+    """Compile the run. No checkpointer: the agent is stateless and a run is one request."""
+    harness = Harness(deps)
+    graph = StateGraph(RunState)
+    for name in ("evaluate", "optimize", "simulate", "compare", "explain", "guard", "respond"):
+        graph.add_node(name, getattr(harness, name))
+    graph.add_edge(START, "evaluate")
+    graph.add_conditional_edges("evaluate", _route, ["optimize", "respond"])
+    graph.add_conditional_edges("optimize", _route, ["simulate", "respond"])
+    graph.add_conditional_edges("simulate", _route, ["compare", "respond"])
+    graph.add_edge("compare", "explain")
+    graph.add_edge("explain", "guard")
+    graph.add_edge("guard", "respond")
+    graph.add_edge("respond", END)
+    return graph.compile(name="analyst_agent")

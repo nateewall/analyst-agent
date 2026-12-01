@@ -1,24 +1,21 @@
 """What the harness is built from. Swap any part without touching the graph."""
 
-from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from ..agent.policy import AgentPolicy
 from ..engines import Engines
 from ..logs import LogSink, MemoryLog
-from ..skills import SkillContract, load_skills
-from ..tools import TOOLS, ToolSpec
-from ..workspace import WorkspaceStore
+from ..weaknesses import WeaknessLibrary
 
 
 @dataclass
 class Deps:
-    workspaces: WorkspaceStore
     engines: Engines
+    weaknesses: WeaknessLibrary
     policy: AgentPolicy
     log: LogSink = field(default_factory=MemoryLog)
-    skills: Mapping[str, SkillContract] = field(default_factory=load_skills)
-    tools: Mapping[str, ToolSpec] = field(default_factory=lambda: TOOLS)
+    # The market set every run simulates on. The caller cannot choose it.
+    market_set: str = "loop-v0"
     # Where the model is served, for the version manifest: "local", "anthropic",
     # "llm_gateway", or whatever ANALYST_AGENT_SERVING says.
     serving: str = "local"

@@ -1,11 +1,13 @@
-"""Prototype placeholders from the spec. None is a firm value.
+"""Prototype placeholders. None is a firm value.
 
-These exist so the agent and harness layers can be prototyped. Each one is replaced
-when the published market sets, dimension definitions and assumption split exist.
+They exist so the run can be prototyped before the published market sets, metric
+definitions and assumption split exist. Each is replaced when its published version
+arrives, most likely with the engine contracts.
 """
 
 from dataclasses import dataclass
-from typing import Literal
+
+from .contracts import Better, Unit
 
 PLACEHOLDER_VERSION = "placeholder-0"
 
@@ -19,81 +21,82 @@ class MarketSet:
 
 
 MARKET_SETS: dict[str, MarketSet] = {
-    # The target check and the threshold check run on the loop set.
-    "loop-v0": MarketSet("loop-v0", 1_000, 1001, "loop"),
+    # Every run: the base plan and the optimized plan are simulated on these paths.
+    "loop-v0": MarketSet("loop-v0", 1_000, 1001, "run"),
     # Evaluation only. Hidden from the agent.
     "heldout-v0": MarketSet("heldout-v0", 1_000, 2002, "evaluation"),
-    # 250 paths per stress: healthcare costs, early-retirement returns, inflation.
-    # The spec gives no seed for this set; 3003 is a scaffold value.
-    "stress-v0": MarketSet("stress-v0", 250, 3003, "stress"),
 }
 
 
 @dataclass(frozen=True)
-class DimensionSpec:
+class MetricSpec:
     name: str
     label: str
     definition: str
-    unit: Literal["percent", "dollars_per_year", "dollars", "points"]
-    better: Literal["higher", "lower"]
+    unit: Unit
+    better: Better
 
 
-DIMENSIONS: dict[str, DimensionSpec] = {
-    d.name: d
-    for d in (
-        DimensionSpec(
+# The metrics every simulation must return, and the comparison reports.
+METRICS: dict[str, MetricSpec] = {
+    m.name: m
+    for m in (
+        MetricSpec(
             "probability_of_success",
             "probability of success",
             "Share of paths on which all planned spending is funded to the end of the plan",
             "percent",
             "higher",
         ),
-        DimensionSpec(
+        MetricSpec(
             "shortfall_severity",
             "shortfall severity",
             "On failing paths, median unfunded spending as a share of planned lifetime spending",
             "percent",
             "lower",
         ),
-        DimensionSpec(
+        MetricSpec(
             "sustainable_spending",
             "sustainable spending",
-            "Highest annual spending that meets the robustness target",
+            "Highest annual spending the plan can fund on the run's market set",
             "dollars_per_year",
             "higher",
         ),
-        DimensionSpec(
+        MetricSpec(
             "median_net_to_heirs",
             "median net to heirs",
             "Median after-tax estate at the end of the plan",
             "dollars",
             "higher",
         ),
-        DimensionSpec(
+        MetricSpec(
             "healthcare_risk",
             "healthcare risk",
-            "Drop in probability of success on the healthcare stress paths",
+            "Drop in probability of success under high healthcare costs",
             "points",
             "lower",
         ),
-        DimensionSpec(
+        MetricSpec(
             "early_retirement_risk",
             "early retirement risk",
-            "Drop in probability of success on the early-returns stress paths",
+            "Drop in probability of success under poor returns early in retirement",
             "points",
             "lower",
         ),
-        DimensionSpec(
+        MetricSpec(
             "inflation_risk",
             "inflation risk",
-            "Drop in probability of success on the inflation stress paths",
+            "Drop in probability of success under high inflation",
             "points",
             "lower",
         ),
     )
 }
 
-# Key assumptions go in the explanation packet. Protected ones never do.
+# The metric the explanation leads with.
+PRIMARY_METRIC = "probability_of_success"
+
+# Key assumptions may be disclosed. Protected ones never are.
 KEY_ASSUMPTIONS: tuple[str, ...] = (
     "Inflation rate",
     "Expected return and volatility by asset class, rounded",
@@ -109,7 +112,7 @@ PROTECTED_ASSUMPTIONS: tuple[str, ...] = (
     "Correlations and path-generation calibration",
     "Market set seeds",
     "Solver settings and tolerances",
-    "Finding thresholds in the finding library",
+    "Weakness thresholds in the weakness rules",
     "Engine source and internal run settings",
 )
 # Words the output guard treats as a leak of a protected assumption.
@@ -120,4 +123,5 @@ PROTECTED_TERMS: tuple[str, ...] = (
     "objective weight",
     "solver",
     "correlation",
+    "threshold",
 )

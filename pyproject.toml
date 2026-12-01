@@ -1,7 +1,7 @@
 [project]
 name = "analyst-agent"
 version = "0.1.0"
-description = "LangGraph scaffold for the analyst agent: typed tools, a code-owned harness and guarded explanations."
+description = "LangGraph scaffold for the analyst agent: one base plan in, a guarded explanation of how optimization improved it out."
 readme = "README.md"
 license-files = ["LICENSE"]
 authors = [{ name = "Nathan Wall" }]

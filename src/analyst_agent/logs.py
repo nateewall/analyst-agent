@@ -1,8 +1,8 @@
 """The log: append-only records shared by the benchmark harness and production.
 
-Every record carries the version manifest, so a logged request can be rebuilt and
-re-run. The record kinds follow the spec's Logging table; the scaffold writes the
-ones marked below and names the rest so nothing has to be renamed later.
+Every record carries the version manifest, so a logged run can be rebuilt and re-run,
+and the scoring code reads these records and nothing else. The scaffold writes the
+kinds marked below and names the rest so nothing has to be renamed later.
 """
 
 import json
@@ -15,22 +15,17 @@ from pydantic import Field
 from .contracts import Frozen, Manifest
 
 RecordKind = Literal[
-    "request_envelope",  # gateway            (written)
-    "objective_record",  # gateway            (written)
-    "input_snapshot",  # frame                (written)
-    "pass_record",  # harness, L1             (written)
-    "agent_step",  # agent runtime, L2        (written)
-    "engine_run",  # tools                    (written)
-    "check_result",  # harness, L3            (written)
+    "request",  # entry point                (written)
+    "input_snapshot",  # evaluate            (written)
+    "engine_run",  # optimize and simulate    (written)
+    "weakness_evaluation",  # evaluate and compare (written)
+    "comparison",  # compare                  (written)
+    "render",  # agent: model, tokens, time   (written)
     "guard_decision",  # output guard         (written)
-    "final_output",  # output guard           (written)
+    "final_output",  # respond                (written)
     "held_out_evaluation",  # evaluation, hidden from the agent
-    "exposure_record",  # experience agent
-    "shadow_proposal",  # gateway
-    "advisor_action",  # workspace, L6
-    "adoption_record",  # session close-out
-    "outcome",  # later reviews
-    "evaluation_record",  # offline, L5
+    "evaluation_record",  # offline scoring
+    "expert_review",  # expert panel
 ]
 
 

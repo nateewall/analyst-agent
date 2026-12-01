@@ -1,22 +1,19 @@
 """Build the harness from `Settings`: the one place that resolves every plug-in.
 
-    settings = Settings.from_env()
-    deps = build_deps(settings, workspaces=my_store)   # benchmark runner, production
-    deps = build_demo_deps(settings)                   # the job-loss example
+    deps = build_deps(Settings.from_env())
+    response = Analyst(deps).run(plan)
 
 The CLI, the LangGraph Studio graph and the tests all go through here, so a
 component configured in the environment is the one every entry point uses.
 """
 
-from collections.abc import Callable
-
 from .agent import AgentPolicy, LLMPolicy, ScriptedPolicy
 from .config import Settings
-from .engines import Engines, build_package_engines
+from .engines import Engines, stub_engines
 from .harness import Deps
 from .logs import JsonlLog, LogSink, MemoryLog
 from .plugins import PluginError, is_import_string, load_factory
-from .workspace import WorkspaceStore
+from .weaknesses import WeaknessLibrary, stub_weaknesses
 
 
 def build_policy(settings: Settings) -> AgentPolicy:
@@ -27,28 +24,33 @@ def build_policy(settings: Settings) -> AgentPolicy:
     raise PluginError(f"unknown ANALYST_AGENT_POLICY {settings.policy!r}: use scripted or llm")
 
 
-def build_engines(settings: Settings, *, stub: Callable[[], Engines] | None = None) -> Engines:
-    """The optimizer and the simulator ANALYST_AGENT_ENGINES selects.
-
-    The stub is calibrated to one household, so its builder comes from the caller.
-    """
-    choice = settings.engines
+def _plugin(name: str, choice: str, stub, expected: type, settings: Settings):
     if choice == "stub":
-        if stub is None:
-            raise PluginError("the stub engines need a calibration; use build_demo_deps")
-        return stub()
-    if choice == "package":
-        engines = build_package_engines(settings)
+        component = stub(settings)
     elif is_import_string(choice):
-        engines = load_factory(choice)(settings)
+        component = load_factory(choice)(settings)
     else:
         raise PluginError(
-            f"unknown ANALYST_AGENT_ENGINES {choice!r}: use stub, package or a "
-            "'package.module:factory' import string"
+            f"unknown {name} {choice!r}: use stub or a 'package.module:factory' import string"
         )
-    if not isinstance(engines, Engines):
-        raise PluginError(f"engine factory {choice!r} returned {type(engines)}, not Engines")
-    return engines
+    if not isinstance(component, expected):
+        raise PluginError(
+            f"{name} factory {choice!r} returned {type(component).__name__}, "
+            f"not {expected.__name__}"
+        )
+    return component
+
+
+def build_engines(settings: Settings) -> Engines:
+    """The optimizer and the simulator ANALYST_AGENT_ENGINES selects."""
+    return _plugin("ANALYST_AGENT_ENGINES", settings.engines, stub_engines, Engines, settings)
+
+
+def build_weaknesses(settings: Settings) -> WeaknessLibrary:
+    """The weakness library ANALYST_AGENT_WEAKNESSES selects."""
+    return _plugin(
+        "ANALYST_AGENT_WEAKNESSES", settings.weaknesses, stub_weaknesses, WeaknessLibrary, settings
+    )
 
 
 def build_log(settings: Settings) -> LogSink:
@@ -62,37 +64,20 @@ def build_log(settings: Settings) -> LogSink:
 
 
 def build_deps(
-    settings: Settings,
-    *,
-    workspaces: WorkspaceStore,
-    engines: Engines | None = None,
-    policy: AgentPolicy | None = None,
-    log: LogSink | None = None,
-) -> Deps:
-    """Everything the harness needs, over a workspace store the caller supplies."""
-    return Deps(
-        workspaces=workspaces,
-        engines=engines or build_engines(settings),
-        policy=policy or build_policy(settings),
-        log=log or build_log(settings),
-        serving=settings.serving_label,
-    )
-
-
-def build_demo_deps(
     settings: Settings | None = None,
     *,
+    engines: Engines | None = None,
+    weaknesses: WeaknessLibrary | None = None,
     policy: AgentPolicy | None = None,
     log: LogSink | None = None,
 ) -> Deps:
-    """The job-loss-at-58 workspace, with every other component from the settings."""
-    from .fixtures import job_loss_at_58
-
+    """Everything the harness needs. Anything passed in overrides the settings."""
     settings = settings or Settings.from_env()
-    engines = None if settings.engines == "stub" else build_engines(settings)
-    return job_loss_at_58(
+    return Deps(
+        engines=engines or build_engines(settings),
+        weaknesses=weaknesses or build_weaknesses(settings),
         policy=policy or build_policy(settings),
         log=log or build_log(settings),
-        engines=engines,
+        market_set=settings.market_set,
         serving=settings.serving_label,
     )

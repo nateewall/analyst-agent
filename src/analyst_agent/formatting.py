@@ -1,12 +1,12 @@
 """Display strings for figures. Code formats every number the model is given."""
 
-from .placeholders import DIMENSIONS
+from .contracts import Unit
 
 
 def _trim(x: float) -> str:
     if abs(x - round(x)) < 0.05:
-        return f"{round(x)}"
-    return f"{x:.1f}"
+        return f"{round(x):,}"
+    return f"{x:,.1f}"
 
 
 def pct(value: float) -> str:
@@ -32,16 +32,26 @@ def dollars(value: float) -> str:
     return f"${value:,.0f}"
 
 
-def plain(value: float) -> str:
-    return _trim(value)
-
-
-def display(dimension: str, value: float) -> str:
-    unit = DIMENSIONS[dimension].unit
+def show(unit: Unit, value: float) -> str:
+    """A value in its unit."""
     if unit == "percent":
         return pct(value)
     if unit == "points":
         return points(value)
+    if unit == "dollars":
+        return dollars(value)
     if unit == "dollars_per_year":
         return f"{dollars(value)} a year"
-    return dollars(value)
+    if unit == "years":
+        text = _trim(value)
+        return f"{text} year" if text == "1" else f"{text} years"
+    return _trim(value)
+
+
+def show_change(unit: Unit, change: float) -> str:
+    """The size of a change between two values in this unit, without its sign."""
+    if unit in ("percent", "points"):
+        return delta(change)
+    if unit == "dollars_per_year":
+        return f"{dollars(abs(change))} a year"
+    return show(unit, abs(change))

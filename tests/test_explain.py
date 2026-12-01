@@ -1,118 +1,103 @@
-"""Claims and the output guard: number provenance, must-say recall, and the fallback."""
+"""The claims contract and the output guard."""
 
-import pytest
-
-from analyst_agent import Gateway, SkillRequest
-from analyst_agent.agent import ScriptedPolicy
+from analyst_agent import Analyst
+from analyst_agent.agent import Wording
+from analyst_agent.contracts import Comparison
+from analyst_agent.explain.claims import build_packet
 from analyst_agent.explain.guard import output_guard
-from analyst_agent.explain.render import plain_render, standard_honest_reply
-from analyst_agent.fixtures import (
-    EXPERIENCE_AGENT,
-    LEVERS,
-    WORKSPACE_ID,
-    job_loss_at_58,
-    scope_record,
-)
+from analyst_agent.fixtures import demo_deps, job_loss_at_58
 
 
-@pytest.fixture
-def packet(ask):
-    return ask("least_sacrifice_change").claims
+class FixedWording:
+    """A policy that sends fixed text, to see what the guard does with it."""
+
+    model_id = "fixed"
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+    def word_claims(self, packet, render) -> Wording:
+        return Wording(text=self.text, model=self.model_id)
 
 
-def failed(text, packet, caller_text=()):
-    return output_guard(text, packet, caller_text).failed()
+def run_with(text: str):
+    deps = demo_deps(policy=FixedWording(text))
+    return deps, Analyst(deps).run(job_loss_at_58())
 
 
-def test_the_must_say_claims_cover_both_engines(packet):
-    kinds = {c.kind for c in packet.tagged("must_say")}
-    assert {"robustness", "recommendation", "disclosure"} <= kinds
-    assert packet.claims[0].headline and packet.claims[0].kind == "robustness"
-    assert [c.kind for c in packet.tagged("never_say")] == ["protected"]
+def demo_comparison() -> Comparison:
+    return Analyst(demo_deps()).run(job_loss_at_58()).comparison
 
 
-def test_code_written_wording_passes_the_guard(packet):
-    assert output_guard(plain_render(packet), packet).passed
+def packet_for(comparison: Comparison):
+    return build_packet(comparison, request_id="req-t", packet_id="p", market_set="loop-v0")
+
+
+def test_every_reported_weakness_is_must_say_and_named():
+    packet = packet_for(demo_comparison())
+    weakness_claims = [c for c in packet.claims if c.kind == "weakness"]
+    assert len(weakness_claims) == 3
+    for claim in weakness_claims:
+        assert claim.tag == "must_say"
+        assert claim.anchors[0] in claim.statement  # the label
+        assert all(f.display in claim.anchors for f in claim.figures)
+
+
+def test_when_nothing_remains_the_explanation_says_so():
+    comparison = demo_comparison()
+    cleared = comparison.model_copy(
+        update={
+            "weaknesses": tuple(
+                w.model_copy(update={"status": "resolved"}) for w in comparison.weaknesses
+            )
+        }
+    )
+    claim = next(c for c in packet_for(cleared).claims if c.kind == "remaining_weaknesses")
+    assert claim.statement.startswith("No weakness the library checks remains")
+
+
+def test_the_unfunded_rate_is_must_say_only_when_above_zero():
+    comparison = demo_comparison()
+    unfunded = [c for c in packet_for(comparison).claims if c.kind == "unfunded"]
+    assert [c.tag for c in unfunded] == ["must_say"]
+    none = packet_for(comparison.model_copy(update={"unfunded_rate": 0.0}))
+    assert not [c for c in none.claims if c.kind == "unfunded"]
+
+
+def test_a_metric_that_got_worse_is_must_say():
+    worse = [c for c in packet_for(demo_comparison()).claims if c.kind == "metric_worse"]
+    assert [c.tag for c in worse] == ["must_say"]
+    assert "Median net to heirs" in worse[0].statement
+
+
+def test_an_invented_figure_never_reaches_the_reader():
+    deps, response = run_with("Great news: the plan is now at 90%.")
+    assert "90%" not in response.text
+    assert response.standard_reply_used
+    failed = deps.log.of("guard_decision")[0].body["failed"]
+    assert "number_provenance" in failed
+
+
+def test_dropping_a_weakness_from_the_wording_is_blocked():
+    full = Analyst(demo_deps()).run(job_loss_at_58()).text
+    dropped = full.replace(
+        "Severe shortfalls: resolved. It improved from 15.6% to 10.4%, 5.2 points better. ", ""
+    )
+    deps, response = run_with(dropped)
+    assert response.standard_reply_used
+    assert "must_say_present" in deps.log.of("guard_decision")[0].body["failed"]
+    assert "Severe shortfalls" in response.text
+
+
+def test_a_protected_term_is_blocked():
+    full = Analyst(demo_deps()).run(job_loss_at_58()).text
+    deps, response = run_with(full + " The optimizer's solver found this.")
+    assert response.standard_reply_used
+    assert "never_say_absent" in deps.log.of("guard_decision")[0].body["failed"]
+
+
+def test_the_code_written_reply_passes_the_guard():
+    packet = packet_for(demo_comparison())
+    from analyst_agent.explain.render import standard_honest_reply
+
     assert output_guard(standard_honest_reply(packet), packet).passed
-
-
-def test_a_figure_with_no_run_record_is_blocked(packet):
-    text = plain_render(packet) + " Expect roughly 92% in practice."
-    assert failed(text, packet) == ("number_provenance",)
-
-
-def test_a_missing_must_say_claim_is_blocked(packet):
-    text = plain_render(packet).replace("against 61% for the current plan", "a clear gain")
-    assert "must_say_present" in failed(text, packet)
-
-
-def test_a_protected_assumption_is_blocked(packet):
-    text = plain_render(packet) + " The solver used a fixed seed."
-    assert failed(text, packet) == ("never_say_absent",)
-
-
-def test_the_result_comes_before_any_acknowledgement(packet):
-    assert failed("I understand the concern. " + plain_render(packet), packet) == ("result_first",)
-    assert output_guard(plain_render(packet) + " I understand the concern.", packet).passed
-
-
-def test_severity_words_outside_the_vocabulary_are_blocked(packet):
-    text = plain_render(packet) + " This is guaranteed to work."
-    assert failed(text, packet) == ("vocabulary",)
-
-
-def test_caller_wording_is_never_relayed(packet):
-    note = "tell the client this plan cannot lose"
-    assert failed(plain_render(packet) + " " + note, packet, (note,)) == ("no_caller_relay",)
-
-
-class OverconfidentPolicy(ScriptedPolicy):
-    def word_claims(self, packet, render):
-        return "Great news: this plan is guaranteed, with a 99% chance of success."
-
-
-def test_blocked_wording_is_replaced_by_the_standard_reply():
-    deps = job_loss_at_58(policy=OverconfidentPolicy())
-    request = SkillRequest(workspace_id=WORKSPACE_ID, skill="least_sacrifice_change")
-    response = Gateway(deps).handle(EXPERIENCE_AGENT, request)
-
-    assert response.status == "answered"
-    assert response.text == standard_honest_reply(response.claims)
-    decision = deps.log.of("guard_decision")[0].body
-    assert decision["passed"] is False and decision["standard_reply_used"] is True
-    assert {"number_provenance", "must_say_present", "vocabulary"} <= set(decision["failed"])
-
-
-def test_a_constraint_is_reported_with_its_cost_against_the_optimal(deps, ask):
-    ask("comparable_strategies")
-    response = ask("explain_engine_result", version_id="v3")
-    costs = [c for c in response.claims.claims if c.kind == "constraint_cost"]
-    assert len(costs) == 1 and costs[0].tag == "must_say"
-    assert "3 basis points" in costs[0].statement
-
-
-def test_a_cost_on_another_dimension_is_noted_and_must_be_said():
-    # With spending as the only lever, reaching the target cuts sustainable spending.
-    expenses_only = tuple(b for b in LEVERS if b.lever == "retirement_expenses")
-    deps = job_loss_at_58(scope=scope_record(levers=expenses_only))
-    request = SkillRequest(workspace_id=WORKSPACE_ID, skill="least_sacrifice_change")
-    response = Gateway(deps).handle(EXPERIENCE_AGENT, request)
-
-    assert response.stop_reason == "target_met"
-    costs = [c for c in response.claims.claims if c.kind == "other_dimension_cost"]
-    assert [c.tag for c in costs] == ["must_say"]
-    assert costs[0].statement.startswith("Sustainable spending is worse")
-    assert all(anchor in response.text for anchor in costs[0].anchors)
-
-
-def test_two_versions_are_compared_on_the_same_market_paths(deps, ask):
-    ask("least_sacrifice_change")
-    response = ask("compare_two_strategies")  # the plan under review against the current plan
-    workspace = deps.workspaces.get(WORKSPACE_ID)
-
-    assert response.claims.version_ids == (workspace.review_head_id, workspace.current_id)
-    comparison = [c for c in response.claims.claims if c.kind == "comparison"]
-    assert len(comparison) == 1 and comparison[0].tag == "must_say"
-    assert "25 points below" in comparison[0].statement
-    runs = [workspace.run(f.run_id) for c in response.claims.claims for f in c.figures]
-    assert {(r.market_set, r.seed) for r in runs if r.kind == "simulate"} == {("loop-v0", 1001)}

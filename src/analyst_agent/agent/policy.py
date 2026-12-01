@@ -1,48 +1,31 @@
-"""The agent's two powers, as an interface: choose a tool call, and word the claims.
+"""The agent's one power in this prototype: word a locked list of claims.
 
-Everything else belongs to the harness. Two implementations ship with the scaffold:
-`ScriptedPolicy` (deterministic, no model, used by tests and the demo) and `LLMPolicy`
-(a chat model bound to the active skill's tools).
+Everything else is code: the engines compute, the weakness library measures, the
+comparison decides what improved, and the output guard checks the wording. Two
+implementations ship with the scaffold: `ScriptedPolicy` (no model, used by tests and
+the demo) and `LLMPolicy` (a chat model, reached through the configured provider).
 """
 
-from typing import Any, Protocol
+from typing import Protocol
 
 from ..contracts import ExplanationPacket, Frozen, Render
-from ..skills import SkillContract
-from ..tools import ToolSpec
 
 
-class ToolCall(Frozen):
-    id: str
-    name: str
-    args: dict[str, Any]
+class Wording(Frozen):
+    """The model's wording of the claims, and what it cost."""
 
-
-class ModelDeclined(Exception):
-    """The model declined the request. The harness hands off to the advisor."""
-
-
-class SkillSession(Protocol):
-    """One run of one skill. The conversation lives here and nowhere else."""
-
-    def next_calls(self) -> list[ToolCall]:
-        """The tool calls the agent wants next. An empty list means it has no move."""
-        ...
-
-    def observe(self, call: ToolCall, result: dict[str, Any]) -> None:
-        """Feed one tool result back."""
-        ...
+    text: str
+    # The model declined to word the claims. The code-written reply is sent instead.
+    declined: bool = False
+    model: str
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    seconds: float | None = None
 
 
 class AgentPolicy(Protocol):
     model_id: str
 
-    def start(
-        self, skill: SkillContract, tools: list[ToolSpec], brief: dict[str, Any]
-    ) -> SkillSession:
-        """Begin a skill with its fixed tool set and a typed brief."""
-        ...
-
-    def word_claims(self, packet: ExplanationPacket, render: Render) -> str:
+    def word_claims(self, packet: ExplanationPacket, render: Render) -> Wording:
         """Word a locked list of claims. The output guard checks the result."""
         ...

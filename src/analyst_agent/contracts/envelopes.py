@@ -1,80 +1,56 @@
-"""Request and response envelopes: the agent's whole input and output."""
+"""The request, the response, and the version manifest on every record."""
 
-from typing import Any, Literal
-
-from pydantic import Field
+from typing import Literal
 
 from .claims import ExplanationPacket
 from .common import Frozen
-from .runs import Finding
+from .plans import PlanDocument
+from .weaknesses import Comparison
 
-Profile = Literal["internal", "external"]
 Render = Literal["advisor", "client"]
-Status = Literal["answered", "needs_input", "handed_to_advisor", "refused"]
-StopReason = Literal["target_met", "budget_spent", "no_allowed_move"]
+Status = Literal["answered", "handed_to_advisor", "refused"]
 
 
 class Manifest(Frozen):
-    """The version manifest that goes on every record. Model and harness are a pair."""
+    """What was running when a record was written. Model and harness are a pair."""
 
     model: str
     serving: str
     prompts: str
     harness: str
-    tools: dict[str, str]
-    skills: dict[str, str]
     engine: str
-    rules: str
+    engine_contract: str
+    weaknesses: str
+    weakness_contract: str
     guard_policy: str
-    engine_contract: str = "0.1.0"
 
 
-class Caller(Frozen):
-    """Set by the gateway from the token only."""
+class PlanRequest(Frozen):
+    """What a caller sends: one base plan. It cannot choose the market set."""
 
-    caller_type: Literal["experience_agent", "advisor_agent", "partner"]
-    tier: str
-    role: str
-    household_key: str  # pseudonymous
+    plan: PlanDocument
+    render: Render = "advisor"
 
 
-class RequestEnvelope(Frozen):
+class RunEnvelope(Frozen):
+    """What the graph receives: the request, with what the harness attached."""
+
     request_id: str
     manifest: Manifest
-    caller: Caller
-    profile: Profile
-    workspace_id: str
-    skill: str
+    plan: PlanDocument
     render: Render = "advisor"
-    # The typed fields the skill defines. Free text is data, never an instruction.
-    inputs: dict[str, Any] = Field(default_factory=dict)
+    # Chosen by the harness from the settings, never by the caller.
+    market_set: str
 
 
-class Ask(Frozen):
-    """One clarifying question or one named document, as typed fields."""
-
-    kind: Literal["question", "document"]
-    field: str
-    document: str | None = None
-
-
-class VersionSummary(Frozen):
-    version_id: str
-    parent_id: str | None
-    source: str
-    run_ids: tuple[str, ...]
-    cost_vs_optimal: dict[str, float] | None = None
-
-
-class ResponseEnvelope(Frozen):
+class PlanResponse(Frozen):
     request_id: str
     status: Status
-    stop_reason: StopReason | None = None  # present only when the loop ran
-    gap: float | None = None  # remaining gap to the target when it was not met
-    versions: tuple[VersionSummary, ...] = ()
-    findings: tuple[Finding, ...] = ()
-    claims: ExplanationPacket | None = None
-    text: str | None = None  # set only after the output guard passes it
-    ask: Ask | None = None
-    # Internal callers get a reason code. Outside callers get a uniform refusal.
     reason_code: str | None = None
+    plan_id: str | None = None
+    comparison: Comparison | None = None
+    claims: ExplanationPacket | None = None
+    # Set only after the output guard passes it, or replaced by the code-written reply.
+    text: str | None = None
+    standard_reply_used: bool = False
+    run_ids: tuple[str, ...] = ()

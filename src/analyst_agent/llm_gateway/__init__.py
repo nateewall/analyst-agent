@@ -1,11 +1,12 @@
-"""Adapter for the internal LLM gateway (``ANALYST_AGENT_LLM_PROVIDER=llm_gateway``).
+"""Draft adapter for the LLM gateway (``ANALYST_AGENT_LLM_PROVIDER=llm_gateway``).
 
-Three files, one job each:
+The gateway is supplied separately. Use this adapter if the gateway is reached over
+HTTPS with its own contract: change `contract.py` to that contract and set the path
+and auth in `transport.py`. If the gateway comes with its own LangChain chat model or
+client, plug that in as a ``package.module:factory`` instead and ignore this package.
 
-- `contract.py`: the gateway's request and response shapes. A draft until the real
-  contract is copied in.
-- `transport.py`: how a request reaches the gateway. A plain HTTPS draft, or the
-  gateway's own client library.
+- `contract.py`: the request and response shapes. A draft.
+- `transport.py`: how a request reaches the gateway. A plain HTTPS draft.
 - `chat_model.py`: a LangChain chat model over the two. The agent sees only this.
 """
 
@@ -17,15 +18,13 @@ from .contract import (
     GatewayMessage,
     GatewayRequest,
     GatewayResponse,
-    GatewayToolCall,
-    GatewayToolSpec,
     GatewayUsage,
 )
 from .transport import GatewayError, GatewayTransport, HttpGatewayTransport
 
 
 def build_chat_model(settings: Settings, transport: GatewayTransport | None = None):
-    """The factory `ANALYST_AGENT_LLM_PROVIDER=llm_gateway` resolves to."""
+    """The factory ``ANALYST_AGENT_LLM_PROVIDER=llm_gateway`` resolves to."""
     if transport is None:
         if not settings.llm_gateway_url:
             raise PluginError(
@@ -48,8 +47,6 @@ __all__ = [
     "GatewayMessage",
     "GatewayRequest",
     "GatewayResponse",
-    "GatewayToolCall",
-    "GatewayToolSpec",
     "GatewayTransport",
     "GatewayUsage",
     "HttpGatewayTransport",

@@ -1,46 +1,31 @@
-"""The state one request carries through the graph. Nothing here outlives the request."""
-
-from typing import Any
+"""The state one run carries through the graph. Nothing here outlives the run."""
 
 from pydantic import BaseModel, Field
 
-from ..contracts import (
-    Ask,
-    ExplanationPacket,
-    Finding,
-    RequestEnvelope,
-    ResponseEnvelope,
-    StopReason,
-)
+from ..agent.policy import Wording
+from ..contracts import Comparison, ExplanationPacket, PlanResponse, RunEnvelope, RunRecord
 from ..explain.guard import GuardDecision
-from .checks import CheckResult
 
 
-class LoopState(BaseModel):
-    request: RequestEnvelope
+class RunState(BaseModel):
+    envelope: RunEnvelope
     route: str = ""
 
-    # the loop
-    version_id: str | None = None  # the version the next pass runs, or the last one run
-    strategy_id: str | None = None
-    passes: int = 0
-    adjust_turns: int = 0
-    check_result: CheckResult | None = None
-    stop_reason: StopReason | None = None
-    best_version_id: str | None = None
-    best_gap: float | None = None
-    explored: list[str] = Field(default_factory=list)
-    passing: list[str] = Field(default_factory=list)
-    tried: list[dict[str, Any]] = Field(default_factory=list)
+    # Every engine run and weakness evaluation, by run ID.
+    runs: dict[str, RunRecord] = Field(default_factory=dict)
+    base_simulation: str | None = None
+    base_weaknesses: str | None = None
+    optimization: str | None = None
+    optimized_simulation: str | None = None
+    optimized_weaknesses: str | None = None
 
-    # ways out other than a full answer
-    ask: Ask | None = None
-    handoff: str | None = None
-    refusal: str | None = None
-
-    # the report
-    findings: tuple[Finding, ...] = ()
+    comparison: Comparison | None = None
     packet: ExplanationPacket | None = None
+    wording: Wording | None = None
     text: str | None = None
     guard_decision: GuardDecision | None = None
-    response: ResponseEnvelope | None = None
+
+    # The way out other than a full answer.
+    handoff: str | None = None
+    handoff_detail: str | None = None
+    response: PlanResponse | None = None

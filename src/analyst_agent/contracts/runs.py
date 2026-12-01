@@ -1,39 +1,13 @@
-"""Engine outputs, run records, findings and data gaps. Every figure carries a run ID."""
+"""Engine results and run records. Every figure carries the ID of the run behind it."""
 
 from typing import Literal
 
+from pydantic import Field
+
 from .common import Frozen
-from .plans import FieldStatus
-from .scope import Dimension, LeverName, OptimizerObjective
+from .weaknesses import WeaknessMeasure
 
-
-class Figures(Frozen):
-    """The seven evaluation dimensions for one strategy on one market set."""
-
-    probability_of_success: float
-    shortfall_severity: float
-    sustainable_spending: float
-    median_net_to_heirs: float
-    healthcare_risk: float
-    early_retirement_risk: float
-    inflation_risk: float
-
-    def get(self, dimension: Dimension) -> float:
-        return getattr(self, dimension)
-
-
-class Sensitivity(Frozen):
-    lever: LeverName
-    dimension: Dimension
-    gain_per_step: float
-
-
-class CheapDecision(Frozen):
-    """A decision that costs little to change."""
-
-    preset_id: str
-    label: str
-    cost_bp: float
+Subject = Literal["base", "optimized"]
 
 
 class YearCashflow(Frozen):
@@ -44,61 +18,52 @@ class YearCashflow(Frozen):
 
 
 class OptimizeResult(Frozen):
+    """The optimizer's recommendation: a strategy of yearly cashflows."""
+
     strategy_id: str
-    version_id: str
+    plan_id: str
     yearly: tuple[YearCashflow, ...]
-    objective: OptimizerObjective
+    objective: str
     objective_value: float
-    binding_constraints: tuple[str, ...]
-    sensitivities: tuple[Sensitivity, ...]
-    cheap_decisions: tuple[CheapDecision, ...]
+    binding_constraints: tuple[str, ...] = ()
 
 
 class SimulateResult(Frozen):
-    strategy_id: str
-    version_id: str
-    figures: Figures
+    """How a strategy holds up on one market set.
+
+    ``metrics`` holds at least every metric in `placeholders.METRICS`, keyed by name.
+    ``strategy_id`` is None when the base plan was simulated as it stands.
+    """
+
+    plan_id: str
+    strategy_id: str | None
+    metrics: dict[str, float]
     # How often a planned withdrawal or conversion could not be funded as planned.
-    unfunded_rate: float
+    unfunded_rate: float = 0.0
 
 
 class RunRecord(Frozen):
+    """One engine run or one weakness evaluation, as the harness recorded it."""
+
     run_id: str
-    kind: Literal["optimize", "simulate"]
-    version_id: str
-    strategy_id: str
+    kind: Literal["optimize", "simulate", "weakness"]
+    subject: Subject
+    plan_id: str
     input_hash: str
-    engine_version: str
+    # The engine build, or the weakness library version.
+    version: str
     market_set: str | None = None
     seed: int | None = None
     optimize: OptimizeResult | None = None
     simulate: SimulateResult | None = None
+    weaknesses: tuple[WeaknessMeasure, ...] = Field(default_factory=tuple)
 
 
 class Figure(Frozen):
-    """One number in a finding or a claim, tied to the run that produced it."""
+    """One number in a claim, tied to the run that produced it."""
 
     name: str
     value: float
     unit: str
     display: str
     run_id: str
-
-
-class DataGap(Frozen):
-    field: str
-    kind: FieldStatus
-    tier: int
-    blocks: str
-    document: str
-    blocking: bool
-    action: Literal["detect", "detect_on_assumption", "request_document", "flag"]
-
-
-class Finding(Frozen):
-    finding_id: str
-    library_version: str
-    label: str
-    figure: Figure
-    levers: tuple[LeverName, ...]
-    status: Literal["resolved", "remaining", "new"] | None = None

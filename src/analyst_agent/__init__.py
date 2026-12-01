@@ -1,11 +1,22 @@
-"""Analyst agent scaffold.
+"""Analyst agent scaffold: one base plan in, one guarded explanation out.
 
-A stateless model follows team-written skills over typed tools. The engines do the
-math, code makes every pass-or-fail decision, and the agent's wording is rendered
-from a locked list of engine-verified claims.
+The engines optimize and simulate, a supplied weakness library measures the base and
+optimized plans, code compares them, and the agent words a locked list of claims.
 """
 
-from .gateway import Gateway, SkillRequest, Token
+from .analyst import Analyst
+from .bootstrap import build_deps
+from .config import Settings
+from .contracts import PlanDocument, PlanRequest, PlanResponse
 from .harness import Deps, build_graph
 
-__all__ = ["Deps", "Gateway", "SkillRequest", "Token", "build_graph"]
+__all__ = [
+    "Analyst",
+    "Deps",
+    "PlanDocument",
+    "PlanRequest",
+    "PlanResponse",
+    "Settings",
+    "build_deps",
+    "build_graph",
+]

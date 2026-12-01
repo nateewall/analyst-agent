@@ -7,17 +7,14 @@ from .runs import Figure
 
 Tag = Literal["must_say", "may_say", "never_say"]
 ClaimKind = Literal[
-    "robustness",
+    "headline",
     "recommendation",
-    "target_gap",
-    "finding",
-    "constraint_cost",
-    "rule_of_thumb",
-    "comparison",
-    "other_dimension_cost",
+    "weakness",
+    "remaining_weaknesses",
+    "metric_worse",
+    "metric_better",
     "unfunded",
     "disclosure",
-    "data_gap",
     "protected",
 ]
 
@@ -38,7 +35,7 @@ class Claim(Frozen):
 class ExplanationPacket(Frozen):
     packet_id: str
     request_id: str
-    version_ids: tuple[str, ...]
+    plan_id: str
     claims: tuple[Claim, ...]
 
     def tagged(self, tag: Tag) -> tuple[Claim, ...]:

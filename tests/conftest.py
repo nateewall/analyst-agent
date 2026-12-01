@@ -1,26 +1,19 @@
 import pytest
 
-from analyst_agent import Gateway, SkillRequest
-from analyst_agent.fixtures import EXPERIENCE_AGENT, WORKSPACE_ID, job_loss_at_58
-from analyst_agent.logs import MemoryLog
+from analyst_agent import Analyst
+from analyst_agent.fixtures import demo_deps, job_loss_at_58
 
 
 @pytest.fixture
 def deps():
-    return job_loss_at_58(log=MemoryLog())
+    return demo_deps()
 
 
 @pytest.fixture
-def gateway(deps):
-    return Gateway(deps)
+def analyst(deps):
+    return Analyst(deps)
 
 
 @pytest.fixture
-def ask(gateway):
-    """Send a request as the experience agent."""
-
-    def send(skill: str, token=EXPERIENCE_AGENT, render: str = "advisor", **inputs):
-        request = SkillRequest(workspace_id=WORKSPACE_ID, skill=skill, render=render, inputs=inputs)
-        return gateway.handle(token, request)
-
-    return send
+def plan():
+    return job_loss_at_58()

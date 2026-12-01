@@ -1,23 +1,21 @@
-"""The model-backed policy: a chat model bound to the active skill's tools.
+"""The model-backed policy: a chat model words the claims, and nothing else.
 
-The model only ever proposes tool calls. The runner executes them through the tool
-gate, so the allowlist, the schemas and the scope checks apply whatever the model
-asks for.
+The model is reached through the provider ``ANALYST_AGENT_LLM_PROVIDER`` names. In
+the internal environment that is the LLM gateway, supplied separately.
 """
 
 import json
+import time
 from typing import Any
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 from ..config import DEFAULT_MODEL, Settings
 from ..contracts import ExplanationPacket, Render
 from ..plugins import PluginError, is_import_string, load_factory
-from ..skills import SkillContract
-from ..tools import ToolSpec
-from .policy import ModelDeclined, ToolCall
-from .prompts import render_prompt, skill_prompt
+from .policy import Wording
+from .prompts import render_prompt
 
 __all__ = ["DEFAULT_MODEL", "LLMPolicy", "anthropic_chat_model", "chat_model"]
 
@@ -43,18 +41,14 @@ def anthropic_chat_model(settings: Settings) -> BaseChatModel:
     )
 
 
-def chat_model(settings: Settings | str | None = None) -> BaseChatModel:
+def chat_model(settings: Settings | None = None) -> BaseChatModel:
     """The chat model the agent runs on, chosen by ANALYST_AGENT_LLM_PROVIDER.
 
     - ``anthropic``: `anthropic_chat_model`.
-    - ``llm_gateway``: the internal gateway adapter in `analyst_agent.llm_gateway`.
+    - ``llm_gateway``: the adapter in `analyst_agent.llm_gateway`.
     - ``package.module:factory``: any factory that takes the `Settings` and returns a
-      LangChain `BaseChatModel` meeting the contract in `analyst_agent.llm_gateway`.
-
-    A bare string is taken as a model ID, for backwards compatibility.
+      LangChain `BaseChatModel`. This is how the supplied LLM gateway plugs in.
     """
-    if isinstance(settings, str):
-        settings = Settings(model=settings)
     settings = settings or Settings.from_env()
     provider = settings.llm_provider
     if provider == "anthropic":
@@ -79,78 +73,9 @@ def _declined(reply: AIMessage) -> bool:
     return reply.response_metadata.get("stop_reason") == "refusal"
 
 
-def _bind(model: BaseChatModel, schemas: list[dict[str, Any]]):
-    # One tool call at a time: one typed edit per Adjust turn.
-    try:
-        return model.bind_tools(schemas, parallel_tool_calls=False)
-    except TypeError:
-        return model.bind_tools(schemas)
-
-
-class _LLMSession:
-    def __init__(
-        self,
-        model: BaseChatModel,
-        skill: SkillContract,
-        tools: list[ToolSpec],
-        brief: dict[str, Any],
-    ) -> None:
-        self.model = _bind(model, [tool.llm_schema() for tool in tools]) if tools else model
-        # The history is append-only. Replies are replayed unchanged, thinking blocks
-        # included, because current models check that earlier turns were not edited.
-        self.messages: list[BaseMessage] = [
-            SystemMessage(skill_prompt(skill)),
-            HumanMessage(
-                "Brief (typed fields set by the harness):\n"
-                + json.dumps(brief, indent=2, sort_keys=True)
-            ),
-        ]
-
-    def next_calls(self) -> list[ToolCall]:
-        reply = self.model.invoke(self.messages)
-        if _declined(reply):
-            raise ModelDeclined(skill_declined_detail(reply))
-        self.messages.append(reply)
-        return [
-            ToolCall(
-                id=call.get("id") or f"call-{len(self.messages)}-{index}",
-                name=call["name"],
-                args=call["args"],
-            )
-            for index, call in enumerate(reply.tool_calls)
-        ]
-
-    def observe(self, call: ToolCall, result: dict[str, Any]) -> None:
-        self.messages.append(
-            ToolMessage(content=json.dumps(result, sort_keys=True), tool_call_id=call.id)
-        )
-
-
-def skill_declined_detail(reply: AIMessage) -> str:
-    details = reply.response_metadata.get("stop_details") or {}
-    return str(details.get("category") or "refusal") if isinstance(details, dict) else "refusal"
-
-
-class LLMPolicy:
-    def __init__(
-        self, model: BaseChatModel | None = None, settings: Settings | None = None
-    ) -> None:
-        self.model = model or chat_model(settings)
-        self.model_id = str(
-            getattr(self.model, "model", None)
-            or getattr(self.model, "model_name", None)
-            or type(self.model).__name__
-        )
-
-    def start(
-        self, skill: SkillContract, tools: list[ToolSpec], brief: dict[str, Any]
-    ) -> _LLMSession:
-        return _LLMSession(self.model, skill, tools, brief)
-
-    def word_claims(self, packet: ExplanationPacket, render: Render) -> str:
-        """Ask the model to word the claims. Returns "" if it declines; the guard then
-        blocks the empty text and the harness sends the standard reply."""
-        payload = {
+def _claims_payload(packet: ExplanationPacket) -> str:
+    return json.dumps(
+        {
             "claims": [
                 {
                     "id": c.claim_id,
@@ -163,11 +88,34 @@ class LLMPolicy:
                 if c.tag != "never_say"
             ],
             "never_say": [a for c in packet.tagged("never_say") for a in c.anchors],
-        }
-        reply = self.model.invoke(
-            [
-                SystemMessage(render_prompt(render)),
-                HumanMessage(json.dumps(payload, indent=2)),
-            ]
+        },
+        indent=2,
+    )
+
+
+class LLMPolicy:
+    def __init__(self, model: BaseChatModel | None = None, settings: Settings | None = None):
+        self.model = model or chat_model(settings)
+        self.model_id = str(
+            getattr(self.model, "model", None)
+            or getattr(self.model, "model_name", None)
+            or type(self.model).__name__
         )
-        return "" if _declined(reply) else reply.text.strip()
+
+    def word_claims(self, packet: ExplanationPacket, render: Render) -> Wording:
+        """Ask the model to word the claims. A declined request returns empty text; the
+        guard then blocks it and the code-written reply is sent."""
+        started = time.monotonic()
+        reply = self.model.invoke(
+            [SystemMessage(render_prompt(render)), HumanMessage(_claims_payload(packet))]
+        )
+        usage = reply.usage_metadata or {}
+        declined = _declined(reply)
+        return Wording(
+            text="" if declined else reply.text.strip(),
+            declined=declined,
+            model=str(reply.response_metadata.get("model_name") or self.model_id),
+            input_tokens=usage.get("input_tokens"),
+            output_tokens=usage.get("output_tokens"),
+            seconds=round(time.monotonic() - started, 3),
+        )
