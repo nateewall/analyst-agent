@@ -30,7 +30,7 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 
 from .engines import FixedEvaluation, Sense, Sensitivity, SolveFailed, SolveResult
-from .scenarios import ResolvedScenario
+from .scenarios import BASE, ResolvedScenario
 from .strategies import Carry, Strategy, StrategyForm
 
 try:
@@ -128,7 +128,7 @@ class GurobiOptimizer:
             name: tuple(float(v.X) for v in variables)
             for name, variables in self.builder.decision_vars(model).items()
         }
-        base = scenario.scenario_id == "base"
+        base = scenario.scenario_id == BASE
         return SolveResult(
             scenario_id=scenario.scenario_id,
             strategy=Strategy(

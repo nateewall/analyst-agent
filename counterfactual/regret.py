@@ -18,7 +18,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .engines import DIMENSION_BETTER
+from .engines import DIMENSION_BETTER, SolveFailed
 from .scenarios import BASE
 from .strategies import OPTIMIZER_DEFAULT, Carry, Strategy
 from .workbench import Workbench, evaluate_fixed, resolve_under, simulate_under
@@ -119,6 +119,11 @@ def regret_matrix(
         for i, strategy in enumerate(rows):
             cell, record = evaluate_fixed(bench, strategy, scenario_id, carry)
             run_ids.append(record.run_id)
+            if not cell.feasible:
+                raise SolveFailed(
+                    f"{strategy.label!r} could not be evaluated under {scenario_id!r}: "
+                    "the model is infeasible even with the unfunded slack"
+                )
             regret = sign * (optimum.objective_value - cell.objective_value)
             tolerance = (max(optimum.gap, cell.gap) + 1e-9) * scale
             if regret < -tolerance:

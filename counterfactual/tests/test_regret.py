@@ -10,6 +10,7 @@ from counterfactual import (
     RegretInvariantError,
     Scenario,
     ScenarioLibrary,
+    SolveFailed,
     Workbench,
     regret_matrix,
 )
@@ -97,6 +98,19 @@ def test_a_cell_that_beats_the_optimum_stops_the_tool():
     bench = Workbench(Broken(), bench.simulator, bench.library, bench.bank, bench.store)
     with pytest.raises(RegretInvariantError):
         regret_matrix(bench, SCENARIOS, (conversion(150_000.0, "Better"),))
+
+
+def test_a_cell_that_cannot_be_evaluated_stops_the_tool():
+    class Stuck(ToyOptimizer):
+        def evaluate_fixed(self, strategy, scenario, carry):
+            result = super().evaluate_fixed(strategy, scenario, carry)
+            changed = {"feasible": False, "objective_value": float("nan")}
+            return type(result)(**{**result.__dict__, **changed})
+
+    bench = toy_workbench(paths=200)
+    bench = Workbench(Stuck(), bench.simulator, bench.library, bench.bank, bench.store)
+    with pytest.raises(SolveFailed):
+        regret_matrix(bench, SCENARIOS)
 
 
 def test_cells_inside_the_solver_gap_are_reported_as_zero():

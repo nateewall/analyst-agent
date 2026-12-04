@@ -10,7 +10,7 @@ recovers, which is also the regret of the recommended strategy in that scenario.
 
 from dataclasses import dataclass
 
-from .engines import DIMENSION_BETTER
+from .engines import DIMENSION_BETTER, SolveFailed
 from .scenarios import BASE
 from .strategies import OPTIMIZER_DEFAULT, Carry
 from .workbench import (
@@ -73,6 +73,11 @@ def counterfactual_card(
     base, r_base = resolve_under(bench, BASE)
     adapted, r_adapted = resolve_under(bench, scenario_id)
     exposed, r_exposed = evaluate_fixed(bench, base.strategy, scenario_id, carry)
+    if not exposed.feasible:
+        raise SolveFailed(
+            f"the recommended strategy could not be evaluated under {scenario_id!r}: "
+            "the model is infeasible even with the unfunded slack"
+        )
 
     # Same rule as the matrix: a difference inside the solver gap is reported as zero.
     tolerance = (max(adapted.gap, exposed.gap) + 1e-9) * max(1.0, abs(adapted.objective_value))

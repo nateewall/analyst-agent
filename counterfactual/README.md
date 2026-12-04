@@ -19,6 +19,11 @@ package and imports nothing from it.
 
 It needs Python 3.13 and numpy. Run from the repository root.
 
+numpy is **not yet declared** in `pyproject.toml` or `uv.lock`: the lock could not be
+regenerated where this scaffold was written. `uv add --group counterfactual numpy` adds
+it. The repository's default `pytest` run only collects `tests/`, so the scaffold's tests
+need the explicit path below.
+
 ```bash
 python3 -m pytest counterfactual -q
 ```
@@ -78,6 +83,9 @@ Three behaviors follow from the model having SOS constraints and a linear object
 - A difference smaller than the solver gap is reported as zero. An optimizer-layer cell
   below zero by more than the gap raises `RegretInvariantError`.
 
+A strategy the model cannot evaluate at all, even with the unfunded slack, raises
+`SolveFailed` in the card and the matrix. It is never filled in with a number.
+
 **The simulator.** Implement `SimulatorEngine.simulate_under(strategy, scenario, bank)`.
 It must take its market draws from the `ShockBank` it is handed, in the draw mode the
 scenario names, and return per-path arrays as well as the summary figures.
@@ -113,8 +121,9 @@ about the real engines until those are plugged in.
 
 ## To do next
 
-1. Run `tests/test_gurobi_engine.py` where Gurobi is installed, and fix what it finds.
-2. Write the `ModelBuilder` for the real plan model, starting with the constraint names.
-3. Implement `SimulatorEngine` over the product simulator, in both draw modes.
-4. Replace the toy library with scenario library v0, still marked as placeholder values.
-5. Run experiments X1, X4, Z1, Z4 and Z5 from the playbook, which need the real engines.
+1. Declare numpy: `uv add --group counterfactual numpy`, and commit the updated lock.
+2. Run `tests/test_gurobi_engine.py` where Gurobi is installed, and fix what it finds.
+3. Write the `ModelBuilder` for the real plan model, starting with the constraint names.
+4. Implement `SimulatorEngine` over the product simulator, in both draw modes.
+5. Replace the toy library with scenario library v0, still marked as placeholder values.
+6. Run experiments X1, X4, Z1, Z4 and Z5 from the playbook, which need the real engines.
