@@ -1,0 +1,92 @@
+"""G1 to G3 over gurobipy, on the toy conversion model. Skipped without gurobipy.
+
+NOT YET RUN: gurobipy was not installed where this scaffold was written. The model is
+small enough for the size-limited license that ships with the gurobipy package.
+"""
+
+import pytest
+
+gp = pytest.importorskip("gurobipy")
+from gurobipy import GRB  # noqa: E402
+
+from counterfactual import Carry, StrategyForm  # noqa: E402
+from counterfactual.gurobi_engine import AssumptionEffect, GurobiOptimizer  # noqa: E402
+from counterfactual.toy import BALANCE, TIERS, ToyOptimizer, conversion, toy_library  # noqa: E402
+
+
+class ConversionBuilder:
+    """The toy conversion decision as a Gurobi model."""
+
+    version = "toy-conversion-0.1"
+    sense = "max"
+    unfunded_penalty = 10.0
+
+    def __init__(self, with_sos: bool = False) -> None:
+        self.with_sos = with_sos
+
+    def build(self, assumptions):
+        rate = assumptions["later_tax_rate"]
+        model = gp.Model("conversion")
+        model.Params.OutputFlag = 0
+        tiers = [
+            model.addVar(lb=0.0, ub=room, name=f"tier_{i}") for i, (room, _) in enumerate(TIERS)
+        ]
+        total = model.addVar(lb=0.0, name="conversion")
+        unfunded = model.addVar(lb=0.0, name="unfunded")
+        model.addConstr(gp.quicksum(tiers) + unfunded == total, name="conversion_is_funded")
+        if self.with_sos:
+            # Two idle variables in an SOS1 set: enough to make Gurobi treat it as a MIP.
+            idle = [model.addVar(lb=0.0, ub=1.0, name=f"idle_{i}") for i in range(2)]
+            model.addSOS(GRB.SOS_TYPE1, idle)
+        model.setObjective(
+            gp.quicksum((rate - TIERS[i][1]) * var for i, var in enumerate(tiers))
+            + BALANCE * (1 - rate)
+            - self.unfunded_penalty * unfunded,
+            GRB.MAXIMIZE,
+        )
+        model.update()
+        return model
+
+    def decision_vars(self, model):
+        return {"conversion": [model.getVarByName("conversion")]}
+
+    def unfunded_vars(self, model):
+        return [model.getVarByName("unfunded")]
+
+    def assumption_effects(self, model):
+        tiers = [model.getVarByName(f"tier_{i}") for i in range(len(TIERS))]
+        return {
+            "later_tax_rate": AssumptionEffect(
+                objective=[(var, 1.0) for var in tiers], objective_constant=-BALANCE
+            )
+        }
+
+
+@pytest.mark.parametrize("with_sos", [False, True])
+def test_gurobi_matches_the_closed_form(with_sos):
+    library = toy_library()
+    engine, toy = GurobiOptimizer(ConversionBuilder(with_sos)), ToyOptimizer()
+    for scenario_id in ("base", "lower_later_rate", "higher_later_rate"):
+        scenario = library.resolve(scenario_id)
+        solved, expected = engine.resolve_under(scenario), toy.resolve_under(scenario)
+        assert solved.objective_value == pytest.approx(expected.objective_value)
+        assert solved.strategy.decisions["conversion"][0] == pytest.approx(
+            expected.strategy.decisions["conversion"][0]
+        )
+        assert solved.gap == pytest.approx(0.0, abs=1e-9)
+        (row,) = engine.sensitivities(scenario)
+        assert row.marginal_value == pytest.approx(toy.sensitivities(scenario)[0].marginal_value)
+
+
+def test_fixed_evaluation_matches_and_measures_unfunded():
+    library = toy_library()
+    engine, toy = GurobiOptimizer(ConversionBuilder()), ToyOptimizer()
+    schedule = Carry(StrategyForm.SCHEDULE)
+    for amount in (0.0, 150_000.0, 500_000.0, 600_000.0):
+        for scenario_id in ("base", "higher_later_rate"):
+            scenario = library.resolve(scenario_id)
+            strategy = conversion(amount, "x")
+            got = engine.evaluate_fixed(strategy, scenario, schedule)
+            want = toy.evaluate_fixed(strategy, scenario, schedule)
+            assert got.objective_value == pytest.approx(want.objective_value)
+            assert got.unfunded == pytest.approx(want.unfunded)

@@ -5,6 +5,9 @@ A LangGraph scaffold for the internal analyst agent.
 - [`docs/agent-spec`](docs/agent-spec/README.md): the spec the scaffold is built from.
 - [`docs/prototype-plan`](docs/prototype-plan/README.md): the plan to run and tune it on
   a live model, with the [to-dos for the internal environment](docs/prototype-plan/README.md#to-dos-in-the-new-environment).
+- [`docs/counterfactual-tools`](docs/counterfactual-tools/README.md): Build Playbook
+  Part 9, the counterfactual analysis tools and their experimentation plan. A scaffold
+  of its core tier is in [`counterfactual/`](counterfactual/README.md).
 
 The agent is a stateless model that follows team-written skills over typed tools. The
 engines do the math, code makes every pass-or-fail decision, and the agent's wording is
@@ -97,6 +100,7 @@ check. `frame`, `optimize`, `simulate` and `adjust` can also leave straight to
 | `src/analyst_agent/graph.py`, `langgraph.json` | The graph LangGraph Studio loads |
 | `tests/contract/` | Engine conformance suite: runs against whichever engines are configured |
 | `tests/live/` | Live smoke tests against the configured model; skipped unless `ANALYST_AGENT_LIVE=1` |
+| `counterfactual/` | Core tier of the counterfactual tools: scenario library, shock bank, run records, the counterfactual card and the regret matrix, over toy engines. Separate from the agent package |
 | `benchmark/` | The `retirement-scenario-synth` skill and the 78 synthetic benchmark range specs it produces for the mccheck checker |
 
 ## Where each rule is enforced
