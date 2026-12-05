@@ -129,6 +129,22 @@ def test_a_heuristic_optimizer_is_flagged_not_stopped():
     assert report.optimizer.values[row, 1] == card.regret
 
 
+def test_a_beaten_cell_is_flagged_once_on_the_base_card():
+    # The base card checks the recommendation against the base optimum twice (as the
+    # recommended run and as the exposed run); the flag is given once, as in the matrix.
+    class Heuristic(ToyOptimizer):
+        exact = False
+
+        def _best(self, later_rate):
+            return 0.0  # its "optimum" converts nothing
+
+    bench = toy_workbench(paths=200)
+    bench = Workbench(Heuristic(), bench.simulator, bench.library, bench.bank, bench.store)
+    better = conversion(150_000.0, "Better", "recommended")
+    flags = counterfactual_card(bench, "base", recommended=better).flags
+    assert len(flags) == 1 and "'base', 'Better'" in flags[0]
+
+
 def test_the_card_stops_where_the_matrix_stops():
     class BrokenHigh(ToyOptimizer):
         def resolve_under(self, scenario):

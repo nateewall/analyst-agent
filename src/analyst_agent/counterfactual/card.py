@@ -183,5 +183,5 @@ def counterfactual_card(
         exposed_unfunded=exposed.unfunded,
         exposed_unfunded_rate=sim_exposed.unfunded_rate,
         run_ids=tuple(dict.fromkeys(run_ids)),
-        flags=tuple(flags),
+        flags=tuple(dict.fromkeys(flags)),  # the base card checks one cell twice
     )

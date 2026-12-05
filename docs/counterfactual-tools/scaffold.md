@@ -80,7 +80,10 @@ sensitivities, stress paths, attribution, the hedged solve and the rest) are not
   simulator's own form: `schedule` for the toy, `commit_and_recourse:1` (with
   hindsight) for Owl.
 - A strategy that beats a scenario's optimum by more than the gap stops the card and
-  the matrix (`RegretInvariantError`). That means an engine is wrong.
+  the matrix (`RegretInvariantError`) when the optimizer is exact (the toy, Gurobi):
+  an engine is then wrong. Owl's optimizer is not exact (`exact = False`), so there
+  the cell's regret is reported as zero, not inside the gap, and the card and the
+  matrix carry a flag. The reference stays the optimizer's own optimum.
 
 ## Plugging in engines
 
