@@ -16,7 +16,7 @@ from .engines import FixedEvaluation, PathOutcomes, Sensitivity, SolveResult
 from .records import RunStore
 from .scenarios import Assumption, Change, ResolvedScenario, Scenario, ScenarioLibrary
 from .shocks import MarketSetSpec, ShockBank
-from .strategies import Carry, Strategy
+from .strategies import SIMULATOR_DEFAULT, Carry, Strategy
 from .workbench import Workbench
 
 BALANCE = 500_000.0
@@ -96,12 +96,15 @@ class ToyOptimizer:
                 valid_low=max((r for r in rates if r < rate), default=0.0),
                 valid_high=min((r for r in rates if r >= rate), default=1.0),
                 unique=rate not in rates,
+                method="closed_form",
             ),
         )
 
 
 class ToySimulator:
-    version = "toy-simulator-0.1"
+    version = "toy-simulator-0.2"
+    # It spends the planned schedule on every path, whatever the path does.
+    carry = SIMULATOR_DEFAULT
 
     def __init__(self, balance: float = BALANCE, tiers=TIERS) -> None:
         self.balance, self.tiers = balance, tiers
@@ -150,12 +153,18 @@ class ToySimulator:
             bank=bank.fingerprint,
             draw_mode=scenario.draw_mode,
             per_path={"success": funded, "terminal_wealth": wealth, "shortfall": shortfall},
+            per_path_better={"terminal_wealth": "higher", "shortfall": "lower"},
             figures={
                 "probability_of_success": float(funded.mean()),
                 "median_net_to_heirs": float(np.median(wealth)),
                 "shortfall_severity": float(np.median(shortfall[~funded]))
                 if (~funded).any()
                 else 0.0,
+                # The toy does not model these. Fixed values keep the figure set complete.
+                "sustainable_spending": float(spending * funded.mean()),
+                "healthcare_risk": 0.0,
+                "early_retirement_risk": 0.0,
+                "inflation_risk": 0.0,
             },
             unfunded_rate=1.0 if planned > self.balance else 0.0,
         )
@@ -166,7 +175,7 @@ def toy_library() -> ScenarioLibrary:
     return ScenarioLibrary(
         version="toy-0",
         assumptions=(
-            Assumption("later_tax_rate", 0.23, "objective_bound_rhs", "law", "key"),
+            Assumption("later_tax_rate", 0.23, "objective_bound_rhs", "law", "key", step=0.01),
             Assumption("expected_return", 0.05, "coefficient", "capital market assumptions"),
             Assumption("volatility", 0.12, None, "capital market assumptions"),
             Assumption("spending", 20_000.0, "objective_bound_rhs", "client", "key"),
@@ -207,6 +216,7 @@ def toy_bank(paths: int = 2_000, years: int = 25, seed: int = 1001) -> ShockBank
 
 
 def toy_workbench(paths: int = 2_000) -> Workbench:
+    """For the tests and the demo only. It reads no plan, so it is not a settings choice."""
     return Workbench(
         optimizer=ToyOptimizer(),
         simulator=ToySimulator(),

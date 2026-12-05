@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from counterfactual import (
+from analyst_agent.counterfactual import (
     NotPaired,
     Workbench,
     compare_paired,
@@ -12,8 +12,8 @@ from counterfactual import (
     resolve_under,
     simulate_under,
 )
-from counterfactual.toy import conversion, toy_bank, toy_workbench
-from counterfactual.workbench import _exact_sign_test
+from analyst_agent.counterfactual.toy import conversion, toy_bank, toy_workbench
+from analyst_agent.counterfactual.workbench import _exact_sign_test
 
 
 @pytest.fixture

@@ -1,6 +1,6 @@
 """Print the worked example on the toy engines.
 
-python3 -m counterfactual.demo
+uv run python -m analyst_agent.counterfactual.demo
 """
 
 from .card import counterfactual_card
@@ -18,29 +18,35 @@ def main() -> None:
     )
     report = regret_matrix(bench, scenarios, extra)
 
-    print("Regret matrix, optimizer layer ($ thousands, after tax, today)\n")
+    print(
+        f"Regret matrix, optimizer layer ($ thousands, after tax, today; "
+        f"form {report.optimizer.carry})\n"
+    )
     print(report.optimizer.to_markdown(scale=1_000))
     print(f"\nLowest maximum regret: {report.optimizer.lowest_max_regret()}")
 
     layer = report.simulated["probability_of_success"]
-    print("\nRegret matrix, simulated layer: probability of success (points)\n")
+    print(
+        f"\nRegret matrix, simulated layer: probability of success (points; form {layer.carry})\n"
+    )
     print(layer.to_markdown(scale=0.01))
     for flag in layer.flags:
         print(f"Flag: {flag}")
 
     card = counterfactual_card(bench, "higher_later_rate")
     o = card.optimizer
-    print(f"\nCounterfactual card: {card.scenario_id} (hypothetical, form {card.carry})\n")
-    print("| Measure | Base | Exposed | Adapted | Damage | Recovered |")
-    print("| --- | --- | --- | --- | --- | --- |")
+    print(f"\nCounterfactual card: {card.scenario_id} (hypothetical)\n")
+    print("Damage is harm and recovered is gain, each in the measure's own direction.\n")
+    print("| Measure | Form | Recommended | Exposed | Adapted | Damage | Recovered |")
+    print("| --- | --- | --- | --- | --- | --- | --- |")
     print(
-        f"| objective ($) | {o.base:,.0f} | {o.exposed:,.0f} | {o.adapted:,.0f} "
-        f"| {o.damage:,.0f} | {o.recovered:,.0f} |"
+        f"| objective ($) | {o.carry} | {o.recommended:,.0f} | {o.exposed:,.0f} "
+        f"| {o.adapted:,.0f} | {o.damage:,.0f} | {o.recovered:,.0f} |"
     )
     for row in card.simulated:
         print(
-            f"| {row.name} | {row.base:,.3f} | {row.exposed:,.3f} | {row.adapted:,.3f} "
-            f"| {row.damage:,.3f} | {row.recovered:,.3f} |"
+            f"| {row.name} | {row.carry} | {row.recommended:,.3f} | {row.exposed:,.3f} "
+            f"| {row.adapted:,.3f} | {row.damage:,.3f} | {row.recovered:,.3f} |"
         )
     c = card.success_comparison
     print(

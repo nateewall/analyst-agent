@@ -8,7 +8,9 @@ What every implementation must do (checked by ``tests/contract/test_engine_contr
 which runs against whatever ``ANALYST_AGENT_ENGINES`` selects):
 
 1. ``Optimizer.optimize`` returns an `OptimizeResult` for the plan and strategy ID it
-   was given, with the strategy's yearly cashflows.
+   was given, with the strategy's yearly cashflows, and its ``decisions``: each named
+   decision with one value per plan year, year 0 being now, so the counterfactual tools
+   can carry the strategy into a scenario.
 2. ``Simulator.simulate`` returns a `SimulateResult` with every metric in
    `placeholders.METRICS` and the unfunded rate, on exactly the market set the
    harness passes. With ``solution=None`` it simulates the base plan as it stands;
@@ -20,15 +22,23 @@ which runs against whatever ``ANALYST_AGENT_ENGINES`` selects):
    to the advisor. Any other exception is a bug and fails the run.
 5. ``version`` names the engine build. It goes on every run record and on the version
    manifest, so every figure can be traced to the engine that produced it.
+
+An engine package that supports scenarios also sets ``Engines.counterfactual``, a
+`analyst_agent.counterfactual.CounterfactualEngines`, so the same plug-in serves the
+counterfactual tools. Its base scenario must reproduce ``optimize`` and ``simulate``
+exactly on the same market set (Part 9's stage-0 check, in tests/contract).
 """
 
 from dataclasses import dataclass
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
 from ..contracts import OptimizeResult, PlanDocument, SimulateResult
 from ..placeholders import MarketSet
 
-ENGINE_CONTRACT_VERSION = "0.2.0"
+if TYPE_CHECKING:
+    from ..counterfactual.engines import CounterfactualEngines
+
+ENGINE_CONTRACT_VERSION = "0.3.0"
 
 
 class CannotRepresent(Exception):
@@ -61,6 +71,8 @@ class Engines:
     optimizer: Optimizer
     simulator: Simulator
     contract_version: str = ENGINE_CONTRACT_VERSION
+    # Set by an engine package that supports scenarios; None otherwise.
+    counterfactual: "CounterfactualEngines | None" = None
 
     @property
     def version(self) -> str:

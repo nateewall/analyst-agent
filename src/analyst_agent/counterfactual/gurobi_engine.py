@@ -18,8 +18,13 @@ constraints change"):
 - The solver gap is part of every regret figure, so solves run with ``MIPGap`` at
   zero unless told otherwise, and the gap achieved is returned.
 
+Both G1 and G2 report the penalized objective (the unfunded slack's penalty
+included), so a scenario's optimum evaluated in its own scenario gives the optimum
+back and its regret is zero. The unfunded dollars are reported beside it.
+
 TODO(engines), in the order the playbook's experiments need them:
-- X1: compare a re-solve started from the previous solution with a fresh build.
+- X1: compare a re-solve started from the previous solution with a fresh build. No
+  warm start is used now, so figures never depend on the order scenarios are solved.
 - X3, X4: check sensitivities against re-solves, and flag duals that are not unique.
 - Z5: send a regret-matrix column through one multi-scenario call (fixing a decision
   is a bound change) and measure it against the loop in `regret.regret_matrix`.
@@ -76,12 +81,17 @@ class ModelBuilder(Protocol):
         ...
 
     def unfunded_vars(self, model: Any) -> Sequence[Any]:
-        """Penalized slack on the funding constraints. Zero in an ordinary solve."""
+        """Penalized slack on the funding constraints. Nonzero only where no strategy
+        can fund what the scenario asks for."""
         ...
 
     def assumption_effects(self, model: Any) -> Mapping[str, AssumptionEffect]:
         """The assumptions this model can give a sensitivity for."""
         ...
+
+
+class Infeasible(SolveFailed):
+    """Gurobi proved the model infeasible."""
 
 
 class GurobiOptimizer:
@@ -92,33 +102,43 @@ class GurobiOptimizer:
             raise ImportError("GurobiOptimizer needs gurobipy")
         self.builder = builder
         self.mip_gap = mip_gap
-        self.version = f"gurobi:{builder.version}"
+        self.version = f"gurobi:{builder.version}:gap{mip_gap:g}"
         self.sense: Sense = builder.sense
-        self._models: dict[tuple[str, str], Any] = {}
-        self._last: dict[str, float] = {}
+        # One plan per instance. Keyed on the resolved values, never on the name alone.
+        self._models: dict[str, tuple[Any, float]] = {}
 
     # shared ----------------------------------------------------------------
 
     def _optimize(self, model: Any) -> float:
-        """Solve and return the relative gap achieved."""
+        """Solve and return the relative gap achieved.
+
+        Raises `SolveFailed` unless the solve reached optimality. An infeasible model
+        raises `Infeasible`, which the fixed evaluation turns into ``feasible=False``.
+        """
         model.Params.MIPGap = self.mip_gap
-        for name, value in self._last.items():
-            var = model.getVarByName(name)
-            if var is not None:
-                var.Start = value
         model.optimize()
+        if model.Status in (GRB.INFEASIBLE, GRB.INF_OR_UNBD):
+            raise Infeasible(f"Gurobi status {model.Status}: infeasible")
         if model.Status != GRB.OPTIMAL:
-            raise SolveFailed(f"Gurobi status {model.Status}")
+            # TIME_LIMIT, SUBOPTIMAL and the rest: not an answer, and not "infeasible".
+            raise SolveFailed(f"Gurobi stopped with status {model.Status} before optimality")
         return float(model.MIPGap) if model.IsMIP else 0.0
 
     def _solved(self, scenario: ResolvedScenario) -> tuple[Any, float]:
-        key = (scenario.scenario_id, scenario.version)
+        key = scenario.values_hash
         if key not in self._models:
             model = self.builder.build(scenario.assumptions)
-            gap = self._optimize(model)
-            self._last = {v.VarName: v.X for v in model.getVars()}
+            try:
+                gap = self._optimize(model)
+            except Infeasible as error:
+                raise SolveFailed(
+                    f"no plan is feasible under {scenario.scenario_id!r}: {error}"
+                ) from None
             self._models[key] = (model, gap)
         return self._models[key]
+
+    def _unfunded(self, model: Any) -> float:
+        return float(sum(v.X for v in self.builder.unfunded_vars(model)))
 
     # G1 --------------------------------------------------------------------
 
@@ -140,6 +160,7 @@ class GurobiOptimizer:
             objective_value=float(model.ObjVal),
             status="optimal",
             gap=gap,
+            unfunded=self._unfunded(model),
         )
 
     # G2 --------------------------------------------------------------------
@@ -149,25 +170,33 @@ class GurobiOptimizer:
     ) -> FixedEvaluation:
         model = self.builder.build(scenario.assumptions)
         for name, variables in self.builder.decision_vars(model).items():
+            if name not in strategy.decisions:
+                raise SolveFailed(
+                    f"strategy {strategy.label!r} has no decision {name!r}, which the model fixes"
+                )
             values = strategy.decisions[name]
             years = (
                 len(variables)
                 if carry.form is StrategyForm.SCHEDULE
                 else min(carry.committed_years, len(variables))
             )
+            if len(values) < years:
+                raise SolveFailed(
+                    f"strategy {strategy.label!r} has {len(values)} years of {name!r}; "
+                    f"carrying it as {carry.key} needs {years}"
+                )
             for var, value in zip(variables[:years], values[:years], strict=True):
                 var.LB = value
                 var.UB = value
         model.update()
         try:
             gap = self._optimize(model)
-        except SolveFailed:
+        except Infeasible:
             return FixedEvaluation(scenario.scenario_id, float("nan"), float("nan"), False, 0.0)
-        unfunded = float(sum(v.X for v in self.builder.unfunded_vars(model)))
-        # Back the penalty out, so the value is comparable with an ordinary solve.
-        sign = 1.0 if self.sense == "max" else -1.0
-        value = float(model.ObjVal) + sign * self.builder.unfunded_penalty * unfunded
-        return FixedEvaluation(scenario.scenario_id, value, unfunded, True, gap)
+        # The penalized objective, the same basis as resolve_under.
+        return FixedEvaluation(
+            scenario.scenario_id, float(model.ObjVal), self._unfunded(model), True, gap
+        )
 
     # G3 --------------------------------------------------------------------
 
@@ -195,7 +224,7 @@ class GurobiOptimizer:
                 value += d_obj * lp.getVarByName(var.VarName).X
             low, high = self._range(lp, effect, scenario.assumptions[name])
             # TODO(X4): set `unique` by checking the basis for degeneracy.
-            rows.append(Sensitivity(name, float(value), low, high, unique=None))
+            rows.append(Sensitivity(name, float(value), low, high, unique=None, method="dual"))
         return tuple(rows)
 
     @staticmethod
@@ -210,5 +239,16 @@ class GurobiOptimizer:
         if d_rhs == 0:
             return None, None
         twin = lp.getConstrByName(constr.ConstrName)
-        ends = sorted(at + (bound - twin.RHS) / d_rhs for bound in (twin.SARHSLow, twin.SARHSUp))
-        return float(ends[0]), float(ends[1])
+        ends = []
+        for bound in (twin.SARHSLow, twin.SARHSUp):
+            # Gurobi reports an unbounded end as +/- GRB.INFINITY (1e100).
+            ends.append(None if abs(bound) >= GRB.INFINITY else at + (bound - twin.RHS) / d_rhs)
+        finite = sorted(e for e in ends if e is not None)
+        if len(finite) == 2:
+            return float(finite[0]), float(finite[1])
+        if not finite:
+            return None, None
+        # One end is unbounded: which side depends on the sign of d_rhs.
+        (end,) = finite
+        unbounded_low = (ends[0] is None) == (d_rhs > 0)
+        return (None, float(end)) if unbounded_low else (float(end), None)

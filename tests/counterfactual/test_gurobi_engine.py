@@ -9,9 +9,9 @@ import pytest
 gp = pytest.importorskip("gurobipy")
 from gurobipy import GRB  # noqa: E402
 
-from counterfactual import Carry, StrategyForm  # noqa: E402
-from counterfactual.gurobi_engine import AssumptionEffect, GurobiOptimizer  # noqa: E402
-from counterfactual.toy import BALANCE, TIERS, ToyOptimizer, conversion, toy_library  # noqa: E402
+from analyst_agent.counterfactual import Carry, StrategyForm  # noqa: E402
+from analyst_agent.counterfactual.gurobi_engine import AssumptionEffect, GurobiOptimizer  # noqa: E402
+from analyst_agent.counterfactual.toy import BALANCE, TIERS, ToyOptimizer, conversion, toy_library  # noqa: E402
 
 
 class ConversionBuilder:

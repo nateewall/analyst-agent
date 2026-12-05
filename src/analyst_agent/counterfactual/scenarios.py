@@ -12,6 +12,8 @@ says how it enters the optimization model and so what a counterfactual on it cos
 - ``None``: the assumption is not in the optimizer at all (simulator only).
 """
 
+import hashlib
+import json
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Literal
@@ -37,6 +39,8 @@ class Assumption:
     cost_class: CostClass | None
     owner: str
     disclosure: Disclosure = "undecided"
+    # One step of change, for sensitivities measured by re-solving. None: not bumped.
+    step: float | None = None
 
 
 @dataclass(frozen=True)
@@ -78,10 +82,24 @@ class ResolvedScenario:
     assumptions: Mapping[str, float]
     base: Mapping[str, float]
     draw_mode: DrawMode
+    library_version: str = ""
 
     def delta(self, name: str) -> float:
         """How far an assumption sits from its base value."""
         return self.assumptions[name] - self.base[name]
+
+    @property
+    def values_hash(self) -> str:
+        """Identifies everything that changes a run: values, base values, draw mode, library.
+
+        Cache keys and run records use this, not the scenario's own version string, so a
+        library revision that moves a base value never serves a stale cached run.
+        """
+        text = json.dumps(
+            [sorted(self.assumptions.items()), sorted(self.base.items()), self.draw_mode],
+            sort_keys=True,
+        )
+        return hashlib.sha256(f"{self.library_version}|{text}".encode()).hexdigest()[:16]
 
 
 @dataclass
@@ -138,6 +156,7 @@ class ScenarioLibrary:
             assumptions=values,
             base=base,
             draw_mode=scenario.draw_mode or self.base_draw_mode,
+            library_version=self.version,
         )
 
     def cost_class(self, scenario_id: str) -> CostClass | None:
@@ -157,6 +176,10 @@ class ScenarioLibrary:
         values = [self.get(i).probability for i in ids]
         if any(v is None for v in values):
             return None
+        if any(v < 0 for v in values):
+            raise ScenarioError("scenario probabilities cannot be negative")
+        if len(set(ids)) != len(ids):
+            raise ScenarioError("a scenario is listed twice, so its probability would count twice")
         if abs(sum(values) - 1.0) > 1e-9:
             raise ScenarioError("scenario probabilities do not sum to one")
         return dict(zip(ids, values, strict=True))

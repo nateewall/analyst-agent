@@ -13,10 +13,14 @@ The base market set stays locked. Scenario market sets are only ever produced he
 by code, from the bank and a scenario's assumption values.
 """
 
+import hashlib
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from functools import cached_property
 
 import numpy as np
+
+from ..placeholders import MarketSet
 
 
 @dataclass(frozen=True)
@@ -36,10 +40,36 @@ class ShockBank:
     # Years drawn together in the resampled mode, to keep some serial structure.
     block: int = 1
 
+    @classmethod
+    def for_market_set(
+        cls,
+        market_set: MarketSet,
+        years: int,
+        factors: Sequence[str] = ("portfolio",),
+        history: np.ndarray | None = None,
+        block: int = 1,
+    ) -> "ShockBank":
+        """The bank for one of the run's market sets (`placeholders.MARKET_SETS`).
+
+        Name, path count and seed come from the market set, so the single run and the
+        counterfactual tools draw from the same stored shocks. ``years`` is the plan's
+        horizon.
+        """
+        spec = MarketSetSpec(
+            market_set.name, market_set.paths, years, market_set.seed, tuple(factors)
+        )
+        return cls(spec, history=history, block=block)
+
     @property
     def fingerprint(self) -> str:
+        """Identifies the stored draws: everything that changes them, history included."""
         s = self.spec
-        return f"{s.name}:{s.seed}:{s.paths}x{s.years}x{len(s.factors)}"
+        digest = hashlib.sha256(repr((s.factors, self.block)).encode())
+        if self.history is not None:
+            history = np.ascontiguousarray(self.history, dtype=float)
+            digest.update(repr(history.shape).encode())
+            digest.update(history.tobytes())
+        return f"{s.name}:{s.seed}:{s.paths}x{s.years}x{len(s.factors)}:{digest.hexdigest()[:10]}"
 
     @cached_property
     def _streams(self) -> tuple[np.random.SeedSequence, np.random.SeedSequence]:

@@ -3,18 +3,20 @@
 import numpy as np
 import pytest
 
-from counterfactual import (
+from analyst_agent.counterfactual import (
     Assumption,
     Change,
     MatrixTooLarge,
     RegretInvariantError,
     Scenario,
+    ScenarioError,
     ScenarioLibrary,
     SolveFailed,
     Workbench,
     regret_matrix,
 )
-from counterfactual.toy import ToyOptimizer, conversion, toy_workbench
+from analyst_agent.counterfactual.toy import ToyOptimizer, conversion, toy_workbench
+from analyst_agent.placeholders import LEVEL_METRICS
 
 SCENARIOS = ("base", "lower_later_rate", "higher_later_rate")
 EXTRA = (
@@ -70,12 +72,10 @@ def test_equal_strategies_are_listed_once():
 
 
 def test_simulated_layer_uses_the_best_strategy_tested(report):
-    assert set(report.simulated) == {
-        "probability_of_success",
-        "median_net_to_heirs",
-        "shortfall_severity",
-    }
+    # Level metrics only: the stress metrics would duplicate library scenarios.
+    assert tuple(report.simulated) == LEVEL_METRICS
     for layer in report.simulated.values():
+        assert layer.carry == "schedule"
         assert layer.reference == "best strategy tested"
         assert (layer.values >= 0).all()
         assert (layer.values.min(axis=0) == 0).all()
@@ -86,7 +86,7 @@ def test_every_cell_traces_to_a_run(report):
     assert len(report.run_ids) == len(set(report.run_ids))
     # 3 solves, 15 fixed evaluations, 15 simulations.
     assert len(report.run_ids) == 33
-    assert report.carry == "commit_and_recourse:1"
+    assert report.optimizer.carry == "commit_and_recourse:1"
 
 
 def test_a_cell_that_beats_the_optimum_stops_the_tool():
@@ -152,3 +152,51 @@ def test_expected_regret_needs_probabilities():
     layer = regret_matrix(bench, ("base", "low", "high")).optimizer
     # Recommended: 0, 7,000 and 9,000 at weights 0.5, 0.25 and 0.25.
     assert layer.expected_regret[0] == pytest.approx(4_000)
+
+
+def _probability_bench():
+    library = ScenarioLibrary(
+        "p0",
+        [
+            Assumption("later_tax_rate", 0.23, "objective_bound_rhs", "law"),
+            Assumption("expected_return", 0.05, "coefficient", "cma"),
+            Assumption("volatility", 0.12, None, "cma"),
+            Assumption("spending", 20_000.0, "objective_bound_rhs", "client"),
+        ],
+        [
+            Scenario("low", "p0", "15%", (Change("later_tax_rate", 0.15),), probability=0.25),
+            Scenario("high", "p0", "30%", (Change("later_tax_rate", 0.30),), probability=0.25),
+        ],
+        base_probability=0.5,
+    )
+    bench = toy_workbench(paths=200)
+    return Workbench(bench.optimizer, bench.simulator, library, bench.bank, bench.store)
+
+
+def test_a_subset_of_a_weighted_library_reports_maximum_regret_only():
+    report = regret_matrix(_probability_bench(), ("base", "high"))
+    assert report.optimizer.expected_regret is None
+    assert any("do not sum to one" in flag for flag in report.flags)
+
+
+def test_a_column_listed_twice_or_unknown_fails_before_any_solve():
+    bench = toy_workbench(paths=200)
+    with pytest.raises(ScenarioError, match="listed twice"):
+        regret_matrix(bench, ("base", "base"))
+    with pytest.raises(ScenarioError, match="not in the library"):
+        regret_matrix(bench, ("base", "nowhere"))
+    assert bench.store.misses == 0
+
+
+def test_the_cap_is_checked_before_any_solve():
+    bench = toy_workbench(paths=200)
+    with pytest.raises(MatrixTooLarge):
+        regret_matrix(bench, SCENARIOS, EXTRA, max_cells=10)
+    assert bench.store.misses == 0
+
+
+def test_the_run_recommendation_leads_the_rows():
+    nothing = conversion(0.0, "Run's strategy", "recommended")
+    report = regret_matrix(toy_workbench(paths=200), SCENARIOS, recommended=nothing)
+    assert report.optimizer.rows[0] == "Run's strategy"
+    assert np.allclose(report.optimizer.values[0], (6_500, 1_500, 26_000))

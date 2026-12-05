@@ -23,6 +23,7 @@ RecordKind = Literal[
     "render",  # agent: model, tokens, time   (written)
     "guard_decision",  # output guard         (written)
     "final_output",  # respond                (written)
+    "counterfactual_run",  # counterfactual RunStore (written)
     "held_out_evaluation",  # evaluation, hidden from the agent
     "evaluation_record",  # offline scoring
     "expert_review",  # expert panel

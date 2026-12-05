@@ -1,0 +1,120 @@
+"""C1. The counterfactual card. Covers experiment Z2: the three runs add up."""
+
+import pytest
+
+from analyst_agent.counterfactual import (
+    RegretInvariantError,
+    Workbench,
+    counterfactual_card,
+    regret_matrix,
+)
+from analyst_agent.counterfactual.toy import ToyOptimizer, conversion, toy_workbench
+from analyst_agent.placeholders import LEVEL_METRICS
+
+
+@pytest.fixture(scope="module")
+def bench():
+    return toy_workbench(paths=1_000)
+
+
+def _sign(row):
+    return 1.0 if row.better == "higher" else -1.0
+
+
+def test_damage_plus_recovered_is_the_total_change(bench):
+    # Z2, oriented: harm plus gain is the total change in the measure's good direction.
+    card = counterfactual_card(bench, "higher_later_rate")
+    for row in (card.optimizer, *card.simulated):
+        total = _sign(row) * (row.adapted - row.recommended)
+        assert row.recovered - row.damage == pytest.approx(total)
+
+
+def test_card_matches_the_worked_example(bench):
+    card = counterfactual_card(bench, "higher_later_rate")
+    assert card.hypothetical
+    assert card.optimizer_carry == "commit_and_recourse:1"
+    # The toy simulator spends the full schedule: its rows say so.
+    assert card.simulated_carry == "schedule"
+    assert card.optimizer.recommended == pytest.approx(391_500)
+    assert card.optimizer.exposed == pytest.approx(367_000)
+    assert card.optimizer.adapted == pytest.approx(376_000)
+    assert card.optimizer.damage == pytest.approx(24_500)
+    assert card.optimizer.recovered == card.regret == pytest.approx(9_000)
+    assert not card.regret_within_gap
+    assert card.first_year_change == {"conversion": 150_000.0}
+    assert len(card.run_ids) == 6
+
+
+def test_the_card_reports_level_metrics_only(bench):
+    card = counterfactual_card(bench, "higher_later_rate")
+    assert tuple(row.name for row in card.simulated) == LEVEL_METRICS
+
+
+def test_regret_on_the_card_is_the_matrix_cell(bench):
+    card = counterfactual_card(bench, "lower_later_rate")
+    layer = regret_matrix(bench, ("base", "lower_later_rate")).optimizer
+    assert card.regret == pytest.approx(layer.values[0, 1])
+
+
+def test_adapting_helps_on_the_same_draws(bench):
+    card = counterfactual_card(bench, "higher_later_rate")
+    comparison = card.success_comparison
+    assert comparison.only_a > comparison.only_b
+    success = next(r for r in card.simulated if r.name == "probability_of_success")
+    assert success.damage > 0 < success.recovered
+    assert comparison.mean_difference == pytest.approx(success.recovered)
+
+
+def test_damage_is_harm_for_a_lower_is_better_metric(bench):
+    card = counterfactual_card(bench, "higher_later_rate")
+    severity = next(r for r in card.simulated if r.name == "shortfall_severity")
+    assert severity.better == "lower"
+    # A rise in a lower-is-better metric is harm: damage takes its sign.
+    assert severity.damage == pytest.approx(severity.exposed - severity.recommended)
+    assert severity.recovered == pytest.approx(severity.exposed - severity.adapted)
+
+
+def test_a_simulator_only_scenario_has_damage_and_nothing_to_recover(bench):
+    # Lower returns do not move the toy optimum, so re-planning recovers nothing.
+    card = counterfactual_card(bench, "lower_returns")
+    assert card.regret == 0.0 and card.regret_within_gap
+    success = next(r for r in card.simulated if r.name == "probability_of_success")
+    assert success.damage > 0
+    assert success.recovered == 0.0
+
+
+def test_the_draw_mode_can_be_the_scenario(bench):
+    card = counterfactual_card(bench, "resampled_history")
+    success = next(r for r in card.simulated if r.name == "probability_of_success")
+    assert success.exposed != success.recommended
+    assert card.regret == 0.0
+
+
+def test_a_second_card_reuses_every_run(bench):
+    counterfactual_card(bench, "higher_later_rate")
+    before = bench.store.misses
+    counterfactual_card(bench, "higher_later_rate")
+    assert bench.store.misses == before
+
+
+def test_the_card_explains_the_strategy_it_is_given(bench):
+    # The run's own strategy, not the card's re-solve: here, converting nothing.
+    nothing = conversion(0.0, "Run's strategy", "recommended")
+    card = counterfactual_card(bench, "higher_later_rate", recommended=nothing)
+    assert card.optimizer.recommended == pytest.approx(385_000)  # 500k at 23%
+    assert card.regret == pytest.approx(26_000)  # the matrix cell for no conversion
+    assert card.first_year_change == {"conversion": 300_000.0}
+
+
+def test_the_card_stops_where_the_matrix_stops():
+    class BrokenHigh(ToyOptimizer):
+        def resolve_under(self, scenario):
+            result = super().resolve_under(scenario)
+            if scenario.scenario_id != "higher_later_rate":
+                return result
+            return type(result)(**{**result.__dict__, "objective_value": 350_000.0})
+
+    bench = toy_workbench(paths=200)
+    bench = Workbench(BrokenHigh(), bench.simulator, bench.library, bench.bank, bench.store)
+    with pytest.raises(RegretInvariantError):
+        counterfactual_card(bench, "higher_later_rate")

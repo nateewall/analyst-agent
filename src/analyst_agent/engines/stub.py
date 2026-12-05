@@ -56,27 +56,38 @@ def base_success(p: dict[str, float]) -> float:
 class StubEngine:
     """Implements both the Optimizer and the Simulator interfaces."""
 
-    version = "stub-0.2"
+    version = "stub-0.3"
 
     def optimize(self, plan: PlanDocument, strategy_id: str) -> OptimizeResult:
         p = _read(plan)
         success = self._success(p, optimized=True)
-        start = int(p["retirement_age"])
-        withdrawal = p["annual_spending"] - p["guaranteed_income"]
+        age, retire, end = int(p["age"]), int(p["retirement_age"]), int(p["plan_end_age"])
+        withdrawal = round(p["annual_spending"] - p["guaranteed_income"], -2)
+        yearly = []
+        for at in range(age, end + 1):
+            retired = at >= retire
+            # Conversions in the first three years of retirement, largest first.
+            k = at - retire
+            conversion = round(p["savings"] * p["tax_deferred_share"] * 0.02 * (3 - k), -2)
+            yearly.append(
+                YearCashflow(
+                    age=at,
+                    contribution=0.0 if retired else p["annual_contribution"],
+                    conversion=conversion if 0 <= k < 3 else 0.0,
+                    withdrawal=withdrawal if retired else 0.0,
+                )
+            )
         return OptimizeResult(
             strategy_id=strategy_id,
             plan_id=plan.plan_id,
-            yearly=tuple(
-                YearCashflow(
-                    age=start + i,
-                    contribution=0.0,
-                    conversion=round(p["savings"] * p["tax_deferred_share"] * 0.02 * (3 - i), -2),
-                    withdrawal=round(withdrawal, -2),
-                )
-                for i in range(3)
-            ),
+            yearly=tuple(yearly),
             objective="probability_of_success",
             objective_value=success,
+            decisions={
+                "contribution": tuple(y.contribution for y in yearly),
+                "conversion": tuple(y.conversion for y in yearly),
+                "withdrawal": tuple(y.withdrawal for y in yearly),
+            },
         )
 
     def simulate(

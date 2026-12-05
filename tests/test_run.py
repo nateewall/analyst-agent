@@ -76,7 +76,7 @@ def test_every_record_carries_the_manifest_in_order(deps, analyst, plan):
         "final_output",
     ]
     manifest = deps.log.records[0].manifest
-    assert (manifest.engine, manifest.weaknesses) == ("stub-0.2+stub-0.2", "stub-0.1")
+    assert (manifest.engine, manifest.weaknesses) == ("stub-0.3+stub-0.3", "stub-0.1")
     assert all(r.manifest == manifest for r in deps.log.records)
     assert len({r.request_id for r in deps.log.records}) == 1
 

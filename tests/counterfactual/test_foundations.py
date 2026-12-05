@@ -1,11 +1,9 @@
 """F1 to F4: scenario library, strategy forms, shock bank, run record and cache."""
 
-import json
-
 import numpy as np
 import pytest
 
-from counterfactual import (
+from analyst_agent.counterfactual import (
     Assumption,
     Carry,
     Change,
@@ -17,8 +15,9 @@ from counterfactual import (
     ScenarioLibrary,
     ShockBank,
     StrategyForm,
+    plan_version,
 )
-from counterfactual.toy import conversion, toy_bank, toy_library
+from analyst_agent.counterfactual.toy import conversion, toy_bank, toy_library
 
 # F1 --------------------------------------------------------------------------
 
@@ -144,7 +143,7 @@ def _record(result, run_id):
     return RunRecord(run_id, "solve", "e1", "p1", "base", "v0", summary={"value": result})
 
 
-def test_store_reuses_a_run_and_ids_are_reproducible(tmp_path):
+def test_store_reuses_a_run_and_ids_are_reproducible():
     calls = []
     store = RunStore("p1")
 
@@ -162,7 +161,52 @@ def test_store_reuses_a_run_and_ids_are_reproducible(tmp_path):
     different_plan = RunStore("p2").run("solve", ("e1", "base"), compute, _record)
     assert different_plan[1].run_id != first[1].run_id
 
-    path = tmp_path / "runs.jsonl"
-    store.write_jsonl(path)
-    (line,) = path.read_text().splitlines()
-    assert json.loads(line)["summary"] == {"value": 42.0}
+
+def test_store_writes_each_new_run_to_the_log_with_the_manifest():
+    from analyst_agent import Analyst
+    from analyst_agent.fixtures import demo_deps, job_loss_at_58
+    from analyst_agent.logs import MemoryLog
+
+    log = MemoryLog()
+    manifest = Analyst(demo_deps()).manifest
+    store = RunStore.for_plan(job_loss_at_58(), log=log, manifest=manifest, request_id="req-x")
+    store.run("solve", ("e1", "base"), lambda: float("nan"), _record)
+    store.run("solve", ("e1", "base"), lambda: 1.0, _record)  # cached: no second record
+    (record,) = log.of("counterfactual_run")
+    assert (record.request_id, record.manifest) == ("req-x", manifest)
+    assert record.body["plan_id"] == "demo-job-loss-58"
+    assert record.body["summary"] == {"value": None}  # NaN is not JSON
+    assert store.plan_version == plan_version(job_loss_at_58())
+
+
+def test_a_store_that_logs_needs_the_manifest():
+    from analyst_agent.logs import MemoryLog
+
+    with pytest.raises(ValueError, match="manifest"):
+        RunStore("p1", log=MemoryLog())
+
+
+def test_scenario_identity_covers_base_values_and_library_version():
+    library = toy_library()
+    moved = ScenarioLibrary(
+        "toy-1",
+        [
+            Assumption(
+                a.name, a.base + (0.01 if a.name == "expected_return" else 0), a.cost_class, a.owner
+            )
+            for a in library.assumptions
+        ],
+        library.scenarios,
+    )
+    # Same scenario ID and version string, different values: different identity.
+    assert library.resolve("lower_returns").version == moved.resolve("lower_returns").version
+    assert (
+        library.resolve("lower_returns").values_hash != moved.resolve("lower_returns").values_hash
+    )
+
+
+def test_bank_fingerprint_covers_history_and_block():
+    a = toy_bank(paths=50, years=5)
+    b = ShockBank(a.spec, history=a.history[:-1], block=a.block)
+    c = ShockBank(a.spec, history=a.history, block=a.block + 1)
+    assert len({a.fingerprint, b.fingerprint, c.fingerprint}) == 3

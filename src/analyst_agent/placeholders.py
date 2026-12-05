@@ -6,6 +6,7 @@ arrives, most likely with the engine contracts.
 """
 
 from dataclasses import dataclass
+from typing import Literal
 
 from .contracts import Better, Unit
 
@@ -25,6 +26,9 @@ MARKET_SETS: dict[str, MarketSet] = {
     "loop-v0": MarketSet("loop-v0", 1_000, 1001, "run"),
     # Evaluation only. Hidden from the agent.
     "heldout-v0": MarketSet("heldout-v0", 1_000, 2002, "evaluation"),
+    # For Owl: every path is a full re-optimization (about 0.05 s for one person, 0.3 s
+    # for a couple), so the prototype runs on fewer paths. Same seed as loop-v0.
+    "owl-mc-v0": MarketSet("owl-mc-v0", 100, 1001, "run"),
 }
 
 
@@ -35,6 +39,10 @@ class MetricSpec:
     definition: str
     unit: Unit
     better: Better
+    # "level": a figure about the plan on the run's market set. "stress": a drop under a
+    # fixed stress. The counterfactual card and matrix report level metrics only, so a
+    # stress figure is never set beside a library scenario that asks the same question.
+    kind: Literal["level", "stress"] = "level"
 
 
 # The metrics every simulation must return, and the comparison reports.
@@ -75,6 +83,7 @@ METRICS: dict[str, MetricSpec] = {
             "Drop in probability of success under high healthcare costs",
             "points",
             "lower",
+            "stress",
         ),
         MetricSpec(
             "early_retirement_risk",
@@ -82,6 +91,7 @@ METRICS: dict[str, MetricSpec] = {
             "Drop in probability of success under poor returns early in retirement",
             "points",
             "lower",
+            "stress",
         ),
         MetricSpec(
             "inflation_risk",
@@ -89,12 +99,14 @@ METRICS: dict[str, MetricSpec] = {
             "Drop in probability of success under high inflation",
             "points",
             "lower",
+            "stress",
         ),
     )
 }
 
 # The metric the explanation leads with.
 PRIMARY_METRIC = "probability_of_success"
+LEVEL_METRICS: tuple[str, ...] = tuple(m.name for m in METRICS.values() if m.kind == "level")
 
 # Key assumptions may be disclosed. Protected ones never are.
 KEY_ASSUMPTIONS: tuple[str, ...] = (
