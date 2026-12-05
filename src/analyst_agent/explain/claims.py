@@ -161,7 +161,7 @@ def build_packet(
     packet.add(
         "recommendation",
         "must_say",
-        "The optimizer re-solved the plan's yearly contributions, conversions and withdrawals.",
+        "The optimizer re-solved the plan's yearly Roth conversions and withdrawals.",
     )
 
     # Every weakness found on either plan, with how much it changed.

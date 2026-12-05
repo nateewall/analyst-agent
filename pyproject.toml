@@ -40,6 +40,9 @@ dev = [
     "pyyaml>=6.0",
     "ruff>=0.17.6",
 ]
+owl = [
+    "owlplanner==2026.11.19",
+]
 studio = [
     "langgraph-cli[inmem]>=0.4.43",
 ]

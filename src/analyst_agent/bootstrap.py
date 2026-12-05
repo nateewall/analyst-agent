@@ -41,8 +41,17 @@ def _plugin(name: str, choice: str, stub, expected: type, settings: Settings):
     return component
 
 
+def _owl_engines(settings: Settings) -> Engines:
+    from .engines.owl import owl_engines
+
+    return owl_engines(settings)
+
+
 def build_engines(settings: Settings) -> Engines:
-    """The optimizer and the simulator ANALYST_AGENT_ENGINES selects."""
+    """The optimizer and the simulator ANALYST_AGENT_ENGINES selects: ``stub``, ``owl``
+    (needs ``uv sync --group owl``), or a ``package.module:factory``."""
+    if settings.engines == "owl":
+        return _plugin("ANALYST_AGENT_ENGINES", "stub", _owl_engines, Engines, settings)
     return _plugin("ANALYST_AGENT_ENGINES", settings.engines, stub_engines, Engines, settings)
 
 

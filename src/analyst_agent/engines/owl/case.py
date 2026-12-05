@@ -1,0 +1,276 @@
+"""An Owl case as the scaffold's plan body: validated strictly, built into an Owl plan.
+
+The plan body for Owl (``PlanDocument.schema_version == "owl-case-1"``) is:
+
+    {
+      "case": { ... },        # an Owl case in Owl's own TOML/dict schema
+      "timeseries": {         # optional: wages and contributions by person and year
+        "<name>": {"years": [2026, 2027], "anticipated wages": [80000, 80000], ...}
+      }
+    }
+
+Owl itself does not validate a case: a misspelled key silently falls back to a default
+and a missing birth date becomes 1965-01-15. So this module checks every key against
+Owl's schema and refuses anything it does not know.
+
+It also refuses what the plan may not set, because the harness sets it from the
+scenario library (the firm's assumptions, never the caller's):
+
+- market returns and inflation, and how they are drawn (``rates_selection`` except the
+  heirs, liquidation and dividend rates);
+- tax-law timing (``obbba_expiration_year``), Social Security cuts, and excess
+  medical inflation;
+- Roth conversion pins (``Roth conv`` and ``Roth conv fixed``): those are strategy.
+
+And it refuses the solver options whose mixed-integer solves take tens of seconds to
+minutes, which every simulated path would repeat.
+"""
+
+import copy
+import io
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from ...contracts import PlanDocument
+from ..base import CannotRepresent
+
+OWL_SCHEMA = "owl-case-1"
+UNITS = {"1": 1.0, "k": 1_000.0, "M": 1_000_000.0}
+
+# Keys in rates_selection a plan may set. Everything else there is the firm's.
+_PLAN_RATE_KEYS = {
+    "heirs_rate_on_tax_deferred_estate",
+    "liquidation_tax_rate",
+    "liquidation_capgains_rate",
+    "dividend_rate",
+}
+_FIRM_KEYS = {
+    "fixed_income": {"social_security_trim_pct", "social_security_trim_year"},
+    "optimization_parameters": {"medical_inflation_excess"},
+}
+_SLOW_OPTIONS = {
+    "withSSAges": "claiming-age optimization runs one solve per claiming month",
+    "withdrawalOrder": "taxable-first ordering is a mixed-integer solve of 20-50 s",
+    "mipStrategy": "a mixed-integer strategy",
+    "breakpointMethod": "a mixed-integer breakpoint method",
+    "localSearchTime": "local search",
+    "localSearchStepTime": "local search",
+    "localSearchRadius": "local search",
+    "localSearchStepNodes": "local search",
+}
+# Every solve() option Owl 2026.11.19 knows (plan.py, Plan.solve knownOptions).
+_KNOWN_SOLVER_OPTIONS = {
+    "absTol", "bequest", "epsilon", "gap", "maxIter", "maxRothConversion",
+    "minTaxableBalance", "netSpending", "noLateSurplus", "noRothConversions", "oppCostX",
+    "previousMAGIs", "relTol", "residualTol", "solver", "spendingSlack", "timePreference",
+    "startRothConversions", "stopRothConversions", "swapRothConverters", "maxTime",
+    "mipMaxNodes", "includeMedicarePartD", "medicarePartDBasePremium", "numThreads",
+    "units", "verbose", "withACA", "withLTCG", "withNIIT", "withSeniorBonus", "withMedicare",
+    "withSSTaxability", "withSSAges", "withDuals", "withdrawalOrder", "mipStrategy",
+    "breakpointMethod", "localSearchTime", "localSearchStepTime", "localSearchRadius",
+    "localSearchStepNodes", "partialBequestWeight", "mipScaleOrder",
+}  # fmt: skip
+_TIMESERIES_COLUMNS = {
+    "anticipated wages", "months worked", "other inc", "net inv", "taxable ctrb",
+    "401k ctrb", "employer ctrb", "Roth 401k ctrb", "IRA ctrb", "Roth IRA ctrb",
+    "HSA ctrb", "QCD", "big-ticket items",
+}  # fmt: skip
+
+
+class _Discard(io.TextIOBase):
+    """Owl logs every solve. The scaffold keeps its own log, so Owl's is dropped."""
+
+    def write(self, text: str) -> int:
+        return len(text)
+
+
+def _section_keys() -> dict[str, set[str]]:
+    """The keys Owl's schema knows, by section, aliases included."""
+    from owlplanner.config import schema
+
+    def keys(model) -> set[str]:
+        return {f.alias or name for name, f in model.model_fields.items()} | set(model.model_fields)
+
+    return {
+        "basic_info": keys(schema.BasicInfo),
+        "savings_assets": keys(schema.SavingsAssets),
+        "household_financial_profile": keys(schema.HouseholdFinancialProfile),
+        "fixed_income": keys(schema.FixedIncome),
+        "rates_selection": keys(schema.RatesSelection),
+        "asset_allocation": keys(schema.AssetAllocation),
+        "optimization_parameters": keys(schema.OptimizationParameters),
+        "results": keys(schema.Results),
+        "aca_settings": keys(schema.ACASettings),
+    }
+
+
+def _refuse(detail: str) -> CannotRepresent:
+    return CannotRepresent(f"the Owl case is not usable: {detail}")
+
+
+@dataclass(frozen=True)
+class OwlCase:
+    """A validated Owl case. Building it into a plan never reads a file."""
+
+    plan_id: str
+    case: Mapping[str, Any]
+    timeseries: Mapping[str, Mapping[str, list]]
+    names: tuple[str, ...]
+    objective: str
+    options: Mapping[str, Any]
+    unit: float
+
+    @classmethod
+    def from_document(cls, plan: PlanDocument) -> "OwlCase":
+        if plan.schema_version != OWL_SCHEMA:
+            raise CannotRepresent(
+                f"the Owl engine reads plans in schema {OWL_SCHEMA!r}, not {plan.schema_version!r}"
+            )
+        body = plan.body
+        unknown = set(body) - {"case", "timeseries"}
+        if unknown or "case" not in body:
+            raise _refuse(
+                f"the body holds 'case' and optionally 'timeseries', not {sorted(unknown)}"
+            )
+        case = copy.deepcopy(dict(body["case"]))
+        _check_sections(case)
+        basic = case["basic_info"]
+        names = tuple(basic.get("names") or ())
+        if not 1 <= len(names) <= 2:
+            raise _refuse("basic_info.names must name one or two people")
+        for key in ("date_of_birth", "life_expectancy"):
+            values = basic.get(key)
+            if not isinstance(values, list) or len(values) != len(names):
+                raise _refuse(f"basic_info.{key} must have one entry per person")
+        if any(not float(x).is_integer() for x in basic["life_expectancy"]):
+            raise _refuse("basic_info.life_expectancy must be whole years")
+        objective = case["optimization_parameters"].get("objective")
+        if objective not in ("maxSpending", "maxBequest"):
+            raise _refuse("optimization_parameters.objective must be maxSpending or maxBequest")
+        options = dict(case.get("solver_options") or {})
+        unit = UNITS.get(str(options.get("units", "k")))
+        if unit is None:
+            raise _refuse(f"solver_options.units must be one of {sorted(UNITS)}")
+        if objective == "maxBequest" and "netSpending" not in options:
+            raise _refuse("a maxBequest case needs solver_options.netSpending, the spending need")
+        if options.get("solver", "HiGHS") not in ("HiGHS", "default"):
+            raise _refuse("the prototype solves with HiGHS only")
+        timeseries = body.get("timeseries") or {}
+        _check_timeseries(timeseries, names)
+        return cls(plan.plan_id, case, timeseries, names, objective, options, unit)
+
+    def build(self, assumptions: Mapping[str, float]):
+        """An Owl plan for this case under these assumption values. Rates are the
+        assumed means; the simulator replaces them with each path's draws."""
+        from owlplanner.config import config_to_plan
+
+        a = assumptions
+        case = copy.deepcopy(dict(self.case))
+        rates = dict(case.get("rates_selection") or {})
+        rates.update(
+            method="user",
+            values=[
+                100 * a[name]
+                for name in ("return_sp500", "return_bonds_baa", "return_tnotes", "inflation")
+            ],
+            obbba_expiration_year=int(a["obbba_expiration_year"]),
+        )
+        case["rates_selection"] = rates
+        fixed = dict(case["fixed_income"])
+        cut = int(round(100 * a["ss_benefit_cut"]))
+        fixed["social_security_trim_pct"] = cut
+        fixed["social_security_trim_year"] = int(a["ss_cut_year"]) if cut else None
+        case["fixed_income"] = fixed
+        optimization = dict(case["optimization_parameters"])
+        optimization["medical_inflation_excess"] = 100 * a["medical_inflation_excess"]
+        case["optimization_parameters"] = optimization
+        basic = dict(case["basic_info"])
+        shift = int(round(a["life_expectancy_shift"]))
+        basic["life_expectancy"] = [int(x) + shift for x in basic["life_expectancy"]]
+        case["basic_info"] = basic
+        case["household_financial_profile"] = {"HFP_file_name": "None"}
+        try:
+            plan = config_to_plan(case, "", verbose=False, logstreams=[_Discard()], loadHFP=False)
+        except (KeyError, ValueError, TypeError) as error:
+            raise _refuse(f"Owl could not build it: {error}") from None
+        if self.timeseries:
+            _apply_timeseries(plan, self.timeseries)
+        return plan
+
+
+def _check_sections(case: dict) -> None:
+    known = _section_keys()
+    allowed_top = {"case_name", "description", "solver_options", *known}
+    unknown = set(case) - allowed_top
+    if unknown:
+        raise _refuse(f"unknown top-level keys {sorted(unknown)}")
+    for section in (
+        "basic_info",
+        "savings_assets",
+        "fixed_income",
+        "asset_allocation",
+        "optimization_parameters",
+    ):
+        if not isinstance(case.get(section), dict):
+            raise _refuse(f"the [{section}] section is required")
+    for section, keys in known.items():
+        values = case.get(section)
+        if values is None:
+            continue
+        if not isinstance(values, dict):
+            raise _refuse(f"[{section}] must be a table")
+        unknown = set(values) - keys
+        if unknown:
+            raise _refuse(f"unknown keys in [{section}]: {sorted(unknown)}")
+        firm = (set(values) & _FIRM_KEYS.get(section, set())) | (
+            set(values) - _PLAN_RATE_KEYS if section == "rates_selection" else set()
+        )
+        if firm:
+            raise _refuse(
+                f"[{section}] sets {sorted(firm)}, which the scenario library sets, not the plan"
+            )
+    hfp = (case.get("household_financial_profile") or {}).get("HFP_file_name", "None")
+    if str(hfp) not in ("None", "", "none"):
+        raise _refuse("wages and contributions go in the body's 'timeseries', not an HFP file")
+    options = case.get("solver_options") or {}
+    unknown = set(options) - _KNOWN_SOLVER_OPTIONS
+    if unknown:
+        raise _refuse(f"unknown solver options {sorted(unknown)} (Owl would ignore them)")
+    for option, why in _SLOW_OPTIONS.items():
+        if option in options and options[option] not in (None, "optimal", "loop", False):
+            raise _refuse(f"solver option {option!r} is not supported in the prototype: {why}")
+
+
+def _check_timeseries(timeseries: Mapping, names: tuple[str, ...]) -> None:
+    for name, columns in timeseries.items():
+        if name not in names:
+            raise _refuse(f"timeseries names {name!r}, who is not in basic_info.names")
+        years = columns.get("years")
+        if not isinstance(years, list) or not years:
+            raise _refuse(f"timeseries for {name!r} needs a 'years' list")
+        for column, values in columns.items():
+            if column == "years":
+                continue
+            if column not in _TIMESERIES_COLUMNS:
+                raise _refuse(f"timeseries column {column!r} is not one the prototype accepts")
+            if len(values) != len(years):
+                raise _refuse(
+                    f"timeseries {name!r}.{column!r} has {len(values)} values "
+                    f"for {len(years)} years"
+                )
+
+
+def _apply_timeseries(plan, timeseries: Mapping) -> None:
+    tables = plan.zeroWagesAndContributions()
+    for name, columns in timeseries.items():
+        table = tables[name]
+        for column, values in columns.items():
+            if column == "years":
+                continue
+            for year, value in zip(columns["years"], values, strict=True):
+                rows = table["year"] == int(year)
+                if not rows.any():
+                    raise _refuse(f"timeseries year {year} is outside {name!r}'s plan years")
+                table.loc[rows, column] = float(value)
+    plan.setContributions(tables)

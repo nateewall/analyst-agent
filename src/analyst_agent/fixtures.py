@@ -3,7 +3,7 @@
 The base plan has the client retiring at 62 on $1.18 million, spending $84,000 a year,
 with $30,000 a year of guaranteed income from 67. On the stub engines and the stub
 weakness rules, the base plan's probability of success is 61%. The optimizer re-solves
-contributions, conversions and withdrawals, and the optimized plan reaches 74%.
+conversions and withdrawals, and the optimized plan reaches 74%.
 Shortfall risk improves but is still present, severe shortfalls are resolved, and the
 early retirement income gap is unchanged. Median net to heirs gets worse.
 """
@@ -52,4 +52,46 @@ def demo_deps(
         weaknesses=weaknesses,
         policy=policy,
         log=log or MemoryLog(),
+    )
+
+
+def job_loss_at_58_owl(**case_overrides) -> PlanDocument:
+    """The same household as an Owl case, for ``ANALYST_AGENT_ENGINES=owl``.
+
+    Owl plans start in the current calendar year, so the birth date is set from it to
+    keep the client 58. Balances and the spending need are in thousands of dollars.
+    """
+    from datetime import date
+
+    from .engines.owl.case import OWL_SCHEMA
+
+    born = date.today().year - 58
+    case = {
+        "case_name": "job loss at 58",
+        "basic_info": {
+            "names": ["Alex"],
+            "sexes": ["F"],
+            "date_of_birth": [f"{born}-03-15"],
+            "life_expectancy": [92],
+            "state": "MN",
+        },
+        "savings_assets": {
+            "taxable_savings_balances": [150.0],
+            "tax_deferred_savings_balances": [900.0],
+            "tax_free_savings_balances": [130.0],
+        },
+        "fixed_income": {"social_security_pia_amounts": [2600], "social_security_ages": [67.0]},
+        "rates_selection": {"heirs_rate_on_tax_deferred_estate": 30.0},
+        "asset_allocation": {
+            "interpolation_method": "linear",
+            "type": "individual",
+            "generic": [[[60, 40, 0, 0], [40, 60, 0, 0]]],
+        },
+        "optimization_parameters": {"spending_profile": "flat", "objective": "maxBequest"},
+        "solver_options": {"netSpending": 52.0, "maxRothConversion": 100.0},
+    }
+    for section, values in case_overrides.items():
+        case[section] = {**case.get(section, {}), **values} if isinstance(values, dict) else values
+    return PlanDocument(
+        plan_id="demo-job-loss-58-owl", schema_version=OWL_SCHEMA, body={"case": case}
     )

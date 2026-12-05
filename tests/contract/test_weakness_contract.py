@@ -11,13 +11,12 @@ real simulations once the supplied engines are configured too:
 
 import pytest
 
-from analyst_agent.placeholders import MARKET_SETS, PROTECTED_TERMS
+from analyst_agent.placeholders import PROTECTED_TERMS
 from analyst_agent.weaknesses import PlanSubject
 
 
 @pytest.fixture(scope="module")
-def subjects(engines, contract_plan):
-    market = MARKET_SETS["loop-v0"]
+def subjects(engines, contract_plan, market):
     solution = engines.optimizer.optimize(contract_plan, "s-contract")
     base = engines.simulator.simulate(contract_plan, None, market)
     optimized = engines.simulator.simulate(contract_plan, solution, market)

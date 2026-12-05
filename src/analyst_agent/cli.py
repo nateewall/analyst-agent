@@ -11,7 +11,7 @@ from .analyst import Analyst
 from .bootstrap import build_deps
 from .config import Settings
 from .contracts import PlanDocument, PlanResponse, RunEnvelope
-from .fixtures import job_loss_at_58
+from .fixtures import job_loss_at_58, job_loss_at_58_owl
 from .logs import MemoryLog
 
 
@@ -54,8 +54,70 @@ def _run_plan(args: argparse.Namespace, plan: PlanDocument) -> int:
     return 0 if response.status == "answered" else 1
 
 
+def _demo_plan(settings: Settings) -> PlanDocument:
+    """The demo household, in the schema the configured engines read."""
+    return job_loss_at_58_owl() if settings.engines == "owl" else job_loss_at_58()
+
+
 def _demo(args: argparse.Namespace) -> int:
-    return _run_plan(args, job_loss_at_58())
+    return _run_plan(args, _demo_plan(_settings(args)))
+
+
+def _counterfactual(args: argparse.Namespace) -> int:
+    """Run the plan, then show a counterfactual card (and the regret matrix) for it."""
+    from .counterfactual import (
+        NoCounterfactualEngines,
+        counterfactual_card,
+        regret_matrix,
+        strategy_from_optimize,
+        workbench_for,
+    )
+    from .placeholders import MARKET_SETS
+
+    settings = _settings(args)
+    plan = (
+        PlanDocument.model_validate_json(Path(args.plan).read_text("utf-8"))
+        if args.plan
+        else _demo_plan(settings)
+    )
+    deps = build_deps(settings, log=MemoryLog())
+    market_set = MARKET_SETS[settings.market_set]
+    solution = deps.engines.optimizer.optimize(plan, "s1")
+    try:
+        bench = workbench_for(deps.engines, plan, market_set)
+    except NoCounterfactualEngines as error:
+        print(f"{error}. Use ANALYST_AGENT_ENGINES=owl, or the toy example:")
+        print("  uv run python -m analyst_agent.counterfactual.demo")
+        return 1
+    library = bench.library
+    if args.scenario not in library.ids():
+        print(f"unknown scenario {args.scenario!r}; the library has: {', '.join(library.ids())}")
+        return 1
+    recommended = strategy_from_optimize(solution)
+    card = counterfactual_card(bench, args.scenario, recommended=recommended)
+    print(f"Counterfactual card: {library.get(args.scenario).label} (hypothetical)")
+    print(
+        f"engines {deps.engines.version}, market set {market_set.name} ({market_set.paths} paths)"
+    )
+    print("Damage is harm and recovered is gain, each in the measure's own direction.\n")
+    print("| Measure | Form | Recommended | Exposed | Adapted | Damage | Recovered |")
+    print("| --- | --- | --- | --- | --- | --- | --- |")
+    for row in (card.optimizer, *card.simulated):
+        print(
+            f"| {row.name} | {row.carry} | {row.recommended:,.3f} | {row.exposed:,.3f} "
+            f"| {row.adapted:,.3f} | {row.damage:,.3f} | {row.recovered:,.3f} |"
+        )
+    within = " (inside the solver gap)" if card.regret_within_gap else ""
+    print(f"\nRegret of the recommended strategy: {card.regret:,.0f}{within}")
+    if args.matrix:
+        columns = ("base", *args.matrix)
+        report = regret_matrix(bench, columns, recommended=recommended)
+        print(f"\nRegret matrix, optimizer layer (form {report.optimizer.carry})\n")
+        print(report.optimizer.to_markdown(digits=0))
+        for flag in report.flags + report.optimizer.flags:
+            print(f"Flag: {flag}")
+    print(f"\nRuns: {bench.store.misses} computed, {bench.store.hits} reused.")
+    return 0
 
 
 def _run(args: argparse.Namespace) -> int:
@@ -69,7 +131,7 @@ def _envelope(args: argparse.Namespace) -> int:
     envelope = RunEnvelope(
         request_id="req-studio",
         manifest=analyst.manifest,
-        plan=job_loss_at_58(),
+        plan=_demo_plan(_settings(args)),
         market_set=analyst.deps.market_set,
     )
     print(json.dumps({"envelope": envelope.model_dump(mode="json")}, indent=2))
@@ -152,6 +214,17 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("plan", help="a PlanDocument as JSON: plan_id, schema_version, body")
     outputs(run)
     run.set_defaults(run=_run)
+
+    counterfactual = commands.add_parser(
+        "counterfactual",
+        help="show the counterfactual card for one scenario (needs engines with scenarios: owl)",
+    )
+    counterfactual.add_argument("plan", nargs="?", help="a PlanDocument JSON file (default: demo)")
+    counterfactual.add_argument("--scenario", default="lower_returns")
+    counterfactual.add_argument(
+        "--matrix", nargs="*", metavar="SCENARIO", help="also print the regret matrix"
+    )
+    counterfactual.set_defaults(run=_counterfactual, live=False)
 
     envelope = commands.add_parser("envelope", help="print a sample graph input for Studio")
     envelope.set_defaults(run=_envelope)
