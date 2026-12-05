@@ -68,8 +68,8 @@ def _counterfactual(args: argparse.Namespace) -> int:
     """Run the plan, then show a counterfactual card (and the regret matrix) for it."""
     from .counterfactual import (
         NoCounterfactualEngines,
-        counterfactual_card,
-        regret_matrix,
+        RegretInvariantError,
+        SolveFailed,
         strategy_from_optimize,
         workbench_for,
     )
@@ -100,6 +100,19 @@ def _counterfactual(args: argparse.Namespace) -> int:
         print(f"unknown scenario {unknown[0]!r}; the library has: {', '.join(library.ids())}")
         return 1
     recommended = strategy_from_optimize(solution)
+    try:
+        return _show_counterfactual(args, deps, bench, market_set, recommended)
+    except (RegretInvariantError, SolveFailed, CannotRepresent) as error:
+        # An exact optimizer beaten by a strategy, or a strategy that could not be
+        # evaluated: the figures would be wrong, so none are shown.
+        print(f"the counterfactual tools stopped ({type(error).__name__}): {error}")
+        return 1
+
+
+def _show_counterfactual(args, deps, bench, market_set, recommended) -> int:
+    from .counterfactual import counterfactual_card, regret_matrix
+
+    library = bench.library
     card = counterfactual_card(bench, args.scenario, recommended=recommended)
     print(f"Counterfactual card: {library.get(args.scenario).label} (hypothetical)")
     print(
@@ -115,6 +128,8 @@ def _counterfactual(args: argparse.Namespace) -> int:
         )
     within = " (inside the solver gap)" if card.regret_within_gap else ""
     print(f"\nRegret of the recommended strategy: {card.regret:,.0f}{within}")
+    for flag in card.flags:
+        print(f"Flag: {flag}")
     if args.matrix:
         columns = ("base", *(s for s in dict.fromkeys(args.matrix) if s != "base"))
         report = regret_matrix(bench, columns, recommended=recommended)

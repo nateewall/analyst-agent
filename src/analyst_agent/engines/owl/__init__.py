@@ -155,6 +155,9 @@ class OwlScenarioOptimizer:
     """G1 to G3 on Owl, for one plan."""
 
     sense = "max"
+    # Owl's self-consistent loop finds a good fixed point, not a proven optimum: another
+    # strategy's conversions can lead it to one up to about 1% higher on a couple's case.
+    exact = False
 
     def __init__(self, core: OwlCore) -> None:
         self.core = core

@@ -239,8 +239,8 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
   from work in `other inc`. The five years before the plan may hold past wages and
   contributions: Owl reads them for the Social Security earnings test and the Roth
   five-year rule.
-- **Optimize** is one Owl solve of the case's objective (maximum spending or maximum
-  bequest) at the assumed mean rates. The strategy is Owl's Roth conversions and
+- **Optimize** solves the case's objective (maximum spending or maximum bequest) with
+  Owl at the assumed mean rates. The strategy is Owl's Roth conversions and
   withdrawals by person and year. Spending is always first-year spending in today's
   dollars, the amount `netSpending` sets. Owl's solve is a loop that can settle at
   different points (about 0.4% apart on one scenario of the demo case), so each
@@ -248,9 +248,14 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
   pinned. The solver gap is the wider of the spread between them and Owl's stopping
   rule (0.1% of the objective, Owl's $100 absolute tolerance on its own objective, or
   looser `relTol` and `gap` the case sets, widened when the loop oscillates). When two
-  solves are compared, each one's gap is taken on its own objective. A loop that stops
-  because an iteration cannot be solved is not an optimum, and the plan is handed to
-  the advisor (`cannot_represent`).
+  solves are compared, each one's gap is taken on its own objective and the two add.
+  A loop that stops because an iteration cannot be solved is not an optimum, and the
+  plan is handed to the advisor (`cannot_represent`).
+- **Owl's optimum is not proven.** Another strategy's conversions can lead Owl's loop
+  to a better point than its own optimum: about 0.7% better on a couple's case. Owl's
+  optimizer therefore declares itself not exact, and the counterfactual tools then
+  use the best strategy tested as the reference wherever one beats the optimum, and
+  flag it, instead of stopping as they do for an exact optimizer.
 - **Simulate** runs every path of the market set as its own Owl solve. Owl cannot
   replay a fixed strategy, so each path pins the committed Roth conversions, holds the
   claiming ages, and re-plans everything else knowing that path. The base plan as it
@@ -273,6 +278,8 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
     refused: a claiming-age search, taxable-first ordering, local search, a breakpoint
     preset, or any mode set to "optimize". Owl's default values for those options (for
     example `withSSAges = "fixed"`, which Owl's own export writes) are accepted.
+  - `spendingSlack` is refused: with slack, first-year spending is no longer a fixed
+    share of the spending Owl maximizes.
 - **Licence.** Owl is GPL-3.0. It is an optional dependency group, imported only when
   selected. Check the licence before shipping anything that imports it.
 

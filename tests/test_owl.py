@@ -88,12 +88,13 @@ def _with(section: str, **values) -> PlanDocument:
         (_with("solver_options", breakpointMethod="branch-and-bound"), "breakpoint"),
         (_with("solver_options", withdrawalOrder="Taxable_First"), "taxable-first"),
         (_with("solver_options", withdrawalOrder="newest_first"), "withdrawalOrder"),
+        (_with("solver_options", spendingSlack=10), "spendingSlack"),
     ],
     ids=[
         "schema", "typo", "rates", "ss-cut", "option-typo", "slow-option", "hfp-file",
         "mixed-integer-mode", "start-today", "start-Today", "start-leap-day", "start-month",
         "claiming-search", "claiming-search-named", "local-search", "breakpoint-preset",
-        "taxable-first-any-case", "unknown-order",
+        "taxable-first-any-case", "unknown-order", "spending-slack",
     ],
 )  # fmt: skip
 def test_a_case_owl_would_misread_is_refused(plan, message):
@@ -273,8 +274,8 @@ def test_owls_absolute_tolerance_is_on_lifetime_spending_for_max_spending():
 
 def test_a_schedule_never_beats_a_settled_optimum(engines, plan, solution):
     # Owl's loop can settle at points about 0.4% apart under longer_life. The optimum is
-    # the better of two solves, and the spread is in its gap, so the recommendation
-    # pinned as a schedule does not beat it.
+    # the better of two solves, so the recommendation pinned as a schedule does not beat
+    # it on this case.
     bench = workbench_for(engines, plan, TINY)
     report = regret_matrix(
         bench,
@@ -283,6 +284,53 @@ def test_a_schedule_never_beats_a_settled_optimum(engines, plan, solution):
         carry=Carry(StrategyForm.SCHEDULE),
     )
     assert (report.optimizer.values >= 0).all()
+    assert not report.optimizer.flags
+
+
+def _couple() -> PlanDocument:
+    year = date.today().year
+    return job_loss_at_58_owl(
+        basic_info={
+            "names": ["Alex", "Sam"],
+            "sexes": ["F", "M"],
+            "date_of_birth": [f"{year - 62}-03-15", f"{year - 66}-08-01"],
+            "life_expectancy": [92, 88],
+            "state": "MN",
+        },
+        savings_assets={
+            "taxable_savings_balances": [150.0, 80.0],
+            "tax_deferred_savings_balances": [900.0, 600.0],
+            "tax_free_savings_balances": [130.0, 60.0],
+        },
+        fixed_income={
+            "social_security_pia_amounts": [2600, 2200],
+            "social_security_ages": [67.0, 67.0],
+        },
+        asset_allocation={
+            "interpolation_method": "linear",
+            "type": "individual",
+            "generic": [[[60, 40, 0, 0], [40, 60, 0, 0]], [[60, 40, 0, 0], [40, 60, 0, 0]]],
+        },
+        solver_options={"netSpending": 90.0, "maxRothConversion": 100.0},
+    )
+
+
+def test_a_strategy_that_beats_owls_optimum_is_flagged_and_becomes_the_reference():
+    # On a couple, the base recommendation pinned as a schedule leads Owl's loop to a
+    # point about 0.7% above its own optimum under lower_returns. Owl is not exact, so
+    # that is a flag and the column's reference, not RegretInvariantError.
+    plan = _couple()
+    engines = owl_engines()
+    solution = engines.optimizer.optimize(plan, "s1")
+    report = regret_matrix(
+        workbench_for(engines, plan, TINY),
+        (BASE, "lower_returns"),
+        recommended=strategy_from_optimize(solution),
+        carry=Carry(StrategyForm.SCHEDULE),
+    )
+    layer = report.optimizer
+    assert (layer.values >= 0).all()
+    assert any("'lower_returns'" in flag and "not exact" in flag for flag in layer.flags)
 
 
 def test_a_loop_that_did_not_settle_is_not_an_optimum(monkeypatch, plan):

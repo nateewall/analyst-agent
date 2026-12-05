@@ -104,13 +104,22 @@ This is not built. When it is, the harness step and the explanation need:
   optimum by $1,378 and stopped the matrix (`RegretInvariantError`). So every optimum
   and every evaluation that re-plans is settled (`OwlCore.settle`): solved, solved
   again with the first solve's conversions pinned in every year, and the better kept.
+- **Settling does not find every point.** On a couple's case, the base
+  recommendation pinned as a schedule led Owl to a point 0.7% above the settled
+  `lower_returns` optimum; under the default carry a cell beat the optimum by $608
+  on another couple. Owl's optimum is the best its loop found, not a proven one, so
+  `OwlScenarioOptimizer.exact` is False. For an optimizer that is not exact, a
+  strategy that beats the optimum by more than the two gaps becomes the column's
+  reference (`regret.best_found`) and the column is flagged, on the matrix and on the
+  card. An exact optimizer (the toy, Gurobi) still stops with `RegretInvariantError`.
 - **The solver gap** is the wider of the spread between those two solves and Owl's
   stopping rule: 0.1%, Owl's `absTol` ($100 by default, on Owl's own objective: the
   bequest, or lifetime spending for maxSpending), the case's `relTol` or `gap` if it
   loosens them, and any oscillation Owl measured. It is observed, not proven. Regret
   inside it is reported as zero. Each gap is relative to its own solve's objective, so
-  `optimizer_regret` turns each into dollars on its own objective before comparing: a
-  $100 floor on a near-zero bequest must not be scaled by the optimum.
+  `optimizer_regret` turns each into dollars on its own objective, and adds the two,
+  since both values are uncertain: a $100 floor on a near-zero bequest must not be
+  scaled by the optimum.
 - **A loop that stops on an iteration it cannot solve** raises `NotSettled`: it is
   neither an optimum nor proof that a strategy is infeasible.
 - **Spending is first-year spending** (Owl's `g_n[0]`, what `netSpending` sets), not

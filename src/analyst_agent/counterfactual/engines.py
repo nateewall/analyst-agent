@@ -18,6 +18,10 @@ What every implementation must do:
    it is handed, in the draw mode the scenario names.
 3. Report the solver gap it achieved. Regret is the difference of two optimal
    values, so the gap is part of every regret figure.
+   An optimizer whose optimum is only the best a heuristic found, not a proven one,
+   says so with ``exact = False`` (Owl's self-consistent loop is one). A strategy that
+   beats such an optimum is then flagged and becomes the reference, instead of
+   stopping the tool. Without the attribute, an optimizer is taken to be exact.
 4. Put the resolve and the fixed evaluation on the same objective basis, so a
    scenario's own optimum evaluated in that scenario gives the optimum back.
 5. Return every metric in `placeholders.METRICS` from a simulation.
@@ -107,6 +111,9 @@ class Sensitivity:
 class OptimizerEngine(Protocol):
     version: str
     sense: Sense
+    # Optional: False when resolve_under returns the best a heuristic found rather than
+    # a proven optimum (see `regret.is_exact`). Taken to be True when absent.
+    # exact: bool
 
     def resolve_under(self, scenario: ResolvedScenario) -> SolveResult: ...
 

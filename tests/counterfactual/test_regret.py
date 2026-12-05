@@ -103,6 +103,23 @@ def test_a_cell_that_beats_the_optimum_stops_the_tool():
         regret_matrix(bench, SCENARIOS, (conversion(150_000.0, "Better"),))
 
 
+def test_a_heuristic_optimizer_takes_the_best_strategy_tested_as_reference():
+    class Heuristic(ToyOptimizer):
+        exact = False
+
+        def _best(self, later_rate):
+            return 0.0  # its "optimum" converts nothing
+
+    bench = toy_workbench(paths=200)
+    bench = Workbench(Heuristic(), bench.simulator, bench.library, bench.bank, bench.store)
+    report = regret_matrix(bench, SCENARIOS, (conversion(150_000.0, "Better"),))
+    layer = report.optimizer
+    assert (layer.values >= 0).all()
+    assert (layer.values.min(axis=0) == 0).all()  # the best found is in every column
+    assert layer.reference == "scenario optimum, or the best strategy tested"
+    assert layer.flags and all("not exact" in flag for flag in layer.flags)
+
+
 def test_a_cell_that_cannot_be_evaluated_stops_the_tool():
     class Stuck(ToyOptimizer):
         def evaluate_fixed(self, strategy, scenario, carry):
@@ -140,9 +157,13 @@ def test_each_gap_is_read_against_its_own_objective():
         pytest.approx(19_950.0),
         False,
     )
-    # Inside the optimum's own gap ($100) or the cell's ($100 on $19,950): zero.
-    close = FixedEvaluation("base", 19_950.0, 0.0, True, 100 / 19_950)
+    # Inside the two gaps together ($100 on the optimum, $100 on the cell): zero.
+    close = FixedEvaluation("base", 19_850.0, 0.0, True, 100 / 19_850)
     assert optimizer_regret(optimum, close, "max", label="x", scenario_id="base") == (0.0, True)
+    # Both values are uncertain, so a cell above the optimum by less than the two gaps
+    # together is not a violation.
+    above = FixedEvaluation("base", 20_150.0, 0.0, True, 100 / 20_150)
+    assert optimizer_regret(optimum, above, "max", label="x", scenario_id="base") == (0.0, True)
 
 
 def test_matrix_size_is_capped():

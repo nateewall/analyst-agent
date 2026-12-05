@@ -301,6 +301,11 @@ def _check_sections(case: dict) -> None:
                 f"solver option {option}={options[option]!r} is not supported in the "
                 f"prototype: {why}"
             )
+    if float(options.get("spendingSlack") or 0) != 0:
+        raise _refuse(
+            "solver option spendingSlack is not supported in the prototype: with slack, "
+            "first-year spending is no longer a fixed share of the spending Owl maximizes"
+        )
     for option in _MIXED_INTEGER_MODES:
         if _mode(option, options.get(option)) == "optimize":
             raise _refuse(

@@ -17,9 +17,11 @@ How Owl is used, and what that means for the figures:
   ``absTol`` ($100 by default) on Owl's own objective, the case's ``relTol`` or
   ``gap`` if it loosens them, and the oscillation Owl measures when the loop cycles,
   stagnates or reaches its iteration cap. The gap is an observed bound, not a proven
-  one. A loop that stopped because an iteration could not be solved is a failed solve
-  (`NotSettled`), not an optimum. On a simulated path, each path is solved once and
-  Owl's best iterate is used either way.
+  one: another strategy's conversions can lead the loop to a better point than
+  settling found (about 0.7% on a couple's case), which is why Owl's scenario
+  optimizer is not ``exact``. A loop that stopped because an iteration could not be
+  solved is a failed solve (`NotSettled`), not an optimum. On a simulated path, each
+  path is solved once and Owl's best iterate is used either way.
 - **Spending** is first-year spending in today's dollars (Owl's ``g_n[0]``), the amount
   ``netSpending`` sets. Owl's ``basis`` is a different, profile-neutral figure: the
   two differ by about 8% on Owl's default "smile" spending profile.

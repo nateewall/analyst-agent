@@ -21,7 +21,7 @@ from typing import Literal
 
 from ..placeholders import LEVEL_METRICS
 from .engines import better
-from .regret import optimizer_regret
+from .regret import best_found, is_exact, optimizer_regret
 from .scenarios import BASE
 from .strategies import OPTIMIZER_DEFAULT, Carry, Strategy
 from .workbench import (
@@ -85,6 +85,9 @@ class CounterfactualCard:
     exposed_unfunded: float
     exposed_unfunded_rate: float
     run_ids: tuple[str, ...]
+    # Set when the optimizer is not exact and a strategy beat its optimum: that
+    # strategy's value is then the reference (`regret.best_found`).
+    flags: tuple[str, ...] = ()
 
     @property
     def optimizer_carry(self) -> str:
@@ -104,6 +107,8 @@ def counterfactual_card(
     """The card for one scenario. Without ``recommended``, the base optimum is re-solved."""
     scenario = bench.library.resolve(scenario_id)
     sense = bench.optimizer.sense
+    exact = is_exact(bench.optimizer)
+    flags: list[str] = []
 
     base, r_base = resolve_under(bench, BASE)
     strategy = recommended or base.strategy
@@ -113,13 +118,21 @@ def counterfactual_card(
     else:
         evaluation, r_rec = evaluate_fixed(bench, strategy, BASE, carry)
         run_ids.append(r_rec.run_id)
-        optimizer_regret(base, evaluation, sense, label=strategy.label, scenario_id=BASE)
+        reference = base
+        if not exact:
+            reference, flag = best_found(base, [(strategy, evaluation)], sense, scenario_id=BASE)
+            flags += [flag] if flag else []
+        optimizer_regret(reference, evaluation, sense, label=strategy.label, scenario_id=BASE)
         as_recommended = evaluation.objective_value
     adapted, r_adapted = resolve_under(bench, scenario_id)
     exposed, r_exposed = evaluate_fixed(bench, strategy, scenario_id, carry)
     run_ids += [r_adapted.run_id, r_exposed.run_id]
+    reference = adapted
+    if not exact:
+        reference, flag = best_found(adapted, [(strategy, exposed)], sense, scenario_id=scenario_id)
+        flags += [flag] if flag else []
     regret, within_gap = optimizer_regret(
-        adapted, exposed, sense, label=strategy.label, scenario_id=scenario_id
+        reference, exposed, sense, label=strategy.label, scenario_id=scenario_id
     )
 
     sim_rec, s_rec = simulate_under(bench, strategy, BASE)
@@ -172,4 +185,5 @@ def counterfactual_card(
         exposed_unfunded=exposed.unfunded,
         exposed_unfunded_rate=sim_exposed.unfunded_rate,
         run_ids=tuple(dict.fromkeys(run_ids)),
+        flags=tuple(flags),
     )

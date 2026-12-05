@@ -106,6 +106,25 @@ def test_the_card_explains_the_strategy_it_is_given(bench):
     assert card.first_year_change == {"conversion": 300_000.0}
 
 
+def test_a_heuristic_optimizer_is_flagged_not_stopped():
+    # An optimizer that is not exact (Owl's loop) can be beaten by a strategy it did not
+    # find. The strategy's value is then the reference, and the card says so.
+    class Heuristic(ToyOptimizer):
+        exact = False
+
+        def resolve_under(self, scenario):
+            result = super().resolve_under(scenario)
+            if scenario.scenario_id != "higher_later_rate":
+                return result
+            return type(result)(**{**result.__dict__, "objective_value": 350_000.0})
+
+    bench = toy_workbench(paths=200)
+    bench = Workbench(Heuristic(), bench.simulator, bench.library, bench.bank, bench.store)
+    card = counterfactual_card(bench, "higher_later_rate")
+    assert card.regret == 0.0 and card.regret_within_gap
+    assert len(card.flags) == 1 and "not exact" in card.flags[0]
+
+
 def test_the_card_stops_where_the_matrix_stops():
     class BrokenHigh(ToyOptimizer):
         def resolve_under(self, scenario):

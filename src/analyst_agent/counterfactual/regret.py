@@ -6,7 +6,10 @@ was achievable in that scenario. There are two layers, and they are never pooled
 - The optimizer layer, in objective units. The reference in each column is that
   scenario's optimum, so every cell is zero or more by construction. A cell below
   zero by more than the solver gap means the optimizer or the evaluation is wrong,
-  and the tool stops.
+  and the tool stops. An optimizer that is not exact (``exact = False``: its optimum
+  is the best a heuristic found, as with Owl) is expected to be beaten sometimes, so
+  there the best strategy tested becomes the column's reference and the column is
+  flagged.
 - The simulated layer, one matrix per level metric (`placeholders.LEVEL_METRICS`).
   The optimizer does not optimize simulated measures, so the reference is the best
   strategy tested in the column. If a scenario's own optimum is not the best in its
@@ -36,6 +39,56 @@ class MatrixTooLarge(ValueError):
     """The matrix is over the cell cap. Each cell is a solve and a simulation pass."""
 
 
+def is_exact(optimizer: object) -> bool:
+    """Whether the optimizer's optimum is a proven one (within its gap)."""
+    return bool(getattr(optimizer, "exact", True))
+
+
+def _tolerance(optimum: SolveResult, cell: FixedEvaluation) -> float:
+    # Each gap is relative to its own solve's objective, so each is turned into objective
+    # units on that objective. Both values are uncertain, so the two errors add.
+    return (optimum.gap + 1e-9) * max(1.0, abs(optimum.objective_value)) + (cell.gap + 1e-9) * max(
+        1.0, abs(cell.objective_value)
+    )
+
+
+def beats_optimum(optimum: SolveResult, cell: FixedEvaluation, sense: Sense) -> float:
+    """By how much a feasible cell beats the optimum, in objective units, when that is
+    more than the two gaps allow. Zero otherwise."""
+    if not cell.feasible:
+        return 0.0
+    sign = 1.0 if sense == "max" else -1.0
+    margin = sign * (cell.objective_value - optimum.objective_value)
+    return margin if margin > _tolerance(optimum, cell) else 0.0
+
+
+def best_found(
+    optimum: SolveResult,
+    cells: Sequence[tuple[Strategy, FixedEvaluation]],
+    sense: Sense,
+    *,
+    scenario_id: str,
+) -> tuple[SolveResult, str | None]:
+    """For an optimizer that is not exact: the reference for a column, which is the
+    optimum unless a strategy tested beats it by more than the gaps allow, and the flag
+    that says so."""
+    winner: tuple[Strategy, FixedEvaluation] | None = None
+    margin = 0.0
+    for strategy, cell in cells:
+        by = beats_optimum(optimum, cell, sense)
+        if by > margin:
+            winner, margin = (strategy, cell), by
+    if winner is None:
+        return optimum, None
+    strategy, cell = winner
+    reference = SolveResult(scenario_id, strategy, cell.objective_value, "best_found", cell.gap)
+    flag = (
+        f"under {scenario_id!r}, {strategy.label!r} beats the optimizer's optimum by "
+        f"{margin:.6g}: the optimizer is not exact, so the best value found is the reference"
+    )
+    return reference, flag
+
+
 def optimizer_regret(
     optimum: SolveResult,
     cell: FixedEvaluation,
@@ -45,10 +98,11 @@ def optimizer_regret(
     scenario_id: str,
 ) -> tuple[float, bool]:
     """The regret of one strategy in one scenario, in objective units, and whether the
-    difference sits inside the solver gap (it is then reported as zero).
+    difference sits inside the solver gaps (it is then reported as zero).
 
-    Raises `RegretInvariantError` when the strategy beats the scenario's optimum by more
-    than the gap allows, and `SolveFailed` when the strategy could not be evaluated.
+    Raises `RegretInvariantError` when the strategy beats the reference by more than
+    the gaps allow, and `SolveFailed` when the strategy could not be evaluated. For an
+    optimizer that is not exact, pass the reference from `best_found`.
     """
     if not cell.feasible:
         raise SolveFailed(
@@ -57,12 +111,7 @@ def optimizer_regret(
         )
     sign = 1.0 if sense == "max" else -1.0
     raw = sign * (optimum.objective_value - cell.objective_value)
-    # Each gap is relative to its own solve's objective, so each is turned into objective
-    # units on that objective before the two are combined.
-    tolerance = max(
-        (optimum.gap + 1e-9) * max(1.0, abs(optimum.objective_value)),
-        (cell.gap + 1e-9) * max(1.0, abs(cell.objective_value)),
-    )
+    tolerance = _tolerance(optimum, cell)
     if raw < -tolerance:
         raise RegretInvariantError(
             f"{label!r} beats the optimum under {scenario_id!r} by "
@@ -175,24 +224,38 @@ def regret_matrix(
         run_ids.append(resolve_under(bench, BASE)[1].run_id)
 
     # Optimizer layer.
+    exact = is_exact(bench.optimizer)
+    sense = bench.optimizer.sense
     values = np.zeros((len(rows), len(columns)))
     best = np.zeros(len(columns))
+    optimizer_flags: list[str] = []
     for j, scenario_id in enumerate(columns):
         optimum, record = resolve_under(bench, scenario_id)
         run_ids.append(record.run_id)
-        best[j] = optimum.objective_value
-        for i, strategy in enumerate(rows):
+        cells = []
+        for strategy in rows:
             cell, record = evaluate_fixed(bench, strategy, scenario_id, carry)
             run_ids.append(record.run_id)
+            cells.append((strategy, cell))
+        if not exact:
+            optimum, flag = best_found(optimum, cells, sense, scenario_id=scenario_id)
+            if flag:
+                optimizer_flags.append(flag)
+        best[j] = optimum.objective_value
+        for i, (strategy, cell) in enumerate(cells):
             values[i, j], _ = optimizer_regret(
-                optimum,
-                cell,
-                bench.optimizer.sense,
-                label=strategy.label,
-                scenario_id=scenario_id,
+                optimum, cell, sense, label=strategy.label, scenario_id=scenario_id
             )
     optimizer_layer = _layer(
-        "optimizer", "scenario optimum", carry.key, labels, columns, values, best, weights
+        "optimizer",
+        "scenario optimum" if exact else "scenario optimum, or the best strategy tested",
+        carry.key,
+        labels,
+        columns,
+        values,
+        best,
+        weights,
+        tuple(optimizer_flags),
     )
 
     # Simulated layer: one matrix per level metric.
