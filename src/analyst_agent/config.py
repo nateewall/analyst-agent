@@ -42,7 +42,9 @@ class Settings:
     engines: str = "stub"
     # The weakness signatures and rules: "stub", or the supplied library's factory.
     weaknesses: str = "stub"
-    # The market set every run simulates on. Chosen here, never by the caller.
+    # The market set every run simulates on. Chosen here, never by the caller. From the
+    # environment, the default is owl-mc-v0 when the engines are Owl: every Owl path is
+    # a solve, so loop-v0's 1,000 paths would take about ten times as long.
     market_set: str = "loop-v0"
 
     # The log sink.
@@ -68,6 +70,7 @@ class Settings:
             # A blank value, as copied from .env.example, means "use the default".
             return (env.get(name) or "").strip() or default
 
+        engines = get("ANALYST_AGENT_ENGINES", "stub")
         return cls(
             policy=get("ANALYST_AGENT_POLICY", "scripted").lower(),
             llm_provider=get("ANALYST_AGENT_LLM_PROVIDER", "anthropic"),
@@ -77,9 +80,11 @@ class Settings:
             llm_base_url=get("ANALYST_AGENT_LLM_BASE_URL") or None,
             llm_gateway_url=get("ANALYST_AGENT_LLM_GATEWAY_URL") or None,
             llm_gateway_timeout_s=float(get("ANALYST_AGENT_LLM_GATEWAY_TIMEOUT_S", "120")),
-            engines=get("ANALYST_AGENT_ENGINES", "stub"),
+            engines=engines,
             weaknesses=get("ANALYST_AGENT_WEAKNESSES", "stub"),
-            market_set=get("ANALYST_AGENT_MARKET_SET", "loop-v0"),
+            market_set=get(
+                "ANALYST_AGENT_MARKET_SET", "owl-mc-v0" if engines == "owl" else "loop-v0"
+            ),
             log=get("ANALYST_AGENT_LOG", "memory"),
             log_path=get("ANALYST_AGENT_LOG_PATH", "logs/analyst-agent.jsonl"),
             serving=get("ANALYST_AGENT_SERVING") or None,

@@ -241,21 +241,38 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
   five-year rule.
 - **Optimize** is one Owl solve of the case's objective (maximum spending or maximum
   bequest) at the assumed mean rates. The strategy is Owl's Roth conversions and
-  withdrawals by person and year.
+  withdrawals by person and year. Spending is always first-year spending in today's
+  dollars, the amount `netSpending` sets. Owl's solve is a loop that can settle at
+  different points (about 0.4% apart on one scenario of the demo case), so each
+  optimum is the better of two solves: one free, one with the first's Roth conversions
+  pinned. The solver gap is the wider of the spread between them and Owl's stopping
+  rule (0.1% of the objective, Owl's $100 absolute tolerance on its own objective, or
+  looser `relTol` and `gap` the case sets, widened when the loop oscillates). When two
+  solves are compared, each one's gap is taken on its own objective. A loop that stops
+  because an iteration cannot be solved is not an optimum, and the plan is handed to
+  the advisor (`cannot_represent`).
 - **Simulate** runs every path of the market set as its own Owl solve. Owl cannot
   replay a fixed strategy, so each path pins the committed Roth conversions, holds the
   claiming ages, and re-plans everything else knowing that path. The base plan as it
   stands is "no Roth conversions in any year"; the optimized plan commits its first
   year. A path succeeds when Owl can still fund the spending need on it: the case's
-  `netSpending` for a maximum-bequest case, otherwise the base plan's maximum spending
-  under the base assumptions. This is optimistic next to a fixed schedule.
+  `netSpending` for a maximum-bequest case, otherwise the base plan's maximum
+  first-year spending under the base assumptions. This is optimistic next to a fixed
+  schedule.
 - **Figures and limits.**
   - The unfunded rate is always zero: Owl re-plans rather than leave a gap.
   - The stress metrics run on the first quarter of the paths.
   - Each path is about 0.3 s of solving, so `owl-mc-v0` (100 paths) takes about 75 s
     per run on four cores.
   - Plans start in the current calendar year, so figures change on 1 January for
-    the same inputs.
+    the same inputs. Balances are as of 1 January unless the case sets
+    `basic_info.start_date` (a missing, null or blank one is 1 January). "today", Owl's
+    own default, is refused because the figures would change from day to day, and so
+    is 29 February.
+  - Solver options that start a search or a mixed-integer solve on every path are
+    refused: a claiming-age search, taxable-first ordering, local search, a breakpoint
+    preset, or any mode set to "optimize". Owl's default values for those options (for
+    example `withSSAges = "fixed"`, which Owl's own export writes) are accepted.
 - **Licence.** Owl is GPL-3.0. It is an optional dependency group, imported only when
   selected. Check the licence before shipping anything that imports it.
 
@@ -363,7 +380,7 @@ records and nothing else.
 | `render` | Explain | Packet ID, model that served the call, declined or not, input and output tokens, seconds |
 | `guard_decision` | Guard | Each failed check, policy version, whether the code-written reply was used |
 | `final_output` | Respond | Status, reason, hand-off detail, the text sent |
-| `counterfactual_run` | Counterfactual tools, when run | One record per card or matrix run: scenario and library version, resolved-values hash, strategy and its form, solver status and gap, headline figures |
+| `counterfactual_run` | Counterfactual tools, when run | One record per engine run the tools compute (a run reused from the cache writes none): scenario and library version, resolved-values hash, strategy and its form, solver status and gap, headline figures |
 | `held_out_evaluation`, `evaluation_record`, `expert_review` | Offline | Named only, for scoring and the expert panel |
 
 Logs never change the live agent directly. Prompts, claim statements and supplied

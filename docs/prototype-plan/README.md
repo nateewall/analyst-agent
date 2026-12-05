@@ -101,7 +101,7 @@ Work top to bottom. Each block ends with the check that says it is done.
       `ANALYST_AGENT_SERVING` to a label for the gateway, and a spend limit on the
       key ($25 proposed; see [Cost of live runs](#cost-of-live-runs)).
 - [ ] **Engines: Owl.** `uv sync --group owl`, then set `ANALYST_AGENT_ENGINES=owl`
-      and `ANALYST_AGENT_MARKET_SET=owl-mc-v0` (100 paths; every path is an Owl solve,
+      (the market set then defaults to `owl-mc-v0`: 100 paths; every path is an Owl solve,
       about 75 s a run on four cores). Before going further:
     - check that Owl's licence (GPL-3.0) allows this use; it is an optional group
       and is imported only when selected;
@@ -113,7 +113,8 @@ Work top to bottom. Each block ends with the check that says it is done.
       schema (see `fixtures.job_loss_at_58_owl` and `engines/owl/case.py`). Set
       `ANALYST_AGENT_CONTRACT_PLAN` to it. Without one, the contract suites use the
       demo case.
-- [ ] Run the engine contract suites, including the counterfactual stage-0 check:
+- [ ] Run the engine contract suites, including the counterfactual base check (the
+      base scenario reproduces the run's figures):
       `uv run --env-file .env pytest tests/contract/test_engine_contract.py tests/contract/test_counterfactual_contract.py`.
 - [ ] Later, when the supplied engine package arrives: write a factory that wraps it
       behind `Optimizer` and `Simulator` (`src/analyst_agent/engines/base.py`), maps its

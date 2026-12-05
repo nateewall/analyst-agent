@@ -65,7 +65,8 @@ class SolveResult:
     # On the same basis as FixedEvaluation.objective_value (penalties included).
     objective_value: float
     status: str
-    # Relative gap achieved. Zero for a linear program or a solve taken to optimality.
+    # Relative gap achieved, relative to this result's own objective_value. Zero for a
+    # linear program or a solve taken to optimality.
     gap: float
     # Dollars the optimum could not fund. Zero unless no strategy can fund the scenario.
     unfunded: float = 0.0
@@ -80,6 +81,7 @@ class FixedEvaluation:
     # Dollars the strategy called for that could not be funded. Zero when it all fits.
     unfunded: float
     feasible: bool
+    # Relative to this evaluation's own objective_value, like SolveResult.gap.
     gap: float
 
 

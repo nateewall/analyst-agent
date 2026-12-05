@@ -18,8 +18,12 @@ from analyst_agent.config import Settings  # noqa: E402
 from analyst_agent.contracts import PlanDocument  # noqa: E402
 from analyst_agent.counterfactual import (  # noqa: E402
     BASE,
+    Carry,
+    SolveFailed,
+    StrategyForm,
     counterfactual_card,
     evaluate_fixed,
+    regret_matrix,
     resolve_under,
     simulate_under,
     strategy_from_optimize,
@@ -73,12 +77,45 @@ def _with(section: str, **values) -> PlanDocument:
             "not supported in the prototype",
         ),
         (_with("household_financial_profile", HFP_file_name="wages.xlsx"), "timeseries"),
+        (_with("solver_options", withLTCG="Optimize"), "not supported in the prototype"),
+        (_with("basic_info", start_date="today"), "start_date"),
+        (_with("basic_info", start_date="Today"), "start_date"),
+        (_with("basic_info", start_date="02-29"), "every year has"),
+        (_with("basic_info", start_date="13-01"), "every year has"),
+        (_with("solver_options", withSSAges="optimize"), "claiming-age"),
+        (_with("solver_options", withSSAges=["Alex"]), "claiming-age"),
+        (_with("solver_options", mipStrategy="local-search"), "local search"),
+        (_with("solver_options", breakpointMethod="branch-and-bound"), "breakpoint"),
+        (_with("solver_options", withdrawalOrder="Taxable_First"), "taxable-first"),
+        (_with("solver_options", withdrawalOrder="newest_first"), "withdrawalOrder"),
     ],
-    ids=["schema", "typo", "rates", "ss-cut", "option-typo", "slow-option", "hfp-file"],
-)
+    ids=[
+        "schema", "typo", "rates", "ss-cut", "option-typo", "slow-option", "hfp-file",
+        "mixed-integer-mode", "start-today", "start-Today", "start-leap-day", "start-month",
+        "claiming-search", "claiming-search-named", "local-search", "breakpoint-preset",
+        "taxable-first-any-case", "unknown-order",
+    ],
+)  # fmt: skip
 def test_a_case_owl_would_misread_is_refused(plan, message):
     with pytest.raises(CannotRepresent, match=message):
         OwlCase.from_document(plan)
+
+
+@pytest.mark.parametrize(
+    ("section", "values"),
+    [
+        ("solver_options", {"withSSAges": "fixed"}),  # what Owl's own export writes
+        ("solver_options", {"withSSAges": "none"}),
+        ("solver_options", {"withSSAges": []}),
+        ("solver_options", {"withdrawalOrder": "optimal", "breakpointMethod": "loop"}),
+        ("solver_options", {"withdrawalOrder": " Optimal "}),  # Owl ignores case and spaces
+        ("solver_options", {"mipStrategy": "branch-and-bound"}),
+        ("solver_options", {"withLTCG": "loop", "withMedicare": "none"}),
+        ("basic_info", {"start_date": "2024-03-01"}),
+    ],
+)
+def test_owls_own_defaults_are_accepted(section, values):
+    OwlCase.from_document(_with(section, **values))
 
 
 def test_a_missing_birth_date_is_refused_not_defaulted():
@@ -152,6 +189,120 @@ def test_a_client_still_working_is_handed_to_the_advisor_as_out_of_scope(monkeyp
     assert (response.status, response.reason_code) == ("handed_to_advisor", "out_of_scope")
 
 
+def test_balances_are_as_of_1_january_unless_the_case_says():
+    # Owl's default is the day of the run, which would change the figures daily. Owl
+    # reads a null start_date as that default and refuses a blank one; the adapter gives
+    # both 1 January.
+    assumptions = owl_engines().counterfactual.library().resolve(BASE).assumptions
+    assert OwlCase.from_document(job_loss_at_58_owl()).build(assumptions).yearFracLeft == 1
+    for unset in (None, "", " "):
+        case = OwlCase.from_document(_with("basic_info", start_date=unset))
+        assert case.build(assumptions).yearFracLeft == 1
+    june = OwlCase.from_document(_with("basic_info", start_date="07-02")).build(assumptions)
+    assert 0.49 < june.yearFracLeft < 0.51
+
+
+# the engine ------------------------------------------------------------------------
+
+
+def test_spending_is_first_year_spending_on_a_smile_profile():
+    # netSpending sets first-year spending (Owl's g_n[0]), not Owl's profile-neutral
+    # basis; on a smile profile the two differ by about 8%.
+    from analyst_agent.engines.owl.core import OwlCore
+
+    plan = job_loss_at_58_owl(
+        optimization_parameters={"spending_profile": "smile", "objective": "maxSpending"}
+    )
+    core = OwlCore(OwlCase.from_document(plan), "test")
+    solved = core.solve(core.build_base())
+    most = solved.objective_value
+    assert solved.plan.xi_n[0] > 1.05  # a smile starts above its average
+    assert most == pytest.approx(float(solved.plan.g_n[0]))
+    unit = core.case.unit
+    core.solve(core.build_base(), objective="maxBequest", netSpending=0.99 * most / unit)
+    with pytest.raises(SolveFailed):
+        core.solve(core.build_base(), objective="maxBequest", netSpending=1.02 * most / unit)
+
+
+def test_a_person_excluded_from_conversions_is_not_pinned():
+    plan = job_loss_at_58_owl(solver_options={"noRothConversions": "Alex"})
+    engines = owl_engines()
+    solution = engines.optimizer.optimize(plan, "s1")
+    assert not any(solution.decisions["roth_conversion:Alex"])
+    result = engines.simulator.simulate(plan, solution, TINY)
+    assert 0 <= result.metrics["probability_of_success"] <= 1
+
+
+def test_a_strategy_pinned_whole_holds_no_conversion_in_a_longer_life(plan):
+    from analyst_agent.counterfactual import Carry, StrategyForm
+    from analyst_agent.engines.owl.core import OwlCore
+
+    core = OwlCore(OwlCase.from_document(plan), "test")
+    longer = core.build(owl_engines().counterfactual.library().resolve("longer_life"))
+    core.pins(core.as_it_stands(), Carry(StrategyForm.SCHEDULE))(longer)
+    years = int(longer.horizons[0])
+    assert years == core.horizon() + 3
+    assert longer.rothXfixed_in[0, :years].all() and not longer.myRothX_in[0, :years].any()
+
+
+def test_the_gap_follows_owls_stopping_rule():
+    from analyst_agent.engines.owl.core import OwlCore
+
+    gap = OwlCore.loop_gap
+    assert gap({}, 1_000_000.0) == pytest.approx(1e-3)  # 0.1%
+    assert gap({}, 50_000.0) == pytest.approx(100 / 50_000)  # at least $100
+    assert gap({}, 0.0) == pytest.approx(100.0)  # $100 on a zero objective
+    assert gap({"relTol": 0.02}, 1_000_000.0) == pytest.approx(0.02)  # Owl stops at 2%
+    assert gap({"gap": 0.6}, 1_000_000.0) == pytest.approx(0.6)
+    assert gap({"absTol": 5_000}, 1_000_000.0) == pytest.approx(5e-3)
+
+
+def test_owls_absolute_tolerance_is_on_lifetime_spending_for_max_spending():
+    # Owl's $100 is on its own objective, lifetime spending over the profile's first-year
+    # factor, so on a first-year figure near $60,000 the 0.1% floor is what binds.
+    from analyst_agent.engines.owl.core import OwlCore, _owl_objective
+
+    plan = job_loss_at_58_owl(optimization_parameters={"objective": "maxSpending"})
+    core = OwlCore(OwlCase.from_document(plan), "test")
+    solved = core.solve(core.build_base())
+    assert solved.objective_value < 100_000
+    assert _owl_objective(solved.plan, "maxSpending", {}) > 20 * solved.objective_value
+    oscillation = float(getattr(solved.plan, "oscillationRel", 0.0) or 0.0)
+    assert solved.gap == pytest.approx(max(1e-3, oscillation))
+
+
+def test_a_schedule_never_beats_a_settled_optimum(engines, plan, solution):
+    # Owl's loop can settle at points about 0.4% apart under longer_life. The optimum is
+    # the better of two solves, and the spread is in its gap, so the recommendation
+    # pinned as a schedule does not beat it.
+    bench = workbench_for(engines, plan, TINY)
+    report = regret_matrix(
+        bench,
+        (BASE, "longer_life"),
+        recommended=strategy_from_optimize(solution),
+        carry=Carry(StrategyForm.SCHEDULE),
+    )
+    assert (report.optimizer.values >= 0).all()
+
+
+def test_a_loop_that_did_not_settle_is_not_an_optimum(monkeypatch, plan):
+    from analyst_agent.engines.owl import core as owl_core
+
+    real = owl_core._owl_solve
+
+    def unsettled(owl_plan, objective, options):
+        real(owl_plan, objective, options)
+        owl_plan.convergenceType = "unsolvable iterate"
+
+    monkeypatch.setattr(owl_core, "_owl_solve", unsettled)
+    engines = owl_engines()
+    with pytest.raises(CannotRepresent, match="did not settle"):
+        engines.optimizer.optimize(plan, "s1")
+    bench = workbench_for(engines, plan, TINY)
+    with pytest.raises(owl_core.NotSettled):
+        evaluate_fixed(bench, bench.optimizer.core.as_it_stands(), BASE)
+
+
 # the single run --------------------------------------------------------------------
 
 
@@ -214,5 +365,6 @@ def test_a_card_runs_on_owl_and_labels_its_forms(engines, plan, solution):
     assert card.hypothetical and card.regret >= 0
     assert card.optimizer.damage > 0  # lower returns cost bequest
     assert card.simulated_carry == "commit_and_recourse:1"
-    heirs = next(r for r in card.simulated if r.name == "median_net_to_heirs")
-    assert heirs.damage > 0
+    # Six paths are too few for a median; the 10th percentile of spending is steadier.
+    spending = next(r for r in card.simulated if r.name == "sustainable_spending")
+    assert spending.damage > 0

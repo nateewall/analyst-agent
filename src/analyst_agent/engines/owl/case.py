@@ -37,6 +37,13 @@ scenario library (the firm's assumptions, never the caller's):
 
 And it refuses the solver options whose mixed-integer solves take tens of seconds to
 minutes, which every simulated path would repeat.
+
+The balances are as of ``basic_info.start_date`` (month and day; Owl ignores the year).
+Missing or null, Owl uses the day of the run and back-projects the balances from it to
+1 January over the part of the year already gone, so the same plan gives different
+figures from day to day; blank, Owl refuses the date. The adapter sets 1 January for
+all three, and refuses "today" and any date that is not a valid month and day in every
+year (so 29 February is refused).
 """
 
 import copy
@@ -63,16 +70,28 @@ _FIRM_KEYS = {
     "fixed_income": {"social_security_trim_pct", "social_security_trim_year"},
     "optimization_parameters": {"medical_inflation_excess"},
 }
+# Options that start a search or a mixed-integer solve, with the values that do not
+# (Owl's defaults). Any other value is refused.
 _SLOW_OPTIONS = {
-    "withSSAges": "claiming-age optimization runs one solve per claiming month",
-    "withdrawalOrder": "taxable-first ordering is a mixed-integer solve of 20-50 s",
-    "mipStrategy": "a mixed-integer strategy",
-    "breakpointMethod": "a mixed-integer breakpoint method",
-    "localSearchTime": "local search",
-    "localSearchStepTime": "local search",
-    "localSearchRadius": "local search",
-    "localSearchStepNodes": "local search",
+    "withSSAges": (
+        ("fixed", "none", ()),
+        "claiming-age optimization runs one solve per claiming month",
+    ),
+    "withdrawalOrder": (("optimal",), "taxable-first ordering is a mixed-integer solve of 20-50 s"),
+    "mipStrategy": (("branch-and-bound",), "local search runs extra mixed-integer solves"),
+    "breakpointMethod": (("loop",), "a mixed-integer breakpoint method"),
+    "localSearchTime": ((), "local search"),
+    "localSearchStepTime": ((), "local search"),
+    "localSearchRadius": ((), "local search"),
+    "localSearchStepNodes": ((), "local search"),
 }
+# Per-family modes Owl can set to "optimize": a mixed-integer solve every simulated
+# path would repeat (withLTCG="optimize" takes about 23 s a solve). "loop", a number
+# for withSSTaxability, and "none" for withMedicare stay allowed.
+_MIXED_INTEGER_MODES = (
+    "withSSTaxability", "withLTCG", "withNIIT", "withSeniorBonus", "withMedicare", "withACA",
+)  # fmt: skip
+DEFAULT_START_DATE = "01-01"
 # Every solve() option Owl 2026.11.19 knows (plan.py, Plan.solve knownOptions).
 _KNOWN_SOLVER_OPTIONS = {
     "absTol", "bequest", "epsilon", "gap", "maxIter", "maxRothConversion",
@@ -167,6 +186,7 @@ class OwlCase:
                 raise _refuse(f"basic_info.{key} must have one entry per person")
         if any(not float(x).is_integer() for x in basic["life_expectancy"]):
             raise _refuse("basic_info.life_expectancy must be whole years")
+        basic["start_date"] = _start_date(basic.get("start_date"))
         objective = case["optimization_parameters"].get("objective")
         if objective not in ("maxSpending", "maxBequest"):
             raise _refuse("optimization_parameters.objective must be maxSpending or maxBequest")
@@ -220,6 +240,7 @@ class OwlCase:
         optimization["medical_inflation_excess"] = 100 * a["medical_inflation_excess"]
         case["optimization_parameters"] = optimization
         basic = dict(case["basic_info"])
+        basic["start_date"] = _start_date(basic.get("start_date"))
         shift = int(round(a["life_expectancy_shift"]))
         basic["life_expectancy"] = [int(x) + shift for x in basic["life_expectancy"]]
         case["basic_info"] = basic
@@ -271,9 +292,57 @@ def _check_sections(case: dict) -> None:
     unknown = set(options) - _KNOWN_SOLVER_OPTIONS
     if unknown:
         raise _refuse(f"unknown solver options {sorted(unknown)} (Owl would ignore them)")
-    for option, why in _SLOW_OPTIONS.items():
-        if option in options and options[option] not in (None, "optimal", "loop", False):
-            raise _refuse(f"solver option {option!r} is not supported in the prototype: {why}")
+    for option, (allowed, why) in _SLOW_OPTIONS.items():
+        value = _mode(option, options.get(option))
+        if isinstance(value, list):
+            value = tuple(value)
+        if value is not None and value not in allowed:
+            raise _refuse(
+                f"solver option {option}={options[option]!r} is not supported in the "
+                f"prototype: {why}"
+            )
+    for option in _MIXED_INTEGER_MODES:
+        if _mode(option, options.get(option)) == "optimize":
+            raise _refuse(
+                f"solver option {option}='optimize' is not supported in the prototype: a "
+                "mixed-integer solve that every simulated path would repeat"
+            )
+
+
+def _mode(option: str, value: object) -> object:
+    """A mode option as Owl reads it: Owl ignores case and spaces in withdrawalOrder and
+    the per-family modes, and refuses values it does not know."""
+    from owlplanner.utils import normalize_mode_option
+
+    try:
+        return normalize_mode_option(option, value)
+    except ValueError as error:
+        raise _refuse(f"solver option {option}={value!r}: {error}") from None
+
+
+def _start_date(value: object) -> str:
+    """The date the balances are known, as Owl reads it. Missing, null or blank is
+    1 January. "today" is refused, and so is a date that is not a valid month and day in
+    every year: either would make the figures depend on when the plan is run."""
+    if value is None or not str(value).strip():
+        return DEFAULT_START_DATE
+    text = str(value).strip()
+    if text.lower() == "today":
+        raise _refuse(
+            "basic_info.start_date must be the date the balances are known (MM-DD), "
+            "not 'today': the figures would change with the day of the run"
+        )
+    parts = text.replace("/", "-").split("-")
+    try:
+        if len(parts) not in (2, 3):
+            raise ValueError(text)
+        date(2001, int(parts[-2]), int(parts[-1]))  # 2001: not a leap year
+    except ValueError:
+        raise _refuse(
+            f"basic_info.start_date {text!r} must be a month and day (MM-DD or YYYY-MM-DD) "
+            "that every year has"
+        ) from None
+    return text
 
 
 def _check_timeseries(

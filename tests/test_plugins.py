@@ -68,6 +68,12 @@ def test_settings_read_every_plug_in_point_from_the_environment(tmp_path):
     assert isinstance(build_log(settings), JsonlLog)
 
 
+def test_the_market_set_defaults_to_owls_on_owl():
+    assert Settings.from_env({"ANALYST_AGENT_ENGINES": "owl"}).market_set == "owl-mc-v0"
+    chosen = {"ANALYST_AGENT_ENGINES": "owl", "ANALYST_AGENT_MARKET_SET": "loop-v0"}
+    assert Settings.from_env(chosen).market_set == "loop-v0"
+
+
 def test_blank_variables_mean_the_default():
     settings = Settings.from_env({"ANALYST_AGENT_POLICY": "", "ANALYST_AGENT_MAX_TOKENS": " "})
     assert (settings.policy, settings.max_tokens) == ("scripted", 16_000)

@@ -154,8 +154,12 @@ uv sync --group owl
 ```
 
 ```bash
-ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_MARKET_SET=owl-mc-v0 uv run analyst-agent demo
+ANALYST_AGENT_ENGINES=owl uv run analyst-agent demo
 ```
+
+The market set then defaults to `owl-mc-v0` (100 paths). `uv sync` installs exactly the
+groups it names, so install Owl and Gurobi together with
+`uv sync --group owl --group gurobi`.
 
 The demo client becomes an Owl case, treated as retired since the job loss at 58 (the
 stub version retires at 62). Owl optimizes the Roth conversions and withdrawals year by
@@ -185,7 +189,7 @@ It is an optional dependency group, imported only when selected.
 The counterfactual tools run on Owl too:
 
 ```bash
-ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_MARKET_SET=owl-mc-v0 uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation
+ANALYST_AGENT_ENGINES=owl uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation
 ```
 
 ## LangGraph Studio

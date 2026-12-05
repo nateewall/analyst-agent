@@ -41,7 +41,7 @@ uv sync --group owl
 ```
 
 ```bash
-ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_MARKET_SET=owl-mc-v0 uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation
+ANALYST_AGENT_ENGINES=owl uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation
 ```
 
 ## What is here

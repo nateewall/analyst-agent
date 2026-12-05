@@ -18,7 +18,7 @@ from analyst_agent import Analyst
 from analyst_agent.bootstrap import build_deps
 from analyst_agent.config import Settings
 from analyst_agent.contracts import PlanDocument
-from analyst_agent.fixtures import job_loss_at_58
+from analyst_agent.fixtures import job_loss_at_58, job_loss_at_58_owl
 from analyst_agent.logs import MemoryLog
 
 pytestmark = pytest.mark.skipif(
@@ -31,7 +31,8 @@ RUNS = int(os.environ.get("ANALYST_AGENT_LIVE_RUNS", "1"))
 def plan() -> PlanDocument:
     path = os.environ.get("ANALYST_AGENT_CONTRACT_PLAN")
     if not path:
-        return job_loss_at_58()
+        owl = Settings.from_env().engines == "owl"
+        return job_loss_at_58_owl() if owl else job_loss_at_58()
     return PlanDocument.model_validate_json(Path(path).read_text("utf-8"))
 
 

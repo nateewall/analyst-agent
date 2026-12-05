@@ -39,9 +39,12 @@ from ...placeholders import MarketSet
 from ..base import ENGINE_CONTRACT_VERSION, CannotRepresent, Engines
 from . import market
 from .case import OWL_SCHEMA, OwlCase
-from .core import LOOP_TOLERANCE, OwlCore
+from .core import NotSettled, OwlCore
 
 OWL_VERSION_PIN = "2026.11.19"
+# The adapter's own version: it decides how Owl's output becomes figures, so a change
+# here changes the figures as much as a new Owl release. Bump it with any such change.
+ADAPTER_VERSION = "2"
 
 __all__ = ["OWL_SCHEMA", "OwlCore", "OwlCase", "owl_engines", "owl_library"]
 
@@ -87,9 +90,9 @@ class OwlOptimizer:
         core = self._cores.get(plan, self.version)
         scenario = market.owl_library().resolve(BASE)
         try:
-            solved = core.solve(core.build(scenario))
+            solved = core.settle(lambda: core.build(scenario))
         except SolveFailed as error:
-            raise CannotRepresent(f"Owl found no feasible plan: {error}") from None
+            raise CannotRepresent(f"Owl could not solve the plan: {error}") from None
         strategy = core.strategy(solved, "Recommended", "recommended", BASE)
         owl = solved.plan
         n = int(owl.N_n)
@@ -158,7 +161,7 @@ class OwlScenarioOptimizer:
         self.version = core.version
 
     def resolve_under(self, scenario: ResolvedScenario) -> SolveResult:
-        solved = self.core.solve(self.core.build(scenario))
+        solved = self.core.settle(lambda: self.core.build(scenario))
         base = scenario.scenario_id == BASE
         strategy = self.core.strategy(
             solved,
@@ -167,20 +170,21 @@ class OwlScenarioOptimizer:
             scenario.scenario_id,
         )
         return SolveResult(
-            scenario.scenario_id, strategy, solved.objective_value, "optimal", LOOP_TOLERANCE
+            scenario.scenario_id, strategy, solved.objective_value, "optimal", solved.gap
         )
 
     def evaluate_fixed(
         self, strategy: Strategy, scenario: ResolvedScenario, carry: Carry
     ) -> FixedEvaluation:
         pins = self.core.pins(strategy, carry)
+        whole = self.core.pinned_whole(strategy, carry)
         try:
-            solved = self.core.solve(self.core.build(scenario), pins=pins)
+            solved = self.core.settle(lambda: self.core.build(scenario), pins=pins, whole=whole)
+        except NotSettled:
+            raise  # not evidence that the strategy is infeasible
         except SolveFailed:
-            return FixedEvaluation(scenario.scenario_id, float("nan"), 0.0, False, LOOP_TOLERANCE)
-        return FixedEvaluation(
-            scenario.scenario_id, solved.objective_value, 0.0, True, LOOP_TOLERANCE
-        )
+            return FixedEvaluation(scenario.scenario_id, float("nan"), 0.0, False, 0.0)
+        return FixedEvaluation(scenario.scenario_id, solved.objective_value, 0.0, True, solved.gap)
 
     def sensitivities(self, scenario: ResolvedScenario) -> tuple[Sensitivity, ...]:
         """Central differences by re-solving: Owl's duals price no return, inflation or
@@ -203,7 +207,8 @@ class OwlScenarioOptimizer:
             for point in points:
                 moved = dict(scenario.assumptions)
                 moved[name] = point
-                values.append(self.core.solve(self.core.case.build(moved)).objective_value)
+                solved = self.core.settle(lambda moved=moved: self.core.case.build(moved))
+                values.append(solved.objective_value)
             rows.append(
                 Sensitivity(
                     assumption=name,
@@ -249,7 +254,7 @@ class OwlCounterfactualEngines:
 def owl_engines(settings: object | None = None) -> Engines:
     """The factory ``ANALYST_AGENT_ENGINES=owl`` resolves to."""
     try:
-        version = f"owl-{_owl_version()}"
+        version = f"owl-{_owl_version()}+adapter{ADAPTER_VERSION}"
     except Exception as error:  # PackageNotFoundError, or a broken install
         raise ImportError(
             "ANALYST_AGENT_ENGINES=owl needs owlplanner: uv sync --group owl"

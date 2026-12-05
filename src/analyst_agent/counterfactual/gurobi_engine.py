@@ -1,7 +1,7 @@
 """G1 to G3 over a gurobipy model. Needs ``gurobipy`` and a Gurobi license.
 
 Run so far only on the toy conversion model in tests/counterfactual/test_gurobi_engine.py
-(gurobipy 14.0.0 with its size-limited license; ``uv sync --group gurobi``), with and
+(gurobipy 14.0.0 with its size-limited license; ``uv run --group gurobi``), with and
 without an SOS constraint. It has not met the product model: writing that model's
 `ModelBuilder` is the engine team's first job.
 

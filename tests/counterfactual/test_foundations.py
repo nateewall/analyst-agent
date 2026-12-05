@@ -14,6 +14,7 @@ from analyst_agent.counterfactual import (
     ScenarioError,
     ScenarioLibrary,
     ShockBank,
+    Strategy,
     StrategyForm,
     plan_version,
 )
@@ -86,6 +87,14 @@ def test_carry_key_names_the_form():
 def test_equal_decisions_share_a_fingerprint():
     assert conversion(1.0, "a").fingerprint == conversion(1.0, "b").fingerprint
     assert conversion(1.0, "a").fingerprint != conversion(2.0, "a").fingerprint
+
+
+def test_the_plan_as_it_stands_never_shares_a_fingerprint():
+    # An engine may apply a standing rule in every year (Owl does), so the cache and
+    # the matrix rows must keep it apart from a strategy with the same decisions.
+    current = Strategy("as it stands", "current", {"conversion": (0.0, 0.0)}, "base")
+    other = Strategy("zero", "candidate", {"conversion": (0.0, 0.0)}, "base")
+    assert current.fingerprint != other.fingerprint
 
 
 # F3 --------------------------------------------------------------------------

@@ -95,8 +95,9 @@ def _counterfactual(args: argparse.Namespace) -> int:
         print("  uv run python -m analyst_agent.counterfactual.demo")
         return 1
     library = bench.library
-    if args.scenario not in library.ids():
-        print(f"unknown scenario {args.scenario!r}; the library has: {', '.join(library.ids())}")
+    unknown = [s for s in (args.scenario, *(args.matrix or ())) if s not in library.ids()]
+    if unknown:
+        print(f"unknown scenario {unknown[0]!r}; the library has: {', '.join(library.ids())}")
         return 1
     recommended = strategy_from_optimize(solution)
     card = counterfactual_card(bench, args.scenario, recommended=recommended)
@@ -115,7 +116,7 @@ def _counterfactual(args: argparse.Namespace) -> int:
     within = " (inside the solver gap)" if card.regret_within_gap else ""
     print(f"\nRegret of the recommended strategy: {card.regret:,.0f}{within}")
     if args.matrix:
-        columns = ("base", *args.matrix)
+        columns = ("base", *(s for s in dict.fromkeys(args.matrix) if s != "base"))
         report = regret_matrix(bench, columns, recommended=recommended)
         print(f"\nRegret matrix, optimizer layer (form {report.optimizer.carry})\n")
         print(report.optimizer.to_markdown(digits=0))

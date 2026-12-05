@@ -6,13 +6,16 @@ import pytest
 from analyst_agent.counterfactual import (
     Assumption,
     Change,
+    FixedEvaluation,
     MatrixTooLarge,
     RegretInvariantError,
     Scenario,
     ScenarioError,
     ScenarioLibrary,
     SolveFailed,
+    SolveResult,
     Workbench,
+    optimizer_regret,
     regret_matrix,
 )
 from analyst_agent.counterfactual.toy import ToyOptimizer, conversion, toy_workbench
@@ -125,6 +128,21 @@ def test_cells_inside_the_solver_gap_are_reported_as_zero():
     # 1,000 and 1,500 are inside a 0.5% gap on about 390,000; 7,000 and more are not.
     assert values[1, 0] == values[2, 0] == 0
     assert values[0, 1] == pytest.approx(7_000)
+
+
+def test_each_gap_is_read_against_its_own_objective():
+    # A $100 floor is a large relative gap on a small objective (the Owl adapter
+    # reports max(0.1%, $100 / value) on a bequest). Scaled by a much larger optimum it
+    # would hide real regret.
+    optimum = SolveResult("base", conversion(0.0, "Optimum"), 20_000.0, "optimal", 0.005)
+    near_zero = FixedEvaluation("base", 50.0, 0.0, True, 100 / 50)
+    assert optimizer_regret(optimum, near_zero, "max", label="x", scenario_id="base") == (
+        pytest.approx(19_950.0),
+        False,
+    )
+    # Inside the optimum's own gap ($100) or the cell's ($100 on $19,950): zero.
+    close = FixedEvaluation("base", 19_950.0, 0.0, True, 100 / 19_950)
+    assert optimizer_regret(optimum, close, "max", label="x", scenario_id="base") == (0.0, True)
 
 
 def test_matrix_size_is_capped():

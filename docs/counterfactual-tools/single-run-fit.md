@@ -78,7 +78,7 @@ This is not built. When it is, the harness step and the explanation need:
 | --- | --- | --- |
 | Toy (tests and the demo only) | The worked conversion example | `uv run python -m analyst_agent.counterfactual.demo` |
 | Owl (prototype) | Card, matrix and sensitivities on a retired client's Owl case | `ANALYST_AGENT_ENGINES=owl uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation` |
-| Gurobi | G1 to G3 on the toy conversion model only | `uv sync --group gurobi && uv run pytest tests/counterfactual/test_gurobi_engine.py` |
+| Gurobi | G1 to G3 on the toy conversion model only | `uv run --group gurobi pytest tests/counterfactual/test_gurobi_engine.py` (`uv sync --group gurobi` alone would remove Owl) |
 | The supplied engine package | Nothing yet | Its factory sets `Engines.counterfactual`, then the stage-0 contract test must pass |
 
 ## Owl as the engine: what its figures mean
@@ -95,11 +95,31 @@ This is not built. When it is, the harness step and the explanation need:
 - **Only Roth conversions can be committed.** Owl has no way to pin withdrawals.
 - **The unfunded rate is always zero.** Owl re-plans a path rather than leave a
   planned withdrawal unfunded.
-- **Sensitivities come from re-solving** (central differences, forward from a lower
-  bound). Owl's duals price no return, inflation or tax assumption.
-- **Owl's solve is a self-consistent loop** that settles to about 0.1%. That is
-  reported as the solver gap, so regret smaller than that is reported as zero.
-- **Plans start in the current calendar year.** A stored strategy from an earlier year
-  is refused, and figures change on 1 January for the same inputs.
+- **Sensitivities come from re-solving** (central differences on settled solves,
+  forward from a lower bound). Owl's duals price no return, inflation or tax
+  assumption. A difference between two points smaller than their gaps is noise.
+- **Owl's solve is a self-consistent loop, and it can settle at different points**
+  depending on where it starts: about 0.4% apart on the demo case's `longer_life`.
+  Without a correction, the recommendation pinned as a schedule beat that scenario's
+  optimum by $1,378 and stopped the matrix (`RegretInvariantError`). So every optimum
+  and every evaluation that re-plans is settled (`OwlCore.settle`): solved, solved
+  again with the first solve's conversions pinned in every year, and the better kept.
+- **The solver gap** is the wider of the spread between those two solves and Owl's
+  stopping rule: 0.1%, Owl's `absTol` ($100 by default, on Owl's own objective: the
+  bequest, or lifetime spending for maxSpending), the case's `relTol` or `gap` if it
+  loosens them, and any oscillation Owl measured. It is observed, not proven. Regret
+  inside it is reported as zero. Each gap is relative to its own solve's objective, so
+  `optimizer_regret` turns each into dollars on its own objective before comparing: a
+  $100 floor on a near-zero bequest must not be scaled by the optimum.
+- **A loop that stops on an iteration it cannot solve** raises `NotSettled`: it is
+  neither an optimum nor proof that a strategy is infeasible.
+- **Spending is first-year spending** (Owl's `g_n[0]`, what `netSpending` sets), not
+  Owl's profile-neutral basis, which differs by about 8% on a "smile" profile.
+- **A strategy pinned whole** (the plan as it stands, or a schedule) holds no
+  conversion in the extra years of a longer-life scenario.
+- **Plans start in the current calendar year,** with balances as of 1 January unless
+  the case sets `basic_info.start_date` ("today" and 29 February are refused; null or
+  blank is 1 January). A stored strategy from an earlier year is
+  refused, and figures change on 1 January for the same inputs.
 - **The three stress metrics** run on the first quarter of the paths (25 of 100), so
   one path moves them by 4 points.

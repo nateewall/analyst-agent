@@ -1,7 +1,8 @@
 """G1 to G3 over gurobipy, on the toy conversion model. Skipped without gurobipy.
 
-Install it with ``uv sync --group gurobi``. The model is small enough for the
-size-limited license that ships with the gurobipy package.
+Run it with ``uv run --group gurobi pytest tests/counterfactual/test_gurobi_engine.py``
+(``uv sync --group gurobi`` alone would remove the other groups, Owl among them). The
+model is small enough for the size-limited license that ships with gurobipy.
 """
 
 import pytest

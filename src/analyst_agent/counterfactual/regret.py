@@ -57,7 +57,12 @@ def optimizer_regret(
         )
     sign = 1.0 if sense == "max" else -1.0
     raw = sign * (optimum.objective_value - cell.objective_value)
-    tolerance = (max(optimum.gap, cell.gap) + 1e-9) * max(1.0, abs(optimum.objective_value))
+    # Each gap is relative to its own solve's objective, so each is turned into objective
+    # units on that objective before the two are combined.
+    tolerance = max(
+        (optimum.gap + 1e-9) * max(1.0, abs(optimum.objective_value)),
+        (cell.gap + 1e-9) * max(1.0, abs(cell.objective_value)),
+    )
     if raw < -tolerance:
         raise RegretInvariantError(
             f"{label!r} beats the optimum under {scenario_id!r} by "

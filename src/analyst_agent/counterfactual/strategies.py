@@ -43,13 +43,15 @@ class Strategy:
         """Identifies the decisions themselves, so equal strategies share cached runs.
 
         Values are rounded to the cent, so solver noise below a cent does not split two
-        equal strategies.
+        equal strategies. The plan as it stands (source "current") is a standing rule,
+        which an engine may apply in every year, so it never shares a key with a
+        strategy that has the same decisions.
         """
         decisions = sorted(
             (name, tuple(round(float(v), 2) for v in values))
             for name, values in self.decisions.items()
         )
-        text = repr((self.first_year, decisions))
+        text = repr((self.first_year, self.source == "current", decisions))
         return hashlib.sha1(text.encode()).hexdigest()[:12]
 
     def first_years(self, years: int) -> dict[str, tuple[float, ...]]:
