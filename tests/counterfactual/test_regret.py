@@ -103,7 +103,7 @@ def test_a_cell_that_beats_the_optimum_stops_the_tool():
         regret_matrix(bench, SCENARIOS, (conversion(150_000.0, "Better"),))
 
 
-def test_a_heuristic_optimizer_takes_the_best_strategy_tested_as_reference():
+def test_a_heuristic_optimizer_beaten_by_a_strategy_is_flagged_not_stopped():
     class Heuristic(ToyOptimizer):
         exact = False
 
@@ -112,12 +112,21 @@ def test_a_heuristic_optimizer_takes_the_best_strategy_tested_as_reference():
 
     bench = toy_workbench(paths=200)
     bench = Workbench(Heuristic(), bench.simulator, bench.library, bench.bank, bench.store)
-    report = regret_matrix(bench, SCENARIOS, (conversion(150_000.0, "Better"),))
+    better = conversion(150_000.0, "Better")
+    report = regret_matrix(bench, SCENARIOS, (better,))
     layer = report.optimizer
     assert (layer.values >= 0).all()
-    assert (layer.values.min(axis=0) == 0).all()  # the best found is in every column
-    assert layer.reference == "scenario optimum, or the best strategy tested"
+    assert layer.reference == "scenario optimum"  # never re-based on a row
     assert layer.flags and all("not exact" in flag for flag in layer.flags)
+    # Zero, outside the gap, wherever it beat the optimum; ordinary regret elsewhere.
+    beaten = [
+        j for j, c in enumerate(SCENARIOS) if any(f"{c!r}, 'Better'" in f for f in layer.flags)
+    ]
+    assert beaten and all(layer.values[layer.rows.index("Better"), j] == 0 for j in beaten)
+    # A cell depends only on its own two runs: fewer columns change no shared cell.
+    fewer = regret_matrix(bench, SCENARIOS[:2], (better,)).optimizer
+    shared = [layer.rows.index(label) for label in fewer.rows]
+    assert np.array_equal(layer.values[shared, :2], fewer.values)
 
 
 def test_a_cell_that_cannot_be_evaluated_stops_the_tool():

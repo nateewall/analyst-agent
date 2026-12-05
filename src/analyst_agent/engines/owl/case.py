@@ -301,10 +301,24 @@ def _check_sections(case: dict) -> None:
                 f"solver option {option}={options[option]!r} is not supported in the "
                 f"prototype: {why}"
             )
-    if float(options.get("spendingSlack") or 0) != 0:
+    # Options that change what Owl maximizes, so the figure reported (first-year
+    # spending, or the bequest) would no longer be what was optimized. Owl's defaults
+    # are small tie-breaks and stay allowed.
+    if _number(options, "spendingSlack", 0.0) != 0:
         raise _refuse(
             "solver option spendingSlack is not supported in the prototype: with slack, "
             "first-year spending is no longer a fixed share of the spending Owl maximizes"
+        )
+    gap = _number(options, "gap", 1e-4)
+    if _number(options, "partialBequestWeight", 0.0) > max(0.01, 2 * gap):
+        raise _refuse(
+            "solver option partialBequestWeight above Owl's default is not supported in the "
+            "prototype: Owl would trade the objective for the bequest at the first death"
+        )
+    if _number(options, "epsilon", 0.0) > 5e-7:
+        raise _refuse(
+            "solver option epsilon above Owl's default is not supported in the prototype: "
+            "the penalty would distort the conversions it is meant to tie-break"
         )
     for option in _MIXED_INTEGER_MODES:
         if _mode(option, options.get(option)) == "optimize":
@@ -312,6 +326,16 @@ def _check_sections(case: dict) -> None:
                 f"solver option {option}='optimize' is not supported in the prototype: a "
                 "mixed-integer solve that every simulated path would repeat"
             )
+
+
+def _number(options: Mapping, option: str, default: float) -> float:
+    """A numeric solver option, refused (not crashed on) when it is not a number."""
+    value = options.get(option)
+    if value is None:
+        return default
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        raise _refuse(f"solver option {option}={value!r} must be a number")
+    return float(value)
 
 
 def _mode(option: str, value: object) -> object:

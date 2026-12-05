@@ -108,10 +108,13 @@ This is not built. When it is, the harness step and the explanation need:
   recommendation pinned as a schedule led Owl to a point 0.7% above the settled
   `lower_returns` optimum; under the default carry a cell beat the optimum by $608
   on another couple. Owl's optimum is the best its loop found, not a proven one, so
-  `OwlScenarioOptimizer.exact` is False. For an optimizer that is not exact, a
-  strategy that beats the optimum by more than the two gaps becomes the column's
-  reference (`regret.best_found`) and the column is flagged, on the matrix and on the
-  card. An exact optimizer (the toy, Gurobi) still stops with `RegretInvariantError`.
+  `OwlScenarioOptimizer.exact` is False. For an optimizer that is not exact, a cell
+  that beats the optimum by more than the two gaps is reported as zero regret (not
+  "inside the solver gap") and flagged, on the matrix and on the card. The reference
+  stays the optimizer's optimum: re-basing a column on the best row would make a
+  cell's regret depend on which other rows and columns were asked for, and the card
+  would disagree with the matrix. An exact optimizer (the toy, Gurobi) still stops with
+  `RegretInvariantError`.
 - **The solver gap** is the wider of the spread between those two solves and Owl's
   stopping rule: 0.1%, Owl's `absTol` ($100 by default, on Owl's own objective: the
   bequest, or lifetime spending for maxSpending), the case's `relTol` or `gap` if it

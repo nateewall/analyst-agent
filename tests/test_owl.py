@@ -89,12 +89,16 @@ def _with(section: str, **values) -> PlanDocument:
         (_with("solver_options", withdrawalOrder="Taxable_First"), "taxable-first"),
         (_with("solver_options", withdrawalOrder="newest_first"), "withdrawalOrder"),
         (_with("solver_options", spendingSlack=10), "spendingSlack"),
+        (_with("solver_options", spendingSlack="10%"), "must be a number"),
+        (_with("solver_options", partialBequestWeight=1), "partialBequestWeight"),
+        (_with("solver_options", epsilon=1e-3), "epsilon"),
     ],
     ids=[
         "schema", "typo", "rates", "ss-cut", "option-typo", "slow-option", "hfp-file",
         "mixed-integer-mode", "start-today", "start-Today", "start-leap-day", "start-month",
         "claiming-search", "claiming-search-named", "local-search", "breakpoint-preset",
-        "taxable-first-any-case", "unknown-order", "spending-slack",
+        "taxable-first-any-case", "unknown-order", "spending-slack", "slack-not-a-number",
+        "partial-bequest-weight", "epsilon",
     ],
 )  # fmt: skip
 def test_a_case_owl_would_misread_is_refused(plan, message):
@@ -112,6 +116,7 @@ def test_a_case_owl_would_misread_is_refused(plan, message):
         ("solver_options", {"withdrawalOrder": " Optimal "}),  # Owl ignores case and spaces
         ("solver_options", {"mipStrategy": "branch-and-bound"}),
         ("solver_options", {"withLTCG": "loop", "withMedicare": "none"}),
+        ("solver_options", {"spendingSlack": 0, "partialBequestWeight": 0.01, "epsilon": 0}),
         ("basic_info", {"start_date": "2024-03-01"}),
     ],
 )
@@ -318,7 +323,7 @@ def _couple() -> PlanDocument:
 def test_a_strategy_that_beats_owls_optimum_is_flagged_and_becomes_the_reference():
     # On a couple, the base recommendation pinned as a schedule leads Owl's loop to a
     # point about 0.7% above its own optimum under lower_returns. Owl is not exact, so
-    # that is a flag and the column's reference, not RegretInvariantError.
+    # that is zero regret and a flag, not RegretInvariantError.
     plan = _couple()
     engines = owl_engines()
     solution = engines.optimizer.optimize(plan, "s1")

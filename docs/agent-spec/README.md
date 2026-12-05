@@ -253,9 +253,10 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
   plan is handed to the advisor (`cannot_represent`).
 - **Owl's optimum is not proven.** Another strategy's conversions can lead Owl's loop
   to a better point than its own optimum: about 0.7% better on a couple's case. Owl's
-  optimizer therefore declares itself not exact, and the counterfactual tools then
-  use the best strategy tested as the reference wherever one beats the optimum, and
-  flag it, instead of stopping as they do for an exact optimizer.
+  optimizer therefore declares itself not exact. Where a strategy beats the optimum,
+  the counterfactual tools report its regret as zero and flag it, instead of stopping
+  as they do for an exact optimizer. Regret is always measured from the optimizer's
+  own optimum, so the card and the matrix agree.
 - **Simulate** runs every path of the market set as its own Owl solve. Owl cannot
   replay a fixed strategy, so each path pins the committed Roth conversions, holds the
   claiming ages, and re-plans everything else knowing that path. The base plan as it
@@ -278,8 +279,9 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
     refused: a claiming-age search, taxable-first ordering, local search, a breakpoint
     preset, or any mode set to "optimize". Owl's default values for those options (for
     example `withSSAges = "fixed"`, which Owl's own export writes) are accepted.
-  - `spendingSlack` is refused: with slack, first-year spending is no longer a fixed
-    share of the spending Owl maximizes.
+  - Options that change what Owl maximizes are refused: `spendingSlack` (first-year
+    spending would no longer be a fixed share of the spending Owl maximizes), and
+    `partialBequestWeight` or `epsilon` above Owl's own small defaults.
 - **Licence.** Owl is GPL-3.0. It is an optional dependency group, imported only when
   selected. Check the licence before shipping anything that imports it.
 

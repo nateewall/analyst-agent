@@ -108,7 +108,7 @@ def test_the_card_explains_the_strategy_it_is_given(bench):
 
 def test_a_heuristic_optimizer_is_flagged_not_stopped():
     # An optimizer that is not exact (Owl's loop) can be beaten by a strategy it did not
-    # find. The strategy's value is then the reference, and the card says so.
+    # find. The regret is then zero, not inside the gap, and the card says so.
     class Heuristic(ToyOptimizer):
         exact = False
 
@@ -121,8 +121,12 @@ def test_a_heuristic_optimizer_is_flagged_not_stopped():
     bench = toy_workbench(paths=200)
     bench = Workbench(Heuristic(), bench.simulator, bench.library, bench.bank, bench.store)
     card = counterfactual_card(bench, "higher_later_rate")
-    assert card.regret == 0.0 and card.regret_within_gap
+    assert card.regret == 0.0 and not card.regret_within_gap
     assert len(card.flags) == 1 and "not exact" in card.flags[0]
+    # The same cell in the matrix, with other rows and columns around it, agrees.
+    report = regret_matrix(bench, ("base", "higher_later_rate", "lower_later_rate"))
+    row = report.optimizer.rows.index("Recommended")
+    assert report.optimizer.values[row, 1] == card.regret
 
 
 def test_the_card_stops_where_the_matrix_stops():

@@ -8,8 +8,10 @@ was achievable in that scenario. There are two layers, and they are never pooled
   zero by more than the solver gap means the optimizer or the evaluation is wrong,
   and the tool stops. An optimizer that is not exact (``exact = False``: its optimum
   is the best a heuristic found, as with Owl) is expected to be beaten sometimes, so
-  there the best strategy tested becomes the column's reference and the column is
-  flagged.
+  there a cell that beats the optimum is reported as zero regret, not inside the gap,
+  and flagged. The reference stays the optimizer's optimum either way, so a cell
+  depends only on its own two runs: adding a row or a column changes no other cell,
+  and the card and the matrix agree.
 - The simulated layer, one matrix per level metric (`placeholders.LEVEL_METRICS`).
   The optimizer does not optimize simulated measures, so the reference is the best
   strategy tested in the column. If a scenario's own optimum is not the best in its
@@ -62,31 +64,11 @@ def beats_optimum(optimum: SolveResult, cell: FixedEvaluation, sense: Sense) -> 
     return margin if margin > _tolerance(optimum, cell) else 0.0
 
 
-def best_found(
-    optimum: SolveResult,
-    cells: Sequence[tuple[Strategy, FixedEvaluation]],
-    sense: Sense,
-    *,
-    scenario_id: str,
-) -> tuple[SolveResult, str | None]:
-    """For an optimizer that is not exact: the reference for a column, which is the
-    optimum unless a strategy tested beats it by more than the gaps allow, and the flag
-    that says so."""
-    winner: tuple[Strategy, FixedEvaluation] | None = None
-    margin = 0.0
-    for strategy, cell in cells:
-        by = beats_optimum(optimum, cell, sense)
-        if by > margin:
-            winner, margin = (strategy, cell), by
-    if winner is None:
-        return optimum, None
-    strategy, cell = winner
-    reference = SolveResult(scenario_id, strategy, cell.objective_value, "best_found", cell.gap)
-    flag = (
-        f"under {scenario_id!r}, {strategy.label!r} beats the optimizer's optimum by "
-        f"{margin:.6g}: the optimizer is not exact, so the best value found is the reference"
+def beaten_flag(label: str, scenario_id: str, margin: float) -> str:
+    return (
+        f"under {scenario_id!r}, {label!r} beats the optimizer's optimum by {margin:.6g}: "
+        "the optimizer is not exact, so its regret there is reported as zero"
     )
-    return reference, flag
 
 
 def optimizer_regret(
@@ -96,13 +78,15 @@ def optimizer_regret(
     *,
     label: str,
     scenario_id: str,
+    exact: bool = True,
 ) -> tuple[float, bool]:
     """The regret of one strategy in one scenario, in objective units, and whether the
     difference sits inside the solver gaps (it is then reported as zero).
 
-    Raises `RegretInvariantError` when the strategy beats the reference by more than
-    the gaps allow, and `SolveFailed` when the strategy could not be evaluated. For an
-    optimizer that is not exact, pass the reference from `best_found`.
+    When the strategy beats the optimum by more than the gaps allow, an exact optimizer
+    is wrong and `RegretInvariantError` is raised. For an optimizer that is not exact
+    the regret is zero, outside the gap; flag it with `beats_optimum`. Raises
+    `SolveFailed` when the strategy could not be evaluated.
     """
     if not cell.feasible:
         raise SolveFailed(
@@ -112,6 +96,8 @@ def optimizer_regret(
     sign = 1.0 if sense == "max" else -1.0
     raw = sign * (optimum.objective_value - cell.objective_value)
     tolerance = _tolerance(optimum, cell)
+    if raw < -tolerance and not exact:
+        return 0.0, False
     if raw < -tolerance:
         raise RegretInvariantError(
             f"{label!r} beats the optimum under {scenario_id!r} by "
@@ -232,23 +218,18 @@ def regret_matrix(
     for j, scenario_id in enumerate(columns):
         optimum, record = resolve_under(bench, scenario_id)
         run_ids.append(record.run_id)
-        cells = []
-        for strategy in rows:
+        best[j] = optimum.objective_value
+        for i, strategy in enumerate(rows):
             cell, record = evaluate_fixed(bench, strategy, scenario_id, carry)
             run_ids.append(record.run_id)
-            cells.append((strategy, cell))
-        if not exact:
-            optimum, flag = best_found(optimum, cells, sense, scenario_id=scenario_id)
-            if flag:
-                optimizer_flags.append(flag)
-        best[j] = optimum.objective_value
-        for i, (strategy, cell) in enumerate(cells):
             values[i, j], _ = optimizer_regret(
-                optimum, cell, sense, label=strategy.label, scenario_id=scenario_id
+                optimum, cell, sense, label=strategy.label, scenario_id=scenario_id, exact=exact
             )
+            if not exact and (margin := beats_optimum(optimum, cell, sense)):
+                optimizer_flags.append(beaten_flag(strategy.label, scenario_id, margin))
     optimizer_layer = _layer(
         "optimizer",
-        "scenario optimum" if exact else "scenario optimum, or the best strategy tested",
+        "scenario optimum",
         carry.key,
         labels,
         columns,

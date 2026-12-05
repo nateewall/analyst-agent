@@ -20,8 +20,8 @@ What every implementation must do:
    values, so the gap is part of every regret figure.
    An optimizer whose optimum is only the best a heuristic found, not a proven one,
    says so with ``exact = False`` (Owl's self-consistent loop is one). A strategy that
-   beats such an optimum is then flagged and becomes the reference, instead of
-   stopping the tool. Without the attribute, an optimizer is taken to be exact.
+   beats such an optimum then gets zero regret and a flag, instead of stopping the
+   tool. Without the attribute, an optimizer is taken to be exact.
 4. Put the resolve and the fixed evaluation on the same objective basis, so a
    scenario's own optimum evaluated in that scenario gives the optimum back.
 5. Return every metric in `placeholders.METRICS` from a simulation.

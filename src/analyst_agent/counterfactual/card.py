@@ -21,7 +21,7 @@ from typing import Literal
 
 from ..placeholders import LEVEL_METRICS
 from .engines import better
-from .regret import best_found, is_exact, optimizer_regret
+from .regret import beaten_flag, beats_optimum, is_exact, optimizer_regret
 from .scenarios import BASE
 from .strategies import OPTIMIZER_DEFAULT, Carry, Strategy
 from .workbench import (
@@ -85,8 +85,8 @@ class CounterfactualCard:
     exposed_unfunded: float
     exposed_unfunded_rate: float
     run_ids: tuple[str, ...]
-    # Set when the optimizer is not exact and a strategy beat its optimum: that
-    # strategy's value is then the reference (`regret.best_found`).
+    # Set when the optimizer is not exact and the strategy beat its optimum: the regret
+    # is then zero, outside the gap (`regret.optimizer_regret`).
     flags: tuple[str, ...] = ()
 
     @property
@@ -118,22 +118,20 @@ def counterfactual_card(
     else:
         evaluation, r_rec = evaluate_fixed(bench, strategy, BASE, carry)
         run_ids.append(r_rec.run_id)
-        reference = base
-        if not exact:
-            reference, flag = best_found(base, [(strategy, evaluation)], sense, scenario_id=BASE)
-            flags += [flag] if flag else []
-        optimizer_regret(reference, evaluation, sense, label=strategy.label, scenario_id=BASE)
+        optimizer_regret(
+            base, evaluation, sense, label=strategy.label, scenario_id=BASE, exact=exact
+        )
+        if not exact and (margin := beats_optimum(base, evaluation, sense)):
+            flags.append(beaten_flag(strategy.label, BASE, margin))
         as_recommended = evaluation.objective_value
     adapted, r_adapted = resolve_under(bench, scenario_id)
     exposed, r_exposed = evaluate_fixed(bench, strategy, scenario_id, carry)
     run_ids += [r_adapted.run_id, r_exposed.run_id]
-    reference = adapted
-    if not exact:
-        reference, flag = best_found(adapted, [(strategy, exposed)], sense, scenario_id=scenario_id)
-        flags += [flag] if flag else []
     regret, within_gap = optimizer_regret(
-        reference, exposed, sense, label=strategy.label, scenario_id=scenario_id
+        adapted, exposed, sense, label=strategy.label, scenario_id=scenario_id, exact=exact
     )
+    if not exact and (margin := beats_optimum(adapted, exposed, sense)):
+        flags.append(beaten_flag(strategy.label, scenario_id, margin))
 
     sim_rec, s_rec = simulate_under(bench, strategy, BASE)
     sim_exposed, s_exposed = simulate_under(bench, strategy, scenario_id)
