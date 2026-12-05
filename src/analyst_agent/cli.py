@@ -11,6 +11,7 @@ from .analyst import Analyst
 from .bootstrap import build_deps
 from .config import Settings
 from .contracts import PlanDocument, PlanResponse, RunEnvelope
+from .engines import CannotRepresent
 from .fixtures import job_loss_at_58, job_loss_at_58_owl
 from .logs import MemoryLog
 
@@ -82,7 +83,11 @@ def _counterfactual(args: argparse.Namespace) -> int:
     )
     deps = build_deps(settings, log=MemoryLog())
     market_set = MARKET_SETS[settings.market_set]
-    solution = deps.engines.optimizer.optimize(plan, "s1")
+    try:
+        solution = deps.engines.optimizer.optimize(plan, "s1")
+    except CannotRepresent as error:
+        print(f"handed to the advisor ({error.reason_code}): {error}")
+        return 1
     try:
         bench = workbench_for(deps.engines, plan, market_set)
     except NoCounterfactualEngines as error:

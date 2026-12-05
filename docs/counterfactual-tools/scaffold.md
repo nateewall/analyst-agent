@@ -34,7 +34,7 @@ $500,000 pre-tax balance to convert, against three later tax rates. The recommen
 strategy has the lowest maximum regret ($9,000), and the card for the 30% scenario shows
 $24,500 of damage, of which re-planning recovers $9,000.
 
-On Owl, for any Owl case (about 1.5 minutes per card on 100 paths):
+On Owl, for a retired client's Owl case (about 1.5 minutes per card on 100 paths):
 
 ```bash
 uv sync --group owl

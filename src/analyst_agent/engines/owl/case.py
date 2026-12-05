@@ -4,10 +4,15 @@ The plan body for Owl (``PlanDocument.schema_version == "owl-case-1"``) is:
 
     {
       "case": { ... },        # an Owl case in Owl's own TOML/dict schema
-      "timeseries": {         # optional: wages and contributions by person and year
-        "<name>": {"years": [2026, 2027], "anticipated wages": [80000, 80000], ...}
+      "timeseries": {         # optional: other income and one-off items by person and year
+        "<name>": {"years": [2026, 2027], "other inc": [12000, 12000], ...}
       }
     }
+
+The prototype covers people in retirement only. A case with wages, months worked or a
+contribution to any account in a plan year is out of scope (`OutOfScope`), and the run
+is handed to the advisor. Pensions and Social Security go in the case's
+``fixed_income``; rental or other income in ``other inc``.
 
 Owl itself does not validate a case: a misspelled key silently falls back to a default
 and a missing birth date becomes 1965-01-15. So this module checks every key against
@@ -33,7 +38,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from ...contracts import PlanDocument
-from ..base import CannotRepresent
+from ..base import CannotRepresent, OutOfScope
 
 OWL_SCHEMA = "owl-case-1"
 UNITS = {"1": 1.0, "k": 1_000.0, "M": 1_000_000.0}
@@ -70,6 +75,12 @@ _KNOWN_SOLVER_OPTIONS = {
     "withSSTaxability", "withSSAges", "withDuals", "withdrawalOrder", "mipStrategy",
     "breakpointMethod", "localSearchTime", "localSearchStepTime", "localSearchRadius",
     "localSearchStepNodes", "partialBequestWeight", "mipScaleOrder",
+}  # fmt: skip
+# Columns only someone still working has. Above zero in any year, the case is out of
+# the prototype's scope.
+_WORKING_COLUMNS = {
+    "anticipated wages", "months worked", "taxable ctrb", "401k ctrb", "employer ctrb",
+    "Roth 401k ctrb", "IRA ctrb", "Roth IRA ctrb", "HSA ctrb",
 }  # fmt: skip
 _TIMESERIES_COLUMNS = {
     "anticipated wages", "months worked", "other inc", "net inv", "taxable ctrb",
@@ -259,6 +270,13 @@ def _check_timeseries(timeseries: Mapping, names: tuple[str, ...]) -> None:
                     f"timeseries {name!r}.{column!r} has {len(values)} values "
                     f"for {len(years)} years"
                 )
+            if column in _WORKING_COLUMNS:
+                working = [y for y, v in zip(years, values, strict=True) if float(v) != 0]
+                if working:
+                    raise OutOfScope(
+                        f"the prototype covers people in retirement only: {name} has "
+                        f"{column!r} in {working[0]}"
+                    )
 
 
 def _apply_timeseries(plan, timeseries: Mapping) -> None:

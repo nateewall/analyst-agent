@@ -1,6 +1,6 @@
 # Analyst agent spec
 
-As of 2026-12-01. This is the spec the scaffold in this repository is built from. It
+As of 2026-12-05. This is the spec the scaffold in this repository is built from. It
 stands on its own. The plan to run and tune the agent is in
 [`docs/prototype-plan`](../prototype-plan/README.md).
 
@@ -13,11 +13,15 @@ claims, and the model only words them.
 
 ## Scope
 
-The prototype supports **one run** and nothing else.
+The prototype supports **one run** and nothing else, for **people already in
+retirement**: no wages and no contributions to any account from the plan's first year
+on. They may still be waiting to claim Social Security or a pension. A plan for
+someone still working is handed to the advisor as `out_of_scope`.
 
 | In scope | Out of scope for now |
 | --- | --- |
-| One base plan in, one explanation out | Least-sacrifice changes and choosing the next lever |
+| One base plan in, one explanation out | Plans for people still working |
+| Plans for people already in retirement | Least-sacrifice changes and choosing the next lever |
 | Weakness evaluation on the base plan and on the optimized plan | Data-gap reports |
 | One optimization and one simulation of each plan | Rules of thumb and comparable strategies |
 | A code-owned comparison of the two plans | Preset what-ifs |
@@ -167,6 +171,7 @@ assumption.
 | The request has an unknown field or a malformed plan | Refused: `invalid_request` |
 | Client-facing wording is asked for | Refused: `render_not_entitled` |
 | The engine cannot represent the plan | Handed to the advisor: `cannot_represent` |
+| The client is still working (wages or contributions in a plan year) | Handed to the advisor: `out_of_scope` |
 | The model declines to word the claims | The code-written reply |
 | The model's wording fails the guard | The code-written reply |
 | A supplied component breaks its contract | The run fails with an error. This is a bug, not an answer. |
@@ -219,14 +224,18 @@ US retirement planner that optimizes withdrawals, Roth conversions and spending 
 linear programming. `ANALYST_AGENT_ENGINES=owl` selects it; `uv sync --group owl`
 installs it. The adapter is `src/analyst_agent/engines/owl/`.
 
-- **The plan** is an Owl case (`schema_version` `owl-case-1`), plus wages and
-  contributions by year. Every key is checked against Owl's schema, because Owl
-  silently defaults a misspelled key and a missing birth date. Market rates, tax-law
-  timing, Social Security cuts and excess medical inflation are refused in the plan:
-  they are the firm's assumptions, set from the scenario library.
+- **The plan** is an Owl case (`schema_version` `owl-case-1`), plus other income by
+  year. Every key is checked against Owl's schema, because Owl silently defaults a
+  misspelled key and a missing birth date. Market rates, tax-law timing, Social
+  Security cuts and excess medical inflation are refused in the plan: they are the
+  firm's assumptions, set from the scenario library.
+- **Retirees only.** Wages, months worked or a contribution to any account in a plan
+  year raise `OutOfScope` (a kind of `CannotRepresent`), and the run is handed to the
+  advisor as `out_of_scope`. Pensions and Social Security go in the case's
+  `fixed_income`.
 - **Optimize** is one Owl solve of the case's objective (maximum spending or maximum
   bequest) at the assumed mean rates. The strategy is Owl's Roth conversions and
-  withdrawals by person and year. Contributions are inputs, not decisions.
+  withdrawals by person and year.
 - **Simulate** runs every path of the market set as its own Owl solve. Owl cannot
   replay a fixed strategy, so each path pins the committed Roth conversions, holds the
   claiming ages, and re-plans everything else knowing that path. The base plan as it
@@ -272,6 +281,13 @@ tax-advantaged contribution capacity, shortfall risk, RMD tax pressure, IRA phas
 pressure, inherited IRA RMDs, early retirement income gap, compounded capacity issues,
 and bridge to Social Security. The scaffold's three stand-ins are shortfall risk,
 severe shortfalls and early retirement income gap, with scaffold thresholds.
+
+With retirees only, four of the eleven cannot appear: catch-up contribution usage,
+tax-advantaged contribution capacity, IRA phaseout pressure and compounded capacity
+issues all need wages. Inherited IRA RMDs need an account Owl does not have. The
+prototype's benchmark exercises income valley, tax bracket usage, shortfall risk and
+bridge to Social Security, and RMD tax pressure and the early retirement income gap
+once retiree specs exist for them.
 
 ## Explanation: claims, wording and the output guard
 
@@ -435,6 +451,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-01 | No LangSmith. The log is the record. |
 | 2026-12-01 | The LLM gateway, the engine package and contracts, and the weakness signatures and rules are supplied in the internal environment |
 | 2026-12-05 | For prototyping, Owl is the optimizer and the simulator |
+| 2026-12-05 | The prototype covers people already in retirement only |
 | 2026-12-05 | The counterfactual core tier joins the repository at the engine layer, sharing the run's engines, market sets, metrics and log. It is not part of the run. |
 
 ### Still open
@@ -447,6 +464,7 @@ the level metrics only, because the stresses overlap library scenarios.
   worsening is must-say.
 - The must-say list and vocabulary table from compliance.
 - The judge stage of the guard, which would check status words and meaning.
+- When people still working come into scope.
 - Whether Owl's licence (GPL-3.0) allows the way the prototype uses it, and how far
   Owl's figures (commit and recourse with hindsight) can stand in for the product
   simulator's.

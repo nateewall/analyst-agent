@@ -77,7 +77,7 @@ This is not built. When it is, the harness step and the explanation need:
 | Engines | What runs | How |
 | --- | --- | --- |
 | Toy (tests and the demo only) | The worked conversion example | `uv run python -m analyst_agent.counterfactual.demo` |
-| Owl (prototype) | Card, matrix and sensitivities on any Owl case | `ANALYST_AGENT_ENGINES=owl uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation` |
+| Owl (prototype) | Card, matrix and sensitivities on a retired client's Owl case | `ANALYST_AGENT_ENGINES=owl uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation` |
 | Gurobi | G1 to G3 on the toy conversion model only | `uv sync --group gurobi && uv run pytest tests/counterfactual/test_gurobi_engine.py` |
 | The supplied engine package | Nothing yet | Its factory sets `Engines.counterfactual`, then the stage-0 contract test must pass |
 

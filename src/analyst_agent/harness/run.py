@@ -31,6 +31,12 @@ from .state import RunState
 STRATEGY_ID = "s1"
 
 
+def _handoff(error: CannotRepresent) -> dict[str, Any]:
+    """Hand the run to the advisor: `cannot_represent`, or `out_of_scope` for a plan the
+    prototype does not cover."""
+    return {"handoff": error.reason_code, "handoff_detail": str(error), "route": "respond"}
+
+
 class HarnessError(RuntimeError):
     """A supplied component broke its contract. A bug, not a plan finding."""
 
@@ -157,7 +163,7 @@ class Harness:
         try:
             simulated, runs = self._simulate(state, "base", None)
         except CannotRepresent as error:
-            return {"handoff": "cannot_represent", "handoff_detail": str(error), "route": "respond"}
+            return _handoff(error)
         state = state.model_copy(update={"runs": runs})
         found, runs = self._weaknesses(state, "base", None, simulated)
         return {
@@ -175,7 +181,7 @@ class Harness:
         try:
             result = optimizer.optimize(plan, STRATEGY_ID)
         except CannotRepresent as error:
-            return {"handoff": "cannot_represent", "handoff_detail": str(error), "route": "respond"}
+            return _handoff(error)
         if (result.plan_id, result.strategy_id) != (plan.plan_id, STRATEGY_ID):
             raise HarnessError("the optimizer answered for a different plan or strategy")
         solved, runs = self._record(
@@ -193,7 +199,7 @@ class Harness:
         try:
             simulated, runs = self._simulate(state, "optimized", solution)
         except CannotRepresent as error:
-            return {"handoff": "cannot_represent", "handoff_detail": str(error), "route": "respond"}
+            return _handoff(error)
         return {"runs": runs, "optimized_simulation": simulated.run_id, "route": "compare"}
 
     # 4 Compare ------------------------------------------------------------

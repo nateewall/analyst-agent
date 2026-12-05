@@ -44,6 +44,15 @@ ENGINE_CONTRACT_VERSION = "0.3.0"
 class CannotRepresent(Exception):
     """The engine cannot represent this plan. The run is handed to the advisor."""
 
+    reason_code = "cannot_represent"
+
+
+class OutOfScope(CannotRepresent):
+    """The engine could represent this plan, but the prototype does not cover it (for
+    Owl: a client still working). The run is handed to the advisor as out of scope."""
+
+    reason_code = "out_of_scope"
+
 
 class Optimizer(Protocol):
     version: str

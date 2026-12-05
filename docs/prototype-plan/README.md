@@ -8,7 +8,8 @@ measured change at a time. The run is specified in
 One run takes a base plan, finds its weaknesses, optimizes it, simulates the result,
 compares the optimized plan with the base plan, and explains how the plan improved:
 how much each weakness changed, and which weaknesses remain. It starts on a
-Haiku-level model (`claude-haiku-5-5`), with Owl as the optimizer and the simulator.
+Haiku-level model (`claude-haiku-5-5`), with Owl as the optimizer and the simulator,
+on plans for people already in retirement.
 
 **Jump to:** [To-dos in the new environment](#to-dos-in-the-new-environment) ·
 [Inputs needed](#inputs-needed) · [Stages](#stages)
@@ -30,9 +31,14 @@ simulator are Owl, an open-source retirement planner the scaffold already wraps
 the same plug-in. If the weakness library is not ready, its stand-in runs in its
 place, and only the wording can be scored.
 
-Out of scope: least-sacrifice changes, the next lever, data gaps, rules of thumb,
-comparable strategies, preset what-ifs, client preferences and challenges, multi-pass
-loops, client-facing wording, and LangSmith.
+**Who it covers.** People already in retirement: no wages and no contributions to any
+account from the plan's first year on. They may still be waiting to claim Social
+Security or a pension. A plan for someone still working is handed to the advisor as
+`out_of_scope`; the Owl adapter checks this.
+
+Out of scope: people still working, least-sacrifice changes, the next lever, data
+gaps, rules of thumb, comparable strategies, preset what-ifs, client preferences and
+challenges, multi-pass loops, client-facing wording, and LangSmith.
 
 ## What the prototype is
 
@@ -44,7 +50,7 @@ loops, client-facing wording, and LangSmith.
 | The run, the comparison, the claims, the guard | As built. They are the fixed frame the wording is tuned inside. | Built and tested |
 | Requests | A benchmark runner that sends base plans to `Analyst.run` | The CLI: `demo` and `run PLAN.json` |
 | Scoring | Code that reads the log records and scores each measure | Not built |
-| Plans | Benchmark base plans as Owl cases (`owl-case-1`), with hidden labels | The demo plan in two schemas: an Owl case and the stub's |
+| Plans | Benchmark base plans for people in retirement, as Owl cases (`owl-case-1`), with hidden labels | The demo plan in two schemas: an Owl case (retired after a job loss at 58) and the stub's. A selector for the retiree range specs in `benchmark/ranges/retirees.py` |
 
 ## How the supplied components plug in
 
@@ -101,7 +107,7 @@ Work top to bottom. Each block ends with the check that says it is done.
     - read "Owl, the prototype engine" in the agent spec: Owl re-plans each simulated
       path with hindsight, so its success rates are optimistic next to a fixed
       schedule, and its figures change on 1 January for the same inputs.
-- [ ] **A contract plan.** Write one client as an Owl case: a `PlanDocument` JSON file
+- [ ] **A contract plan.** Write one retired client as an Owl case: a `PlanDocument` JSON file
       with `schema_version` `owl-case-1` and a body of `{"case": {...}}` in Owl's
       schema (see `fixtures.job_loss_at_58_owl` and `engines/owl/case.py`). Set
       `ANALYST_AGENT_CONTRACT_PLAN` to it. Without one, the contract suites use the
@@ -148,12 +154,33 @@ Work top to bottom. Each block ends with the check that says it is done.
 
 ### 2. Benchmark and scoring
 
-- [ ] Receive the first benchmark set: about 250 base plans, each with a hidden label
-      naming the weaknesses it contains. It must include accumulators and retirees.
-- [ ] Convert each plan to an Owl case. The range specs in `benchmark/` produce
-      29-field benchmark records; write the converter from a record to an Owl case
-      (balances, wages and contributions by year, Social Security, spending need) and
-      test it on the demo household.
+- [ ] Receive the first benchmark set: about 250 base plans for people already in
+      retirement, each with a hidden label naming the weaknesses it contains.
+- [ ] Draw the set from the retiree range specs. `python3 -m benchmark.ranges.retirees`
+      lists them: 21 of the 77 specs, covering income valley, shortfall risk, tax
+      bracket usage and one bridge-to-Social-Security composite. 250 plans is about 12
+      draws per spec. To cover more weaknesses, ask the benchmark owner for retiree
+      versions of RMD tax pressure (the `retiree_large_ira` persona), bridge to Social
+      Security and the early retirement income gap, each with `retirement_year` before
+      2026. Catch-up usage, contribution capacity, compounded capacity and IRA phase-out
+      pressure need wages, so they stay out until people still working are in scope.
+- [ ] Write the converter from a benchmark record (29 fields) to an Owl case, and test
+      it on the demo household. The records are retired, so there are no wages or
+      contributions to carry. The mapping to settle:
+    - birth years, filing status and state to `basic_info`, and `planning_year` to life
+      expectancy;
+    - `balance_pre`, `balance_roth`, `balance_hsa` and `balance_taxable` to Owl's four
+      accounts, with the taxable cost basis at 70% of value;
+    - `ss_income` at `ss_age` (a household figure) to each person's PIA and claiming
+      age;
+    - `expenses` plus `health_expenses` to the spending need (`netSpending`), checking
+      that Owl's own Medicare premiums are not counted twice;
+    - `target_asset_mix` to the allocation;
+    - no Owl equivalent: `basis_balance` (after-tax basis inside the 401(k)), an
+      inherited IRA (which is why IN-7 is out), and the record's fixed withdrawal order
+      (on Owl the base plan is "no Roth conversions", with withdrawals optimized);
+    - the records are in 2026 dollars and Owl plans start in the current year, so age
+      the household when the year changes.
 - [ ] Compute the engine side once per plan. Every Owl run is deterministic for a
       given plan, market set and calendar year, and takes about 75 s; 250 plans with 5
       repeats would take about 26 hours on four cores if repeated in full. Store each
@@ -196,7 +223,7 @@ Work top to bottom. Each block ends with the check that says it is done.
 | Engine package and its contracts | Engine team | After the prototype | `ANALYST_AGENT_ENGINES` factory |
 | Weakness signatures and rules | CFP and CFA experts, with data science | Stage 0 | `ANALYST_AGENT_WEAKNESSES` factory |
 | Published market sets and metric definitions (placeholders work until then) | Data science | Stage 0 | `placeholders.py` |
-| First benchmark set, about 250 base plans with hidden labels | Benchmark owner | Stage 2 | Benchmark runner |
+| First benchmark set, about 250 base plans for people in retirement, with hidden labels | Benchmark owner | Stage 2 | Benchmark runner |
 | Clarity rubric | Data science | Stage 4 | Scoring |
 | Must-say list and vocabulary table | Compliance | Before release | `explain/guard.py`, `explain/claims.py` |
 | Panel time, four experts | Expert panel | Stage 4 | |
@@ -269,7 +296,7 @@ Fixed during tuning:
 | --- | --- | --- | --- |
 | 0 Plug in | Plug in the LLM gateway and the weakness library, select Owl; pass the contract suites | `doctor --live` passes, the contract suites pass, and a live run answers on Owl and the supplied components | The supplied components; one Owl case |
 | 1 Live model | Ten live runs on a few plans; fix blocked wording; measure cost | No unhandled error; fallback rate recorded; cost per run measured | A key with a spend limit |
-| 2 Benchmark and scoring | Convert the base plans to Owl cases, compute the engine side once per plan, write the runner and the scoring code, fix the splits | The measurement dry run passes. A baseline and its noise floor are recorded. | The first benchmark set |
+| 2 Benchmark and scoring | Draw the retiree base plans, convert them to Owl cases, compute the engine side once per plan, write the runner and the scoring code, fix the splits | The measurement dry run passes. A baseline and its noise floor are recorded. | The first benchmark set |
 | 3 Tune the explanation | The improvement loop on the explanation measures | Number provenance and must-say recall hold at 100% on the test set across repeats | Stage 2 |
 | 4 Expert read | Four CFP and CFA experts rate a stratified sample | Reported, not gated. Faulted cases become benchmark cases. | Panel time; the clarity rubric |
 
@@ -307,6 +334,7 @@ more than twenty tuning steps.
 | A silent model fallback in the gateway | Scores would mix two models under one manifest | Confirm in stage 0 that the gateway reports the model that served each call |
 | Owl flatters the plans | Each simulated path is re-planned with hindsight, so success is higher than a fixed schedule would reach | The figures carry their strategy form; the weakness rules and the panel are told; the supplied simulator replaces Owl before any figure is pitched |
 | The calendar year changes the figures | Owl plans start in the current year | Run each benchmark pass within one calendar year, and record the year with the scores |
+| Retirees only | Four of the eleven weaknesses need wages and are never exercised; scores say nothing about people still working | Report weakness detection only for the weaknesses the set contains; widen the scope after the prototype |
 
 ## Decisions and open points
 
@@ -319,13 +347,17 @@ more than twenty tuning steps.
 | 2026-12-01 | No LangSmith. The log is the record, and token counts are on the `render` record. |
 | 2026-12-01 | The LLM gateway, the engine package and contracts, and the weakness signatures and rules are supplied in the internal environment |
 | 2026-12-05 | For prototyping, Owl is the optimizer and the simulator. The engine package replaces it later through the same plug-in. |
+| 2026-12-05 | The prototype covers people already in retirement only. A plan with wages or contributions is handed to the advisor as `out_of_scope`. |
 
 Still open:
 
 - The spend limit. Proposed: $25.
 - The number of runs per plan. Proposed: 5.
 - The three splits of the 250 plans. Proposed: 150 search, 50 validation, 50 test.
-- The mix of accumulators and retirees in the first set.
+- The mix of retiree claims in the first set, and whether retiree versions of RMD tax
+  pressure, bridge to Social Security and the early retirement income gap are written
+  for it.
+- When people still working come into scope.
 - The plan schema, the engine contracts and the weakness rules, as supplied.
 - Whether Owl's licence (GPL-3.0) allows its use in the internal environment.
 - How far scores taken on Owl carry over once the supplied engines replace it.

@@ -25,7 +25,7 @@ from analyst_agent.counterfactual import (  # noqa: E402
     strategy_from_optimize,
     workbench_for,
 )
-from analyst_agent.engines import CannotRepresent  # noqa: E402
+from analyst_agent.engines import CannotRepresent, OutOfScope  # noqa: E402
 from analyst_agent.engines.owl import owl_engines  # noqa: E402
 from analyst_agent.engines.owl.case import OwlCase  # noqa: E402
 from analyst_agent.fixtures import job_loss_at_58, job_loss_at_58_owl  # noqa: E402
@@ -89,17 +89,46 @@ def test_a_missing_birth_date_is_refused_not_defaulted():
         OwlCase.from_document(plan.model_copy(update={"body": {"case": case}}))
 
 
-def test_wages_go_in_the_timeseries():
+def _with_timeseries(**columns) -> PlanDocument:
     plan = job_loss_at_58_owl()
     year = date.today().year
-    body = {**plan.body, "timeseries": {"Alex": {"years": [year], "anticipated wages": [40_000]}}}
-    owl_plan = OwlCase.from_document(plan.model_copy(update={"body": body})).build(
+    series = {"years": [year, year + 1], **columns}
+    return plan.model_copy(update={"body": {**plan.body, "timeseries": {"Alex": series}}})
+
+
+def test_other_income_goes_in_the_timeseries():
+    plan = _with_timeseries(**{"other inc": [12_000, 12_000]})
+    owl_plan = OwlCase.from_document(plan).build(
         owl_engines().counterfactual.library().resolve(BASE).assumptions
     )
-    assert owl_plan.omega_in[0, 0] == 40_000
-    bad = {**plan.body, "timeseries": {"Alex": {"years": [year], "Roth conv": [1.0]}}}
+    assert owl_plan.other_inc_in[0, 0] == 12_000
     with pytest.raises(CannotRepresent, match="Roth conv"):
-        OwlCase.from_document(plan.model_copy(update={"body": bad}))
+        OwlCase.from_document(_with_timeseries(**{"Roth conv": [1.0, 1.0]}))
+
+
+@pytest.mark.parametrize(
+    "column", ["anticipated wages", "months worked", "401k ctrb", "IRA ctrb", "HSA ctrb"]
+)
+def test_a_client_still_working_is_out_of_scope(column):
+    # The prototype covers people in retirement only.
+    plan = _with_timeseries(**{column: [0, 5]})
+    with pytest.raises(OutOfScope, match="people in retirement"):
+        OwlCase.from_document(plan)
+
+
+def test_a_working_column_at_zero_is_retired():
+    OwlCase.from_document(_with_timeseries(**{"anticipated wages": [0, 0]}))
+
+
+def test_a_client_still_working_is_handed_to_the_advisor_as_out_of_scope(monkeypatch):
+    from analyst_agent import placeholders
+
+    monkeypatch.setitem(placeholders.MARKET_SETS, TINY.name, TINY)
+    settings = dataclasses.replace(Settings(), engines="owl", market_set=TINY.name)
+    response = Analyst(build_deps(settings, log=MemoryLog())).run(
+        _with_timeseries(**{"anticipated wages": [80_000, 80_000]})
+    )
+    assert (response.status, response.reason_code) == ("handed_to_advisor", "out_of_scope")
 
 
 # the single run --------------------------------------------------------------------

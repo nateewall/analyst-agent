@@ -58,6 +58,10 @@ def demo_deps(
 def job_loss_at_58_owl(**case_overrides) -> PlanDocument:
     """The same household as an Owl case, for ``ANALYST_AGENT_ENGINES=owl``.
 
+    Alex has not worked since the job loss and is treated as retired: no wages or
+    contributions, spending from this year, Social Security at 67. That keeps the case
+    inside the prototype's scope, which covers people in retirement only.
+
     Owl plans start in the current calendar year, so the birth date is set from it to
     keep the client 58. Balances and the spending need are in thousands of dollars.
     """
@@ -67,7 +71,7 @@ def job_loss_at_58_owl(**case_overrides) -> PlanDocument:
 
     born = date.today().year - 58
     case = {
-        "case_name": "job loss at 58",
+        "case_name": "retired after a job loss at 58",
         "basic_info": {
             "names": ["Alex"],
             "sexes": ["F"],
