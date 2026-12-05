@@ -3,9 +3,17 @@
 As of 2026-12-04. A proposal: nothing here is decided. This is Part 9 of the build
 playbook, exported from the working document.
 
-- The scaffold for the core tier is in [`counterfactual/`](../../counterfactual/README.md).
-- Part 8 is the analyst agent spec in [`docs/agent-spec`](../agent-spec/README.md). The
-  other parts this document refers to are not in this repository.
+- The scaffold for the core tier is `analyst_agent.counterfactual`, described in
+  [scaffold.md](scaffold.md).
+- This document was written against an earlier, larger agent design ("Part 8"). The
+  agent in this repository is the single run in [`docs/agent-spec`](../agent-spec/README.md),
+  which has no agent tools, no `edit_model` and none of the skills named below.
+  [single-run-fit.md](single-run-fit.md) says how the core tier fits it, and which
+  parts of "Fit with the analyst agent" below do not apply.
+- For prototyping, the optimizer and the simulator are Owl (`ANALYST_AGENT_ENGINES=owl`),
+  not the Gurobi model and numpy simulator this document describes. See
+  [single-run-fit.md](single-run-fit.md#owl-as-the-engine-what-its-figures-mean).
+- The other parts this document refers to are not in this repository.
 
 ## Summary
 
@@ -22,6 +30,10 @@ Part 9 proposes 20 counterfactual tools on four shared foundations. Together the
 - Exposed minus base is the damage.
 - Adapted minus exposed is what re-planning recovers. This is also the regret of the recommended strategy under that scenario.
 - A regret matrix is that second number for every candidate strategy against every scenario.
+
+In the single-run scaffold, the "Base" run here is the run's optimized plan, called
+`recommended` in code. The single run's own "base plan" is this document's "current
+plan" row.
 
 **Who computes what.** The Gurobi model answers "what would the best plan be if X were true". The numpy simulator answers "how would a given plan fare if X were true". Every tool below is one of those two questions, or a combination.
 

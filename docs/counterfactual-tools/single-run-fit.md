@@ -1,0 +1,105 @@
+# Counterfactual tools in the single-run scaffold
+
+As of 2026-12-05. How the counterfactual core tier (the [Part 9 document](README.md)
+and its [scaffold](scaffold.md)) fits the agent this repository builds: the single
+run in [`docs/agent-spec`](../agent-spec/README.md).
+
+**In short.** The core tier now sits in the engine layer of the scaffold and shares
+its contracts. One engine plug-in serves both the single run and the counterfactual
+tools, and on Owl, the prototype engine, the counterfactual base reproduces the
+single run exactly. The tools are not yet part of the run itself: nothing the agent
+says comes from a card or a matrix. Part 9's own build order puts that step after
+the core tier is proven (its step 6). This page records what that step must respect.
+
+## Words that mean different things
+
+| Part 9 | Single run | Code |
+| --- | --- | --- |
+| Base run: the recommended strategy under base assumptions | The optimized plan (subject `optimized`) | `ThreeRuns.recommended` |
+| "The current plan" row in the regret matrix | The base plan as it stands (subject `base`) | `Strategy(source="current")` |
+| Base scenario | The run's own assumptions and market set | scenario ID `base` |
+| The seven dimensions | The seven metrics in `placeholders.METRICS` | Same names |
+
+The card's first column is called `recommended` in code, so it cannot be read as the
+single run's base plan.
+
+## What the scaffold changed so the two fit
+
+| Part 9 scaffold as written | Now |
+| --- | --- |
+| A separate top-level package that imported nothing from the agent | `analyst_agent.counterfactual`, packaged, run by the default `pytest` |
+| Its own engine interface, separate from the single run's | One plug-in: `Engines.counterfactual` carries the scenario-aware engines beside the single run's `Optimizer` and `Simulator`. `workbench_for(engines, plan, market_set)` binds them to one plan, per request. |
+| The card and matrix re-solved their own "recommended" strategy | They take the run's strategy: `strategy_from_optimize(OptimizeResult)`. `OptimizeResult.decisions` carries it by name and year (engine contract 0.3.0). |
+| Its own copy of the metric directions, defaulting unknown ones to "higher is better" | `placeholders.METRICS`, with an error on an unknown metric |
+| Its own market-set naming and seed | `ShockBank.for_market_set` uses the run's market sets |
+| Its own run records and JSONL file | `counterfactual_run` records in the run's log, with the version manifest |
+| A free-text plan version in the cache key | The plan's content hash, the value the single run logs as `plan_hash` |
+| The three stress metrics on the card and in the matrix | Level metrics only (`LEVEL_METRICS`). The stresses duplicate library scenarios such as higher inflation. |
+| No check that the counterfactual base matches the run | `tests/contract/test_counterfactual_contract.py`: Part 9's stage-0 check, on whichever engines are configured |
+
+## What Part 9 assumed that the single run removed
+
+The Part 9 document was written against the earlier, larger agent design. These
+parts of it do not apply to the single run as it stands:
+
+| Part 9 assumes | Single run |
+| --- | --- |
+| New agent tools `run_counterfactual`, `get_regret_matrix`, `find_breakeven`, and an extended `get_sensitivities` | The agent calls no tools. A counterfactual would be a harness step, like evaluate and compare. |
+| The agent picks a scenario through `edit_model` | There is no `edit_model`. Code picks the scenarios (S8 already says so). |
+| Skills that see the tools: Preset what-ifs, Respond to a challenge, Compare two strategies, Rule-of-thumb check, Comparable strategies, Handle a preference | None of these skills exists in the single run |
+| `rank_levers` with G7, `get_data_gaps` with C4, `evaluate_plan` with a fragility finding | None of these tools exists. A fragility finding would be a weakness rule. |
+| S7: "the target and threshold checks run only on base assumptions" | There are no target or threshold checks. The equivalent: the headline comparison uses base assumptions only, and a scenario figure never stands in for a base figure. |
+| S10: "counts against the run budget in S3" | There is no run budget. A wall-clock budget per step is needed instead (below). |
+| Log records L1, L2 and the exposure record | `counterfactual_run` records in the run's log. Exposure is out of scope. |
+
+## When the card joins the run
+
+This is not built. When it is, the harness step and the explanation need:
+
+1. **A step after Compare**, on a code-selected list of approved library scenarios.
+   Each scenario is handled on its own: a scenario the engine cannot evaluate is
+   reported as such ("the engine could not evaluate the plan under X"), and the rest
+   of the answer stands. `RegretInvariantError` and `NotPaired` stay bugs.
+2. **A time budget** per step from the settings. On Owl a card takes about 1.5 minutes
+   on 100 paths.
+3. **Contracts the response can carry.** The card and the matrix hold numpy arrays,
+   which the pydantic response and run state cannot. Define pydantic summaries in
+   `contracts/` and convert at the boundary.
+4. **Claims labelled as hypothetical (S9).** New claim kinds carrying the scenario ID
+   and version and the strategy form. The guard checks that every scenario figure sits
+   next to its scenario's label and is never worded as a forecast.
+5. **Disclosure.** Only approved scenarios, and only key assumptions in their labels
+   (`Assumption.disclosure`). Owl's `volatility_scale` is marked protected.
+6. **A fresh workbench per request.** The engines and the store hold per-plan state.
+
+## Running the core tier today
+
+| Engines | What runs | How |
+| --- | --- | --- |
+| Toy (tests and the demo only) | The worked conversion example | `uv run python -m analyst_agent.counterfactual.demo` |
+| Owl (prototype) | Card, matrix and sensitivities on any Owl case | `ANALYST_AGENT_ENGINES=owl uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation` |
+| Gurobi | G1 to G3 on the toy conversion model only | `uv sync --group gurobi && uv run pytest tests/counterfactual/test_gurobi_engine.py` |
+| The supplied engine package | Nothing yet | Its factory sets `Engines.counterfactual`, then the stage-0 contract test must pass |
+
+## Owl as the engine: what its figures mean
+
+- **Each simulated path is a full Owl re-optimization.** Owl cannot replay a fixed
+  strategy on a new path. The committed Roth conversions are pinned, and Social
+  Security claiming ages are held. Everything else is re-planned knowing the whole
+  path. That is commit and recourse with hindsight, labelled
+  `commit_and_recourse:1` on every simulated figure. It is optimistic next to a
+  fixed schedule.
+- **So "recovered" is small on Owl.** The exposed run already re-plans every year
+  after the first on each path. The adapted run differs only in this year's decisions,
+  so recovered measures the value of changing this year's Roth conversion.
+- **Only Roth conversions can be committed.** Owl has no way to pin withdrawals.
+- **The unfunded rate is always zero.** Owl re-plans a path rather than leave a
+  planned withdrawal unfunded.
+- **Sensitivities come from re-solving** (central differences, forward from a lower
+  bound). Owl's duals price no return, inflation or tax assumption.
+- **Owl's solve is a self-consistent loop** that settles to about 0.1%. That is
+  reported as the solver gap, so regret smaller than that is reported as zero.
+- **Plans start in the current calendar year.** A stored strategy from an earlier year
+  is refused, and figures change on 1 January for the same inputs.
+- **The three stress metrics** run on the first quarter of the paths (25 of 100), so
+  one path moves them by 4 points.

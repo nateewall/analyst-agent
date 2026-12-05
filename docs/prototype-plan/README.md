@@ -1,6 +1,6 @@
 # Internal agent prototype plan
 
-As of 2026-12-01. This plan runs the analyst agent's single run on a live model in
+As of 2026-12-05. This plan runs the analyst agent's single run on a live model in
 the internal environment, and tunes the explanation against a scored benchmark one
 measured change at a time. The run is specified in
 [`docs/agent-spec`](../agent-spec/README.md).
@@ -8,7 +8,7 @@ measured change at a time. The run is specified in
 One run takes a base plan, finds its weaknesses, optimizes it, simulates the result,
 compares the optimized plan with the base plan, and explains how the plan improved:
 how much each weakness changed, and which weaknesses remain. It starts on a
-Haiku-level model (`claude-haiku-5-5`).
+Haiku-level model (`claude-haiku-5-5`), with Owl as the optimizer and the simulator.
 
 **Jump to:** [To-dos in the new environment](#to-dos-in-the-new-environment) ·
 [Inputs needed](#inputs-needed) · [Stages](#stages)
@@ -23,10 +23,12 @@ flowchart LR
     s3 --> s4["4 Expert read"]
 ```
 
-The LLM gateway, the engine package and its contracts, and the weakness signatures
-and rules are supplied in the internal environment, so they are plugged in first. If
-one is not ready, its stand-in in the scaffold runs in its place; on a stand-in, only
-the wording can be scored.
+The LLM gateway and the weakness signatures and rules are supplied in the internal
+environment, so they are plugged in first. For prototyping, the optimizer and the
+simulator are Owl, an open-source retirement planner the scaffold already wraps
+(`ANALYST_AGENT_ENGINES=owl`). The supplied engine package replaces it later through
+the same plug-in. If the weakness library is not ready, its stand-in runs in its
+place, and only the wording can be scored.
 
 Out of scope: least-sacrifice changes, the next lever, data gaps, rules of thumb,
 comparable strategies, preset what-ifs, client preferences and challenges, multi-pass
@@ -37,12 +39,12 @@ loops, client-facing wording, and LangSmith.
 | Part | In the prototype | In the scaffold today |
 | --- | --- | --- |
 | Agent model | `claude-haiku-5-5` through the supplied LLM gateway; one call per run, to word the claims | Built. Tested against a fake chat model and a fake gateway transport. Never run live. |
-| Engines | The supplied optimizer and simulator | Closed-form stub, and a conformance suite for the supplied engines |
+| Engines | Owl (`owlplanner` 2026.11.19), then the supplied engine package | Owl adapter for the run and the counterfactual tools, a closed-form stub for tests, and a conformance suite |
 | Weaknesses | The supplied signatures and rules | Three stand-in rules, and a conformance suite for the supplied library |
 | The run, the comparison, the claims, the guard | As built. They are the fixed frame the wording is tuned inside. | Built and tested |
 | Requests | A benchmark runner that sends base plans to `Analyst.run` | The CLI: `demo` and `run PLAN.json` |
 | Scoring | Code that reads the log records and scores each measure | Not built |
-| Plans | Benchmark base plans in the supplied plan schema, with hidden labels | One demo plan in a stub-only schema |
+| Plans | Benchmark base plans as Owl cases (`owl-case-1`), with hidden labels | The demo plan in two schemas: an Owl case and the stub's |
 
 ## How the supplied components plug in
 
@@ -55,7 +57,7 @@ shows what is picked up.
 | Component | Variable | Factory returns | Contract |
 | --- | --- | --- | --- |
 | LLM gateway | `ANALYST_AGENT_LLM_PROVIDER` | A LangChain `BaseChatModel` | Docstring of `llm_gateway/contract.py` |
-| Engines | `ANALYST_AGENT_ENGINES` | `analyst_agent.engines.Engines` | `engines/base.py` |
+| Engines | `ANALYST_AGENT_ENGINES` | `analyst_agent.engines.Engines`; or `owl`, built in | `engines/base.py` |
 | Weakness library | `ANALYST_AGENT_WEAKNESSES` | `analyst_agent.weaknesses.WeaknessLibrary` | `weaknesses/base.py` |
 | Log | `ANALYST_AGENT_LOG` | A `LogSink`, or use `jsonl` | `logs.py` |
 
@@ -91,17 +93,27 @@ Work top to bottom. Each block ends with the check that says it is done.
 - [ ] Set `ANALYST_AGENT_MODEL` to the gateway's ID for the Haiku-level model,
       `ANALYST_AGENT_SERVING` to a label for the gateway, and a spend limit on the
       key ($25 proposed; see [Cost of live runs](#cost-of-live-runs)).
-- [ ] **Engines.** Write a factory that wraps the engine package behind `Optimizer`
-      and `Simulator` (`src/analyst_agent/engines/base.py`) and returns `Engines`. Map
-      the package's "cannot model this plan" errors to `CannotRepresent`. Map its
-      metrics to the names in `placeholders.METRICS`, or replace the placeholder
-      metric registry with the published one. Set
-      `ANALYST_AGENT_ENGINES=your_pkg.module:factory`.
-- [ ] **A contract plan.** Save one plan in the supplied plan schema as a
-      `PlanDocument` JSON file (`plan_id`, `schema_version`, `body`) and set
-      `ANALYST_AGENT_CONTRACT_PLAN` to it.
-- [ ] Run the engine contract suite:
-      `uv run --env-file .env pytest tests/contract/test_engine_contract.py`.
+- [ ] **Engines: Owl.** `uv sync --group owl`, then set `ANALYST_AGENT_ENGINES=owl`
+      and `ANALYST_AGENT_MARKET_SET=owl-mc-v0` (100 paths; every path is an Owl solve,
+      about 75 s a run on four cores). Before going further:
+    - check that Owl's licence (GPL-3.0) allows this use; it is an optional group
+      and is imported only when selected;
+    - read "Owl, the prototype engine" in the agent spec: Owl re-plans each simulated
+      path with hindsight, so its success rates are optimistic next to a fixed
+      schedule, and its figures change on 1 January for the same inputs.
+- [ ] **A contract plan.** Write one client as an Owl case: a `PlanDocument` JSON file
+      with `schema_version` `owl-case-1` and a body of `{"case": {...}}` in Owl's
+      schema (see `fixtures.job_loss_at_58_owl` and `engines/owl/case.py`). Set
+      `ANALYST_AGENT_CONTRACT_PLAN` to it. Without one, the contract suites use the
+      demo case.
+- [ ] Run the engine contract suites, including the counterfactual stage-0 check:
+      `uv run --env-file .env pytest tests/contract/test_engine_contract.py tests/contract/test_counterfactual_contract.py`.
+- [ ] Later, when the supplied engine package arrives: write a factory that wraps it
+      behind `Optimizer` and `Simulator` (`src/analyst_agent/engines/base.py`), maps its
+      "cannot model this plan" errors to `CannotRepresent` and its metrics to
+      `placeholders.METRICS`, and sets `Engines.counterfactual` if it supports
+      scenarios. Point `ANALYST_AGENT_ENGINES` at it and re-run these suites. Scores
+      taken on Owl are a new baseline once the engines change.
 - [ ] **Weakness library.** Write a factory that wraps the supplied signatures and
       rules behind `WeaknessRule` (`src/analyst_agent/weaknesses/base.py`) and returns
       a `WeaknessLibrary` with the library's version. Each rule returns a
@@ -136,9 +148,17 @@ Work top to bottom. Each block ends with the check that says it is done.
 
 ### 2. Benchmark and scoring
 
-- [ ] Receive the first benchmark set: about 250 base plans in the supplied plan
-      schema, each with a hidden label naming the weaknesses it contains. It must
-      include accumulators and retirees.
+- [ ] Receive the first benchmark set: about 250 base plans, each with a hidden label
+      naming the weaknesses it contains. It must include accumulators and retirees.
+- [ ] Convert each plan to an Owl case. The range specs in `benchmark/` produce
+      29-field benchmark records; write the converter from a record to an Owl case
+      (balances, wages and contributions by year, Social Security, spending need) and
+      test it on the demo household.
+- [ ] Compute the engine side once per plan. Every Owl run is deterministic for a
+      given plan, market set and calendar year, and takes about 75 s; 250 plans with 5
+      repeats would take about 26 hours on four cores if repeated in full. Store each
+      plan's optimize and simulate results keyed by the plan hash and the engine
+      manifest, and re-run only the wording step for repeats and tuning.
 - [ ] Write a benchmark runner: load each plan as a `PlanDocument`, call
       `Analyst(build_deps(settings)).run(plan)` several times per plan, and write the
       JSONL log.
@@ -171,8 +191,9 @@ Work top to bottom. Each block ends with the check that says it is done.
 | Input | Owner | Needed by | Plugs in at |
 | --- | --- | --- | --- |
 | LLM gateway client, model ID, key with a spend limit | Platform team | Stage 0 | `ANALYST_AGENT_LLM_PROVIDER` factory, `.env` |
-| Engine package and its contracts | Engine team | Stage 0 | `ANALYST_AGENT_ENGINES` factory |
-| Plan schema, and one plan in it for the contract suites | Engine team | Stage 0 | `ANALYST_AGENT_CONTRACT_PLAN` |
+| Owl, and a licence check (GPL-3.0) | Public package; legal | Stage 0 | `ANALYST_AGENT_ENGINES=owl` |
+| One client as an Owl case, for the contract suites | Benchmark owner | Stage 0 | `ANALYST_AGENT_CONTRACT_PLAN` |
+| Engine package and its contracts | Engine team | After the prototype | `ANALYST_AGENT_ENGINES` factory |
 | Weakness signatures and rules | CFP and CFA experts, with data science | Stage 0 | `ANALYST_AGENT_WEAKNESSES` factory |
 | Published market sets and metric definitions (placeholders work until then) | Data science | Stage 0 | `placeholders.py` |
 | First benchmark set, about 250 base plans with hidden labels | Benchmark owner | Stage 2 | Benchmark runner |
@@ -246,9 +267,9 @@ Fixed during tuning:
 
 | Stage | Work | Exit | Needs |
 | --- | --- | --- | --- |
-| 0 Plug in | Plug in the LLM gateway, the engines and the weakness library; pass both contract suites | `doctor --live` passes, both contract suites pass, and a live run answers on the supplied components | The supplied components; one plan in their schema |
+| 0 Plug in | Plug in the LLM gateway and the weakness library, select Owl; pass the contract suites | `doctor --live` passes, the contract suites pass, and a live run answers on Owl and the supplied components | The supplied components; one Owl case |
 | 1 Live model | Ten live runs on a few plans; fix blocked wording; measure cost | No unhandled error; fallback rate recorded; cost per run measured | A key with a spend limit |
-| 2 Benchmark and scoring | Load the base plans, write the runner and the scoring code, fix the splits | The measurement dry run passes. A baseline and its noise floor are recorded. | The first benchmark set |
+| 2 Benchmark and scoring | Convert the base plans to Owl cases, compute the engine side once per plan, write the runner and the scoring code, fix the splits | The measurement dry run passes. A baseline and its noise floor are recorded. | The first benchmark set |
 | 3 Tune the explanation | The improvement loop on the explanation measures | Number provenance and must-say recall hold at 100% on the test set across repeats | Stage 2 |
 | 4 Expert read | Four CFP and CFA experts rate a stratified sample | Reported, not gated. Faulted cases become benchmark cases. | Panel time; the clarity rubric |
 
@@ -284,6 +305,8 @@ more than twenty tuning steps.
 | A label-only check of the wording | The guard checks that each weakness is named with its figures, not that its status word is right | The expert read in stage 4; the judge stage of the guard later |
 | Weakness rules and labels from the same source | Detection scores cannot catch a rule error the label shares | The expert read, and the library owner's own tests |
 | A silent model fallback in the gateway | Scores would mix two models under one manifest | Confirm in stage 0 that the gateway reports the model that served each call |
+| Owl flatters the plans | Each simulated path is re-planned with hindsight, so success is higher than a fixed schedule would reach | The figures carry their strategy form; the weakness rules and the panel are told; the supplied simulator replaces Owl before any figure is pitched |
+| The calendar year changes the figures | Owl plans start in the current year | Run each benchmark pass within one calendar year, and record the year with the scores |
 
 ## Decisions and open points
 
@@ -295,6 +318,7 @@ more than twenty tuning steps.
 | 2026-12-01 | The prototype supports one run: base plan, weaknesses, optimize, simulate, compare, explain |
 | 2026-12-01 | No LangSmith. The log is the record, and token counts are on the `render` record. |
 | 2026-12-01 | The LLM gateway, the engine package and contracts, and the weakness signatures and rules are supplied in the internal environment |
+| 2026-12-05 | For prototyping, Owl is the optimizer and the simulator. The engine package replaces it later through the same plug-in. |
 
 Still open:
 
@@ -303,4 +327,6 @@ Still open:
 - The three splits of the 250 plans. Proposed: 150 search, 50 validation, 50 test.
 - The mix of accumulators and retirees in the first set.
 - The plan schema, the engine contracts and the weakness rules, as supplied.
+- Whether Owl's licence (GPL-3.0) allows its use in the internal environment.
+- How far scores taken on Owl carry over once the supplied engines replace it.
 - Whether the gateway can fall back to another model.

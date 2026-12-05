@@ -8,8 +8,11 @@ guarded explanation of how optimization improved it out.
   on a live model, with the
   [to-dos for the internal environment](docs/prototype-plan/README.md#to-dos-in-the-new-environment).
 - [`docs/counterfactual-tools`](docs/counterfactual-tools/README.md): Build Playbook
-  Part 9, the counterfactual analysis tools and their experimentation plan. A scaffold
-  of its core tier is in [`counterfactual/`](counterfactual/README.md).
+  Part 9, the counterfactual analysis tools and their experimentation plan. Its core
+  tier is scaffolded in `src/analyst_agent/counterfactual/`
+  ([scaffold.md](docs/counterfactual-tools/scaffold.md)), and
+  [single-run-fit.md](docs/counterfactual-tools/single-run-fit.md) says how it fits
+  the single run.
 
 A run takes a base plan, finds its weaknesses, optimizes it, simulates the result,
 compares the optimized plan with the base plan, and explains the improvement: how much
@@ -18,10 +21,13 @@ weakness library measures the weaknesses, code compares the plans and writes the
 claims, and the model only words them.
 
 This is a scaffold. It runs end to end over a **stub engine**, **three stand-in
-weakness rules** and scripted wording, so nothing needs a key or a network. The LLM
-gateway, the engine package and contracts, and the weakness signatures and rules are
-supplied in the internal environment, and each plugs in from the environment with no
-edit to the code: see [Plugging in the supplied components](#plugging-in-the-supplied-components).
+weakness rules** and scripted wording, so nothing needs a key or a network. For
+prototyping, the optimizer and the simulator are **Owl**, an open-source retirement
+planner ([mdlacasse/Owl](https://github.com/mdlacasse/Owl), package `owlplanner`),
+selected with `ANALYST_AGENT_ENGINES=owl`: see [Owl as the engine](#owl-as-the-engine).
+The LLM gateway, the engine package and contracts, and the weakness signatures and
+rules are supplied in the internal environment, and each plugs in from the environment
+with no edit to the code: see [Plugging in the supplied components](#plugging-in-the-supplied-components).
 
 ## Quick start
 
@@ -73,6 +79,8 @@ it. A plan the engine cannot represent is handed to the advisor.
 | `src/analyst_agent/analyst.py` | `Analyst.run(plan)`: the entry point |
 | `src/analyst_agent/harness/` | The run as a LangGraph graph (`run.py`), its state and dependencies |
 | `src/analyst_agent/engines/` | The engine contract (`base.py`) and the closed-form stub |
+| `src/analyst_agent/engines/owl/` | Owl as the prototype optimizer and simulator: the case schema (`case.py`), the market model and scenario library (`market.py`), and one core serving the run and the counterfactual tools (`core.py`) |
+| `src/analyst_agent/counterfactual/` | Core tier of the counterfactual tools: scenario library, strategy forms, shock bank, run records, the workbench, the counterfactual card and the regret matrix. Toy engines for the tests, and a Gurobi adapter |
 | `src/analyst_agent/weaknesses/` | The weakness library contract (`base.py`), three stand-in rules, and the comparison (`compare.py`) |
 | `src/analyst_agent/explain/` | The claims built from the comparison, the output guard, and the code-written reply |
 | `src/analyst_agent/agent/` | The wording policy: `ScriptedPolicy` (no model) and `LLMPolicy` (chat model), and the prompts |
@@ -81,11 +89,11 @@ it. A plan the engine cannot represent is handed to the advisor.
 | `src/analyst_agent/config.py`, `bootstrap.py`, `plugins.py` | Settings from the environment, and the one place every plug-in is resolved |
 | `src/analyst_agent/logs.py` | Append-only log records, each with the version manifest |
 | `src/analyst_agent/placeholders.py` | Placeholder market sets, metric registry, and key and protected assumptions |
-| `src/analyst_agent/fixtures.py` | The job-loss-at-58 demo plan |
+| `src/analyst_agent/fixtures.py` | The job-loss-at-58 demo plan, in the stub's schema and as an Owl case |
 | `src/analyst_agent/graph.py`, `langgraph.json` | The graph LangGraph Studio loads |
-| `tests/contract/` | Conformance suites for the supplied engines and weakness library |
+| `tests/contract/` | Conformance suites for the engines (and their counterfactual base), and the weakness library |
+| `tests/counterfactual/`, `tests/test_owl.py` | The counterfactual tools; Owl, skipped unless `owlplanner` is installed |
 | `tests/live/` | Live smoke test against the configured model; skipped unless `ANALYST_AGENT_LIVE=1` |
-| `counterfactual/` | Core tier of the counterfactual tools: scenario library, shock bank, run records, the counterfactual card and the regret matrix, over toy engines. Separate from the agent package |
 | `benchmark/` | The `retirement-scenario-synth` skill and the 78 synthetic benchmark range specs it produces for the mccheck checker |
 
 ## Plugging in the supplied components
@@ -99,9 +107,9 @@ factory is called with the `Settings` and returns the component.
 | LLM gateway | `ANALYST_AGENT_LLM_PROVIDER` | `anthropic` | A LangChain `BaseChatModel` | Docstring of `llm_gateway/contract.py` |
 | Wording | `ANALYST_AGENT_POLICY` | `scripted` | | `scripted` or `llm` |
 | Model | `ANALYST_AGENT_MODEL`, `ANALYST_AGENT_EFFORT` | `claude-haiku-5-5`, `medium` | | |
-| Engines | `ANALYST_AGENT_ENGINES` | `stub` | `Engines` | `engines/base.py` |
+| Engines | `ANALYST_AGENT_ENGINES` | `stub`; or `owl` | `Engines` | `engines/base.py` |
 | Weakness library | `ANALYST_AGENT_WEAKNESSES` | `stub` | `WeaknessLibrary` | `weaknesses/base.py` |
-| Market set | `ANALYST_AGENT_MARKET_SET` | `loop-v0` | | `placeholders.py` |
+| Market set | `ANALYST_AGENT_MARKET_SET` | `loop-v0`; `owl-mc-v0` on Owl | | `placeholders.py` |
 | Log | `ANALYST_AGENT_LOG` | `memory` | A `LogSink` (or use `jsonl`) | `logs.py` |
 
 ```bash
@@ -139,6 +147,36 @@ reader gets the code-written reply instead, and the log records why. Token count
 latency are on the `render` log record. The scaffold uses no tracing service; leave
 `LANGSMITH_TRACING` unset, since LangChain traces on its own when it is set.
 
+## Owl as the engine
+
+```bash
+uv sync --group owl
+```
+
+```bash
+ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_MARKET_SET=owl-mc-v0 uv run analyst-agent demo
+```
+
+The demo plan becomes an Owl case: the same household, with Owl optimizing its Roth
+conversions and withdrawals year by year and simulating 100 market paths. A run takes
+about 75 seconds on four cores, since every path is an Owl solve. A plan for Owl is a
+`PlanDocument` with `schema_version` `owl-case-1` and a body of `{"case": {...}}` in
+Owl's case schema (see `fixtures.job_loss_at_58_owl`); the adapter refuses any key Owl
+would silently ignore, and any assumption the scenario library owns.
+
+What Owl's figures mean, and their limits, are in the agent spec under
+[Owl, the prototype engine](docs/agent-spec/README.md#owl-the-prototype-engine). In
+short: Owl re-plans each simulated path knowing the whole path, so its success rates
+are optimistic next to a fixed schedule; its plans start in the current calendar year;
+and it is GPL-3.0, so check its licence before using it in the internal environment.
+It is an optional dependency group, imported only when selected.
+
+The counterfactual tools run on Owl too:
+
+```bash
+ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_MARKET_SET=owl-mc-v0 uv run analyst-agent counterfactual --scenario social_security_cut --matrix higher_inflation
+```
+
 ## LangGraph Studio
 
 ```bash
@@ -168,18 +206,22 @@ uv run analyst-agent envelope
 
 ## Status
 
-Built: the single run over the stub engine and stand-in weakness rules, the
+Built: the single run over the stub engine or Owl and stand-in weakness rules, the
 comparison, the claims, the deterministic output guard and its code-written reply, the
 scripted and model-backed wording, the draft gateway adapter, the plug-in points,
 production-shaped logs with token counts, and conformance suites for the supplied
-engines and weakness library.
+engines and weakness library. The counterfactual core tier (card, regret matrix,
+sensitivities) runs on the toy engines and Owl, beside the run but not in it.
 
 Not built:
 
 - **The guard's judge stage**, and the vocabulary table and must-say list from
   compliance. The guard checks that each weakness is named with its figures, not that
   its status word is right.
-- **Benchmark runner and scoring code.** Stage 2 of the prototype plan.
+- **Benchmark runner and scoring code.** Stage 2 of the prototype plan, including a
+  converter from the benchmark records to Owl cases.
+- **The counterfactual card inside the run.** The conditions are in
+  [single-run-fit.md](docs/counterfactual-tools/single-run-fit.md).
 
 Out of scope for now: least-sacrifice changes, the next lever, data gaps, rules of
 thumb, comparable strategies, preset what-ifs, client preferences and challenges,

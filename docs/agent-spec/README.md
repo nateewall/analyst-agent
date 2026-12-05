@@ -26,9 +26,19 @@ The prototype supports **one run** and nothing else.
 | | Session workspaces and saved plan versions |
 | | Client-facing wording, outside callers |
 | | LangSmith or any other tracing service |
+| | Counterfactual cards and regret matrices in the answer (they run beside it; below) |
 
 The agent calls no tools. The harness makes every engine and library call, in a fixed
 order, and hands the agent a locked list of claims to word.
+
+**Counterfactual tools.** The core tier of the counterfactual tools (what a changed
+assumption does to the plan, and what being wrong about it costs) is in the repository
+at the engine layer: `analyst_agent.counterfactual`, documented in
+[`docs/counterfactual-tools`](../counterfactual-tools/README.md). It shares this run's
+engines, market sets, metrics and log, and its base scenario reproduces this run's
+figures. It is not part of the run: nothing in the explanation comes from it yet.
+[single-run-fit.md](../counterfactual-tools/single-run-fit.md) sets out what joining
+the run would need.
 
 ## What is supplied separately
 
@@ -39,8 +49,8 @@ the code.
 | Component | Supplied as | Stand-in in the scaffold | Plugs in at |
 | --- | --- | --- | --- |
 | LLM gateway | The internal gateway and its contract | Anthropic API, or a draft HTTPS adapter | `ANALYST_AGENT_LLM_PROVIDER`: a factory returning a LangChain `BaseChatModel` |
-| Optimizer and simulator | A Python package and its contracts | A closed-form toy (`engines/stub.py`) | `ANALYST_AGENT_ENGINES`: a factory returning `Engines` |
-| Plan schema | With the engine contracts | `PlanDocument` with an opaque `body`; a demo schema the stub reads | The plan file a caller sends |
+| Optimizer and simulator | A Python package and its contracts | For prototyping, Owl (`ANALYST_AGENT_ENGINES=owl`, see [Engines](#engines)). For tests, a closed-form toy (`engines/stub.py`). | `ANALYST_AGENT_ENGINES`: a factory returning `Engines` |
+| Plan schema | With the engine contracts | `PlanDocument` with an opaque `body`: an Owl case (`owl-case-1`) for Owl, a small demo schema for the stub | The plan file a caller sends |
 | Weakness signatures and rules | A library of rules | Three stand-in rules (`weaknesses/stub.py`) | `ANALYST_AGENT_WEAKNESSES`: a factory returning `WeaknessLibrary` |
 
 Also needed, from other owners:
@@ -182,7 +192,9 @@ The harness-side contract is `Optimizer` and `Simulator` in
 factory. Every implementation must:
 
 1. Answer `optimize(plan, strategy_id)` for the plan and strategy it was given, with
-   the strategy's yearly cashflows.
+   the strategy's yearly cashflows and its `decisions`: each named decision with one
+   value per plan year, year 0 being now. That is how the counterfactual tools carry
+   the run's strategy into a scenario.
 2. Answer `simulate(plan, solution, market_set)` with every metric in
    `placeholders.METRICS` and the unfunded rate, on exactly the market set passed.
    With `solution=None` it simulates the base plan as it stands.
@@ -191,8 +203,46 @@ factory. Every implementation must:
 5. Name its build in `version`.
 
 `tests/contract/test_engine_contract.py` checks these against whichever engines are
-configured, with no figures named, so it passes unchanged on the stub and the
-supplied engines.
+configured, with no figures named, so it passes unchanged on the stub, Owl and the
+supplied engines. The engine contract is version 0.3.0.
+
+An engine package that supports scenarios also sets `Engines.counterfactual`, so one
+plug-in serves the counterfactual tools too. Its base scenario must reproduce
+`optimize` and `simulate` exactly; `tests/contract/test_counterfactual_contract.py`
+checks that.
+
+### Owl, the prototype engine
+
+For prototyping, the optimizer and the simulator are Owl
+([mdlacasse/Owl](https://github.com/mdlacasse/Owl), package `owlplanner` 2026.11.19), a
+US retirement planner that optimizes withdrawals, Roth conversions and spending with
+linear programming. `ANALYST_AGENT_ENGINES=owl` selects it; `uv sync --group owl`
+installs it. The adapter is `src/analyst_agent/engines/owl/`.
+
+- **The plan** is an Owl case (`schema_version` `owl-case-1`), plus wages and
+  contributions by year. Every key is checked against Owl's schema, because Owl
+  silently defaults a misspelled key and a missing birth date. Market rates, tax-law
+  timing, Social Security cuts and excess medical inflation are refused in the plan:
+  they are the firm's assumptions, set from the scenario library.
+- **Optimize** is one Owl solve of the case's objective (maximum spending or maximum
+  bequest) at the assumed mean rates. The strategy is Owl's Roth conversions and
+  withdrawals by person and year. Contributions are inputs, not decisions.
+- **Simulate** runs every path of the market set as its own Owl solve. Owl cannot
+  replay a fixed strategy, so each path pins the committed Roth conversions, holds the
+  claiming ages, and re-plans everything else knowing that path. The base plan as it
+  stands is "no Roth conversions in any year"; the optimized plan commits its first
+  year. A path succeeds when Owl can still fund the spending need on it: the case's
+  `netSpending` for a maximum-bequest case, otherwise the base plan's maximum spending
+  under the base assumptions. This is optimistic next to a fixed schedule.
+- **Figures and limits.**
+  - The unfunded rate is always zero: Owl re-plans rather than leave a gap.
+  - The stress metrics run on the first quarter of the paths.
+  - Each path is about 0.3 s of solving, so `owl-mc-v0` (100 paths) takes about 75 s
+    per run on four cores.
+  - Plans start in the current calendar year, so figures change on 1 January for
+    the same inputs.
+- **Licence.** Owl is GPL-3.0. It is an optional dependency group, imported only when
+  selected. Check the licence before shipping anything that imports it.
 
 **Unfunded withdrawals.** A strategy can ask an account for more than it holds on some
 simulated paths. The simulator then delivers the planned withdrawals and conversions
@@ -290,6 +340,7 @@ records and nothing else.
 | `render` | Explain | Packet ID, model that served the call, declined or not, input and output tokens, seconds |
 | `guard_decision` | Guard | Each failed check, policy version, whether the code-written reply was used |
 | `final_output` | Respond | Status, reason, hand-off detail, the text sent |
+| `counterfactual_run` | Counterfactual tools, when run | One record per card or matrix run: scenario and library version, resolved-values hash, strategy and its form, solver status and gap, headline figures |
 | `held_out_evaluation`, `evaluation_record`, `expert_review` | Offline | Named only, for scoring and the expert panel |
 
 Logs never change the live agent directly. Prompts, claim statements and supplied
@@ -300,7 +351,8 @@ manifest that earned it.
 
 | Component | Test |
 | --- | --- |
-| Engines | `tests/contract/test_engine_contract.py` passes unchanged against the supplied engines |
+| Engines | `tests/contract/test_engine_contract.py` passes unchanged against the supplied engines (it passes on the stub and on Owl) |
+| Counterfactual base | `tests/contract/test_counterfactual_contract.py`: the base scenario reproduces the run's figures (passes on Owl) |
 | Weakness library | `tests/contract/test_weakness_contract.py` passes against the supplied library |
 | Weakness detection | On the benchmark base plans, each rule's verdict matches the label's expected weaknesses. Scored per weakness. |
 | Harness | Both plans run on the settings' market set and seed. Every figure traces to a run of the same request. A contract violation fails the run. |
@@ -334,10 +386,13 @@ with the engine contracts. They live in `src/analyst_agent/placeholders.py`.
 | --- | --- | --- |
 | Run set | `loop-v0`: 1,000 paths, annual steps, seed 1001 | Both simulations in every run |
 | Held-out set | `heldout-v0`: 1,000 paths, annual steps, seed 2002 | Evaluation only. Hidden from the agent. |
+| Owl run set | `owl-mc-v0`: 100 paths, annual steps, seed 1001 | Both simulations in every run on Owl, where each path is a full solve |
 
 ### Metrics
 
-Every simulation returns all seven, on the same market paths.
+Every simulation returns all seven, on the same market paths. The first four are
+level metrics; the last three are stresses. The counterfactual card and matrix report
+the level metrics only, because the stresses overlap library scenarios.
 
 | Metric | Placeholder definition | Unit | Better is |
 | --- | --- | --- | --- |
@@ -379,6 +434,8 @@ Every simulation returns all seven, on the same market paths.
 | 2026-12-01 | Least sacrifice, next lever, data gaps, rules of thumb, preset what-ifs and client preferences are out of scope |
 | 2026-12-01 | No LangSmith. The log is the record. |
 | 2026-12-01 | The LLM gateway, the engine package and contracts, and the weakness signatures and rules are supplied in the internal environment |
+| 2026-12-05 | For prototyping, Owl is the optimizer and the simulator |
+| 2026-12-05 | The counterfactual core tier joins the repository at the engine layer, sharing the run's engines, market sets, metrics and log. It is not part of the run. |
 
 ### Still open
 
@@ -390,3 +447,6 @@ Every simulation returns all seven, on the same market paths.
   worsening is must-say.
 - The must-say list and vocabulary table from compliance.
 - The judge stage of the guard, which would check status words and meaning.
+- Whether Owl's licence (GPL-3.0) allows the way the prototype uses it, and how far
+  Owl's figures (commit and recourse with hindsight) can stand in for the product
+  simulator's.
