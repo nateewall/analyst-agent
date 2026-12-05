@@ -15,8 +15,10 @@ claims, and the model only words them.
 
 The prototype supports **one run** and nothing else, for **people already in
 retirement**: no wages and no contributions to any account from the plan's first year
-on. They may still be waiting to claim Social Security or a pension. A plan for
-someone still working is handed to the advisor as `out_of_scope`.
+on. They may still be waiting to claim Social Security or a pension. Pay for
+part-time or consulting work counts as work. On Owl, a plan for someone still working
+is handed to the advisor as `out_of_scope`; the stub engine, a wiring stand-in, does
+not check.
 
 | In scope | Out of scope for now |
 | --- | --- |
@@ -231,8 +233,12 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
   firm's assumptions, set from the scenario library.
 - **Retirees only.** Wages, months worked or a contribution to any account in a plan
   year raise `OutOfScope` (a kind of `CannotRepresent`), and the run is handed to the
-  advisor as `out_of_scope`. Pensions and Social Security go in the case's
-  `fixed_income`.
+  advisor as `out_of_scope`. Pay for work, including part-time and consulting, belongs
+  in wages; the adapter cannot tell work income entered as other income. Pensions and
+  Social Security go in the case's `fixed_income`, rent in `net inv`, other income not
+  from work in `other inc`. The five years before the plan may hold past wages and
+  contributions: Owl reads them for the Social Security earnings test and the Roth
+  five-year rule.
 - **Optimize** is one Owl solve of the case's objective (maximum spending or maximum
   bequest) at the assumed mean rates. The strategy is Owl's Roth conversions and
   withdrawals by person and year.
@@ -285,9 +291,10 @@ severe shortfalls and early retirement income gap, with scaffold thresholds.
 With retirees only, four of the eleven cannot appear: catch-up contribution usage,
 tax-advantaged contribution capacity, IRA phaseout pressure and compounded capacity
 issues all need wages. Inherited IRA RMDs need an account Owl does not have. The
-prototype's benchmark exercises income valley, tax bracket usage, shortfall risk and
-bridge to Social Security, and RMD tax pressure and the early retirement income gap
-once retiree specs exist for them.
+prototype's benchmark (18 retiree range specs) exercises income valley, shortfall risk
+and tax bracket usage as primary weaknesses, bridge to Social Security in two
+composites, and RMD tax pressure in one composite and as a secondary label in eight
+more specs. The early retirement income gap needs retiree specs first.
 
 ## Explanation: claims, wording and the output guard
 

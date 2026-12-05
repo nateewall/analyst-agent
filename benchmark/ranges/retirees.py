@@ -4,7 +4,9 @@ The prototype covers people in retirement only. A spec is in scope when every re
 drawn from it:
 
 - is retired: `retirement_year` (the last year with wages) is before 2026, the year the
-  records are written in, so there are no wages or contributions from 2026 on; and
+  records are written in, so there are no wages or contributions from 2026 on;
+- has no data gap: the prototype does not report data gaps, so a spec whose label
+  expects `needs_data` (slot P8), or whose records leave a field empty, is out; and
 - holds nothing Owl cannot model: Owl has no inherited-IRA account, so a record with an
   `inherited_ira_balance` is out.
 
@@ -31,6 +33,9 @@ HERE = Path(__file__).resolve().parent
 SPECS = HERE / "specs"
 RECORD_YEAR = 2026
 DRAWS = 200
+# Fields a complete record may leave empty: they are null by design when not married
+# or with no inherited IRA.
+NULLABLE = {"spouse_birth_year", "original_owner_birth_year", "original_owner_deceased_year"}
 
 
 @dataclass(frozen=True)
@@ -62,8 +67,15 @@ def scope(spec: str, draws: int = DRAWS) -> SpecScope:
         return SpecScope(spec, claim, persona, None, False, "no record could be drawn")
     years = [int(values["retirement_year"]) for values, _ in records]
     inherited = any((values.get("inherited_ira_balance") or 0) > 0 for values, _ in records)
+    empty = sorted(
+        {k for values, _ in records for k, v in values.items() if v is None and k not in NULLABLE}
+    )
     if max(years) >= RECORD_YEAR:
         reason = f"still working in {RECORD_YEAR} in some draws"
+    elif row.get("expected_verdict") == "needs_data" or empty:
+        reason = "a data gap ({}), which the prototype does not report".format(
+            ", ".join(empty) or "the label expects needs_data"
+        )
     elif inherited:
         reason = "holds an inherited IRA, which Owl cannot model"
     else:

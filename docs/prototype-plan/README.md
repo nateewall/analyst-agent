@@ -33,8 +33,9 @@ place, and only the wording can be scored.
 
 **Who it covers.** People already in retirement: no wages and no contributions to any
 account from the plan's first year on. They may still be waiting to claim Social
-Security or a pension. A plan for someone still working is handed to the advisor as
-`out_of_scope`; the Owl adapter checks this.
+Security or a pension. Pay for part-time or consulting work counts as work. A plan for
+someone still working is handed to the advisor as `out_of_scope`; the Owl adapter
+checks this.
 
 Out of scope: people still working, least-sacrifice changes, the next lever, data
 gaps, rules of thumb, comparable strategies, preset what-ifs, client preferences and
@@ -157,13 +158,17 @@ Work top to bottom. Each block ends with the check that says it is done.
 - [ ] Receive the first benchmark set: about 250 base plans for people already in
       retirement, each with a hidden label naming the weaknesses it contains.
 - [ ] Draw the set from the retiree range specs. `python3 -m benchmark.ranges.retirees`
-      lists them: 21 of the 77 specs, covering income valley, shortfall risk, tax
-      bracket usage and one bridge-to-Social-Security composite. 250 plans is about 12
-      draws per spec. To cover more weaknesses, ask the benchmark owner for retiree
-      versions of RMD tax pressure (the `retiree_large_ira` persona), bridge to Social
-      Security and the early retirement income gap, each with `retirement_year` before
-      2026. Catch-up usage, contribution capacity, compounded capacity and IRA phase-out
-      pressure need wages, so they stay out until people still working are in scope.
+      lists them: 18 of the 77 specs. Income valley is primary in 7 of them, shortfall
+      risk in 6 and tax bracket usage in 5; bridge to Social Security is primary in two
+      composites (BR-7, SR-7) and RMD tax pressure in one (IV-7), and RMD tax pressure
+      is a secondary label in 8 more. 250 plans is about 14 draws per spec. The P8
+      data-gap specs are out, since the prototype reports no data gaps. To widen the
+      set, ask the benchmark owner for standalone retiree specs for RMD tax pressure
+      (the `retiree_large_ira` persona, with near misses: no spec labels it absent
+      today), bridge to Social Security and the early retirement income gap, each with
+      `retirement_year` before 2026. Catch-up usage, contribution capacity, compounded
+      capacity and IRA phase-out pressure need wages, so they stay out until people
+      still working are in scope.
 - [ ] Write the converter from a benchmark record (29 fields) to an Owl case, and test
       it on the demo household. The records are retired, so there are no wages or
       contributions to carry. The mapping to settle:
@@ -176,9 +181,16 @@ Work top to bottom. Each block ends with the check that says it is done.
     - `expenses` plus `health_expenses` to the spending need (`netSpending`), checking
       that Owl's own Medicare premiums are not counted twice;
     - `target_asset_mix` to the allocation;
-    - no Owl equivalent: `basis_balance` (after-tax basis inside the 401(k)), an
-      inherited IRA (which is why IN-7 is out), and the record's fixed withdrawal order
-      (on Owl the base plan is "no Roth conversions", with withdrawals optimized);
+    - no Owl equivalent: `basis_balance` (after-tax basis inside the 401(k)) and an
+      inherited IRA (which is why IN-7 is out);
+    - the record's fixed withdrawal order (taxable, then pre-tax beyond RMDs, then
+      Roth, HSA last) is close to Owl's `withdrawalOrder = "taxable_first"`, which does
+      not hold the HSA back. The adapter refuses that option: it is a mixed-integer
+      solve of 20 to 50 s per solve, and every simulated path repeats it. So on Owl the
+      base plan is "no Roth conversions" with withdrawals optimized, which can already
+      fill brackets that the income valley and bracket usage labels count as unused.
+      Decide before the baseline whether to accept the slower option for the base plan
+      or to re-check those labels on Owl's base plan;
     - the records are in 2026 dollars and Owl plans start in the current year, so age
       the household when the year changes.
 - [ ] Compute the engine side once per plan. Every Owl run is deterministic for a
@@ -354,9 +366,11 @@ Still open:
 - The spend limit. Proposed: $25.
 - The number of runs per plan. Proposed: 5.
 - The three splits of the 250 plans. Proposed: 150 search, 50 validation, 50 test.
-- The mix of retiree claims in the first set, and whether retiree versions of RMD tax
-  pressure, bridge to Social Security and the early retirement income gap are written
-  for it.
+- The mix of retiree claims in the first set, and whether standalone retiree specs for
+  RMD tax pressure, bridge to Social Security and the early retirement income gap are
+  written for it.
+- Whether the base plan on Owl keeps the record's fixed withdrawal order (slower) or
+  lets Owl optimize withdrawals.
 - When people still working come into scope.
 - The plan schema, the engine contracts and the weakness rules, as supplied.
 - Whether Owl's licence (GPL-3.0) allows its use in the internal environment.

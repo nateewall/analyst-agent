@@ -11,8 +11,16 @@ The plan body for Owl (``PlanDocument.schema_version == "owl-case-1"``) is:
 
 The prototype covers people in retirement only. A case with wages, months worked or a
 contribution to any account in a plan year is out of scope (`OutOfScope`), and the run
-is handed to the advisor. Pensions and Social Security go in the case's
-``fixed_income``; rental or other income in ``other inc``.
+is handed to the advisor. Pay for work, including part-time, consulting and
+self-employment, belongs in ``anticipated wages``, so it is refused; the adapter cannot
+tell work income that someone enters as ``other inc``.
+
+Where a retiree's income goes: pensions and Social Security in the case's
+``fixed_income``; rent and trust distributions in ``net inv`` (Owl counts it toward the
+net investment income tax); other income not from work, such as royalties, in
+``other inc``. The five years before the plan are history Owl reads (past wages and
+months worked for the Social Security earnings test, Roth contributions for the
+five-year rule), so they may hold wages and contributions.
 
 Owl itself does not validate a case: a misspelled key silently falls back to a default
 and a missing birth date becomes 1965-01-15. So this module checks every key against
@@ -35,6 +43,7 @@ import copy
 import io
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import date
 from typing import Any
 
 from ...contracts import PlanDocument
@@ -76,12 +85,14 @@ _KNOWN_SOLVER_OPTIONS = {
     "breakpointMethod", "localSearchTime", "localSearchStepTime", "localSearchRadius",
     "localSearchStepNodes", "partialBequestWeight", "mipScaleOrder",
 }  # fmt: skip
-# Columns only someone still working has. Above zero in any year, the case is out of
-# the prototype's scope.
+# Columns only someone still working has. Above zero in any plan year, the case is out
+# of the prototype's scope.
 _WORKING_COLUMNS = {
     "anticipated wages", "months worked", "taxable ctrb", "401k ctrb", "employer ctrb",
     "Roth 401k ctrb", "IRA ctrb", "Roth IRA ctrb", "HSA ctrb",
 }  # fmt: skip
+# Owl's tables start five years before the plan: history it reads, not plan years.
+LEAD_IN_YEARS = 5
 _TIMESERIES_COLUMNS = {
     "anticipated wages", "months worked", "other inc", "net inv", "taxable ctrb",
     "401k ctrb", "employer ctrb", "Roth 401k ctrb", "IRA ctrb", "Roth IRA ctrb",
@@ -168,7 +179,19 @@ class OwlCase:
         if options.get("solver", "HiGHS") not in ("HiGHS", "default"):
             raise _refuse("the prototype solves with HiGHS only")
         timeseries = body.get("timeseries") or {}
-        _check_timeseries(timeseries, names)
+        # Owl plans start in the current year and run to each person's birth year plus
+        # life expectancy.
+        first_year = date.today().year
+        try:
+            last_years = {
+                name: int(str(born)[:4]) + int(expectancy)
+                for name, born, expectancy in zip(
+                    names, basic["date_of_birth"], basic["life_expectancy"], strict=True
+                )
+            }
+        except ValueError:
+            raise _refuse("basic_info.date_of_birth must be YYYY-MM-DD dates") from None
+        _check_timeseries(timeseries, names, first_year, last_years)
         return cls(plan.plan_id, case, timeseries, names, objective, options, unit)
 
     def build(self, assumptions: Mapping[str, float]):
@@ -253,13 +276,25 @@ def _check_sections(case: dict) -> None:
             raise _refuse(f"solver option {option!r} is not supported in the prototype: {why}")
 
 
-def _check_timeseries(timeseries: Mapping, names: tuple[str, ...]) -> None:
+def _check_timeseries(
+    timeseries: Mapping, names: tuple[str, ...], first_year: int, last_years: Mapping[str, int]
+) -> None:
     for name, columns in timeseries.items():
         if name not in names:
             raise _refuse(f"timeseries names {name!r}, who is not in basic_info.names")
         years = columns.get("years")
         if not isinstance(years, list) or not years:
             raise _refuse(f"timeseries for {name!r} needs a 'years' list")
+        try:
+            years = [int(year) for year in years]
+        except (TypeError, ValueError):
+            raise _refuse(f"timeseries years for {name!r} must be whole years") from None
+        start, end = first_year - LEAD_IN_YEARS, last_years[name]
+        outside = [year for year in years if not start <= year <= end]
+        if outside:
+            raise _refuse(
+                f"timeseries year {outside[0]} is outside {name!r}'s years ({start} to {end})"
+            )
         for column, values in columns.items():
             if column == "years":
                 continue
@@ -271,7 +306,11 @@ def _check_timeseries(timeseries: Mapping, names: tuple[str, ...]) -> None:
                     f"for {len(years)} years"
                 )
             if column in _WORKING_COLUMNS:
-                working = [y for y, v in zip(years, values, strict=True) if float(v) != 0]
+                working = [
+                    y
+                    for y, v in zip(years, values, strict=True)
+                    if y >= first_year and float(v) != 0
+                ]
                 if working:
                     raise OutOfScope(
                         f"the prototype covers people in retirement only: {name} has "

@@ -94,7 +94,7 @@ it. A plan the engine cannot represent is handed to the advisor.
 | `tests/contract/` | Conformance suites for the engines (and their counterfactual base), and the weakness library |
 | `tests/counterfactual/`, `tests/test_owl.py` | The counterfactual tools; Owl, skipped unless `owlplanner` is installed |
 | `tests/live/` | Live smoke test against the configured model; skipped unless `ANALYST_AGENT_LIVE=1` |
-| `benchmark/` | The `retirement-scenario-synth` skill and the 77 synthetic benchmark range specs it produces for the mccheck checker; `ranges/retirees.py` lists the 21 the prototype draws from |
+| `benchmark/` | The `retirement-scenario-synth` skill and the 77 synthetic benchmark range specs it produces for the mccheck checker; `ranges/retirees.py` lists the 18 the prototype draws from |
 
 ## Plugging in the supplied components
 
@@ -157,17 +157,19 @@ uv sync --group owl
 ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_MARKET_SET=owl-mc-v0 uv run analyst-agent demo
 ```
 
-The demo plan becomes an Owl case: the same household, retired since the job loss,
-with Owl optimizing its Roth conversions and withdrawals year by year and simulating
-100 market paths. A run takes
-about 75 seconds on four cores, since every path is an Owl solve. A plan for Owl is a
+The demo client becomes an Owl case, treated as retired since the job loss at 58 (the
+stub version retires at 62). Owl optimizes the Roth conversions and withdrawals year by
+year and simulates 100 market paths. A run takes about 75 seconds on four cores, since
+every path is an Owl solve. A plan for Owl is a
 `PlanDocument` with `schema_version` `owl-case-1` and a body of `{"case": {...}}` in
 Owl's case schema (see `fixtures.job_loss_at_58_owl`); the adapter refuses any key Owl
 would silently ignore, and any assumption the scenario library owns.
 
 **The prototype covers people already in retirement.** A case with wages, months
 worked or a contribution to any account in a plan year is handed to the advisor as
-`out_of_scope`. Of the benchmark's 77 range specs, 21 describe retirees Owl can model:
+`out_of_scope`; pay for part-time or consulting work counts as wages. The stub engine,
+a wiring stand-in, does not check. Of the benchmark's 77 range specs, 18 describe
+retirees Owl can model with no data gap:
 
 ```bash
 uv run python -m benchmark.ranges.retirees
@@ -232,9 +234,9 @@ Not built:
 - **The counterfactual card inside the run.** The conditions are in
   [single-run-fit.md](docs/counterfactual-tools/single-run-fit.md).
 
-Out of scope for now: people still working, least-sacrifice changes, the next lever, data gaps, rules of
-thumb, comparable strategies, preset what-ifs, client preferences and challenges,
-multi-pass loops, client-facing wording, and LangSmith.
+Out of scope for now: people still working, least-sacrifice changes, the next lever,
+data gaps, rules of thumb, comparable strategies, preset what-ifs, client preferences
+and challenges, multi-pass loops, client-facing wording, and LangSmith.
 
 ## Choices this scaffold makes
 

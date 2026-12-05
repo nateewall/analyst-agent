@@ -9,14 +9,19 @@ DRAWS = 40
 
 RETIREE_SPECS = [
     "BR-7",
-    *(f"BU-{n}" for n in (1, 2, 3, 4, 5, 8)),
-    *(f"IV-{n}" for n in (1, 2, 3, 4, 5, 7, 8)),
-    *(f"SR-{n}" for n in (1, 2, 3, 4, 5, 7, 8)),
+    *(f"BU-{n}" for n in (1, 2, 3, 4, 5)),
+    *(f"IV-{n}" for n in (1, 2, 3, 4, 5, 7)),
+    *(f"SR-{n}" for n in (1, 2, 3, 4, 5, 7)),
 ]
 
 
-def test_the_retiree_specs_are_income_valley_shortfall_bracket_and_one_bridge():
+def test_the_retiree_specs_are_income_valley_shortfall_and_bracket_usage():
     assert retiree_specs(DRAWS) == RETIREE_SPECS
+
+
+@pytest.mark.parametrize("spec", ["IV-8", "BU-8", "SR-8"])
+def test_a_data_gap_spec_is_out(spec):
+    assert "data gap" in scope(spec, DRAWS).reason
 
 
 @pytest.mark.parametrize("spec", ["CU-1", "TC-1", "CC-2", "RP-1", "RM-1", "EA-1", "BR-1"])

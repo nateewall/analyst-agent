@@ -11,7 +11,7 @@ Synthetic benchmark inputs for the mccheck Monte Carlo checker (Build Playbook P
 | `ranges/specs/` | 77 range specs, each as the skill's three YAML blocks plus separate `record_params` and `label` files |
 | `ranges/manifest.csv` | One row per spec: claim, slot, primary claims, expected verdict, difficulty |
 | `ranges/build.py` | Rebuilds every spec from the catalog and validates each one |
-| `ranges/retirees.py` | The specs the analyst-agent prototype draws from: every record retired before 2026, and nothing Owl cannot model. `python3 -m benchmark.ranges.retirees` |
+| `ranges/retirees.py` | The specs the analyst-agent prototype draws from: every record retired before 2026, with no data gap (P8) and nothing Owl cannot model. `python3 -m benchmark.ranges.retirees` |
 | `ranges/ride_alongs.yaml` | Side claims `mccheck_lite` saw fire in 70%+ of a spec's draws; `build.py` adds them to the labels as secondary |
 | `mccheck_lite/` | A rough first checker: draws records from each spec, projects them at median returns, runs rough signature tests and writes `results/report.md` |
 

@@ -89,10 +89,10 @@ def test_a_missing_birth_date_is_refused_not_defaulted():
         OwlCase.from_document(plan.model_copy(update={"body": {"case": case}}))
 
 
-def _with_timeseries(**columns) -> PlanDocument:
+def _with_timeseries(years=None, **columns) -> PlanDocument:
     plan = job_loss_at_58_owl()
     year = date.today().year
-    series = {"years": [year, year + 1], **columns}
+    series = {"years": years or [year, year + 1], **columns}
     return plan.model_copy(update={"body": {**plan.body, "timeseries": {"Alex": series}}})
 
 
@@ -118,6 +118,27 @@ def test_a_client_still_working_is_out_of_scope(column):
 
 def test_a_working_column_at_zero_is_retired():
     OwlCase.from_document(_with_timeseries(**{"anticipated wages": [0, 0]}))
+
+
+def test_wages_and_contributions_before_the_plan_are_history_not_work():
+    # Owl reads the five years before the plan: past wages for the Social Security
+    # earnings test, Roth contributions for the five-year rule.
+    two_years_ago = date.today().year - 2
+    plan = _with_timeseries(
+        years=[two_years_ago], **{"anticipated wages": [60_000], "Roth IRA ctrb": [7_000]}
+    )
+    owl_plan = OwlCase.from_document(plan).build(
+        owl_engines().counterfactual.library().resolve(BASE).assumptions
+    )
+    assert owl_plan.omegaPast_in[0, 3] == 60_000  # the lead-in rows run from 5 years back
+
+
+@pytest.mark.parametrize("offset", [-6, 92 - 58 + 1])
+def test_a_year_outside_the_case_is_malformed_not_out_of_scope(offset):
+    plan = _with_timeseries(years=[date.today().year + offset], **{"anticipated wages": [1]})
+    with pytest.raises(CannotRepresent, match="outside") as refused:
+        OwlCase.from_document(plan)
+    assert not isinstance(refused.value, OutOfScope)
 
 
 def test_a_client_still_working_is_handed_to_the_advisor_as_out_of_scope(monkeypatch):
