@@ -1,7 +1,7 @@
 """G1 to G3 over gurobipy, on the toy conversion model. Skipped without gurobipy.
 
-NOT YET RUN: gurobipy was not installed where this scaffold was written. The model is
-small enough for the size-limited license that ships with the gurobipy package.
+Install it with ``uv sync --group gurobi``. The model is small enough for the
+size-limited license that ships with the gurobipy package.
 """
 
 import pytest
@@ -88,5 +88,20 @@ def test_fixed_evaluation_matches_and_measures_unfunded():
             strategy = conversion(amount, "x")
             got = engine.evaluate_fixed(strategy, scenario, schedule)
             want = toy.evaluate_fixed(strategy, scenario, schedule)
-            assert got.objective_value == pytest.approx(want.objective_value)
+            # G2 reports the penalized objective, the same basis as G1, so an optimum
+            # evaluated in its own scenario gives the optimum back. The toy does not
+            # penalize, so the penalty on its unfunded dollars is added here.
+            penalty = ConversionBuilder.unfunded_penalty * want.unfunded
+            assert got.objective_value == pytest.approx(want.objective_value - penalty)
             assert got.unfunded == pytest.approx(want.unfunded)
+
+
+def test_an_optimum_evaluated_in_its_own_scenario_has_no_regret():
+    # Experiment X2 on Gurobi: G1 and G2 on the same basis.
+    library = toy_library()
+    engine = GurobiOptimizer(ConversionBuilder(with_sos=True))
+    for scenario_id in ("base", "lower_later_rate", "higher_later_rate"):
+        scenario = library.resolve(scenario_id)
+        optimum = engine.resolve_under(scenario)
+        own = engine.evaluate_fixed(optimum.strategy, scenario, Carry(StrategyForm.SCHEDULE))
+        assert own.objective_value == pytest.approx(optimum.objective_value)

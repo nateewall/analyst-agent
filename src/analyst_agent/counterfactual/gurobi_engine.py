@@ -1,8 +1,9 @@
 """G1 to G3 over a gurobipy model. Needs ``gurobipy`` and a Gurobi license.
 
-NOT YET RUN. gurobipy is not installed where this scaffold was written, so this
-module and ``tests/test_gurobi_engine.py`` have not been executed. The first job in
-the engine team's environment is to run that test file.
+Run so far only on the toy conversion model in tests/counterfactual/test_gurobi_engine.py
+(gurobipy 14.0.0 with its size-limited license; ``uv sync --group gurobi``), with and
+without an SOS constraint. It has not met the product model: writing that model's
+`ModelBuilder` is the engine team's first job.
 
 The engine team supplies one object, the `ModelBuilder`. It builds the plan's model
 under a set of assumption values and says where the decisions, the unfunded slack

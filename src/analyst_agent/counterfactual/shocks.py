@@ -60,15 +60,22 @@ class ShockBank:
         )
         return cls(spec, history=history, block=block)
 
-    @property
+    @cached_property
     def fingerprint(self) -> str:
-        """Identifies the stored draws: everything that changes them, history included."""
+        """Identifies the stored draws themselves.
+
+        It covers the factor names, the block length, the history and a digest of the
+        drawn values, so a numpy upgrade that changes the generated draws under the
+        same seed also changes the fingerprint, and so every cached run and run ID.
+        """
         s = self.spec
         digest = hashlib.sha256(repr((s.factors, self.block)).encode())
+        digest.update(np.ascontiguousarray(self.z).tobytes())
         if self.history is not None:
             history = np.ascontiguousarray(self.history, dtype=float)
             digest.update(repr(history.shape).encode())
             digest.update(history.tobytes())
+            digest.update(np.ascontiguousarray(self.indices).tobytes())
         return f"{s.name}:{s.seed}:{s.paths}x{s.years}x{len(s.factors)}:{digest.hexdigest()[:10]}"
 
     @cached_property
