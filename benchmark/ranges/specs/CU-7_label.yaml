@@ -1,0 +1,22 @@
+plan_id_pattern: CU-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: catch_up_gap, role: primary, expected: present, strength: clear}
+- {id: roth_phaseout, role: primary, expected: present, strength: clear}
+opportunities:
+- scenario: catch_up_gap
+  action: raise_deferral
+  years: [2026, retirement_year]
+  size_per_year: [5000, 11250]
+  note: Roth catch-up because 2025 wages exceed 150000
+- scenario: roth_phaseout
+  action: backdoor_roth
+  years: [2026, retirement_year]
+  size_per_year: [15000, 17200]
+  note: an IRA for each spouse
+  with the 50+ catch-up: null
+interactions:
+- {a: catch_up_gap, b: roth_phaseout, type: competing}
+difficulty: 2
+traps: []
+expected_verdict: accepted

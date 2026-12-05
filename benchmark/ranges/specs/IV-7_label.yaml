@@ -1,0 +1,18 @@
+plan_id_pattern: IV-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: income_valley, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: primary, expected: present, strength: clear}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker}
+opportunities:
+- scenario: income_valley
+  action: convert
+  years: [2026, taxable_exhausted_year]
+  size_per_year: [60000, 120000]
+  note: to the 22% top to shrink later RMDs
+interactions:
+- {a: income_valley, b: rmd_pressure, type: reinforcing}
+- {a: income_valley, b: tax_torpedo, type: sequencing}
+difficulty: 2
+traps: []
+expected_verdict: accepted

@@ -1,0 +1,67 @@
+"""F2. Strategies, and the form in which one is carried into another scenario.
+
+A strategy built for one scenario has to be carried into another, and how that is
+done changes every regret figure. So every figure is stored with its `Carry`, and
+figures computed under different forms are never compared.
+"""
+
+import hashlib
+from collections.abc import Mapping
+from dataclasses import dataclass
+from enum import StrEnum
+from typing import Literal
+
+Source = Literal["recommended", "current", "scenario_optimum", "rule_of_thumb", "advisor", "other"]
+
+
+class StrategyForm(StrEnum):
+    # Dollar amounts for every year. Can call for money an account does not have.
+    SCHEDULE = "schedule"
+    # Decisions for the first N years are held; the rest are re-optimized.
+    COMMIT_AND_RECOURSE = "commit_and_recourse"
+    # A rule of state ("convert to the top of the 22% bracket"). Not in the core tier.
+    RULE = "rule"
+
+
+@dataclass(frozen=True)
+class Strategy:
+    """Yearly decisions by name, in dollars. Year 0 is the decision made now."""
+
+    label: str
+    source: Source
+    decisions: Mapping[str, tuple[float, ...]]
+    built_under: str | None = None
+
+    @property
+    def fingerprint(self) -> str:
+        """Identifies the decisions themselves, so equal strategies share cached runs."""
+        text = repr(sorted((name, tuple(values)) for name, values in self.decisions.items()))
+        return hashlib.sha1(text.encode()).hexdigest()[:12]
+
+    def first_years(self, years: int) -> dict[str, tuple[float, ...]]:
+        return {name: tuple(values[:years]) for name, values in self.decisions.items()}
+
+
+@dataclass(frozen=True)
+class Carry:
+    """How a strategy is carried into a scenario it was not built for."""
+
+    form: StrategyForm = StrategyForm.COMMIT_AND_RECOURSE
+    committed_years: int = 1
+
+    def __post_init__(self) -> None:
+        if self.form is StrategyForm.RULE:
+            raise NotImplementedError("the rule form is outside the core tier")
+        if self.form is StrategyForm.COMMIT_AND_RECOURSE and self.committed_years < 1:
+            raise ValueError("commit and recourse needs at least one committed year")
+
+    @property
+    def key(self) -> str:
+        if self.form is StrategyForm.SCHEDULE:
+            return self.form.value
+        return f"{self.form.value}:{self.committed_years}"
+
+
+# Proposed defaults, to be settled by experiment Z4.
+OPTIMIZER_DEFAULT = Carry(StrategyForm.COMMIT_AND_RECOURSE, 1)
+SIMULATOR_DEFAULT = Carry(StrategyForm.SCHEDULE)

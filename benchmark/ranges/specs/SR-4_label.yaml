@@ -1,0 +1,14 @@
+plan_id_pattern: SR-4-{seed}
+record_version: 0.1.0
+scenarios:
+- id: shortfall_risk
+  role: primary
+  expected: present
+  strength: clear
+  note: household flip; thresholds rescaled, confirm with checker
+opportunities:
+- {scenario: shortfall_risk, action: reduce_spending, years: [2026, planning_year], size_per_year: [12000.0, 36000.0]}
+interactions: []
+difficulty: 2
+traps: []
+expected_verdict: accepted

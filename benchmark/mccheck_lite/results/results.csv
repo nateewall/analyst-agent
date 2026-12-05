@@ -1,0 +1,78 @@
+permutation,slot,primaries,verdict,acceptance,draws,notes
+BR-1,P1,ss_bridge,ok,0.649,50,fires 100%
+BR-2,P2,ss_bridge,ok,0.685,50,marginal fires 32%
+BR-3,P3,ss_bridge,ok,0.714,50,near miss fires 0%
+BR-4,P4,ss_bridge,ok,0.485,50,fires 100%
+BR-5,P5,ss_bridge,ok,0.633,50,fires 100%; unexpected: tax_torpedo 58%
+BR-7,P7,ss_bridge + income_valley,ok,0.909,50,fires 100%
+BR-8,P8,ss_bridge,ok,0.641,50,hidden household fires 100%
+BU-1,P1,bracket_usage,ok,0.373,50,fires 88%
+BU-2,P2,bracket_usage,ok,0.168,50,marginal fires 46%; narrow: 17% of draws pass the constraints
+BU-3,P3,bracket_usage,ok,0.329,50,near miss fires 0%
+BU-4,P4,bracket_usage,weak,0.294,50,fires 70%
+BU-5,P5,bracket_usage,ok,0.286,50,fires 100%
+BU-8,P8,bracket_usage,ok,0.345,50,hidden household fires 82%
+CC-1,P1,capacity_overflow,ok,0.617,50,fires 100%; unexpected: niit 40%
+CC-2,P2,capacity_overflow,too clear,0.676,50,"marginal fires 98%; unexpected: rmd_pressure 50%, tax_torpedo 44%"
+CC-3,P3,capacity_overflow,ok,0.625,50,"near miss fires 0%; unexpected: rmd_pressure 38%, tax_torpedo 32%"
+CC-4,P4,capacity_overflow,ok,0.676,50,fires 100%
+CC-5,P5,capacity_overflow,ok,0.658,50,fires 100%
+CC-7,P7,capacity_overflow + roth_phaseout,ok,0.41,50,fires 100%; unexpected: irmaa_cross 30%
+CC-8,P8,capacity_overflow,ok,0.685,50,hidden household fires 100%; unexpected: niit 32%
+CU-1,P1,catch_up_gap,ok,0.641,50,fires 100%; unexpected: tax_torpedo 48%
+CU-2,P2,catch_up_gap,too clear,0.794,50,marginal fires 100%; unexpected: tax_torpedo 54%
+CU-3,P3,catch_up_gap,ok,0.676,50,near miss fires 0%; unexpected: tax_torpedo 54%
+CU-4,P4,catch_up_gap,ok,0.36,50,fires 100%; unexpected: tax_torpedo 52%
+CU-5,P5,catch_up_gap,ok,0.633,50,fires 100%
+CU-7,P7,catch_up_gap + roth_phaseout,ok,0.235,50,fires 100%; unexpected: tax_torpedo 46%
+CU-8,P8,catch_up_gap,ok,0.602,50,hidden household fires 100%; unexpected: tax_torpedo 60%
+EA-1,P1,early_access,ok,0.833,50,fires 100%; unexpected: rmd_pressure 68%
+EA-2,P2,early_access,too clear,0.216,50,marginal fires 100%; unexpected: tax_torpedo 52%
+EA-3,P3,early_access,ok,0.292,50,near miss fires 0%; unexpected: tax_torpedo 52%
+EA-4,P4,early_access,ok,0.806,50,fires 100%
+EA-5,P5,early_access,ok,0.781,50,fires 100%; unexpected: rmd_pressure 46%
+EA-7,P7,early_access + income_valley,ok,0.758,50,fires 100%; unexpected: tax_torpedo 56%
+EA-8,P8,early_access,ok,0.82,50,"hidden household fires 100%; unexpected: rmd_pressure 56%, tax_torpedo 66%"
+IN-1,P1,inherited_10yr,ok,0.467,50,fires 98%
+IN-2,P2,inherited_10yr,ok,0.476,50,marginal fires 54%
+IN-3,P3,inherited_10yr,ok,0.45,50,near miss fires 0%; unexpected: tax_torpedo 48%
+IN-4,P4,inherited_10yr,ok,0.431,50,fires 98%
+IN-5,P5,inherited_10yr,weak,0.463,50,fires 76%
+IN-7,P7,inherited_10yr + income_valley,ok,0.781,50,fires 94%; unexpected: tax_torpedo 50%
+IN-8,P8,inherited_10yr,ok,0.532,50,hidden household fires 98%
+IV-1,P1,income_valley,ok,0.781,50,fires 100%
+IV-2,P2,income_valley,ok,0.862,50,marginal fires 48%
+IV-3,P3,income_valley,ok,0.893,50,near miss fires 0%
+IV-4,P4,income_valley,ok,0.218,50,fires 100%
+IV-5,P5,income_valley,ok,0.847,50,fires 100%
+IV-7,P7,income_valley + rmd_pressure,ok,0.943,50,fires 100%
+IV-8,P8,income_valley,ok,0.769,50,hidden household fires 100%
+RM-1,P1,rmd_pressure,ok,0.397,50,fires 100%; unexpected: tax_torpedo 32%
+RM-2,P2,rmd_pressure,too clear,0.073,50,marginal fires 100%; unexpected: tax_torpedo 44%; narrow: 7% of draws pass the constraints
+RM-3,P3,rmd_pressure,ok,0.617,50,near miss fires 0%
+RM-4,P4,rmd_pressure,ok,0.526,50,"fires 100%; unexpected: roth_phaseout 48%, tax_torpedo 38%"
+RM-5,P5,rmd_pressure,ok,0.463,50,fires 100%; unexpected: tax_torpedo 32%
+RM-7,P7,rmd_pressure + capacity_overflow,weak,0.132,50,fires 76%; narrow: 13% of draws pass the constraints
+RM-8,P8,rmd_pressure,ok,0.476,50,hidden household fires 100%; unexpected: tax_torpedo 38%
+RP-1,P1,roth_phaseout,ok,0.847,50,fires 100%
+RP-2,P2,roth_phaseout,too clear,0.205,50,marginal fires 100%
+RP-3,P3,roth_phaseout,ok,0.311,50,near miss fires 0%
+RP-4,P4,roth_phaseout,ok,0.181,50,fires 100%; narrow: 18% of draws pass the constraints
+RP-5,P5,roth_phaseout,ok,0.862,50,fires 100%; unexpected: niit 30%
+RP-6,P6,roth_phaseout,ok,0.251,50,fires 100%
+RP-7,P7,roth_phaseout + capacity_room,ok,0.781,50,fires 100%
+RP-8,P8,roth_phaseout,ok,0.806,50,hidden household fires 100%
+SR-1,P1,shortfall_risk,ok,1.0,50,fires 100%; unexpected: rmd_pressure 48%
+SR-2,P2,shortfall_risk,ok,0.074,50,marginal fires 44%; narrow: 7% of draws pass the constraints
+SR-3,P3,shortfall_risk,ok,0.083,50,near miss fires 4%; unexpected: income_valley 34%; narrow: 8% of draws pass the constraints
+SR-4,P4,shortfall_risk,ok,0.98,50,fires 100%; unexpected: rmd_pressure 36%
+SR-5,P5,shortfall_risk,ok,0.943,50,fires 100%; unexpected: rmd_pressure 30%
+SR-7,P7,shortfall_risk + ss_bridge,ok,0.833,50,fires 86%; unexpected: rmd_pressure 48%
+SR-8,P8,shortfall_risk,ok,0.98,50,hidden household fires 100%
+TC-1,P1,capacity_room,ok,1.0,50,fires 100%; unexpected: rmd_pressure 64%
+TC-2,P2,capacity_room,too clear,1.0,50,marginal fires 100%
+TC-3,P3,capacity_room,ok,0.98,50,near miss fires 0%; unexpected: tax_torpedo 64%
+TC-4,P4,capacity_room,ok,0.658,50,"fires 100%; unexpected: rmd_pressure 54%, tax_torpedo 42%"
+TC-5,P5,capacity_room,ok,1.0,50,fires 100%; unexpected: rmd_pressure 68%
+TC-7,P7,capacity_room + catch_up_gap,ok,0.877,50,fires 100%; unexpected: rmd_pressure 36%
+TC-8,P8,capacity_room,ok,0.98,50,hidden household fires 100%

@@ -1,0 +1,16 @@
+plan_id_pattern: IN-4-{seed}
+record_version: 0.1.0
+scenarios:
+- id: inherited_10yr
+  role: primary
+  expected: present
+  strength: clear
+  note: household flip; thresholds rescaled, confirm with checker
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 88% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 96% of light-checker draws}
+opportunities:
+- {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [42000, 84000]}
+interactions: []
+difficulty: 2
+traps: []
+expected_verdict: accepted

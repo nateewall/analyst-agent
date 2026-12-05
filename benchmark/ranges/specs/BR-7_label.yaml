@@ -1,0 +1,21 @@
+plan_id_pattern: BR-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: ss_bridge, role: primary, expected: present, strength: clear}
+- {id: income_valley, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 76% of light-checker draws}
+opportunities:
+- {scenario: ss_bridge, action: delay_claim, years: [claim_year, birth_year + 70], note: delay to 70}
+- scenario: income_valley
+  action: bridge_from_pretax
+  years:
+  - 2026
+  - birth_year + 70
+  size_per_year: [40000, 90000]
+  note: pre-tax draws fund the bridge and fill the valley brackets
+interactions:
+- {a: ss_bridge, b: income_valley, type: reinforcing}
+difficulty: 2
+traps: []
+expected_verdict: accepted

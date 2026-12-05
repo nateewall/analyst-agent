@@ -1,0 +1,19 @@
+plan_id_pattern: CU-5-{seed}
+record_version: 0.1.0
+scenarios:
+- id: catch_up_gap
+  role: primary
+  expected: present
+  strength: clear
+  note: state flip; size range changes
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 82% of light-checker draws}
+opportunities:
+- scenario: catch_up_gap
+  action: raise_deferral
+  years: [2026, retirement_year]
+  size_per_year: [5000, 11250]
+  note: catch-up must be Roth when salary exceeds 150000 (2025 FICA wages)
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

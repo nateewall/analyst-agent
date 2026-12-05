@@ -1,0 +1,154 @@
+"""C2. The regret matrix. Covers experiment X5 and the playbook's worked example."""
+
+import numpy as np
+import pytest
+
+from counterfactual import (
+    Assumption,
+    Change,
+    MatrixTooLarge,
+    RegretInvariantError,
+    Scenario,
+    ScenarioLibrary,
+    SolveFailed,
+    Workbench,
+    regret_matrix,
+)
+from counterfactual.toy import ToyOptimizer, conversion, toy_workbench
+
+SCENARIOS = ("base", "lower_later_rate", "higher_later_rate")
+EXTRA = (
+    conversion(0.0, "No conversion", "current"),
+    conversion(500_000.0, "Convert everything"),
+)
+
+
+@pytest.fixture(scope="module")
+def report():
+    return regret_matrix(toy_workbench(paths=1_000), SCENARIOS, EXTRA)
+
+
+def test_worked_example_matches_the_playbook(report):
+    # Columns: later rate 23% (base), 15%, 30%. Regret in dollars.
+    expected = {
+        "Recommended": (0, 7_000, 9_000),
+        "Best under lower_later_rate": (1_000, 0, 17_000),
+        "Best under higher_later_rate": (1_500, 20_500, 0),
+        "No conversion": (6_500, 1_500, 26_000),
+        "Convert everything": (19_500, 54_500, 4_000),
+    }
+    layer = report.optimizer
+    assert layer.rows == tuple(expected)
+    assert layer.columns == SCENARIOS
+    assert np.allclose(layer.values, np.array(list(expected.values())))
+    assert np.allclose(layer.max_regret, [9_000, 17_000, 20_500, 26_000, 54_500])
+    assert layer.lowest_max_regret() == "Recommended"
+    assert layer.expected_regret is None
+
+
+def test_optimizer_layer_invariants(report):
+    # Experiment X5: no negative cell, and zero for an optimum in its own column.
+    layer = report.optimizer
+    assert (layer.values >= 0).all()
+    assert layer.values[0, 0] == layer.values[1, 1] == layer.values[2, 2] == 0
+    assert (layer.values.min(axis=0) == 0).all()
+
+
+def test_adding_a_row_changes_no_other_cell(report):
+    bigger = regret_matrix(
+        toy_workbench(paths=1_000), SCENARIOS, (*EXTRA, conversion(200_000.0, "Another"))
+    )
+    assert np.allclose(bigger.optimizer.values[:5], report.optimizer.values)
+    assert bigger.optimizer.rows[:5] == report.optimizer.rows
+
+
+def test_equal_strategies_are_listed_once():
+    # Lower returns do not move the toy optimum, so it adds no row.
+    report = regret_matrix(toy_workbench(paths=200), ("base", "lower_returns"))
+    assert report.optimizer.rows == ("Recommended",)
+    assert np.allclose(report.optimizer.values, 0)
+
+
+def test_simulated_layer_uses_the_best_strategy_tested(report):
+    assert set(report.simulated) == {
+        "probability_of_success",
+        "median_net_to_heirs",
+        "shortfall_severity",
+    }
+    for layer in report.simulated.values():
+        assert layer.reference == "best strategy tested"
+        assert (layer.values >= 0).all()
+        assert (layer.values.min(axis=0) == 0).all()
+        assert all("is not the best simulated strategy" in flag for flag in layer.flags)
+
+
+def test_every_cell_traces_to_a_run(report):
+    assert len(report.run_ids) == len(set(report.run_ids))
+    # 3 solves, 15 fixed evaluations, 15 simulations.
+    assert len(report.run_ids) == 33
+    assert report.carry == "commit_and_recourse:1"
+
+
+def test_a_cell_that_beats_the_optimum_stops_the_tool():
+    class Broken(ToyOptimizer):
+        def _best(self, later_rate):
+            return 0.0  # claims no conversion is optimal
+
+    bench = toy_workbench(paths=200)
+    bench = Workbench(Broken(), bench.simulator, bench.library, bench.bank, bench.store)
+    with pytest.raises(RegretInvariantError):
+        regret_matrix(bench, SCENARIOS, (conversion(150_000.0, "Better"),))
+
+
+def test_a_cell_that_cannot_be_evaluated_stops_the_tool():
+    class Stuck(ToyOptimizer):
+        def evaluate_fixed(self, strategy, scenario, carry):
+            result = super().evaluate_fixed(strategy, scenario, carry)
+            changed = {"feasible": False, "objective_value": float("nan")}
+            return type(result)(**{**result.__dict__, **changed})
+
+    bench = toy_workbench(paths=200)
+    bench = Workbench(Stuck(), bench.simulator, bench.library, bench.bank, bench.store)
+    with pytest.raises(SolveFailed):
+        regret_matrix(bench, SCENARIOS)
+
+
+def test_cells_inside_the_solver_gap_are_reported_as_zero():
+    class Loose(ToyOptimizer):
+        def resolve_under(self, scenario):
+            result = super().resolve_under(scenario)
+            return type(result)(**{**result.__dict__, "gap": 5e-3})
+
+    bench = toy_workbench(paths=200)
+    bench = Workbench(Loose(), bench.simulator, bench.library, bench.bank, bench.store)
+    values = regret_matrix(bench, SCENARIOS).optimizer.values
+    # 1,000 and 1,500 are inside a 0.5% gap on about 390,000; 7,000 and more are not.
+    assert values[1, 0] == values[2, 0] == 0
+    assert values[0, 1] == pytest.approx(7_000)
+
+
+def test_matrix_size_is_capped():
+    with pytest.raises(MatrixTooLarge):
+        regret_matrix(toy_workbench(paths=200), SCENARIOS, EXTRA, max_cells=10)
+
+
+def test_expected_regret_needs_probabilities():
+    library = ScenarioLibrary(
+        "p0",
+        [
+            Assumption("later_tax_rate", 0.23, "objective_bound_rhs", "law"),
+            Assumption("expected_return", 0.05, "coefficient", "cma"),
+            Assumption("volatility", 0.12, None, "cma"),
+            Assumption("spending", 20_000.0, "objective_bound_rhs", "client"),
+        ],
+        [
+            Scenario("low", "p0", "15%", (Change("later_tax_rate", 0.15),), probability=0.25),
+            Scenario("high", "p0", "30%", (Change("later_tax_rate", 0.30),), probability=0.25),
+        ],
+        base_probability=0.5,
+    )
+    bench = toy_workbench(paths=200)
+    bench = Workbench(bench.optimizer, bench.simulator, library, bench.bank, bench.store)
+    layer = regret_matrix(bench, ("base", "low", "high")).optimizer
+    # Recommended: 0, 7,000 and 9,000 at weights 0.5, 0.25 and 0.25.
+    assert layer.expected_regret[0] == pytest.approx(4_000)

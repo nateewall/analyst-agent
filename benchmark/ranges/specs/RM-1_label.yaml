@@ -1,0 +1,14 @@
+plan_id_pattern: RM-1-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: rmd_pressure, role: primary, expected: present, strength: clear}
+opportunities:
+- scenario: rmd_pressure
+  action: convert
+  years: [claim_year, rmd_start_year]
+  size_per_year: [60000, 150000]
+  note: to the 22% top
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

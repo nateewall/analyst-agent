@@ -1,0 +1,168 @@
+"""F1 to F4: scenario library, strategy forms, shock bank, run record and cache."""
+
+import json
+
+import numpy as np
+import pytest
+
+from counterfactual import (
+    Assumption,
+    Carry,
+    Change,
+    MarketSetSpec,
+    RunRecord,
+    RunStore,
+    Scenario,
+    ScenarioError,
+    ScenarioLibrary,
+    ShockBank,
+    StrategyForm,
+)
+from counterfactual.toy import conversion, toy_bank, toy_library
+
+# F1 --------------------------------------------------------------------------
+
+
+def test_resolve_applies_each_kind_of_change():
+    library = ScenarioLibrary(
+        "v0",
+        [Assumption("a", 2.0, "coefficient", "x"), Assumption("b", 10.0, None, "x")],
+        [
+            Scenario("s", "v0", "s", (Change("a", 5.0), Change("b", -1.0, "shift"))),
+            Scenario("t", "v0", "t", (Change("b", 1.5, "scale"),)),
+        ],
+    )
+    assert library.resolve("base").assumptions == {"a": 2.0, "b": 10.0}
+    assert library.resolve("s").assumptions == {"a": 5.0, "b": 9.0}
+    assert library.resolve("t").assumptions == {"a": 2.0, "b": 15.0}
+    assert library.resolve("s").delta("b") == -1.0
+    assert library.ids() == ("base", "s", "t")
+
+
+def test_library_rejects_unknown_assumptions_and_duplicates():
+    a = Assumption("a", 1.0, "coefficient", "x")
+    with pytest.raises(ScenarioError):
+        ScenarioLibrary("v0", [a], [Scenario("s", "v0", "s", (Change("missing", 1.0),))])
+    with pytest.raises(ScenarioError):
+        ScenarioLibrary("v0", [a], [Scenario("s", "v0", "s"), Scenario("s", "v0", "again")])
+    with pytest.raises(ScenarioError):
+        toy_library().get("not_in_the_library")
+
+
+def test_cost_class_is_the_most_expensive_change():
+    library = toy_library()
+    assert library.cost_class("higher_later_rate") == "objective_bound_rhs"
+    assert library.cost_class("lower_returns") == "coefficient"
+    assert library.cost_class("resampled_history") is None
+
+
+def test_draw_mode_is_an_assumption():
+    library = toy_library()
+    assert library.resolve("base").draw_mode == "parametric"
+    assert library.resolve("resampled_history").draw_mode == "resampled"
+
+
+def test_probabilities_are_all_or_nothing_and_must_sum_to_one():
+    a = Assumption("a", 1.0, "coefficient", "x")
+    assert toy_library().probabilities(("base", "lower_returns")) is None
+    library = ScenarioLibrary(
+        "v0", [a], [Scenario("s", "v0", "s", probability=0.4)], base_probability=0.6
+    )
+    assert library.probabilities(("base", "s")) == {"base": 0.6, "s": 0.4}
+    with pytest.raises(ScenarioError):
+        library.probabilities(("s",))
+
+
+# F2 --------------------------------------------------------------------------
+
+
+def test_carry_key_names_the_form():
+    assert Carry().key == "commit_and_recourse:1"
+    assert Carry(StrategyForm.COMMIT_AND_RECOURSE, 3).key == "commit_and_recourse:3"
+    assert Carry(StrategyForm.SCHEDULE).key == "schedule"
+    with pytest.raises(NotImplementedError):
+        Carry(StrategyForm.RULE)
+
+
+def test_equal_decisions_share_a_fingerprint():
+    assert conversion(1.0, "a").fingerprint == conversion(1.0, "b").fingerprint
+    assert conversion(1.0, "a").fingerprint != conversion(2.0, "a").fingerprint
+
+
+# F3 --------------------------------------------------------------------------
+
+
+def test_same_seed_gives_identical_draws_in_both_modes():
+    a, b = toy_bank(200), toy_bank(200)
+    assert np.array_equal(a.z, b.z)
+    assert np.array_equal(a.indices, b.indices)
+    assert not np.array_equal(a.z, toy_bank(200, seed=5).z)
+
+
+def test_parametric_returns_match_their_parameters():
+    bank = ShockBank(MarketSetSpec("t", 4_000, 30, 11))
+    returns = bank.parametric(0.05, 0.12)
+    n = returns.size
+    assert returns.mean() == pytest.approx(0.05, abs=4 * 0.12 / np.sqrt(n))
+    assert returns.std() == pytest.approx(0.12, rel=0.02)
+
+
+def test_a_scenario_is_a_fixed_transform_of_the_same_shocks():
+    bank = toy_bank(200)
+    shifted = bank.parametric(0.04, 0.12) - bank.parametric(0.05, 0.12)
+    assert np.allclose(shifted, -0.01)
+
+
+def test_correlation_is_applied_to_the_shocks():
+    bank = ShockBank(MarketSetSpec("t", 4_000, 30, 11, factors=("stocks", "bonds")))
+    corr = np.array([[1.0, 0.5], [0.5, 1.0]])
+    returns = bank.parametric(0.0, 1.0, corr).reshape(-1, 2)
+    assert np.corrcoef(returns.T)[0, 1] == pytest.approx(0.5, abs=0.02)
+
+
+def test_resampled_returns_come_from_history_in_blocks():
+    bank = toy_bank(200)
+    history = bank.history[:, 0]
+    drawn = bank.resampled()[:, :, 0]
+    assert np.isin(drawn, history).all()
+    # Inside a block of three, consecutive years are consecutive rows of the history.
+    rows = bank.indices
+    assert np.all((rows[:, 1] - rows[:, 0]) % len(history) == 1)
+    assert np.allclose(bank.resampled(shift=0.01) - bank.resampled(), 0.01)
+    assert bank.resampled(scale=2.0).std() == pytest.approx(2 * bank.resampled().std())
+
+
+def test_resampling_needs_a_history():
+    with pytest.raises(ValueError):
+        _ = ShockBank(MarketSetSpec("t", 10, 5, 1)).indices
+
+
+# F4 --------------------------------------------------------------------------
+
+
+def _record(result, run_id):
+    return RunRecord(run_id, "solve", "e1", "p1", "base", "v0", summary={"value": result})
+
+
+def test_store_reuses_a_run_and_ids_are_reproducible(tmp_path):
+    calls = []
+    store = RunStore("p1")
+
+    def compute():
+        calls.append(1)
+        return 42.0
+
+    first = store.run("solve", ("e1", "base"), compute, _record)
+    again = store.run("solve", ("e1", "base"), compute, _record)
+    assert first == again and len(calls) == 1
+    assert (store.hits, store.misses) == (1, 1)
+
+    other = RunStore("p1").run("solve", ("e1", "base"), compute, _record)
+    assert other[1].run_id == first[1].run_id
+    different_plan = RunStore("p2").run("solve", ("e1", "base"), compute, _record)
+    assert different_plan[1].run_id != first[1].run_id
+
+    path = tmp_path / "runs.jsonl"
+    store.write_jsonl(path)
+    (line,) = path.read_text().splitlines()
+    assert json.loads(line)["summary"] == {"value": 42.0}

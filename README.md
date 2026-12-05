@@ -7,6 +7,9 @@ guarded explanation of how optimization improved it out.
 - [`docs/prototype-plan`](docs/prototype-plan/README.md): the plan to run and tune it
   on a live model, with the
   [to-dos for the internal environment](docs/prototype-plan/README.md#to-dos-in-the-new-environment).
+- [`docs/counterfactual-tools`](docs/counterfactual-tools/README.md): Build Playbook
+  Part 9, the counterfactual analysis tools and their experimentation plan. A scaffold
+  of its core tier is in [`counterfactual/`](counterfactual/README.md).
 
 A run takes a base plan, finds its weaknesses, optimizes it, simulates the result,
 compares the optimized plan with the base plan, and explains the improvement: how much
@@ -82,6 +85,8 @@ it. A plan the engine cannot represent is handed to the advisor.
 | `src/analyst_agent/graph.py`, `langgraph.json` | The graph LangGraph Studio loads |
 | `tests/contract/` | Conformance suites for the supplied engines and weakness library |
 | `tests/live/` | Live smoke test against the configured model; skipped unless `ANALYST_AGENT_LIVE=1` |
+| `counterfactual/` | Core tier of the counterfactual tools: scenario library, shock bank, run records, the counterfactual card and the regret matrix, over toy engines. Separate from the agent package |
+| `benchmark/` | The `retirement-scenario-synth` skill and the 78 synthetic benchmark range specs it produces for the mccheck checker |
 
 ## Plugging in the supplied components
 
