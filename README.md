@@ -163,8 +163,15 @@ groups it names, so install Owl and Gurobi together with
 
 The demo client becomes an Owl case, treated as retired since the job loss at 58 (the
 stub version retires at 62). Owl optimizes the Roth conversions and withdrawals year by
-year and simulates 100 market paths. A run takes about 75 seconds on four cores, since
-every path is an Owl solve. A plan for Owl is a
+year and simulates 100 market paths. A run takes about 64 seconds on four cores, since
+every path is an Owl solve: a loop of about 15 linear programs. Two changes to each
+solve plus a process pool, not yet in the code, would bring it to about 12 seconds
+before the LLM wording, and caching the base plan's simulation to about 6 seconds
+(estimate). Success and risk figures stay the same on the demo and the rest move by
+0.2% or less, though on borderline cases a success verdict or median net to heirs can
+move more. A third change, Owl's damping weight, would bring a run to about 7 seconds
+but moves figures more; see
+[Owl coverage and speed](docs/owl-coverage/README.md). A plan for Owl is a
 `PlanDocument` with `schema_version` `owl-case-1` and a body of `{"case": {...}}` in
 Owl's case schema (see `fixtures.job_loss_at_58_owl`); the adapter refuses any key Owl
 would silently ignore, and any assumption the scenario library owns.
@@ -172,7 +179,11 @@ would silently ignore, and any assumption the scenario library owns.
 **The prototype covers people already in retirement.** A case with wages, months
 worked or a contribution to any account in a plan year is handed to the advisor as
 `out_of_scope`; pay for part-time or consulting work counts as wages. The stub engine,
-a wiring stand-in, does not check. Of the benchmark's 77 range specs, 18 describe
+a wiring stand-in, does not check. Owl also never chooses contributions: it takes them
+as fixed inputs, so it cannot choose a saving change for anyone; it can only price one
+written into its inputs. What Owl can and
+cannot support from the original plan is in
+[Owl coverage and speed](docs/owl-coverage/README.md). Of the benchmark's 77 range specs, 18 describe
 retirees Owl can model with no data gap:
 
 ```bash

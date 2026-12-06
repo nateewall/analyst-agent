@@ -18,7 +18,10 @@ retirement**: no wages and no contributions to any account from the plan's first
 on. They may still be waiting to claim Social Security or a pension. Pay for
 part-time or consulting work counts as work. On Owl, a plan for someone still working
 is handed to the advisor as `out_of_scope`; the stub engine, a wiring stand-in, does
-not check.
+not check. Owl could not choose how much anyone saves in any case: it takes
+contributions as fixed inputs. What Owl can and cannot support
+from the original plan, and what each capability costs in time, is in
+[Owl coverage and speed](../owl-coverage/README.md).
 
 | In scope | Out of scope for now |
 | --- | --- |
@@ -268,8 +271,15 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
 - **Figures and limits.**
   - The unfunded rate is always zero: Owl re-plans rather than leave a gap.
   - The stress metrics run on the first quarter of the paths.
-  - Each path is about 0.3 s of solving, so `owl-mc-v0` (100 paths) takes about 75 s
-    per run on four cores.
+  - Each simulated path is a complete Owl solve: a loop of about 15 linear programs,
+    about 0.36 s on one core. A run on `owl-mc-v0` (100 paths, about 235 solves per
+    plan) takes about 64 s on four cores. [Owl coverage and
+    speed](../owl-coverage/README.md#what-one-simulated-path-does-and-why-it-is-slow)
+    explains where the time goes. Two changes to each solve plus a process pool, not
+    yet in the code, would bring a run to about 12 s with nearly the same figures
+    (within about 0.2% on the demo; borderline verdicts and heirs can move more). A
+    third, Owl's damping weight, would bring it to about 7 s but moves borderline
+    verdicts and heirs figures further.
   - Plans start in the current calendar year, so figures change on 1 January for
     the same inputs. Balances are as of 1 January unless the case sets
     `basic_info.start_date` (a missing, null or blank one is 1 January). "today", Owl's
@@ -316,7 +326,11 @@ severe shortfalls and early retirement income gap, with scaffold thresholds.
 
 With retirees only, four of the eleven cannot appear: catch-up contribution usage,
 tax-advantaged contribution capacity, IRA phaseout pressure and compounded capacity
-issues all need wages. Inherited IRA RMDs need an account Owl does not have. The
+issues all need wages. Even with people still working in scope, Owl could not
+choose their fix: it never chooses contributions, and can only price a change written
+into its inputs (see
+[Contributions and accumulation](../owl-coverage/README.md#contributions-and-accumulation)).
+Inherited IRA RMDs need an account Owl does not have. The
 prototype's benchmark (18 retiree range specs) exercises income valley, shortfall risk
 and tax bracket usage as primary weaknesses, bridge to Social Security in two
 composites, and RMD tax pressure in one composite and as a secondary label in eight

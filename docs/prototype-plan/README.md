@@ -35,7 +35,11 @@ place, and only the wording can be scored.
 account from the plan's first year on. They may still be waiting to claim Social
 Security or a pension. Pay for part-time or consulting work counts as work. A plan for
 someone still working is handed to the advisor as `out_of_scope`; the Owl adapter
-checks this.
+checks this. Owl takes contributions as fixed inputs and never chooses them, so it
+could not choose a saving change even for someone still working; it could only price
+one written into its inputs.
+[Owl coverage and speed](../owl-coverage/README.md) lists what Owl can and cannot
+support from the original plan, and what each capability costs in time.
 
 Out of scope: people still working, least-sacrifice changes, the next lever, data
 gaps, rules of thumb, comparable strategies, preset what-ifs, client preferences and
@@ -102,7 +106,9 @@ Work top to bottom. Each block ends with the check that says it is done.
       key ($25 proposed; see [Cost of live runs](#cost-of-live-runs)).
 - [ ] **Engines: Owl.** `uv sync --group owl`, then set `ANALYST_AGENT_ENGINES=owl`
       (the market set then defaults to `owl-mc-v0`: 100 paths; every path is an Owl solve,
-      about 75 s a run on four cores). Before going further:
+      about 64 s a run on four cores today; about 12 s with the safe speed changes in
+      [Owl coverage and speed](../owl-coverage/README.md#speed-options), or about 7 s
+      with the damping change as well; none of them is in the code yet). Before going further:
     - check that Owl's licence (GPL-3.0) allows this use; it is an optional group
       and is imported only when selected;
     - read "Owl, the prototype engine" in the agent spec: Owl re-plans each simulated
@@ -187,7 +193,8 @@ Work top to bottom. Each block ends with the check that says it is done.
     - the record's fixed withdrawal order (taxable, then pre-tax beyond RMDs, then
       Roth, HSA last) is close to Owl's `withdrawalOrder = "taxable_first"`, which does
       not hold the HSA back. The adapter refuses that option: it is a mixed-integer
-      solve of 20 to 50 s per solve, and every simulated path repeats it. So on Owl the
+      solve of about 54 s (measured on the demo retiree; the adapter's message says
+      20-50 s), and every simulated path repeats it. So on Owl the
       base plan is "no Roth conversions" with withdrawals optimized, which can already
       fill brackets that the income valley and bracket usage labels count as unused.
       Decide before the baseline whether to accept the slower option for the base plan
@@ -195,8 +202,11 @@ Work top to bottom. Each block ends with the check that says it is done.
     - the records are in 2026 dollars and Owl plans start in the current year, so age
       the household when the year changes.
 - [ ] Compute the engine side once per plan. Every Owl run is deterministic for a
-      given plan, market set and calendar year, and takes about 75 s; 250 plans with 5
-      repeats would take about 26 hours on four cores if repeated in full. Store each
+      given plan, market set and calendar year. It takes about 64 s for a single
+      retiree and about 100 s for a retired couple, so 250 plans with 5 repeats would
+      take roughly 22-35 hours on four cores if repeated in full (roughly 4-6.6 hours
+      with the safe speed changes, 2.4-5 hours with the damping change as well;
+      estimates). Store each
       plan's optimize and simulate results keyed by the plan hash and the engine
       manifest, and re-run only the wording step for repeats and tuning.
 - [ ] Write a benchmark runner: load each plan as a `PlanDocument`, call
