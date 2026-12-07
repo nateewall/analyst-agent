@@ -1,0 +1,17 @@
+quantity,value,from
+path-plan-scenarios on 100 paths (52 cases x 2 plans x 10 scenarios x 100),104000.0,b_paths_v0
+rule V0 fails,34843.0,b_paths_v0
+rule V0 failure rate %,33.5,b_paths_v0
+Owl F03 fails,33248.0,b_paths_v0
+Owl F03 failure rate %,31.97,b_paths_v0
+rule failures classed market,33076.0,b_paths_v0
+rule failures classed tie,449.0,b_paths_v0
+rule failures classed rule,1318.0,b_paths_v0
+"rule failures classed rule, % of all paths",1.27,b_paths_v0
+"rule failures classed rule, % of rule failures",3.78,b_paths_v0
+"rule failures classed market, % of rule failures",94.93,b_paths_v0
+"rule funds, Owl fails by more than 0.1%",4.0,b_paths_v0
+"rule funds, Owl fails within 0.1%",5.0,b_paths_v0
+"1,000 paths: path-plan-scenarios",1040000.0,paths_1000
+"1,000 paths: rule V0 failure rate %",32.25,paths_1000
+"100 paths: path-years of V0 (both plans, 10 scenarios)",3066000.0,cells

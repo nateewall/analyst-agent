@@ -1,0 +1,80 @@
+[
+ {
+  "cell": [
+   "torpedo_single",
+   "optimized",
+   "stress_inflation",
+   "V6"
+  ],
+  "keys_differ": [],
+  "tax_evals": [
+   350,
+   350
+  ]
+ },
+ {
+  "cell": [
+   "torpedo_single",
+   "optimized",
+   "stress_inflation",
+   "V7"
+  ],
+  "keys_differ": [],
+  "tax_evals": [
+   340,
+   340
+  ]
+ },
+ {
+  "cell": [
+   "BU-5_r0",
+   "base",
+   "stress_healthcare",
+   "V6"
+  ],
+  "keys_differ": [],
+  "tax_evals": [
+   402,
+   402
+  ]
+ },
+ {
+  "cell": [
+   "BU-5_r0",
+   "base",
+   "stress_healthcare",
+   "V7"
+  ],
+  "keys_differ": [],
+  "tax_evals": [
+   414,
+   414
+  ]
+ },
+ {
+  "cell": [
+   "demo_maxspend",
+   "optimized",
+   "lower_returns",
+   "V6"
+  ],
+  "keys_differ": [],
+  "tax_evals": [
+   567,
+   567
+  ]
+ },
+ {
+  "cell": [
+   "demo_maxspend",
+   "optimized",
+   "lower_returns",
+   "V7"
+  ],
+  "keys_differ": [],
+  "tax_evals": [
+   493,
+   493
+  ]
+ }
+]

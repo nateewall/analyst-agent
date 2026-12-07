@@ -1,0 +1,2211 @@
+{
+ "check": "vm4_miss_rate",
+ "date_pin": "2026-12-06",
+ "cells": "base / mc100 / optimized",
+ "threshold": "rules.irmaa_guard_threshold: irmaaBrackets[1 + plan tier] x g_n (1 + i_n)(1 + i_n+1), i the plan's expected inflation (design option (b)); the margin is IRMAA_MARGIN = $1",
+ "married_m1": {
+  "cases": 8,
+  "cases_with_a_cut": 6,
+  "cut_path_years": 15,
+  "missed_path_years": 11,
+  "miss_rate": 0.7333,
+  "missed_usd_real": 24116.4,
+  "short_path_years": 449,
+  "undone_path_years": 8,
+  "above_plan_path_years_V0": 583,
+  "above_plan_path_years_VM4": 581,
+  "above_plan_usd_real_V0": 2950022.4,
+  "above_plan_usd_real_VM4": 2941951.2
+ },
+ "single_52": {
+  "cases": 52,
+  "cases_with_a_cut": 6,
+  "cut_path_years": 33,
+  "missed_path_years": 16,
+  "miss_rate": 0.4848,
+  "missed_usd_real": 20698.8,
+  "short_path_years": 1764,
+  "undone_path_years": 57,
+  "above_plan_path_years_V0": 2601,
+  "above_plan_path_years_VM4": 2593,
+  "above_plan_usd_real_V0": 5850795.6,
+  "above_plan_usd_real_VM4": 5845636.8
+ },
+ "all": {
+  "cases": 60,
+  "cases_with_a_cut": 12,
+  "cut_path_years": 48,
+  "missed_path_years": 27,
+  "miss_rate": 0.5625,
+  "missed_usd_real": 44815.2,
+  "short_path_years": 2213,
+  "undone_path_years": 65,
+  "above_plan_path_years_V0": 3184,
+  "above_plan_path_years_VM4": 3174,
+  "above_plan_usd_real_V0": 8800818.0,
+  "above_plan_usd_real_VM4": 8787588.0
+ },
+ "rows": [
+  {
+   "case": "IV-1_r0",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 73,
+     "usd_real": 351669.6
+    },
+    "success_rate": 0.8,
+    "heirs_real_median": 880077.2193707654
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 73,
+     "usd_real": 351669.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 5,
+     "usd_real": 68837.9
+    },
+    "irmaa_guard_short": {
+     "path_years": 62,
+     "usd_real": 4265773.98
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 4,
+     "usd_real": 9187.2
+    },
+    "success_rate": 0.8,
+    "heirs_real_median": 880077.2193707654
+   },
+   "miss_rate": 0.8
+  },
+  {
+   "case": "IV-1_r1",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 18,
+     "usd_real": 69117.6
+    },
+    "success_rate": 0.99,
+    "heirs_real_median": 1425795.3721454842
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 18,
+     "usd_real": 69117.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 1,
+     "usd_real": 18675.61
+    },
+    "irmaa_guard_short": {
+     "path_years": 7,
+     "usd_real": 565898.11
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 1,
+     "usd_real": 2296.8
+    },
+    "success_rate": 0.99,
+    "heirs_real_median": 1425795.3721454842
+   },
+   "miss_rate": 1.0
+  },
+  {
+   "case": "IV-1_r2",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 28,
+     "usd_real": 227472.0
+    },
+    "success_rate": 0.61,
+    "heirs_real_median": 320023.44870196795
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 28,
+     "usd_real": 227472.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 21,
+     "usd_real": 3811769.06
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.61,
+    "heirs_real_median": 320023.44870196795
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "IV-1_r3",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 188,
+     "usd_real": 1047472.8
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 3030229.9359709825
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 186,
+     "usd_real": 1039406.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 4,
+     "usd_real": 149970.62
+    },
+    "irmaa_guard_short": {
+     "path_years": 164,
+     "usd_real": 14823152.22
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 1,
+     "usd_real": 2296.8
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 3030229.9359709825
+   },
+   "miss_rate": 0.25
+  },
+  {
+   "case": "IV-1_r4",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 118,
+     "usd_real": 499069.2
+    },
+    "success_rate": 0.84,
+    "heirs_real_median": 975000.4702475938
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 118,
+     "usd_real": 495596.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 2,
+     "usd_real": 52331.09
+    },
+    "irmaa_guard_short": {
+     "path_years": 93,
+     "usd_real": 5540537.69
+    },
+    "irmaa_guard_undone": {
+     "path_years": 3,
+     "usd_real": 17126.86
+    },
+    "irmaa_guard_missed": {
+     "path_years": 2,
+     "usd_real": 3445.2
+    },
+    "success_rate": 0.84,
+    "heirs_real_median": 975000.4702475938
+   },
+   "miss_rate": 1.0
+  },
+  {
+   "case": "IV-1_r5",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 110,
+     "usd_real": 579006.0
+    },
+    "success_rate": 0.65,
+    "heirs_real_median": 636869.0114379507
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 110,
+     "usd_real": 582474.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 2,
+     "usd_real": 48776.68
+    },
+    "irmaa_guard_short": {
+     "path_years": 81,
+     "usd_real": 10590837.44
+    },
+    "irmaa_guard_undone": {
+     "path_years": 5,
+     "usd_real": 66147.15
+    },
+    "irmaa_guard_missed": {
+     "path_years": 2,
+     "usd_real": 4593.6
+    },
+    "success_rate": 0.65,
+    "heirs_real_median": 636869.0114379507
+   },
+   "miss_rate": 1.0
+  },
+  {
+   "case": "IV-1_r6",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 12,
+     "usd_real": 27561.6
+    },
+    "success_rate": 0.92,
+    "heirs_real_median": 863851.9761982618
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 12,
+     "usd_real": 27561.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 2,
+     "usd_real": 43298.21
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.92,
+    "heirs_real_median": 863851.9761982618
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "IV-1_r7",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 36,
+     "usd_real": 148653.6
+    },
+    "success_rate": 0.97,
+    "heirs_real_median": 1324958.7107960652
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 36,
+     "usd_real": 148653.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 1,
+     "usd_real": 23518.41
+    },
+    "irmaa_guard_short": {
+     "path_years": 19,
+     "usd_real": 886507.24
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 1,
+     "usd_real": 2296.8
+    },
+    "success_rate": 0.97,
+    "heirs_real_median": 1324958.7107960652
+   },
+   "miss_rate": 1.0
+  },
+  {
+   "case": "BU-1_r0",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 56,
+     "usd_real": 112922.4
+    },
+    "success_rate": 0.59,
+    "heirs_real_median": 296595.17631668365
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 56,
+     "usd_real": 112922.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 45,
+     "usd_real": 1132914.1
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.59,
+    "heirs_real_median": 296595.17631668365
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-1_r1",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 43,
+     "usd_real": 71950.8
+    },
+    "success_rate": 0.82,
+    "heirs_real_median": 292404.0611866107
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 43,
+     "usd_real": 71950.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 27,
+     "usd_real": 368922.82
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.82,
+    "heirs_real_median": 292404.0611866107
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-1_r2",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 54,
+     "usd_real": 89791.2
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 241351.0193486797
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 54,
+     "usd_real": 89791.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 37,
+     "usd_real": 590576.45
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 241351.0193486797
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-1_r3",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 69,
+     "usd_real": 110518.8
+    },
+    "success_rate": 0.66,
+    "heirs_real_median": 126209.79750087777
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 69,
+     "usd_real": 110518.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 38,
+     "usd_real": 536532.83
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.66,
+    "heirs_real_median": 126209.79750087777
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-1_r4",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 69,
+     "usd_real": 148675.2
+    },
+    "success_rate": 0.7,
+    "heirs_real_median": 273861.91062555555
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 69,
+     "usd_real": 148675.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 46,
+     "usd_real": 1858996.75
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.7,
+    "heirs_real_median": 273861.91062555555
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-1_r5",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 35,
+     "usd_real": 61027.2
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 154844.38048429252
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 35,
+     "usd_real": 61027.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 24,
+     "usd_real": 322072.81
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 154844.38048429252
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-1_r6",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 50,
+     "usd_real": 81726.0
+    },
+    "success_rate": 0.86,
+    "heirs_real_median": 404354.194882073
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 50,
+     "usd_real": 81726.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 31,
+     "usd_real": 420932.6
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.86,
+    "heirs_real_median": 404354.194882073
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-1_r7",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 48,
+     "usd_real": 91581.6
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 389203.5252184096
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 48,
+     "usd_real": 91581.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 38,
+     "usd_real": 786683.42
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 389203.5252184096
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-2_r0",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 16,
+     "usd_real": 32262.0
+    },
+    "success_rate": 0.7,
+    "heirs_real_median": 297270.21732775006
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 16,
+     "usd_real": 32262.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 4,
+     "usd_real": 42117.26
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.7,
+    "heirs_real_median": 297270.21732775006
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-2_r1",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 11,
+     "usd_real": 21313.2
+    },
+    "success_rate": 0.86,
+    "heirs_real_median": 538191.7345435173
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 11,
+     "usd_real": 21313.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 3,
+     "usd_real": 15216.98
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.86,
+    "heirs_real_median": 538191.7345435173
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-2_r2",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 15,
+     "usd_real": 31114.8
+    },
+    "success_rate": 0.69,
+    "heirs_real_median": 354242.07675254345
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 15,
+     "usd_real": 31114.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 8,
+     "usd_real": 48170.74
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.69,
+    "heirs_real_median": 354242.07675254345
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-2_r3",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 30,
+     "usd_real": 57021.6
+    },
+    "success_rate": 0.61,
+    "heirs_real_median": 430137.2870052429
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 30,
+     "usd_real": 57021.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 27,
+     "usd_real": 385176.99
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.61,
+    "heirs_real_median": 430137.2870052429
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-2_r4",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 22,
+     "usd_real": 39153.6
+    },
+    "success_rate": 0.66,
+    "heirs_real_median": 248574.03241602425
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 22,
+     "usd_real": 39153.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 14,
+     "usd_real": 203116.26
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.66,
+    "heirs_real_median": 248574.03241602425
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-2_r5",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 13,
+     "usd_real": 25346.4
+    },
+    "success_rate": 0.81,
+    "heirs_real_median": 496531.9475318814
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 13,
+     "usd_real": 25346.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 2,
+     "usd_real": 3363.15
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.81,
+    "heirs_real_median": 496531.9475318814
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-2_r6",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 29,
+     "usd_real": 52400.4
+    },
+    "success_rate": 0.7,
+    "heirs_real_median": 174014.48981163328
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 29,
+     "usd_real": 52400.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 13,
+     "usd_real": 158361.94
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.7,
+    "heirs_real_median": 174014.48981163328
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-2_r7",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 32,
+     "usd_real": 57582.0
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 69315.51743814023
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 32,
+     "usd_real": 57582.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 15,
+     "usd_real": 187298.45
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 69315.51743814023
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-3_r0",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 14,
+     "usd_real": 23023.2
+    },
+    "success_rate": 0.79,
+    "heirs_real_median": 515766.34473386913
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 14,
+     "usd_real": 23023.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 5,
+     "usd_real": 38461.99
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.79,
+    "heirs_real_median": 515766.34473386913
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-3_r1",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 6,
+     "usd_real": 8626.8
+    },
+    "success_rate": 0.7,
+    "heirs_real_median": 337622.84950632125
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 6,
+     "usd_real": 8626.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 1,
+     "usd_real": 1329.67
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.7,
+    "heirs_real_median": 337622.84950632125
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-3_r2",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 5,
+     "usd_real": 9214.8
+    },
+    "success_rate": 0.86,
+    "heirs_real_median": 545213.803587626
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 5,
+     "usd_real": 9214.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.86,
+    "heirs_real_median": 545213.803587626
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-3_r3",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 4,
+     "usd_real": 8066.4
+    },
+    "success_rate": 0.88,
+    "heirs_real_median": 503950.55528847245
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 4,
+     "usd_real": 8066.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.88,
+    "heirs_real_median": 503950.55528847245
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-3_r4",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 15,
+     "usd_real": 22435.2
+    },
+    "success_rate": 0.67,
+    "heirs_real_median": 267303.99489690736
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 15,
+     "usd_real": 22435.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 4,
+     "usd_real": 22127.78
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.67,
+    "heirs_real_median": 267303.99489690736
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-3_r5",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 9,
+     "usd_real": 15544.8
+    },
+    "success_rate": 0.87,
+    "heirs_real_median": 753445.1911992234
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 9,
+     "usd_real": 15544.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 4,
+     "usd_real": 13355.86
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.87,
+    "heirs_real_median": 753445.1911992234
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-3_r6",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 19,
+     "usd_real": 32238.0
+    },
+    "success_rate": 0.85,
+    "heirs_real_median": 783289.4763939207
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 19,
+     "usd_real": 32238.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 12,
+     "usd_real": 131800.84
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.85,
+    "heirs_real_median": 783289.4763939207
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-3_r7",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 5,
+     "usd_real": 9214.8
+    },
+    "success_rate": 0.85,
+    "heirs_real_median": 498113.68798429164
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 5,
+     "usd_real": 9214.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.85,
+    "heirs_real_median": 498113.68798429164
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-5_r0",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 101,
+     "usd_real": 183699.6
+    },
+    "success_rate": 0.79,
+    "heirs_real_median": 419922.4900873721
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 101,
+     "usd_real": 183699.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 77,
+     "usd_real": 1509041.45
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.79,
+    "heirs_real_median": 419922.4900873721
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-5_r1",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 88,
+     "usd_real": 203476.8
+    },
+    "success_rate": 0.59,
+    "heirs_real_median": 230399.73903919413
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 88,
+     "usd_real": 203476.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 77,
+     "usd_real": 3202866.38
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.59,
+    "heirs_real_median": 230399.73903919413
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-5_r2",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 87,
+     "usd_real": 193647.6
+    },
+    "success_rate": 0.73,
+    "heirs_real_median": 452986.186552841
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 87,
+     "usd_real": 193647.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 78,
+     "usd_real": 3064724.18
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.73,
+    "heirs_real_median": 452986.186552841
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-5_r3",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 110,
+     "usd_real": 216596.4
+    },
+    "success_rate": 0.56,
+    "heirs_real_median": 144553.14271361424
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 110,
+     "usd_real": 216596.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 70,
+     "usd_real": 2059946.81
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.56,
+    "heirs_real_median": 144553.14271361424
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-5_r4",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 88,
+     "usd_real": 156614.4
+    },
+    "success_rate": 0.55,
+    "heirs_real_median": 139759.21574802726
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 88,
+     "usd_real": 156614.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 45,
+     "usd_real": 1209539.76
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.55,
+    "heirs_real_median": 139759.21574802726
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-5_r5",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 93,
+     "usd_real": 171042.0
+    },
+    "success_rate": 0.66,
+    "heirs_real_median": 309046.8917134261
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 93,
+     "usd_real": 171042.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 75,
+     "usd_real": 1516571.45
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.66,
+    "heirs_real_median": 309046.8917134261
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-5_r6",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 99,
+     "usd_real": 154801.2
+    },
+    "success_rate": 0.56,
+    "heirs_real_median": 28086.993418660742
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 99,
+     "usd_real": 154801.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 55,
+     "usd_real": 867081.88
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.56,
+    "heirs_real_median": 28086.993418660742
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "BU-5_r7",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 23,
+     "usd_real": 38565.6
+    },
+    "success_rate": 0.77,
+    "heirs_real_median": 389638.76346373034
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 23,
+     "usd_real": 38565.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 12,
+     "usd_real": 89500.03
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.77,
+    "heirs_real_median": 389638.76346373034
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "IV-4_r0",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 221,
+     "usd_real": 550728.0
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1507707.078394048
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 217,
+     "usd_real": 550164.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 20,
+     "usd_real": 207825.77
+    },
+    "irmaa_guard_short": {
+     "path_years": 157,
+     "usd_real": 9503937.38
+    },
+    "irmaa_guard_undone": {
+     "path_years": 11,
+     "usd_real": 76189.49
+    },
+    "irmaa_guard_missed": {
+     "path_years": 10,
+     "usd_real": 13808.4
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1507707.078394048
+   },
+   "miss_rate": 0.5
+  },
+  {
+   "case": "IV-4_r1",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 144,
+     "usd_real": 307713.6
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1224109.700272664
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 144,
+     "usd_real": 305977.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 6,
+     "usd_real": 51668.37
+    },
+    "irmaa_guard_short": {
+     "path_years": 81,
+     "usd_real": 2630159.36
+    },
+    "irmaa_guard_undone": {
+     "path_years": 19,
+     "usd_real": 241600.36
+    },
+    "irmaa_guard_missed": {
+     "path_years": 5,
+     "usd_real": 5742.0
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1224109.700272664
+   },
+   "miss_rate": 0.8333333333333334
+  },
+  {
+   "case": "IV-4_r2",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 141,
+     "usd_real": 361542.0
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1198944.6090724852
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 140,
+     "usd_real": 360393.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 3,
+     "usd_real": 12952.36
+    },
+    "irmaa_guard_short": {
+     "path_years": 112,
+     "usd_real": 5465994.52
+    },
+    "irmaa_guard_undone": {
+     "path_years": 3,
+     "usd_real": 15442.63
+    },
+    "irmaa_guard_missed": {
+     "path_years": 1,
+     "usd_real": 1148.4
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1198944.6090724852
+   },
+   "miss_rate": 0.3333333333333333
+  },
+  {
+   "case": "IV-4_r3",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 49,
+     "usd_real": 137857.2
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 784907.6666875128
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 49,
+     "usd_real": 137857.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 33,
+     "usd_real": 1643975.05
+    },
+    "irmaa_guard_undone": {
+     "path_years": 1,
+     "usd_real": 3524.32
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 784907.6666875128
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "IV-4_r4",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 167,
+     "usd_real": 419176.8
+    },
+    "success_rate": 0.97,
+    "heirs_real_median": 930376.2078107987
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 165,
+     "usd_real": 418615.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 2,
+     "usd_real": 34995.76
+    },
+    "irmaa_guard_short": {
+     "path_years": 126,
+     "usd_real": 7734234.13
+    },
+    "irmaa_guard_undone": {
+     "path_years": 19,
+     "usd_real": 155402.66
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.97,
+    "heirs_real_median": 930376.2078107987
+   },
+   "miss_rate": 0.0
+  },
+  {
+   "case": "IV-4_r5",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 85,
+     "usd_real": 250365.6
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1039874.9022462426
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 85,
+     "usd_real": 250365.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 56,
+     "usd_real": 3049638.13
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1039874.9022462426
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "IV-4_r6",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 84,
+     "usd_real": 214501.2
+    },
+    "success_rate": 0.97,
+    "heirs_real_median": 1042245.4806896546
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 83,
+     "usd_real": 213352.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 1,
+     "usd_real": 22463.14
+    },
+    "irmaa_guard_short": {
+     "path_years": 52,
+     "usd_real": 2302600.83
+    },
+    "irmaa_guard_undone": {
+     "path_years": 4,
+     "usd_real": 42293.32
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.97,
+    "heirs_real_median": 1042245.4806896546
+   },
+   "miss_rate": 0.0
+  },
+  {
+   "case": "IV-4_r7",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 69,
+     "usd_real": 172980.0
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1102219.2448404627
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 69,
+     "usd_real": 172980.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 1,
+     "usd_real": 11577.55
+    },
+    "irmaa_guard_short": {
+     "path_years": 48,
+     "usd_real": 1406326.72
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 1.0,
+    "heirs_real_median": 1102219.2448404627
+   },
+   "miss_rate": 0.0
+  },
+  {
+   "case": "demo",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 38,
+     "usd_real": 133897.2
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 87996.43977486473
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 38,
+     "usd_real": 133897.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 30,
+     "usd_real": 2280848.27
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.6,
+    "heirs_real_median": 87996.43977486473
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "demo_ns42",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 35,
+     "usd_real": 128719.2
+    },
+    "success_rate": 0.97,
+    "heirs_real_median": 614341.4721573604
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 35,
+     "usd_real": 128719.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 29,
+     "usd_real": 2062416.23
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.97,
+    "heirs_real_median": 614341.4721573604
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "demo_ns46",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 33,
+     "usd_real": 117740.4
+    },
+    "success_rate": 0.86,
+    "heirs_real_median": 415569.93090620136
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 33,
+     "usd_real": 117740.4
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 29,
+     "usd_real": 2010699.65
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.86,
+    "heirs_real_median": 415569.93090620136
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "demo_ns58",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 43,
+     "usd_real": 151788.0
+    },
+    "success_rate": 0.32,
+    "heirs_real_median": 0.0
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 43,
+     "usd_real": 151788.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 32,
+     "usd_real": 2526639.35
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.32,
+    "heirs_real_median": 0.0
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "demo_maxspend",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 48,
+     "usd_real": 157530.0
+    },
+    "success_rate": 0.29,
+    "heirs_real_median": 0.0
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 48,
+     "usd_real": 157530.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 33,
+     "usd_real": 2621565.57
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.29,
+    "heirs_real_median": 0.0
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "demo_CA",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 50,
+     "usd_real": 154620.0
+    },
+    "success_rate": 0.61,
+    "heirs_real_median": 151988.04826508003
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 50,
+     "usd_real": 154620.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 39,
+     "usd_real": 2696667.97
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.61,
+    "heirs_real_median": 151988.04826508003
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "widow72_FL",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 30,
+     "usd_real": 53551.2
+    },
+    "success_rate": 0.8,
+    "heirs_real_median": 229844.74911415164
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 30,
+     "usd_real": 53551.2
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 20,
+     "usd_real": 240124.57
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.8,
+    "heirs_real_median": 229844.74911415164
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "modest_single",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.53,
+    "heirs_real_median": 11593.984516945819
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.53,
+    "heirs_real_median": 11593.984516945819
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "torpedo_single",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.64,
+    "heirs_real_median": 53045.96943116138
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.64,
+    "heirs_real_median": 53045.96943116138
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "torpedo_maxspend",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 2,
+     "usd_real": 2296.8
+    },
+    "success_rate": 0.4,
+    "heirs_real_median": 0.0
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 2,
+     "usd_real": 2296.8
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.4,
+    "heirs_real_median": 0.0
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "late_claim_62_70",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 4,
+     "usd_real": 4593.6
+    },
+    "success_rate": 0.61,
+    "heirs_real_median": 47476.959533956295
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 4,
+     "usd_real": 4593.6
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.61,
+    "heirs_real_median": 47476.959533956295
+   },
+   "miss_rate": null
+  },
+  {
+   "case": "other_inc_single",
+   "V0": {
+    "irmaa_tier_above_plan": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.67,
+    "heirs_real_median": 68336.43624789195
+   },
+   "VM4": {
+    "irmaa_tier_above_plan": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_cut": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_short": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_undone": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "irmaa_guard_missed": {
+     "path_years": 0,
+     "usd_real": 0.0
+    },
+    "success_rate": 0.67,
+    "heirs_real_median": 68336.43624789195
+   },
+   "miss_rate": null
+  }
+ ],
+ "note": "evidence only: the threshold choice is the owner's (audit round 1, issue 11)"
+}

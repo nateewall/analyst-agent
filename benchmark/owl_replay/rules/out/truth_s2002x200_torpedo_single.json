@@ -1,0 +1,68 @@
+{
+ "case": "torpedo_single",
+ "bank": "s2002x200",
+ "target": 60000.0,
+ "horizon": 23,
+ "optimized": {
+  "figures": {
+   "probability_of_success": 0.655,
+   "shortfall_severity": 0.07165883333333331,
+   "sustainable_spending": 54319.47,
+   "median_net_to_heirs": 121451.49804444448,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.14,
+   "inflation_risk": 0.19999999999999996
+  },
+  "wall_s": 44.67,
+  "batch_wall_s": [
+   18.67,
+   11.28,
+   4.38,
+   5.15,
+   5.18
+  ],
+  "batch_sizes": [
+   200,
+   131,
+   50,
+   50,
+   50
+  ],
+  "bequest_none_on_funded": 0,
+  "mean_path_owl_maxSpending": 65248.49,
+  "mean_path_owl_maxBequest_at_need": 156200.73475496756,
+  "deterministic_plan_bequest": 156240.7124367698,
+  "deterministic_plan_g0": 60000.0
+ },
+ "base": {
+  "figures": {
+   "probability_of_success": 0.64,
+   "shortfall_severity": 0.07211775000000004,
+   "sustainable_spending": 54018.951,
+   "median_net_to_heirs": 102185.00512245324,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.15999999999999992,
+   "inflation_risk": 0.21999999999999997
+  },
+  "wall_s": 45.3,
+  "batch_wall_s": [
+   19.49,
+   10.82,
+   4.74,
+   5.03,
+   5.22
+  ],
+  "batch_sizes": [
+   200,
+   128,
+   50,
+   50,
+   50
+  ],
+  "bequest_none_on_funded": 0,
+  "mean_path_owl_maxSpending": 64979.96,
+  "mean_path_owl_maxBequest_at_need": 137066.2240670197,
+  "deterministic_plan_bequest": 137066.2240670197,
+  "deterministic_plan_g0": 60000.0
+ }
+}

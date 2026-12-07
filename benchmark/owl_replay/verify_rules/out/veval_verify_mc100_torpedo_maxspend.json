@@ -1,0 +1,595 @@
+{
+ "case": "torpedo_maxspend",
+ "bank": "mc100",
+ "target": 64979.94,
+ "n": 100,
+ "owl": {
+  "optimized": {
+   "success": 0.4,
+   "p10": 55916.593,
+   "heirs_med": 0.0,
+   "shortfall": 0.08668998463218039,
+   "stress": {
+    "healthcare": 0.0,
+    "early": 0.24,
+    "inflation": 0.24
+   }
+  },
+  "base": {
+   "success": 0.38,
+   "p10": 55586.537000000004,
+   "heirs_med": 0.0,
+   "shortfall": 0.08942936850972785,
+   "stress": {
+    "healthcare": 0.0,
+    "early": 0.24,
+    "inflation": 0.24
+   }
+  }
+ },
+ "rules": {
+  "R0": {
+   "optimized": {
+    "wall_s": 0.275,
+    "figures": {
+     "probability_of_success": 0.4,
+     "shortfall_severity": 0.10205078124999994,
+     "sustainable_spending": 54985.46680664063,
+     "median_net_to_heirs": 0.0,
+     "healthcare_risk": 0.0,
+     "early_retirement_risk": 0.24,
+     "inflation_risk": 0.24
+    },
+    "owl_only": 0,
+    "rule_only": 0,
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "hybrid": {
+     "band1": {
+      "resolved": 3,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band2": {
+      "resolved": 4,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0,
+      "p10_err_pct": -1.67,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 1.54,
+      "success_hyb": 0.4
+     },
+     "band3": {
+      "resolved": 7,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band5": {
+      "resolved": 11,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "none": {
+      "resolved": 0,
+      "p10_err_pct": -1.67,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 1.54,
+      "success_hyb": 0.4
+     },
+     "tails": {
+      "resolved": 22,
+      "p10_err_pct": -0.29,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 1.54,
+      "success_hyb": 0.4
+     },
+     "band2+tails": {
+      "resolved": 26,
+      "p10_err_pct": -0.29,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 1.54,
+      "success_hyb": 0.4
+     }
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 2,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     }
+    }
+   },
+   "base": {
+    "wall_s": 0.3,
+    "figures": {
+     "probability_of_success": 0.38,
+     "shortfall_severity": 0.103515625,
+     "sustainable_spending": 54801.4415859375,
+     "median_net_to_heirs": 0.0,
+     "healthcare_risk": 0.03999999999999998,
+     "early_retirement_risk": 0.24,
+     "inflation_risk": 0.24
+    },
+    "owl_only": 0,
+    "rule_only": 0,
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "hybrid": {
+     "band1": {
+      "resolved": 2,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band2": {
+      "resolved": 6,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0,
+      "p10_err_pct": -1.41,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 1.41,
+      "success_hyb": 0.38
+     },
+     "band3": {
+      "resolved": 8,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band5": {
+      "resolved": 12,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "none": {
+      "resolved": 0,
+      "p10_err_pct": -1.41,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 1.41,
+      "success_hyb": 0.38
+     },
+     "tails": {
+      "resolved": 22,
+      "p10_err_pct": -0.3,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 1.41,
+      "success_hyb": 0.38
+     },
+     "band2+tails": {
+      "resolved": 28,
+      "p10_err_pct": -0.3,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 1.41,
+      "success_hyb": 0.38
+     }
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 4.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 2,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     }
+    }
+   },
+   "gain": {
+    "owl": 2.0,
+    "rule": 2.0,
+    "rule+band2": 2.0
+   }
+  },
+  "R1": {
+   "optimized": {
+    "wall_s": 0.374,
+    "figures": {
+     "probability_of_success": 0.39,
+     "shortfall_severity": 0.08886718749999988,
+     "sustainable_spending": 55689.839203125004,
+     "median_net_to_heirs": 0.0,
+     "healthcare_risk": 0.0,
+     "early_retirement_risk": 0.24,
+     "inflation_risk": 0.24
+    },
+    "owl_only": 1,
+    "rule_only": 0,
+    "owl_only_rule_margin_pct": [
+     -0.1
+    ],
+    "rule_only_owl_margin_pct": [],
+    "hybrid": {
+     "band1": {
+      "resolved": 4,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band2": {
+      "resolved": 6,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0,
+      "p10_err_pct": -0.41,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.46,
+      "success_hyb": 0.4
+     },
+     "band3": {
+      "resolved": 9,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band5": {
+      "resolved": 14,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "none": {
+      "resolved": 0,
+      "p10_err_pct": -0.41,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.22,
+      "success_hyb": 0.39
+     },
+     "tails": {
+      "resolved": 22,
+      "p10_err_pct": 0.0,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.22,
+      "success_hyb": 0.39
+     },
+     "band2+tails": {
+      "resolved": 28,
+      "p10_err_pct": 0.0,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.46,
+      "success_hyb": 0.4
+     }
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 2,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     }
+    }
+   },
+   "base": {
+    "wall_s": 0.38,
+    "figures": {
+     "probability_of_success": 0.38,
+     "shortfall_severity": 0.091796875,
+     "sustainable_spending": 55505.813982421874,
+     "median_net_to_heirs": 0.0,
+     "healthcare_risk": 0.03999999999999998,
+     "early_retirement_risk": 0.24,
+     "inflation_risk": 0.24
+    },
+    "owl_only": 0,
+    "rule_only": 0,
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "hybrid": {
+     "band1": {
+      "resolved": 2,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band2": {
+      "resolved": 6,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0,
+      "p10_err_pct": -0.15,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.24,
+      "success_hyb": 0.38
+     },
+     "band3": {
+      "resolved": 8,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band5": {
+      "resolved": 14,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "none": {
+      "resolved": 0,
+      "p10_err_pct": -0.15,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.24,
+      "success_hyb": 0.38
+     },
+     "tails": {
+      "resolved": 22,
+      "p10_err_pct": 0.0,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.24,
+      "success_hyb": 0.38
+     },
+     "band2+tails": {
+      "resolved": 28,
+      "p10_err_pct": 0.0,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.24,
+      "success_hyb": 0.38
+     }
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 4.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 2,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     }
+    }
+   },
+   "gain": {
+    "owl": 2.0,
+    "rule": 1.0,
+    "rule+band2": 2.0
+   }
+  },
+  "R7": {
+   "optimized": {
+    "wall_s": 0.658,
+    "figures": {
+     "probability_of_success": 0.4,
+     "shortfall_severity": 0.09130859374999989,
+     "sustainable_spending": 55689.839203125004,
+     "median_net_to_heirs": 0.0,
+     "healthcare_risk": 0.0,
+     "early_retirement_risk": 0.24,
+     "inflation_risk": 0.24
+    },
+    "owl_only": 0,
+    "rule_only": 0,
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "hybrid": {
+     "band1": {
+      "resolved": 3,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band2": {
+      "resolved": 5,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0,
+      "p10_err_pct": -0.41,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.46,
+      "success_hyb": 0.4
+     },
+     "band3": {
+      "resolved": 8,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band5": {
+      "resolved": 13,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "none": {
+      "resolved": 0,
+      "p10_err_pct": -0.41,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.46,
+      "success_hyb": 0.4
+     },
+     "tails": {
+      "resolved": 22,
+      "p10_err_pct": 0.0,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.46,
+      "success_hyb": 0.4
+     },
+     "band2+tails": {
+      "resolved": 27,
+      "p10_err_pct": 0.0,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.46,
+      "success_hyb": 0.4
+     }
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 2,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     }
+    }
+   },
+   "base": {
+    "wall_s": 0.636,
+    "figures": {
+     "probability_of_success": 0.38,
+     "shortfall_severity": 0.09130859375,
+     "sustainable_spending": 55505.813982421874,
+     "median_net_to_heirs": 0.0,
+     "healthcare_risk": 0.0,
+     "early_retirement_risk": 0.24,
+     "inflation_risk": 0.24
+    },
+    "owl_only": 0,
+    "rule_only": 0,
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "hybrid": {
+     "band1": {
+      "resolved": 3,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band2": {
+      "resolved": 6,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0,
+      "p10_err_pct": -0.15,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.19,
+      "success_hyb": 0.38
+     },
+     "band3": {
+      "resolved": 8,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "band5": {
+      "resolved": 14,
+      "success_err_pts": 0.0,
+      "missed_owl_only": 0,
+      "rule_only_left": 0
+     },
+     "none": {
+      "resolved": 0,
+      "p10_err_pct": -0.15,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.19,
+      "success_hyb": 0.38
+     },
+     "tails": {
+      "resolved": 22,
+      "p10_err_pct": 0.0,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.19,
+      "success_hyb": 0.38
+     },
+     "band2+tails": {
+      "resolved": 28,
+      "p10_err_pct": 0.0,
+      "heirs_med_err_pct": -100.0,
+      "shortfall_err_pts": 0.19,
+      "success_hyb": 0.38
+     }
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 2,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "hyb_err_pts": 0.0,
+      "resolved": 0,
+      "missed_owl_only": 0,
+      "rule_only": 0
+     }
+    }
+   },
+   "gain": {
+    "owl": 2.0,
+    "rule": 2.0,
+    "rule+band2": 2.0
+   }
+  }
+ }
+}

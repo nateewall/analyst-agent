@@ -1,0 +1,591 @@
+{
+ "check": "E5",
+ "ok": true,
+ "tests": 16,
+ "passed": 16,
+ "not_run": "Tier 2 tests (Year2 P=2/P=3, deposit split, per-person splits, HSA group room, deceased_share_after_death): Tier 2 is not built in this pilot (owner override)",
+ "results": {
+  "t01_holders": {
+   "pass": true,
+   "detail": {
+    "one_holder": true,
+    "switch_at_nd": true,
+    "two_holders_refused": true,
+    "switch_wrong_year_refused": true,
+    "switch_wrong_person_refused": true,
+    "nonholder_flow_refused": true
+   }
+  },
+  "t02_guards": {
+   "pass": true,
+   "detail": {
+    "clean": {
+     "result": "past_guards",
+     "message": "AttributeError",
+     "pass": true
+    },
+    "eta_optimized": {
+     "result": "assert",
+     "message": "replay: eta optimized (the LP splits each surplus)",
+     "pass": true
+    },
+    "phi_half": {
+     "result": "assert",
+     "message": "replay: a beneficiary fraction below 1",
+     "pass": true
+    },
+    "two_holders": {
+     "result": "assert",
+     "message": "Tier 1: two holders (both people above $10) in plan year(s) [0, 1, 2, 3, 4]",
+     "pass": true
+    },
+    "switch_wrong_year": {
+     "result": "assert",
+     "message": "Tier 1: holder switch 0->1 at plan year 3, not at n_d=4 to i_s=1",
+     "pass": true
+    },
+    "survivor_58": {
+     "result": "assert",
+     "message": "Tier 1: the survivor (person 1) is under 59 1/2 at n_d=4 (n595=6)",
+     "pass": true
+    }
+   }
+  },
+  "t03_head": {
+   "pass": true,
+   "detail": {
+    "IV-1_r3 optimized": {
+     "interior_conversion_years": 11,
+     "max_abs_diff_all_years": 0.0,
+     "interior": [
+      {
+       "n": 21,
+       "x": 37437.8,
+       "G": 187440.1,
+       "head_hand": 181953.985,
+       "head": 181953.985
+      },
+      {
+       "n": 22,
+       "x": 37268.33,
+       "G": 188252.97,
+       "head_hand": 0.0,
+       "head": 0.0
+      },
+      {
+       "n": 23,
+       "x": 39117.96,
+       "G": 193524.06,
+       "head_hand": 0.0,
+       "head": 0.0
+      },
+      {
+       "n": 24,
+       "x": 41335.32,
+       "G": 198942.73,
+       "head_hand": 0.0,
+       "head": 0.0
+      },
+      {
+       "n": 25,
+       "x": 43998.41,
+       "G": 204513.13,
+       "head_hand": 0.0,
+       "head": 0.0
+      },
+      {
+       "n": 26,
+       "x": 47606.95,
+       "G": 210239.49,
+       "head_hand": 0.0,
+       "head": 0.0
+      },
+      {
+       "n": 27,
+       "x": 51522.71,
+       "G": 216126.2,
+       "head_hand": 0.0,
+       "head": 0.0
+      },
+      {
+       "n": 28,
+       "x": 56677.87,
+       "G": 222177.73,
+       "head_hand": 0.0,
+       "head": 0.0
+      },
+      {
+       "n": 29,
+       "x": 62882.25,
+       "G": 228398.7,
+       "head_hand": 0.0056,
+       "head": 0.0056
+      },
+      {
+       "n": 30,
+       "x": 70345.9,
+       "G": 234793.87,
+       "head_hand": 0.0,
+       "head": 0.0
+      },
+      {
+       "n": 31,
+       "x": 79354.39,
+       "G": 241368.1,
+       "head_hand": 0.0,
+       "head": 0.0
+      }
+     ]
+    },
+    "IV-1_r3 base": {
+     "interior_conversion_years": 0,
+     "max_abs_diff_all_years": 0.0,
+     "interior": []
+    },
+    "IV-1_r3@S2 optimized": {
+     "interior_conversion_years": 4,
+     "max_abs_diff_all_years": 0.0,
+     "interior": [
+      {
+       "n": 24,
+       "x": 96671.44,
+       "G": 240888.71,
+       "head_hand": 0.0054,
+       "head": 0.0054
+      },
+      {
+       "n": 27,
+       "x": 68732.13,
+       "G": 199009.36,
+       "head_hand": 62685.8658,
+       "head": 62685.8658
+      },
+      {
+       "n": 28,
+       "x": 27311.95,
+       "G": 111088.86,
+       "head_hand": 0.0046,
+       "head": 0.0046
+      }
+     ]
+    },
+    "IV-1_r3@S2 base": {
+     "interior_conversion_years": 0,
+     "max_abs_diff_all_years": 0.0,
+     "interior": []
+    },
+    "IV-1_r3@single optimized": {
+     "interior_conversion_years": 21,
+     "max_abs_diff_all_years": 0.0,
+     "interior": [
+      {
+       "n": 11,
+       "x": 79691.18,
+       "G": 168308.75,
+       "head_hand": 182515.7053,
+       "head": 182515.7053
+      },
+      {
+       "n": 12,
+       "x": 82458.42,
+       "G": 173018.52,
+       "head_hand": 187629.0201,
+       "head": 187629.0201
+      },
+      {
+       "n": 13,
+       "x": 84490.74,
+       "G": 253842.14,
+       "head_hand": 116903.5312,
+       "head": 116903.5312
+      }
+     ]
+    },
+    "IV-1_r3@single base": {
+     "interior_conversion_years": 0,
+     "max_abs_diff_all_years": 0.0,
+     "interior": []
+    }
+   }
+  },
+  "t04_irmaa_tier": {
+   "pass": true,
+   "detail": {
+    "points": 1054,
+    "max_abs_diff": 0.0
+   }
+  },
+  "t05_variants": {
+   "pass": true,
+   "detail": {
+    "cap_target_bad": true,
+    "edge_without_cap": true,
+    "window_without_edge": true,
+    "window_zero": true,
+    "guard_both_plans": true,
+    "guard_no_conversions": true,
+    "roth_last_without_cap": true,
+    "topup_bad": true,
+    "switches_from_V0": {
+     "VM1": [
+      "cap_target"
+     ],
+     "VM4": [
+      "irmaa_guard",
+      "optimized_only"
+     ],
+     "VM5": [
+      "topup"
+     ],
+     "VS1": [
+      "cap_target",
+      "edge_window"
+     ]
+    }
+   }
+  },
+  "t06_slots": {
+   "pass": true,
+   "detail": {
+    "v7_take": [
+     10.0,
+     5.0,
+     3.0,
+     7.0,
+     0.0
+    ],
+    "vm5_take": [
+     10.0,
+     5.0,
+     3.0,
+     3.0,
+     4.0
+    ],
+    "vm5_order_roth_last": true
+   }
+  },
+  "t07_threshold": {
+   "pass": true,
+   "detail": {
+    "tier_0": {
+     "thr": 303650.4083613005,
+     "expected": 303650.4083613005,
+     "pass": true
+    },
+    "tier_1": {
+     "thr": 381652.3481238364,
+     "expected": 381652.3481238364,
+     "pass": true
+    },
+    "tier_2": {
+     "thr": 476368.9892640586,
+     "expected": 476368.9892640586,
+     "pass": true
+    },
+    "tier_3": {
+     "thr": 571085.6304042807,
+     "expected": 571085.6304042807,
+     "pass": true
+    },
+    "tier_4": {
+     "thr": 1016214.8211141941,
+     "expected": 1016214.8211141941,
+     "pass": true
+    },
+    "tier_5": {
+     "thr": Infinity,
+     "expected": Infinity,
+     "pass": true
+    },
+    "past_plan_is_inf": true,
+    "no_medicare_is_inf": true
+   }
+  },
+  "t08_guard_cut": {
+   "pass": true,
+   "detail": {
+    "year_5": {
+     "paths_cut": 100,
+     "paths_cut_to_zero": 0,
+     "never_raised": true,
+     "w_untouched": true,
+     "magi_minus_thr_where_left": [
+      -1.0,
+      -1.0
+     ],
+     "paths": 100,
+     "thr_real_first_path": 230378.91,
+     "pass": true
+    },
+    "year_12": {
+     "paths_cut": 100,
+     "paths_cut_to_zero": 0,
+     "never_raised": true,
+     "w_untouched": true,
+     "magi_minus_thr_where_left": [
+      -1.0,
+      -1.0
+     ],
+     "paths": 100,
+     "thr_real_first_path": 230378.91,
+     "pass": true
+    },
+    "year_20": {
+     "paths_cut": 100,
+     "paths_cut_to_zero": 0,
+     "never_raised": true,
+     "w_untouched": true,
+     "magi_minus_thr_where_left": [
+      -1.0,
+      -1.0
+     ],
+     "paths": 100,
+     "thr_real_first_path": 230378.91,
+     "pass": true
+    }
+   }
+  },
+  "t09_floor": {
+   "pass": true,
+   "detail": {
+    "max_abs_diff": 0.0,
+    "floor_at_switch_year": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "t10_death_transfer": {
+   "pass": true,
+   "detail": {
+    "IV-1_r3@S2": {
+     "events": 1,
+     "year": 23,
+     "n_d": 24,
+     "usd_real": 3143118.8253263975,
+     "balance_at_nd_real": 3143118.8253263975,
+     "pass": true
+    },
+    "IV-1_r0@S2-60": {
+     "events": 1,
+     "year": 23,
+     "n_d": 24,
+     "usd_real": 1678438.1839310657,
+     "balance_at_nd_real": 1678438.1839310657,
+     "pass": true
+    },
+    "IV-1_r5@S1": {
+     "events": 0,
+     "pass": true
+    },
+    "IV-1_r3": {
+     "events": 0,
+     "pass": true
+    }
+   }
+  },
+  "t11_rmd_split": {
+   "pass": true,
+   "detail": {
+    "IV-1_r3": {
+     "rmd_over_cap": 518,
+     "p1": 518,
+     "p2": 0,
+     "pass": true
+    },
+    "IV-1_r3@S2": {
+     "rmd_over_cap": 490,
+     "p1": 164,
+     "p2": 326,
+     "pass": true
+    },
+    "BU-1_r0": {
+     "rmd_over_cap": 368,
+     "p1": 368,
+     "p2": 0,
+     "pass": true
+    }
+   }
+  },
+  "t12_headroom_counter": {
+   "pass": true,
+   "detail": {
+    "IV-1_r3": {
+     "path_years": 579,
+     "plan_years_head_ge_5k": 15,
+     "binding_path_years": 1426,
+     "pass": true
+    },
+    "IV-1_r3@S2": {
+     "path_years": 640,
+     "plan_years_head_ge_5k": 16,
+     "binding_path_years": 1409,
+     "pass": true
+    },
+    "BU-1_r0": {
+     "path_years": 214,
+     "plan_years_head_ge_5k": 5,
+     "binding_path_years": 953,
+     "pass": true
+    },
+    "IV-4_r3": {
+     "path_years": 574,
+     "plan_years_head_ge_5k": 17,
+     "binding_path_years": 1208,
+     "pass": true
+    }
+   }
+  },
+  "t13_vs1_window": {
+   "pass": true,
+   "detail": {
+    "IV-1_r3@S2": {
+     "n_d": 24,
+     "window_years": [
+      21,
+      22,
+      23
+     ]
+    },
+    "IV-1_r3@S1": {
+     "n_d": 25,
+     "window_years": [
+      22,
+      23,
+      24
+     ]
+    },
+    "IV-1_r3": {
+     "n_d": null,
+     "window_years": []
+    },
+    "BU-1_r0": {
+     "n_d": null,
+     "window_years": []
+    },
+    "IV-1_r3@single": {
+     "n_d": null,
+     "window_years": []
+    }
+   }
+  },
+  "t14_survivor_rmd": {
+   "pass": true,
+   "detail": {
+    "with_token": 0,
+    "rmd_row_off": 10,
+    "survivor_years": 10
+   }
+  },
+  "t15_computed": {
+   "pass": true,
+   "detail": {
+    "V0": [
+     "death_transfer",
+     "income_cap_cut_headroom",
+     "irmaa_tier_above_plan",
+     "rmd_over_cap_p1",
+     "rmd_over_cap_p2",
+     "roth_retainer_breach",
+     "survivor_rmd_unmodeled"
+    ],
+    "V1": [
+     "death_transfer",
+     "irmaa_tier_above_plan",
+     "roth_retainer_breach",
+     "survivor_rmd_unmodeled"
+    ],
+    "V5": [
+     "death_transfer",
+     "irmaa_tier_above_plan",
+     "roth_retainer_breach",
+     "survivor_rmd_unmodeled"
+    ],
+    "VM1": [
+     "death_transfer",
+     "income_cap_cut_headroom",
+     "irmaa_tier_above_plan",
+     "rmd_over_cap_p1",
+     "rmd_over_cap_p2",
+     "roth_retainer_breach",
+     "survivor_rmd_unmodeled"
+    ],
+    "VM4": [
+     "death_transfer",
+     "income_cap_cut_headroom",
+     "irmaa_guard_cut",
+     "irmaa_guard_missed",
+     "irmaa_guard_short",
+     "irmaa_guard_undone",
+     "irmaa_tier_above_plan",
+     "rmd_over_cap_p1",
+     "rmd_over_cap_p2",
+     "roth_retainer_breach",
+     "survivor_rmd_unmodeled"
+    ],
+    "VM5": [
+     "death_transfer",
+     "income_cap_cut_headroom",
+     "irmaa_tier_above_plan",
+     "rmd_over_cap_p1",
+     "rmd_over_cap_p2",
+     "roth_retainer_breach",
+     "survivor_rmd_unmodeled"
+    ],
+    "VS1": [
+     "death_transfer",
+     "income_cap_cut_headroom",
+     "irmaa_tier_above_plan",
+     "rmd_over_cap_p1",
+     "rmd_over_cap_p2",
+     "roth_retainer_breach",
+     "survivor_rmd_unmodeled"
+    ]
+   }
+  },
+  "t16_guard_events": {
+   "pass": true,
+   "detail": {
+    "plan_tiers": {
+     "years_tracked": 34,
+     "short_values_match": true,
+     "undone_values_match": true,
+     "short_mask_match": true,
+     "undone_mask_match": true,
+     "missed_equals_cut_and_above_in_n_plus_2": true,
+     "missed_within_cut": true,
+     "path_years": {
+      "irmaa_guard_cut": 4,
+      "irmaa_guard_short": 164,
+      "irmaa_guard_undone": 0,
+      "irmaa_guard_missed": 1,
+      "irmaa_tier_above_plan": 186
+     },
+     "old_undone_path_years": 164,
+     "old_undone_and_short_path_years": 164,
+     "pass": true
+    },
+    "tiers_1": {
+     "years_tracked": 34,
+     "short_values_match": true,
+     "undone_values_match": true,
+     "short_mask_match": true,
+     "undone_mask_match": true,
+     "missed_equals_cut_and_above_in_n_plus_2": true,
+     "missed_within_cut": true,
+     "path_years": {
+      "irmaa_guard_cut": 1,
+      "irmaa_guard_short": 92,
+      "irmaa_guard_undone": 0,
+      "irmaa_guard_missed": 1,
+      "irmaa_tier_above_plan": 105
+     },
+     "old_undone_path_years": 92,
+     "old_undone_and_short_path_years": 92,
+     "pass": true
+    }
+   }
+  }
+ }
+}

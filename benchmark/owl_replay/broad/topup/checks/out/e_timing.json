@@ -1,0 +1,120 @@
+{
+ "case": "demo",
+ "plan": "optimized",
+ "scenario": "base",
+ "reps": 3,
+ "cells": {
+  "mc100/V0": {
+   "wall_s_runs": [
+    1.614,
+    1.553,
+    1.564
+   ],
+   "wall_s_median": 1.564,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.09818410873413086,
+    "sustainable_spending": 44940.394592285156,
+    "median_net_to_heirs": 87996.43977486473,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   },
+   "ties": 0,
+   "stored_wall_s": 1.589,
+   "figures_equal_stored": true
+  },
+  "mc100/V6": {
+   "wall_s_runs": [
+    1.55,
+    1.554,
+    1.668
+   ],
+   "wall_s_median": 1.554,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.09585428237915039,
+    "sustainable_spending": 45336.10153198242,
+    "median_net_to_heirs": 100389.56201543074,
+    "healthcare_risk": 0.0,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.4
+   },
+   "ties": 0
+  },
+  "mc100/V7": {
+   "wall_s_runs": [
+    1.711,
+    1.732,
+    1.725
+   ],
+   "wall_s_median": 1.725,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.09841728210449219,
+    "sustainable_spending": 44939.02587890625,
+    "median_net_to_heirs": 92607.07141492653,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   },
+   "ties": 0
+  },
+  "s1001x1000/V0": {
+   "wall_s_runs": [
+    2.963,
+    3.068,
+    3.121
+   ],
+   "wall_s_median": 3.068,
+   "figures": {
+    "probability_of_success": 0.593,
+    "shortfall_severity": 0.10295295715332031,
+    "sustainable_spending": 43121.68197631836,
+    "median_net_to_heirs": 143176.16563232685,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.29600000000000004
+   },
+   "ties": 3,
+   "stored_wall_s": 3.173,
+   "figures_equal_stored": true
+  },
+  "s1001x1000/V6": {
+   "wall_s_runs": [
+    3.562,
+    3.247,
+    3.422
+   ],
+   "wall_s_median": 3.422,
+   "figures": {
+    "probability_of_success": 0.604,
+    "shortfall_severity": 0.09495019912719727,
+    "sustainable_spending": 43383.98895263672,
+    "median_net_to_heirs": 149402.53056481373,
+    "healthcare_risk": 0.01200000000000001,
+    "early_retirement_risk": 0.21200000000000002,
+    "inflation_risk": 0.29600000000000004
+   },
+   "ties": 2
+  },
+  "s1001x1000/V7": {
+   "wall_s_runs": [
+    3.227,
+    3.147,
+    2.887
+   ],
+   "wall_s_median": 3.147,
+   "figures": {
+    "probability_of_success": 0.594,
+    "shortfall_severity": 0.10305452346801758,
+    "sustainable_spending": 43121.68197631836,
+    "median_net_to_heirs": 146628.81522271127,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22000000000000003,
+    "inflation_risk": 0.29600000000000004
+   },
+   "ties": 0
+  }
+ }
+}

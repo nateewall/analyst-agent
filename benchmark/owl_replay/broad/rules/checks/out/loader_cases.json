@@ -1,0 +1,743 @@
+{
+ "manifest_counts": {
+  "record": {
+   "ok": 40,
+   "owl_failed": 8
+  },
+  "vcases": {
+   "ok": 12,
+   "owl_failed": 1,
+   "unsupported": 1,
+   "excluded": 1
+  }
+ },
+ "plan_start_year": 2026,
+ "ids": {
+  "BU-1_r0": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-1_r1": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-1_r2": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-1_r3": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-1_r4": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-1_r5": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-1_r6": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-1_r7": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-2_r0": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-2_r1": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-2_r2": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-2_r3": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-2_r4": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-2_r5": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-2_r6": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-2_r7": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-3_r0": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-3_r1": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-3_r2": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-3_r3": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-3_r4": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-3_r5": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-3_r6": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-3_r7": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-5_r0": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-5_r1": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-5_r2": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-5_r3": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-5_r4": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-5_r5": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-5_r6": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "BU-5_r7": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "IV-4_r0": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "IV-4_r1": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "IV-4_r2": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "IV-4_r3": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "IV-4_r4": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "IV-4_r5": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "IV-4_r6": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "IV-4_r7": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": true
+  },
+  "SR-4_r0": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "SR-4_r1": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "SR-4_r2": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "SR-4_r3": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "SR-4_r4": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "SR-4_r5": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "SR-4_r6": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "SR-4_r7": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "demo": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "demo_ns42": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "demo_ns46": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "demo_ns58": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "demo_ns64": {
+   "status": "owl_failed",
+   "source": "manifest"
+  },
+  "demo_maxspend": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "demo_aca12": {
+   "status": "unsupported",
+   "source": "manifest"
+  },
+  "demo_CA": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "widow72_FL": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "modest_single": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "torpedo_single": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "torpedo_maxspend": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "late_claim_62_70": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "other_inc_single": {
+   "status": "ok",
+   "people": 1,
+   "has_hsa": false
+  },
+  "working_bypass": {
+   "status": "excluded",
+   "source": "manifest"
+  },
+  "BR-7_r0": {
+   "status": "excluded",
+   "reason": "spec BR-7 draws married households: not built (the replay has no couple support)"
+  },
+  "SR-1_r3": {
+   "status": "excluded",
+   "reason": "spec SR-1 draws married households: not built (the replay has no couple support)"
+  },
+  "modest_couple": {
+   "status": "excluded",
+   "reason": "married record (two people): the replay has no couple support"
+  },
+  "tests_couple": {
+   "status": "excluded",
+   "reason": "married record (two people): the replay has no couple support"
+  },
+  "age_gap_couple": {
+   "status": "excluded",
+   "reason": "married record (two people): the replay has no couple support"
+  }
+ },
+ "cells": {
+  "BU-1_r0/optimized": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 0.59,
+    "shortfall_severity": 0.0948762893676759,
+    "sustainable_spending": 77462.05244146584,
+    "median_net_to_heirs": 296591.7745262767,
+    "healthcare_risk": 0.0,
+    "early_retirement_risk": 0.28,
+    "inflation_risk": 0.32
+   },
+   "ties": 0,
+   "wall_s": 1.326,
+   "setup_s": 0.36,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "BU-1_r0/base": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 0.59,
+    "shortfall_severity": 0.09780693054199238,
+    "sustainable_spending": 77507.76790691089,
+    "median_net_to_heirs": 295593.02280595346,
+    "healthcare_risk": 0.0,
+    "early_retirement_risk": 0.28,
+    "inflation_risk": 0.32
+   },
+   "ties": 0,
+   "wall_s": 1.295,
+   "setup_s": 0.36,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "BU-2_r0/optimized": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 0.7,
+    "shortfall_severity": 0.06521987915039065,
+    "sustainable_spending": 69846.22589037094,
+    "median_net_to_heirs": 297270.1987823213,
+    "healthcare_risk": 0.12,
+    "early_retirement_risk": 0.20000000000000007,
+    "inflation_risk": 0.4
+   },
+   "ties": 1,
+   "wall_s": 1.043,
+   "setup_s": 0.46,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "BU-2_r0/base": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 0.7,
+    "shortfall_severity": 0.06529474258422874,
+    "sustainable_spending": 69832.41126397648,
+    "median_net_to_heirs": 296524.2453665778,
+    "healthcare_risk": 0.12,
+    "early_retirement_risk": 0.20000000000000007,
+    "inflation_risk": 0.4
+   },
+   "ties": 1,
+   "wall_s": 1.223,
+   "setup_s": 0.46,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "BU-3_r0/optimized": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 0.79,
+    "shortfall_severity": 0.050713539123534955,
+    "sustainable_spending": 57376.14708379365,
+    "median_net_to_heirs": 515986.3937701008,
+    "healthcare_risk": 0.07999999999999996,
+    "early_retirement_risk": 0.19999999999999996,
+    "inflation_risk": 0.19999999999999996
+   },
+   "ties": 0,
+   "wall_s": 1.183,
+   "setup_s": 0.83,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "BU-3_r0/base": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 0.79,
+    "shortfall_severity": 0.05185699462890627,
+    "sustainable_spending": 57312.640932204726,
+    "median_net_to_heirs": 515999.1467365583,
+    "healthcare_risk": 0.07999999999999996,
+    "early_retirement_risk": 0.19999999999999996,
+    "inflation_risk": 0.19999999999999996
+   },
+   "ties": 0,
+   "wall_s": 1.169,
+   "setup_s": 0.83,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "BU-5_r0/optimized": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 0.79,
+    "shortfall_severity": 0.07240486145019527,
+    "sustainable_spending": 82808.37678395462,
+    "median_net_to_heirs": 419922.0155190485,
+    "healthcare_risk": 0.039999999999999925,
+    "early_retirement_risk": 0.24,
+    "inflation_risk": 0.24
+   },
+   "ties": 0,
+   "wall_s": 1.378,
+   "setup_s": 0.72,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "BU-5_r0/base": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 0.79,
+    "shortfall_severity": 0.07326889038085942,
+    "sustainable_spending": 82731.60252322388,
+    "median_net_to_heirs": 418149.749888889,
+    "healthcare_risk": 0.039999999999999925,
+    "early_retirement_risk": 0.24,
+    "inflation_risk": 0.24
+   },
+   "ties": 0,
+   "wall_s": 1.33,
+   "setup_s": 0.72,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "IV-4_r0/optimized": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 1.0,
+    "shortfall_severity": 0.0,
+    "sustainable_spending": 72240.77192544173,
+    "median_net_to_heirs": 1507707.078394048,
+    "healthcare_risk": 0.0,
+    "early_retirement_risk": 0.0,
+    "inflation_risk": 0.0
+   },
+   "ties": 0,
+   "wall_s": 1.551,
+   "setup_s": 0.51,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  },
+  "IV-4_r0/base": {
+   "status": "ok",
+   "figures": {
+    "probability_of_success": 1.0,
+    "shortfall_severity": 0.0,
+    "sustainable_spending": 71853.89311308478,
+    "median_net_to_heirs": 1229714.5508748852,
+    "healthcare_risk": 0.0,
+    "early_retirement_risk": 0.0,
+    "inflation_risk": 0.0
+   },
+   "ties": 0,
+   "wall_s": 1.754,
+   "setup_s": 0.51,
+   "counters_present": true,
+   "per_path_keys": [
+    "end_bal",
+    "events",
+    "fail_bal_left",
+    "fail_bal_start",
+    "first_fail_age",
+    "first_fail_year",
+    "heirs",
+    "lifetime_conversions",
+    "lifetime_medicare",
+    "lifetime_tax",
+    "min_spend_ratio",
+    "spending",
+    "stranded_hsa",
+    "stress_early",
+    "stress_early_first_fail_year",
+    "stress_healthcare",
+    "stress_healthcare_first_fail_year",
+    "stress_inflation",
+    "stress_inflation_first_fail_year",
+    "success",
+    "tie"
+   ]
+  }
+ },
+ "SUMMARY": {
+  "ids_by_status": {
+   "excluded": 6,
+   "ok": 52,
+   "owl_failed": 9,
+   "unsupported": 1
+  },
+  "persona_cells_ok": 10,
+  "persona_cells": 10
+ }
+}

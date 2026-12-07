@@ -1,0 +1,5 @@
+band,V0_rule_failures,V7_funds,V7_still_rule,V7_now_tie,V7_rule_failures_own,V7_rule_own_from_V0_rule,V7_rule_own_from_V0_tie,V7_rule_own_from_V0_funded,V7_rescues,V7_rescues_V0_short_more_than_band,V6_funds,V6_still_rule,V6_now_tie,V6_rule_failures_own,V6_rule_own_from_V0_rule,V6_rule_own_from_V0_tie,V6_rule_own_from_V0_funded,V6_rescues,V6_rescues_V0_short_more_than_band,V0_rule_minus_V7_rule,V0_rule_minus_V6_rule
+0.1%,1318,696,518,104,525,518,3,4,836,710,1120,111,87,140,111,8,21,1323,1184,793,1178
+0.2%,1027,555,291,181,297,291,4,2,836,575,928,35,64,59,35,5,19,1323,1030,730,968
+0.31%,742,398,152,192,155,152,2,1,836,441,694,11,37,26,11,6,9,1323,874,587,716
+0.64%,172,69,23,80,24,23,1,0,836,145,166,2,4,8,2,6,0,1323,477,148,164

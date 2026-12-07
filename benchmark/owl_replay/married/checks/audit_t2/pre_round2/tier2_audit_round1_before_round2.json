@@ -1,0 +1,840 @@
+{
+ "audit": "married Tier 2, audit round 1",
+ "date_pin": "2026-12-06",
+ "tier2_rev": "tier2-2",
+ "counts": {
+  "issues": 8,
+  "confirmed": 8,
+  "rejected": 0,
+  "duplicates": {
+   "8": 1
+  },
+  "major": [
+   5,
+   6
+  ]
+ },
+ "checks_rerun": {
+  "E5_tier2": {
+   "ok": true,
+   "tier2_rev": "tier2-2",
+   "tests_pass": {
+    "t01_paths": true,
+    "t02_deposits": true,
+    "t03_transfer": true,
+    "t04_splits": true,
+    "t05_hsa": true,
+    "t06_deceased": true,
+    "t07_roth_block": true,
+    "t08_vm2": true,
+    "t09_vm3": true,
+    "t10_penalty": true,
+    "t11_round1": true
+   },
+   "file": "checks/out/e5_tier2.json"
+  },
+  "E9_spouse_order": {
+   "ok": true,
+   "tier2_rev": "tier2-2",
+   "summary": {
+    "mean_path_cells": 24,
+    "mean_path_pass": 24,
+    "spouse_order_tests": 36,
+    "spouse_order_pass": 36,
+    "spouse_order_min_agree": 1.0,
+    "spouse_order_pass_need_band": 32,
+    "spouse_order_min_agree_need_band": 0.9,
+    "spouse_order_conv_mirror_max_year_diff": 6.310000000012224,
+    "spouse_order_withdrawal_mirror_max_year_diff": 1325.2199999999975
+   },
+   "failing_need_band": [
+    "tests_couple optimized V0: 0.90",
+    "tests_couple optimized VM3: 0.92",
+    "tests_couple optimized VM2: 0.91",
+    "tests_couple optimized VM2r: 0.90"
+   ],
+   "scope": "code symmetry and Owl's withdrawal split only: the reversed plans mirror the per-person conversions, eta is 0.5 for every couple and rules2 is symmetric in the person index; the conversion split is probed by e9_split_probe.py",
+   "file": "checks/out/e9_vcases.json"
+  },
+  "E9_split_probe": {
+   "ok": false,
+   "tier2_rev": "tier2-2",
+   "summary": {
+    "couples": 6,
+    "pass": 5,
+    "pass_need_band": 5,
+    "couples_with_alternative_within_gap": [
+     "big_ira_couple"
+    ],
+    "couples_split_determined": [
+     "age_gap_couple",
+     "couple50",
+     "couple_doc",
+     "modest_couple",
+     "tests_couple"
+    ],
+    "alternatives_tested": 1,
+    "control_agreement_min_V0": 0.74,
+    "wall_s": 606.6
+   },
+   "file": "checks/out/e9_split_probe.json"
+  },
+  "E8_tiers": {
+   "ok": true,
+   "tier2_rev": null,
+   "summary": {
+    "M1": {
+     "cells": 16,
+     "pass": 16,
+     "replays": 320,
+     "max_abs_usd_any_key": 0.0,
+     "max_spend_rel_need": 0.0,
+     "max_heirs_abs": 0.0,
+     "success_disagree_total": 0,
+     "max_conv_total_diff_nominal": 0.0,
+     "view_reproduces_tier1_all": true,
+     "figures_counters_v0_pass": 16
+    },
+    "S2": {
+     "cells": 16,
+     "pass": 16,
+     "replays": 320,
+     "max_abs_usd_any_key": 30.156167,
+     "max_spend_rel_need": 5.4145801987258405e-06,
+     "max_heirs_abs": 3.65034,
+     "success_disagree_total": 0,
+     "max_conv_total_diff_nominal": 2.8211,
+     "view_reproduces_tier1_all": true
+    },
+    "wall_s": 71.7
+   },
+   "file": "checks/out/e8_tiers.json"
+  },
+  "E7_tier2": {
+   "ok": true,
+   "tier2_rev": null,
+   "summary": {
+    "cells": 4,
+    "pass": 4,
+    "exact_floor_heirs_g0_minus_need_range": [
+     -0.01,
+     0.02
+    ],
+    "floor_heirs_g0_minus_need_range": [
+     -31.7,
+     -10.74
+    ],
+    "floor0_g0_minus_need_range": [
+     -31.7,
+     -10.74
+    ],
+    "loop_floor_heirs_within_bar": 2,
+    "not_solved": [],
+    "past_conversions_all_zero": true,
+    "wall_s": 8.7
+   },
+   "file": "checks/out/e7_tier2.json"
+  },
+  "grid_cell_identity": "pending: runs after the tier2-2 grid finishes",
+  "E1_E6": {
+   "rerun": false,
+   "reason": "no shared rule code changed: every shared file's md5 equals the md5 recorded at the full run's start, so single-person cells are untouched",
+   "shared_md5_unchanged": true
+  }
+ },
+ "shared_code": {
+  "rules/replay_base.py": {
+   "md5": "a8880a589e93ad88d8448976430ceeed",
+   "md5_at_start": "a8880a589e93ad88d8448976430ceeed"
+  },
+  "rules/rules.py": {
+   "md5": "267b9c6181104c9cbde56bcf69b63fa6",
+   "md5_at_start": "267b9c6181104c9cbde56bcf69b63fa6"
+  },
+  "rules/cases.py": {
+   "md5": "27d4e31e6b258a1001e16093e8e46ee2",
+   "md5_at_start": "27d4e31e6b258a1001e16093e8e46ee2"
+  },
+  "rules/run_cell.py": {
+   "md5": "163feb273fcdc65b63271643b243686b",
+   "md5_at_start": "163feb273fcdc65b63271643b243686b"
+  },
+  "rules/truth_cell.py": {
+   "md5": "eef11aabab8479a81b25354e4bce53c5",
+   "md5_at_start": "eef11aabab8479a81b25354e4bce53c5"
+  },
+  "run/grid.py": {
+   "md5": "1c85bc02f3e909436fd27cf935dbfcf5",
+   "md5_at_start": "1c85bc02f3e909436fd27cf935dbfcf5"
+  },
+  "run/grid_married.py": {
+   "md5": "2ccf033bcb249a7229dc1f2f8432aff5",
+   "md5_at_start": "2ccf033bcb249a7229dc1f2f8432aff5"
+  }
+ },
+ "files_changed": [
+  {
+   "path": "rules/rules2.py",
+   "md5_before": "8eeb202b11feded0c446c4aabb318f45",
+   "md5_after": "59e9983debeb75177c1d7315bc2556bc",
+   "what": "TIER2_REV tier2-2; per-person and pre-n_d T4 counters; net (post-cap) T3 and VM2 counters; per-person retainer counters; VM2r (retainer guard); RuleParams2.roth_draw_next4"
+  },
+  {
+   "path": "rules/cases2.py",
+   "md5_before": "f43f8e975c4e79cac26911b71c0674d1",
+   "md5_after": "f217e84300c1e7592adb1c18af843fad",
+   "what": "plan_info2 adds convergence, objective_value, owl_gap and loop_gap (loop_gap2); build_setup2 and the setup cache key unchanged"
+  },
+  {
+   "path": "run/grid_tier2.py",
+   "md5_before": "db45f3a0bac7ca19844a337fd89f6382",
+   "md5_after": "8660b9980bd3e35001c997aeef372a77",
+   "what": "VM2r cells (optimized plan); truth set tier2_truth_today (12 couple base cells)"
+  },
+  {
+   "path": "run/truth_tier2.py",
+   "md5_before": "da944c0429b375c987fa1b97f3bf8176",
+   "md5_after": "c29cb69210fb3cadf42b31dbc2d3dcb0",
+   "what": "runs tier2_truth_today with CFG=today"
+  },
+  {
+   "path": "checks/e5_tier2.py",
+   "md5_before": "c5c5172e3642c25c506fbc53c94f98f0",
+   "md5_after": "51ed1656903aa4ac1be6d9cda29c42aa",
+   "what": "t02 adds a deposit replay at eta 0.3; new t11_round1 (T4 lead/split counters, retainer by person, the cap's closed form for the net counters, VM2r)"
+  },
+  {
+   "path": "checks/e9_vcases.py",
+   "md5_before": "5ce51d9c3f28f92fcdd33f267f87afbc",
+   "md5_after": "2e4f5f257f8d34bc94a91adb84dbc1c9",
+   "what": "states the spouse-order scope; VM2r rows; both heirs bands"
+  },
+  {
+   "path": "checks/e8_tiers.py",
+   "md5_before": "ecf7151558dfc1c5bc57d767fa9e7505",
+   "md5_after": "4a9536b8c11867330fb701e381baa3f1",
+   "what": "records tier2_rev"
+  },
+  {
+   "path": "checks/e7_tier2.py",
+   "md5_before": "68124cbf80de4355a0764f8e0e474f4e",
+   "md5_after": "83867709415e297079e31b6bdeacb6ed",
+   "what": "records tier2_rev"
+  },
+  {
+   "path": "analysis_t2/t2_summary.py",
+   "md5_before": "88e1d656175a582944089e49d3aa8b73",
+   "md5_after": "101997a5d2e343ffde4efa78d7d18a31",
+   "what": "T3 before and after the cap; T4 before n_d; retainer table for every variant and next to each adoption row; plan flags; the couples' own b_m terms; both spouse-order bands; the split probe and the VM2/VM3 reading; analysis choices named"
+  }
+ ],
+ "files_added": [
+  {
+   "path": "checks/e9_split_probe.py",
+   "md5": "83383af47b84104a35a4fafa0a9f6471"
+  },
+  {
+   "path": "checks/audit_t2/cell_identity.py",
+   "md5": "96ed24d5886fc38d980fc300ee6b4a7a"
+  },
+  {
+   "path": "checks/audit_t2/run_round1_checks.sh",
+   "md5": "cadf12bfa3679eae21efb7c4e73a7b13"
+  },
+  {
+   "path": "checks/audit_t2/write_round1_verdicts.py",
+   "md5": "6cae7950cddde65926ffc3229b53feab"
+  },
+  {
+   "path": "run/run_tier2_replay.sh",
+   "md5": "3e3b56b3eed3860382e67c45fd0a1134"
+  }
+ ],
+ "issues": [
+  {
+   "n": 1,
+   "severity": "minor",
+   "title": "T4(a) reads rmd_over_cap_p<k> path-years, which count a year for both spouses when both have RMDs and pool the survivor's years after n_d; EVENT_DOC2 described it wrongly",
+   "verdict": "confirmed; fixed",
+   "change": [
+    "rules2: rmd_over_cap_lead_p<k> (years before n_d, each rmd_over_cap path-year once, for the spouse with the larger RMD) and rmd_over_cap_pre_nd_p<k> (the same years' dollars split pro rata to the RMDs); EVENT_DOC2 now says rmd_over_cap_p<k> counts a year for each spouse with an RMD",
+    "t2_summary trigger_t4: clause (a) on the lead path-years before n_d; the dollar share and the old all-years, double-counted share reported next to it; clause (b) unchanged (survivor years)"
+   ],
+   "evidence": {
+    "e5_t11_lead_equals_household_path_years_before_nd": {
+     "tests_couple": [
+      162,
+      162
+     ],
+     "couple_doc": [
+      200,
+      200
+     ],
+     "couple50": [
+      1046,
+      1046
+     ],
+     "modest_couple": [
+      121,
+      121
+     ],
+     "age_gap_couple": [
+      9,
+      9
+     ]
+    },
+    "e5_t11_lead_usd_equals_split_usd_V0": {
+     "tests_couple": [
+      4899043.22,
+      4899043.22
+     ],
+     "couple_doc": [
+      11593512.19,
+      11593512.19
+     ],
+     "couple50": [
+      57086546.21,
+      57086546.21
+     ],
+     "modest_couple": [
+      1707512.3,
+      1707512.3
+     ],
+     "age_gap_couple": [
+      45065.35,
+      45065.35
+     ]
+    },
+    "grid_T4": null
+   }
+  },
+  {
+   "n": 2,
+   "severity": "minor",
+   "title": "The spouse-order gate has little power: every couple's eta is 0.5 and Owl's reversed solves mirror the conversion split",
+   "verdict": "confirmed; fixed (a split control with eta != 0.5, the gate's scope stated, the conversion split probed separately: issue 6)",
+   "change": [
+    "checks/e5_tier2.py t02: a deposit replay at eta 0.3 (dataclasses.replace of the plan params): deposits split 0.7/0.3 before n_d, all to the survivor after",
+    "checks/e9_vcases.py: the gate's scope stated in the output (code symmetry and Owl's withdrawal split only); VM2r rows; the need band reported",
+    "checks/e9_split_probe.py (issue 6)"
+   ],
+   "evidence": {
+    "e5_t02_eta_0.3": {
+     "tests_couple": {
+      "replay_split_err": 0.0,
+      "p2_share_of_deposits_before_nd": 0.3000000000000001,
+      "deceased_after_nd_max": 0.0,
+      "per_person_balances_differ_from_eta_0.5_max": 275244.9744250502
+     },
+     "age_gap_couple": {
+      "replay_split_err": 0.0,
+      "p2_share_of_deposits_before_nd": 0.3000000000000001,
+      "deceased_after_nd_max": 0.0,
+      "per_person_balances_differ_from_eta_0.5_max": 41861.49645988924
+     }
+    },
+    "e9_spouse_order_conv_mirror_max_year_diff_usd": 6.310000000012224,
+    "e9_spouse_order_withdrawal_mirror_max_year_diff_usd": 1325.2199999999975
+   }
+  },
+  {
+   "n": 3,
+   "severity": "minor",
+   "title": "T3 and vm2_moved are measured before the household income cap",
+   "verdict": "confirmed; fixed (T3 reported before and after the cap; VM2's net post-cap effect stored)",
+   "change": [
+    "rules2: xmax_other_room_net (the part of the other spouse's room that survives the same year's household cap: clip(H - X_without_move, 0, room), H = max(0, max(P1cap, RMD) - W1)) and vm2_net_added (VM2's household conversion after the cap minus what it would have been without the move)",
+    "t2_summary trigger_t3: pct and pct_net, a_fires and a_fires_net, T3_fires and T3_fires_net, net_share_of_usd"
+   ],
+   "evidence": {
+    "e5_t11_one_year_closed_form_err_usd": 2.9103830456733704e-11,
+    "tests_couple_optimized_base_mc100": {
+     "VM2_moved_usd": 2224490.0,
+     "VM2_net_added_usd": 71796.0
+    },
+    "mc100_base_VM2_moved_vs_net_by_couple": {
+     "couple_doc": [
+      1063763.0,
+      23663.0
+     ],
+     "tests_couple": [
+      2224490.0,
+      71796.0
+     ],
+     "couple50": [
+      1610907.0,
+      72651.0
+     ],
+     "big_ira_couple": [
+      10716468.0,
+      254735.0
+     ],
+     "modest_couple": [
+      891445.0,
+      9923.0
+     ],
+     "age_gap_couple": [
+      496287.0,
+      0.0
+     ]
+    },
+    "grid_T3": null
+   }
+  },
+  {
+   "n": 4,
+   "severity": "minor",
+   "title": "b_m and convergence: plan_info2 had no convergence field; the couples' own b_m terms were not used",
+   "verdict": "confirmed; fixed",
+   "change": [
+    "cases2: plan_info2 records Owl's convergence type, objective, gap and loop_gap2 (the largest gap of Owl's accepted iterate to the exact tax, IRMAA and NIIT formulas, by kind and year)",
+    "t2_summary: plan flags (non-monotonic plans flagged) joined to the success and class tables; b_m = max(records' b_m, couples' F03 vs today gap on the 12 base cells, Owl's largest miss on V0 'rule funds, Owl fails' paths at 0.1%)",
+    "run/grid_tier2.py + run/truth_tier2.py: truth set tier2_truth_today (12 cells, CFG=today)"
+   ],
+   "evidence": {
+    "b_m_terms": null,
+    "plan_flags": null
+   }
+  },
+  {
+   "n": 5,
+   "severity": "major",
+   "title": "VM2 raises Roth retainer breaches on the receiving spouse",
+   "verdict": "confirmed; fixed (retainer reported for every variant and next to each adoption row; VM2r sensitivity; effect stated). The retainer stays tracked, not enforced (owner default).",
+   "change": [
+    "rules2: roth_retainer_breach_p<k> (by person); VM2r = VM2 that moves conversion only into a spouse whose plan draws no Roth in the next four years (start-of-year plan information), vm2r_blocked counts what the guard stops",
+    "t2_summary: T2_retainer.csv (every variant, by plan; 'rule funds, Owl fails' paths at 0.1% and b_m and how many carry breach years); retainer columns and notes on the VM2, VM2r, VM3, V6 and V7 adoption rows"
+   ],
+   "effect": "On mc100 base (optimized plans), VM2 adds Roth retainer breaches on 5 of 6 couples ($70k to $1.72M real over 100 paths; V0 has $0 except modest_couple's $508), while its net post-cap conversion is small ($0 to $255k) and its median-heirs change is -$1,835 to +$144. VM2r blocks 86-100% of VM2's moves, adds no net conversion on any couple, has V0's retainer figures and V0's results. The guard is blunt: it also blocks big_ira_couple's moves, which caused no breach. So VM2's small measured effect cannot be separated from the retainer breaches it causes; VM2 is reported with its breaches next to it.",
+   "evidence": {
+    "mc100_base_optimized_by_couple": {
+     "couple_doc": {
+      "VM2_retainer_breach_usd": 148914.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 1063763.0,
+      "VM2_net_added_usd": 23663.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 1035332.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       246483.0,
+       246184.0,
+       246483.0,
+       246812.0
+      ]
+     },
+     "tests_couple": {
+      "VM2_retainer_breach_usd": 1717204.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 2224490.0,
+      "VM2_net_added_usd": 71796.0,
+      "VM2r_moved_usd": 285501.0,
+      "VM2r_blocked_usd": 1797436.0,
+      "VM2r_blocked_share": 0.863,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       718239.0,
+       717915.0,
+       718239.0,
+       721695.0
+      ]
+     },
+     "couple50": {
+      "VM2_retainer_breach_usd": 295472.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 1610907.0,
+      "VM2_net_added_usd": 72651.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 1560285.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       396079.0,
+       394718.0,
+       396079.0,
+       397134.0
+      ]
+     },
+     "big_ira_couple": {
+      "VM2_retainer_breach_usd": 0.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 10716468.0,
+      "VM2_net_added_usd": 254735.0,
+      "VM2r_moved_usd": 118.0,
+      "VM2r_blocked_usd": 9887887.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       2708388.0,
+       2706552.0,
+       2708388.0,
+       2705317.0
+      ]
+     },
+     "modest_couple": {
+      "VM2_retainer_breach_usd": 724348.0,
+      "V0_retainer_breach_usd": 508.0,
+      "VM2r_retainer_breach_usd": 508.0,
+      "VM2_moved_usd": 891445.0,
+      "VM2_net_added_usd": 9923.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 799557.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       253641.0,
+       253786.0,
+       253641.0,
+       251765.0
+      ]
+     },
+     "age_gap_couple": {
+      "VM2_retainer_breach_usd": 70117.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 496287.0,
+      "VM2_net_added_usd": 0.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 430394.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       204421.0,
+       204421.0,
+       204421.0,
+       205733.0
+      ]
+     }
+    },
+    "e5_t11_VM2r": {
+     "tests_couple": {
+      "guard_blocked_usd": 1797435.6,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     },
+     "couple_doc": {
+      "guard_blocked_usd": 1035331.78,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     },
+     "couple50": {
+      "guard_blocked_usd": 1560284.58,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     },
+     "modest_couple": {
+      "guard_blocked_usd": 799556.75,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     },
+     "age_gap_couple": {
+      "guard_blocked_usd": 430394.44,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     }
+    },
+    "grid_retainer": null,
+    "grid_adoption_rows": null
+   }
+  },
+  {
+   "n": 6,
+   "severity": "major",
+   "title": "The gate cannot test the conversion split",
+   "verdict": "confirmed; fixed: probe added (checks/e9_split_probe.py); it does not pass, so VM2/VM2r/VM3 are read as conditional on Owl's per-person split",
+   "change": [
+    "checks/e9_split_probe.py: per couple, Owl re-solved (case objective, core.solve) with the per-person conversions pinned: control (same split), move_all and move_half (conversion moved from the larger converter to the other spouse, household conversion unchanged every year); V0/VM2/VM2r/VM3 replayed on mc100 base against the original",
+    "t2_summary: vm2_vm3_reading = robust only when the spouse-order gate AND the probe pass; otherwise 'conditional on Owl's per-person split', written on the VM2, VM2r and VM3 adoption rows"
+   ],
+   "finding": "Owl's optimum nearly pins the split: moving conversion between spouses costs 0.07% to 2.8% of the objective, and only big_ira_couple's move_half is within the plan's 0.1% gap (-0.069%). There success agrees on every path but heirs agree within 0.1% on only a third of paths (largest gap about 1.1%, about $26k), and VM2 moves nothing on that split. Owl's re-solve with the SAME conversions (control) already moves heirs on modest_couple (agreement 0.74, largest gap $8,425) and age_gap_couple (0.91). Success never changed on any path in any split or control. So success and rule-failure counts are robust to Owl's split on mc100 base; heirs-level differences between V0, VM2 and VM3 (hundreds to low thousands of dollars of median heirs) are within Owl's own split and re-solve noise.",
+   "evidence": {
+    "split_probe_summary": {
+     "couples": 6,
+     "pass": 5,
+     "pass_need_band": 5,
+     "couples_with_alternative_within_gap": [
+      "big_ira_couple"
+     ],
+     "couples_split_determined": [
+      "age_gap_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "alternatives_tested": 1,
+     "control_agreement_min_V0": 0.74,
+     "wall_s": 606.6
+    },
+    "by_couple": {
+     "couple_doc": {
+      "objective_rel_diff_pct": {
+       "control": -0.0049,
+       "move_all": -2.8135,
+       "move_half": -2.4066
+      },
+      "within_gap": [],
+      "control_agree_rel_band_V0": 1.0,
+      "control_agree_need_band_V0": 1.0,
+      "control_heirs_max_abs_usd_V0": 76.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 1063763.0,
+      "VM2_net_added_usd": 23663.0,
+      "VM2_retainer_breach_usd": 148914.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 1035332.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       246483.0,
+       246184.0,
+       246483.0,
+       246812.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.61,
+       0.61,
+       0.61,
+       0.61
+      ]
+     },
+     "tests_couple": {
+      "objective_rel_diff_pct": {
+       "control": 0.0,
+       "move_all": -1.6446,
+       "move_half": -1.2228
+      },
+      "within_gap": [],
+      "control_agree_rel_band_V0": 1.0,
+      "control_agree_need_band_V0": 1.0,
+      "control_heirs_max_abs_usd_V0": 0.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 2224490.0,
+      "VM2_net_added_usd": 71796.0,
+      "VM2_retainer_breach_usd": 1717204.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 285501.0,
+      "VM2r_blocked_usd": 1797436.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 0.863,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       718239.0,
+       717915.0,
+       718239.0,
+       721695.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.95,
+       0.95,
+       0.95,
+       0.95
+      ]
+     },
+     "couple50": {
+      "objective_rel_diff_pct": {
+       "control": -0.0001,
+       "move_all": -1.1309,
+       "move_half": -0.3631
+      },
+      "within_gap": [],
+      "control_agree_rel_band_V0": 1.0,
+      "control_agree_need_band_V0": 0.92,
+      "control_heirs_max_abs_usd_V0": 276.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 1610907.0,
+      "VM2_net_added_usd": 72651.0,
+      "VM2_retainer_breach_usd": 295472.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 1560285.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       396079.0,
+       394718.0,
+       396079.0,
+       397134.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.68,
+       0.68,
+       0.68,
+       0.68
+      ]
+     },
+     "big_ira_couple": {
+      "objective_rel_diff_pct": {
+       "control": -0.0,
+       "move_all": -0.1375,
+       "move_half": -0.0688
+      },
+      "within_gap": [
+       "move_half"
+      ],
+      "control_agree_rel_band_V0": 1.0,
+      "control_agree_need_band_V0": 1.0,
+      "control_heirs_max_abs_usd_V0": 0.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 10716468.0,
+      "VM2_net_added_usd": 254735.0,
+      "VM2_retainer_breach_usd": 0.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 118.0,
+      "VM2r_blocked_usd": 9887887.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       2708388.0,
+       2706552.0,
+       2708388.0,
+       2705317.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "move_half_agree_rel_band": {
+       "V0": 0.33,
+       "VM2": 0.27,
+       "VM2r": 0.33,
+       "VM3": 0.3
+      },
+      "move_half_heirs_max_rel_pct": {
+       "V0": 1.065,
+       "VM2": 0.993,
+       "VM2r": 1.065,
+       "VM3": 2.521
+      },
+      "move_half_VM2_moved_usd": 0.0
+     },
+     "modest_couple": {
+      "objective_rel_diff_pct": {
+       "control": -0.0249,
+       "move_all": -0.4282,
+       "move_half": -0.1992
+      },
+      "within_gap": [],
+      "control_agree_rel_band_V0": 0.74,
+      "control_agree_need_band_V0": 0.46,
+      "control_heirs_max_abs_usd_V0": 8425.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 891445.0,
+      "VM2_net_added_usd": 9923.0,
+      "VM2_retainer_breach_usd": 724348.0,
+      "V0_retainer_breach_usd": 508.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 799557.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 508.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       253641.0,
+       253786.0,
+       253641.0,
+       251765.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.96,
+       0.96,
+       0.96,
+       0.96
+      ]
+     },
+     "age_gap_couple": {
+      "objective_rel_diff_pct": {
+       "control": -0.0194,
+       "move_all": -0.2873,
+       "move_half": -0.1451
+      },
+      "within_gap": [],
+      "control_agree_rel_band_V0": 0.91,
+      "control_agree_need_band_V0": 0.7,
+      "control_heirs_max_abs_usd_V0": 4108.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 496287.0,
+      "VM2_net_added_usd": 0.0,
+      "VM2_retainer_breach_usd": 70117.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 430394.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       204421.0,
+       204421.0,
+       204421.0,
+       205733.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.72,
+       0.72,
+       0.72,
+       0.72
+      ]
+     }
+    },
+    "vm2_vm3_reading": "conditional on Owl's per-person split"
+   }
+  },
+  {
+   "n": 7,
+   "severity": "minor",
+   "title": "The spouse-order heirs band 1e-3 x max(heirs, need) is an analysis choice",
+   "verdict": "confirmed; fixed (both bands reported; the choice named)",
+   "change": [
+    "checks/e9_vcases.py and t2_summary spouse_order: agree_share_need_band and pass_need_band next to the relative band; ANALYSIS_CHOICES['spouse_order_heirs_band'] in T2_summary.json",
+    "checks/e9_split_probe.py: both bands per comparison"
+   ],
+   "evidence": {
+    "e9_relative_band_pass": [
+     36,
+     36
+    ],
+    "e9_need_band_pass": [
+     32,
+     36
+    ],
+    "e9_failing_need_band": [
+     "tests_couple optimized V0: 0.90",
+     "tests_couple optimized VM3: 0.92",
+     "tests_couple optimized VM2: 0.91",
+     "tests_couple optimized VM2r: 0.90"
+    ],
+    "note": "tests_couple optimized fails the need band (0.90-0.92; largest heirs gap $205 on a $718k median), which the audit expected (V0 0.90)"
+   }
+  },
+  {
+   "n": 8,
+   "severity": "minor",
+   "title": "Duplicate of issue 1: compute T4(a) before n_d, once per path-year or by the dollar split",
+   "verdict": "confirmed (duplicate of 1); fixed with issue 1: both forms computed, the once-per-path-year form is the trigger, the dollar split reported next to it (a_fires_by_usd)",
+   "change": [
+    "see issue 1"
+   ],
+   "evidence": {
+    "grid_T4": null
+   }
+  }
+ ],
+ "grid": "pending: T2_summary on the tier2-2 grid",
+ "hard_rules": {
+  "path_level_resolve": "none (the probe's Owl solves are plan-level, on the original plan's household conversions)",
+  "roth_last": "VM2r keeps Roth last (it only blocks moves); V6/V7 reported, not adopted",
+  "start_of_year_only": "VM2r's guard reads the plan's Roth draws (known at the start) and the start-of-year state",
+  "broad_and_git_untouched": true,
+  "single_person_cells": "shared code md5s unchanged"
+ }
+}

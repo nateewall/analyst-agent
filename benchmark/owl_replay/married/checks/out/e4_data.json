@@ -1,0 +1,7491 @@
+{
+ "check": "E4",
+ "date_pin": "2026-12-06",
+ "probe": false,
+ "plans_checked": 96,
+ "state_income_tax": {
+  "plans_with_a_state_row": 96,
+  "plans_with_owl_state_tax": 0,
+  "states_with_owl_state_tax": [],
+  "pass": "96/96",
+  "owl_loop_max_abs_year_diff_all": 0.0,
+  "plain_max_abs_year_diff_all": 0.0,
+  "plans_without_a_state_row_st_T_n_zero": "0/0"
+ },
+ "survivor_ss_vs_record_split": {
+  "rows": 48,
+  "worst_pct": -29.08,
+  "below_record_by_more_than_1pct": [
+   "IV-1_r0@S1",
+   "IV-1_r0@S2",
+   "IV-1_r0@S2-60",
+   "IV-1_r2@S1",
+   "IV-1_r2@S2",
+   "IV-1_r2@S2-60",
+   "IV-1_r3@S1",
+   "IV-1_r3@S2",
+   "IV-1_r3@S2-60",
+   "IV-1_r4@S1",
+   "IV-1_r4@S2",
+   "IV-1_r4@S2-60",
+   "IV-1_r7@S1",
+   "IV-1_r7@S2",
+   "IV-1_r7@S2-60"
+  ],
+  "note": "reported, not gated: Owl's survivor benefit under option B against max(1 - s, s) x the record's SS (checks/out/mapping_offsets.json)"
+ },
+ "pass_by_arm": {
+  "M1": "16/16",
+  "single": "16/16",
+  "S2": "16/16",
+  "S2-60": "16/16",
+  "S1": "16/16",
+  "xmax167": "16/16"
+ },
+ "medicare_at_owl_magi_max_abs_diff_all": 0.0,
+ "medicare_mean_path_max_abs_diff_all": 0.0,
+ "context_mean_path_v0_funds_need": "96/96 plans (E3's first bar, read here only)",
+ "pass": true,
+ "rows": [
+  {
+   "case": "IV-1_r0",
+   "arm": "M1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0",
+   "arm": "M1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1",
+   "arm": "M1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1",
+   "arm": "M1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2",
+   "arm": "M1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2",
+   "arm": "M1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3",
+   "arm": "M1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3",
+   "arm": "M1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4",
+   "arm": "M1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4",
+   "arm": "M1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5",
+   "arm": "M1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5",
+   "arm": "M1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6",
+   "arm": "M1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6",
+   "arm": "M1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7",
+   "arm": "M1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7",
+   "arm": "M1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@single",
+   "arm": "single",
+   "plan": "optimized",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     3892.7,
+     4001.69,
+     4113.74
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@single",
+   "arm": "single",
+   "plan": "base",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@single",
+   "arm": "single",
+   "plan": "optimized",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     4113.74
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@single",
+   "arm": "single",
+   "plan": "base",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@single",
+   "arm": "single",
+   "plan": "optimized",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     4001.69,
+     4113.74
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@single",
+   "arm": "single",
+   "plan": "base",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@single",
+   "arm": "single",
+   "plan": "optimized",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     3892.7,
+     4001.69,
+     4113.74
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@single",
+   "arm": "single",
+   "plan": "base",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@single",
+   "arm": "single",
+   "plan": "optimized",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     3892.7,
+     4001.69,
+     4113.74
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@single",
+   "arm": "single",
+   "plan": "base",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@single",
+   "arm": "single",
+   "plan": "optimized",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     4001.69,
+     4113.74
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@single",
+   "arm": "single",
+   "plan": "base",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@single",
+   "arm": "single",
+   "plan": "optimized",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     4113.74
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@single",
+   "arm": "single",
+   "plan": "base",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@single",
+   "arm": "single",
+   "plan": "optimized",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     3892.7,
+     4001.69,
+     4113.74
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@single",
+   "arm": "single",
+   "plan": "base",
+   "checks": {
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "single_params_have_no_married_fields": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@S2",
+   "arm": "S2",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      40479.36,
+      40479.36,
+      40479.36
+     ],
+     "own": [
+      17455.68,
+      17455.68,
+      17455.68
+     ],
+     "survivor_benefit": [
+      40479.36,
+      40479.36,
+      40479.36
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0146,
+     "s_owl": 0.3012,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 40479.36,
+     "record_max_share_ss_today": 57078.43,
+     "owl_minus_record_today": -16599.07,
+     "owl_minus_record_pct": -29.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@S2",
+   "arm": "S2",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      40479.36,
+      40479.36,
+      40479.36
+     ],
+     "own": [
+      17455.68,
+      17455.68,
+      17455.68
+     ],
+     "survivor_benefit": [
+      40479.36,
+      40479.36,
+      40479.36
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0146,
+     "s_owl": 0.3012,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 40479.36,
+     "record_max_share_ss_today": 57078.43,
+     "owl_minus_record_today": -16599.07,
+     "owl_minus_record_pct": -29.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@S2",
+   "arm": "S2",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      26
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      47110.08,
+      47110.08,
+      47110.08
+     ],
+     "own": [
+      41425.92,
+      41425.92,
+      41425.92
+     ],
+     "survivor_benefit": [
+      47110.08,
+      47110.08,
+      47110.08
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4679,
+     "s_owl": 0.4679,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 47110.08,
+     "record_max_share_ss_today": 47105.14,
+     "owl_minus_record_today": 4.94,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@S2",
+   "arm": "S2",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      26
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      47110.08,
+      47110.08,
+      47110.08
+     ],
+     "own": [
+      41425.92,
+      41425.92,
+      41425.92
+     ],
+     "survivor_benefit": [
+      47110.08,
+      47110.08,
+      47110.08
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4679,
+     "s_owl": 0.4679,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 47110.08,
+     "record_max_share_ss_today": 47105.14,
+     "owl_minus_record_today": 4.94,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@S2",
+   "arm": "S2",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      25
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      46619.04,
+      46619.04,
+      46619.04
+     ],
+     "own": [
+      18808.32,
+      18808.32,
+      18808.32
+     ],
+     "survivor_benefit": [
+      46619.04,
+      46619.04,
+      46619.04
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2454,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 46619.04,
+     "record_max_share_ss_today": 49367.19,
+     "owl_minus_record_today": -2748.15,
+     "owl_minus_record_pct": -5.57,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@S2",
+   "arm": "S2",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      25
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      46619.04,
+      46619.04,
+      46619.04
+     ],
+     "own": [
+      18808.32,
+      18808.32,
+      18808.32
+     ],
+     "survivor_benefit": [
+      46619.04,
+      46619.04,
+      46619.04
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2454,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 46619.04,
+     "record_max_share_ss_today": 49367.19,
+     "owl_minus_record_today": -2748.15,
+     "owl_minus_record_pct": -5.57,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@S2",
+   "arm": "S2",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      70605.6,
+      70605.6,
+      70605.6
+     ],
+     "own": [
+      28480.32,
+      28480.32,
+      28480.32
+     ],
+     "survivor_benefit": [
+      70605.6,
+      70605.6,
+      70605.6
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0751,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 70605.6,
+     "record_max_share_ss_today": 91638.59,
+     "owl_minus_record_today": -21032.99,
+     "owl_minus_record_pct": -22.95,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@S2",
+   "arm": "S2",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      70605.6,
+      70605.6,
+      70605.6
+     ],
+     "own": [
+      28480.32,
+      28480.32,
+      28480.32
+     ],
+     "survivor_benefit": [
+      70605.6,
+      70605.6,
+      70605.6
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0751,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 70605.6,
+     "record_max_share_ss_today": 91638.59,
+     "owl_minus_record_today": -21032.99,
+     "owl_minus_record_pct": -22.95,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@S2",
+   "arm": "S2",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      62689.44,
+      62689.44,
+      62689.44
+     ],
+     "own": [
+      25281.12,
+      25281.12,
+      25281.12
+     ],
+     "survivor_benefit": [
+      62689.44,
+      62689.44,
+      62689.44
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0466,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 62689.44,
+     "record_max_share_ss_today": 83860.18,
+     "owl_minus_record_today": -21170.74,
+     "owl_minus_record_pct": -25.25,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@S2",
+   "arm": "S2",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      62689.44,
+      62689.44,
+      62689.44
+     ],
+     "own": [
+      25281.12,
+      25281.12,
+      25281.12
+     ],
+     "survivor_benefit": [
+      62689.44,
+      62689.44,
+      62689.44
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0466,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 62689.44,
+     "record_max_share_ss_today": 83860.18,
+     "owl_minus_record_today": -21170.74,
+     "owl_minus_record_pct": -25.25,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@S2",
+   "arm": "S2",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      25
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      50071.2,
+      50071.2,
+      50071.2
+     ],
+     "own": [
+      39789.12,
+      39789.12,
+      39789.12
+     ],
+     "survivor_benefit": [
+      50071.2,
+      50071.2,
+      50071.2
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4428,
+     "s_owl": 0.4428,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 50071.2,
+     "record_max_share_ss_today": 50067.51,
+     "owl_minus_record_today": 3.69,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@S2",
+   "arm": "S2",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      25
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      50071.2,
+      50071.2,
+      50071.2
+     ],
+     "own": [
+      39789.12,
+      39789.12,
+      39789.12
+     ],
+     "survivor_benefit": [
+      50071.2,
+      50071.2,
+      50071.2
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4428,
+     "s_owl": 0.4428,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 50071.2,
+     "record_max_share_ss_today": 50067.51,
+     "owl_minus_record_today": 3.69,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@S2",
+   "arm": "S2",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      26
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      42125.28,
+      42125.28,
+      42125.28
+     ],
+     "own": [
+      41634.24,
+      41634.24,
+      41634.24
+     ],
+     "survivor_benefit": [
+      42125.28,
+      42125.28,
+      42125.28
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.497,
+     "s_owl": 0.497,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 42125.28,
+     "record_max_share_ss_today": 42129.32,
+     "owl_minus_record_today": -4.04,
+     "owl_minus_record_pct": -0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@S2",
+   "arm": "S2",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      26
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      42125.28,
+      42125.28,
+      42125.28
+     ],
+     "own": [
+      41634.24,
+      41634.24,
+      41634.24
+     ],
+     "survivor_benefit": [
+      42125.28,
+      42125.28,
+      42125.28
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.497,
+     "s_owl": 0.497,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 42125.28,
+     "record_max_share_ss_today": 42129.32,
+     "owl_minus_record_today": -4.04,
+     "owl_minus_record_pct": -0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@S2",
+   "arm": "S2",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      70799.04,
+      70799.04,
+      70799.04
+     ],
+     "own": [
+      28554.72,
+      28554.72,
+      28554.72
+     ],
+     "survivor_benefit": [
+      70799.04,
+      70799.04,
+      70799.04
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2797,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 70799.04,
+     "record_max_share_ss_today": 71570.34,
+     "owl_minus_record_today": -771.3,
+     "owl_minus_record_pct": -1.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@S2",
+   "arm": "S2",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      70799.04,
+      70799.04,
+      70799.04
+     ],
+     "own": [
+      28554.72,
+      28554.72,
+      28554.72
+     ],
+     "survivor_benefit": [
+      70799.04,
+      70799.04,
+      70799.04
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2797,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 70799.04,
+     "record_max_share_ss_today": 71570.34,
+     "owl_minus_record_today": -771.3,
+     "owl_minus_record_pct": -1.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@S2-60",
+   "arm": "S2-60",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      40479.36,
+      40479.36,
+      40479.36
+     ],
+     "own": [
+      17455.68,
+      17455.68,
+      17455.68
+     ],
+     "survivor_benefit": [
+      40479.36,
+      40479.36,
+      40479.36
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0146,
+     "s_owl": 0.3012,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 40479.36,
+     "record_max_share_ss_today": 57078.43,
+     "owl_minus_record_today": -16599.07,
+     "owl_minus_record_pct": -29.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@S2-60",
+   "arm": "S2-60",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      40479.36,
+      40479.36,
+      40479.36
+     ],
+     "own": [
+      17455.68,
+      17455.68,
+      17455.68
+     ],
+     "survivor_benefit": [
+      40479.36,
+      40479.36,
+      40479.36
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0146,
+     "s_owl": 0.3012,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 40479.36,
+     "record_max_share_ss_today": 57078.43,
+     "owl_minus_record_today": -16599.07,
+     "owl_minus_record_pct": -29.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@S2-60",
+   "arm": "S2-60",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      26
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      47110.08,
+      47110.08,
+      47110.08
+     ],
+     "own": [
+      41425.92,
+      41425.92,
+      41425.92
+     ],
+     "survivor_benefit": [
+      47110.08,
+      47110.08,
+      47110.08
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4679,
+     "s_owl": 0.4679,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 47110.08,
+     "record_max_share_ss_today": 47105.14,
+     "owl_minus_record_today": 4.94,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@S2-60",
+   "arm": "S2-60",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      26
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      47110.08,
+      47110.08,
+      47110.08
+     ],
+     "own": [
+      41425.92,
+      41425.92,
+      41425.92
+     ],
+     "survivor_benefit": [
+      47110.08,
+      47110.08,
+      47110.08
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4679,
+     "s_owl": 0.4679,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 47110.08,
+     "record_max_share_ss_today": 47105.14,
+     "owl_minus_record_today": 4.94,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@S2-60",
+   "arm": "S2-60",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      25
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      46619.04,
+      46619.04,
+      46619.04
+     ],
+     "own": [
+      18808.32,
+      18808.32,
+      18808.32
+     ],
+     "survivor_benefit": [
+      46619.04,
+      46619.04,
+      46619.04
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2454,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 46619.04,
+     "record_max_share_ss_today": 49367.19,
+     "owl_minus_record_today": -2748.15,
+     "owl_minus_record_pct": -5.57,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@S2-60",
+   "arm": "S2-60",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      25
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      46619.04,
+      46619.04,
+      46619.04
+     ],
+     "own": [
+      18808.32,
+      18808.32,
+      18808.32
+     ],
+     "survivor_benefit": [
+      46619.04,
+      46619.04,
+      46619.04
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2454,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 46619.04,
+     "record_max_share_ss_today": 49367.19,
+     "owl_minus_record_today": -2748.15,
+     "owl_minus_record_pct": -5.57,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@S2-60",
+   "arm": "S2-60",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      70605.6,
+      70605.6,
+      70605.6
+     ],
+     "own": [
+      28480.32,
+      28480.32,
+      28480.32
+     ],
+     "survivor_benefit": [
+      70605.6,
+      70605.6,
+      70605.6
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0751,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 70605.6,
+     "record_max_share_ss_today": 91638.59,
+     "owl_minus_record_today": -21032.99,
+     "owl_minus_record_pct": -22.95,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@S2-60",
+   "arm": "S2-60",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      70605.6,
+      70605.6,
+      70605.6
+     ],
+     "own": [
+      28480.32,
+      28480.32,
+      28480.32
+     ],
+     "survivor_benefit": [
+      70605.6,
+      70605.6,
+      70605.6
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0751,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 70605.6,
+     "record_max_share_ss_today": 91638.59,
+     "owl_minus_record_today": -21032.99,
+     "owl_minus_record_pct": -22.95,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@S2-60",
+   "arm": "S2-60",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      62689.44,
+      62689.44,
+      62689.44
+     ],
+     "own": [
+      25281.12,
+      25281.12,
+      25281.12
+     ],
+     "survivor_benefit": [
+      62689.44,
+      62689.44,
+      62689.44
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0466,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 62689.44,
+     "record_max_share_ss_today": 83860.18,
+     "owl_minus_record_today": -21170.74,
+     "owl_minus_record_pct": -25.25,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@S2-60",
+   "arm": "S2-60",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      62689.44,
+      62689.44,
+      62689.44
+     ],
+     "own": [
+      25281.12,
+      25281.12,
+      25281.12
+     ],
+     "survivor_benefit": [
+      62689.44,
+      62689.44,
+      62689.44
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0466,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 62689.44,
+     "record_max_share_ss_today": 83860.18,
+     "owl_minus_record_today": -21170.74,
+     "owl_minus_record_pct": -25.25,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@S2-60",
+   "arm": "S2-60",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      25
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      50071.2,
+      50071.2,
+      50071.2
+     ],
+     "own": [
+      39789.12,
+      39789.12,
+      39789.12
+     ],
+     "survivor_benefit": [
+      50071.2,
+      50071.2,
+      50071.2
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4428,
+     "s_owl": 0.4428,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 50071.2,
+     "record_max_share_ss_today": 50067.51,
+     "owl_minus_record_today": 3.69,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@S2-60",
+   "arm": "S2-60",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      25
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      50071.2,
+      50071.2,
+      50071.2
+     ],
+     "own": [
+      39789.12,
+      39789.12,
+      39789.12
+     ],
+     "survivor_benefit": [
+      50071.2,
+      50071.2,
+      50071.2
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4428,
+     "s_owl": 0.4428,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 50071.2,
+     "record_max_share_ss_today": 50067.51,
+     "owl_minus_record_today": 3.69,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@S2-60",
+   "arm": "S2-60",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      26
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      42125.28,
+      42125.28,
+      42125.28
+     ],
+     "own": [
+      41634.24,
+      41634.24,
+      41634.24
+     ],
+     "survivor_benefit": [
+      42125.28,
+      42125.28,
+      42125.28
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.497,
+     "s_owl": 0.497,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 42125.28,
+     "record_max_share_ss_today": 42129.32,
+     "owl_minus_record_today": -4.04,
+     "owl_minus_record_pct": -0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@S2-60",
+   "arm": "S2-60",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      26
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      42125.28,
+      42125.28,
+      42125.28
+     ],
+     "own": [
+      41634.24,
+      41634.24,
+      41634.24
+     ],
+     "survivor_benefit": [
+      42125.28,
+      42125.28,
+      42125.28
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.497,
+     "s_owl": 0.497,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 42125.28,
+     "record_max_share_ss_today": 42129.32,
+     "owl_minus_record_today": -4.04,
+     "owl_minus_record_pct": -0.01,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@S2-60",
+   "arm": "S2-60",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      70799.04,
+      70799.04,
+      70799.04
+     ],
+     "own": [
+      28554.72,
+      28554.72,
+      28554.72
+     ],
+     "survivor_benefit": [
+      70799.04,
+      70799.04,
+      70799.04
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2797,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 70799.04,
+     "record_max_share_ss_today": 71570.34,
+     "owl_minus_record_today": -771.3,
+     "owl_minus_record_pct": -1.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@S2-60",
+   "arm": "S2-60",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": [
+      24
+     ]
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 0.6,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "survivor_ss_minus_max_own_survivor_max_abs": 0.0,
+    "survivor_ss_first_years": {
+     "owl": [
+      70799.04,
+      70799.04,
+      70799.04
+     ],
+     "own": [
+      28554.72,
+      28554.72,
+      28554.72
+     ],
+     "survivor_benefit": [
+      70799.04,
+      70799.04,
+      70799.04
+     ]
+    },
+    "survivor_ss_ok": true,
+    "survivor_steps_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2797,
+     "s_owl": 0.2874,
+     "survivor": "p2",
+     "owl_survivor_ss_at_n_d_today": 70799.04,
+     "record_max_share_ss_today": 71570.34,
+     "owl_minus_record_today": -771.3,
+     "owl_minus_record_pct": -1.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@S1",
+   "arm": "S1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0146,
+     "s_owl": 0.3012,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 40479.36,
+     "record_max_share_ss_today": 57078.43,
+     "owl_minus_record_today": -16599.07,
+     "owl_minus_record_pct": -29.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@S1",
+   "arm": "S1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0146,
+     "s_owl": 0.3012,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 40479.36,
+     "record_max_share_ss_today": 57078.43,
+     "owl_minus_record_today": -16599.07,
+     "owl_minus_record_pct": -29.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@S1",
+   "arm": "S1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 29
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4679,
+     "s_owl": 0.4679,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 47110.08,
+     "record_max_share_ss_today": 47105.14,
+     "owl_minus_record_today": 4.94,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 7,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@S1",
+   "arm": "S1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 29
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4679,
+     "s_owl": 0.4679,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 47110.08,
+     "record_max_share_ss_today": 47105.14,
+     "owl_minus_record_today": 4.94,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 7,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@S1",
+   "arm": "S1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2454,
+     "s_owl": 0.2874,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 46619.04,
+     "record_max_share_ss_today": 49367.19,
+     "owl_minus_record_today": -2748.15,
+     "owl_minus_record_pct": -5.57,
+     "survivor_years": 9,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@S1",
+   "arm": "S1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 26
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2454,
+     "s_owl": 0.2874,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 46619.04,
+     "record_max_share_ss_today": 49367.19,
+     "owl_minus_record_today": -2748.15,
+     "owl_minus_record_pct": -5.57,
+     "survivor_years": 9,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@S1",
+   "arm": "S1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0751,
+     "s_owl": 0.2874,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 70605.6,
+     "record_max_share_ss_today": 91638.59,
+     "owl_minus_record_today": -21032.99,
+     "owl_minus_record_pct": -22.95,
+     "survivor_years": 9,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@S1",
+   "arm": "S1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 25
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0751,
+     "s_owl": 0.2874,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 70605.6,
+     "record_max_share_ss_today": 91638.59,
+     "owl_minus_record_today": -21032.99,
+     "owl_minus_record_pct": -22.95,
+     "survivor_years": 9,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@S1",
+   "arm": "S1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 28
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0466,
+     "s_owl": 0.2874,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 62689.44,
+     "record_max_share_ss_today": 83860.18,
+     "owl_minus_record_today": -21170.74,
+     "owl_minus_record_pct": -25.25,
+     "survivor_years": 6,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@S1",
+   "arm": "S1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 28
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.0466,
+     "s_owl": 0.2874,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 62689.44,
+     "record_max_share_ss_today": 83860.18,
+     "owl_minus_record_today": -21170.74,
+     "owl_minus_record_pct": -25.25,
+     "survivor_years": 6,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@S1",
+   "arm": "S1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 28
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4428,
+     "s_owl": 0.4428,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 50071.2,
+     "record_max_share_ss_today": 50067.51,
+     "owl_minus_record_today": 3.69,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 7,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@S1",
+   "arm": "S1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 28
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.4428,
+     "s_owl": 0.4428,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 50071.2,
+     "record_max_share_ss_today": 50067.51,
+     "owl_minus_record_today": 3.69,
+     "owl_minus_record_pct": 0.01,
+     "survivor_years": 7,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@S1",
+   "arm": "S1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 28
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.497,
+     "s_owl": 0.497,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 42125.28,
+     "record_max_share_ss_today": 42129.32,
+     "owl_minus_record_today": -4.04,
+     "owl_minus_record_pct": -0.01,
+     "survivor_years": 8,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@S1",
+   "arm": "S1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 28
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.497,
+     "s_owl": 0.497,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 42125.28,
+     "record_max_share_ss_today": 42129.32,
+     "owl_minus_record_today": -4.04,
+     "owl_minus_record_pct": -0.01,
+     "survivor_years": 8,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@S1",
+   "arm": "S1",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2797,
+     "s_owl": 0.2874,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 70799.04,
+     "record_max_share_ss_today": 71570.34,
+     "owl_minus_record_today": -771.3,
+     "owl_minus_record_pct": -1.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@S1",
+   "arm": "S1",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": 24
+    },
+    "state_tax_at_owl_flows_ok": true,
+    "filing_single_from_n_d_ok": true,
+    "irmaa_single_from_n_d_plus_2_ok": true,
+    "xi_chi_from_n_d_ok": true,
+    "xi_after_n_d": 1.0,
+    "deceased_ss_zero_from_n_d_ok": true,
+    "medicare_months_deceased_zero_from_n_d_ok": true,
+    "s1_p1_ss_unchanged_from_m1_max_abs": 0.0,
+    "s1_p1_ss_unchanged_ok": true,
+    "s1_p2_ss_zero_from_n_d_ok": true,
+    "s1_survivor_formula_max_abs": 0.0,
+    "s1_survivor_formula_ok": true,
+    "s1_no_step_up": true,
+    "survivor_ss_vs_record_split": {
+     "s_record": 0.2797,
+     "s_owl": 0.2874,
+     "survivor": "p1",
+     "owl_survivor_ss_at_n_d_today": 70799.04,
+     "record_max_share_ss_today": 71570.34,
+     "owl_minus_record_today": -771.3,
+     "owl_minus_record_pct": -1.08,
+     "survivor_years": 10,
+     "note": "reported, not gated (option B, owner decision)"
+    }
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@xmax167",
+   "arm": "xmax167",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r0@xmax167",
+   "arm": "xmax167",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TX",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@xmax167",
+   "arm": "xmax167",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r1@xmax167",
+   "arm": "xmax167",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@xmax167",
+   "arm": "xmax167",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r2@xmax167",
+   "arm": "xmax167",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@xmax167",
+   "arm": "xmax167",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r3@xmax167",
+   "arm": "xmax167",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "TN",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@xmax167",
+   "arm": "xmax167",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r4@xmax167",
+   "arm": "xmax167",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     2645.1,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "NV",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@xmax167",
+   "arm": "xmax167",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r5@xmax167",
+   "arm": "xmax167",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2719.17,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "WA",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@xmax167",
+   "arm": "xmax167",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r6@xmax167",
+   "arm": "xmax167",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     2795.3
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@xmax167",
+   "arm": "xmax167",
+   "plan": "optimized",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  },
+  {
+   "case": "IV-1_r7@xmax167",
+   "arm": "xmax167",
+   "plan": "base",
+   "checks": {
+    "holder": {
+     "first": 0,
+     "switch_years": []
+    },
+    "holder_ok": true,
+    "zeta_eq": true,
+    "med_frac_eq": true,
+    "x_plan_eq": true,
+    "w_plan_eq": true,
+    "b0_eq": true,
+    "b_plan_eq": true,
+    "d_plan_eq": true,
+    "rmd_on_eq": true,
+    "rho_eq": true,
+    "alpha_eq": true,
+    "n595_holder0": 0,
+    "meta_eq": true,
+    "xi_eq": true,
+    "med_status_eq": true,
+    "medicare_at_owl_magi_max_abs_diff": 0.0,
+    "medicare_owl_first6": [
+     0.0,
+     0.0,
+     0.0,
+     5290.21,
+     5438.33,
+     5590.61
+    ],
+    "medicare_a_ok": true,
+    "medicare_mean_path_max_abs_diff": 0.0,
+    "medicare_mean_path_years_over_1": [],
+    "medicare_b_ok": true,
+    "mean_path_v0_funds_need": true,
+    "state": {
+     "record_state": "FL",
+     "taxes_ss_years": 0,
+     "conversions_excluded_years": 0,
+     "owl_state_tax_total_nominal": 0.0,
+     "owl_state_tax_first6": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "owl_years_with_state_tax": 0,
+     "plain_max_abs_year_diff": 0.0,
+     "plain_years_over_1": {},
+     "owl_loop_max_abs_year_diff": 0.0,
+     "owl_loop_years_over_1": {},
+     "n_d": null
+    },
+    "state_tax_at_owl_flows_ok": true
+   },
+   "pass": true,
+   "failed": []
+  }
+ ]
+}

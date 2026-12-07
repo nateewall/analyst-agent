@@ -1,0 +1,390 @@
+{
+ "perturbation": [
+  {
+   "cell": [
+    "demo",
+    "optimized",
+    "base",
+    "mc100"
+   ],
+   "n0": 0,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 3236
+  },
+  {
+   "cell": [
+    "demo",
+    "optimized",
+    "base",
+    "mc100"
+   ],
+   "n0": 1,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 3078
+  },
+  {
+   "cell": [
+    "demo",
+    "optimized",
+    "base",
+    "mc100"
+   ],
+   "n0": 17,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 1398
+  },
+  {
+   "cell": [
+    "demo",
+    "optimized",
+    "base",
+    "mc100"
+   ],
+   "n0": 34,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 9
+  },
+  {
+   "cell": [
+    "torpedo_single",
+    "base",
+    "stress_inflation",
+    "mc100"
+   ],
+   "n0": 0,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 2071
+  },
+  {
+   "cell": [
+    "torpedo_single",
+    "base",
+    "stress_inflation",
+    "mc100"
+   ],
+   "n0": 1,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 1914
+  },
+  {
+   "cell": [
+    "torpedo_single",
+    "base",
+    "stress_inflation",
+    "mc100"
+   ],
+   "n0": 11,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 890
+  },
+  {
+   "cell": [
+    "torpedo_single",
+    "base",
+    "stress_inflation",
+    "mc100"
+   ],
+   "n0": 22,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 2,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 21
+  },
+  {
+   "cell": [
+    "BU-5_r0",
+    "optimized",
+    "stress_healthcare",
+    "mc100"
+   ],
+   "n0": 0,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 2808
+  },
+  {
+   "cell": [
+    "BU-5_r0",
+    "optimized",
+    "stress_healthcare",
+    "mc100"
+   ],
+   "n0": 1,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 2653
+  },
+  {
+   "cell": [
+    "BU-5_r0",
+    "optimized",
+    "stress_healthcare",
+    "mc100"
+   ],
+   "n0": 14,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 1336
+  },
+  {
+   "cell": [
+    "BU-5_r0",
+    "optimized",
+    "stress_healthcare",
+    "mc100"
+   ],
+   "n0": 28,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 10
+  },
+  {
+   "cell": [
+    "IV-4_r6",
+    "optimized",
+    "lower_returns",
+    "mc100"
+   ],
+   "n0": 0,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 3553
+  },
+  {
+   "cell": [
+    "IV-4_r6",
+    "optimized",
+    "lower_returns",
+    "mc100"
+   ],
+   "n0": 1,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 3433
+  },
+  {
+   "cell": [
+    "IV-4_r6",
+    "optimized",
+    "lower_returns",
+    "mc100"
+   ],
+   "n0": 18,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 1677
+  },
+  {
+   "cell": [
+    "IV-4_r6",
+    "optimized",
+    "lower_returns",
+    "mc100"
+   ],
+   "n0": 35,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 4
+  },
+  {
+   "cell": [
+    "widow72_FL",
+    "optimized",
+    "social_security_cut",
+    "mc100"
+   ],
+   "n0": 0,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 2284
+  },
+  {
+   "cell": [
+    "widow72_FL",
+    "optimized",
+    "social_security_cut",
+    "mc100"
+   ],
+   "n0": 1,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 2181
+  },
+  {
+   "cell": [
+    "widow72_FL",
+    "optimized",
+    "social_security_cut",
+    "mc100"
+   ],
+   "n0": 12,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 1002
+  },
+  {
+   "cell": [
+    "widow72_FL",
+    "optimized",
+    "social_security_cut",
+    "mc100"
+   ],
+   "n0": 23,
+   "moved_at_or_before_n0": {
+    "L": 0,
+    "slots": 0,
+    "x": 0,
+    "w_base": 0,
+    "rooms": 0,
+    "w_before_n0": 0,
+    "b_upto_n0": 0
+   },
+   "w_moved_from_n0_on": 15
+  }
+ ],
+ "L_ge_r1_vs_V0": {
+  "ge": 13267,
+  "ge_diff": 0,
+  "ge_diff_examples": []
+ },
+ "ok": false
+}

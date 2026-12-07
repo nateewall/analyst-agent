@@ -1,0 +1,13 @@
+case,plan,convergence,loop_gap_worst_usd,loop_gap_worst_kind,loop_gap_worst_year,loop_flag
+age_gap_couple,base,,,,,True
+age_gap_couple,optimized,,,,,True
+big_ira_couple,base,,,,,True
+big_ira_couple,optimized,,,,,True
+couple50,base,,,,,True
+couple50,optimized,,,,,True
+couple_doc,base,,,,,True
+couple_doc,optimized,,,,,True
+modest_couple,base,,,,,True
+modest_couple,optimized,,,,,True
+tests_couple,base,,,,,True
+tests_couple,optimized,,,,,True

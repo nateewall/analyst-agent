@@ -1,0 +1,578 @@
+{
+ "demo_hsa_early": {
+  "optimized": {
+   "owl": {
+    "probability_of_success": 0.66,
+    "sustainable_spending": 46952.406,
+    "median_net_to_heirs": 213864.2922266737,
+    "healthcare_risk": 0.07999999999999996
+   },
+   "V0": {
+    "success": 0.62,
+    "success_minus_owl_pts": -4.0,
+    "p10_err_pct": -1.685,
+    "median_heirs_err_pct": -8.08,
+    "agreement": {
+     "both": 62,
+     "rule_only": 0,
+     "owl_only": 4,
+     "neither": 34
+    },
+    "owl_only_rule_margin_pct": [
+     -0.919,
+     -0.572,
+     -0.495,
+     -0.355
+    ],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 302,
+      "paths": 32,
+      "usd_real": 2821085.3
+     },
+     "hsa_cap_topup": {
+      "path_years": 413,
+      "paths": 69,
+      "usd_real": 4997270.09
+     },
+     "topup_hsa": {
+      "path_years": 467,
+      "paths": 68,
+      "usd_real": 1907524.57
+     },
+     "topup_roth": {
+      "path_years": 746,
+      "paths": 69,
+      "usd_real": 13498696.69
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   },
+   "V2": {
+    "success": 0.62,
+    "success_minus_owl_pts": -4.0,
+    "p10_err_pct": -1.685,
+    "median_heirs_err_pct": -8.08,
+    "agreement": {
+     "both": 62,
+     "rule_only": 0,
+     "owl_only": 4,
+     "neither": 34
+    },
+    "owl_only_rule_margin_pct": [
+     -0.919,
+     -0.572,
+     -0.495,
+     -0.355
+    ],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 341,
+      "paths": 43,
+      "usd_real": 2941755.28
+     },
+     "hsa_cap_topup": {
+      "path_years": 110,
+      "paths": 34,
+      "usd_real": 1048961.22
+     },
+     "topup_hsa": {
+      "path_years": 149,
+      "paths": 34,
+      "usd_real": 574064.11
+     },
+     "topup_roth": {
+      "path_years": 733,
+      "paths": 69,
+      "usd_real": 13305659.14
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 11846.52
+   },
+   "V3": {
+    "success": 0.62,
+    "success_minus_owl_pts": -4.0,
+    "p10_err_pct": -1.685,
+    "median_heirs_err_pct": -8.08,
+    "agreement": {
+     "both": 62,
+     "rule_only": 0,
+     "owl_only": 4,
+     "neither": 34
+    },
+    "owl_only_rule_margin_pct": [
+     -0.919,
+     -0.572,
+     -0.495,
+     -0.355
+    ],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "hsa_cap_topup": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "topup_hsa": {
+      "path_years": 192,
+      "paths": 69,
+      "usd_real": 2450931.44
+     },
+     "topup_roth": {
+      "path_years": 642,
+      "paths": 69,
+      "usd_real": 13654445.66
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   }
+  },
+  "base": {
+   "owl": {
+    "probability_of_success": 0.63,
+    "sustainable_spending": 46184.429000000004,
+    "median_net_to_heirs": 178389.04449426438,
+    "healthcare_risk": 0.07999999999999996
+   },
+   "V0": {
+    "success": 0.61,
+    "success_minus_owl_pts": -2.0,
+    "p10_err_pct": -0.676,
+    "median_heirs_err_pct": -4.31,
+    "agreement": {
+     "both": 61,
+     "rule_only": 0,
+     "owl_only": 2,
+     "neither": 37
+    },
+    "owl_only_rule_margin_pct": [
+     -0.879,
+     -0.619
+    ],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 533,
+      "paths": 53,
+      "usd_real": 5774076.75
+     },
+     "hsa_cap_topup": {
+      "path_years": 297,
+      "paths": 56,
+      "usd_real": 3375110.64
+     },
+     "topup_hsa": {
+      "path_years": 321,
+      "paths": 52,
+      "usd_real": 1182696.95
+     },
+     "topup_roth": {
+      "path_years": 381,
+      "paths": 58,
+      "usd_real": 5819782.2
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   },
+   "V2": {
+    "success": 0.61,
+    "success_minus_owl_pts": -2.0,
+    "p10_err_pct": -0.676,
+    "median_heirs_err_pct": -4.31,
+    "agreement": {
+     "both": 61,
+     "rule_only": 0,
+     "owl_only": 2,
+     "neither": 37
+    },
+    "owl_only_rule_margin_pct": [
+     -0.879,
+     -0.619
+    ],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 538,
+      "paths": 54,
+      "usd_real": 5776569.28
+     },
+     "hsa_cap_topup": {
+      "path_years": 149,
+      "paths": 37,
+      "usd_real": 1496620.87
+     },
+     "topup_hsa": {
+      "path_years": 184,
+      "paths": 38,
+      "usd_real": 636970.9
+     },
+     "topup_roth": {
+      "path_years": 346,
+      "paths": 58,
+      "usd_real": 5744237.19
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 16048.56
+   },
+   "V3": {
+    "success": 0.61,
+    "success_minus_owl_pts": -2.0,
+    "p10_err_pct": -0.676,
+    "median_heirs_err_pct": -4.31,
+    "agreement": {
+     "both": 61,
+     "rule_only": 0,
+     "owl_only": 2,
+     "neither": 37
+    },
+    "owl_only_rule_margin_pct": [
+     -0.879,
+     -0.619
+    ],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "hsa_cap_topup": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "topup_hsa": {
+      "path_years": 140,
+      "paths": 58,
+      "usd_real": 1718809.0
+     },
+     "topup_roth": {
+      "path_years": 305,
+      "paths": 58,
+      "usd_real": 5824098.49
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   }
+  }
+ },
+ "demo_hsa_medicare": {
+  "optimized": {
+   "owl": {
+    "probability_of_success": 0.99,
+    "sustainable_spending": 63003.933000000005,
+    "median_net_to_heirs": 646786.4534295371,
+    "healthcare_risk": 0.0
+   },
+   "V0": {
+    "success": 0.99,
+    "success_minus_owl_pts": 0.0,
+    "p10_err_pct": -2.42,
+    "median_heirs_err_pct": -2.1,
+    "agreement": {
+     "both": 99,
+     "rule_only": 0,
+     "owl_only": 0,
+     "neither": 1
+    },
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 913,
+      "paths": 80,
+      "usd_real": 7808443.71
+     },
+     "hsa_cap_topup": {
+      "path_years": 38,
+      "paths": 23,
+      "usd_real": 143301.0
+     },
+     "topup_hsa": {
+      "path_years": 64,
+      "paths": 25,
+      "usd_real": 131056.34
+     },
+     "topup_roth": {
+      "path_years": 288,
+      "paths": 51,
+      "usd_real": 5689102.87
+     },
+     "plan_edge_hsa": {
+      "path_years": 179,
+      "paths": 45,
+      "usd_real": 9231466.51
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   },
+   "V2": {
+    "success": 0.99,
+    "success_minus_owl_pts": 0.0,
+    "p10_err_pct": -2.42,
+    "median_heirs_err_pct": -2.1,
+    "agreement": {
+     "both": 99,
+     "rule_only": 0,
+     "owl_only": 0,
+     "neither": 1
+    },
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 913,
+      "paths": 80,
+      "usd_real": 7808443.71
+     },
+     "hsa_cap_topup": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "topup_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "topup_roth": {
+      "path_years": 292,
+      "paths": 51,
+      "usd_real": 5691003.15
+     },
+     "plan_edge_hsa": {
+      "path_years": 180,
+      "paths": 45,
+      "usd_real": 9231628.89
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   },
+   "V3": {
+    "success": 0.99,
+    "success_minus_owl_pts": 0.0,
+    "p10_err_pct": -2.42,
+    "median_heirs_err_pct": -2.12,
+    "agreement": {
+     "both": 99,
+     "rule_only": 0,
+     "owl_only": 0,
+     "neither": 1
+    },
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "hsa_cap_topup": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "topup_hsa": {
+      "path_years": 35,
+      "paths": 24,
+      "usd_real": 185980.06
+     },
+     "topup_roth": {
+      "path_years": 280,
+      "paths": 51,
+      "usd_real": 5690059.9
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   }
+  },
+  "base": {
+   "owl": {
+    "probability_of_success": 0.99,
+    "sustainable_spending": 62626.858,
+    "median_net_to_heirs": 589472.9644899358,
+    "healthcare_risk": 0.0
+   },
+   "V0": {
+    "success": 0.99,
+    "success_minus_owl_pts": 0.0,
+    "p10_err_pct": -0.942,
+    "median_heirs_err_pct": -1.0,
+    "agreement": {
+     "both": 99,
+     "rule_only": 0,
+     "owl_only": 0,
+     "neither": 1
+    },
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 908,
+      "paths": 75,
+      "usd_real": 8078603.5
+     },
+     "hsa_cap_topup": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "topup_hsa": {
+      "path_years": 2,
+      "paths": 1,
+      "usd_real": 4287.1
+     },
+     "topup_roth": {
+      "path_years": 2,
+      "paths": 1,
+      "usd_real": 40769.52
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   },
+   "V2": {
+    "success": 0.99,
+    "success_minus_owl_pts": 0.0,
+    "p10_err_pct": -0.942,
+    "median_heirs_err_pct": -1.0,
+    "agreement": {
+     "both": 99,
+     "rule_only": 0,
+     "owl_only": 0,
+     "neither": 1
+    },
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 908,
+      "paths": 75,
+      "usd_real": 8078603.5
+     },
+     "hsa_cap_topup": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "topup_hsa": {
+      "path_years": 1,
+      "paths": 1,
+      "usd_real": 3080.71
+     },
+     "topup_roth": {
+      "path_years": 3,
+      "paths": 1,
+      "usd_real": 40715.8
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   },
+   "V3": {
+    "success": 0.99,
+    "success_minus_owl_pts": 0.0,
+    "p10_err_pct": -0.942,
+    "median_heirs_err_pct": -1.05,
+    "agreement": {
+     "both": 99,
+     "rule_only": 0,
+     "owl_only": 0,
+     "neither": 1
+    },
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "ties": 0,
+    "hsa_events": {
+     "hsa_cap_shares": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "hsa_cap_topup": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     },
+     "topup_hsa": {
+      "path_years": 2,
+      "paths": 1,
+      "usd_real": 4287.1
+     },
+     "topup_roth": {
+      "path_years": 2,
+      "paths": 1,
+      "usd_real": 40769.52
+     },
+     "plan_edge_hsa": {
+      "path_years": 0,
+      "paths": 0,
+      "usd_real": 0.0
+     }
+    },
+    "stranded_hsa_on_failing_paths_median": 0.0
+   }
+  }
+ }
+}

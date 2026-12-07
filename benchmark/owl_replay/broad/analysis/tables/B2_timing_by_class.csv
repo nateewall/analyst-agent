@@ -1,0 +1,4 @@
+class,paths,fail_in_last_year_pct,fail_in_last_3_years_pct,years_before_end_median,years_before_end_p90,worst_year_spending_share_median,worst_year_spending_share_p10
+market,33076,3.3468375861651953,20.96081751118636,6.0,12.0,0.456018,0.363739
+rule,1318,90.36418816388468,100.0,0.0,0.0,0.802846,0.485762
+tie,449,84.4097995545657,100.0,0.0,1.0,0.81468,0.4630394

@@ -1,0 +1,728 @@
+{
+ "case": "demo_ns58",
+ "target": 58000.0,
+ "mc100": {
+  "R7": {
+   "optimized": {
+    "owl": {
+     "success": 0.31,
+     "p10": 45621.785,
+     "heirs_med": 0.0,
+     "heirs_p90": 755161.2592979834,
+     "shortfall": 0.12916189655172414
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 1.0,
+     "p10_err_pct": -1.1,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -8.52,
+     "shortfall_err_pts": 0.76
+    },
+    "band": {
+     "resolved": 3,
+     "success_err_pts": 1.0,
+     "p10_err_pct": -1.1,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -8.52,
+     "shortfall_err_pts": 0.76
+    },
+    "tails": {
+     "resolved": 22,
+     "success_err_pts": 1.0,
+     "p10_err_pct": -0.6,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -7.05,
+     "shortfall_err_pts": 0.76
+    },
+    "both": {
+     "resolved": 25,
+     "success_err_pts": 1.0,
+     "p10_err_pct": -0.6,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -7.05,
+     "shortfall_err_pts": 0.76
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 25
+   },
+   "base": {
+    "owl": {
+     "success": 0.31,
+     "p10": 44835.397,
+     "heirs_med": 0.0,
+     "heirs_p90": 686719.0921774826,
+     "shortfall": 0.13918568965517236
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.02,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -5.63,
+     "shortfall_err_pts": 0.24
+    },
+    "band": {
+     "resolved": 2,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.02,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -5.63,
+     "shortfall_err_pts": 0.24
+    },
+    "tails": {
+     "resolved": 22,
+     "success_err_pts": 0.0,
+     "p10_err_pct": 0.0,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -4.78,
+     "shortfall_err_pts": 0.24
+    },
+    "both": {
+     "resolved": 24,
+     "success_err_pts": 0.0,
+     "p10_err_pct": 0.0,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -4.78,
+     "shortfall_err_pts": 0.24
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 25
+   }
+  },
+  "R1": {
+   "optimized": {
+    "owl": {
+     "success": 0.31,
+     "p10": 45621.785,
+     "heirs_med": 0.0,
+     "heirs_p90": 755161.2592979834,
+     "shortfall": 0.12916189655172414
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 1.0,
+     "p10_err_pct": -1.1,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -18.1,
+     "shortfall_err_pts": 0.76
+    },
+    "band": {
+     "resolved": 3,
+     "success_err_pts": 1.0,
+     "p10_err_pct": -1.1,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -18.1,
+     "shortfall_err_pts": 0.76
+    },
+    "tails": {
+     "resolved": 22,
+     "success_err_pts": 1.0,
+     "p10_err_pct": -0.6,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -16.7,
+     "shortfall_err_pts": 0.76
+    },
+    "both": {
+     "resolved": 25,
+     "success_err_pts": 1.0,
+     "p10_err_pct": -0.6,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -16.7,
+     "shortfall_err_pts": 0.76
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 25
+   },
+   "base": {
+    "owl": {
+     "success": 0.31,
+     "p10": 44835.397,
+     "heirs_med": 0.0,
+     "heirs_p90": 686719.0921774826,
+     "shortfall": 0.13918568965517236
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.02,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -17.63,
+     "shortfall_err_pts": 0.24
+    },
+    "band": {
+     "resolved": 2,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.02,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -17.63,
+     "shortfall_err_pts": 0.24
+    },
+    "tails": {
+     "resolved": 22,
+     "success_err_pts": 0.0,
+     "p10_err_pct": 0.0,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -16.41,
+     "shortfall_err_pts": 0.24
+    },
+    "both": {
+     "resolved": 24,
+     "success_err_pts": 0.0,
+     "p10_err_pct": 0.0,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -16.41,
+     "shortfall_err_pts": 0.24
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 4.0,
+      "band_resolved": 1,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 25
+   }
+  },
+  "R0": {
+   "optimized": {
+    "owl": {
+     "success": 0.31,
+     "p10": 45621.785,
+     "heirs_med": 0.0,
+     "heirs_p90": 755161.2592979834,
+     "shortfall": 0.12916189655172414
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -3.92,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.71,
+     "shortfall_err_pts": 2.61
+    },
+    "band": {
+     "resolved": 3,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -3.92,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.71,
+     "shortfall_err_pts": 2.61
+    },
+    "tails": {
+     "resolved": 22,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -2.39,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -2.92,
+     "shortfall_err_pts": 2.61
+    },
+    "both": {
+     "resolved": 25,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -2.39,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -2.92,
+     "shortfall_err_pts": 2.61
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 25
+   },
+   "base": {
+    "owl": {
+     "success": 0.31,
+     "p10": 44835.397,
+     "heirs_med": 0.0,
+     "heirs_p90": 686719.0921774826,
+     "shortfall": 0.13918568965517236
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -2.73,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -2.16,
+     "shortfall_err_pts": 1.9
+    },
+    "band": {
+     "resolved": 2,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -2.73,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -2.16,
+     "shortfall_err_pts": 1.9
+    },
+    "tails": {
+     "resolved": 22,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.81,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -1.36,
+     "shortfall_err_pts": 1.9
+    },
+    "both": {
+     "resolved": 24,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.81,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -1.36,
+     "shortfall_err_pts": 1.9
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 25
+   }
+  }
+ },
+ "s2002x200": {
+  "R7": {
+   "optimized": {
+    "owl": {
+     "success": 0.485,
+     "p10": 45391.145000000004,
+     "heirs_med": 0.0,
+     "heirs_p90": 1110141.412304454,
+     "shortfall": 0.14016517241379314
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": -1.0,
+     "p10_err_pct": -0.72,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -8.67,
+     "shortfall_err_pts": 0.83
+    },
+    "band": {
+     "resolved": 11,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.72,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -8.67,
+     "shortfall_err_pts": 0.92
+    },
+    "tails": {
+     "resolved": 42,
+     "success_err_pts": -1.0,
+     "p10_err_pct": -0.51,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -7.72,
+     "shortfall_err_pts": 0.83
+    },
+    "both": {
+     "resolved": 53,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.51,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -7.72,
+     "shortfall_err_pts": 0.92
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": -2.0,
+      "band_resolved": 1,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": -2.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 50
+   },
+   "base": {
+    "owl": {
+     "success": 0.47,
+     "p10": 44878.149,
+     "heirs_med": 0.0,
+     "heirs_p90": 992098.1093459501,
+     "shortfall": 0.15248370689655172
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.33,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.62,
+     "shortfall_err_pts": 0.13
+    },
+    "band": {
+     "resolved": 9,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.33,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.62,
+     "shortfall_err_pts": 0.13
+    },
+    "tails": {
+     "resolved": 42,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.0,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.1,
+     "shortfall_err_pts": 0.13
+    },
+    "both": {
+     "resolved": 51,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.0,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.1,
+     "shortfall_err_pts": 0.13
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 50
+   }
+  },
+  "R1": {
+   "optimized": {
+    "owl": {
+     "success": 0.485,
+     "p10": 45391.145000000004,
+     "heirs_med": 0.0,
+     "heirs_p90": 1110141.412304454,
+     "shortfall": 0.14016517241379314
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": -1.0,
+     "p10_err_pct": -0.83,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -18.2,
+     "shortfall_err_pts": 0.92
+    },
+    "band": {
+     "resolved": 11,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.83,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -18.2,
+     "shortfall_err_pts": 0.92
+    },
+    "tails": {
+     "resolved": 42,
+     "success_err_pts": -1.0,
+     "p10_err_pct": -0.63,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -16.44,
+     "shortfall_err_pts": 0.92
+    },
+    "both": {
+     "resolved": 53,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.63,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -16.44,
+     "shortfall_err_pts": 0.92
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": -2.0,
+      "band_resolved": 1,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": -2.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 50
+   },
+   "base": {
+    "owl": {
+     "success": 0.47,
+     "p10": 44878.149,
+     "heirs_med": 0.0,
+     "heirs_p90": 992098.1093459501,
+     "shortfall": 0.15248370689655172
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.33,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -16.38,
+     "shortfall_err_pts": 0.18
+    },
+    "band": {
+     "resolved": 9,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.33,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -16.38,
+     "shortfall_err_pts": 0.18
+    },
+    "tails": {
+     "resolved": 42,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.11,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -15.44,
+     "shortfall_err_pts": 0.18
+    },
+    "both": {
+     "resolved": 51,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -0.11,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -15.44,
+     "shortfall_err_pts": 0.18
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 0,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 50
+   }
+  },
+  "R0": {
+   "optimized": {
+    "owl": {
+     "success": 0.485,
+     "p10": 45391.145000000004,
+     "heirs_med": 0.0,
+     "heirs_p90": 1110141.412304454,
+     "shortfall": 0.14016517241379314
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": -1.0,
+     "p10_err_pct": -3.9,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.87,
+     "shortfall_err_pts": 2.49
+    },
+    "band": {
+     "resolved": 10,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -3.9,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.87,
+     "shortfall_err_pts": 2.49
+    },
+    "tails": {
+     "resolved": 42,
+     "success_err_pts": -1.0,
+     "p10_err_pct": -2.06,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.4,
+     "shortfall_err_pts": 2.49
+    },
+    "both": {
+     "resolved": 52,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -2.06,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -3.4,
+     "shortfall_err_pts": 2.49
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": -2.0,
+      "band_resolved": 1,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": -2.0,
+      "band_resolved": 1,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": -2.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 50
+   },
+   "base": {
+    "owl": {
+     "success": 0.47,
+     "p10": 44878.149,
+     "heirs_med": 0.0,
+     "heirs_p90": 992098.1093459501,
+     "shortfall": 0.15248370689655172
+    },
+    "none": {
+     "resolved": 0,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -3.07,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -1.14,
+     "shortfall_err_pts": 1.65
+    },
+    "band": {
+     "resolved": 9,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -3.07,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -1.14,
+     "shortfall_err_pts": 1.65
+    },
+    "tails": {
+     "resolved": 42,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -1.92,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -1.57,
+     "shortfall_err_pts": 1.65
+    },
+    "both": {
+     "resolved": 51,
+     "success_err_pts": 0.0,
+     "p10_err_pct": -1.92,
+     "heirs_med_err_pct": -100.0,
+     "heirs_p90_err_pct": -1.57,
+     "shortfall_err_pts": 1.65
+    },
+    "stress": {
+     "healthcare": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 1,
+      "hybrid_err_pts": 0.0
+     },
+     "early": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     },
+     "inflation": {
+      "rule_err_pts": 0.0,
+      "band_resolved": 2,
+      "hybrid_err_pts": 0.0
+     }
+    },
+    "stress_paths": 50
+   }
+  }
+ }
+}

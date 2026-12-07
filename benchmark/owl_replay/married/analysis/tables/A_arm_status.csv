@@ -1,0 +1,97 @@
+arm,case,plan,status,convergence,gap_pct,conversion_year0,conversion_total_nominal,conversion_years,years_at_cap,survivor_years,optimized_minus_base_pct
+M1,IV-1_r0,optimized,ok,oscillatory (cycle length 4),0.1,100000.0,807230.25,9,8.0,0,11.268
+M1,IV-1_r0,base,ok,oscillatory,0.1,0.0,0.0,0,,0,11.268
+M1,IV-1_r1,optimized,ok,oscillatory,0.1,100000.0,1045711.23,31,9.0,0,21.034
+M1,IV-1_r1,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,0,21.034
+M1,IV-1_r2,optimized,ok,oscillatory (cycle length 2),0.1,100000.0,743592.38,8,7.0,0,18.335
+M1,IV-1_r2,base,ok,oscillatory,0.1,0.0,0.0,0,,0,18.335
+M1,IV-1_r3,optimized,ok,oscillatory,0.1,100000.0,2667547.89,32,21.0,0,12.879
+M1,IV-1_r3,base,ok,oscillatory,0.1,0.0,0.0,0,,0,12.879
+M1,IV-1_r4,optimized,ok,oscillatory,0.1,100000.0,908097.74,10,8.0,0,18.684
+M1,IV-1_r4,base,ok,oscillatory,0.1,0.0,0.0,0,,0,18.684
+M1,IV-1_r5,optimized,ok,oscillatory,0.1,100000.0,800000.0,8,8.0,0,15.393
+M1,IV-1_r5,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,0,15.393
+M1,IV-1_r6,optimized,ok,oscillatory (cycle length 2),0.1,100000.0,800000.0,8,8.0,0,25.23
+M1,IV-1_r6,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,0,25.23
+M1,IV-1_r7,optimized,ok,oscillatory,0.1,100000.0,867746.09,10,8.0,0,20.793
+M1,IV-1_r7,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,0,20.793
+single,IV-1_r0@single,optimized,ok,oscillatory,0.1,100000.0,702424.13,8,7.0,0,15.514
+single,IV-1_r0@single,base,ok,oscillatory,0.1,0.0,0.0,0,,0,15.514
+single,IV-1_r1@single,optimized,ok,oscillatory,0.1,100000.0,1051394.21,32,8.0,0,29.515
+single,IV-1_r1@single,base,ok,oscillatory,0.1,0.0,0.0,0,,0,29.515
+single,IV-1_r2@single,optimized,ok,oscillatory,0.1,100000.0,667821.38,7,6.0,0,38.63
+single,IV-1_r2@single,base,ok,oscillatory,0.1,0.0,0.0,0,,0,38.63
+single,IV-1_r3@single,optimized,ok,oscillatory,0.1,100000.0,2437216.47,32,11.0,0,11.218
+single,IV-1_r3@single,base,ok,oscillatory,0.1,0.0,0.0,0,,0,11.218
+single,IV-1_r4@single,optimized,ok,oscillatory,0.1,100000.0,800000.0,8,8.0,0,14.672
+single,IV-1_r4@single,base,ok,oscillatory,0.1,0.0,0.0,0,,0,14.672
+single,IV-1_r5@single,optimized,ok,oscillatory,0.1,100000.0,710099.7,8,7.0,0,14.767
+single,IV-1_r5@single,base,ok,oscillatory,0.1,0.0,0.0,0,,0,14.767
+single,IV-1_r6@single,optimized,ok,oscillatory,0.1,100000.0,700000.0,7,7.0,0,35.674
+single,IV-1_r6@single,base,ok,oscillatory,0.1,0.0,0.0,0,,0,35.674
+single,IV-1_r7@single,optimized,ok,oscillatory (cycle length 2),0.1,100000.0,737960.14,8,7.0,0,32.645
+single,IV-1_r7@single,base,ok,oscillatory,0.1,0.0,0.0,0,,0,32.645
+S2,IV-1_r0@S2,optimized,ok,oscillatory,0.1,100001.0,940613.22,14,7.0,10,16.434
+S2,IV-1_r0@S2,base,ok,oscillatory,0.1,0.0,0.0,0,,10,16.434
+S2,IV-1_r1@S2,optimized,ok,max iteration,0.1,100001.0,932515.38,20,8.0,10,25.797
+S2,IV-1_r1@S2,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,10,25.797
+S2,IV-1_r2@S2,optimized,ok,oscillatory (cycle length 2),0.1,100001.0,743592.04,8,7.0,10,25.05
+S2,IV-1_r2@S2,base,ok,oscillatory,0.1,0.0,0.0,0,,10,25.05
+S2,IV-1_r3@S2,optimized,ok,oscillatory,0.1,100001.0,2599362.88,28,24.0,10,15.218
+S2,IV-1_r3@S2,base,ok,oscillatory,0.1,0.0,0.0,0,,10,15.218
+S2,IV-1_r4@S2,optimized,ok,oscillatory,0.1,100001.0,1028215.04,14,8.0,10,26.888
+S2,IV-1_r4@S2,base,ok,oscillatory,0.1,0.0,0.0,0,,10,26.888
+S2,IV-1_r5@S2,optimized,ok,oscillatory (cycle length 2),0.1,100001.0,800001.0,8,8.0,10,23.572
+S2,IV-1_r5@S2,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,10,23.572
+S2,IV-1_r6@S2,optimized,ok,max iteration,0.1,100001.0,800001.0,8,8.0,10,40.167
+S2,IV-1_r6@S2,base,ok,oscillatory,0.1,0.0,0.0,0,,10,40.167
+S2,IV-1_r7@S2,optimized,ok,oscillatory,0.1,100001.0,902052.82,11,8.0,10,28.003
+S2,IV-1_r7@S2,base,ok,oscillatory,0.1,0.0,0.0,0,,10,28.003
+S2-60,IV-1_r0@S2-60,optimized,ok,oscillatory,0.1,100001.0,981642.8,15,7.0,10,13.151
+S2-60,IV-1_r0@S2-60,base,ok,oscillatory,0.1,0.0,0.0,0,,10,13.151
+S2-60,IV-1_r1@S2-60,optimized,ok,oscillatory,0.1,100001.0,1002531.74,22,9.0,10,21.066
+S2-60,IV-1_r1@S2-60,base,ok,oscillatory,0.1,0.0,0.0,0,,10,21.066
+S2-60,IV-1_r2@S2-60,optimized,ok,oscillatory (cycle length 2),0.1,100001.0,743592.04,8,7.0,10,16.354
+S2-60,IV-1_r2@S2-60,base,ok,oscillatory (cycle length 2),0.1682,0.0,0.0,0,,10,16.354
+S2-60,IV-1_r3@S2-60,optimized,ok,oscillatory,0.1,100001.0,2733995.31,30,25.0,10,13.421
+S2-60,IV-1_r3@S2-60,base,ok,oscillatory,0.1,0.0,0.0,0,,10,13.421
+S2-60,IV-1_r4@S2-60,optimized,ok,oscillatory (cycle length 2),0.1,100001.0,1083525.6,22,8.0,10,20.249
+S2-60,IV-1_r4@S2-60,base,ok,oscillatory,0.1,0.0,0.0,0,,10,20.249
+S2-60,IV-1_r5@S2-60,optimized,ok,oscillatory (cycle length 2),0.1,100001.0,800001.0,8,8.0,10,16.314
+S2-60,IV-1_r5@S2-60,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,10,16.314
+S2-60,IV-1_r6@S2-60,optimized,ok,oscillatory (cycle length 2),0.1,100001.0,800001.0,8,8.0,10,25.026
+S2-60,IV-1_r6@S2-60,base,ok,oscillatory (cycle length 2),0.149,0.0,0.0,0,,10,25.026
+S2-60,IV-1_r7@S2-60,optimized,ok,oscillatory,0.1,100001.0,1058282.32,21,8.0,10,21.342
+S2-60,IV-1_r7@S2-60,base,ok,oscillatory,0.1,0.0,0.0,0,,10,21.342
+S1,IV-1_r0@S1,optimized,ok,oscillatory,0.1,100000.0,940612.05,14,7.0,10,16.434
+S1,IV-1_r0@S1,base,ok,oscillatory,0.1,0.0,0.0,0,,10,16.434
+S1,IV-1_r1@S1,optimized,ok,oscillatory,0.1,100000.0,961059.88,25,8.0,7,24.284
+S1,IV-1_r1@S1,base,ok,oscillatory,0.1,0.0,0.0,0,,7,24.284
+S1,IV-1_r2@S1,optimized,ok,oscillatory (cycle length 2),0.1,100000.0,743592.38,8,7.0,9,24.617
+S1,IV-1_r2@S1,base,ok,oscillatory,0.1,0.0,0.0,0,,9,24.617
+S1,IV-1_r3@S1,optimized,ok,oscillatory,0.1,100000.0,2653696.18,28,26.0,9,15.336
+S1,IV-1_r3@S1,base,ok,oscillatory,0.1,0.0,0.0,0,,9,15.336
+S1,IV-1_r4@S1,optimized,ok,oscillatory,0.1,100000.0,959713.13,13,8.0,6,23.906
+S1,IV-1_r4@S1,base,ok,oscillatory,0.1,0.0,0.0,0,,6,23.906
+S1,IV-1_r5@S1,optimized,ok,oscillatory (cycle length 2),0.1,100000.0,800000.0,8,8.0,7,20.145
+S1,IV-1_r5@S1,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,7,20.145
+S1,IV-1_r6@S1,optimized,ok,oscillatory (cycle length 2),0.1,100000.0,800000.0,8,8.0,8,35.64
+S1,IV-1_r6@S1,base,ok,oscillatory (cycle length 2),0.2198,0.0,0.0,0,,8,35.64
+S1,IV-1_r7@S1,optimized,ok,oscillatory,0.1,100000.0,902052.08,11,8.0,10,28.003
+S1,IV-1_r7@S1,base,ok,oscillatory,0.1,0.0,0.0,0,,10,28.003
+xmax167,IV-1_r0@xmax167,optimized,ok,oscillatory,0.4484,100000.0,807230.25,9,0.0,0,11.161
+xmax167,IV-1_r0@xmax167,base,ok,oscillatory,0.1,0.0,0.0,0,,0,11.161
+xmax167,IV-1_r1@xmax167,optimized,ok,oscillatory,0.2425,124234.62,992031.36,28,0.0,0,21.329
+xmax167,IV-1_r1@xmax167,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,0,21.329
+xmax167,IV-1_r2@xmax167,optimized,ok,oscillatory (cycle length 2),0.3964,100000.0,743592.38,8,0.0,0,18.335
+xmax167,IV-1_r2@xmax167,base,ok,oscillatory,0.1,0.0,0.0,0,,0,18.335
+xmax167,IV-1_r3@xmax167,optimized,ok,oscillatory,2.4974,167000.0,2390340.64,32,6.0,0,15.758
+xmax167,IV-1_r3@xmax167,base,ok,oscillatory,0.1,0.0,0.0,0,,0,15.758
+xmax167,IV-1_r4@xmax167,optimized,ok,oscillatory,0.3222,119425.24,948939.27,7,0.0,0,19.068
+xmax167,IV-1_r4@xmax167,base,ok,oscillatory,0.1,0.0,0.0,0,,0,19.068
+xmax167,IV-1_r5@xmax167,optimized,ok,max iteration,0.2628,124568.59,830453.18,6,0.0,0,15.566
+xmax167,IV-1_r5@xmax167,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,0,15.566
+xmax167,IV-1_r6@xmax167,optimized,ok,max iteration,0.1,122044.34,821003.89,6,0.0,0,25.325
+xmax167,IV-1_r6@xmax167,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,0,25.325
+xmax167,IV-1_r7@xmax167,optimized,ok,oscillatory,0.5373,119099.95,839473.02,7,0.0,0,21.444
+xmax167,IV-1_r7@xmax167,base,ok,oscillatory (cycle length 2),0.1,0.0,0.0,0,,0,21.444

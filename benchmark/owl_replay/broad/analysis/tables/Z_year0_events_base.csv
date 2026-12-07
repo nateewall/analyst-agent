@@ -1,0 +1,11 @@
+event,plan,year0_path_years,path_years_in_year0
+income_cap_binding,optimized,0,5200
+income_cap_binding,base,100,5200
+income_cap_conv_cut,optimized,0,5200
+income_cap_conv_cut,base,0,5200
+rmd_over_cap,optimized,0,5200
+rmd_over_cap,base,0,5200
+topup_any,optimized,2780,5200
+topup_any,base,2256,5200
+deposit,optimized,2398,5200
+deposit,base,2839,5200

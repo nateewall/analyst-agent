@@ -1,0 +1,465 @@
+{
+ "demo/optimized": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.6,
+   "shortfall_severity": 0.0986328125,
+   "sustainable_spending": 44910.9375,
+   "median_net_to_heirs": 87902.94594777882,
+   "healthcare_risk": 0.040000000000000036,
+   "early_retirement_risk": 0.32,
+   "inflation_risk": 0.44
+  }
+ },
+ "demo/base": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.59,
+   "shortfall_severity": 0.1044921875,
+   "sustainable_spending": 44545.3125,
+   "median_net_to_heirs": 51802.983941279286,
+   "healthcare_risk": 0.2,
+   "early_retirement_risk": 0.32,
+   "inflation_risk": 0.44
+  }
+ },
+ "widow72_FL/optimized": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.8,
+   "shortfall_severity": 0.07568359375,
+   "sustainable_spending": 55576.171875,
+   "median_net_to_heirs": 229061.59575031974,
+   "healthcare_risk": 0.040000000000000036,
+   "early_retirement_risk": 0.36,
+   "inflation_risk": 0.31999999999999995
+  }
+ },
+ "widow72_FL/base": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.81,
+   "shortfall_severity": 0.0751953125,
+   "sustainable_spending": 55804.6875,
+   "median_net_to_heirs": 219015.17109084764,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.31999999999999995,
+   "inflation_risk": 0.31999999999999995
+  }
+ },
+ "modest_single/optimized": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.53,
+   "shortfall_severity": 0.08203125,
+   "sustainable_spending": 30382.03125,
+   "median_net_to_heirs": 11922.459019097256,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.24,
+   "inflation_risk": 0.27999999999999997
+  }
+ },
+ "modest_single/base": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.53,
+   "shortfall_severity": 0.0830078125,
+   "sustainable_spending": 30258.984375,
+   "median_net_to_heirs": 11105.314346649146,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.24,
+   "inflation_risk": 0.27999999999999997
+  }
+ },
+ "torpedo_single/optimized": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.64,
+   "shortfall_severity": 0.0439453125,
+   "sustainable_spending": 55529.296875,
+   "median_net_to_heirs": 53104.2771357248,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.15999999999999998,
+   "inflation_risk": 0.19999999999999996
+  }
+ },
+ "torpedo_single/base": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.63,
+   "shortfall_severity": 0.0419921875,
+   "sustainable_spending": 55412.109375,
+   "median_net_to_heirs": 46523.69902793397,
+   "healthcare_risk": 0.039999999999999925,
+   "early_retirement_risk": 0.15999999999999998,
+   "inflation_risk": 0.24
+  }
+ },
+ "late_claim_62_70/optimized": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.61,
+   "shortfall_severity": 0.0498046875,
+   "sustainable_spending": 42772.75390625,
+   "median_net_to_heirs": 47502.39609933994,
+   "healthcare_risk": 0.040000000000000036,
+   "early_retirement_risk": 0.19999999999999996,
+   "inflation_risk": 0.24
+  }
+ },
+ "late_claim_62_70/base": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.57,
+   "shortfall_severity": 0.05078125,
+   "sustainable_spending": 42768.1640625,
+   "median_net_to_heirs": 29678.09393389709,
+   "healthcare_risk": 0.07999999999999996,
+   "early_retirement_risk": 0.15999999999999992,
+   "inflation_risk": 0.27999999999999997
+  }
+ },
+ "other_inc_single/optimized": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.67,
+   "shortfall_severity": 0.087890625,
+   "sustainable_spending": 27427.1484375,
+   "median_net_to_heirs": 68386.37405337079,
+   "healthcare_risk": 0.12,
+   "early_retirement_risk": 0.19999999999999996,
+   "inflation_risk": 0.31999999999999995
+  }
+ },
+ "other_inc_single/base": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.67,
+   "shortfall_severity": 0.0888671875,
+   "sustainable_spending": 27454.833984375,
+   "median_net_to_heirs": 64337.78861773906,
+   "healthcare_risk": 0.07999999999999996,
+   "early_retirement_risk": 0.19999999999999996,
+   "inflation_risk": 0.31999999999999995
+  }
+ },
+ "demo_ns58/optimized": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.32,
+   "shortfall_severity": 0.13671875,
+   "sustainable_spending": 45119.921875,
+   "median_net_to_heirs": 0.0,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.2,
+   "inflation_risk": 0.2
+  }
+ },
+ "demo_ns58/base": {
+  "counters_off_eq_saved_eval": true,
+  "counters_off_eq_live_rules_hsa": true,
+  "counters_off_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "counters_on_eq_saved_eval": true,
+  "counters_on_eq_live_rules_hsa": true,
+  "counters_on_per_path_identical": {
+   "success": true,
+   "spending": true,
+   "heirs": true,
+   "first_fail": true,
+   "stress_healthcare": true,
+   "stress_early": true,
+   "stress_inflation": true
+  },
+  "figures": {
+   "probability_of_success": 0.31,
+   "shortfall_severity": 0.1416015625,
+   "sustainable_spending": 44825.390625,
+   "median_net_to_heirs": 0.0,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.2,
+   "inflation_risk": 0.2
+  }
+ },
+ "ALL_IDENTICAL": true
+}

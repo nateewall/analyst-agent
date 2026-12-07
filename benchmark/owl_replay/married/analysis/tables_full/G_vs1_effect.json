@@ -1,0 +1,36 @@
+{
+ "S2 (IV-1, BU-4: 10 scenarios; other records: base scenario)": {
+  "paths": 40800,
+  "paths_success_differ": 1,
+  "paths_heirs_differ_gt_1usd": 2538,
+  "both_fund_paths": 24646,
+  "both_fund_paths_heirs_equal": 21989,
+  "change_of_median_heirs_pct_both_fund": -0.02777252387904383,
+  "per_path_median_change_pct_both_fund": 0.0,
+  "per_path_median_change_pct_both_fund_heirs_differ": 0.005622187158516034,
+  "change_of_median_heirs_pct_all_paths": 0.0
+ },
+ "S2-60 (all records; base scenario)": {
+  "paths": 14000,
+  "paths_success_differ": 0,
+  "paths_heirs_differ_gt_1usd": 1534,
+  "both_fund_paths": 11866,
+  "both_fund_paths_heirs_equal": 10267,
+  "change_of_median_heirs_pct_both_fund": 0.06020702200468797,
+  "per_path_median_change_pct_both_fund": 0.0,
+  "per_path_median_change_pct_both_fund_heirs_differ": 0.031422529031033264,
+  "change_of_median_heirs_pct_all_paths": -0.018391056344235768
+ },
+ "S1 (all records; base scenario)": {
+  "paths": 12800,
+  "paths_success_differ": 0,
+  "paths_heirs_differ_gt_1usd": 1105,
+  "both_fund_paths": 8962,
+  "both_fund_paths_heirs_equal": 7831,
+  "change_of_median_heirs_pct_both_fund": 0.05847819574920088,
+  "per_path_median_change_pct_both_fund": 0.0,
+  "per_path_median_change_pct_both_fund_heirs_differ": 0.01729686211888737,
+  "change_of_median_heirs_pct_all_paths": 0.011764531492630681
+ },
+ "note": "change_of_median_heirs is the median of VS1's heirs over the median of V0's; per_path_median_change is the median of each path's VS1 heirs over its V0 heirs"
+}

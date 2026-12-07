@@ -1,0 +1,4 @@
+variant,paths,failing,nan_spending,negative_money_values,failing_without_fail_year,max_left_after_fail_taxable,max_left_after_fail_pretax,max_left_after_fail_roth,failing_with_hsa_left,max_hsa_left_after_fail
+V0,114400,37879,0,0,0,0.0,0.0,0.0,0,0.0
+V6,114400,36446,0,0,0,0.0,0.45,0.0,0,0.0
+V7,114400,36971,0,0,0,0.0,0.4,0.07,0,0.0

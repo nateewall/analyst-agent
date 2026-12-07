@@ -1,0 +1,5 @@
+variant,paths_with_breach,rule_funds,owl_funds,rule_funds_owl_fails_0.1%,breach_years_median,breach_usd_median,breach_usd_max,plans
+V0,69,0,0,0,2.0,29416.33984375,107102.90625,optimized
+V6,624,44,50,1,4.0,196600.5390625,765688.6875,optimized
+V7,119,0,0,0,3.0,47840.359375,181516.578125,optimized
+VM5,69,0,0,0,2.0,29832.66015625,108354.25,optimized

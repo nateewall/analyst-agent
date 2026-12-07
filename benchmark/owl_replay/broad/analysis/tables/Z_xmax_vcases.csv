@@ -1,0 +1,4 @@
+case,base,higher_inflation,higher_volatility,lower_returns,resampled_history,social_security_cut,stress_early,stress_healthcare,stress_inflation,tax_cuts_expire_early,all
+demo_CA,0.0,0.0,0.0,0.0,42.0,0.0,0.0,0.0,0.0,0.0,42.0
+demo_ns42,8.0,8.0,13.0,4.0,96.0,8.0,0.0,8.0,8.0,8.0,161.0
+late_claim_62_70,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0

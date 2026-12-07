@@ -1,0 +1,75 @@
+{
+ "cfg": {
+  "cfg": "today",
+  "warm": false,
+  "relTol": false,
+  "proc": false,
+  "damp": 0.3
+ },
+ "bank": "mc100",
+ "case": "demo",
+ "import_s": 1.94,
+ "reps": 2,
+ "median": {
+  "A_optimum_s": 0.302,
+  "B_base_schedule_s": 0.173,
+  "C_params_paths_s": 0.004,
+  "D_seven_figures_both_s": 0.931,
+  "first_answer_s": 1.409,
+  "E_tail_ranking_both_s": 1.175,
+  "F_tail_check_both_s": 6.596,
+  "total_s": 9.18
+ },
+ "runs": [
+  {
+   "A_optimum_s": 0.289,
+   "B_base_schedule_s": 0.2,
+   "C_params_paths_s": 0.005,
+   "D_seven_figures_both_s": 0.88,
+   "first_answer_s": 1.373,
+   "E_tail_ranking_both_s": 1.081,
+   "F_tail_check_both_s": 6.781,
+   "total_s": 9.236
+  },
+  {
+   "A_optimum_s": 0.315,
+   "B_base_schedule_s": 0.146,
+   "C_params_paths_s": 0.002,
+   "D_seven_figures_both_s": 0.982,
+   "first_answer_s": 1.446,
+   "E_tail_ranking_both_s": 1.268,
+   "F_tail_check_both_s": 6.411,
+   "total_s": 9.124
+  }
+ ],
+ "figures": {
+  "base": {
+   "probability_of_success": 0.59,
+   "median_net_to_heirs": 52898.70301128828,
+   "healthcare_risk": 0.2,
+   "early_retirement_risk": 0.32,
+   "inflation_risk": 0.44,
+   "shortfall_severity": 0.1142578125,
+   "sustainable_spending": 43768.359375
+  },
+  "optimized": {
+   "probability_of_success": 0.6,
+   "median_net_to_heirs": 90662.97683736513,
+   "healthcare_risk": 0.040000000000000036,
+   "early_retirement_risk": 0.32,
+   "inflation_risk": 0.44,
+   "shortfall_severity": 0.10986328125,
+   "sustainable_spending": 44225.390625
+  }
+ },
+ "tail_solves": {
+  "base": {
+   "spending_solves": 20,
+   "heirs_solves": 10
+  },
+  "optimized": {
+   "spending_solves": 20,
+   "heirs_solves": 10
+  }
+ }
+}

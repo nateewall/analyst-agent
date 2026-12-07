@@ -1,0 +1,1570 @@
+{
+ "check": "E6",
+ "ok": true,
+ "seed": 20261207,
+ "summary": {
+  "cells": 40,
+  "single": 20,
+  "married": 20,
+  "pass": 40,
+  "married_arms": [
+   "M1",
+   "S1",
+   "S2",
+   "S2-60",
+   "single",
+   "xmax167"
+  ],
+  "plan_extra_sources": [
+   "plan_arrays",
+   "sidecar"
+  ],
+  "vs1_no_death_cells": 33,
+  "comparisons": 429,
+  "wall_s": 276.9
+ },
+ "failing": [],
+ "cells": [
+  {
+   "kind": "single",
+   "case": "modest_single",
+   "scenario": "base",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 24,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 19.5
+  },
+  {
+   "kind": "single",
+   "case": "BU-3_r4",
+   "scenario": "stress_inflation",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 29,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 20.9
+  },
+  {
+   "kind": "single",
+   "case": "BU-1_r2",
+   "scenario": "social_security_cut",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 28,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 21.3
+  },
+  {
+   "kind": "single",
+   "case": "BU-2_r5",
+   "scenario": "tax_cuts_expire_early",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 27,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 18.0
+  },
+  {
+   "kind": "single",
+   "case": "demo_maxspend",
+   "scenario": "resampled_history",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 35,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 30.0
+  },
+  {
+   "kind": "single",
+   "case": "BU-3_r1",
+   "scenario": "higher_volatility",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 27,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 24.5
+  },
+  {
+   "kind": "single",
+   "case": "BU-3_r5",
+   "scenario": "stress_healthcare",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 27,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 21.4
+  },
+  {
+   "kind": "single",
+   "case": "BU-1_r7",
+   "scenario": "lower_returns",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 28,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 26.4
+  },
+  {
+   "kind": "single",
+   "case": "late_claim_62_70",
+   "scenario": "higher_volatility",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 29,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 26.0
+  },
+  {
+   "kind": "single",
+   "case": "BU-5_r5",
+   "scenario": "lower_returns",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 29,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 22.7
+  },
+  {
+   "kind": "single",
+   "case": "BU-5_r2",
+   "scenario": "stress_healthcare",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 26,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 19.2
+  },
+  {
+   "kind": "single",
+   "case": "BU-2_r5",
+   "scenario": "higher_volatility",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 27,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 19.1
+  },
+  {
+   "kind": "single",
+   "case": "torpedo_single",
+   "scenario": "lower_returns",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 23,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 21.2
+  },
+  {
+   "kind": "single",
+   "case": "IV-4_r0",
+   "scenario": "higher_inflation",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 35,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 27.2
+  },
+  {
+   "kind": "single",
+   "case": "BU-1_r0",
+   "scenario": "lower_returns",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 28,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 25.7
+  },
+  {
+   "kind": "single",
+   "case": "BU-3_r7",
+   "scenario": "resampled_history",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 27,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 20.5
+  },
+  {
+   "kind": "single",
+   "case": "BU-3_r2",
+   "scenario": "stress_early",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 27,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 23.0
+  },
+  {
+   "kind": "single",
+   "case": "demo_maxspend",
+   "scenario": "base",
+   "plan": "optimized",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 35,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 34.8
+  },
+  {
+   "kind": "single",
+   "case": "BU-3_r5",
+   "scenario": "higher_volatility",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 27,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 18.4
+  },
+  {
+   "kind": "single",
+   "case": "BU-5_r4",
+   "scenario": "base",
+   "plan": "base",
+   "plan_extra": "sidecar",
+   "n_d": null,
+   "N": 28,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 22.6
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r3",
+   "scenario": "higher_inflation",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 31.5
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r6@single",
+   "scenario": "resampled_history",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 36,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 29.3
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r4",
+   "scenario": "tax_cuts_expire_early",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 25.1
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r7",
+   "scenario": "stress_inflation",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 22.3
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r3@xmax167",
+   "scenario": "stress_inflation",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 25.4
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r2@single",
+   "scenario": "tax_cuts_expire_early",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 35,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 26.0
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r1@S1",
+   "scenario": "stress_healthcare",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": 29,
+   "N": 36,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 21.1
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r4@S2",
+   "scenario": "stress_healthcare",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": 24,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 23.4
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r6@single",
+   "scenario": "stress_healthcare",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 36,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 43.9
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r2@S2-60",
+   "scenario": "stress_healthcare",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": 25,
+   "N": 35,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 25.7
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r7@single",
+   "scenario": "stress_inflation",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 24.3
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r7",
+   "scenario": "tax_cuts_expire_early",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 38.9
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r4@single",
+   "scenario": "stress_early",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 32.3
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r5@S1",
+   "scenario": "base",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": 28,
+   "N": 35,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 31.3
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r7@S1",
+   "scenario": "lower_returns",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": 24,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 23.4
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r1@xmax167",
+   "scenario": "resampled_history",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 36,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 28.4
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r4@S2-60",
+   "scenario": "higher_inflation",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": 24,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 23.4
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r2@S2-60",
+   "scenario": "tax_cuts_expire_early",
+   "plan": "optimized",
+   "plan_extra": "plan_arrays",
+   "n_d": 25,
+   "N": 35,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "counters_on_off VM4": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM4": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM4": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 25.6
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r7",
+   "scenario": "tax_cuts_expire_early",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 40.5
+  },
+  {
+   "kind": "married",
+   "case": "IV-1_r7",
+   "scenario": "base",
+   "plan": "base",
+   "plan_extra": "plan_arrays",
+   "n_d": null,
+   "N": 34,
+   "fails": [],
+   "counters_on_off V0": "identical",
+   "counters_on_off V7": "identical",
+   "counters_on_off VM1": "identical",
+   "counters_on_off VM5": "identical",
+   "counters_on_off VS1": "identical",
+   "flag_off VM1": "identical",
+   "flag_off VM5": "identical",
+   "flag_off VS1": "identical",
+   "VS1_no_death_eq_V0": "identical",
+   "VM1_head0_eq_V0": "identical",
+   "new_vs_V0": {
+    "VM1": {
+     "figures_equal": false,
+     "paths_success_differ": 0
+    },
+    "VM5": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    },
+    "VS1": {
+     "figures_equal": true,
+     "paths_success_differ": 0
+    }
+   },
+   "pass": true,
+   "wall_s": 40.4
+  }
+ ]
+}

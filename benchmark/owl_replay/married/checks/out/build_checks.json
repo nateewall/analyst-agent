@@ -1,0 +1,511 @@
+{
+ "ok": true,
+ "date_pin": "2026-12-06",
+ "checks": {
+  "E1a": {
+   "ok": true,
+   "file": "checks/out/e1a_params.json",
+   "what": "params_from_plan and rule_params of the married copy equal the broad module's on all 52 single cases x 2 plans; fresh solves equal the cached setups",
+   "summary": {
+    "cases": 52,
+    "plans": 104,
+    "params_fields_compared": 47,
+    "plans_params_mismatch": 0,
+    "plans_married_fields_set": 0,
+    "plans_ruleparams_mismatch": 0,
+    "plans_fresh_vs_cached_mismatch": 0,
+    "targets_equal": true
+   }
+  },
+  "E1b": {
+   "ok": true,
+   "file": "checks/out/e1b_regression.json",
+   "what": "1,924 side_e1 replay cells through the married copy equal the stored broad cells exactly (only allowed keys added)",
+   "summary": {
+    "cells_listed": 1924,
+    "cells_compared": 1924,
+    "cells_missing": 0,
+    "cells_with_diffs": 0,
+    "by_bank_variant": {
+     "mc100 V0": {
+      "cells": 1144,
+      "with_diffs": 0
+     },
+     "mc100 V1-V7": {
+      "cells": 676,
+      "with_diffs": 0
+     },
+     "s1001x1000 V0": {
+      "cells": 104,
+      "with_diffs": 0
+     }
+    },
+    "added_keys_seen": [
+     "date_pin",
+     "death_transfer",
+     "head_n",
+     "income_cap_cut_headroom",
+     "irmaa_guard_cut",
+     "irmaa_guard_missed",
+     "irmaa_guard_short",
+     "irmaa_guard_undone",
+     "irmaa_plan_tier",
+     "irmaa_plan_tier_fixes",
+     "irmaa_tier_above_plan",
+     "mapping",
+     "married_rev",
+     "plan_extra",
+     "plan_years_G_zero",
+     "plan_years_at_bracket_edge",
+     "plan_years_head_ge_5k",
+     "rmd_over_cap_p1",
+     "rmd_over_cap_p2",
+     "roth_retainer_breach",
+     "roth_while_pretax_left",
+     "roth_x_past",
+     "survivor_rmd_unmodeled",
+     "tier",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "rules_rev_values": [
+     "2026-12-06b"
+    ],
+    "date_pin_values": [
+     "2026-12-06"
+    ]
+   }
+  },
+  "E2": {
+   "ok": true,
+   "file": "checks/out/e2_converter.json",
+   "what": "converter on the 96 draws, refusals, solved plans"
+  },
+  "E3": {
+   "ok": true,
+   "file": "checks/out/e3_meanpath.json",
+   "what": "mean path on 96 pilot plans: replay at Owl's own loop values meets every bar; plain-run misses start at Owl loop-residual years",
+   "by_arm": {
+    "M1": {
+     "cells": 16,
+     "pass": 16,
+     "plain_meets_bars": 13,
+     "owl_loop_meets_bars": 16
+    },
+    "S2": {
+     "cells": 16,
+     "pass": 16,
+     "plain_meets_bars": 8,
+     "owl_loop_meets_bars": 16
+    },
+    "S2-60": {
+     "cells": 16,
+     "pass": 16,
+     "plain_meets_bars": 7,
+     "owl_loop_meets_bars": 16
+    },
+    "S1": {
+     "cells": 16,
+     "pass": 16,
+     "plain_meets_bars": 14,
+     "owl_loop_meets_bars": 16
+    },
+    "single": {
+     "cells": 16,
+     "pass": 16,
+     "plain_meets_bars": 16,
+     "owl_loop_meets_bars": 16
+    },
+    "xmax167": {
+     "cells": 16,
+     "pass": 16,
+     "plain_meets_bars": 14,
+     "owl_loop_meets_bars": 16
+    }
+   },
+   "psi_trace": {
+    "cells_with_loop_residual": 93,
+    "residual_years_by_kind": {
+     "psi": 1366,
+     "ltcg": 15,
+     "niit": 10,
+     "medicare": 0
+    }
+   }
+  },
+  "E4": {
+   "ok": true,
+   "file": "checks/out/e4_data.json",
+   "what": "data checks: Params against Owl, Medicare at Owl's MAGI and on the mean path, survivor arms, state income tax at Owl's flows (no state tax in the pilot's states); survivor SS against the record's split reported",
+   "summary": {
+    "pass_by_arm": {
+     "M1": "16/16",
+     "single": "16/16",
+     "S2": "16/16",
+     "S2-60": "16/16",
+     "S1": "16/16",
+     "xmax167": "16/16"
+    },
+    "state_income_tax": {
+     "plans_with_a_state_row": 96,
+     "plans_with_owl_state_tax": 0,
+     "states_with_owl_state_tax": [],
+     "pass": "96/96",
+     "owl_loop_max_abs_year_diff_all": 0.0,
+     "plain_max_abs_year_diff_all": 0.0,
+     "plans_without_a_state_row_st_T_n_zero": "0/0"
+    }
+   }
+  },
+  "E5": {
+   "ok": true,
+   "file": "checks/out/e5_units.json",
+   "what": "unit tests for Tier 1, the variants and the counters",
+   "summary": {
+    "tests": 16,
+    "passed": 16,
+    "not_run": "Tier 2 tests (Year2 P=2/P=3, deposit split, per-person splits, HSA group room, deceased_share_after_death): Tier 2 is not built in this pilot (owner override)"
+   }
+  },
+  "E6": {
+   "ok": true,
+   "file": "checks/out/e6_identity.json",
+   "what": "counters on/off and flags-off identity on 20 single + 20 married cells",
+   "summary": {
+    "cells": 40,
+    "single": 20,
+    "married": 20,
+    "pass": 40,
+    "married_arms": [
+     "M1",
+     "S1",
+     "S2",
+     "S2-60",
+     "single",
+     "xmax167"
+    ],
+    "plan_extra_sources": [
+     "plan_arrays",
+     "sidecar"
+    ],
+    "vs1_no_death_cells": 33,
+    "comparisons": 429,
+    "wall_s": 276.9
+   }
+  },
+  "E7": {
+   "ok": true,
+   "file": "checks/out/e7_owl_pinned.json",
+   "what": "Owl pinned to V0's mean-path decisions lands at the need (exact tax families)",
+   "summary": {
+    "cells": 24,
+    "pass": 24,
+    "floor_heirs_g0_minus_need_range": [
+     -69.77,
+     6.94
+    ],
+    "floor0_g0_minus_need_range": [
+     -69.77,
+     336.03
+    ],
+    "exact_floor_heirs_g0_minus_need_range": [
+     -3.63,
+     7.76
+    ],
+    "loop_floor_heirs_within_bar": 16,
+    "not_solved": [],
+    "past_conversions_all_zero": true,
+    "wall_s": 21.9
+   }
+  },
+  "E10": {
+   "ok": true,
+   "file": "checks/out/e10_truth.json",
+   "what": "Owl F03 funds every plan on its mean path; truth decisions per person (p2 exactly 0 under M1 and xmax167, the deceased 0 from n_d)"
+  },
+  "E11": {
+   "ok": true,
+   "file": "checks/out/e11_retainer.json",
+   "what": "Roth floor equals Owl's roth_maturation right-hand side; no breach on the mean path",
+   "summary": {
+    "cells": 96,
+    "pass": 96,
+    "floor_vs_owl_rhs_worst": 0.0,
+    "cells_with_a_positive_floor": 48,
+    "owl_slack_min": -0.0048,
+    "cells_with_binding_owl_rows": 16,
+    "mean_path_breach_cells": 0,
+    "mean_path_breach_path_years": 0,
+    "mean_path_max_year_gap_worst": 0.0
+   }
+  },
+  "stamp": {
+   "ok": true,
+   "file": "checks/out/stamp_setups.json",
+   "what": "audit round 1: every cached setup re-solved and compared field by field before its code revision was stamped (the xmax167 setups rebuilt)",
+   "summary": {
+    "counts": {
+     "refreshed": 39,
+     "stamped": 70
+    },
+    "code_rev": "be7e1baf906b4afd4c4c587165d87fab"
+   }
+  },
+  "E2p": {
+   "ok": true,
+   "file": "checks/out/e2_converter_probe.json",
+   "what": "audit round 1 probes: converter checks on the probe plans (NY, MN, CA, NJ, OR, MN under S2, BU-4 r0/r1, SR-3_r1; SR-5_r3 owl_failed, reported)"
+  },
+  "E3p": {
+   "ok": true,
+   "file": "checks/out/e3_meanpath_probe.json",
+   "what": "audit round 1 probes: mean-path bars"
+  },
+  "E4p": {
+   "ok": true,
+   "file": "checks/out/e4_data_probe.json",
+   "what": "audit round 1 probes: data checks with state income tax (CA, MN, NJ, NY, OR) against Owl's st_T_n within $1 a year",
+   "summary": {
+    "pass_by_arm": {
+     "M1": "16/16",
+     "S2": "2/2"
+    },
+    "state_income_tax": {
+     "plans_with_a_state_row": 18,
+     "plans_with_owl_state_tax": 12,
+     "states_with_owl_state_tax": [
+      "CA",
+      "MN",
+      "NJ",
+      "NY",
+      "OR"
+     ],
+     "pass": "18/18",
+     "owl_loop_max_abs_year_diff_all": 0.0049,
+     "plain_max_abs_year_diff_all": 24.6202,
+     "plans_without_a_state_row_st_T_n_zero": "0/0"
+    }
+   }
+  },
+  "E7p": {
+   "ok": true,
+   "file": "checks/out/e7_owl_pinned_probe.json",
+   "what": "audit round 1 probes: Owl pinned to V0's mean-path decisions",
+   "summary": {
+    "cells": 18,
+    "pass": 18,
+    "floor_heirs_g0_minus_need_range": [
+     -53.63,
+     -0.06
+    ],
+    "floor0_g0_minus_need_range": [
+     -53.63,
+     -0.0
+    ],
+    "exact_floor_heirs_g0_minus_need_range": [
+     -0.08,
+     -0.0
+    ],
+    "loop_floor_heirs_within_bar": 13,
+    "not_solved": [],
+    "past_conversions_all_zero": true,
+    "wall_s": 3.8
+   }
+  },
+  "E11p": {
+   "ok": true,
+   "file": "checks/out/e11_retainer_probe.json",
+   "what": "audit round 1 probes: Roth floor",
+   "summary": {
+    "cells": 18,
+    "pass": 18,
+    "floor_vs_owl_rhs_worst": 0.0,
+    "cells_with_a_positive_floor": 8,
+    "owl_slack_min": -0.001,
+    "cells_with_binding_owl_rows": 1,
+    "mean_path_breach_cells": 0,
+    "mean_path_breach_path_years": 0,
+    "mean_path_max_year_gap_worst": 0.0
+   }
+  }
+ },
+ "reported": {
+  "vm4_miss_rate": {
+   "present": true,
+   "file": "checks/out/vm4_miss_rate.json",
+   "what": "VM4 guard cuts and misses on the 8 M1 records and 52 singles (evidence for the owner's threshold decision)",
+   "summary": {
+    "married_m1": {
+     "cases": 8,
+     "cases_with_a_cut": 6,
+     "cut_path_years": 15,
+     "missed_path_years": 11,
+     "miss_rate": 0.7333,
+     "missed_usd_real": 24116.4,
+     "short_path_years": 449,
+     "undone_path_years": 8,
+     "above_plan_path_years_V0": 583,
+     "above_plan_path_years_VM4": 581,
+     "above_plan_usd_real_V0": 2950022.4,
+     "above_plan_usd_real_VM4": 2941951.2
+    },
+    "single_52": {
+     "cases": 52,
+     "cases_with_a_cut": 6,
+     "cut_path_years": 33,
+     "missed_path_years": 16,
+     "miss_rate": 0.4848,
+     "missed_usd_real": 20698.8,
+     "short_path_years": 1764,
+     "undone_path_years": 57,
+     "above_plan_path_years_V0": 2601,
+     "above_plan_path_years_VM4": 2593,
+     "above_plan_usd_real_V0": 5850795.6,
+     "above_plan_usd_real_VM4": 5845636.8
+    }
+   }
+  },
+  "mapping_offsets": {
+   "present": true,
+   "file": "checks/out/mapping_offsets.json",
+   "what": "survivor SS against the record's split; T6 offsets per record",
+   "summary": {
+    "records_without_gap_years": [
+     "IV-1_r0",
+     "IV-1_r7"
+    ],
+    "records_with_s_at_or_above_s_star": [
+     "IV-1_r1",
+     "IV-1_r5",
+     "IV-1_r6"
+    ],
+    "pre65_years_range": [
+     3,
+     8
+    ],
+    "pre65_offset_total_today_range": [
+     7304.4,
+     19478.4
+    ],
+    "ss_gap_single_minus_married_today_range": [
+     0.0,
+     120782.2
+    ],
+    "survivor_S2_owl_minus_record_pct": {
+     "IV-1_r0": -29.08,
+     "IV-1_r1": 0.01,
+     "IV-1_r2": -5.57,
+     "IV-1_r3": -22.95,
+     "IV-1_r4": -25.25,
+     "IV-1_r5": 0.01,
+     "IV-1_r6": -0.01,
+     "IV-1_r7": -1.08
+    },
+    "survivor_S1_owl_minus_record_pct": {
+     "IV-1_r0": -29.08,
+     "IV-1_r1": 0.01,
+     "IV-1_r2": -5.57,
+     "IV-1_r3": -22.95,
+     "IV-1_r4": -25.25,
+     "IV-1_r5": 0.01,
+     "IV-1_r6": -0.01,
+     "IV-1_r7": -1.08
+    },
+    "survivor_years": {
+     "IV-1_r0": {
+      "S2": 10,
+      "S1": 10
+     },
+     "IV-1_r1": {
+      "S2": 10,
+      "S1": 7
+     },
+     "IV-1_r2": {
+      "S2": 10,
+      "S1": 9
+     },
+     "IV-1_r3": {
+      "S2": 10,
+      "S1": 9
+     },
+     "IV-1_r4": {
+      "S2": 10,
+      "S1": 6
+     },
+     "IV-1_r5": {
+      "S2": 10,
+      "S1": 7
+     },
+     "IV-1_r6": {
+      "S2": 10,
+      "S1": 8
+     },
+     "IV-1_r7": {
+      "S2": 10,
+      "S1": 10
+     }
+    },
+    "reading": "T6 and the survivor arms carry these mapping offsets. Replay-against-truth classes on the same plan are unaffected. Survivor-level results (S2, S2-60, S1) are cleanest on the records with s >= s*; T6 can also be read on the records without gap years, where only the pre-65 and IRMAA offsets remain."
+   }
+  },
+  "setup_facts": {
+   "present": true,
+   "file": "checks/out/setup_facts.json",
+   "what": "convergence, gaps, first-year conversions, survivor years per setup",
+   "summary": {
+    "max_iteration_plans": [
+     {
+      "case": "IV-1_r1@S2",
+      "plan": "optimized",
+      "gap_pct": 0.1
+     },
+     {
+      "case": "IV-1_r6@S2",
+      "plan": "optimized",
+      "gap_pct": 0.1
+     },
+     {
+      "case": "IV-1_r5@xmax167",
+      "plan": "optimized",
+      "gap_pct": 0.2628
+     },
+     {
+      "case": "IV-1_r6@xmax167",
+      "plan": "optimized",
+      "gap_pct": 0.1
+     }
+    ],
+    "monotonic_plans": []
+   }
+  },
+  "audit_round1": {
+   "present": true,
+   "file": "checks/out/audit_round1.json",
+   "what": "the 13 audit issues and their verdicts",
+   "summary": {
+    "issues": 13,
+    "confirmed": 13,
+    "rejected": 0,
+    "owner_decisions_open": [
+     11
+    ]
+   }
+  }
+ },
+ "hard_rules": {
+  "broad_sources_unchanged": true,
+  "broad_files_checked": 30,
+  "changed": [],
+  "git": {
+   "/home/user/analyst-agent": {
+    "clean": true,
+    "porcelain": ""
+   },
+   "/tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/integrate": {
+    "clean": true,
+    "porcelain": ""
+   }
+  }
+ }
+}

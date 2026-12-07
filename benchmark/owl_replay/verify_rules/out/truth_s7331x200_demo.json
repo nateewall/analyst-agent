@@ -1,0 +1,85 @@
+{
+ "case": "demo",
+ "bank": "s7331x200",
+ "target": 52000.0,
+ "optimized": {
+  "figures": {
+   "probability_of_success": 0.695,
+   "shortfall_severity": 0.08482038461538469,
+   "sustainable_spending": 44233.053,
+   "median_net_to_heirs": 203348.72355377988,
+   "healthcare_risk": 0.06000000000000005,
+   "early_retirement_risk": 0.24000000000000005,
+   "inflation_risk": 0.38000000000000006
+  },
+  "wall_s": 65.34,
+  "batches": [
+   [
+    "maxSpending",
+    200,
+    26.93
+   ],
+   [
+    "maxBequest",
+    139,
+    16.72
+   ],
+   [
+    "maxSpending",
+    50,
+    6.6
+   ],
+   [
+    "maxSpending",
+    50,
+    7.63
+   ],
+   [
+    "maxSpending",
+    50,
+    7.44
+   ]
+  ],
+  "bequest_none_on_funded": 1
+ },
+ "base": {
+  "figures": {
+   "probability_of_success": 0.67,
+   "shortfall_severity": 0.09017048076923073,
+   "sustainable_spending": 44126.276000000005,
+   "median_net_to_heirs": 157284.771939041,
+   "healthcare_risk": 0.040000000000000036,
+   "early_retirement_risk": 0.24,
+   "inflation_risk": 0.32
+  },
+  "wall_s": 70.78,
+  "batches": [
+   [
+    "maxSpending",
+    200,
+    27.97
+   ],
+   [
+    "maxBequest",
+    134,
+    18.64
+   ],
+   [
+    "maxSpending",
+    50,
+    7.0
+   ],
+   [
+    "maxSpending",
+    50,
+    8.86
+   ],
+   [
+    "maxSpending",
+    50,
+    8.31
+   ]
+  ],
+  "bequest_none_on_funded": 0
+ }
+}

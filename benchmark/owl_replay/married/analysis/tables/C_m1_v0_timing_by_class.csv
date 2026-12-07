@@ -1,0 +1,4 @@
+class,paths,years_before_end_median,last_year_pct,within_3_years_pct,first_fail_age_median,worst_year_spend_median_pct
+market,3511,9.0,3.4747935061236115,13.30105383081743,86.0,64.4844
+tie,56,0.0,91.07142857142857,100.0,95.0,92.38465000000001
+rule,49,0.0,85.71428571428571,100.0,95.0,84.7801

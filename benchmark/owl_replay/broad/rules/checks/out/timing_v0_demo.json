@@ -1,0 +1,76 @@
+{
+ "case": "demo",
+ "reps": 3,
+ "optimized_100_primary_counters": {
+  "median_s": 1.676,
+  "min_s": 1.599,
+  "max_s": 1.75,
+  "success": 0.6
+ },
+ "optimized_100_primary_no_counters": {
+  "median_s": 1.548,
+  "min_s": 1.515,
+  "max_s": 1.64,
+  "success": 0.6
+ },
+ "optimized_100_legacy_no_counters": {
+  "median_s": 0.964,
+  "min_s": 0.803,
+  "max_s": 0.969,
+  "success": 0.6
+ },
+ "optimized_1000_primary_counters": {
+  "median_s": 3.162,
+  "min_s": 3.107,
+  "max_s": 3.204,
+  "success": 0.593
+ },
+ "optimized_1000_primary_no_counters": {
+  "median_s": 3.05,
+  "min_s": 2.804,
+  "max_s": 3.148,
+  "success": 0.593
+ },
+ "optimized_1000_legacy_no_counters": {
+  "median_s": 1.883,
+  "min_s": 1.639,
+  "max_s": 1.939,
+  "success": 0.593
+ },
+ "base_100_primary_counters": {
+  "median_s": 1.711,
+  "min_s": 1.703,
+  "max_s": 1.949,
+  "success": 0.59
+ },
+ "base_100_primary_no_counters": {
+  "median_s": 1.695,
+  "min_s": 1.54,
+  "max_s": 1.767,
+  "success": 0.59
+ },
+ "base_100_legacy_no_counters": {
+  "median_s": 0.92,
+  "min_s": 0.897,
+  "max_s": 0.935,
+  "success": 0.59
+ },
+ "base_1000_primary_counters": {
+  "median_s": 3.236,
+  "min_s": 2.927,
+  "max_s": 3.319,
+  "success": 0.577
+ },
+ "base_1000_primary_no_counters": {
+  "median_s": 3.04,
+  "min_s": 3.001,
+  "max_s": 3.057,
+  "success": 0.577
+ },
+ "base_1000_legacy_no_counters": {
+  "median_s": 1.867,
+  "min_s": 1.773,
+  "max_s": 1.882,
+  "success": 0.577
+ }
+}

@@ -1,0 +1,2565 @@
+{
+ "audit": "married Tier 2, audit round 1",
+ "date_pin": "2026-12-06",
+ "tier2_rev": "tier2-2",
+ "counts": {
+  "issues": 8,
+  "confirmed": 8,
+  "rejected": 0,
+  "duplicates": {
+   "8": 1
+  },
+  "major": [
+   5,
+   6
+  ]
+ },
+ "checks_rerun": {
+  "E5_tier2": {
+   "ok": true,
+   "tier2_rev": "tier2-2",
+   "tests_pass": {
+    "t01_paths": true,
+    "t02_deposits": true,
+    "t03_transfer": true,
+    "t04_splits": true,
+    "t05_hsa": true,
+    "t06_deceased": true,
+    "t07_roth_block": true,
+    "t08_vm2": true,
+    "t09_vm3": true,
+    "t10_penalty": true,
+    "t11_round1": true
+   },
+   "file": "checks/out/e5_tier2.json"
+  },
+  "E9_spouse_order": {
+   "ok": true,
+   "tier2_rev": "tier2-2",
+   "summary": {
+    "mean_path_cells": 24,
+    "mean_path_pass": 24,
+    "spouse_order_tests": 36,
+    "spouse_order_pass": 36,
+    "spouse_order_min_agree": 1.0,
+    "spouse_order_pass_need_band": 32,
+    "spouse_order_min_agree_need_band": 0.9,
+    "spouse_order_conv_mirror_max_year_diff": 6.310000000012224,
+    "spouse_order_withdrawal_mirror_max_year_diff": 1325.2199999999975
+   },
+   "failing_need_band": [
+    "tests_couple optimized V0: 0.90",
+    "tests_couple optimized VM3: 0.92",
+    "tests_couple optimized VM2: 0.91",
+    "tests_couple optimized VM2r: 0.90"
+   ],
+   "scope": "code symmetry and Owl's withdrawal split only: the reversed plans mirror the per-person conversions, eta is 0.5 for every couple and rules2 is symmetric in the person index; the conversion split is probed by e9_split_probe.py",
+   "file": "checks/out/e9_vcases.json"
+  },
+  "E9_split_probe": {
+   "ok": false,
+   "tier2_rev": "tier2-2",
+   "summary": {
+    "couples": 6,
+    "pass": 0,
+    "pass_need_band": 0,
+    "couples_failing": [
+     "age_gap_couple",
+     "big_ira_couple",
+     "couple50",
+     "couple_doc",
+     "modest_couple",
+     "tests_couple"
+    ],
+    "couples_with_alternative_within_gap": [
+     "age_gap_couple",
+     "big_ira_couple",
+     "couple50",
+     "couple_doc",
+     "modest_couple",
+     "tests_couple"
+    ],
+    "couples_no_alternative_within_gap_at_steps_tried": [],
+    "steps_tried": [
+     1.0,
+     0.5,
+     0.25,
+     0.1,
+     "gap-sized (0.5 x gap), then a tenth of it"
+    ],
+    "alternatives_tested": 15,
+    "success_disagree_within_gap_all_variants": 8,
+    "success_disagree_within_gap_by_variant": {
+     "V0": {},
+     "V1": {},
+     "V2": {},
+     "V3": {},
+     "V4": {},
+     "V5": {
+      "big_ira_couple": 4
+     },
+     "V6": {
+      "couple50": 4
+     },
+     "V7": {},
+     "VM1": {},
+     "VM4": {},
+     "VM5": {},
+     "VS1": {},
+     "VM2": {},
+     "VM2r": {},
+     "VM3": {}
+    },
+    "V0_agree_share_heirs_rel_band_within_gap": [
+     0.22,
+     0.86
+    ],
+    "V0_heirs_max_rel_diff_within_gap": 0.0649048973215434,
+    "V0_heirs_max_abs_diff_within_gap": 34686.235337310936,
+    "agree_share_heirs_rel_band_min_within_gap": {
+     "V0": 0.22,
+     "V1": 0.17,
+     "V2": 0.22,
+     "V3": 0.22,
+     "V4": 0.06,
+     "V5": 0.24,
+     "V6": 0.26,
+     "V7": 0.24,
+     "VM1": 0.14,
+     "VM4": 0.22,
+     "VM5": 0.22,
+     "VS1": 0.2,
+     "VM2": 0.19,
+     "VM2r": 0.21,
+     "VM3": 0.17
+    },
+    "median_heirs_effect_sign_change_couples": {
+     "V1": [
+      "age_gap_couple",
+      "tests_couple"
+     ],
+     "V2": [],
+     "V3": [],
+     "V4": [],
+     "V5": [],
+     "V6": [],
+     "V7": [],
+     "VM1": [
+      "age_gap_couple"
+     ],
+     "VM4": [],
+     "VM5": [],
+     "VS1": [],
+     "VM2": [
+      "couple50"
+     ],
+     "VM2r": [],
+     "VM3": [
+      "couple50"
+     ]
+    },
+    "item4_below_minus_0_5_on_some_split_couples": {
+     "V1": [
+      "age_gap_couple"
+     ],
+     "V2": [],
+     "V3": [],
+     "V4": [
+      "age_gap_couple",
+      "big_ira_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "V5": [
+      "age_gap_couple",
+      "big_ira_couple"
+     ],
+     "V6": [],
+     "V7": [],
+     "VM1": [
+      "couple50",
+      "tests_couple"
+     ],
+     "VM4": [],
+     "VM5": [],
+     "VS1": [],
+     "VM2": [
+      "couple50",
+      "modest_couple"
+     ],
+     "VM2r": [],
+     "VM3": []
+    },
+    "item4_below_minus_0_5_on_every_split_couples": {
+     "V1": [],
+     "V2": [],
+     "V3": [],
+     "V4": [
+      "age_gap_couple",
+      "big_ira_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "V5": [
+      "big_ira_couple"
+     ],
+     "V6": [],
+     "V7": [],
+     "VM1": [
+      "couple50"
+     ],
+     "VM4": [],
+     "VM5": [],
+     "VS1": [],
+     "VM2": [],
+     "VM2r": [],
+     "VM3": []
+    },
+    "rule_failures_0_1pct_same_every_split": {
+     "V1": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V2": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V3": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V4": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V5": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": false,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V6": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": false,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V7": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM1": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM4": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM5": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VS1": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM2": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM2r": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM3": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     }
+    },
+    "couples_with_truth": [
+     "age_gap_couple",
+     "big_ira_couple",
+     "couple50",
+     "couple_doc",
+     "modest_couple",
+     "tests_couple"
+    ],
+    "control_agreement_min_V0": 0.74,
+    "control_paired_effect_change_max_usd": {
+     "VM2": 1.1465268036117777,
+     "VM2r": 0.0,
+     "VM3": 5.702855505543994
+    },
+    "replay_jobs": 44,
+    "replay_s": 141.4,
+    "solve_and_replay_wall_s": 2275.9,
+    "raw_saved": "2026-12-07 12:52:26",
+    "from_raw": true,
+    "wall_s": 0.0
+   },
+   "file": "checks/out/e9_split_probe.json"
+  },
+  "E8_tiers": {
+   "ok": true,
+   "tier2_rev": "tier2-2",
+   "summary": {
+    "M1": {
+     "cells": 16,
+     "pass": 16,
+     "replays": 320,
+     "max_abs_usd_any_key": 0.0,
+     "max_spend_rel_need": 0.0,
+     "max_heirs_abs": 0.0,
+     "success_disagree_total": 0,
+     "max_conv_total_diff_nominal": 0.0,
+     "view_reproduces_tier1_all": true,
+     "figures_counters_v0_pass": 16
+    },
+    "S2": {
+     "cells": 16,
+     "pass": 16,
+     "replays": 320,
+     "max_abs_usd_any_key": 30.156167,
+     "max_spend_rel_need": 5.4145801987258405e-06,
+     "max_heirs_abs": 3.65034,
+     "success_disagree_total": 0,
+     "max_conv_total_diff_nominal": 2.8211,
+     "view_reproduces_tier1_all": true,
+     "conv_per_year_max_by_variant": {
+      "V0": 0.960187,
+      "V1": 0.646896,
+      "V2": 0.646896,
+      "V3": 0.646896,
+      "V4": 0.0,
+      "V5": 3.821106,
+      "V6": 0.368272,
+      "V7": 0.416595,
+      "VM1": 0.646896,
+      "VM4": 0.646896,
+      "VM5": 0.661032,
+      "VS1": 0.646896
+     },
+     "conv_over_token_1usd": [
+      "V5"
+     ],
+     "conv_over_token_note": "V5 (fixed real dollars) converts whatever pre-tax is left once the plan's fixed conversion exceeds it; Tier 1 carries p2's $1 token inside the holder's pre-tax balance, where it compounds at the plan's returns (about $3.6 by year 19 on IV-1_r3@S2), while Tier 2 keeps it on p2, who draws it out early. The difference is the compounded token, not a rule difference."
+    },
+    "wall_s": 892.4
+   },
+   "file": "checks/out/e8_tiers.json"
+  },
+  "E7_tier2": {
+   "ok": true,
+   "tier2_rev": "tier2-2",
+   "summary": {
+    "cells": 4,
+    "pass": 4,
+    "exact_floor_heirs_g0_minus_need_range": [
+     -0.01,
+     0.02
+    ],
+    "floor_heirs_g0_minus_need_range": [
+     -31.7,
+     -10.74
+    ],
+    "floor0_g0_minus_need_range": [
+     -31.7,
+     -10.74
+    ],
+    "loop_floor_heirs_within_bar": 2,
+    "not_solved": [],
+    "past_conversions_all_zero": true,
+    "wall_s": 847.2
+   },
+   "file": "checks/out/e7_tier2.json"
+  },
+  "grid_cell_identity": {
+   "ok": true,
+   "compared": 675,
+   "identical": 675,
+   "differ": {},
+   "old_cells": 1170
+  },
+  "E1_E6": {
+   "rerun": false,
+   "reason": "no shared rule code changed: every shared file's md5 equals the md5 recorded at the full run's start, so single-person cells are untouched",
+   "shared_md5_unchanged": true
+  }
+ },
+ "shared_code": {
+  "rules/replay_base.py": {
+   "md5": "a8880a589e93ad88d8448976430ceeed",
+   "md5_at_start": "a8880a589e93ad88d8448976430ceeed"
+  },
+  "rules/rules.py": {
+   "md5": "267b9c6181104c9cbde56bcf69b63fa6",
+   "md5_at_start": "267b9c6181104c9cbde56bcf69b63fa6"
+  },
+  "rules/cases.py": {
+   "md5": "27d4e31e6b258a1001e16093e8e46ee2",
+   "md5_at_start": "27d4e31e6b258a1001e16093e8e46ee2"
+  },
+  "rules/run_cell.py": {
+   "md5": "163feb273fcdc65b63271643b243686b",
+   "md5_at_start": "163feb273fcdc65b63271643b243686b"
+  },
+  "rules/truth_cell.py": {
+   "md5": "eef11aabab8479a81b25354e4bce53c5",
+   "md5_at_start": "eef11aabab8479a81b25354e4bce53c5"
+  },
+  "run/grid.py": {
+   "md5": "1c85bc02f3e909436fd27cf935dbfcf5",
+   "md5_at_start": "1c85bc02f3e909436fd27cf935dbfcf5"
+  },
+  "run/grid_married.py": {
+   "md5": "2ccf033bcb249a7229dc1f2f8432aff5",
+   "md5_at_start": "2ccf033bcb249a7229dc1f2f8432aff5"
+  }
+ },
+ "files_changed": [
+  {
+   "path": "rules/rules2.py",
+   "md5_before": "8eeb202b11feded0c446c4aabb318f45",
+   "md5_after": "59e9983debeb75177c1d7315bc2556bc",
+   "what": "TIER2_REV tier2-2; per-person and pre-n_d T4 counters; net (post-cap) T3 and VM2 counters; per-person retainer counters; VM2r (retainer guard); RuleParams2.roth_draw_next4"
+  },
+  {
+   "path": "rules/cases2.py",
+   "md5_before": "f43f8e975c4e79cac26911b71c0674d1",
+   "md5_after": "f217e84300c1e7592adb1c18af843fad",
+   "what": "plan_info2 adds convergence, objective_value, owl_gap and loop_gap (loop_gap2); build_setup2 and the setup cache key unchanged"
+  },
+  {
+   "path": "run/grid_tier2.py",
+   "md5_before": "db45f3a0bac7ca19844a337fd89f6382",
+   "md5_after": "8660b9980bd3e35001c997aeef372a77",
+   "what": "VM2r cells (optimized plan); truth set tier2_truth_today (12 couple base cells)"
+  },
+  {
+   "path": "run/truth_tier2.py",
+   "md5_before": "da944c0429b375c987fa1b97f3bf8176",
+   "md5_after": "1f23b1ebdbaa2aa3ef3feddbebfc3cdf",
+   "what": "runs tier2_truth_today with CFG=today"
+  },
+  {
+   "path": "checks/e5_tier2.py",
+   "md5_before": "c5c5172e3642c25c506fbc53c94f98f0",
+   "md5_after": "51ed1656903aa4ac1be6d9cda29c42aa",
+   "what": "t02 adds a deposit replay at eta 0.3; new t11_round1 (T4 lead/split counters, retainer by person, the cap's closed form for the net counters, VM2r)"
+  },
+  {
+   "path": "checks/e9_vcases.py",
+   "md5_before": "5ce51d9c3f28f92fcdd33f267f87afbc",
+   "md5_after": "2e4f5f257f8d34bc94a91adb84dbc1c9",
+   "what": "states the spouse-order scope; VM2r rows; both heirs bands"
+  },
+  {
+   "path": "checks/e8_tiers.py",
+   "md5_before": "ecf7151558dfc1c5bc57d767fa9e7505",
+   "md5_after": "4a9536b8c11867330fb701e381baa3f1",
+   "what": "records tier2_rev"
+  },
+  {
+   "path": "checks/e7_tier2.py",
+   "md5_before": "68124cbf80de4355a0764f8e0e474f4e",
+   "md5_after": "83867709415e297079e31b6bdeacb6ed",
+   "what": "records tier2_rev"
+  },
+  {
+   "path": "analysis_t2/t2_summary.py",
+   "md5_before": "88e1d656175a582944089e49d3aa8b73",
+   "md5_after": "55753ff5b99e3558ffebf5b8e72ea4f2",
+   "what": "T3 before and after the cap; T4 before n_d; retainer table for every variant and next to each adoption row; plan flags; the couples' own b_m terms; both spouse-order bands; the split probe and the VM2/VM3 reading; analysis choices named"
+  }
+ ],
+ "files_added": [
+  {
+   "path": "checks/e9_split_probe.py",
+   "md5": "6a31393d8a53885d76368a71449ad666"
+  },
+  {
+   "path": "checks/audit_t2/cell_identity.py",
+   "md5": "96ed24d5886fc38d980fc300ee6b4a7a"
+  },
+  {
+   "path": "checks/audit_t2/run_round1_checks.sh",
+   "md5": "cadf12bfa3679eae21efb7c4e73a7b13"
+  },
+  {
+   "path": "checks/audit_t2/write_round1_verdicts.py",
+   "md5": "16b2ac38cf513810e2aeca7e7e870cd6"
+  },
+  {
+   "path": "run/run_tier2_replay.sh",
+   "md5": "3e3b56b3eed3860382e67c45fd0a1134"
+  }
+ ],
+ "issues": [
+  {
+   "n": 1,
+   "severity": "minor",
+   "title": "T4(a) reads rmd_over_cap_p<k> path-years, which count a year for both spouses when both have RMDs and pool the survivor's years after n_d; EVENT_DOC2 described it wrongly",
+   "verdict": "confirmed; fixed",
+   "change": [
+    "rules2: rmd_over_cap_lead_p<k> (years before n_d, each rmd_over_cap path-year once, for the spouse with the larger RMD) and rmd_over_cap_pre_nd_p<k> (the same years' dollars split pro rata to the RMDs); EVENT_DOC2 now says rmd_over_cap_p<k> counts a year for each spouse with an RMD",
+    "t2_summary trigger_t4: clause (a) on the lead path-years before n_d; the dollar share and the old all-years, double-counted share reported next to it; clause (b) unchanged (survivor years)"
+   ],
+   "evidence": {
+    "e5_t11_lead_equals_household_path_years_before_nd": {
+     "tests_couple": [
+      162,
+      162
+     ],
+     "couple_doc": [
+      200,
+      200
+     ],
+     "couple50": [
+      1046,
+      1046
+     ],
+     "modest_couple": [
+      121,
+      121
+     ],
+     "age_gap_couple": [
+      9,
+      9
+     ]
+    },
+    "e5_t11_lead_usd_equals_split_usd_V0": {
+     "tests_couple": [
+      4899043.22,
+      4899043.22
+     ],
+     "couple_doc": [
+      11593512.19,
+      11593512.19
+     ],
+     "couple50": [
+      57086546.21,
+      57086546.21
+     ],
+     "modest_couple": [
+      1707512.3,
+      1707512.3
+     ],
+     "age_gap_couple": [
+      45065.35,
+      45065.35
+     ]
+    },
+    "grid_T4": {
+     "older_share_lead_path_years_before_nd": 0.3050195782422041,
+     "older_share_usd_before_nd": 0.35500975293148385,
+     "older_share_all_years_path_years_double_counted": 0.37129951293678787,
+     "lead_path_years_before_nd_older_younger": [
+      12931.0,
+      29463.0
+     ],
+     "all_years_path_years_older_younger": [
+      42004.0,
+      71123.0
+     ],
+     "a_fires": false,
+     "a_fires_by_usd": false,
+     "b_fires": true,
+     "b_possible": true,
+     "T4_fires": true
+    }
+   }
+  },
+  {
+   "n": 2,
+   "severity": "minor",
+   "title": "The spouse-order gate has little power: every couple's eta is 0.5 and Owl's reversed solves mirror the conversion split",
+   "verdict": "confirmed; fixed (a split control with eta != 0.5, the gate's scope stated, the conversion split probed separately: issue 6)",
+   "change": [
+    "checks/e5_tier2.py t02: a deposit replay at eta 0.3 (dataclasses.replace of the plan params): deposits split 0.7/0.3 before n_d, all to the survivor after",
+    "checks/e9_vcases.py: the gate's scope stated in the output (code symmetry and Owl's withdrawal split only); VM2r rows; the need band reported",
+    "checks/e9_split_probe.py (issue 6)"
+   ],
+   "evidence": {
+    "e5_t02_eta_0.3": {
+     "tests_couple": {
+      "replay_split_err": 0.0,
+      "p2_share_of_deposits_before_nd": 0.3000000000000001,
+      "deceased_after_nd_max": 0.0,
+      "per_person_balances_differ_from_eta_0.5_max": 275244.9744250502
+     },
+     "age_gap_couple": {
+      "replay_split_err": 0.0,
+      "p2_share_of_deposits_before_nd": 0.3000000000000001,
+      "deceased_after_nd_max": 0.0,
+      "per_person_balances_differ_from_eta_0.5_max": 41861.49645988924
+     }
+    },
+    "e9_spouse_order_conv_mirror_max_year_diff_usd": 6.310000000012224,
+    "e9_spouse_order_withdrawal_mirror_max_year_diff_usd": 1325.2199999999975
+   }
+  },
+  {
+   "n": 3,
+   "severity": "minor",
+   "title": "T3 and vm2_moved are measured before the household income cap",
+   "verdict": "confirmed; fixed (T3 reported before and after the cap; VM2's net post-cap effect stored)",
+   "change": [
+    "rules2: xmax_other_room_net (the part of the other spouse's room that survives the same year's household cap: clip(H - X_without_move, 0, room), H = max(0, max(P1cap, RMD) - W1)) and vm2_net_added (VM2's household conversion after the cap minus what it would have been without the move)",
+    "t2_summary trigger_t3: pct and pct_net, a_fires and a_fires_net, T3_fires and T3_fires_net, net_share_of_usd"
+   ],
+   "evidence": {
+    "e5_t11_one_year_closed_form_err_usd": 2.9103830456733704e-11,
+    "tests_couple_optimized_base_mc100": {
+     "VM2_moved_usd": 2224490.0,
+     "VM2_net_added_usd": 71796.0
+    },
+    "mc100_base_VM2_moved_vs_net_by_couple": {
+     "couple_doc": [
+      1063763.0,
+      23663.0
+     ],
+     "tests_couple": [
+      2224490.0,
+      71796.0
+     ],
+     "couple50": [
+      1610907.0,
+      72651.0
+     ],
+     "big_ira_couple": [
+      10716468.0,
+      254735.0
+     ],
+     "modest_couple": [
+      891445.0,
+      9923.0
+     ],
+     "age_gap_couple": [
+      496287.0,
+      0.0
+     ]
+    },
+    "grid_T3": {
+     "pct": 3.5549504950495048,
+     "pct_net": 0.6435643564356436,
+     "xmax_other_room_usd": 177428478.6,
+     "xmax_other_room_net_usd": 4870018.62,
+     "net_share_of_usd": 0.027447784360362545,
+     "a_fires": false,
+     "a_fires_net": false,
+     "b_pretax_heavy": false,
+     "T3_fires": false,
+     "T3_fires_net": false
+    }
+   }
+  },
+  {
+   "n": 4,
+   "severity": "minor",
+   "title": "b_m and convergence: plan_info2 had no convergence field; the couples' own b_m terms were not used",
+   "verdict": "confirmed; fixed",
+   "change": [
+    "cases2: plan_info2 records Owl's convergence type, objective, gap and loop_gap2 (the largest gap of Owl's accepted iterate to the exact tax, IRMAA and NIIT formulas, by kind and year)",
+    "t2_summary: plan flags (non-monotonic plans flagged) joined to the success and class tables; b_m = max(records' b_m, couples' F03 vs today gap on the 12 base cells, Owl's largest miss on V0 'rule funds, Owl fails' paths at 0.1%)",
+    "run/grid_tier2.py + run/truth_tier2.py: truth set tier2_truth_today (12 cells, CFG=today)"
+   ],
+   "evidence": {
+    "b_m_terms": {
+     "records_b_m": 0.004401617089869743,
+     "term1_f03_vs_today_max_gap": 0.0028419354838709206,
+     "term1_cells": 12,
+     "term1_flips": 0,
+     "term1_where": {
+      "case": "modest_couple",
+      "plan": "optimized",
+      "path": 83
+     },
+     "term2_v0_rule_funds_owl_fails_paths": 0,
+     "term2_v0_max_owl_miss": 0.0,
+     "b_m": 0.004401617089869743,
+     "rule": "b_m for the couples is the larger of the records' b_m (tables/B_bm.json) and the couples' own two terms (F03 against 'today' on the couple base cells; Owl's largest miss on V0 'rule funds, Owl fails' paths at 0.1%)."
+    },
+    "plan_flags": [
+     {
+      "case": "age_gap_couple",
+      "plan": "base",
+      "convergence": "oscillatory (cycle length 2)",
+      "loop_gap_worst_usd": 10377.35,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 25.0,
+      "loop_flag": true
+     },
+     {
+      "case": "age_gap_couple",
+      "plan": "optimized",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 93.43,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 3.0,
+      "loop_flag": true
+     },
+     {
+      "case": "big_ira_couple",
+      "plan": "base",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 529.66,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 0.0,
+      "loop_flag": true
+     },
+     {
+      "case": "big_ira_couple",
+      "plan": "optimized",
+      "convergence": "monotonic",
+      "loop_gap_worst_usd": 0.03,
+      "loop_gap_worst_kind": "niit",
+      "loop_gap_worst_year": 22.0,
+      "loop_flag": false
+     },
+     {
+      "case": "couple50",
+      "plan": "base",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 968.72,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 12.0,
+      "loop_flag": true
+     },
+     {
+      "case": "couple50",
+      "plan": "optimized",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 1449.98,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 48.0,
+      "loop_flag": true
+     },
+     {
+      "case": "couple_doc",
+      "plan": "base",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 415.23,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 17.0,
+      "loop_flag": true
+     },
+     {
+      "case": "couple_doc",
+      "plan": "optimized",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 823.33,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 13.0,
+      "loop_flag": true
+     },
+     {
+      "case": "modest_couple",
+      "plan": "base",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 1221.07,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 14.0,
+      "loop_flag": true
+     },
+     {
+      "case": "modest_couple",
+      "plan": "optimized",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 112.17,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 1.0,
+      "loop_flag": true
+     },
+     {
+      "case": "tests_couple",
+      "plan": "base",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 1097.81,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 12.0,
+      "loop_flag": true
+     },
+     {
+      "case": "tests_couple",
+      "plan": "optimized",
+      "convergence": "oscillatory",
+      "loop_gap_worst_usd": 1635.61,
+      "loop_gap_worst_kind": "ordinary_income",
+      "loop_gap_worst_year": 30.0,
+      "loop_flag": true
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "severity": "major",
+   "title": "VM2 raises Roth retainer breaches on the receiving spouse",
+   "verdict": "confirmed; fixed (retainer reported for every variant and next to each adoption row; VM2r sensitivity; effect stated). The retainer stays tracked, not enforced (owner default).",
+   "change": [
+    "rules2: roth_retainer_breach_p<k> (by person); VM2r = VM2 that moves conversion only into a spouse whose plan draws no Roth in the next four years (start-of-year plan information), vm2r_blocked counts what the guard stops",
+    "t2_summary: T2_retainer.csv (every variant, by plan; 'rule funds, Owl fails' paths at 0.1% and b_m and how many carry breach years); retainer columns and notes on the VM2, VM2r, VM3, V6 and V7 adoption rows"
+   ],
+   "effect": "On mc100 base (optimized plans), VM2 adds Roth retainer breaches on 5 of 6 couples ($70k to $1.72M real over 100 paths; V0 has $0 except modest_couple's $508), while its net post-cap conversion is small ($0 to $255k) and its median-heirs change is -$1,835 to +$144. VM2r blocks 86-100% of VM2's moves, adds no net conversion on any couple, has V0's retainer figures and V0's results. The guard is blunt: it also blocks big_ira_couple's moves, which caused no breach. So VM2's small measured effect cannot be separated from the retainer breaches it causes; VM2 is reported with its breaches next to it.",
+   "evidence": {
+    "mc100_base_optimized_by_couple": {
+     "couple_doc": {
+      "VM2_retainer_breach_usd": 148914.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 1063763.0,
+      "VM2_net_added_usd": 23663.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 1035332.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       246483.0,
+       246184.0,
+       246483.0,
+       246812.0
+      ]
+     },
+     "tests_couple": {
+      "VM2_retainer_breach_usd": 1717204.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 2224490.0,
+      "VM2_net_added_usd": 71796.0,
+      "VM2r_moved_usd": 285501.0,
+      "VM2r_blocked_usd": 1797436.0,
+      "VM2r_blocked_share": 0.863,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       718239.0,
+       717915.0,
+       718239.0,
+       721695.0
+      ]
+     },
+     "couple50": {
+      "VM2_retainer_breach_usd": 295472.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 1610907.0,
+      "VM2_net_added_usd": 72651.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 1560285.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       396079.0,
+       394718.0,
+       396079.0,
+       397134.0
+      ]
+     },
+     "big_ira_couple": {
+      "VM2_retainer_breach_usd": 0.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 10716468.0,
+      "VM2_net_added_usd": 254735.0,
+      "VM2r_moved_usd": 118.0,
+      "VM2r_blocked_usd": 9887887.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       2708388.0,
+       2706552.0,
+       2708388.0,
+       2705317.0
+      ]
+     },
+     "modest_couple": {
+      "VM2_retainer_breach_usd": 724348.0,
+      "V0_retainer_breach_usd": 508.0,
+      "VM2r_retainer_breach_usd": 508.0,
+      "VM2_moved_usd": 891445.0,
+      "VM2_net_added_usd": 9923.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 799557.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       253641.0,
+       253786.0,
+       253641.0,
+       251765.0
+      ]
+     },
+     "age_gap_couple": {
+      "VM2_retainer_breach_usd": 70117.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2_moved_usd": 496287.0,
+      "VM2_net_added_usd": 0.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 430394.0,
+      "VM2r_blocked_share": 1.0,
+      "VM2r_net_added_usd": 0.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       204421.0,
+       204421.0,
+       204421.0,
+       205733.0
+      ]
+     }
+    },
+    "e5_t11_VM2r": {
+     "tests_couple": {
+      "guard_blocked_usd": 1797435.6,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     },
+     "couple_doc": {
+      "guard_blocked_usd": 1035331.78,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     },
+     "couple50": {
+      "guard_blocked_usd": 1560284.58,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     },
+     "modest_couple": {
+      "guard_blocked_usd": 799556.75,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     },
+     "age_gap_couple": {
+      "guard_blocked_usd": 430394.44,
+      "moves_into_guarded_spouse": 0,
+      "moved_plus_blocked_vs_VM2_err": 0.0
+     }
+    },
+    "grid_retainer": {
+     "V0": {
+      "cells": 120,
+      "paths": 12000,
+      "roth_retainer_breach_py": 590,
+      "roth_retainer_breach_paths": 274,
+      "roth_retainer_breach_usd": 12421.59,
+      "roth_retainer_breach_p1_py": 24,
+      "roth_retainer_breach_p1_paths": 24,
+      "roth_retainer_breach_p1_usd": 4045.08,
+      "roth_retainer_breach_p2_py": 575,
+      "roth_retainer_breach_p2_paths": 267,
+      "roth_retainer_breach_p2_usd": 8376.52,
+      "rule_funds_owl_fails_0.1%": 0,
+      "rule_funds_owl_fails_0.1%_with_breach": 0,
+      "rule_funds_owl_fails_b_m": 0,
+      "rule_funds_owl_fails_b_m_with_breach": 0
+     },
+     "VM2": {
+      "cells": 60,
+      "paths": 6000,
+      "roth_retainer_breach_py": 4846,
+      "roth_retainer_breach_paths": 2782,
+      "roth_retainer_breach_usd": 32892299.469999995,
+      "roth_retainer_breach_p1_py": 358,
+      "roth_retainer_breach_p1_paths": 358,
+      "roth_retainer_breach_p1_usd": 831409.52,
+      "roth_retainer_breach_p2_py": 4497,
+      "roth_retainer_breach_p2_paths": 2442,
+      "roth_retainer_breach_p2_usd": 32060889.94,
+      "rule_funds_owl_fails_0.1%": 0,
+      "rule_funds_owl_fails_0.1%_with_breach": 0,
+      "rule_funds_owl_fails_b_m": 0,
+      "rule_funds_owl_fails_b_m_with_breach": 0
+     },
+     "VM2r": {
+      "cells": 60,
+      "paths": 6000,
+      "roth_retainer_breach_py": 590,
+      "roth_retainer_breach_paths": 274,
+      "roth_retainer_breach_usd": 12421.59,
+      "roth_retainer_breach_p1_py": 24,
+      "roth_retainer_breach_p1_paths": 24,
+      "roth_retainer_breach_p1_usd": 4045.08,
+      "roth_retainer_breach_p2_py": 575,
+      "roth_retainer_breach_p2_paths": 267,
+      "roth_retainer_breach_p2_usd": 8376.52,
+      "rule_funds_owl_fails_0.1%": 0,
+      "rule_funds_owl_fails_0.1%_with_breach": 0,
+      "rule_funds_owl_fails_b_m": 0,
+      "rule_funds_owl_fails_b_m_with_breach": 0
+     },
+     "VM3": {
+      "cells": 120,
+      "paths": 12000,
+      "roth_retainer_breach_py": 333,
+      "roth_retainer_breach_paths": 206,
+      "roth_retainer_breach_usd": 11285.2,
+      "roth_retainer_breach_p1_py": 21,
+      "roth_retainer_breach_p1_paths": 21,
+      "roth_retainer_breach_p1_usd": 9126.06,
+      "roth_retainer_breach_p2_py": 312,
+      "roth_retainer_breach_p2_paths": 186,
+      "roth_retainer_breach_p2_usd": 2159.15,
+      "rule_funds_owl_fails_0.1%": 0,
+      "rule_funds_owl_fails_0.1%_with_breach": 0,
+      "rule_funds_owl_fails_b_m": 0,
+      "rule_funds_owl_fails_b_m_with_breach": 0
+     },
+     "V6": {
+      "cells": 120,
+      "paths": 12000,
+      "roth_retainer_breach_py": 9341,
+      "roth_retainer_breach_paths": 3470,
+      "roth_retainer_breach_usd": 50608374.620000005,
+      "roth_retainer_breach_p1_py": 1708,
+      "roth_retainer_breach_p1_paths": 823,
+      "roth_retainer_breach_p1_usd": 21118927.509999998,
+      "roth_retainer_breach_p2_py": 7866,
+      "roth_retainer_breach_p2_paths": 2953,
+      "roth_retainer_breach_p2_usd": 29489447.130000003,
+      "rule_funds_owl_fails_0.1%": 6,
+      "rule_funds_owl_fails_0.1%_with_breach": 1,
+      "rule_funds_owl_fails_b_m": 0,
+      "rule_funds_owl_fails_b_m_with_breach": 0
+     },
+     "V7": {
+      "cells": 120,
+      "paths": 12000,
+      "roth_retainer_breach_py": 3999,
+      "roth_retainer_breach_paths": 2252,
+      "roth_retainer_breach_usd": 9251588.51,
+      "roth_retainer_breach_p1_py": 991,
+      "roth_retainer_breach_p1_paths": 626,
+      "roth_retainer_breach_p1_usd": 7619034.3,
+      "roth_retainer_breach_p2_py": 3017,
+      "roth_retainer_breach_p2_paths": 1651,
+      "roth_retainer_breach_p2_usd": 1632554.21,
+      "rule_funds_owl_fails_0.1%": 0,
+      "rule_funds_owl_fails_0.1%_with_breach": 0,
+      "rule_funds_owl_fails_b_m": 0,
+      "rule_funds_owl_fails_b_m_with_breach": 0
+     }
+    },
+    "grid_adoption_rows": {
+     "VM2": {
+      "trigger_fired": false,
+      "adopt": {
+       "0.1%": false,
+       "b_m": false
+      },
+      "gate_passed": false,
+      "adopt_blocked_by_gate": true,
+      "retainer_cells": 60,
+      "retainer_plans": [
+       "optimized"
+      ],
+      "retainer_cells_var": 60,
+      "retainer_breach_py_var": 4846,
+      "retainer_breach_paths_var": 2782,
+      "retainer_breach_usd_var": 32892299.469999995,
+      "rule_funds_owl_fails_0.1%_var": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_var": 0,
+      "retainer_cells_V0": 60,
+      "retainer_breach_py_V0": 590,
+      "retainer_breach_paths_V0": 274,
+      "retainer_breach_usd_V0": 12421.59,
+      "rule_funds_owl_fails_0.1%_V0": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+      "reading": "conditional on Owl's per-person split",
+      "note": "VM2's measured effect includes Roth retainer breaches: the moved conversions are drawn by the receiving spouse's planned Roth shares inside Owl's four-year retainer (see retainer_breach_*); VM2r is the sensitivity without that. VM2 can only add conversion where the household income cap has room (T3 xmax_other_room_net)."
+     },
+     "VM2r": {
+      "trigger_fired": false,
+      "adopt": {
+       "0.1%": false,
+       "b_m": false
+      },
+      "gate_passed": false,
+      "adopt_blocked_by_gate": true,
+      "retainer_cells": 60,
+      "retainer_plans": [
+       "optimized"
+      ],
+      "retainer_cells_var": 60,
+      "retainer_breach_py_var": 590,
+      "retainer_breach_paths_var": 274,
+      "retainer_breach_usd_var": 12421.59,
+      "rule_funds_owl_fails_0.1%_var": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_var": 0,
+      "retainer_cells_V0": 60,
+      "retainer_breach_py_V0": 590,
+      "retainer_breach_paths_V0": 274,
+      "retainer_breach_usd_V0": 12421.59,
+      "rule_funds_owl_fails_0.1%_V0": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+      "reading": "conditional on Owl's per-person split",
+      "note": "VM2 moving conversion only into a spouse with no planned Roth draw in the next four years; same trigger as VM2 (T3)"
+     },
+     "VM3": {
+      "trigger_fired": true,
+      "adopt": {
+       "0.1%": false,
+       "b_m": false
+      },
+      "gate_passed": false,
+      "adopt_blocked_by_gate": true,
+      "retainer_cells": 120,
+      "retainer_plans": [
+       "base",
+       "optimized"
+      ],
+      "retainer_cells_var": 120,
+      "retainer_breach_py_var": 333,
+      "retainer_breach_paths_var": 206,
+      "retainer_breach_usd_var": 11285.2,
+      "rule_funds_owl_fails_0.1%_var": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_var": 0,
+      "retainer_cells_V0": 120,
+      "retainer_breach_py_V0": 590,
+      "retainer_breach_paths_V0": 274,
+      "retainer_breach_usd_V0": 12421.59,
+      "rule_funds_owl_fails_0.1%_V0": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+      "reading": "conditional on Owl's per-person split"
+     },
+     "V6": {
+      "trigger_fired": null,
+      "adopt": {
+       "0.1%": false,
+       "b_m": false
+      },
+      "retainer_cells": 120,
+      "retainer_plans": [
+       "base",
+       "optimized"
+      ],
+      "retainer_cells_var": 120,
+      "retainer_breach_py_var": 9341,
+      "retainer_breach_paths_var": 3470,
+      "retainer_breach_usd_var": 50608374.620000005,
+      "rule_funds_owl_fails_0.1%_var": 6,
+      "rule_funds_owl_fails_0.1%_with_breach_var": 1,
+      "retainer_cells_V0": 120,
+      "retainer_breach_py_V0": 590,
+      "retainer_breach_paths_V0": 274,
+      "retainer_breach_usd_V0": 12421.59,
+      "rule_funds_owl_fails_0.1%_V0": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+      "note": "reported, not adopted: puts Roth ahead of some pre-tax"
+     },
+     "V7": {
+      "trigger_fired": null,
+      "adopt": {
+       "0.1%": false,
+       "b_m": false
+      },
+      "retainer_cells": 120,
+      "retainer_plans": [
+       "base",
+       "optimized"
+      ],
+      "retainer_cells_var": 120,
+      "retainer_breach_py_var": 3999,
+      "retainer_breach_paths_var": 2252,
+      "retainer_breach_usd_var": 9251588.51,
+      "rule_funds_owl_fails_0.1%_var": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_var": 0,
+      "retainer_cells_V0": 120,
+      "retainer_breach_py_V0": 590,
+      "retainer_breach_paths_V0": 274,
+      "retainer_breach_usd_V0": 12421.59,
+      "rule_funds_owl_fails_0.1%_V0": 0,
+      "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+      "note": "reported, not adopted: puts Roth ahead of some pre-tax"
+     }
+    }
+   }
+  },
+  {
+   "n": 6,
+   "severity": "major",
+   "title": "The gate cannot test the conversion split",
+   "verdict": "confirmed; fixed: probe added (checks/e9_split_probe.py); it does not pass, so VM2/VM2r/VM3 are read as conditional on Owl's per-person split (round 2: the probe fails on every couple with an equally good alternative split, and heirs-level figures of every variant are conditional on the split; VM2/VM2r/VM3 are not adoptable while it fails)",
+   "change": [
+    "checks/e9_split_probe.py: per couple, Owl re-solved (case objective, core.solve) with the per-person conversions pinned: control (same split), move_all and move_half (conversion moved from the larger converter to the other spouse, household conversion unchanged every year); V0/VM2/VM2r/VM3 replayed on mc100 base against the original",
+    "t2_summary: vm2_vm3_reading = robust only when the spouse-order gate AND the probe pass; otherwise 'conditional on Owl's per-person split', written on the VM2, VM2r and VM3 adoption rows",
+    "(round 2) e9_split_probe: steps 0.25 and 0.1 and a gap-sized step added; every variant replayed on the alternatives within the gap, with rule failures at 0.1% where Owl truth exists; the 'split_determined' label replaced by no_alternative_within_gap_at_steps_tried",
+    "(round 2) t2_summary: gate_passed separate from trigger_fired on the VM2/VM2r/VM3 adoption rows (adopt = trigger AND gate AND items); heirs_split_reading and item4_split_sensitivity on every adoption row"
+   ],
+   "finding": "(Corrected in Tier 2 audit round 2; the round-1 text came from a probe that tried only 50% and 100% moves.) Moving part of the larger converter's conversions to the other spouse (steps of 100%, 50%, 25%, 10% and a step sized to half the plan's gap) gives an equally good Owl plan (objective within the plan's 0.1% gap) on 6 of 6 couples. The probe therefore fails on 6 of 6 couples, not 1 of 6. Success never changed on any path between equally good splits for V0, VM2, VM2r, VM3 or any other variant except V5 (big_ira_couple: 4 (path, split) pairs) and V6 (couple50: 4 (path, split) pairs); rule failures at 0.1% are the same count on every equally good split on the couples with Owl truth so far (age_gap_couple, big_ira_couple, couple50, couple_doc, modest_couple, tests_couple) except V5 on big_ira_couple, V6 on couple50. Heirs are not robust: on the equally good splits V0's own per-path heirs agree with the original's within the heirs-relative band on 22% to 86% of paths (bar 99%), the largest gap 6.5% of a path's heirs and $34,686 at most; the paired median-heirs effects of VM2 and VM3 against V0 change size between equally good splits, and sign on couple50. Owl's re-solve with the SAME split (control) moves V0 and each variant together: their paired median-heirs differences change by at most $6, so the control says nothing about the size of the variant effects (the round-1 'within re-solve noise' argument is dropped). Reading: success and rule-failure counts are robust to Owl's per-person split (except V5 and V6, as listed); heirs-level Tier 2 figures (median heirs, adoption item 4) of every variant are conditional on it; VM2, VM2r and VM3 cannot be adopted while the probe fails.",
+   "evidence": {
+    "split_probe_summary": {
+     "couples": 6,
+     "pass": 0,
+     "pass_need_band": 0,
+     "couples_failing": [
+      "age_gap_couple",
+      "big_ira_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "couples_with_alternative_within_gap": [
+      "age_gap_couple",
+      "big_ira_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "couples_no_alternative_within_gap_at_steps_tried": [],
+     "steps_tried": [
+      1.0,
+      0.5,
+      0.25,
+      0.1,
+      "gap-sized (0.5 x gap), then a tenth of it"
+     ],
+     "alternatives_tested": 15,
+     "success_disagree_within_gap_all_variants": 8,
+     "success_disagree_within_gap_by_variant": {
+      "V0": {},
+      "V1": {},
+      "V2": {},
+      "V3": {},
+      "V4": {},
+      "V5": {
+       "big_ira_couple": 4
+      },
+      "V6": {
+       "couple50": 4
+      },
+      "V7": {},
+      "VM1": {},
+      "VM4": {},
+      "VM5": {},
+      "VS1": {},
+      "VM2": {},
+      "VM2r": {},
+      "VM3": {}
+     },
+     "V0_agree_share_heirs_rel_band_within_gap": [
+      0.22,
+      0.86
+     ],
+     "V0_heirs_max_rel_diff_within_gap": 0.0649048973215434,
+     "V0_heirs_max_abs_diff_within_gap": 34686.235337310936,
+     "agree_share_heirs_rel_band_min_within_gap": {
+      "V0": 0.22,
+      "V1": 0.17,
+      "V2": 0.22,
+      "V3": 0.22,
+      "V4": 0.06,
+      "V5": 0.24,
+      "V6": 0.26,
+      "V7": 0.24,
+      "VM1": 0.14,
+      "VM4": 0.22,
+      "VM5": 0.22,
+      "VS1": 0.2,
+      "VM2": 0.19,
+      "VM2r": 0.21,
+      "VM3": 0.17
+     },
+     "median_heirs_effect_sign_change_couples": {
+      "V1": [
+       "age_gap_couple",
+       "tests_couple"
+      ],
+      "V2": [],
+      "V3": [],
+      "V4": [],
+      "V5": [],
+      "V6": [],
+      "V7": [],
+      "VM1": [
+       "age_gap_couple"
+      ],
+      "VM4": [],
+      "VM5": [],
+      "VS1": [],
+      "VM2": [
+       "couple50"
+      ],
+      "VM2r": [],
+      "VM3": [
+       "couple50"
+      ]
+     },
+     "item4_below_minus_0_5_on_some_split_couples": {
+      "V1": [
+       "age_gap_couple"
+      ],
+      "V2": [],
+      "V3": [],
+      "V4": [
+       "age_gap_couple",
+       "big_ira_couple",
+       "couple50",
+       "couple_doc",
+       "modest_couple",
+       "tests_couple"
+      ],
+      "V5": [
+       "age_gap_couple",
+       "big_ira_couple"
+      ],
+      "V6": [],
+      "V7": [],
+      "VM1": [
+       "couple50",
+       "tests_couple"
+      ],
+      "VM4": [],
+      "VM5": [],
+      "VS1": [],
+      "VM2": [
+       "couple50",
+       "modest_couple"
+      ],
+      "VM2r": [],
+      "VM3": []
+     },
+     "item4_below_minus_0_5_on_every_split_couples": {
+      "V1": [],
+      "V2": [],
+      "V3": [],
+      "V4": [
+       "age_gap_couple",
+       "big_ira_couple",
+       "couple50",
+       "couple_doc",
+       "modest_couple",
+       "tests_couple"
+      ],
+      "V5": [
+       "big_ira_couple"
+      ],
+      "V6": [],
+      "V7": [],
+      "VM1": [
+       "couple50"
+      ],
+      "VM4": [],
+      "VM5": [],
+      "VS1": [],
+      "VM2": [],
+      "VM2r": [],
+      "VM3": []
+     },
+     "rule_failures_0_1pct_same_every_split": {
+      "V1": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V2": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V3": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V4": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V5": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": false,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V6": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": false,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V7": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM1": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM4": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM5": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VS1": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM2": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM2r": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM3": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      }
+     },
+     "couples_with_truth": [
+      "age_gap_couple",
+      "big_ira_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "control_agreement_min_V0": 0.74,
+     "control_paired_effect_change_max_usd": {
+      "VM2": 1.1465268036117777,
+      "VM2r": 0.0,
+      "VM3": 5.702855505543994
+     },
+     "replay_jobs": 44,
+     "replay_s": 141.4,
+     "solve_and_replay_wall_s": 2275.9,
+     "raw_saved": "2026-12-07 12:52:26",
+     "from_raw": true,
+     "wall_s": 0.0
+    },
+    "by_couple": {
+     "couple_doc": {
+      "objective_rel_diff_pct": {
+       "control": -0.0049,
+       "move_all": -2.8135,
+       "move_half": -2.4066,
+       "move_quarter": -1.963,
+       "move_tenth": -1.5081,
+       "move_gap": -0.054
+      },
+      "within_gap": [
+       "move_gap"
+      ],
+      "control_agree_rel_band_V0": 1.0,
+      "control_agree_need_band_V0": 1.0,
+      "control_heirs_max_abs_usd_V0": 76.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 1063763.0,
+      "VM2_net_added_usd": 23663.0,
+      "VM2_retainer_breach_usd": 148914.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 1035332.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       246483.0,
+       246184.0,
+       246483.0,
+       246812.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.61,
+       0.61,
+       0.61,
+       0.61
+      ]
+     },
+     "tests_couple": {
+      "objective_rel_diff_pct": {
+       "control": 0.0,
+       "move_all": -1.6446,
+       "move_half": -1.2228,
+       "move_quarter": -0.7508,
+       "move_tenth": 0.0309,
+       "move_gap": -0.3181,
+       "move_gap_tenth": 0.0455
+      },
+      "within_gap": [
+       "move_tenth",
+       "move_gap_tenth"
+      ],
+      "control_agree_rel_band_V0": 1.0,
+      "control_agree_need_band_V0": 1.0,
+      "control_heirs_max_abs_usd_V0": 0.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 2224490.0,
+      "VM2_net_added_usd": 71796.0,
+      "VM2_retainer_breach_usd": 1717204.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 285501.0,
+      "VM2r_blocked_usd": 1797436.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 0.863,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       718239.0,
+       717915.0,
+       718239.0,
+       721695.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.95,
+       0.95,
+       0.95,
+       0.95
+      ]
+     },
+     "couple50": {
+      "objective_rel_diff_pct": {
+       "control": -0.0001,
+       "move_all": -1.1309,
+       "move_half": -0.3631,
+       "move_quarter": -0.0317,
+       "move_tenth": -0.0127,
+       "move_gap": -0.2025,
+       "move_gap_tenth": -0.0036
+      },
+      "within_gap": [
+       "move_quarter",
+       "move_tenth",
+       "move_gap_tenth"
+      ],
+      "control_agree_rel_band_V0": 1.0,
+      "control_agree_need_band_V0": 0.92,
+      "control_heirs_max_abs_usd_V0": 276.0,
+      "success_disagree_any_split": 4,
+      "VM2_moved_usd": 1610907.0,
+      "VM2_net_added_usd": 72651.0,
+      "VM2_retainer_breach_usd": 295472.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 1560285.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       396079.0,
+       394718.0,
+       396079.0,
+       397134.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.68,
+       0.68,
+       0.68,
+       0.68
+      ]
+     },
+     "big_ira_couple": {
+      "objective_rel_diff_pct": {
+       "control": -0.0,
+       "move_all": -0.1375,
+       "move_half": -0.0688,
+       "move_quarter": -0.0344,
+       "move_tenth": -0.0138,
+       "move_gap": -0.05
+      },
+      "within_gap": [
+       "move_half",
+       "move_quarter",
+       "move_tenth",
+       "move_gap"
+      ],
+      "control_agree_rel_band_V0": 1.0,
+      "control_agree_need_band_V0": 1.0,
+      "control_heirs_max_abs_usd_V0": 0.0,
+      "success_disagree_any_split": 4,
+      "VM2_moved_usd": 10716468.0,
+      "VM2_net_added_usd": 254735.0,
+      "VM2_retainer_breach_usd": 0.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 118.0,
+      "VM2r_blocked_usd": 9887887.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       2708388.0,
+       2706552.0,
+       2708388.0,
+       2705317.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "move_half_agree_rel_band": {
+       "V0": 0.33,
+       "V1": 0.23,
+       "V2": 0.33,
+       "V3": 0.33,
+       "V4": 0.87,
+       "V5": 0.25,
+       "V6": 0.43,
+       "V7": 0.33,
+       "VM1": 0.34,
+       "VM4": 0.33,
+       "VM5": 0.33,
+       "VS1": 0.38,
+       "VM2": 0.27,
+       "VM2r": 0.33,
+       "VM3": 0.3
+      },
+      "move_half_heirs_max_rel_pct": {
+       "V0": 1.065,
+       "V1": 1.817,
+       "V2": 1.065,
+       "V3": 1.065,
+       "V4": 0.724,
+       "V5": 3.302,
+       "V6": 1.371,
+       "V7": 1.066,
+       "VM1": 1.065,
+       "VM4": 1.065,
+       "VM5": 1.065,
+       "VS1": 1.065,
+       "VM2": 0.993,
+       "VM2r": 1.065,
+       "VM3": 2.521
+      },
+      "move_half_VM2_moved_usd": 0.0
+     },
+     "modest_couple": {
+      "objective_rel_diff_pct": {
+       "control": -0.0249,
+       "move_all": -0.4282,
+       "move_half": -0.1992,
+       "move_quarter": -0.106,
+       "move_tenth": -0.056,
+       "move_gap": -0.0526
+      },
+      "within_gap": [
+       "move_tenth",
+       "move_gap"
+      ],
+      "control_agree_rel_band_V0": 0.74,
+      "control_agree_need_band_V0": 0.46,
+      "control_heirs_max_abs_usd_V0": 8425.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 891445.0,
+      "VM2_net_added_usd": 9923.0,
+      "VM2_retainer_breach_usd": 724348.0,
+      "V0_retainer_breach_usd": 508.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 799557.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 508.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       253641.0,
+       253786.0,
+       253641.0,
+       251765.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.96,
+       0.96,
+       0.96,
+       0.96
+      ]
+     },
+     "age_gap_couple": {
+      "objective_rel_diff_pct": {
+       "control": -0.0194,
+       "move_all": -0.2873,
+       "move_half": -0.1451,
+       "move_quarter": -0.0738,
+       "move_tenth": -0.0328,
+       "move_gap": -0.0466
+      },
+      "within_gap": [
+       "move_quarter",
+       "move_tenth",
+       "move_gap"
+      ],
+      "control_agree_rel_band_V0": 0.91,
+      "control_agree_need_band_V0": 0.7,
+      "control_heirs_max_abs_usd_V0": 4108.0,
+      "success_disagree_any_split": 0,
+      "VM2_moved_usd": 496287.0,
+      "VM2_net_added_usd": 0.0,
+      "VM2_retainer_breach_usd": 70117.0,
+      "V0_retainer_breach_usd": 0.0,
+      "VM2r_moved_usd": 0.0,
+      "VM2r_blocked_usd": 430394.0,
+      "VM2r_net_added_usd": 0.0,
+      "VM2r_retainer_breach_usd": 0.0,
+      "VM2r_blocked_share": 1.0,
+      "median_heirs_V0_VM2_VM2r_VM3": [
+       204421.0,
+       204421.0,
+       204421.0,
+       205733.0
+      ],
+      "success_V0_VM2_VM2r_VM3": [
+       0.72,
+       0.72,
+       0.72,
+       0.72
+      ]
+     }
+    },
+    "vm2_vm3_reading": "conditional on Owl's per-person split",
+    "heirs_split_reading": {
+     "couples_with_alternative_within_gap": [
+      "age_gap_couple",
+      "big_ira_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "couples_no_alternative_within_gap_at_steps_tried": [],
+     "success_disagree_within_gap_all_variants": 8,
+     "V0_agree_share_heirs_rel_band_within_gap": [
+      0.22,
+      0.86
+     ],
+     "V0_heirs_max_rel_diff_within_gap": 0.0649048973215434,
+     "V0_heirs_max_abs_diff_within_gap": 34686.235337310936,
+     "median_heirs_effect_sign_change_couples": {
+      "V1": [
+       "age_gap_couple",
+       "tests_couple"
+      ],
+      "V2": [],
+      "V3": [],
+      "V4": [],
+      "V5": [],
+      "V6": [],
+      "V7": [],
+      "VM1": [
+       "age_gap_couple"
+      ],
+      "VM4": [],
+      "VM5": [],
+      "VS1": [],
+      "VM2": [
+       "couple50"
+      ],
+      "VM2r": [],
+      "VM3": [
+       "couple50"
+      ]
+     },
+     "rule_failures_0_1pct_same_every_split": {
+      "V1": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V2": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V3": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V4": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V5": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": false,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V6": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": false,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "V7": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM1": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM4": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM5": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VS1": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM2": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM2r": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      },
+      "VM3": {
+       "couple_doc": true,
+       "tests_couple": true,
+       "couple50": true,
+       "big_ira_couple": true,
+       "modest_couple": true,
+       "age_gap_couple": true
+      }
+     },
+     "heirs_depend_on_split": true,
+     "rule_failures_measured_on_couples": [
+      "age_gap_couple",
+      "big_ira_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "success_disagree_within_gap_by_variant": {
+      "V5": {
+       "big_ira_couple": 4
+      },
+      "V6": {
+       "couple50": 4
+      }
+     },
+     "rule_failures_change_on": [
+      "V5 (big_ira_couple)",
+      "V6 (couple50)"
+     ],
+     "reading": "success: unchanged on every path between equally good splits for V0 and every variant except V5 (big_ira_couple: 4 (path, split) pairs); V6 (couple50: 4 (path, split) pairs); rule failures at 0.1%: the same count on every equally good split on the couples with truth (age_gap_couple, big_ira_couple, couple50, couple_doc, modest_couple, tests_couple) except V5 (big_ira_couple), V6 (couple50); heirs-level figures (median heirs, adoption item 4) of every Tier 2 variant: conditional on Owl's per-person split"
+    },
+    "vm2_vm3_gate": {
+     "spouse_order_gate": true,
+     "split_probe_pass": false,
+     "gate_passed": false,
+     "statement": "VM2, VM2r and VM3 can be adopted only if the spouse-order gate and the conversion-split probe both pass; the split probe fails, so they cannot be adopted now"
+    },
+    "round2": "checks/out/tier2_audit_round2.json"
+   }
+  },
+  {
+   "n": 7,
+   "severity": "minor",
+   "title": "The spouse-order heirs band 1e-3 x max(heirs, need) is an analysis choice",
+   "verdict": "confirmed; fixed (both bands reported; the choice named)",
+   "change": [
+    "checks/e9_vcases.py and t2_summary spouse_order: agree_share_need_band and pass_need_band next to the relative band; ANALYSIS_CHOICES['spouse_order_heirs_band'] in T2_summary.json",
+    "checks/e9_split_probe.py: both bands per comparison"
+   ],
+   "evidence": {
+    "e9_relative_band_pass": [
+     36,
+     36
+    ],
+    "e9_need_band_pass": [
+     32,
+     36
+    ],
+    "e9_failing_need_band": [
+     "tests_couple optimized V0: 0.90",
+     "tests_couple optimized VM3: 0.92",
+     "tests_couple optimized VM2: 0.91",
+     "tests_couple optimized VM2r: 0.90"
+    ],
+    "note": "tests_couple optimized fails the need band (0.90-0.92; largest heirs gap $205 on a $718k median), which the audit expected (V0 0.90)"
+   }
+  },
+  {
+   "n": 8,
+   "severity": "minor",
+   "title": "Duplicate of issue 1: compute T4(a) before n_d, once per path-year or by the dollar split",
+   "verdict": "confirmed (duplicate of 1); fixed with issue 1: both forms computed, the once-per-path-year form is the trigger, the dollar split reported next to it (a_fires_by_usd)",
+   "change": [
+    "see issue 1"
+   ],
+   "evidence": {
+    "grid_T4": {
+     "older_share_lead_path_years_before_nd": 0.3050195782422041,
+     "older_share_usd_before_nd": 0.35500975293148385,
+     "older_share_all_years_path_years_double_counted": 0.37129951293678787,
+     "lead_path_years_before_nd_older_younger": [
+      12931.0,
+      29463.0
+     ],
+     "all_years_path_years_older_younger": [
+      42004.0,
+      71123.0
+     ],
+     "a_fires": false,
+     "a_fires_by_usd": false,
+     "b_fires": true,
+     "b_possible": true,
+     "T4_fires": true
+    }
+   }
+  }
+ ],
+ "grid": {
+  "status": {
+   "replay_cells_found": 2268,
+   "replay_cells_expected": 2268,
+   "replay_status": {
+    "ok": 2196,
+    "skipped": 72
+   },
+   "tier2_rev": {
+    "tier2-2": 2196
+   },
+   "truth_cells_found": 120,
+   "truth_cells_expected": 120,
+   "truth_today_cells_found": 12,
+   "truth_today_cells_expected": 12
+  },
+  "T3": {
+   "pct": 3.5549504950495048,
+   "pct_net": 0.6435643564356436,
+   "xmax_other_room_usd": 177428478.6,
+   "xmax_other_room_net_usd": 4870018.62,
+   "net_share_of_usd": 0.027447784360362545,
+   "a_fires": false,
+   "a_fires_net": false,
+   "b_pretax_heavy": false,
+   "T3_fires": false,
+   "T3_fires_net": false
+  },
+  "T4": {
+   "older_share_lead_path_years_before_nd": 0.3050195782422041,
+   "older_share_usd_before_nd": 0.35500975293148385,
+   "older_share_all_years_path_years_double_counted": 0.37129951293678787,
+   "lead_path_years_before_nd_older_younger": [
+    12931.0,
+    29463.0
+   ],
+   "all_years_path_years_older_younger": [
+    42004.0,
+    71123.0
+   ],
+   "a_fires": false,
+   "a_fires_by_usd": false,
+   "b_fires": true,
+   "b_possible": true,
+   "T4_fires": true
+  },
+  "b_m_terms": {
+   "records_b_m": 0.004401617089869743,
+   "term1_f03_vs_today_max_gap": 0.0028419354838709206,
+   "term1_cells": 12,
+   "term1_flips": 0,
+   "term1_where": {
+    "case": "modest_couple",
+    "plan": "optimized",
+    "path": 83
+   },
+   "term2_v0_rule_funds_owl_fails_paths": 0,
+   "term2_v0_max_owl_miss": 0.0,
+   "b_m": 0.004401617089869743,
+   "rule": "b_m for the couples is the larger of the records' b_m (tables/B_bm.json) and the couples' own two terms (F03 against 'today' on the couple base cells; Owl's largest miss on V0 'rule funds, Owl fails' paths at 0.1%)."
+  },
+  "plan_flags": [
+   {
+    "case": "age_gap_couple",
+    "plan": "base",
+    "convergence": "oscillatory (cycle length 2)",
+    "loop_gap_worst_usd": 10377.35,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 25.0,
+    "loop_flag": true
+   },
+   {
+    "case": "age_gap_couple",
+    "plan": "optimized",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 93.43,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 3.0,
+    "loop_flag": true
+   },
+   {
+    "case": "big_ira_couple",
+    "plan": "base",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 529.66,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 0.0,
+    "loop_flag": true
+   },
+   {
+    "case": "big_ira_couple",
+    "plan": "optimized",
+    "convergence": "monotonic",
+    "loop_gap_worst_usd": 0.03,
+    "loop_gap_worst_kind": "niit",
+    "loop_gap_worst_year": 22.0,
+    "loop_flag": false
+   },
+   {
+    "case": "couple50",
+    "plan": "base",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 968.72,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 12.0,
+    "loop_flag": true
+   },
+   {
+    "case": "couple50",
+    "plan": "optimized",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 1449.98,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 48.0,
+    "loop_flag": true
+   },
+   {
+    "case": "couple_doc",
+    "plan": "base",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 415.23,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 17.0,
+    "loop_flag": true
+   },
+   {
+    "case": "couple_doc",
+    "plan": "optimized",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 823.33,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 13.0,
+    "loop_flag": true
+   },
+   {
+    "case": "modest_couple",
+    "plan": "base",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 1221.07,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 14.0,
+    "loop_flag": true
+   },
+   {
+    "case": "modest_couple",
+    "plan": "optimized",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 112.17,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 1.0,
+    "loop_flag": true
+   },
+   {
+    "case": "tests_couple",
+    "plan": "base",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 1097.81,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 12.0,
+    "loop_flag": true
+   },
+   {
+    "case": "tests_couple",
+    "plan": "optimized",
+    "convergence": "oscillatory",
+    "loop_gap_worst_usd": 1635.61,
+    "loop_gap_worst_kind": "ordinary_income",
+    "loop_gap_worst_year": 30.0,
+    "loop_flag": true
+   }
+  ],
+  "retainer_both_plans": {
+   "V0": {
+    "cells": 120,
+    "paths": 12000,
+    "roth_retainer_breach_py": 590,
+    "roth_retainer_breach_paths": 274,
+    "roth_retainer_breach_usd": 12421.59,
+    "roth_retainer_breach_p1_py": 24,
+    "roth_retainer_breach_p1_paths": 24,
+    "roth_retainer_breach_p1_usd": 4045.08,
+    "roth_retainer_breach_p2_py": 575,
+    "roth_retainer_breach_p2_paths": 267,
+    "roth_retainer_breach_p2_usd": 8376.52,
+    "rule_funds_owl_fails_0.1%": 0,
+    "rule_funds_owl_fails_0.1%_with_breach": 0,
+    "rule_funds_owl_fails_b_m": 0,
+    "rule_funds_owl_fails_b_m_with_breach": 0
+   },
+   "VM2": {
+    "cells": 60,
+    "paths": 6000,
+    "roth_retainer_breach_py": 4846,
+    "roth_retainer_breach_paths": 2782,
+    "roth_retainer_breach_usd": 32892299.469999995,
+    "roth_retainer_breach_p1_py": 358,
+    "roth_retainer_breach_p1_paths": 358,
+    "roth_retainer_breach_p1_usd": 831409.52,
+    "roth_retainer_breach_p2_py": 4497,
+    "roth_retainer_breach_p2_paths": 2442,
+    "roth_retainer_breach_p2_usd": 32060889.94,
+    "rule_funds_owl_fails_0.1%": 0,
+    "rule_funds_owl_fails_0.1%_with_breach": 0,
+    "rule_funds_owl_fails_b_m": 0,
+    "rule_funds_owl_fails_b_m_with_breach": 0
+   },
+   "VM2r": {
+    "cells": 60,
+    "paths": 6000,
+    "roth_retainer_breach_py": 590,
+    "roth_retainer_breach_paths": 274,
+    "roth_retainer_breach_usd": 12421.59,
+    "roth_retainer_breach_p1_py": 24,
+    "roth_retainer_breach_p1_paths": 24,
+    "roth_retainer_breach_p1_usd": 4045.08,
+    "roth_retainer_breach_p2_py": 575,
+    "roth_retainer_breach_p2_paths": 267,
+    "roth_retainer_breach_p2_usd": 8376.52,
+    "rule_funds_owl_fails_0.1%": 0,
+    "rule_funds_owl_fails_0.1%_with_breach": 0,
+    "rule_funds_owl_fails_b_m": 0,
+    "rule_funds_owl_fails_b_m_with_breach": 0
+   },
+   "VM3": {
+    "cells": 120,
+    "paths": 12000,
+    "roth_retainer_breach_py": 333,
+    "roth_retainer_breach_paths": 206,
+    "roth_retainer_breach_usd": 11285.2,
+    "roth_retainer_breach_p1_py": 21,
+    "roth_retainer_breach_p1_paths": 21,
+    "roth_retainer_breach_p1_usd": 9126.06,
+    "roth_retainer_breach_p2_py": 312,
+    "roth_retainer_breach_p2_paths": 186,
+    "roth_retainer_breach_p2_usd": 2159.15,
+    "rule_funds_owl_fails_0.1%": 0,
+    "rule_funds_owl_fails_0.1%_with_breach": 0,
+    "rule_funds_owl_fails_b_m": 0,
+    "rule_funds_owl_fails_b_m_with_breach": 0
+   },
+   "V6": {
+    "cells": 120,
+    "paths": 12000,
+    "roth_retainer_breach_py": 9341,
+    "roth_retainer_breach_paths": 3470,
+    "roth_retainer_breach_usd": 50608374.620000005,
+    "roth_retainer_breach_p1_py": 1708,
+    "roth_retainer_breach_p1_paths": 823,
+    "roth_retainer_breach_p1_usd": 21118927.509999998,
+    "roth_retainer_breach_p2_py": 7866,
+    "roth_retainer_breach_p2_paths": 2953,
+    "roth_retainer_breach_p2_usd": 29489447.130000003,
+    "rule_funds_owl_fails_0.1%": 6,
+    "rule_funds_owl_fails_0.1%_with_breach": 1,
+    "rule_funds_owl_fails_b_m": 0,
+    "rule_funds_owl_fails_b_m_with_breach": 0
+   },
+   "V7": {
+    "cells": 120,
+    "paths": 12000,
+    "roth_retainer_breach_py": 3999,
+    "roth_retainer_breach_paths": 2252,
+    "roth_retainer_breach_usd": 9251588.51,
+    "roth_retainer_breach_p1_py": 991,
+    "roth_retainer_breach_p1_paths": 626,
+    "roth_retainer_breach_p1_usd": 7619034.3,
+    "roth_retainer_breach_p2_py": 3017,
+    "roth_retainer_breach_p2_paths": 1651,
+    "roth_retainer_breach_p2_usd": 1632554.21,
+    "rule_funds_owl_fails_0.1%": 0,
+    "rule_funds_owl_fails_0.1%_with_breach": 0,
+    "rule_funds_owl_fails_b_m": 0,
+    "rule_funds_owl_fails_b_m_with_breach": 0
+   }
+  },
+  "spouse_order": {
+   "scope": "code symmetry and Owl's withdrawal split only (the reversed plans mirror the conversion split)",
+   "grid_cells_pass": true,
+   "grid_cells_pass_need_band": false,
+   "e9_pass": true,
+   "e9_pass_need_band": false,
+   "min_agree_share": 1.0,
+   "min_agree_share_need_band": 0.9,
+   "rows_failing_need_band": [
+    {
+     "case": "tests_couple",
+     "plan": "optimized",
+     "variant": "V0",
+     "agree_share_need_band": 0.9,
+     "heirs_max_abs": 205.13000000012107
+    },
+    {
+     "case": "tests_couple",
+     "plan": "optimized",
+     "variant": "VM3",
+     "agree_share_need_band": 0.92,
+     "heirs_max_abs": 198.20000000018626
+    },
+    {
+     "case": "tests_couple",
+     "plan": "optimized",
+     "variant": "VM2",
+     "agree_share_need_band": 0.91,
+     "heirs_max_abs": 205.3499999998603
+    }
+   ],
+   "code_symmetry_gate": true
+  },
+  "vm2_vm3_reading": "conditional on Owl's per-person split",
+  "adoption": {
+   "VM2": {
+    "trigger_fired": false,
+    "adopt": {
+     "0.1%": false,
+     "b_m": false
+    },
+    "gate_passed": false,
+    "adopt_blocked_by_gate": true,
+    "retainer_cells": 60,
+    "retainer_plans": [
+     "optimized"
+    ],
+    "retainer_cells_var": 60,
+    "retainer_breach_py_var": 4846,
+    "retainer_breach_paths_var": 2782,
+    "retainer_breach_usd_var": 32892299.469999995,
+    "rule_funds_owl_fails_0.1%_var": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_var": 0,
+    "retainer_cells_V0": 60,
+    "retainer_breach_py_V0": 590,
+    "retainer_breach_paths_V0": 274,
+    "retainer_breach_usd_V0": 12421.59,
+    "rule_funds_owl_fails_0.1%_V0": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+    "reading": "conditional on Owl's per-person split",
+    "note": "VM2's measured effect includes Roth retainer breaches: the moved conversions are drawn by the receiving spouse's planned Roth shares inside Owl's four-year retainer (see retainer_breach_*); VM2r is the sensitivity without that. VM2 can only add conversion where the household income cap has room (T3 xmax_other_room_net)."
+   },
+   "VM2r": {
+    "trigger_fired": false,
+    "adopt": {
+     "0.1%": false,
+     "b_m": false
+    },
+    "gate_passed": false,
+    "adopt_blocked_by_gate": true,
+    "retainer_cells": 60,
+    "retainer_plans": [
+     "optimized"
+    ],
+    "retainer_cells_var": 60,
+    "retainer_breach_py_var": 590,
+    "retainer_breach_paths_var": 274,
+    "retainer_breach_usd_var": 12421.59,
+    "rule_funds_owl_fails_0.1%_var": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_var": 0,
+    "retainer_cells_V0": 60,
+    "retainer_breach_py_V0": 590,
+    "retainer_breach_paths_V0": 274,
+    "retainer_breach_usd_V0": 12421.59,
+    "rule_funds_owl_fails_0.1%_V0": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+    "reading": "conditional on Owl's per-person split",
+    "note": "VM2 moving conversion only into a spouse with no planned Roth draw in the next four years; same trigger as VM2 (T3)"
+   },
+   "VM3": {
+    "trigger_fired": true,
+    "adopt": {
+     "0.1%": false,
+     "b_m": false
+    },
+    "gate_passed": false,
+    "adopt_blocked_by_gate": true,
+    "retainer_cells": 120,
+    "retainer_plans": [
+     "base",
+     "optimized"
+    ],
+    "retainer_cells_var": 120,
+    "retainer_breach_py_var": 333,
+    "retainer_breach_paths_var": 206,
+    "retainer_breach_usd_var": 11285.2,
+    "rule_funds_owl_fails_0.1%_var": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_var": 0,
+    "retainer_cells_V0": 120,
+    "retainer_breach_py_V0": 590,
+    "retainer_breach_paths_V0": 274,
+    "retainer_breach_usd_V0": 12421.59,
+    "rule_funds_owl_fails_0.1%_V0": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+    "reading": "conditional on Owl's per-person split"
+   },
+   "V6": {
+    "trigger_fired": null,
+    "adopt": {
+     "0.1%": false,
+     "b_m": false
+    },
+    "retainer_cells": 120,
+    "retainer_plans": [
+     "base",
+     "optimized"
+    ],
+    "retainer_cells_var": 120,
+    "retainer_breach_py_var": 9341,
+    "retainer_breach_paths_var": 3470,
+    "retainer_breach_usd_var": 50608374.620000005,
+    "rule_funds_owl_fails_0.1%_var": 6,
+    "rule_funds_owl_fails_0.1%_with_breach_var": 1,
+    "retainer_cells_V0": 120,
+    "retainer_breach_py_V0": 590,
+    "retainer_breach_paths_V0": 274,
+    "retainer_breach_usd_V0": 12421.59,
+    "rule_funds_owl_fails_0.1%_V0": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+    "note": "reported, not adopted: puts Roth ahead of some pre-tax"
+   },
+   "V7": {
+    "trigger_fired": null,
+    "adopt": {
+     "0.1%": false,
+     "b_m": false
+    },
+    "retainer_cells": 120,
+    "retainer_plans": [
+     "base",
+     "optimized"
+    ],
+    "retainer_cells_var": 120,
+    "retainer_breach_py_var": 3999,
+    "retainer_breach_paths_var": 2252,
+    "retainer_breach_usd_var": 9251588.51,
+    "rule_funds_owl_fails_0.1%_var": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_var": 0,
+    "retainer_cells_V0": 120,
+    "retainer_breach_py_V0": 590,
+    "retainer_breach_paths_V0": 274,
+    "retainer_breach_usd_V0": 12421.59,
+    "rule_funds_owl_fails_0.1%_V0": 0,
+    "rule_funds_owl_fails_0.1%_with_breach_V0": 0,
+    "note": "reported, not adopted: puts Roth ahead of some pre-tax"
+   }
+  },
+  "classes_0.1pct": {
+   "V0": {
+    "paths": 12000,
+    "fails": 3155,
+    "market": 2900,
+    "tie": 66,
+    "rule": 189,
+    "rule_per_100": 1.575
+   },
+   "VM2": {
+    "paths": 6000,
+    "fails": 1559,
+    "market": 1376,
+    "tie": 34,
+    "rule": 149,
+    "rule_per_100": 2.4833333333333334
+   },
+   "VM2r": {
+    "paths": 6000,
+    "fails": 1559,
+    "market": 1376,
+    "tie": 33,
+    "rule": 150,
+    "rule_per_100": 2.5
+   },
+   "VM3": {
+    "paths": 12000,
+    "fails": 3157,
+    "market": 2900,
+    "tie": 63,
+    "rule": 194,
+    "rule_per_100": 1.6166666666666667
+   }
+  },
+  "classes_b_m": {
+   "V0": {
+    "rule": 87,
+    "rule_per_100": 0.725
+   },
+   "VM2": {
+    "rule": 80,
+    "rule_per_100": 1.3333333333333333
+   },
+   "VM2r": {
+    "rule": 83,
+    "rule_per_100": 1.3833333333333333
+   },
+   "VM3": {
+    "rule": 85,
+    "rule_per_100": 0.7083333333333334
+   }
+  },
+  "file": "analysis_t2/tables/T2_summary.json"
+ },
+ "hard_rules": {
+  "path_level_resolve": "none (the probe's Owl solves are plan-level, on the original plan's household conversions)",
+  "roth_last": "VM2r keeps Roth last (it only blocks moves); V6/V7 reported, not adopted",
+  "start_of_year_only": "VM2r's guard reads the plan's Roth draws (known at the start) and the start-of-year state",
+  "broad_and_git_untouched": true,
+  "single_person_cells": "shared code md5s unchanged"
+ }
+}

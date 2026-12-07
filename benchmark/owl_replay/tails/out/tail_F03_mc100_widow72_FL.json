@@ -1,0 +1,91 @@
+{
+ "runs": [
+  {
+   "case": "widow72_FL",
+   "bank": "mc100",
+   "shock": "none",
+   "cfg": {
+    "cfg": "F03",
+    "warm": true,
+    "relTol": true,
+    "proc": true,
+    "damp": 0.3
+   },
+   "target": 60000.0,
+   "n_paths": 100,
+   "setup_s": 0.134,
+   "base": {
+    "replay_rank_s": 0.366,
+    "owl_spending_s": 0.337,
+    "owl_spending_solves": 20,
+    "owl_heirs_s": 0.117,
+    "owl_heirs_solves": 10,
+    "owl_heirs_infeasible": 0,
+    "tail_check_s": 0.457,
+    "owl_loop_iters_median": 5.0,
+    "replay_success": 0.78,
+    "replay_p10_sustainable": 55037.109375,
+    "replay_median_heirs": 211498.4890087957
+   },
+   "optimized": {
+    "replay_rank_s": 0.296,
+    "owl_spending_s": 0.415,
+    "owl_spending_solves": 20,
+    "owl_heirs_s": 0.138,
+    "owl_heirs_solves": 10,
+    "owl_heirs_infeasible": 0,
+    "tail_check_s": 0.557,
+    "owl_loop_iters_median": 6.0,
+    "replay_success": 0.79,
+    "replay_p10_sustainable": 55277.34375,
+    "replay_median_heirs": 225738.23051357127
+   },
+   "tail_check_both_plans_s": 1.014,
+   "wall_s": 1.814
+  },
+  {
+   "case": "widow72_FL",
+   "bank": "mc100",
+   "shock": "none",
+   "cfg": {
+    "cfg": "F03",
+    "warm": true,
+    "relTol": true,
+    "proc": true,
+    "damp": 0.3
+   },
+   "target": 60000.0,
+   "n_paths": 100,
+   "setup_s": 0.113,
+   "base": {
+    "replay_rank_s": 0.303,
+    "owl_spending_s": 0.352,
+    "owl_spending_solves": 20,
+    "owl_heirs_s": 0.132,
+    "owl_heirs_solves": 10,
+    "owl_heirs_infeasible": 0,
+    "tail_check_s": 0.487,
+    "owl_loop_iters_median": 5.0,
+    "replay_success": 0.78,
+    "replay_p10_sustainable": 55037.109375,
+    "replay_median_heirs": 211498.4890087957
+   },
+   "optimized": {
+    "replay_rank_s": 0.309,
+    "owl_spending_s": 0.375,
+    "owl_spending_solves": 20,
+    "owl_heirs_s": 0.151,
+    "owl_heirs_solves": 10,
+    "owl_heirs_infeasible": 0,
+    "tail_check_s": 0.53,
+    "owl_loop_iters_median": 6.0,
+    "replay_success": 0.79,
+    "replay_p10_sustainable": 55277.34375,
+    "replay_median_heirs": 225738.23051357127
+   },
+   "tail_check_both_plans_s": 1.017,
+   "wall_s": 1.744
+  }
+ ],
+ "tail_check_both_plans_s_median": 1.0154999999999998
+}

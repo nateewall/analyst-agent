@@ -1,0 +1,22 @@
+{
+ "rule_failures_S2_V0_0.1%": 34,
+ "in_window_0.1%": 0,
+ "ratio_per_year_in_vs_out_0.1%": 0.0,
+ "rule_failures_S2_V0_b_m": 2,
+ "in_window_b_m": 0,
+ "ratio_per_year_in_vs_out_b_m": 0.0,
+ "window": [
+  -1,
+  3
+ ],
+ "rmd_over_cap_share_before_pct": 22.203125,
+ "rmd_over_cap_share_after_pct": 28.8859375,
+ "rmd_over_cap_ratio": 1.300985221674877,
+ "rmd_over_cap_M1_ratio_same_years": 1.0163043478260871,
+ "rmd_over_cap_S2_minus_M1_after_pp": 3.4656249999999993,
+ "clause_a_fires_0.1%": false,
+ "clause_a_fires_b_m": false,
+ "clause_b_fires": false,
+ "T5_fires": false,
+ "rule": "clause a: per-year rate of S2 V0 rule failures with first failing year in [n_d-1, n_d+3] more than twice the rate in the other years; clause b: rmd_over_cap path share in [n_d, n_d+3] more than twice the share in [n_d-4, n_d-1]"
+}

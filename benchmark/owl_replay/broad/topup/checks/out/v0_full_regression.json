@@ -1,0 +1,80 @@
+{
+ "what": "every V0 replay cell after the top-up run (raw/replay) against the archived V0 cell (archive/2026-12-07_before_topup/raw/replay), exact on value and type after JSON; wall_s and setup_s skipped; new keys allowed only for the four new events under .../events",
+ "comparer_self_test": {
+  "file": "demo/optimized__base__mc100__V0.json",
+  "identical_copy_diffs": 0,
+  "figure_1ulp_caught": true,
+  "per_path_element_1ulp_caught": true,
+  "removed_counter_key_caught": true,
+  "unexpected_new_key_caught": true,
+  "int_to_float_type_change_caught": true,
+  "ok": true
+ },
+ "cells_old": 2288,
+ "cells_new": 2288,
+ "cells_compared": 2288,
+ "missing_in_new": [],
+ "missing_in_old": [],
+ "status_ok_both": 2288,
+ "cells_with_any_diff": 0,
+ "cells_identical_except_new_event_keys": 2288,
+ "by_section": {
+  "figures": {
+   "cells_identical": 2288,
+   "cells_with_diffs": 0,
+   "leaf_values_or_arrays_compared": 16016,
+   "scalar_elements_compared": 16016
+  },
+  "per_path": {
+   "cells_identical": 2288,
+   "cells_with_diffs": 0,
+   "leaf_values_or_arrays_compared": 139568,
+   "scalar_elements_compared": 71099600
+  },
+  "counters": {
+   "cells_identical": 2288,
+   "cells_with_diffs": 0,
+   "leaf_values_or_arrays_compared": 1391104,
+   "scalar_elements_compared": 9210784
+  },
+  "other": {
+   "cells_identical": 2288,
+   "cells_with_diffs": 0,
+   "leaf_values_or_arrays_compared": 93600,
+   "scalar_elements_compared": 95264
+  }
+ },
+ "by_bank": {
+  "mc100": {
+   "cells": 1144,
+   "cells_identical": 1144
+  },
+  "s1001x1000": {
+   "cells": 1144,
+   "cells_identical": 1144
+  }
+ },
+ "added_event_keys_cells": {
+  "topup_pretax_in_room": 2288,
+  "topup_pretax_over_cap": 2288,
+  "roth_while_pretax_left": 2288,
+  "topup_raised_income_over_cap": 2288
+ },
+ "added_key_locations": [
+  "/counters/main/events",
+  "/counters/stress_early/events",
+  "/counters/stress_healthcare/events",
+  "/counters/stress_inflation/events",
+  "/per_path/events"
+ ],
+ "added_keys_total": 45760,
+ "rules_rev": [
+  [
+   "2026-12-06b",
+   "2026-12-06b"
+  ]
+ ],
+ "diff_examples": [],
+ "ok": true,
+ "wall_s": 4.4
+}

@@ -1,0 +1,1855 @@
+{
+ "audit": "married Tier 2, audit round 2",
+ "date_pin": "2026-12-06",
+ "tier2_rev": "tier2-2",
+ "counts": {
+  "issues": 5,
+  "confirmed": 5,
+  "rejected": 0,
+  "major": [
+   1
+  ],
+  "minor": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "issues": [
+  {
+   "n": 1,
+   "severity": "major",
+   "title": "The split probe's 'split determined' label came from the step sizes tried (50% and 100%), not from Owl's optimum; with smaller moves it fails on 5 of 6 couples, not 1 of 6",
+   "verdict": "confirmed; fixed",
+   "verified": [
+    "checks/e9_split_probe.py (round 1) tried only move_all and move_half; its cost was roughly linear (modest_couple 0.20%/0.43%, age_gap_couple 0.15%/0.29%, big_ira_couple 0.07%/0.14% for half/all), so smaller steps had to land inside the 0.1% gap",
+    "the auditor's re-run (round2/small_move_probe.json) and this round's probe agree"
+   ],
+   "change": [
+    "checks/e9_split_probe.py: steps 1, 0.5, 0.25, 0.1 and a gap-sized step (half the gap, linear in the smallest step's cost; a tenth of it when still outside); every Tier 2 variant replayed on the alternatives within the gap; the probe reported as failing on every couple with an alternative within the gap whose replays disagree; 'no_alternative_within_gap_at_steps_tried' replaces the 'split_determined' label",
+    "issue 6's finding rewritten (write_round1_verdicts.py -> tier2_audit_round1.json; design.md)",
+    "fix 4 (both parts): the 'conditional on Owl's split' caveat now covers heirs-level Tier 2 figures of every variant (T2_summary heirs_split_reading; item4_split_sensitivity on every adoption row), and V1-V7, VM1, VM4, VM5, VS1 (and VM2, VM2r, VM3) were replayed on every alternative within the gap to measure it"
+   ],
+   "result": {
+    "probe_ok": false,
+    "pass": "0 of 6",
+    "couples_failing": [
+     "age_gap_couple",
+     "big_ira_couple",
+     "couple50",
+     "couple_doc",
+     "modest_couple",
+     "tests_couple"
+    ],
+    "couples_with_alternative_within_gap": [
+     "age_gap_couple",
+     "big_ira_couple",
+     "couple50",
+     "couple_doc",
+     "modest_couple",
+     "tests_couple"
+    ],
+    "couples_no_alternative_within_gap_at_steps_tried": [],
+    "alternatives_within_gap": 15,
+    "success_disagree_within_gap_all_variants": 8,
+    "V0_agree_share_heirs_rel_band_within_gap": [
+     0.22,
+     0.86
+    ],
+    "V0_heirs_max_rel_diff_within_gap_pct": 6.49,
+    "V0_heirs_max_abs_diff_within_gap_usd": 34686.0,
+    "median_heirs_effect_sign_change_couples": {
+     "VM2": [
+      "couple50"
+     ],
+     "VM2r": [],
+     "VM3": [
+      "couple50"
+     ]
+    },
+    "rule_failures_0_1pct_same_every_split": {
+     "V1": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V2": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V3": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V4": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V5": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": false,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V6": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": false,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "V7": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM1": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM4": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM5": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VS1": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM2": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM2r": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     },
+     "VM3": {
+      "couple_doc": true,
+      "tests_couple": true,
+      "couple50": true,
+      "big_ira_couple": true,
+      "modest_couple": true,
+      "age_gap_couple": true
+     }
+    },
+    "couples_with_truth_for_rule_failures": [
+     "age_gap_couple",
+     "big_ira_couple",
+     "couple50",
+     "couple_doc",
+     "modest_couple",
+     "tests_couple"
+    ],
+    "other_variants_split_dependence": {
+     "V1": {
+      "median_heirs_effect_range_max_usd": 10434.0,
+      "item4_pct_range_max": 0.539,
+      "sign_change_couples": [
+       "age_gap_couple",
+       "tests_couple"
+      ],
+      "agree_min_within_gap": 0.17
+     },
+     "V2": {
+      "median_heirs_effect_range_max_usd": 0.0,
+      "item4_pct_range_max": 0.0,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.22
+     },
+     "V3": {
+      "median_heirs_effect_range_max_usd": 0.0,
+      "item4_pct_range_max": 0.0,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.22
+     },
+     "V4": {
+      "median_heirs_effect_range_max_usd": 11425.0,
+      "item4_pct_range_max": 1.755,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.06
+     },
+     "V5": {
+      "median_heirs_effect_range_max_usd": 8325.0,
+      "item4_pct_range_max": 2.605,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.24
+     },
+     "V6": {
+      "median_heirs_effect_range_max_usd": 5514.0,
+      "item4_pct_range_max": 0.145,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.26
+     },
+     "V7": {
+      "median_heirs_effect_range_max_usd": 6427.0,
+      "item4_pct_range_max": 0.196,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.24
+     },
+     "VM1": {
+      "median_heirs_effect_range_max_usd": 1934.0,
+      "item4_pct_range_max": 0.498,
+      "sign_change_couples": [
+       "age_gap_couple"
+      ],
+      "agree_min_within_gap": 0.14
+     },
+     "VM4": {
+      "median_heirs_effect_range_max_usd": 0.0,
+      "item4_pct_range_max": 0.0,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.22
+     },
+     "VM5": {
+      "median_heirs_effect_range_max_usd": 0.0,
+      "item4_pct_range_max": 0.0,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.22
+     },
+     "VS1": {
+      "median_heirs_effect_range_max_usd": 0.0,
+      "item4_pct_range_max": 0.075,
+      "sign_change_couples": [],
+      "agree_min_within_gap": 0.2
+     }
+    },
+    "heirs_split_reading": "success: unchanged on every path between equally good splits for V0 and every variant except V5 (big_ira_couple: 4 (path, split) pairs); V6 (couple50: 4 (path, split) pairs); rule failures at 0.1%: the same count on every equally good split on the couples with truth (age_gap_couple, big_ira_couple, couple50, couple_doc, modest_couple, tests_couple) except V5 (big_ira_couple), V6 (couple50); heirs-level figures (median heirs, adoption item 4) of every Tier 2 variant: conditional on Owl's per-person split",
+    "finding": "see tier2_audit_round1.json issue 6 'finding' (composed from this probe output)"
+   },
+   "evidence": {
+    "by_couple": {
+     "couple_doc": {
+      "steps": {
+       "control": {
+        "frac": 0.0,
+        "objective_rel_diff_pct": -0.0049,
+        "within_gap": true,
+        "V0_agree_rel_band": 1.0,
+        "V0_heirs_max_rel_pct": 0.02,
+        "V0_heirs_max_abs_usd": 76.0,
+        "success_disagree_all_variants": 0,
+        "pass": true
+       },
+       "move_all": {
+        "frac": 1.0,
+        "objective_rel_diff_pct": -2.8135,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.41,
+        "V0_heirs_max_rel_pct": 20.79,
+        "V0_heirs_max_abs_usd": 56114.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_half": {
+        "frac": 0.5,
+        "objective_rel_diff_pct": -2.4066,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.42,
+        "V0_heirs_max_rel_pct": 19.04,
+        "V0_heirs_max_abs_usd": 68350.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_quarter": {
+        "frac": 0.25,
+        "objective_rel_diff_pct": -1.963,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.41,
+        "V0_heirs_max_rel_pct": 16.5,
+        "V0_heirs_max_abs_usd": 42434.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_tenth": {
+        "frac": 0.1,
+        "objective_rel_diff_pct": -1.5081,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.39,
+        "V0_heirs_max_rel_pct": 12.54,
+        "V0_heirs_max_abs_usd": 30057.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_gap": {
+        "frac": 0.00332,
+        "objective_rel_diff_pct": -0.054,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.83,
+        "V0_heirs_max_rel_pct": 0.55,
+        "V0_heirs_max_abs_usd": 1080.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       }
+      },
+      "alternatives_within_gap": [
+       "move_gap"
+      ],
+      "pass": false,
+      "gap_sized_step": {
+       "target_share_of_gap": 0.5,
+       "from_frac": 0.1,
+       "from_cost": -0.015081463800318724,
+       "frac": 0.003315328051839592
+      },
+      "VM2_VM3_minus_V0_median_heirs_by_split": {
+       "VM2": {
+        "original": -300.0,
+        "move_gap": -305.0
+       },
+       "VM2r": {
+        "original": 0.0,
+        "move_gap": 0.0
+       },
+       "VM3": {
+        "original": 329.0,
+        "move_gap": 328.0
+       }
+      },
+      "rule_failures_0_1pct_by_split": {
+       "VM1": [
+        3,
+        3
+       ],
+       "VM4": [
+        3,
+        3
+       ],
+       "VM5": [
+        3,
+        3
+       ],
+       "VS1": [
+        3,
+        3
+       ],
+       "VM2": [
+        3,
+        3
+       ],
+       "VM3": [
+        3,
+        3
+       ]
+      },
+      "V0_rule_failures_0_1pct_original": 3,
+      "truth_optimized_base_f03": true
+     },
+     "tests_couple": {
+      "steps": {
+       "control": {
+        "frac": 0.0,
+        "objective_rel_diff_pct": 0.0,
+        "within_gap": true,
+        "V0_agree_rel_band": 1.0,
+        "V0_heirs_max_rel_pct": 0.0,
+        "V0_heirs_max_abs_usd": 0.0,
+        "success_disagree_all_variants": 0,
+        "pass": true
+       },
+       "move_all": {
+        "frac": 1.0,
+        "objective_rel_diff_pct": -1.6446,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.07,
+        "V0_heirs_max_rel_pct": 9.77,
+        "V0_heirs_max_abs_usd": 63647.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_half": {
+        "frac": 0.5,
+        "objective_rel_diff_pct": -1.2228,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.11,
+        "V0_heirs_max_rel_pct": 10.71,
+        "V0_heirs_max_abs_usd": 44592.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_quarter": {
+        "frac": 0.25,
+        "objective_rel_diff_pct": -0.7508,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.18,
+        "V0_heirs_max_rel_pct": 10.57,
+        "V0_heirs_max_abs_usd": 29343.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_tenth": {
+        "frac": 0.1,
+        "objective_rel_diff_pct": 0.0309,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.22,
+        "V0_heirs_max_rel_pct": 6.49,
+        "V0_heirs_max_abs_usd": 32735.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_gap": {
+        "frac": 0.16168,
+        "objective_rel_diff_pct": -0.3181,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.21,
+        "V0_heirs_max_rel_pct": 9.18,
+        "V0_heirs_max_abs_usd": 25814.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_gap_tenth": {
+        "frac": 0.01617,
+        "objective_rel_diff_pct": 0.0455,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.58,
+        "V0_heirs_max_rel_pct": 2.09,
+        "V0_heirs_max_abs_usd": 7469.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       }
+      },
+      "alternatives_within_gap": [
+       "move_tenth",
+       "move_gap_tenth"
+      ],
+      "pass": false,
+      "gap_sized_step": {
+       "target_share_of_gap": 0.5,
+       "from_frac": 0.1,
+       "from_cost": 0.00030925240440068686,
+       "frac": 0.1616802304153369,
+       "retry_frac": 0.01616802304153369
+      },
+      "VM2_VM3_minus_V0_median_heirs_by_split": {
+       "VM2": {
+        "original": -325.0,
+        "move_tenth": 0.0,
+        "move_gap_tenth": -189.0
+       },
+       "VM2r": {
+        "original": 0.0,
+        "move_tenth": 0.0,
+        "move_gap_tenth": 0.0
+       },
+       "VM3": {
+        "original": 3455.0,
+        "move_tenth": 828.0,
+        "move_gap_tenth": 4227.0
+       }
+      },
+      "rule_failures_0_1pct_by_split": {
+       "VM1": [
+        3,
+        3,
+        3
+       ],
+       "VM4": [
+        3,
+        3,
+        3
+       ],
+       "VM5": [
+        3,
+        3,
+        3
+       ],
+       "VS1": [
+        3,
+        3,
+        3
+       ],
+       "VM2": [
+        3,
+        3,
+        3
+       ],
+       "VM3": [
+        3,
+        3,
+        3
+       ]
+      },
+      "V0_rule_failures_0_1pct_original": 3,
+      "truth_optimized_base_f03": true
+     },
+     "couple50": {
+      "steps": {
+       "control": {
+        "frac": 0.0,
+        "objective_rel_diff_pct": -0.0001,
+        "within_gap": true,
+        "V0_agree_rel_band": 1.0,
+        "V0_heirs_max_rel_pct": 0.04,
+        "V0_heirs_max_abs_usd": 276.0,
+        "success_disagree_all_variants": 0,
+        "pass": true
+       },
+       "move_all": {
+        "frac": 1.0,
+        "objective_rel_diff_pct": -1.1309,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.34,
+        "V0_heirs_max_rel_pct": 13.98,
+        "V0_heirs_max_abs_usd": 243082.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_half": {
+        "frac": 0.5,
+        "objective_rel_diff_pct": -0.3631,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.38,
+        "V0_heirs_max_rel_pct": 7.26,
+        "V0_heirs_max_abs_usd": 73178.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_quarter": {
+        "frac": 0.25,
+        "objective_rel_diff_pct": -0.0317,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.43,
+        "V0_heirs_max_rel_pct": 3.83,
+        "V0_heirs_max_abs_usd": 34686.0,
+        "success_disagree_all_variants": 2,
+        "pass": false
+       },
+       "move_tenth": {
+        "frac": 0.1,
+        "objective_rel_diff_pct": -0.0127,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.5,
+        "V0_heirs_max_rel_pct": 1.45,
+        "V0_heirs_max_abs_usd": 17282.0,
+        "success_disagree_all_variants": 1,
+        "pass": false
+       },
+       "move_gap": {
+        "frac": 0.39283,
+        "objective_rel_diff_pct": -0.2025,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.38,
+        "V0_heirs_max_rel_pct": 5.94,
+        "V0_heirs_max_abs_usd": 66175.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_gap_tenth": {
+        "frac": 0.03928,
+        "objective_rel_diff_pct": -0.0036,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.64,
+        "V0_heirs_max_rel_pct": 0.82,
+        "V0_heirs_max_abs_usd": 12710.0,
+        "success_disagree_all_variants": 1,
+        "pass": false
+       }
+      },
+      "alternatives_within_gap": [
+       "move_quarter",
+       "move_tenth",
+       "move_gap_tenth"
+      ],
+      "pass": false,
+      "gap_sized_step": {
+       "target_share_of_gap": 0.5,
+       "from_frac": 0.1,
+       "from_cost": -0.00012728230729873428,
+       "frac": 0.3928275740841886,
+       "retry_frac": 0.03928275740841886
+      },
+      "VM2_VM3_minus_V0_median_heirs_by_split": {
+       "VM2": {
+        "original": -1361.0,
+        "move_quarter": 61.0,
+        "move_tenth": -352.0,
+        "move_gap_tenth": -948.0
+       },
+       "VM2r": {
+        "original": 0.0,
+        "move_quarter": 0.0,
+        "move_tenth": 0.0,
+        "move_gap_tenth": 0.0
+       },
+       "VM3": {
+        "original": 1055.0,
+        "move_quarter": 369.0,
+        "move_tenth": -487.0,
+        "move_gap_tenth": 533.0
+       }
+      },
+      "rule_failures_0_1pct_by_split": {
+       "VM1": [
+        5,
+        5,
+        5,
+        5
+       ],
+       "VM4": [
+        5,
+        5,
+        5,
+        5
+       ],
+       "VM5": [
+        5,
+        5,
+        5,
+        5
+       ],
+       "VS1": [
+        5,
+        5,
+        5,
+        5
+       ],
+       "VM2": [
+        5,
+        5,
+        5,
+        5
+       ],
+       "VM3": [
+        5,
+        5,
+        5,
+        5
+       ]
+      },
+      "V0_rule_failures_0_1pct_original": 5,
+      "truth_optimized_base_f03": true
+     },
+     "big_ira_couple": {
+      "steps": {
+       "control": {
+        "frac": 0.0,
+        "objective_rel_diff_pct": -0.0,
+        "within_gap": true,
+        "V0_agree_rel_band": 1.0,
+        "V0_heirs_max_rel_pct": 0.0,
+        "V0_heirs_max_abs_usd": 0.0,
+        "success_disagree_all_variants": 0,
+        "pass": true
+       },
+       "move_all": {
+        "frac": 1.0,
+        "objective_rel_diff_pct": -0.1375,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.18,
+        "V0_heirs_max_rel_pct": 1.69,
+        "V0_heirs_max_abs_usd": 64581.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_half": {
+        "frac": 0.5,
+        "objective_rel_diff_pct": -0.0688,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.33,
+        "V0_heirs_max_rel_pct": 1.06,
+        "V0_heirs_max_abs_usd": 26358.0,
+        "success_disagree_all_variants": 1,
+        "pass": false
+       },
+       "move_quarter": {
+        "frac": 0.25,
+        "objective_rel_diff_pct": -0.0344,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.66,
+        "V0_heirs_max_rel_pct": 0.62,
+        "V0_heirs_max_abs_usd": 28112.0,
+        "success_disagree_all_variants": 1,
+        "pass": false
+       },
+       "move_tenth": {
+        "frac": 0.1,
+        "objective_rel_diff_pct": -0.0138,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.86,
+        "V0_heirs_max_rel_pct": 0.6,
+        "V0_heirs_max_abs_usd": 29110.0,
+        "success_disagree_all_variants": 1,
+        "pass": false
+       },
+       "move_gap": {
+        "frac": 0.36347,
+        "objective_rel_diff_pct": -0.05,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.47,
+        "V0_heirs_max_rel_pct": 0.95,
+        "V0_heirs_max_abs_usd": 24317.0,
+        "success_disagree_all_variants": 1,
+        "pass": false
+       }
+      },
+      "alternatives_within_gap": [
+       "move_half",
+       "move_quarter",
+       "move_tenth",
+       "move_gap"
+      ],
+      "pass": false,
+      "gap_sized_step": {
+       "target_share_of_gap": 0.5,
+       "from_frac": 0.1,
+       "from_cost": -0.00013756169808718609,
+       "frac": 0.3634732683243717
+      },
+      "VM2_VM3_minus_V0_median_heirs_by_split": {
+       "VM2": {
+        "original": -1835.0,
+        "move_half": 0.0,
+        "move_quarter": -199.0,
+        "move_tenth": -761.0,
+        "move_gap": -30.0
+       },
+       "VM2r": {
+        "original": 0.0,
+        "move_half": 0.0,
+        "move_quarter": 0.0,
+        "move_tenth": 0.0,
+        "move_gap": 0.0
+       },
+       "VM3": {
+        "original": -3070.0,
+        "move_half": -693.0,
+        "move_quarter": -1334.0,
+        "move_tenth": -1037.0,
+        "move_gap": -1276.0
+       }
+      },
+      "rule_failures_0_1pct_by_split": {
+       "VM1": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "VM4": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "VM5": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "VS1": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "VM2": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "VM3": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      "V0_rule_failures_0_1pct_original": 0,
+      "truth_optimized_base_f03": true
+     },
+     "modest_couple": {
+      "steps": {
+       "control": {
+        "frac": 0.0,
+        "objective_rel_diff_pct": -0.0249,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.74,
+        "V0_heirs_max_rel_pct": 0.51,
+        "V0_heirs_max_abs_usd": 8425.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_all": {
+        "frac": 1.0,
+        "objective_rel_diff_pct": -0.4282,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.12,
+        "V0_heirs_max_rel_pct": 5.87,
+        "V0_heirs_max_abs_usd": 14095.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_half": {
+        "frac": 0.5,
+        "objective_rel_diff_pct": -0.1992,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.24,
+        "V0_heirs_max_rel_pct": 2.54,
+        "V0_heirs_max_abs_usd": 5626.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_quarter": {
+        "frac": 0.25,
+        "objective_rel_diff_pct": -0.106,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.36,
+        "V0_heirs_max_rel_pct": 1.27,
+        "V0_heirs_max_abs_usd": 5066.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_tenth": {
+        "frac": 0.1,
+        "objective_rel_diff_pct": -0.056,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.54,
+        "V0_heirs_max_rel_pct": 0.5,
+        "V0_heirs_max_abs_usd": 6283.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_gap": {
+        "frac": 0.08925,
+        "objective_rel_diff_pct": -0.0526,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.6,
+        "V0_heirs_max_rel_pct": 0.44,
+        "V0_heirs_max_abs_usd": 6429.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       }
+      },
+      "alternatives_within_gap": [
+       "move_tenth",
+       "move_gap"
+      ],
+      "pass": false,
+      "gap_sized_step": {
+       "target_share_of_gap": 0.5,
+       "from_frac": 0.1,
+       "from_cost": -0.0005602097178103737,
+       "frac": 0.08925228965222017
+      },
+      "VM2_VM3_minus_V0_median_heirs_by_split": {
+       "VM2": {
+        "original": 144.0,
+        "move_tenth": 0.0,
+        "move_gap": 0.0
+       },
+       "VM2r": {
+        "original": 0.0,
+        "move_tenth": 0.0,
+        "move_gap": 0.0
+       },
+       "VM3": {
+        "original": -1877.0,
+        "move_tenth": -1397.0,
+        "move_gap": -1453.0
+       }
+      },
+      "rule_failures_0_1pct_by_split": {
+       "VM1": [
+        0,
+        0,
+        0
+       ],
+       "VM4": [
+        0,
+        0,
+        0
+       ],
+       "VM5": [
+        0,
+        0,
+        0
+       ],
+       "VS1": [
+        0,
+        0,
+        0
+       ],
+       "VM2": [
+        0,
+        0,
+        0
+       ],
+       "VM3": [
+        0,
+        0,
+        0
+       ]
+      },
+      "V0_rule_failures_0_1pct_original": 0,
+      "truth_optimized_base_f03": true
+     },
+     "age_gap_couple": {
+      "steps": {
+       "control": {
+        "frac": 0.0,
+        "objective_rel_diff_pct": -0.0194,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.91,
+        "V0_heirs_max_rel_pct": 0.33,
+        "V0_heirs_max_abs_usd": 4108.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_all": {
+        "frac": 1.0,
+        "objective_rel_diff_pct": -0.2873,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.36,
+        "V0_heirs_max_rel_pct": 14.43,
+        "V0_heirs_max_abs_usd": 28580.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_half": {
+        "frac": 0.5,
+        "objective_rel_diff_pct": -0.1451,
+        "within_gap": false,
+        "V0_agree_rel_band": 0.34,
+        "V0_heirs_max_rel_pct": 7.45,
+        "V0_heirs_max_abs_usd": 18554.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_quarter": {
+        "frac": 0.25,
+        "objective_rel_diff_pct": -0.0738,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.46,
+        "V0_heirs_max_rel_pct": 4.22,
+        "V0_heirs_max_abs_usd": 9395.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_tenth": {
+        "frac": 0.1,
+        "objective_rel_diff_pct": -0.0328,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.59,
+        "V0_heirs_max_rel_pct": 2.44,
+        "V0_heirs_max_abs_usd": 4503.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       },
+       "move_gap": {
+        "frac": 0.15248,
+        "objective_rel_diff_pct": -0.0466,
+        "within_gap": true,
+        "V0_agree_rel_band": 0.51,
+        "V0_heirs_max_rel_pct": 2.81,
+        "V0_heirs_max_abs_usd": 6893.0,
+        "success_disagree_all_variants": 0,
+        "pass": false
+       }
+      },
+      "alternatives_within_gap": [
+       "move_quarter",
+       "move_tenth",
+       "move_gap"
+      ],
+      "pass": false,
+      "gap_sized_step": {
+       "target_share_of_gap": 0.5,
+       "from_frac": 0.1,
+       "from_cost": -0.0003279191551832111,
+       "frac": 0.15247660653451184
+      },
+      "VM2_VM3_minus_V0_median_heirs_by_split": {
+       "VM2": {
+        "original": 0.0,
+        "move_quarter": 0.0,
+        "move_tenth": 0.0,
+        "move_gap": 0.0
+       },
+       "VM2r": {
+        "original": 0.0,
+        "move_quarter": 0.0,
+        "move_tenth": 0.0,
+        "move_gap": 0.0
+       },
+       "VM3": {
+        "original": 1311.0,
+        "move_quarter": 1885.0,
+        "move_tenth": 1820.0,
+        "move_gap": 1919.0
+       }
+      },
+      "rule_failures_0_1pct_by_split": {
+       "VM1": [
+        4,
+        4,
+        4,
+        4
+       ],
+       "VM4": [
+        4,
+        4,
+        4,
+        4
+       ],
+       "VM5": [
+        4,
+        4,
+        4,
+        4
+       ],
+       "VS1": [
+        4,
+        4,
+        4,
+        4
+       ],
+       "VM2": [
+        4,
+        4,
+        4,
+        4
+       ],
+       "VM3": [
+        4,
+        4,
+        4,
+        4
+       ]
+      },
+      "V0_rule_failures_0_1pct_original": 4,
+      "truth_optimized_base_f03": true
+     }
+    },
+    "auditor_small_move_probe": {
+     "modest_couple": {
+      "0.1": {
+       "obj_pct": -0.056,
+       "within": true,
+       "V0_agree": 0.54
+      },
+      "0.25": {
+       "obj_pct": -0.106,
+       "within": false,
+       "V0_agree": 0.36
+      }
+     },
+     "age_gap_couple": {
+      "0.1": {
+       "obj_pct": -0.0328,
+       "within": true,
+       "V0_agree": 0.59
+      },
+      "0.25": {
+       "obj_pct": -0.0738,
+       "within": true,
+       "V0_agree": 0.46
+      }
+     },
+     "couple50": {
+      "0.1": {
+       "obj_pct": -0.0127,
+       "within": true,
+       "V0_agree": 0.5
+      },
+      "0.25": {
+       "obj_pct": -0.0317,
+       "within": true,
+       "V0_agree": 0.43
+      }
+     },
+     "tests_couple": {
+      "0.1": {
+       "obj_pct": 0.0309,
+       "within": true,
+       "V0_agree": 0.22
+      },
+      "0.25": {
+       "obj_pct": -0.7508,
+       "within": false,
+       "V0_agree": 0.18
+      }
+     },
+     "couple_doc": {
+      "0.1": {
+       "obj_pct": -1.5081,
+       "within": false,
+       "V0_agree": 0.39
+      },
+      "0.25": {
+       "obj_pct": -1.963,
+       "within": false,
+       "V0_agree": 0.41
+      }
+     }
+    },
+    "round1_probe_summary": {
+     "couples": 6,
+     "pass": 5,
+     "pass_need_band": 5,
+     "couples_with_alternative_within_gap": [
+      "big_ira_couple"
+     ],
+     "couples_split_determined": [
+      "age_gap_couple",
+      "couple50",
+      "couple_doc",
+      "modest_couple",
+      "tests_couple"
+     ],
+     "alternatives_tested": 1,
+     "control_agreement_min_V0": 0.74,
+     "wall_s": 606.6
+    },
+    "files": [
+     "checks/out/e9_split_probe.json",
+     "checks/out/e9_split_probe_raw.pkl",
+     "checks/audit_t2/round2/small_move_probe.json",
+     "checks/audit_t2/pre_round2/e9_split_probe_round1.json"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "severity": "minor",
+   "title": "The control re-solve cannot size the variant effects: it moves V0 and the variant together",
+   "verdict": "confirmed; fixed (the 'within re-solve noise' argument dropped)",
+   "verified": [
+    "round-1 probe output: median heirs of VM2/VM3 minus V0 on the original and on the control are equal to within $6 on every couple, while V0's own median heirs move by up to $43 (control) and V0's per-path agreement is 0.74 (modest_couple)"
+   ],
+   "change": [
+    "tier2_audit_round1.json issue 6 finding and design.md: paired effects are stable under Owl's re-solve but depend on the per-person split; the 'conditional' reading rests on the split alternatives only",
+    "e9_split_probe summary: control_paired_effect_change_max_usd (the largest change of a paired median-heirs effect between the original and the control)"
+   ],
+   "evidence": {
+    "round1_control_vs_original_paired_median_heirs": {
+     "couple_doc": {
+      "VM2": [
+       -300.0,
+       -301.0
+      ],
+      "VM3": [
+       329.0,
+       329.0
+      ]
+     },
+     "tests_couple": {
+      "VM2": [
+       -325.0,
+       -325.0
+      ],
+      "VM3": [
+       3455.0,
+       3455.0
+      ]
+     },
+     "couple50": {
+      "VM2": [
+       -1361.0,
+       -1361.0
+      ],
+      "VM3": [
+       1055.0,
+       1055.0
+      ]
+     },
+     "big_ira_couple": {
+      "VM2": [
+       -1835.0,
+       -1835.0
+      ],
+      "VM3": [
+       -3070.0,
+       -3070.0
+      ]
+     },
+     "modest_couple": {
+      "VM2": [
+       144.0,
+       144.0
+      ],
+      "VM3": [
+       -1877.0,
+       -1871.0
+      ]
+     },
+     "age_gap_couple": {
+      "VM2": [
+       0.0,
+       0.0
+      ],
+      "VM3": [
+       1311.0,
+       1309.0
+      ]
+     }
+    },
+    "round2_control_paired_effect_change_max_usd": {
+     "VM2": 1.1465268036117777,
+     "VM2r": 0.0,
+     "VM3": 5.702855505543994
+    },
+    "round2_control_agreement_min_V0": 0.74
+   }
+  },
+  {
+   "n": 3,
+   "severity": "minor",
+   "title": "The gate was folded into the trigger: VM3's trigger_fired read False while T4 fired",
+   "verdict": "confirmed; fixed",
+   "verified": [
+    "t2_summary.py (before): tr['VM3'] = T4_fires and gate, passed to ga.adoption as trigger, so trigger_fired held the gate; the auditor's partial run shows T4_fires true and adoption.VM3.trigger_fired false"
+   ],
+   "change": [
+    "t2_summary.py: trigger_fired is the trigger alone; VM2, VM2r and VM3 rows carry gate_passed and adopt_blocked_by_gate; adopt = trigger AND gate AND items 2-6 (ga.adoption's adopt AND gate); T2_summary.json vm2_vm3_gate states that VM2/VM2r/VM3 cannot be adopted while the split probe fails; ANALYSIS_CHOICES['vm2_vm3_gate']"
+   ],
+   "evidence": {
+    "auditor_partial_run": {
+     "T4_fires": true,
+     "VM3_trigger_fired": false
+    },
+    "after": {
+     "T3_fires": false,
+     "T4_fires": true,
+     "VM2": {
+      "trigger_fired": false,
+      "gate_passed": false,
+      "adopt": {
+       "0.1%": false,
+       "b_m": false
+      },
+      "adopt_blocked_by_gate": true
+     },
+     "VM2r": {
+      "trigger_fired": false,
+      "gate_passed": false,
+      "adopt": {
+       "0.1%": false,
+       "b_m": false
+      },
+      "adopt_blocked_by_gate": true
+     },
+     "VM3": {
+      "trigger_fired": true,
+      "gate_passed": false,
+      "adopt": {
+       "0.1%": false,
+       "b_m": false
+      },
+      "adopt_blocked_by_gate": true
+     }
+    },
+    "vm2_vm3_gate": {
+     "spouse_order_gate": true,
+     "split_probe_pass": false,
+     "gate_passed": false,
+     "statement": "VM2, VM2r and VM3 can be adopted only if the spouse-order gate and the conversion-split probe both pass; the split probe fails, so they cannot be adopted now"
+    }
+   }
+  },
+  {
+   "n": 4,
+   "severity": "minor",
+   "title": "The adoption rows' V0 retainer comparator covered both plans while VM2, VM2r and VM4 ran on the optimized plan only",
+   "verdict": "confirmed; fixed",
+   "verified": [
+    "t2_summary.py (before): rt = RT[RT.plan == 'both'] for the variant and for V0; the auditor's partial run shows V0 on 43 cells (22 optimized, 21 base) next to VM2 on 19 optimized cells"
+   ],
+   "change": [
+    "t2_summary.py retainer_matched: for each adoption row, the variant's and V0's retainer figures on the variant's own (couple, plan, scenario) cells (mc100, the 10 scenarios), and 'rule funds, Owl fails' at 0.1% for both on the adoption frame's paths; retainer_cells, retainer_plans and rule_funds_paths stated on the row"
+   ],
+   "evidence": {
+    "adoption_rows": [
+     {
+      "variant": "VM4",
+      "band": "0.1%",
+      "trigger_fired": "True",
+      "gate_passed": "",
+      "adopt": "False",
+      "adopt_blocked_by_gate": "",
+      "retainer_cells": "60",
+      "retainer_plans": "['optimized']",
+      "retainer_breach_paths_var": "274",
+      "retainer_breach_paths_V0": "274",
+      "retainer_breach_usd_var": "12421.59",
+      "retainer_breach_usd_V0": "12421.59",
+      "rule_funds_paths": "6000",
+      "rule_funds_owl_fails_0.1%_var": "0",
+      "rule_funds_owl_fails_0.1%_V0": "0"
+     },
+     {
+      "variant": "VM4",
+      "band": "b_m",
+      "trigger_fired": "True",
+      "gate_passed": "",
+      "adopt": "False",
+      "adopt_blocked_by_gate": "",
+      "retainer_cells": "60",
+      "retainer_plans": "['optimized']",
+      "retainer_breach_paths_var": "274",
+      "retainer_breach_paths_V0": "274",
+      "retainer_breach_usd_var": "12421.59",
+      "retainer_breach_usd_V0": "12421.59",
+      "rule_funds_paths": "6000",
+      "rule_funds_owl_fails_0.1%_var": "0",
+      "rule_funds_owl_fails_0.1%_V0": "0"
+     },
+     {
+      "variant": "VM2",
+      "band": "0.1%",
+      "trigger_fired": "False",
+      "gate_passed": "False",
+      "adopt": "False",
+      "adopt_blocked_by_gate": "True",
+      "retainer_cells": "60",
+      "retainer_plans": "['optimized']",
+      "retainer_breach_paths_var": "2782",
+      "retainer_breach_paths_V0": "274",
+      "retainer_breach_usd_var": "32892299.469999995",
+      "retainer_breach_usd_V0": "12421.59",
+      "rule_funds_paths": "6000",
+      "rule_funds_owl_fails_0.1%_var": "0",
+      "rule_funds_owl_fails_0.1%_V0": "0"
+     },
+     {
+      "variant": "VM2",
+      "band": "b_m",
+      "trigger_fired": "False",
+      "gate_passed": "False",
+      "adopt": "False",
+      "adopt_blocked_by_gate": "True",
+      "retainer_cells": "60",
+      "retainer_plans": "['optimized']",
+      "retainer_breach_paths_var": "2782",
+      "retainer_breach_paths_V0": "274",
+      "retainer_breach_usd_var": "32892299.469999995",
+      "retainer_breach_usd_V0": "12421.59",
+      "rule_funds_paths": "6000",
+      "rule_funds_owl_fails_0.1%_var": "0",
+      "rule_funds_owl_fails_0.1%_V0": "0"
+     },
+     {
+      "variant": "VM2r",
+      "band": "0.1%",
+      "trigger_fired": "False",
+      "gate_passed": "False",
+      "adopt": "False",
+      "adopt_blocked_by_gate": "True",
+      "retainer_cells": "60",
+      "retainer_plans": "['optimized']",
+      "retainer_breach_paths_var": "274",
+      "retainer_breach_paths_V0": "274",
+      "retainer_breach_usd_var": "12421.59",
+      "retainer_breach_usd_V0": "12421.59",
+      "rule_funds_paths": "6000",
+      "rule_funds_owl_fails_0.1%_var": "0",
+      "rule_funds_owl_fails_0.1%_V0": "0"
+     },
+     {
+      "variant": "VM2r",
+      "band": "b_m",
+      "trigger_fired": "False",
+      "gate_passed": "False",
+      "adopt": "False",
+      "adopt_blocked_by_gate": "True",
+      "retainer_cells": "60",
+      "retainer_plans": "['optimized']",
+      "retainer_breach_paths_var": "274",
+      "retainer_breach_paths_V0": "274",
+      "retainer_breach_usd_var": "12421.59",
+      "retainer_breach_usd_V0": "12421.59",
+      "rule_funds_paths": "6000",
+      "rule_funds_owl_fails_0.1%_var": "0",
+      "rule_funds_owl_fails_0.1%_V0": "0"
+     },
+     {
+      "variant": "VM3",
+      "band": "0.1%",
+      "trigger_fired": "True",
+      "gate_passed": "False",
+      "adopt": "False",
+      "adopt_blocked_by_gate": "True",
+      "retainer_cells": "120",
+      "retainer_plans": "['base', 'optimized']",
+      "retainer_breach_paths_var": "206",
+      "retainer_breach_paths_V0": "274",
+      "retainer_breach_usd_var": "11285.2",
+      "retainer_breach_usd_V0": "12421.59",
+      "rule_funds_paths": "12000",
+      "rule_funds_owl_fails_0.1%_var": "0",
+      "rule_funds_owl_fails_0.1%_V0": "0"
+     },
+     {
+      "variant": "VM3",
+      "band": "b_m",
+      "trigger_fired": "True",
+      "gate_passed": "False",
+      "adopt": "False",
+      "adopt_blocked_by_gate": "True",
+      "retainer_cells": "120",
+      "retainer_plans": "['base', 'optimized']",
+      "retainer_breach_paths_var": "206",
+      "retainer_breach_paths_V0": "274",
+      "retainer_breach_usd_var": "11285.2",
+      "retainer_breach_usd_V0": "12421.59",
+      "rule_funds_paths": "12000",
+      "rule_funds_owl_fails_0.1%_var": "0",
+      "rule_funds_owl_fails_0.1%_V0": "0"
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "severity": "minor",
+   "title": "The couples' truth was starved by the per-cell lock; b_m term 1 was not measured",
+   "verdict": "confirmed; fixed",
+   "verified": [
+    "raw/tier2_grid.out: per-cell lock waits of up to 883 s (327-883 s once the replay held the lock in chunks) for 7-13 s cells; F03 at 28/120 when the starved process was stopped"
+   ],
+   "change": [
+    "run/truth_tier2.py: truth_phase.LockBatch, --lock-batch (default 300 s); the output file re-checked once the lock is held",
+    "the starved F03 process (pid 8924) stopped while it waited for the lock (no cell open); run/run_tier2_truth.sh started (F03 then 'today', lock batches of 300 s, resumable, capped at 6,900 s); the replay driver's own 'today' step picked up the new default",
+    "then t2_summary.py and write_round1_verdicts.py re-run"
+   ],
+   "evidence": {
+    "truth_files": {
+     "F03": {
+      "found": 120,
+      "expected": 120
+     },
+     "today": {
+      "found": 12,
+      "expected": 12
+     },
+     "tmp_files_left": 0
+    },
+    "lock_log": {
+     "per_cell_lock_F03_pid_8924": {
+      "lock_waits_logged": 25,
+      "lock_wait_s_total": 3209.0,
+      "lock_wait_s_max": 883.0,
+      "cells_done": 28,
+      "first_cell": "2026-12-07 11:03:57",
+      "last_cell": "2026-12-07 12:01:56"
+     },
+     "restart_at": "2026-12-07 12:05:46",
+     "lock_batch_300s_since_restart": {
+      "lock_waits_logged": 7,
+      "lock_wait_s_total": 6496.0,
+      "lock_wait_s_max": 1994.0,
+      "cells_done": 104,
+      "first_cell": "2026-12-07 12:37:55",
+      "last_cell": "2026-12-07 13:30:47"
+     },
+     "pids_since_restart": [
+      "25813",
+      "32393",
+      "32679"
+     ]
+    },
+    "b_m_terms": {
+     "records_b_m": 0.004401617089869743,
+     "term1_f03_vs_today_max_gap": 0.0028419354838709206,
+     "term1_cells": 12,
+     "term1_flips": 0,
+     "term1_where": {
+      "case": "modest_couple",
+      "plan": "optimized",
+      "path": 83
+     },
+     "term2_v0_rule_funds_owl_fails_paths": 0,
+     "term2_v0_max_owl_miss": 0.0,
+     "b_m": 0.004401617089869743,
+     "rule": "b_m for the couples is the larger of the records' b_m (tables/B_bm.json) and the couples' own two terms (F03 against 'today' on the couple base cells; Owl's largest miss on V0 'rule funds, Owl fails' paths at 0.1%)."
+    },
+    "t2_status": {
+     "replay_cells_found": 2268,
+     "replay_cells_expected": 2268,
+     "replay_status": {
+      "ok": 2196,
+      "skipped": 72
+     },
+     "tier2_rev": {
+      "tier2-2": 2196
+     },
+     "truth_cells_found": 120,
+     "truth_cells_expected": 120,
+     "truth_today_cells_found": 12,
+     "truth_today_cells_expected": 12
+    }
+   }
+  }
+ ],
+ "checks_rerun": {
+  "E9_split_probe": {
+   "rerun": true,
+   "ok": false,
+   "probe_rev": "round2",
+   "tier2_rev": "tier2-2",
+   "date_pin": "2026-12-06",
+   "file": "checks/out/e9_split_probe.json"
+  },
+  "E5_tier2_E8_E7_E9_spouse_order": {
+   "rerun": false,
+   "reason": "no rule code changed in round 2: rules2.py and cases2.py have the md5s recorded in round 1 and are older than these checks' outputs (E5 11:17, E9 11:23, E8 11:48, E7 12:02; rules2 11:08, cases2 11:08); the round-2 changes are a check (the split probe), the analysis script, the truth driver's locking and the verdict writers",
+   "outputs": {
+    "E5_tier2": {
+     "ok": true,
+     "tier2_rev": "tier2-2"
+    },
+    "E8": {
+     "ok": true,
+     "tier2_rev": "tier2-2"
+    },
+    "E7_tier2": {
+     "ok": true,
+     "tier2_rev": "tier2-2"
+    },
+    "E9_spouse_order": {
+     "ok": true,
+     "tier2_rev": "tier2-2"
+    }
+   },
+   "tier2_code_md5": {
+    "rules/rules2.py": {
+     "md5": "59e9983debeb75177c1d7315bc2556bc",
+     "md5_round1": "59e9983debeb75177c1d7315bc2556bc"
+    },
+    "rules/cases2.py": {
+     "md5": "f217e84300c1e7592adb1c18af843fad",
+     "md5_round1": "f217e84300c1e7592adb1c18af843fad"
+    },
+    "run/grid_tier2.py": {
+     "md5": "8660b9980bd3e35001c997aeef372a77",
+     "md5_round1": "8660b9980bd3e35001c997aeef372a77"
+    },
+    "run/replay_tier2.py": {
+     "md5": "253b9c0d577d79b3ddc27a9dcaf8fa4f",
+     "md5_round1": null
+    }
+   }
+  },
+  "E1_E6": {
+   "rerun": false,
+   "reason": "no shared code changed (md5s equal to round 1's record)",
+   "shared_md5_equal_round1": true
+  }
+ },
+ "shared_code_md5": {
+  "rules/replay_base.py": "a8880a589e93ad88d8448976430ceeed",
+  "rules/rules.py": "267b9c6181104c9cbde56bcf69b63fa6",
+  "rules/cases.py": "27d4e31e6b258a1001e16093e8e46ee2",
+  "rules/run_cell.py": "163feb273fcdc65b63271643b243686b",
+  "rules/truth_cell.py": "eef11aabab8479a81b25354e4bce53c5",
+  "run/grid.py": "1c85bc02f3e909436fd27cf935dbfcf5",
+  "run/grid_married.py": "2ccf033bcb249a7229dc1f2f8432aff5"
+ },
+ "files_changed": [
+  {
+   "path": "checks/e9_split_probe.py",
+   "md5_before": "83383af47b84104a35a4fafa0a9f6471",
+   "md5_after": "6a31393d8a53885d76368a71449ad666",
+   "what": "steps 0.25 and 0.1 and a gap-sized step (and a tenth of it when outside the gap); every Tier 2 variant replayed on the original and on each alternative within the gap, with sustainable spending on failing paths and rule failures at 0.1% against the couple's optimized base F03 truth; paired effects of every variant by split; the 'split_determined' label replaced by no_alternative_within_gap_at_steps_tried; control's paired-effect change reported; replays in a fork pool of 4 under the lock; solves and replays saved to e9_split_probe_raw.pkl (--from-raw redoes the comparisons without the lock)"
+  },
+  {
+   "path": "analysis_t2/t2_summary.py",
+   "md5_before": "101997a5d2e343ffde4efa78d7d18a31",
+   "md5_after": "55753ff5b99e3558ffebf5b8e72ea4f2",
+   "what": "adoption: trigger_fired is the trigger alone, gate_passed separate on VM2/VM2r/VM3 (adopt = trigger AND gate AND items; adopt_blocked_by_gate); retainer and 'rule funds, Owl fails' next to each adoption row on the variant's own cells and the adoption frame's paths for both the variant and V0 (retainer_matched); heirs_split_reading, vm2_vm3_gate and item4_split_sensitivity; two analysis choices named (vm2_vm3_gate, split_probe_heirs)"
+  },
+  {
+   "path": "run/truth_tier2.py",
+   "md5_before": "c29cb69210fb3cadf42b31dbc2d3dcb0",
+   "md5_after": "1f23b1ebdbaa2aa3ef3feddbebfc3cdf",
+   "what": "the CPU lock held across cells for up to --lock-batch seconds (truth_phase.LockBatch, default 300 here); each cell's file re-checked once the lock is held"
+  },
+  {
+   "path": "checks/audit_t2/write_round1_verdicts.py",
+   "md5_before": "6cae7950cddde65926ffc3229b53feab",
+   "md5_after": "16b2ac38cf513810e2aeca7e7e870cd6",
+   "what": "issue 6's finding composed from the round-2 probe output (the round-1 claims replaced, the re-solve-noise argument dropped); verdict and change list extended; gate_passed and heirs_split_reading in the evidence; issue 4's verdict reads 'fixed, pending term 1' until the 12 couple 'today' cells exist"
+  },
+  {
+   "path": "design.md",
+   "md5_before": "5aa09d355eb004efe45adbfa4cb14c32",
+   "md5_after": "5915e9156de1304b4149c3f3d71c0ae2",
+   "what": "Tier 2 audit round 1 'Results' bullet rewritten; Tier 2 audit round 2 section added"
+  }
+ ],
+ "files_added": [
+  {
+   "path": "run/run_tier2_truth.sh",
+   "md5": "7a98a5eee809f4ef9f3275ff6a6d3fec"
+  },
+  {
+   "path": "checks/audit_t2/round2_fix/run_probe.sh",
+   "md5": "3a8a82ffee194cf248b0ba24e87c7dcc"
+  },
+  {
+   "path": "checks/audit_t2/round2_fix/dev_probe_harness.py",
+   "md5": "4b84547d3ff435e2687a0abad115ea01"
+  },
+  {
+   "path": "checks/audit_t2/write_round2_verdicts.py",
+   "md5": "785bdad6b08902ebb2167dc6df15515b"
+  },
+  {
+   "path": "checks/out/e9_split_probe_raw.pkl",
+   "md5": "11264d7d490e364c467340264408a55a"
+  }
+ ],
+ "readings": {
+  "heirs_split_reading": {
+   "couples_with_alternative_within_gap": [
+    "age_gap_couple",
+    "big_ira_couple",
+    "couple50",
+    "couple_doc",
+    "modest_couple",
+    "tests_couple"
+   ],
+   "couples_no_alternative_within_gap_at_steps_tried": [],
+   "success_disagree_within_gap_all_variants": 8,
+   "V0_agree_share_heirs_rel_band_within_gap": [
+    0.22,
+    0.86
+   ],
+   "V0_heirs_max_rel_diff_within_gap": 0.0649048973215434,
+   "V0_heirs_max_abs_diff_within_gap": 34686.235337310936,
+   "median_heirs_effect_sign_change_couples": {
+    "V1": [
+     "age_gap_couple",
+     "tests_couple"
+    ],
+    "V2": [],
+    "V3": [],
+    "V4": [],
+    "V5": [],
+    "V6": [],
+    "V7": [],
+    "VM1": [
+     "age_gap_couple"
+    ],
+    "VM4": [],
+    "VM5": [],
+    "VS1": [],
+    "VM2": [
+     "couple50"
+    ],
+    "VM2r": [],
+    "VM3": [
+     "couple50"
+    ]
+   },
+   "rule_failures_0_1pct_same_every_split": {
+    "V1": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "V2": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "V3": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "V4": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "V5": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": false,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "V6": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": false,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "V7": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "VM1": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "VM4": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "VM5": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "VS1": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "VM2": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "VM2r": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    },
+    "VM3": {
+     "couple_doc": true,
+     "tests_couple": true,
+     "couple50": true,
+     "big_ira_couple": true,
+     "modest_couple": true,
+     "age_gap_couple": true
+    }
+   },
+   "heirs_depend_on_split": true,
+   "rule_failures_measured_on_couples": [
+    "age_gap_couple",
+    "big_ira_couple",
+    "couple50",
+    "couple_doc",
+    "modest_couple",
+    "tests_couple"
+   ],
+   "success_disagree_within_gap_by_variant": {
+    "V5": {
+     "big_ira_couple": 4
+    },
+    "V6": {
+     "couple50": 4
+    }
+   },
+   "rule_failures_change_on": [
+    "V5 (big_ira_couple)",
+    "V6 (couple50)"
+   ],
+   "reading": "success: unchanged on every path between equally good splits for V0 and every variant except V5 (big_ira_couple: 4 (path, split) pairs); V6 (couple50: 4 (path, split) pairs); rule failures at 0.1%: the same count on every equally good split on the couples with truth (age_gap_couple, big_ira_couple, couple50, couple_doc, modest_couple, tests_couple) except V5 (big_ira_couple), V6 (couple50); heirs-level figures (median heirs, adoption item 4) of every Tier 2 variant: conditional on Owl's per-person split"
+  },
+  "vm2_vm3_gate": {
+   "spouse_order_gate": true,
+   "split_probe_pass": false,
+   "gate_passed": false,
+   "statement": "VM2, VM2r and VM3 can be adopted only if the spouse-order gate and the conversion-split probe both pass; the split probe fails, so they cannot be adopted now"
+  },
+  "vm2_vm3_reading": "conditional on Owl's per-person split"
+ },
+ "hard_rules": {
+  "path_level_resolve": "none: the probe's Owl solves are plan-level (the deterministic plan re-solved with per-person conversions pinned); the truth cells are the yardstick only",
+  "roth_last": "no adoptable variant changed; V6/V7 reported, not adopted",
+  "start_of_year_only": "no rule changed",
+  "broad_and_git_untouched": true,
+  "finished_cells": "no replay or pilot cell changed; truth cells only added",
+  "single_person_cells": "shared code md5s unchanged; E1/E6 not needed",
+  "lock_and_date_pin": "every Owl solve and replay batch of this round under perf/cpu.lock; date pinned to 2026-12-06"
+ }
+}

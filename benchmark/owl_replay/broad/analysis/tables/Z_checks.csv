@@ -1,0 +1,45 @@
+check,value,source
+V0 RMD floor raised a withdrawal: path-years (mc100),0,cells
+V0 RMD floor raised a withdrawal: dollars (mc100),0.0,cells
+V0 RMD floor cells (mc100),none,cells
+V0 RMD left unmet: path-years (mc100),0,cells
+V0 RMD floor raised a withdrawal: path-years (s1001x1000),1,cells
+V0 RMD floor raised a withdrawal: dollars (s1001x1000),0.52,cells
+V0 RMD floor cells (s1001x1000),IV-4_r7 optimized resampled_history,cells
+V0 RMD left unmet: path-years (s1001x1000),0,cells
+V1 RMD left unmet: path-years (both banks),0,cells
+V1 conversion cut for the RMD's room: path-years (both banks),0,cells
+V2 RMD left unmet: path-years (both banks),0,cells
+V2 conversion cut for the RMD's room: path-years (both banks),0,cells
+V3 RMD left unmet: path-years (both banks),0,cells
+V3 conversion cut for the RMD's room: path-years (both banks),0,cells
+V4 RMD left unmet: path-years (both banks),0,cells
+V4 conversion cut for the RMD's room: path-years (both banks),0,cells
+V5 RMD left unmet: path-years (both banks),0,cells
+V5 conversion cut for the RMD's room: path-years (both banks),3602,cells
+V0 conversion cut for the RMD's room: path-years (both banks),0,cells
+mc100 V0 failing paths,34843,b_paths_v0
+mc100 V0 failing paths where the HSA share clip fired,2,b_paths_v0
+"1,000-path V0 failing paths",335403,paths_1000
+"1,000-path V0 failing paths where the HSA share clip fired",19,paths_1000
+"1,000-path V0 failing paths with no pre-tax top-up",35,paths_1000
+"1,000-path V0 failing paths with no Roth top-up",585,paths_1000
+"cases with conversion cap $50,000","2: modest_single, other_inc_single",cells.xmax
+"cases with conversion cap $100,000",50: the rest,cells.xmax
+"vcases: conversion-cap path-years, optimized plan, mc100, base scenario",8,cells
+"vcases: conversion-cap path-years, optimized plan, mc100, 10 scenarios",204,cells
+"vcases: conversion-cap path-years, optimized plan, mc100, resampled history",138,cells
+rule failures: median horizon (years),28.0,b_paths_v0 + cells
+"rule failures: median lifetime shortfall, years of the need (shortfall x horizon)",0.16,b_paths_v0 + cells
+"rule failures, V5 funds them: median lifetime shortfall, years of the need",0.094,b_paths_v0 + cells
+"rule failures, V5 also fails: median lifetime shortfall, years of the need",0.22,b_paths_v0 + cells
+paths the rule funds and Owl fails by more than 0.1%,4,b_paths_v0
+  Owl's largest miss on them (% of the need),0.314,b_paths_v0
+paths the rule funds and Owl fails within 0.1%,5,b_paths_v0
+top-up order side check: paths,104000,topup_order_paths
+top-up order side check: V0 success in the side run equals the grid's on every path,True,topup_order_paths + b_paths_v0
+"top-up order side check: market failures V6 funds, by group",vcases 17,topup_order_paths + b_paths_v0
+"  Owl's miss on them, % of the need (min / median / max)",0.10 / 0.24 / 0.98,topup_order_paths + b_paths_v0
+"top-up order side check: paths V0 funds and V6 fails, by group",IV-4 3; vcases 36,topup_order_paths + b_paths_v0
+persona records: base Medicare premium as % of the record's health bill (min / max),27.1 / 39.0,health_shares
+persona records: other medical spending (health bill - Medicare) as % of the need (min / max),5.2 / 10.5,health_shares

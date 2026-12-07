@@ -1,0 +1,478 @@
+{
+ "check": "E7 Tier 2",
+ "ok": true,
+ "tier2_rev": "tier2-2",
+ "bar_usd": 25.0,
+ "date_pin": "2026-12-06",
+ "summary": {
+  "cells": 4,
+  "pass": 4,
+  "exact_floor_heirs_g0_minus_need_range": [
+   -0.01,
+   0.02
+  ],
+  "floor_heirs_g0_minus_need_range": [
+   -31.7,
+   -10.74
+  ],
+  "floor0_g0_minus_need_range": [
+   -31.7,
+   -10.74
+  ],
+  "loop_floor_heirs_within_bar": 2,
+  "not_solved": [],
+  "past_conversions_all_zero": true,
+  "wall_s": 847.2
+ },
+ "failing": [],
+ "cells": {
+  "tests_couple optimized": {
+   "case": "tests_couple",
+   "plan": "optimized",
+   "need": 90000.0,
+   "replay_success": true,
+   "replay_heirs": 1185402.76,
+   "owl_plan_heirs": 1185237.72,
+   "most_negative_pin": 0.0,
+   "range_pins": {
+    "drained_account": 4,
+    "roth_floor_tight": 2
+   },
+   "roth_floor_breach_max": 0.0,
+   "pins": {
+    "conversions_nonzero": 15,
+    "withdrawals_nonzero": 63,
+    "per_person_conversions": [
+     666826.07,
+     75127.29
+    ],
+    "plan_per_person_conversions": [
+     666851.98,
+     75127.29
+    ]
+   },
+   "n_d": 23,
+   "i_d": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004589989530359162,
+    "w_pinned_back": 0.028775877883163048,
+    "owl_g0_minus_need": -31.7,
+    "owl_bequest": 1185477.65,
+    "heirs_diff_pct": -0.0063
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004589989530359162,
+    "w_pinned_back": 0.028775877883163048,
+    "owl_g0_minus_need": -31.7,
+    "owl_bequest": 1185477.65,
+    "heirs_diff_pct": -0.0063
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT, senior bonus)",
+    "x_pinned_back": 0.004589989530359162,
+    "w_pinned_back": 0.028775877883163048,
+    "owl_g0_minus_need": 0.0,
+    "owl_bequest": 1185384.95,
+    "heirs_diff_pct": 0.0015
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  },
+  "tests_couple base": {
+   "case": "tests_couple",
+   "plan": "base",
+   "need": 90000.0,
+   "replay_success": true,
+   "replay_heirs": 1070762.88,
+   "owl_plan_heirs": 1070883.16,
+   "most_negative_pin": 0.0,
+   "range_pins": {
+    "drained_account": 2,
+    "roth_floor_tight": 0
+   },
+   "roth_floor_breach_max": 0.0,
+   "pins": {
+    "conversions_nonzero": 0,
+    "withdrawals_nonzero": 55,
+    "per_person_conversions": [
+     0.0,
+     0.0
+    ],
+    "plan_per_person_conversions": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_d": 23,
+   "i_d": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.31479151298999164,
+    "owl_g0_minus_need": -10.74,
+    "owl_bequest": 1070885.82,
+    "heirs_diff_pct": -0.0115
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.31479151298999164,
+    "owl_g0_minus_need": -10.74,
+    "owl_bequest": 1070885.53,
+    "heirs_diff_pct": -0.0115
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT, senior bonus)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.2995444665066316,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 1069692.12,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "modest_couple optimized": {
+   "case": "modest_couple",
+   "plan": "optimized",
+   "need": 62000.0,
+   "replay_success": true,
+   "replay_heirs": 400143.71,
+   "owl_plan_heirs": 400071.69,
+   "most_negative_pin": 0.0,
+   "range_pins": {
+    "drained_account": 6,
+    "roth_floor_tight": 2
+   },
+   "roth_floor_breach_max": 0.0023,
+   "pins": {
+    "conversions_nonzero": 17,
+    "withdrawals_nonzero": 52,
+    "per_person_conversions": [
+     263033.13,
+     19891.23
+    ],
+    "plan_per_person_conversions": [
+     263033.13,
+     19891.23
+    ]
+   },
+   "n_d": 19,
+   "i_d": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.5,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.001135702354076784,
+    "w_pinned_back": 0.03099953310447745,
+    "owl_g0_minus_need": -18.14,
+    "owl_bequest": 400087.6,
+    "heirs_diff_pct": 0.014
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.001135702354076784,
+    "w_pinned_back": 0.03099953310447745,
+    "owl_g0_minus_need": -18.14,
+    "owl_bequest": 400087.6,
+    "heirs_diff_pct": 0.014
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT, senior bonus)",
+    "x_pinned_back": 0.001135702354076784,
+    "w_pinned_back": 0.03099953310447745,
+    "owl_g0_minus_need": 0.0,
+    "owl_bequest": 400120.02,
+    "heirs_diff_pct": 0.0059
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "modest_couple base": {
+   "case": "modest_couple",
+   "plan": "base",
+   "need": 62000.0,
+   "replay_success": true,
+   "replay_heirs": 351869.01,
+   "owl_plan_heirs": 351663.33,
+   "most_negative_pin": 0.0,
+   "range_pins": {
+    "drained_account": 9,
+    "roth_floor_tight": 0
+   },
+   "roth_floor_breach_max": 0.0,
+   "pins": {
+    "conversions_nonzero": 0,
+    "withdrawals_nonzero": 49,
+    "per_person_conversions": [
+     0.0,
+     0.0
+    ],
+    "plan_per_person_conversions": [
+     0.0,
+     0.0
+    ]
+   },
+   "n_d": 19,
+   "i_d": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.3566831902219292,
+    "owl_g0_minus_need": -25.94,
+    "owl_bequest": 352047.15,
+    "heirs_diff_pct": -0.0506
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.3566831902219292,
+    "owl_g0_minus_need": -25.94,
+    "owl_bequest": 352046.75,
+    "heirs_diff_pct": -0.0505
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT, senior bonus)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.02947144669633417,
+    "owl_g0_minus_need": 0.02,
+    "owl_bequest": 351517.14,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "SR-3_r1@single",
+ "date_pin": "2026-12-06",
+ "married_rev": "married1",
+ "status": "owl_failed",
+ "error": "Owl cannot solve the plan: Owl's loop did not settle ('unsolvable iterate')",
+ "max_spending_probe": {
+  "ok": true,
+  "first_year_spending_today": 88350.35,
+  "share_of_need": 1.0024,
+  "wall_s": 0.12
+ },
+ "wall_s": 0.33
+}

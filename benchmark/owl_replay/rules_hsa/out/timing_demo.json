@@ -1,0 +1,599 @@
+{
+ "case": "demo",
+ "reps": 3,
+ "rule_params_s": 0.00093,
+ "R0": {
+  "optimized_100": {
+   "all7_median_s": 0.395,
+   "all7_min_s": 0.388,
+   "all7_max_s": 0.412,
+   "success_only_s": 0.045,
+   "tax_evals_per_year_main": 0.0,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.10986328125,
+    "sustainable_spending": 44225.390625,
+    "median_net_to_heirs": 90662.97683736513,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 1.025,
+   "all7_min_s": 1.007,
+   "all7_max_s": 1.056,
+   "success_only_s": 0.136,
+   "tax_evals_per_year_main": 0.0,
+   "figures": {
+    "probability_of_success": 0.593,
+    "shortfall_severity": 0.1142578125,
+    "sustainable_spending": 42351.5625,
+    "median_net_to_heirs": 143556.6678619477,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.29600000000000004
+   }
+  },
+  "base_100": {
+   "all7_median_s": 0.439,
+   "all7_min_s": 0.414,
+   "all7_max_s": 0.496,
+   "success_only_s": 0.05,
+   "tax_evals_per_year_main": 0.0,
+   "figures": {
+    "probability_of_success": 0.59,
+    "shortfall_severity": 0.1142578125,
+    "sustainable_spending": 43768.359375,
+    "median_net_to_heirs": 52898.70301128828,
+    "healthcare_risk": 0.2,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 0.813,
+   "all7_min_s": 0.795,
+   "all7_max_s": 0.913,
+   "success_only_s": 0.106,
+   "tax_evals_per_year_main": 0.0,
+   "figures": {
+    "probability_of_success": 0.576,
+    "shortfall_severity": 0.11865234375,
+    "sustainable_spending": 41996.09375,
+    "median_net_to_heirs": 111229.4205964439,
+    "healthcare_risk": 0.04800000000000004,
+    "early_retirement_risk": 0.24,
+    "inflation_risk": 0.308
+   }
+  }
+ },
+ "R0n": {
+  "optimized_100": {
+   "all7_median_s": 0.484,
+   "all7_min_s": 0.468,
+   "all7_max_s": 0.516,
+   "success_only_s": 0.039,
+   "tax_evals_per_year_main": 8.0,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.10986328125,
+    "sustainable_spending": 44225.390625,
+    "median_net_to_heirs": 90663.1015172518,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 0.956,
+   "all7_min_s": 0.933,
+   "all7_max_s": 0.979,
+   "success_only_s": 0.134,
+   "tax_evals_per_year_main": 8.7,
+   "figures": {
+    "probability_of_success": 0.593,
+    "shortfall_severity": 0.1142578125,
+    "sustainable_spending": 42351.5625,
+    "median_net_to_heirs": 143556.5693876638,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.29600000000000004
+   }
+  },
+  "base_100": {
+   "all7_median_s": 0.476,
+   "all7_min_s": 0.456,
+   "all7_max_s": 0.48,
+   "success_only_s": 0.043,
+   "tax_evals_per_year_main": 7.8,
+   "figures": {
+    "probability_of_success": 0.59,
+    "shortfall_severity": 0.1142578125,
+    "sustainable_spending": 43768.359375,
+    "median_net_to_heirs": 52897.36453856922,
+    "healthcare_risk": 0.2,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 0.987,
+   "all7_min_s": 0.952,
+   "all7_max_s": 1.036,
+   "success_only_s": 0.184,
+   "tax_evals_per_year_main": 8.3,
+   "figures": {
+    "probability_of_success": 0.576,
+    "shortfall_severity": 0.11865234375,
+    "sustainable_spending": 41996.09375,
+    "median_net_to_heirs": 111233.62830230448,
+    "healthcare_risk": 0.04800000000000004,
+    "early_retirement_risk": 0.24,
+    "inflation_risk": 0.308
+   }
+  }
+ },
+ "R1": {
+  "optimized_100": {
+   "all7_median_s": 0.626,
+   "all7_min_s": 0.583,
+   "all7_max_s": 0.652,
+   "success_only_s": 0.066,
+   "tax_evals_per_year_main": 9.0,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.0986328125,
+    "sustainable_spending": 44865.234375,
+    "median_net_to_heirs": 93519.81138817732,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.4
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 1.2,
+   "all7_min_s": 1.187,
+   "all7_max_s": 1.233,
+   "success_only_s": 0.149,
+   "tax_evals_per_year_main": 9.8,
+   "figures": {
+    "probability_of_success": 0.592,
+    "shortfall_severity": 0.10302734375,
+    "sustainable_spending": 43103.125,
+    "median_net_to_heirs": 143631.55220486212,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.29200000000000004
+   }
+  },
+  "base_100": {
+   "all7_median_s": 0.612,
+   "all7_min_s": 0.605,
+   "all7_max_s": 0.618,
+   "success_only_s": 0.067,
+   "tax_evals_per_year_main": 9.4,
+   "figures": {
+    "probability_of_success": 0.59,
+    "shortfall_severity": 0.103515625,
+    "sustainable_spending": 44545.3125,
+    "median_net_to_heirs": 51829.73742332402,
+    "healthcare_risk": 0.2,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 1.293,
+   "all7_min_s": 1.187,
+   "all7_max_s": 1.308,
+   "success_only_s": 0.148,
+   "tax_evals_per_year_main": 9.9,
+   "figures": {
+    "probability_of_success": 0.578,
+    "shortfall_severity": 0.1064453125,
+    "sustainable_spending": 42803.515625,
+    "median_net_to_heirs": 111797.16655291358,
+    "healthcare_risk": 0.04800000000000004,
+    "early_retirement_risk": 0.236,
+    "inflation_risk": 0.312
+   }
+  }
+ },
+ "R2": {
+  "optimized_100": {
+   "all7_median_s": 0.713,
+   "all7_min_s": 0.695,
+   "all7_max_s": 0.719,
+   "success_only_s": 0.067,
+   "tax_evals_per_year_main": 11.1,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.0986328125,
+    "sustainable_spending": 44910.9375,
+    "median_net_to_heirs": 90227.97307472499,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 1.499,
+   "all7_min_s": 1.436,
+   "all7_max_s": 1.618,
+   "success_only_s": 0.251,
+   "tax_evals_per_year_main": 12.2,
+   "figures": {
+    "probability_of_success": 0.593,
+    "shortfall_severity": 0.1025390625,
+    "sustainable_spending": 43103.125,
+    "median_net_to_heirs": 144960.3836916705,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.29600000000000004
+   }
+  },
+  "base_100": {
+   "all7_median_s": 0.775,
+   "all7_min_s": 0.773,
+   "all7_max_s": 0.838,
+   "success_only_s": 0.096,
+   "tax_evals_per_year_main": 13.3,
+   "figures": {
+    "probability_of_success": 0.58,
+    "shortfall_severity": 0.1044921875,
+    "sustainable_spending": 44499.609375,
+    "median_net_to_heirs": 45961.098673630506,
+    "healthcare_risk": 0.24,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 1.871,
+   "all7_min_s": 1.675,
+   "all7_max_s": 1.909,
+   "success_only_s": 0.194,
+   "tax_evals_per_year_main": 15.7,
+   "figures": {
+    "probability_of_success": 0.562,
+    "shortfall_severity": 0.10546875,
+    "sustainable_spending": 42656.25,
+    "median_net_to_heirs": 93400.19052369162,
+    "healthcare_risk": 0.05999999999999994,
+    "early_retirement_risk": 0.22799999999999998,
+    "inflation_risk": 0.3
+   }
+  }
+ },
+ "R3": {
+  "optimized_100": {
+   "all7_median_s": 1.658,
+   "all7_min_s": 1.27,
+   "all7_max_s": 1.851,
+   "success_only_s": 0.191,
+   "tax_evals_per_year_main": 30.1,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.10546875,
+    "sustainable_spending": 44474.21875,
+    "median_net_to_heirs": 87911.45927913031,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 3.641,
+   "all7_min_s": 3.573,
+   "all7_max_s": 3.762,
+   "success_only_s": 0.498,
+   "tax_evals_per_year_main": 31.3,
+   "figures": {
+    "probability_of_success": 0.589,
+    "shortfall_severity": 0.1103515625,
+    "sustainable_spending": 42503.90625,
+    "median_net_to_heirs": 140622.3625387549,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.29600000000000004
+   }
+  },
+  "base_100": {
+   "all7_median_s": 2.042,
+   "all7_min_s": 2.017,
+   "all7_max_s": 2.161,
+   "success_only_s": 0.176,
+   "tax_evals_per_year_main": 29.4,
+   "figures": {
+    "probability_of_success": 0.59,
+    "shortfall_severity": 0.1064453125,
+    "sustainable_spending": 44453.90625,
+    "median_net_to_heirs": 48916.230630563325,
+    "healthcare_risk": 0.2,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 3.935,
+   "all7_min_s": 3.849,
+   "all7_max_s": 4.473,
+   "success_only_s": 0.643,
+   "tax_evals_per_year_main": 33.2,
+   "figures": {
+    "probability_of_success": 0.576,
+    "shortfall_severity": 0.10888671875,
+    "sustainable_spending": 42752.734375,
+    "median_net_to_heirs": 109217.56604831922,
+    "healthcare_risk": 0.04800000000000004,
+    "early_retirement_risk": 0.24,
+    "inflation_risk": 0.316
+   }
+  }
+ },
+ "R4": {
+  "optimized_100": {
+   "all7_median_s": 2.192,
+   "all7_min_s": 2.037,
+   "all7_max_s": 2.214,
+   "success_only_s": 0.18,
+   "tax_evals_per_year_main": 31.4,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.10302734375,
+    "sustainable_spending": 44616.40625,
+    "median_net_to_heirs": 87482.45504093054,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 3.994,
+   "all7_min_s": 3.929,
+   "all7_max_s": 4.227,
+   "success_only_s": 0.508,
+   "tax_evals_per_year_main": 32.4,
+   "figures": {
+    "probability_of_success": 0.589,
+    "shortfall_severity": 0.107421875,
+    "sustainable_spending": 42905.078125,
+    "median_net_to_heirs": 140807.36033682432,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.3
+   }
+  },
+  "base_100": {
+   "all7_median_s": 1.984,
+   "all7_min_s": 1.818,
+   "all7_max_s": 2.258,
+   "success_only_s": 0.169,
+   "tax_evals_per_year_main": 29.4,
+   "figures": {
+    "probability_of_success": 0.59,
+    "shortfall_severity": 0.1064453125,
+    "sustainable_spending": 44453.90625,
+    "median_net_to_heirs": 48916.230630563325,
+    "healthcare_risk": 0.2,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 4.054,
+   "all7_min_s": 3.863,
+   "all7_max_s": 4.06,
+   "success_only_s": 0.551,
+   "tax_evals_per_year_main": 33.2,
+   "figures": {
+    "probability_of_success": 0.576,
+    "shortfall_severity": 0.10888671875,
+    "sustainable_spending": 42752.734375,
+    "median_net_to_heirs": 109217.56604831922,
+    "healthcare_risk": 0.04800000000000004,
+    "early_retirement_risk": 0.24,
+    "inflation_risk": 0.316
+   }
+  }
+ },
+ "R5": {
+  "optimized_100": {
+   "all7_median_s": 1.551,
+   "all7_min_s": 1.517,
+   "all7_max_s": 1.605,
+   "success_only_s": 0.124,
+   "tax_evals_per_year_main": 21.2,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.09912109375,
+    "sustainable_spending": 44910.9375,
+    "median_net_to_heirs": 90443.40912140303,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 3.293,
+   "all7_min_s": 2.914,
+   "all7_max_s": 3.673,
+   "success_only_s": 0.36,
+   "tax_evals_per_year_main": 22.3,
+   "figures": {
+    "probability_of_success": 0.592,
+    "shortfall_severity": 0.1025390625,
+    "sustainable_spending": 43103.125,
+    "median_net_to_heirs": 143576.98982731035,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.3
+   }
+  },
+  "base_100": {
+   "all7_median_s": 0.948,
+   "all7_min_s": 0.652,
+   "all7_max_s": 1.112,
+   "success_only_s": 0.077,
+   "tax_evals_per_year_main": 13.3,
+   "figures": {
+    "probability_of_success": 0.58,
+    "shortfall_severity": 0.1044921875,
+    "sustainable_spending": 44499.609375,
+    "median_net_to_heirs": 45961.098673630506,
+    "healthcare_risk": 0.24,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 2.02,
+   "all7_min_s": 2.009,
+   "all7_max_s": 2.113,
+   "success_only_s": 0.275,
+   "tax_evals_per_year_main": 15.7,
+   "figures": {
+    "probability_of_success": 0.562,
+    "shortfall_severity": 0.10546875,
+    "sustainable_spending": 42656.25,
+    "median_net_to_heirs": 93400.19052369162,
+    "healthcare_risk": 0.05999999999999994,
+    "early_retirement_risk": 0.22799999999999998,
+    "inflation_risk": 0.3
+   }
+  }
+ },
+ "R6": {
+  "optimized_100": {
+   "all7_median_s": 0.937,
+   "all7_min_s": 0.777,
+   "all7_max_s": 1.086,
+   "success_only_s": 0.072,
+   "tax_evals_per_year_main": 11.2,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.09912109375,
+    "sustainable_spending": 44910.9375,
+    "median_net_to_heirs": 90377.7834944864,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 1.415,
+   "all7_min_s": 1.414,
+   "all7_max_s": 1.418,
+   "success_only_s": 0.246,
+   "tax_evals_per_year_main": 12.1,
+   "figures": {
+    "probability_of_success": 0.592,
+    "shortfall_severity": 0.1025390625,
+    "sustainable_spending": 43103.125,
+    "median_net_to_heirs": 143490.4550539507,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.29600000000000004
+   }
+  },
+  "base_100": {
+   "all7_median_s": 0.759,
+   "all7_min_s": 0.755,
+   "all7_max_s": 0.876,
+   "success_only_s": 0.093,
+   "tax_evals_per_year_main": 13.3,
+   "figures": {
+    "probability_of_success": 0.58,
+    "shortfall_severity": 0.1044921875,
+    "sustainable_spending": 44499.609375,
+    "median_net_to_heirs": 45961.098673630506,
+    "healthcare_risk": 0.24,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 1.954,
+   "all7_min_s": 1.918,
+   "all7_max_s": 1.968,
+   "success_only_s": 0.25,
+   "tax_evals_per_year_main": 15.7,
+   "figures": {
+    "probability_of_success": 0.562,
+    "shortfall_severity": 0.10546875,
+    "sustainable_spending": 42656.25,
+    "median_net_to_heirs": 93400.19052369162,
+    "healthcare_risk": 0.05999999999999994,
+    "early_retirement_risk": 0.22799999999999998,
+    "inflation_risk": 0.3
+   }
+  }
+ },
+ "R7": {
+  "optimized_100": {
+   "all7_median_s": 0.99,
+   "all7_min_s": 0.851,
+   "all7_max_s": 1.016,
+   "success_only_s": 0.074,
+   "tax_evals_per_year_main": 13.7,
+   "figures": {
+    "probability_of_success": 0.6,
+    "shortfall_severity": 0.0986328125,
+    "sustainable_spending": 44910.9375,
+    "median_net_to_heirs": 87902.94594777882,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "optimized_1000": {
+   "all7_median_s": 1.761,
+   "all7_min_s": 1.72,
+   "all7_max_s": 1.848,
+   "success_only_s": 0.219,
+   "tax_evals_per_year_main": 14.7,
+   "figures": {
+    "probability_of_success": 0.593,
+    "shortfall_severity": 0.103515625,
+    "sustainable_spending": 43108.203125,
+    "median_net_to_heirs": 143097.36216319664,
+    "healthcare_risk": 0.02400000000000002,
+    "early_retirement_risk": 0.22400000000000003,
+    "inflation_risk": 0.29600000000000004
+   }
+  },
+  "base_100": {
+   "all7_median_s": 1.001,
+   "all7_min_s": 0.958,
+   "all7_max_s": 1.016,
+   "success_only_s": 0.081,
+   "tax_evals_per_year_main": 13.9,
+   "figures": {
+    "probability_of_success": 0.59,
+    "shortfall_severity": 0.1044921875,
+    "sustainable_spending": 44545.3125,
+    "median_net_to_heirs": 51802.983941279286,
+    "healthcare_risk": 0.2,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.44
+   }
+  },
+  "base_1000": {
+   "all7_median_s": 1.812,
+   "all7_min_s": 1.776,
+   "all7_max_s": 1.82,
+   "success_only_s": 0.243,
+   "tax_evals_per_year_main": 14.8,
+   "figures": {
+    "probability_of_success": 0.577,
+    "shortfall_severity": 0.1064453125,
+    "sustainable_spending": 42803.515625,
+    "median_net_to_heirs": 111491.84358339942,
+    "healthcare_risk": 0.04800000000000004,
+    "early_retirement_risk": 0.236,
+    "inflation_risk": 0.308
+   }
+  }
+ }
+}

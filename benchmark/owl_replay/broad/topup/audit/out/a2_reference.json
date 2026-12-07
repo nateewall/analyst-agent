@@ -1,0 +1,178 @@
+{
+ "cells": [
+  [
+   "demo",
+   "optimized",
+   "base",
+   "mc100"
+  ],
+  [
+   "demo_maxspend",
+   "base",
+   "lower_returns",
+   "mc100"
+  ],
+  [
+   "torpedo_single",
+   "optimized",
+   "stress_inflation",
+   "mc100"
+  ],
+  [
+   "torpedo_maxspend",
+   "optimized",
+   "higher_volatility",
+   "mc100"
+  ],
+  [
+   "widow72_FL",
+   "optimized",
+   "social_security_cut",
+   "mc100"
+  ],
+  [
+   "late_claim_62_70",
+   "base",
+   "stress_early",
+   "mc100"
+  ],
+  [
+   "IV-4_r4",
+   "optimized",
+   "stress_healthcare",
+   "mc100"
+  ],
+  [
+   "BU-1_r0",
+   "optimized",
+   "faster_healthcare_costs",
+   "mc100"
+  ],
+  [
+   "BU-5_r3",
+   "base",
+   "lower_returns",
+   "mc100"
+  ],
+  [
+   "BU-2_r2",
+   "optimized",
+   "tax_cuts_expire_early",
+   "mc100"
+  ],
+  [
+   "other_inc_single",
+   "optimized",
+   "higher_inflation",
+   "mc100"
+  ],
+  [
+   "BU-5_r4",
+   "optimized",
+   "base",
+   "s1001x1000"
+  ],
+  [
+   "demo_ns58",
+   "optimized",
+   "resampled_history",
+   "s1001x1000"
+  ],
+  [
+   "BU-3_r4",
+   "base",
+   "stress_inflation",
+   "s1001x1000"
+  ]
+ ],
+ "stats": {
+  "V0": {
+   "py": 154250,
+   "x_differs_from_V0": 0,
+   "neg_take": 0,
+   "take_over_room": 0,
+   "py_topup": 78917,
+   "fail_rule": 16721,
+   "fail_ref": 16721,
+   "false_fail_by_fill": 0,
+   "false_pass_by_fill": 0,
+   "short_unexhausted": 0,
+   "funded_overshoot_max": 0.4992426919488935,
+   "funded_under_need_max": 0.489046547721955,
+   "failing_year_cash_understated_max": 1.4551915228366852e-11,
+   "cells_hooked_equal_stored": 14,
+   "cells": 14
+  },
+  "V6": {
+   "py": 154250,
+   "x_differs_from_V0": 0,
+   "neg_take": 0,
+   "take_over_room": 0,
+   "py_topup": 80023,
+   "fail_rule": 16146,
+   "fail_ref": 16146,
+   "false_fail_by_fill": 0,
+   "false_pass_by_fill": 0,
+   "short_unexhausted": 172,
+   "funded_overshoot_max": 0.4992426919488935,
+   "funded_under_need_max": 0.4980647144257091,
+   "failing_year_cash_understated_max": 0.5205727475113235,
+   "short_unexhausted_max_room_left": 0.785770184971625,
+   "short_unexhausted_max_cash_gain_at_Emax": 0.5205727475113235,
+   "short_unexhausted_min_gap_over_gain": 422.7686897411277,
+   "cells_hooked_equal_stored": 14,
+   "cells": 14
+  },
+  "V7": {
+   "py": 154250,
+   "x_differs_from_V0": 0,
+   "neg_take": 0,
+   "take_over_room": 0,
+   "L_absdiff_vs_info": 1.4551915228366852e-11,
+   "composition_mismatch_gt_1e-6": 0,
+   "composition_max_absdiff": 1.4551915228366852e-11,
+   "py_L_ge_r1": 24161,
+   "L_ge_r1_not_bitwise_V0": 13,
+   "py_L_eq_0": 91530,
+   "L_eq_0_not_bitwise_V6": 0,
+   "cat_rmd_over_cap": 33165,
+   "cat_rmd_over_cap_with_topup": 2621,
+   "cat_no_hsa": 117501,
+   "cat_no_hsa_with_topup": 63640,
+   "cat_year0": 5125,
+   "cat_year0_with_topup": 2370,
+   "cat_last_year": 5125,
+   "cat_last_year_with_topup": 1622,
+   "cat_zero_conv": 141668,
+   "cat_zero_conv_with_topup": 71333,
+   "cat_plan_edge_pretax": 0,
+   "cat_plan_edge_pretax_with_topup": 0,
+   "cat_pretax_empty": 22061,
+   "cat_pretax_empty_with_topup": 7921,
+   "cat_slotB_drawn": 1050,
+   "cat_slotB_drawn_with_topup": 1050,
+   "cat_slotA_partial": 6198,
+   "cat_slotA_partial_with_topup": 6197,
+   "rmd_over_cap_but_L_pos": 0,
+   "py_topup": 79284,
+   "fail_rule": 16185,
+   "fail_ref": 16185,
+   "false_fail_by_fill": 0,
+   "false_pass_by_fill": 0,
+   "short_unexhausted": 30,
+   "funded_overshoot_max": 0.4992426919488935,
+   "funded_under_need_max": 0.499062594564748,
+   "monotone_violations": 0,
+   "monotone_worst_drop": 1.862645149230957e-09,
+   "max_cash_slope": 1.094388211428572,
+   "min_cash_slope": 0.3192000000012126,
+   "failing_year_cash_understated_max": 0.39244104086537845,
+   "cells_hooked_equal_stored": 14,
+   "cells": 14,
+   "short_unexhausted_max_room_left": 0.5923638352542184,
+   "short_unexhausted_max_cash_gain_at_Emax": 0.39244104086537845,
+   "short_unexhausted_min_gap_over_gain": 1824.4166000145112
+  }
+ },
+ "wall_s": 54.90474727899982
+}

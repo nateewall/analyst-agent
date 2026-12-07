@@ -1,0 +1,5 @@
+group,case,plan,scenario,path,target,owl_margin
+IV-4,IV-4_r3,base,stress_inflation,47,50763.382999999994,-0.0014262839811127748
+vcases,demo_maxspend,base,lower_returns,22,59224.62,-0.0012501557629243099
+vcases,late_claim_62_70,optimized,tax_cuts_expire_early,6,47000.0,-0.0013719148936170988
+vcases,late_claim_62_70,optimized,tax_cuts_expire_early,67,47000.0,-0.003136595744680837

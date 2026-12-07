@@ -1,0 +1,100 @@
+[
+ {
+  "cell": [
+   "demo",
+   "optimized",
+   "base",
+   "mc100",
+   "V7"
+  ],
+  "n_diffs": 0,
+  "examples": [],
+  "variant_label_stored": "V0 with a cap-aware top-up (taxable, pre-tax within the income cap, HSA, Roth, then pre-tax above the cap)",
+  "rules_rev": "2026-12-06b",
+  "wall": 1.5
+ },
+ {
+  "cell": [
+   "torpedo_single",
+   "optimized",
+   "stress_inflation",
+   "mc100",
+   "V7"
+  ],
+  "n_diffs": 0,
+  "examples": [],
+  "variant_label_stored": "V0 with a cap-aware top-up (taxable, pre-tax within the income cap, HSA, Roth, then pre-tax above the cap)",
+  "rules_rev": "2026-12-06b",
+  "wall": 1.1
+ },
+ {
+  "cell": [
+   "IV-4_r3",
+   "optimized",
+   "stress_healthcare",
+   "mc100",
+   "V6"
+  ],
+  "n_diffs": 0,
+  "examples": [],
+  "variant_label_stored": "V0 with pre-tax last in the top-up (taxable, HSA, Roth, pre-tax)",
+  "rules_rev": "2026-12-06b",
+  "wall": 1.6
+ },
+ {
+  "cell": [
+   "BU-5_r6",
+   "base",
+   "stress_early",
+   "s1001x1000",
+   "V7"
+  ],
+  "n_diffs": 0,
+  "examples": [],
+  "variant_label_stored": "V0 with a cap-aware top-up (taxable, pre-tax within the income cap, HSA, Roth, then pre-tax above the cap)",
+  "rules_rev": "2026-12-06b",
+  "wall": 3.7
+ },
+ {
+  "cell": [
+   "BU-3_r1",
+   "optimized",
+   "faster_healthcare_costs",
+   "s1001x1000",
+   "V7"
+  ],
+  "n_diffs": 0,
+  "examples": [],
+  "variant_label_stored": "V0 with a cap-aware top-up (taxable, pre-tax within the income cap, HSA, Roth, then pre-tax above the cap)",
+  "rules_rev": "2026-12-06b",
+  "wall": 2.1
+ },
+ {
+  "cell": [
+   "BU-2_r4",
+   "optimized",
+   "higher_volatility",
+   "s1001x1000",
+   "V6"
+  ],
+  "n_diffs": 0,
+  "examples": [],
+  "variant_label_stored": "V0 with pre-tax last in the top-up (taxable, HSA, Roth, pre-tax)",
+  "rules_rev": "2026-12-06b",
+  "wall": 2.8
+ },
+ {
+  "cell": [
+   "BU-1_r2",
+   "base",
+   "social_security_cut",
+   "mc100",
+   "V0"
+  ],
+  "n_diffs": 0,
+  "examples": [],
+  "variant_label_stored": "shares + RMD floor + income cap + HSA cap, top-up taxable/pre-tax/HSA/Roth",
+  "rules_rev": "2026-12-06b",
+  "wall": 1.6
+ }
+]

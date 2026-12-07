@@ -1,0 +1,112 @@
+{
+ "id": "other_inc_single",
+ "facts": {
+  "plan_first_year": 2026,
+  "plan_last_year": 2052,
+  "horizon_years": 27,
+  "birth_year": 1962,
+  "age_first_year": 64,
+  "state": "FL",
+  "filing_status": "single",
+  "objective": "maxBequest",
+  "net_spending_option_k": 31.5,
+  "max_roth_conversion_k": 50.0,
+  "balances_start": {
+   "taxable": 30000,
+   "tax_deferred": 300000,
+   "roth": 20000,
+   "hsa": 0
+  },
+  "hsa_balance": 0,
+  "other_medical_expenses_today": 0.0,
+  "ss_claim_age": 66.0,
+  "ss_first_full_year_today": 17920.0,
+  "ss_first_payment_year": 2028,
+  "medicare_first_year": 2027,
+  "stock_share_first_year": 0.6,
+  "aca_slcsp": 0.0
+ },
+ "xmax_nominal": 50000.0,
+ "owl": {
+  "target": {
+   "ok": true,
+   "value": 31500.0,
+   "wall_s": 0.0
+  },
+  "optimized": {
+   "ok": true,
+   "wall_s": 0.25,
+   "objective_value": 121135.61,
+   "gap": 0.001,
+   "convergence": "oscillatory",
+   "bequest_today": 121135.61,
+   "first_year_spending_today": 31500.0,
+   "first_year_conversion": 14319.84,
+   "total_conversions_nominal": 66469.29,
+   "converts": true,
+   "conversion_years": [
+    2026,
+    2036
+   ],
+   "n_conversion_years": 11,
+   "first_year_withdrawals": {
+    "taxable": 18740.0,
+    "tax_deferred": 0.0,
+    "roth": 0.0,
+    "hsa": 0.0
+   },
+   "hsa_withdrawals_total_nominal": 0.0,
+   "hsa_years_at_medical_cap": 0,
+   "medicare_first_year_nominal": 0.0,
+   "replay_ready": true,
+   "mean_path_r7": {
+    "r7_funds_need": true,
+    "r7_first_fail_year_index": -1,
+    "r7_bequest_today": 121261,
+    "owl_bequest_today": 121136,
+    "bequest_err_pct": 0.1,
+    "r7_total_conversions": 66469,
+    "owl_total_conversions": 66469,
+    "r7_hsa_withdrawals": 0
+   }
+  },
+  "base": {
+   "ok": true,
+   "wall_s": 0.09,
+   "objective_value": 112296.94,
+   "gap": 0.001,
+   "convergence": "oscillatory",
+   "bequest_today": 112296.94,
+   "first_year_spending_today": 31500.0,
+   "first_year_conversion": 0.0,
+   "total_conversions_nominal": 0.0,
+   "converts": false,
+   "conversion_years": null,
+   "n_conversion_years": 0,
+   "first_year_withdrawals": {
+    "taxable": 15629.92,
+    "tax_deferred": 1870.08,
+    "roth": 0.0,
+    "hsa": 0.0
+   },
+   "hsa_withdrawals_total_nominal": 0.0,
+   "hsa_years_at_medical_cap": 0,
+   "medicare_first_year_nominal": 0.0,
+   "replay_ready": true,
+   "mean_path_r7": {
+    "r7_funds_need": true,
+    "r7_first_fail_year_index": -1,
+    "r7_bequest_today": 112365,
+    "owl_bequest_today": 112297,
+    "bequest_err_pct": 0.06,
+    "r7_total_conversions": 0,
+    "owl_total_conversions": 0,
+    "r7_hsa_withdrawals": 0
+   }
+  },
+  "optimized_minus_base_pct": 7.871,
+  "optimized_below_base_beyond_gap": false
+ },
+ "wall_s": 0.4,
+ "status": "ok"
+}

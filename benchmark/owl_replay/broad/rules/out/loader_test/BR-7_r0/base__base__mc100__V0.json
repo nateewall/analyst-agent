@@ -1,0 +1,1 @@
+{"schema":"broad-replay-cell-1","case":"BR-7_r0","plan":"base","scenario":"base","bank":"mc100","variant":"V0","status":"excluded","reason":"spec BR-7 draws married households: not built (the replay has no couple support)"}

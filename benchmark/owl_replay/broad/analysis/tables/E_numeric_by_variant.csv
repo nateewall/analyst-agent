@@ -1,0 +1,7 @@
+variant,failing_paths,hsa_money_at_start_of_failing_year,hsa_money_left_after_it,median_left_if_any,ev_rmd_floor_py,ev_rmd_unmet_py,ties
+V0,37879,1,0,,1.0,0.0,1810.0
+V1,37928,0,0,,0.0,0.0,342.0
+V2,37879,23120,1559,1835.47,0.0,0.0,321.0
+V3,37879,1,0,,0.0,0.0,323.0
+V4,19137,0,0,,0.0,0.0,157.0
+V5,37444,189,0,,1054738.0,0.0,345.0

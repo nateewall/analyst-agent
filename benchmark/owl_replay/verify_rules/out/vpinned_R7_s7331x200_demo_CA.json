@@ -1,0 +1,114 @@
+{
+ "optimized": [
+  {
+   "path": 35,
+   "g0_minus_need": -6.3,
+   "replay_heirs": 16240,
+   "owl_heirs": 16333,
+   "heirs_diff_pct": -0.564,
+   "conv_total": 158806,
+   "owl": "oscillatory"
+  },
+  {
+   "path": 64,
+   "g0_minus_need": 0.0,
+   "replay_heirs": 389353,
+   "owl_heirs": 384761,
+   "heirs_diff_pct": 1.193,
+   "conv_total": 147043,
+   "owl": "oscillatory"
+  },
+  {
+   "path": 98,
+   "g0_minus_need": 0.0,
+   "replay_heirs": 6014073,
+   "owl_heirs": 5814814,
+   "heirs_diff_pct": 3.427,
+   "conv_total": 129805,
+   "owl": "oscillatory (cycle length 2)"
+  },
+  {
+   "path": 99,
+   "g0_minus_need": 0.0,
+   "replay_heirs": 172656,
+   "owl_heirs": 169134,
+   "heirs_diff_pct": 2.082,
+   "conv_total": 161420,
+   "owl": "oscillatory"
+  },
+  {
+   "path": 158,
+   "g0_minus_need": -14.7,
+   "replay_heirs": 1249750,
+   "owl_heirs": 1243099,
+   "heirs_diff_pct": 0.535,
+   "conv_total": 177921,
+   "owl": "oscillatory"
+  },
+  {
+   "path": 189,
+   "g0_minus_need": 0.0,
+   "replay_heirs": 701296,
+   "owl_heirs": 690237,
+   "heirs_diff_pct": 1.602,
+   "conv_total": 137220,
+   "owl": "oscillatory (cycle length 2)"
+  }
+ ],
+ "base": [
+  {
+   "path": 35,
+   "g0_minus_need": -6.0,
+   "replay_heirs": 5529,
+   "owl_heirs": 5590,
+   "heirs_diff_pct": -1.083,
+   "conv_total": 0,
+   "owl": "oscillatory"
+  },
+  {
+   "path": 77,
+   "g0_minus_need": 0.0,
+   "replay_heirs": 662018,
+   "owl_heirs": 653128,
+   "heirs_diff_pct": 1.361,
+   "conv_total": 0,
+   "owl": "oscillatory (cycle length 2)"
+  },
+  {
+   "path": 98,
+   "g0_minus_need": 0.0,
+   "replay_heirs": 5866277,
+   "owl_heirs": 5821388,
+   "heirs_diff_pct": 0.771,
+   "conv_total": 0,
+   "owl": "oscillatory"
+  },
+  {
+   "path": 99,
+   "g0_minus_need": -4.4,
+   "replay_heirs": 163544,
+   "owl_heirs": 160121,
+   "heirs_diff_pct": 2.138,
+   "conv_total": 0,
+   "owl": "oscillatory"
+  },
+  {
+   "path": 101,
+   "g0_minus_need": -15.0,
+   "replay_heirs": 377864,
+   "owl_heirs": 374213,
+   "heirs_diff_pct": 0.976,
+   "conv_total": 0,
+   "owl": "oscillatory"
+  },
+  {
+   "path": 108,
+   "g0_minus_need": 0.0,
+   "replay_heirs": 1189242,
+   "owl_heirs": 1180000,
+   "heirs_diff_pct": 0.783,
+   "conv_total": 0,
+   "owl": "oscillatory (cycle length 2)"
+  }
+ ]
+}

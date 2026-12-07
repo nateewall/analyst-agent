@@ -1,0 +1,15 @@
+4ab605ce7d6da482313688cbcbf1b74d  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/build_report.py
+2167092cd4adeb0b789446daefc53588  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/cases.py
+c92b378fa9dbc716756a01aee6dd3c21  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/compare.py
+9c812f97a0501cc267d158de10f3a262  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/evaluate.py
+bcc742bcdeba408b3b6ca5eff6e5a739  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/hybrid.py
+4520bfddf9bd2b91260b83ba9f2e5798  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/owl_pinned.py
+f87f18db1ffd3abe3d78d9ee9b61205f  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/probe.py
+60f9d4c221b4fb5206f9ec6ba5c89b29  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/probe_rmd.py
+242718aae888406a7ebbef3d564080f8  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/replay_base.py
+ab9d8b304eb80de48ab757b8a2d0c4fe  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/rules.py
+c5475c14d745e0c2f5a209bfaddc0863  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/smoke.py
+ac51414aaaf747e98c9f4ee2c72c9d25  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/smoke2.py
+63a37bb661d7e5ff4613ad177af3e6b3  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/summarize.py
+37477a273a40035b2ad5121f347e64a4  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/timing.py
+5edf1b6677966fcf4fe3a40fe0861f70  /tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/replay_scope/rules_hsa/truth.py

@@ -1,0 +1,7 @@
+set,cases,paths,above_plan_py_V0,above_plan_py_VM4,cut_py,missed_py,short_py,undone_py,paths_with_cut,undone_py_on_paths_without_cut,year_level_undone_and_cut_py,year_level_short_and_cut_py,year_level_undone_with_conversion_py,year_level_check_matches_grid,miss_rate_pct,cut_pct_of_above_plan_V0,undone_in_cut_years_pct_of_undone
+married M1 (70),70,70000,60343,60321,429,329,48933,531,364,522,0.0,126.0,320.0,True,76.68997668997669,0.7109358169133122,0.0
+married BU-4,8,8000,5090,5090,0,0,3990,0,0,0,,,,,,0.0,
+"married, other specs",62,62000,55253,55231,429,329,44943,531,364,522,,,,,76.68997668997669,0.7764284292255624,
+single versions (32),32,32000,198065,196121,17132,10255,107521,50081,9566,39151,953.0,886.0,20893.0,True,59.85874387111838,8.649685709236866,1.902917274016094
+single versions BU-4,4,4000,22035,22035,0,0,12221,9561,0,9561,,,,,,0.0,
+single 52 (broad),52,52000,42372,42294,375,205,32988,727,320,715,12.0,7.0,668.0,True,54.666666666666664,0.8850184083828944,1.6506189821182944

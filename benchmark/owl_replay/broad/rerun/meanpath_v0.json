@@ -1,0 +1,3719 @@
+{
+"rules_rev": "2026-12-06b",
+"settings": {
+"tol": 2e-05,
+"tie": 0.001,
+"bisect": 20,
+"fill_rel": 0.25
+},
+"rows": [
+{
+"case": "BU-1_r0",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999704402828,
+"heirs_rule": 602039.6047296245,
+"heirs_owl": 601791.0364218539,
+"bequest_err_pct": 0.04130475409678258,
+"conv_rule_nominal": 39407.47616494767,
+"conv_owl_nominal": 39407.48,
+"events": {
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 2628.57
+},
+"deposit": {
+"path_years": 22,
+"usd_real": 177.59
+}
+}
+},
+{
+"case": "BU-1_r0",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999999,
+"heirs_rule": 606921.7500278624,
+"heirs_owl": 606719.4080442033,
+"bequest_err_pct": 0.03335017488748093,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 23,
+"usd_real": 237.69
+},
+"income_cap_w1_cut": {
+"path_years": 23,
+"usd_real": 237.69
+},
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 2972.37
+},
+"topup_any": {
+"path_years": 20,
+"usd_real": 49.95
+},
+"topup_taxable": {
+"path_years": 20,
+"usd_real": 49.95
+},
+"deposit": {
+"path_years": 7,
+"usd_real": 50120.0
+}
+}
+},
+{
+"case": "BU-1_r1",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999996197126189,
+"heirs_rule": 684056.9558077868,
+"heirs_owl": 683884.6547079475,
+"bequest_err_pct": 0.025194467905231832,
+"conv_rule_nominal": 19098.3800723494,
+"conv_owl_nominal": 19098.38,
+"events": {
+"income_cap_binding": {
+"path_years": 25,
+"usd_real": 393.29
+},
+"income_cap_w1_cut": {
+"path_years": 25,
+"usd_real": 393.29
+},
+"plan_edge_taxable": {
+"path_years": 26,
+"usd_real": 3179.3
+},
+"topup_any": {
+"path_years": 27,
+"usd_real": 201.47
+},
+"topup_taxable": {
+"path_years": 26,
+"usd_real": 96.61
+},
+"topup_pretax": {
+"path_years": 2,
+"usd_real": 104.85
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 90.68
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 146.49
+}
+}
+},
+{
+"case": "BU-1_r1",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999996,
+"heirs_rule": 683230.4051242082,
+"heirs_owl": 683074.4898370409,
+"bequest_err_pct": 0.022825517492908176,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 25,
+"usd_real": 284.97
+},
+"income_cap_w1_cut": {
+"path_years": 25,
+"usd_real": 284.97
+},
+"plan_edge_taxable": {
+"path_years": 26,
+"usd_real": 2785.6
+},
+"topup_any": {
+"path_years": 25,
+"usd_real": 63.62
+},
+"topup_taxable": {
+"path_years": 25,
+"usd_real": 63.62
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 109.05
+}
+}
+},
+{
+"case": "BU-1_r2",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999044979234,
+"heirs_rule": 460408.49583598477,
+"heirs_owl": 460204.40827466163,
+"bequest_err_pct": 0.04434715479764151,
+"conv_rule_nominal": 45030.324130747365,
+"conv_owl_nominal": 45030.33,
+"events": {
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 2255.23
+},
+"deposit": {
+"path_years": 22,
+"usd_real": 152.56
+}
+}
+},
+{
+"case": "BU-1_r2",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999997610006148,
+"heirs_rule": 459154.3629224217,
+"heirs_owl": 459095.47608439985,
+"bequest_err_pct": 0.012826708405855314,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 526.67
+},
+"deposit": {
+"path_years": 26,
+"usd_real": 51074.56
+}
+}
+},
+{
+"case": "BU-1_r3",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999722482933,
+"heirs_rule": 502579.7646754013,
+"heirs_owl": 502369.1362214022,
+"bequest_err_pct": 0.04192702911316459,
+"conv_rule_nominal": 58760.47255089992,
+"conv_owl_nominal": 58760.48,
+"events": {
+"plan_edge_taxable": {
+"path_years": 22,
+"usd_real": 2443.35
+},
+"deposit": {
+"path_years": 23,
+"usd_real": 159.98
+}
+}
+},
+{
+"case": "BU-1_r3",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 501359.81190275226,
+"heirs_owl": 501274.2641047062,
+"bequest_err_pct": 0.01706606625793139,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 2.03
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 2.03
+},
+"plan_edge_taxable": {
+"path_years": 19,
+"usd_real": 131.19
+},
+"topup_any": {
+"path_years": 1,
+"usd_real": 2.21
+},
+"topup_taxable": {
+"path_years": 1,
+"usd_real": 2.21
+},
+"deposit": {
+"path_years": 7,
+"usd_real": 47776.6
+}
+}
+},
+{
+"case": "BU-1_r4",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 539943.7019728579,
+"heirs_owl": 539776.863879991,
+"bequest_err_pct": 0.03090871506934434,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 19,
+"usd_real": 225.96
+},
+"income_cap_w1_cut": {
+"path_years": 19,
+"usd_real": 225.96
+},
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 2357.19
+},
+"topup_any": {
+"path_years": 19,
+"usd_real": 57.33
+},
+"topup_taxable": {
+"path_years": 19,
+"usd_real": 57.33
+},
+"deposit": {
+"path_years": 1,
+"usd_real": 123.94
+}
+}
+},
+{
+"case": "BU-1_r4",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 539943.7019728579,
+"heirs_owl": 539776.863879991,
+"bequest_err_pct": 0.03090871506934434,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 19,
+"usd_real": 225.96
+},
+"income_cap_w1_cut": {
+"path_years": 19,
+"usd_real": 225.96
+},
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 2357.19
+},
+"topup_any": {
+"path_years": 19,
+"usd_real": 57.33
+},
+"topup_taxable": {
+"path_years": 19,
+"usd_real": 57.33
+},
+"deposit": {
+"path_years": 1,
+"usd_real": 123.94
+}
+}
+},
+{
+"case": "BU-1_r5",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999972351007421,
+"heirs_rule": 385450.8771215905,
+"heirs_owl": 385305.1566683525,
+"bequest_err_pct": 0.037819492087254325,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 22,
+"usd_real": 120.1
+},
+"income_cap_w1_cut": {
+"path_years": 22,
+"usd_real": 120.1
+},
+"plan_edge_taxable": {
+"path_years": 26,
+"usd_real": 2767.04
+},
+"topup_any": {
+"path_years": 20,
+"usd_real": 31.8
+},
+"topup_taxable": {
+"path_years": 20,
+"usd_real": 31.8
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 91.34
+}
+}
+},
+{
+"case": "BU-1_r5",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999968571846901,
+"heirs_rule": 385450.36253197986,
+"heirs_owl": 385302.93626559875,
+"bequest_err_pct": 0.03826243002713614,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 22,
+"usd_real": 122.19
+},
+"income_cap_w1_cut": {
+"path_years": 22,
+"usd_real": 122.19
+},
+"plan_edge_taxable": {
+"path_years": 26,
+"usd_real": 2800.76
+},
+"topup_any": {
+"path_years": 20,
+"usd_real": 32.49
+},
+"topup_taxable": {
+"path_years": 20,
+"usd_real": 32.49
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 92.47
+}
+}
+},
+{
+"case": "BU-1_r6",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999999,
+"heirs_rule": 798456.1906360636,
+"heirs_owl": 798312.2572106145,
+"bequest_err_pct": 0.01802971508315654,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 27,
+"usd_real": 318.64
+},
+"income_cap_w1_cut": {
+"path_years": 27,
+"usd_real": 318.64
+},
+"plan_edge_taxable": {
+"path_years": 27,
+"usd_real": 2525.72
+},
+"topup_any": {
+"path_years": 27,
+"usd_real": 67.61
+},
+"topup_taxable": {
+"path_years": 27,
+"usd_real": 67.61
+},
+"deposit": {
+"path_years": 1,
+"usd_real": 100.54
+}
+}
+},
+{
+"case": "BU-1_r6",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999993287759754,
+"heirs_rule": 797131.8837114549,
+"heirs_owl": 796950.6718345225,
+"bequest_err_pct": 0.022738154736146043,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 24,
+"usd_real": 316.81
+},
+"income_cap_w1_cut": {
+"path_years": 24,
+"usd_real": 316.81
+},
+"plan_edge_taxable": {
+"path_years": 28,
+"usd_real": 3040.67
+},
+"topup_any": {
+"path_years": 24,
+"usd_real": 71.42
+},
+"topup_taxable": {
+"path_years": 24,
+"usd_real": 71.42
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 130.38
+}
+}
+},
+{
+"case": "BU-1_r7",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999999,
+"heirs_rule": 691641.8574591582,
+"heirs_owl": 691450.9802925484,
+"bequest_err_pct": 0.02760530710781417,
+"conv_rule_nominal": 26959.01015046014,
+"conv_owl_nominal": 26959.01,
+"events": {
+"income_cap_binding": {
+"path_years": 21,
+"usd_real": 248.94
+},
+"income_cap_w1_cut": {
+"path_years": 21,
+"usd_real": 248.94
+},
+"plan_edge_taxable": {
+"path_years": 25,
+"usd_real": 2891.87
+},
+"topup_any": {
+"path_years": 21,
+"usd_real": 61.35
+},
+"topup_taxable": {
+"path_years": 21,
+"usd_real": 61.35
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 130.81
+}
+}
+},
+{
+"case": "BU-1_r7",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999999,
+"heirs_rule": 691075.752066166,
+"heirs_owl": 690930.872232895,
+"bequest_err_pct": 0.02096878849873196,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 21,
+"usd_real": 193.9
+},
+"income_cap_w1_cut": {
+"path_years": 21,
+"usd_real": 193.9
+},
+"plan_edge_taxable": {
+"path_years": 25,
+"usd_real": 2184.02
+},
+"topup_any": {
+"path_years": 21,
+"usd_real": 47.55
+},
+"topup_taxable": {
+"path_years": 21,
+"usd_real": 47.55
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 99.4
+}
+}
+},
+{
+"case": "BU-2_r0",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999604396838,
+"heirs_rule": 452363.9842196295,
+"heirs_owl": 452178.18750122306,
+"bequest_err_pct": 0.04108927045622934,
+"conv_rule_nominal": 15711.00684562586,
+"conv_owl_nominal": 15711.01,
+"events": {
+"income_cap_binding": {
+"path_years": 12,
+"usd_real": 393.74
+},
+"income_cap_w1_cut": {
+"path_years": 12,
+"usd_real": 393.74
+},
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 2276.65
+},
+"topup_any": {
+"path_years": 12,
+"usd_real": 102.18
+},
+"topup_taxable": {
+"path_years": 12,
+"usd_real": 102.18
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 159.97
+}
+}
+},
+{
+"case": "BU-2_r0",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999722365317,
+"heirs_rule": 451956.7408353475,
+"heirs_owl": 451761.1420099417,
+"bequest_err_pct": 0.04329695655884702,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 12,
+"usd_real": 159.01
+},
+"income_cap_w1_cut": {
+"path_years": 12,
+"usd_real": 159.01
+},
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 2706.14
+},
+"topup_any": {
+"path_years": 12,
+"usd_real": 49.48
+},
+"topup_taxable": {
+"path_years": 12,
+"usd_real": 49.48
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 153.06
+}
+}
+},
+{
+"case": "BU-2_r1",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999625339746,
+"heirs_rule": 730957.8474040402,
+"heirs_owl": 732670.1140002577,
+"bequest_err_pct": -0.23370225746875972,
+"conv_rule_nominal": 30491.330097768343,
+"conv_owl_nominal": 30491.33,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 9188.94
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 9188.94
+},
+"plan_edge_taxable": {
+"path_years": 8,
+"usd_real": 2259.88
+},
+"topup_any": {
+"path_years": 9,
+"usd_real": 17259.88
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1214.01
+},
+"topup_pretax": {
+"path_years": 8,
+"usd_real": 14366.26
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1679.6
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 9188.94
+},
+"deposit": {
+"path_years": 4,
+"usd_real": 1169.74
+}
+}
+},
+{
+"case": "BU-2_r1",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999982115791856,
+"heirs_rule": 729977.4053736227,
+"heirs_owl": 730697.4057063115,
+"bequest_err_pct": -0.09853604612060085,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 6813.47
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 6813.47
+},
+"rmd_over_cap": {
+"path_years": 2,
+"usd_real": 1748.34
+},
+"plan_edge_taxable": {
+"path_years": 13,
+"usd_real": 2070.72
+},
+"topup_any": {
+"path_years": 11,
+"usd_real": 10695.14
+},
+"topup_taxable": {
+"path_years": 4,
+"usd_real": 1440.26
+},
+"topup_pretax": {
+"path_years": 7,
+"usd_real": 8548.63
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 706.25
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 5505.02
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 1397.52
+}
+}
+},
+{
+"case": "BU-2_r2",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999997332272146,
+"heirs_rule": 596088.6838427663,
+"heirs_owl": 597093.139839902,
+"bequest_err_pct": -0.16822434057859326,
+"conv_rule_nominal": 17564.529948110092,
+"conv_owl_nominal": 17564.53,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 6416.02
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 6416.02
+},
+"plan_edge_taxable": {
+"path_years": 7,
+"usd_real": 1704.3
+},
+"topup_any": {
+"path_years": 11,
+"usd_real": 11560.03
+},
+"topup_taxable": {
+"path_years": 3,
+"usd_real": 927.1
+},
+"topup_pretax": {
+"path_years": 9,
+"usd_real": 9649.51
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 983.42
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 6266.83
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 890.24
+}
+}
+},
+{
+"case": "BU-2_r2",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.999999942169857,
+"heirs_rule": 595837.367615684,
+"heirs_owl": 597720.7594516121,
+"bequest_err_pct": -0.31509560378261137,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 11744.04
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 11744.04
+},
+"plan_edge_taxable": {
+"path_years": 12,
+"usd_real": 2399.08
+},
+"topup_any": {
+"path_years": 11,
+"usd_real": 20953.88
+},
+"topup_taxable": {
+"path_years": 4,
+"usd_real": 1522.22
+},
+"topup_pretax": {
+"path_years": 8,
+"usd_real": 17587.74
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1843.93
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 11744.04
+},
+"deposit": {
+"path_years": 9,
+"usd_real": 1471.26
+}
+}
+},
+{
+"case": "BU-2_r3",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999408771463,
+"heirs_rule": 767910.211282139,
+"heirs_owl": 769401.0853864312,
+"bequest_err_pct": -0.19377073058630678,
+"conv_rule_nominal": 27297.209956805127,
+"conv_owl_nominal": 27297.21,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 6707.42
+},
+"income_cap_w1_cut": {
+"path_years": 3,
+"usd_real": 6707.42
+},
+"plan_edge_taxable": {
+"path_years": 10,
+"usd_real": 1800.23
+},
+"topup_any": {
+"path_years": 12,
+"usd_real": 13534.58
+},
+"topup_taxable": {
+"path_years": 1,
+"usd_real": 1001.87
+},
+"topup_pretax": {
+"path_years": 11,
+"usd_real": 11078.61
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1454.1
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 3,
+"usd_real": 6707.42
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 951.97
+}
+}
+},
+{
+"case": "BU-2_r3",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999995817866362,
+"heirs_rule": 767258.8874841161,
+"heirs_owl": 767608.0293040497,
+"bequest_err_pct": -0.04548438872508109,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 1314.72
+},
+"income_cap_w1_cut": {
+"path_years": 3,
+"usd_real": 1314.72
+},
+"plan_edge_taxable": {
+"path_years": 9,
+"usd_real": 463.25
+},
+"topup_any": {
+"path_years": 13,
+"usd_real": 2902.88
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 191.71
+},
+"topup_pretax": {
+"path_years": 12,
+"usd_real": 2370.37
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 340.55
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 3,
+"usd_real": 1314.72
+},
+"deposit": {
+"path_years": 9,
+"usd_real": 180.29
+}
+}
+},
+{
+"case": "BU-2_r4",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999383354542,
+"heirs_rule": 480359.7357731329,
+"heirs_owl": 480178.47808624106,
+"bequest_err_pct": 0.03774798229487786,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 15,
+"usd_real": 154.08
+},
+"income_cap_w1_cut": {
+"path_years": 15,
+"usd_real": 154.08
+},
+"plan_edge_taxable": {
+"path_years": 20,
+"usd_real": 2516.81
+},
+"topup_any": {
+"path_years": 15,
+"usd_real": 43.19
+},
+"topup_taxable": {
+"path_years": 15,
+"usd_real": 43.19
+},
+"deposit": {
+"path_years": 6,
+"usd_real": 129.69
+}
+}
+},
+{
+"case": "BU-2_r4",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999383354542,
+"heirs_rule": 480359.7357731329,
+"heirs_owl": 480178.47808624106,
+"bequest_err_pct": 0.03774798229487786,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 15,
+"usd_real": 154.08
+},
+"income_cap_w1_cut": {
+"path_years": 15,
+"usd_real": 154.08
+},
+"plan_edge_taxable": {
+"path_years": 20,
+"usd_real": 2516.81
+},
+"topup_any": {
+"path_years": 15,
+"usd_real": 43.19
+},
+"topup_taxable": {
+"path_years": 15,
+"usd_real": 43.19
+},
+"deposit": {
+"path_years": 6,
+"usd_real": 129.69
+}
+}
+},
+{
+"case": "BU-2_r5",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999998053562388,
+"heirs_rule": 719077.2897187885,
+"heirs_owl": 720079.7064239676,
+"bequest_err_pct": -0.13920913146647784,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 4976.07
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 4976.07
+},
+"plan_edge_taxable": {
+"path_years": 5,
+"usd_real": 1851.15
+},
+"topup_any": {
+"path_years": 13,
+"usd_real": 10133.9
+},
+"topup_taxable": {
+"path_years": 5,
+"usd_real": 673.85
+},
+"topup_pretax": {
+"path_years": 8,
+"usd_real": 8476.27
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 983.28
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 4976.07
+},
+"deposit": {
+"path_years": 1,
+"usd_real": 638.52
+}
+}
+},
+{
+"case": "BU-2_r5",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998053562388,
+"heirs_rule": 719077.2897187885,
+"heirs_owl": 720079.7064239676,
+"bequest_err_pct": -0.13920913146647784,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 4976.07
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 4976.07
+},
+"plan_edge_taxable": {
+"path_years": 5,
+"usd_real": 1851.15
+},
+"topup_any": {
+"path_years": 13,
+"usd_real": 10133.9
+},
+"topup_taxable": {
+"path_years": 5,
+"usd_real": 673.85
+},
+"topup_pretax": {
+"path_years": 8,
+"usd_real": 8476.27
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 983.28
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 4976.07
+},
+"deposit": {
+"path_years": 1,
+"usd_real": 638.52
+}
+}
+},
+{
+"case": "BU-2_r6",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999893984828,
+"heirs_rule": 599922.7115731618,
+"heirs_owl": 599778.4187770261,
+"bequest_err_pct": 0.024057683907652283,
+"conv_rule_nominal": 31707.77679183215,
+"conv_owl_nominal": 31707.78,
+"events": {
+"income_cap_binding": {
+"path_years": 11,
+"usd_real": 338.32
+},
+"income_cap_w1_cut": {
+"path_years": 11,
+"usd_real": 338.32
+},
+"plan_edge_taxable": {
+"path_years": 22,
+"usd_real": 1798.38
+},
+"topup_any": {
+"path_years": 11,
+"usd_real": 88.11
+},
+"topup_taxable": {
+"path_years": 11,
+"usd_real": 88.11
+},
+"deposit": {
+"path_years": 12,
+"usd_real": 121.0
+}
+}
+},
+{
+"case": "BU-2_r6",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.999999912532697,
+"heirs_rule": 598818.6946358511,
+"heirs_owl": 598731.1714626409,
+"bequest_err_pct": 0.014618108657415974,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 11,
+"usd_real": 625.67
+},
+"income_cap_w1_cut": {
+"path_years": 11,
+"usd_real": 625.67
+},
+"plan_edge_taxable": {
+"path_years": 15,
+"usd_real": 1303.88
+},
+"topup_any": {
+"path_years": 5,
+"usd_real": 351.47
+},
+"topup_taxable": {
+"path_years": 4,
+"usd_real": 155.31
+},
+"topup_pretax": {
+"path_years": 2,
+"usd_real": 196.16
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 184.04
+},
+"deposit": {
+"path_years": 12,
+"usd_real": 127.99
+}
+}
+},
+{
+"case": "BU-2_r7",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999409840655,
+"heirs_rule": 470164.2806586361,
+"heirs_owl": 470681.3445736313,
+"bequest_err_pct": -0.10985434646099135,
+"conv_rule_nominal": 24122.979819354197,
+"conv_owl_nominal": 24122.98,
+"events": {
+"income_cap_binding": {
+"path_years": 4,
+"usd_real": 5728.47
+},
+"income_cap_w1_cut": {
+"path_years": 4,
+"usd_real": 5728.47
+},
+"rmd_over_cap": {
+"path_years": 1,
+"usd_real": 550.9
+},
+"plan_edge_taxable": {
+"path_years": 14,
+"usd_real": 5593.67
+},
+"topup_any": {
+"path_years": 13,
+"usd_real": 8965.43
+},
+"topup_taxable": {
+"path_years": 5,
+"usd_real": 1253.99
+},
+"topup_pretax": {
+"path_years": 8,
+"usd_real": 7205.21
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 506.24
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 5640.18
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 1136.78
+}
+}
+},
+{
+"case": "BU-2_r7",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999997178771989,
+"heirs_rule": 469538.8668624676,
+"heirs_owl": 470193.08260152536,
+"bequest_err_pct": -0.13913767838481528,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 4,
+"usd_real": 6149.59
+},
+"income_cap_w1_cut": {
+"path_years": 4,
+"usd_real": 6149.59
+},
+"rmd_over_cap": {
+"path_years": 1,
+"usd_real": 581.41
+},
+"plan_edge_taxable": {
+"path_years": 14,
+"usd_real": 5558.0
+},
+"topup_any": {
+"path_years": 13,
+"usd_real": 9912.69
+},
+"topup_taxable": {
+"path_years": 5,
+"usd_real": 1249.92
+},
+"topup_pretax": {
+"path_years": 8,
+"usd_real": 8022.25
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 640.52
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 6061.99
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 1133.45
+}
+}
+},
+{
+"case": "BU-3_r0",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999972336774111,
+"heirs_rule": 817738.1543110561,
+"heirs_owl": 818633.4295509681,
+"bequest_err_pct": -0.10936216474851657,
+"conv_rule_nominal": 48023.79839556093,
+"conv_owl_nominal": 48023.8,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 5892.82
+},
+"income_cap_w1_cut": {
+"path_years": 3,
+"usd_real": 5892.82
+},
+"plan_edge_taxable": {
+"path_years": 10,
+"usd_real": 1256.02
+},
+"topup_any": {
+"path_years": 7,
+"usd_real": 9782.16
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 823.77
+},
+"topup_pretax": {
+"path_years": 6,
+"usd_real": 8083.52
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 874.87
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 3,
+"usd_real": 5892.82
+},
+"deposit": {
+"path_years": 4,
+"usd_real": 792.91
+}
+}
+},
+{
+"case": "BU-3_r0",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999546626794,
+"heirs_rule": 814985.0501439781,
+"heirs_owl": 815787.788548812,
+"bequest_err_pct": -0.09840039482105212,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 7028.35
+},
+"income_cap_w1_cut": {
+"path_years": 3,
+"usd_real": 7028.35
+},
+"rmd_over_cap": {
+"path_years": 1,
+"usd_real": 226.77
+},
+"plan_edge_taxable": {
+"path_years": 11,
+"usd_real": 2199.56
+},
+"topup_any": {
+"path_years": 8,
+"usd_real": 11188.32
+},
+"topup_taxable": {
+"path_years": 3,
+"usd_real": 1293.63
+},
+"topup_pretax": {
+"path_years": 6,
+"usd_real": 9110.27
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 784.42
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 3,
+"usd_real": 7028.35
+},
+"deposit": {
+"path_years": 16,
+"usd_real": 36256.82
+}
+}
+},
+{
+"case": "BU-3_r1",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999435315364,
+"heirs_rule": 555088.37200719,
+"heirs_owl": 556508.4190398765,
+"bequest_err_pct": -0.25517080858120655,
+"conv_rule_nominal": 59809.82865525731,
+"conv_owl_nominal": 59809.83,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 15336.41
+},
+"income_cap_w1_cut": {
+"path_years": 3,
+"usd_real": 15336.41
+},
+"plan_edge_taxable": {
+"path_years": 8,
+"usd_real": 2937.16
+},
+"topup_any": {
+"path_years": 5,
+"usd_real": 21137.58
+},
+"topup_taxable": {
+"path_years": 3,
+"usd_real": 1793.11
+},
+"topup_pretax": {
+"path_years": 3,
+"usd_real": 17956.82
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1387.65
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 15322.55
+},
+"deposit": {
+"path_years": 7,
+"usd_real": 1726.1
+}
+}
+},
+{
+"case": "BU-3_r1",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999970821030847,
+"heirs_rule": 552519.740554603,
+"heirs_owl": 553748.9470953443,
+"bequest_err_pct": -0.22197902988150275,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 14848.31
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 14848.31
+},
+"plan_edge_taxable": {
+"path_years": 4,
+"usd_real": 1875.83
+},
+"topup_any": {
+"path_years": 4,
+"usd_real": 20281.6
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1874.32
+},
+"topup_pretax": {
+"path_years": 3,
+"usd_real": 17206.12
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1201.16
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 14848.31
+},
+"deposit": {
+"path_years": 8,
+"usd_real": 38538.34
+}
+}
+},
+{
+"case": "BU-3_r2",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999263972061,
+"heirs_rule": 754477.0888658059,
+"heirs_owl": 755695.6592839262,
+"bequest_err_pct": -0.161251477780755,
+"conv_rule_nominal": 69945.38897751042,
+"conv_owl_nominal": 69945.39,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 12068.49
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 12068.49
+},
+"plan_edge_taxable": {
+"path_years": 8,
+"usd_real": 1729.51
+},
+"topup_any": {
+"path_years": 5,
+"usd_real": 17695.05
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1661.9
+},
+"topup_pretax": {
+"path_years": 4,
+"usd_real": 14837.84
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1195.31
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 12068.49
+},
+"deposit": {
+"path_years": 4,
+"usd_real": 1627.45
+}
+}
+},
+{
+"case": "BU-3_r2",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999633761997,
+"heirs_rule": 750022.1695269428,
+"heirs_owl": 751188.7351166403,
+"bequest_err_pct": -0.1552959376469376,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 8313.64
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 8313.64
+},
+"plan_edge_taxable": {
+"path_years": 11,
+"usd_real": 1995.69
+},
+"topup_any": {
+"path_years": 6,
+"usd_real": 13390.57
+},
+"topup_taxable": {
+"path_years": 3,
+"usd_real": 1131.96
+},
+"topup_pretax": {
+"path_years": 4,
+"usd_real": 11114.32
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1144.3
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 8313.64
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 30397.59
+}
+}
+},
+{
+"case": "BU-3_r3",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999300156566,
+"heirs_rule": 685978.0671699819,
+"heirs_owl": 685821.75459088,
+"bequest_err_pct": 0.022792012364081238,
+"conv_rule_nominal": 41375.42745339113,
+"conv_owl_nominal": 41375.45,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 3.72
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 3.72
+},
+"plan_edge_taxable": {
+"path_years": 20,
+"usd_real": 374.03
+},
+"topup_any": {
+"path_years": 1,
+"usd_real": 3.87
+},
+"topup_taxable": {
+"path_years": 1,
+"usd_real": 3.87
+},
+"deposit": {
+"path_years": 9,
+"usd_real": 142.25
+}
+}
+},
+{
+"case": "BU-3_r3",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999433404819,
+"heirs_rule": 683917.647157954,
+"heirs_owl": 684340.9184158186,
+"bequest_err_pct": -0.06185093518072948,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 6320.1
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 6320.1
+},
+"plan_edge_taxable": {
+"path_years": 1,
+"usd_real": 708.22
+},
+"topup_any": {
+"path_years": 2,
+"usd_real": 7922.65
+},
+"topup_taxable": {
+"path_years": 1,
+"usd_real": 708.22
+},
+"topup_pretax": {
+"path_years": 1,
+"usd_real": 6799.24
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 415.19
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 6320.1
+},
+"deposit": {
+"path_years": 7,
+"usd_real": 32990.7
+}
+}
+},
+{
+"case": "BU-3_r4",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.999999879160413,
+"heirs_rule": 746512.7045235367,
+"heirs_owl": 747919.3306083935,
+"bequest_err_pct": -0.1880718985712737,
+"conv_rule_nominal": 66951.92771249484,
+"conv_owl_nominal": 66951.93000000001,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 12805.51
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 12805.51
+},
+"plan_edge_taxable": {
+"path_years": 3,
+"usd_real": 1545.69
+},
+"topup_any": {
+"path_years": 4,
+"usd_real": 18388.22
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1543.9
+},
+"topup_pretax": {
+"path_years": 3,
+"usd_real": 15472.36
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1371.96
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 12805.51
+},
+"deposit": {
+"path_years": 3,
+"usd_real": 1505.75
+}
+}
+},
+{
+"case": "BU-3_r4",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998896340146,
+"heirs_rule": 743487.9125884356,
+"heirs_owl": 744717.1866959418,
+"bequest_err_pct": -0.16506589742613098,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 10383.22
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 10383.22
+},
+"plan_edge_taxable": {
+"path_years": 5,
+"usd_real": 1338.39
+},
+"topup_any": {
+"path_years": 4,
+"usd_real": 15342.27
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1333.88
+},
+"topup_pretax": {
+"path_years": 3,
+"usd_real": 12809.43
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1198.96
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 10383.22
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 36477.66
+}
+}
+},
+{
+"case": "BU-3_r5",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999415747688,
+"heirs_rule": 1064070.0525807852,
+"heirs_owl": 1065032.5776583396,
+"bequest_err_pct": -0.09037517703642806,
+"conv_rule_nominal": 41129.36325516788,
+"conv_owl_nominal": 41129.369999999995,
+"events": {
+"income_cap_binding": {
+"path_years": 4,
+"usd_real": 9646.09
+},
+"income_cap_w1_cut": {
+"path_years": 4,
+"usd_real": 9646.09
+},
+"plan_edge_taxable": {
+"path_years": 12,
+"usd_real": 2747.59
+},
+"topup_any": {
+"path_years": 7,
+"usd_real": 13887.87
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1183.99
+},
+"topup_pretax": {
+"path_years": 5,
+"usd_real": 11763.31
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 940.57
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 3,
+"usd_real": 9637.72
+},
+"deposit": {
+"path_years": 11,
+"usd_real": 1121.19
+}
+}
+},
+{
+"case": "BU-3_r5",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999998,
+"heirs_rule": 1062729.4772086432,
+"heirs_owl": 1063285.8750587378,
+"bequest_err_pct": -0.052328152112790516,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 4614.23
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 4614.23
+},
+"plan_edge_taxable": {
+"path_years": 13,
+"usd_real": 919.56
+},
+"topup_any": {
+"path_years": 7,
+"usd_real": 7102.24
+},
+"topup_taxable": {
+"path_years": 3,
+"usd_real": 645.48
+},
+"topup_pretax": {
+"path_years": 5,
+"usd_real": 5913.06
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 543.7
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 4614.23
+},
+"deposit": {
+"path_years": 18,
+"usd_real": 35972.29
+}
+}
+},
+{
+"case": "BU-3_r6",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999967830266138,
+"heirs_rule": 1207838.1179573599,
+"heirs_owl": 1208984.82027055,
+"bequest_err_pct": -0.09484836318569556,
+"conv_rule_nominal": 48645.332113794386,
+"conv_owl_nominal": 48645.34,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 9617.78
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 9617.78
+},
+"plan_edge_taxable": {
+"path_years": 12,
+"usd_real": 2042.5
+},
+"topup_any": {
+"path_years": 7,
+"usd_real": 15039.16
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1375.73
+},
+"topup_pretax": {
+"path_years": 6,
+"usd_real": 12545.02
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1118.41
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 9617.78
+},
+"deposit": {
+"path_years": 12,
+"usd_real": 1325.33
+}
+}
+},
+{
+"case": "BU-3_r6",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999982149710118,
+"heirs_rule": 1205427.3036755167,
+"heirs_owl": 1206872.50144894,
+"bequest_err_pct": -0.1197473446191033,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 12712.8
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 12712.8
+},
+"rmd_over_cap": {
+"path_years": 1,
+"usd_real": 275.29
+},
+"plan_edge_taxable": {
+"path_years": 14,
+"usd_real": 3700.03
+},
+"topup_any": {
+"path_years": 8,
+"usd_real": 20238.68
+},
+"topup_taxable": {
+"path_years": 5,
+"usd_real": 1910.37
+},
+"topup_pretax": {
+"path_years": 4,
+"usd_real": 16918.76
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1409.55
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 12712.8
+},
+"deposit": {
+"path_years": 17,
+"usd_real": 32663.88
+}
+}
+},
+{
+"case": "BU-3_r7",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999975188141097,
+"heirs_rule": 691086.1463396448,
+"heirs_owl": 692297.230101345,
+"bequest_err_pct": -0.1749369647951471,
+"conv_rule_nominal": 49877.259177091546,
+"conv_owl_nominal": 49877.28,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 12888.9
+},
+"income_cap_w1_cut": {
+"path_years": 3,
+"usd_real": 12888.9
+},
+"plan_edge_taxable": {
+"path_years": 9,
+"usd_real": 3417.68
+},
+"topup_any": {
+"path_years": 5,
+"usd_real": 17476.43
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1625.95
+},
+"topup_pretax": {
+"path_years": 3,
+"usd_real": 14662.51
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1187.97
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 12147.75
+},
+"deposit": {
+"path_years": 8,
+"usd_real": 1560.43
+}
+}
+},
+{
+"case": "BU-3_r7",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.99999987628525,
+"heirs_rule": 688256.9818180787,
+"heirs_owl": 689564.4646677122,
+"bequest_err_pct": -0.1896099518793548,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 12629.68
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 12629.68
+},
+"plan_edge_taxable": {
+"path_years": 9,
+"usd_real": 1850.96
+},
+"topup_any": {
+"path_years": 5,
+"usd_real": 18590.74
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 1726.18
+},
+"topup_pretax": {
+"path_years": 4,
+"usd_real": 15582.03
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 1282.53
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 2,
+"usd_real": 12629.68
+},
+"deposit": {
+"path_years": 15,
+"usd_real": 31930.55
+}
+}
+},
+{
+"case": "BU-5_r0",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999667746398,
+"heirs_rule": 974949.3833461271,
+"heirs_owl": 974813.9632938678,
+"bequest_err_pct": 0.013891886796724151,
+"conv_rule_nominal": 11189.209135950163,
+"conv_owl_nominal": 11189.22,
+"events": {
+"income_cap_binding": {
+"path_years": 9,
+"usd_real": 50.96
+},
+"income_cap_w1_cut": {
+"path_years": 9,
+"usd_real": 50.96
+},
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 1342.14
+},
+"topup_any": {
+"path_years": 5,
+"usd_real": 30.7
+},
+"topup_taxable": {
+"path_years": 5,
+"usd_real": 30.7
+},
+"deposit": {
+"path_years": 13,
+"usd_real": 133.22
+}
+}
+},
+{
+"case": "BU-5_r0",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999966296383952,
+"heirs_rule": 969925.2951871903,
+"heirs_owl": 969594.5758813558,
+"bequest_err_pct": 0.03410903011022981,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 17.31
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 17.31
+},
+"plan_edge_taxable": {
+"path_years": 17,
+"usd_real": 2388.18
+},
+"topup_any": {
+"path_years": 1,
+"usd_real": 23.02
+},
+"topup_pretax": {
+"path_years": 1,
+"usd_real": 23.02
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 17.31
+},
+"deposit": {
+"path_years": 19,
+"usd_real": 486.35
+}
+}
+},
+{
+"case": "BU-5_r1",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999998,
+"heirs_rule": 550765.3930855944,
+"heirs_owl": 550626.8454255217,
+"bequest_err_pct": 0.02516180626201958,
+"conv_rule_nominal": 9452.240027384658,
+"conv_owl_nominal": 9452.24,
+"events": {
+"income_cap_binding": {
+"path_years": 21,
+"usd_real": 138.58
+},
+"income_cap_w1_cut": {
+"path_years": 21,
+"usd_real": 138.58
+},
+"plan_edge_taxable": {
+"path_years": 24,
+"usd_real": 2383.02
+},
+"topup_any": {
+"path_years": 23,
+"usd_real": 39.7
+},
+"topup_taxable": {
+"path_years": 23,
+"usd_real": 39.7
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 85.15
+}
+}
+},
+{
+"case": "BU-5_r1",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.999996366202834,
+"heirs_rule": 550563.7894819985,
+"heirs_owl": 550407.6988093795,
+"bequest_err_pct": 0.028359100527963754,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 21,
+"usd_real": 153.7
+},
+"income_cap_w1_cut": {
+"path_years": 21,
+"usd_real": 153.7
+},
+"plan_edge_taxable": {
+"path_years": 24,
+"usd_real": 2703.96
+},
+"topup_any": {
+"path_years": 21,
+"usd_real": 42.24
+},
+"topup_taxable": {
+"path_years": 21,
+"usd_real": 42.24
+},
+"deposit": {
+"path_years": 1,
+"usd_real": 94.48
+}
+}
+},
+{
+"case": "BU-5_r2",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999981395326526,
+"heirs_rule": 861019.2929127541,
+"heirs_owl": 860879.7849020776,
+"bequest_err_pct": 0.016205283609060928,
+"conv_rule_nominal": 11096.359968684543,
+"conv_owl_nominal": 11096.36,
+"events": {
+"income_cap_binding": {
+"path_years": 9,
+"usd_real": 12.97
+},
+"income_cap_w1_cut": {
+"path_years": 9,
+"usd_real": 12.97
+},
+"plan_edge_taxable": {
+"path_years": 25,
+"usd_real": 1534.34
+},
+"topup_any": {
+"path_years": 8,
+"usd_real": 8.13
+},
+"topup_taxable": {
+"path_years": 8,
+"usd_real": 8.13
+},
+"deposit": {
+"path_years": 9,
+"usd_real": 104.06
+}
+}
+},
+{
+"case": "BU-5_r2",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999963014160596,
+"heirs_rule": 860750.9129235933,
+"heirs_owl": 860603.3642114816,
+"bequest_err_pct": 0.017144798434154396,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 3.73
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 3.73
+},
+"plan_edge_taxable": {
+"path_years": 23,
+"usd_real": 1179.69
+},
+"topup_any": {
+"path_years": 2,
+"usd_real": 3.27
+},
+"topup_taxable": {
+"path_years": 2,
+"usd_real": 3.27
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 123.87
+}
+}
+},
+{
+"case": "BU-5_r3",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999996,
+"heirs_rule": 388428.6308343916,
+"heirs_owl": 388558.7366232153,
+"bequest_err_pct": -0.03348420111575212,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 696.31
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 696.31
+},
+"plan_edge_taxable": {
+"path_years": 5,
+"usd_real": 219.05
+},
+"topup_any": {
+"path_years": 23,
+"usd_real": 1110.36
+},
+"topup_taxable": {
+"path_years": 1,
+"usd_real": 64.12
+},
+"topup_pretax": {
+"path_years": 23,
+"usd_real": 1046.24
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 696.31
+},
+"deposit": {
+"path_years": 4,
+"usd_real": 59.69
+}
+}
+},
+{
+"case": "BU-5_r3",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999996,
+"heirs_rule": 388428.6308343916,
+"heirs_owl": 388558.7366232153,
+"bequest_err_pct": -0.03348420111575212,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 696.31
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 696.31
+},
+"plan_edge_taxable": {
+"path_years": 5,
+"usd_real": 219.05
+},
+"topup_any": {
+"path_years": 23,
+"usd_real": 1110.36
+},
+"topup_taxable": {
+"path_years": 1,
+"usd_real": 64.12
+},
+"topup_pretax": {
+"path_years": 23,
+"usd_real": 1046.24
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 696.31
+},
+"deposit": {
+"path_years": 4,
+"usd_real": 59.69
+}
+}
+},
+{
+"case": "BU-5_r4",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999991455144163,
+"heirs_rule": 456209.095313668,
+"heirs_owl": 456061.8016237953,
+"bequest_err_pct": 0.03229687058821096,
+"conv_rule_nominal": 5334.59,
+"conv_owl_nominal": 5334.59,
+"events": {
+"plan_edge_taxable": {
+"path_years": 27,
+"usd_real": 2073.34
+},
+"deposit": {
+"path_years": 25,
+"usd_real": 92.52
+}
+}
+},
+{
+"case": "BU-5_r4",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999995019376583,
+"heirs_rule": 456427.2174442435,
+"heirs_owl": 456599.0413951409,
+"bequest_err_pct": -0.03763125528525313,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 645.59
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 645.59
+},
+"plan_edge_taxable": {
+"path_years": 6,
+"usd_real": 63.04
+},
+"topup_any": {
+"path_years": 24,
+"usd_real": 1772.87
+},
+"topup_taxable": {
+"path_years": 5,
+"usd_real": 28.13
+},
+"topup_pretax": {
+"path_years": 20,
+"usd_real": 1576.97
+},
+"topup_roth": {
+"path_years": 1,
+"usd_real": 167.59
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 645.59
+},
+"deposit": {
+"path_years": 3,
+"usd_real": 27.72
+}
+}
+},
+{
+"case": "BU-5_r5",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999967858889957,
+"heirs_rule": 889473.0012889521,
+"heirs_owl": 889436.7584093505,
+"bequest_err_pct": 0.0040748124314538,
+"conv_rule_nominal": 15538.99991963139,
+"conv_owl_nominal": 15539.0,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 3.72
+},
+"income_cap_w1_cut": {
+"path_years": 3,
+"usd_real": 3.72
+},
+"plan_edge_taxable": {
+"path_years": 27,
+"usd_real": 652.04
+},
+"deposit": {
+"path_years": 2,
+"usd_real": 19.0
+}
+}
+},
+{
+"case": "BU-5_r5",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999967225148347,
+"heirs_rule": 889850.8589706774,
+"heirs_owl": 889699.7992433798,
+"bequest_err_pct": 0.01697873006445416,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 9,
+"usd_real": 16.54
+},
+"income_cap_w1_cut": {
+"path_years": 9,
+"usd_real": 16.54
+},
+"plan_edge_taxable": {
+"path_years": 26,
+"usd_real": 2872.09
+},
+"topup_any": {
+"path_years": 11,
+"usd_real": 12.5
+},
+"topup_taxable": {
+"path_years": 11,
+"usd_real": 12.5
+},
+"deposit": {
+"path_years": 7,
+"usd_real": 83.16
+}
+}
+},
+{
+"case": "BU-5_r6",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999465078815,
+"heirs_rule": 467392.66538752435,
+"heirs_owl": 467220.37997365976,
+"bequest_err_pct": 0.03687455026561981,
+"conv_rule_nominal": 44953.968304225215,
+"conv_owl_nominal": 44953.979999999996,
+"events": {
+"plan_edge_taxable": {
+"path_years": 22,
+"usd_real": 2357.68
+},
+"deposit": {
+"path_years": 23,
+"usd_real": 119.28
+}
+}
+},
+{
+"case": "BU-5_r6",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999291610856,
+"heirs_rule": 465099.20729374327,
+"heirs_owl": 464991.0085645441,
+"bequest_err_pct": 0.02326899385285408,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 1615.63
+},
+"deposit": {
+"path_years": 21,
+"usd_real": 42372.23
+}
+}
+},
+{
+"case": "BU-5_r7",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 584551.7927654699,
+"heirs_owl": 584389.556207081,
+"bequest_err_pct": 0.027761714196583576,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 24,
+"usd_real": 319.47
+},
+"income_cap_w1_cut": {
+"path_years": 24,
+"usd_real": 319.47
+},
+"plan_edge_taxable": {
+"path_years": 25,
+"usd_real": 2797.34
+},
+"topup_any": {
+"path_years": 24,
+"usd_real": 73.14
+},
+"topup_taxable": {
+"path_years": 24,
+"usd_real": 73.14
+},
+"deposit": {
+"path_years": 1,
+"usd_real": 117.08
+}
+}
+},
+{
+"case": "BU-5_r7",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 584551.7927654699,
+"heirs_owl": 584389.556207081,
+"bequest_err_pct": 0.027761714196583576,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 24,
+"usd_real": 319.47
+},
+"income_cap_w1_cut": {
+"path_years": 24,
+"usd_real": 319.47
+},
+"plan_edge_taxable": {
+"path_years": 25,
+"usd_real": 2797.34
+},
+"topup_any": {
+"path_years": 24,
+"usd_real": 73.14
+},
+"topup_taxable": {
+"path_years": 24,
+"usd_real": 73.14
+},
+"deposit": {
+"path_years": 1,
+"usd_real": 117.08
+}
+}
+},
+{
+"case": "IV-4_r0",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999539133553,
+"heirs_rule": 2265002.3119961442,
+"heirs_owl": 2264850.2391867912,
+"bequest_err_pct": 0.006714475276203835,
+"conv_rule_nominal": 1279534.385441768,
+"conv_owl_nominal": 1279534.3800000001,
+"events": {
+"deposit": {
+"path_years": 21,
+"usd_real": 172683.1
+}
+}
+},
+{
+"case": "IV-4_r0",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999413446138,
+"heirs_rule": 1923743.352140675,
+"heirs_owl": 1923648.0974407264,
+"bequest_err_pct": 0.004951773667727366,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 26,
+"usd_real": 692187.03
+}
+}
+},
+{
+"case": "IV-4_r1",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999970301673076,
+"heirs_rule": 1801272.6151151785,
+"heirs_owl": 1801308.1626187253,
+"bequest_err_pct": -0.0019734271061722097,
+"conv_rule_nominal": 1110087.3467063147,
+"conv_owl_nominal": 1110392.5799999998,
+"events": {
+"income_cap_binding": {
+"path_years": 8,
+"usd_real": 522.62
+},
+"income_cap_conv_cut": {
+"path_years": 6,
+"usd_real": 169.47
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 353.15
+},
+"plan_edge_taxable": {
+"path_years": 5,
+"usd_real": 49.78
+},
+"deposit": {
+"path_years": 25,
+"usd_real": 66058.52
+}
+}
+},
+{
+"case": "IV-4_r1",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999228623534,
+"heirs_rule": 1524431.819641543,
+"heirs_owl": 1524219.5090992271,
+"bequest_err_pct": 0.013929131666956529,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 26,
+"usd_real": 544638.4
+}
+}
+},
+{
+"case": "IV-4_r2",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999269048254,
+"heirs_rule": 1638162.9950119932,
+"heirs_owl": 1638032.7277599687,
+"bequest_err_pct": 0.007952664792143516,
+"conv_rule_nominal": 1155289.73551969,
+"conv_owl_nominal": 1155306.58,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 10.92
+},
+"income_cap_conv_cut": {
+"path_years": 3,
+"usd_real": 10.92
+},
+"plan_edge_taxable": {
+"path_years": 5,
+"usd_real": 104.77
+},
+"deposit": {
+"path_years": 26,
+"usd_real": 50263.12
+}
+}
+},
+{
+"case": "IV-4_r2",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998409964616,
+"heirs_rule": 1383313.6506747387,
+"heirs_owl": 1383216.6568128497,
+"bequest_err_pct": 0.007012195913880248,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 28,
+"usd_real": 450782.36
+}
+}
+},
+{
+"case": "IV-4_r3",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999461908534,
+"heirs_rule": 1122619.7508965246,
+"heirs_owl": 1122566.300947437,
+"bequest_err_pct": 0.004761406880149366,
+"conv_rule_nominal": 659403.0858859762,
+"conv_owl_nominal": 659790.3,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 241.78
+},
+"income_cap_conv_cut": {
+"path_years": 1,
+"usd_real": 235.49
+},
+"income_cap_w1_cut": {
+"path_years": 2,
+"usd_real": 6.29
+},
+"plan_edge_taxable": {
+"path_years": 15,
+"usd_real": 2858.01
+},
+"deposit": {
+"path_years": 16,
+"usd_real": 315.23
+}
+}
+},
+{
+"case": "IV-4_r3",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998938408557,
+"heirs_rule": 929232.839237224,
+"heirs_owl": 929085.3963732537,
+"bequest_err_pct": 0.01586967834665831,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"rmd_over_cap": {
+"path_years": 10,
+"usd_real": 32.02
+},
+"topup_any": {
+"path_years": 10,
+"usd_real": 10.56
+},
+"topup_taxable": {
+"path_years": 10,
+"usd_real": 10.56
+},
+"deposit": {
+"path_years": 22,
+"usd_real": 135039.62
+}
+}
+},
+{
+"case": "IV-4_r4",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999404543234,
+"heirs_rule": 1598165.7131271206,
+"heirs_owl": 1597862.3559939433,
+"bequest_err_pct": 0.018985185553654915,
+"conv_rule_nominal": 932384.4075258247,
+"conv_owl_nominal": 932384.4100000001,
+"events": {
+"plan_edge_taxable": {
+"path_years": 14,
+"usd_real": 2235.8
+},
+"deposit": {
+"path_years": 26,
+"usd_real": 19657.17
+}
+}
+},
+{
+"case": "IV-4_r4",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998800456239,
+"heirs_rule": 1373847.0118766844,
+"heirs_owl": 1373669.701842614,
+"bequest_err_pct": 0.01290776333149335,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 26,
+"usd_real": 331538.21
+}
+}
+},
+{
+"case": "IV-4_r5",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999998571212808,
+"heirs_rule": 1348834.4289070475,
+"heirs_owl": 1348675.4732750691,
+"bequest_err_pct": 0.011786054920404077,
+"conv_rule_nominal": 972699.492880964,
+"conv_owl_nominal": 972720.21,
+"events": {
+"income_cap_binding": {
+"path_years": 3,
+"usd_real": 10.09
+},
+"income_cap_conv_cut": {
+"path_years": 3,
+"usd_real": 10.09
+},
+"plan_edge_taxable": {
+"path_years": 4,
+"usd_real": 601.8
+},
+"deposit": {
+"path_years": 21,
+"usd_real": 16485.56
+}
+}
+},
+{
+"case": "IV-4_r5",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999070915799,
+"heirs_rule": 1127996.7354519577,
+"heirs_owl": 1127778.4942360886,
+"bequest_err_pct": 0.01935142556668268,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 32,
+"usd_real": 341548.29
+}
+}
+},
+{
+"case": "IV-4_r6",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999406825772,
+"heirs_rule": 1591147.3548307482,
+"heirs_owl": 1590887.983325383,
+"bequest_err_pct": 0.016303568075426433,
+"conv_rule_nominal": 963408.6659775458,
+"conv_owl_nominal": 963408.6700000002,
+"events": {
+"plan_edge_taxable": {
+"path_years": 17,
+"usd_real": 2213.8
+},
+"deposit": {
+"path_years": 26,
+"usd_real": 13229.38
+}
+}
+},
+{
+"case": "IV-4_r6",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998486813604,
+"heirs_rule": 1355468.480871369,
+"heirs_owl": 1355398.7022268763,
+"bequest_err_pct": 0.005148200627469457,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 26,
+"usd_real": 296585.4
+}
+}
+},
+{
+"case": "IV-4_r7",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999998726166348,
+"heirs_rule": 1451898.0476341553,
+"heirs_owl": 1451726.0424413467,
+"bequest_err_pct": 0.011848323153262896,
+"conv_rule_nominal": 1075119.0077931897,
+"conv_owl_nominal": 1075118.9900000002,
+"events": {
+"deposit": {
+"path_years": 21,
+"usd_real": 29633.77
+}
+}
+},
+{
+"case": "IV-4_r7",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998649324287,
+"heirs_rule": 1201593.8489524748,
+"heirs_owl": 1201392.0679271943,
+"bequest_err_pct": 0.016795601591468312,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 26,
+"usd_real": 331631.87
+}
+}
+},
+{
+"case": "demo",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999998654905733,
+"heirs_rule": 392127.46156829386,
+"heirs_owl": 391917.8217746672,
+"bequest_err_pct": 0.0534907529025741,
+"conv_rule_nominal": 189837.20347621452,
+"conv_owl_nominal": 189837.22000000003,
+"events": {
+"plan_edge_taxable": {
+"path_years": 25,
+"usd_real": 2529.5
+},
+"deposit": {
+"path_years": 26,
+"usd_real": 154.66
+}
+}
+},
+{
+"case": "demo",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998712056204,
+"heirs_rule": 349127.5042499805,
+"heirs_owl": 348530.10885262926,
+"bequest_err_pct": 0.171404243758988,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 4,
+"usd_real": 14.24
+},
+"income_cap_w1_cut": {
+"path_years": 4,
+"usd_real": 14.24
+},
+"plan_edge_taxable": {
+"path_years": 9,
+"usd_real": 3474.91
+},
+"topup_any": {
+"path_years": 1,
+"usd_real": 10.56
+},
+"topup_taxable": {
+"path_years": 1,
+"usd_real": 10.56
+},
+"deposit": {
+"path_years": 30,
+"usd_real": 32534.22
+}
+}
+},
+{
+"case": "demo_ns42",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999998218934006,
+"heirs_rule": 925865.3580616588,
+"heirs_owl": 925794.3088899611,
+"bequest_err_pct": 0.007674401431878586,
+"conv_rule_nominal": 433560.26136188477,
+"conv_owl_nominal": 434089.14,
+"events": {
+"income_cap_binding": {
+"path_years": 2,
+"usd_real": 274.91
+},
+"income_cap_conv_cut": {
+"path_years": 1,
+"usd_real": 272.59
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 2.32
+},
+"plan_edge_taxable": {
+"path_years": 9,
+"usd_real": 1924.0
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 363.2
+}
+}
+},
+{
+"case": "demo_ns42",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998322392216,
+"heirs_rule": 820146.5935205374,
+"heirs_owl": 819954.5849956505,
+"bequest_err_pct": 0.023416970695744332,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 26,
+"usd_real": 196810.62
+}
+}
+},
+{
+"case": "demo_ns46",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999998849788259,
+"heirs_rule": 718416.9510784349,
+"heirs_owl": 718371.348549454,
+"bequest_err_pct": 0.006348043957071781,
+"conv_rule_nominal": 253686.63592527795,
+"conv_owl_nominal": 254089.09,
+"events": {
+"income_cap_binding": {
+"path_years": 11,
+"usd_real": 620.81
+},
+"income_cap_conv_cut": {
+"path_years": 1,
+"usd_real": 280.81
+},
+"income_cap_w1_cut": {
+"path_years": 10,
+"usd_real": 340.0
+},
+"plan_edge_taxable": {
+"path_years": 20,
+"usd_real": 4909.33
+},
+"topup_any": {
+"path_years": 3,
+"usd_real": 11.93
+},
+"topup_taxable": {
+"path_years": 3,
+"usd_real": 11.93
+},
+"deposit": {
+"path_years": 18,
+"usd_real": 295.06
+}
+}
+},
+{
+"case": "demo_ns46",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998367981596,
+"heirs_rule": 645962.6330945919,
+"heirs_owl": 645769.2322553796,
+"bequest_err_pct": 0.029948908921673123,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"plan_edge_taxable": {
+"path_years": 3,
+"usd_real": 278.21
+},
+"deposit": {
+"path_years": 24,
+"usd_real": 118636.73
+}
+}
+},
+{
+"case": "demo_ns58",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999998584102634,
+"heirs_rule": 80969.59934732279,
+"heirs_owl": 80540.16464784388,
+"bequest_err_pct": 0.5331932227312652,
+"conv_rule_nominal": 151606.83004824645,
+"conv_owl_nominal": 151606.83999999997,
+"events": {
+"plan_edge_taxable": {
+"path_years": 25,
+"usd_real": 5393.05
+},
+"deposit": {
+"path_years": 26,
+"usd_real": 312.42
+}
+}
+},
+{
+"case": "demo_ns58",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998479762845,
+"heirs_rule": 60067.36991376346,
+"heirs_owl": 59888.58726657929,
+"bequest_err_pct": 0.2985254041615093,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 12,
+"usd_real": 111.96
+},
+"income_cap_w1_cut": {
+"path_years": 12,
+"usd_real": 111.96
+},
+"plan_edge_taxable": {
+"path_years": 24,
+"usd_real": 2166.56
+},
+"topup_any": {
+"path_years": 12,
+"usd_real": 38.5
+},
+"topup_taxable": {
+"path_years": 12,
+"usd_real": 38.5
+},
+"deposit": {
+"path_years": 8,
+"usd_real": 139.99
+}
+}
+},
+{
+"case": "demo_maxspend",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 15186.47064446001,
+"heirs_owl": 0.3804004192606903,
+"bequest_err_pct": null,
+"conv_rule_nominal": 146648.00079918606,
+"conv_owl_nominal": 146649.04,
+"events": {
+"income_cap_binding": {
+"path_years": 32,
+"usd_real": 19315.58
+},
+"income_cap_w1_cut": {
+"path_years": 32,
+"usd_real": 19315.58
+},
+"plan_edge_taxable": {
+"path_years": 32,
+"usd_real": 198350.59
+},
+"deposit": {
+"path_years": 35,
+"usd_real": 7852.29
+}
+}
+},
+{
+"case": "demo_maxspend",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999997687930828,
+"heirs_rule": 88.08990323970684,
+"heirs_owl": 0.3804004192606903,
+"bequest_err_pct": null,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 8,
+"usd_real": 41.18
+},
+"income_cap_w1_cut": {
+"path_years": 8,
+"usd_real": 41.18
+},
+"plan_edge_taxable": {
+"path_years": 24,
+"usd_real": 785.34
+},
+"topup_any": {
+"path_years": 8,
+"usd_real": 15.38
+},
+"topup_taxable": {
+"path_years": 8,
+"usd_real": 15.38
+},
+"deposit": {
+"path_years": 10,
+"usd_real": 70.88
+}
+}
+},
+{
+"case": "demo_CA",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999991222539097,
+"heirs_rule": 455610.32898674335,
+"heirs_owl": 455444.37605885445,
+"bequest_err_pct": 0.03643758417326559,
+"conv_rule_nominal": 234125.26743061628,
+"conv_owl_nominal": 234315.44999999998,
+"events": {
+"income_cap_binding": {
+"path_years": 12,
+"usd_real": 89.16
+},
+"income_cap_conv_cut": {
+"path_years": 12,
+"usd_real": 89.16
+},
+"plan_edge_taxable": {
+"path_years": 24,
+"usd_real": 3049.08
+},
+"deposit": {
+"path_years": 22,
+"usd_real": 3896.79
+}
+}
+},
+{
+"case": "demo_CA",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999998731397858,
+"heirs_rule": 426824.852237718,
+"heirs_owl": 426645.9078308434,
+"bequest_err_pct": 0.04194213599384433,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 25,
+"usd_real": 88265.01
+}
+}
+},
+{
+"case": "widow72_FL",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999444769112,
+"heirs_rule": 470550.7021470276,
+"heirs_owl": 470401.3962815904,
+"bequest_err_pct": 0.03174009826871771,
+"conv_rule_nominal": 265653.5384731012,
+"conv_owl_nominal": 265653.57,
+"events": {
+"income_cap_binding": {
+"path_years": 9,
+"usd_real": 78.81
+},
+"income_cap_w1_cut": {
+"path_years": 9,
+"usd_real": 78.81
+},
+"plan_edge_taxable": {
+"path_years": 9,
+"usd_real": 1185.34
+},
+"topup_any": {
+"path_years": 9,
+"usd_real": 27.83
+},
+"topup_taxable": {
+"path_years": 9,
+"usd_real": 27.83
+},
+"deposit": {
+"path_years": 4,
+"usd_real": 134.75
+}
+}
+},
+{
+"case": "widow72_FL",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 436069.43230078503,
+"heirs_owl": 436007.630092359,
+"bequest_err_pct": 0.01417457038837,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 12,
+"usd_real": 21.38
+},
+"income_cap_w1_cut": {
+"path_years": 12,
+"usd_real": 21.38
+},
+"deposit": {
+"path_years": 18,
+"usd_real": 76068.33
+}
+}
+},
+{
+"case": "modest_single",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 83501.6562292765,
+"heirs_owl": 83334.09638109355,
+"bequest_err_pct": 0.20106997670759075,
+"conv_rule_nominal": 58359.45016379818,
+"conv_owl_nominal": 58359.45,
+"events": {
+"income_cap_binding": {
+"path_years": 18,
+"usd_real": 216.85
+},
+"income_cap_w1_cut": {
+"path_years": 18,
+"usd_real": 216.85
+},
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 2328.69
+},
+"topup_any": {
+"path_years": 17,
+"usd_real": 53.52
+},
+"topup_taxable": {
+"path_years": 17,
+"usd_real": 53.52
+},
+"deposit": {
+"path_years": 7,
+"usd_real": 286.72
+}
+}
+},
+{
+"case": "modest_single",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 74021.16311448211,
+"heirs_owl": 73848.95679315193,
+"bequest_err_pct": 0.2331872091470899,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 14,
+"usd_real": 39.9
+},
+"income_cap_w1_cut": {
+"path_years": 14,
+"usd_real": 39.9
+},
+"deposit": {
+"path_years": 20,
+"usd_real": 21836.0
+}
+}
+},
+{
+"case": "torpedo_single",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999232155785,
+"heirs_rule": 156327.51206382632,
+"heirs_owl": 156240.7124367698,
+"bequest_err_pct": 0.05555506353163153,
+"conv_rule_nominal": 129935.71669740265,
+"conv_owl_nominal": 129935.71999999999,
+"events": {
+"income_cap_binding": {
+"path_years": 4,
+"usd_real": 154.33
+},
+"income_cap_w1_cut": {
+"path_years": 4,
+"usd_real": 154.33
+},
+"plan_edge_taxable": {
+"path_years": 14,
+"usd_real": 633.48
+},
+"topup_any": {
+"path_years": 3,
+"usd_real": 160.15
+},
+"topup_taxable": {
+"path_years": 3,
+"usd_real": 64.18
+},
+"topup_pretax": {
+"path_years": 1,
+"usd_real": 95.98
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 95.98
+},
+"deposit": {
+"path_years": 13,
+"usd_real": 125.73
+}
+}
+},
+{
+"case": "torpedo_single",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 137210.28626298622,
+"heirs_owl": 137066.2240670197,
+"bequest_err_pct": 0.10510408158328488,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 10,
+"usd_real": 113.69
+},
+"income_cap_w1_cut": {
+"path_years": 10,
+"usd_real": 113.69
+},
+"topup_any": {
+"path_years": 8,
+"usd_real": 17.74
+},
+"topup_taxable": {
+"path_years": 8,
+"usd_real": 17.74
+},
+"deposit": {
+"path_years": 14,
+"usd_real": 44468.81
+}
+}
+},
+{
+"case": "torpedo_maxspend",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 1.0,
+"heirs_rule": 7412.621078441253,
+"heirs_owl": 0.5298566176574245,
+"bequest_err_pct": null,
+"conv_rule_nominal": 95928.42209093476,
+"conv_owl_nominal": 96039.08,
+"events": {
+"income_cap_binding": {
+"path_years": 15,
+"usd_real": 4018.89
+},
+"income_cap_conv_cut": {
+"path_years": 5,
+"usd_real": 100.56
+},
+"income_cap_w1_cut": {
+"path_years": 10,
+"usd_real": 3918.32
+},
+"rmd_over_cap": {
+"path_years": 4,
+"usd_real": 101.38
+},
+"plan_edge_taxable": {
+"path_years": 21,
+"usd_real": 73694.82
+},
+"deposit": {
+"path_years": 23,
+"usd_real": 5010.69
+}
+}
+},
+{
+"case": "torpedo_maxspend",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999999,
+"heirs_rule": 176.6095773951555,
+"heirs_owl": 0.5298566176574245,
+"bequest_err_pct": null,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 10,
+"usd_real": 131.59
+},
+"income_cap_w1_cut": {
+"path_years": 10,
+"usd_real": 131.59
+},
+"plan_edge_taxable": {
+"path_years": 11,
+"usd_real": 1638.75
+},
+"topup_any": {
+"path_years": 10,
+"usd_real": 42.73
+},
+"topup_taxable": {
+"path_years": 10,
+"usd_real": 42.73
+},
+"deposit": {
+"path_years": 13,
+"usd_real": 21390.08
+}
+}
+},
+{
+"case": "late_claim_62_70",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999973556422157,
+"heirs_rule": 230419.83451135302,
+"heirs_owl": 230210.72953271572,
+"bequest_err_pct": 0.09083198644204149,
+"conv_rule_nominal": 190661.74940502705,
+"conv_owl_nominal": 190661.75999999998,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 38.07
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 38.07
+},
+"plan_edge_taxable": {
+"path_years": 13,
+"usd_real": 1429.94
+},
+"topup_any": {
+"path_years": 1,
+"usd_real": 60.11
+},
+"topup_taxable": {
+"path_years": 1,
+"usd_real": 1.24
+},
+"topup_pretax": {
+"path_years": 1,
+"usd_real": 58.87
+},
+"cap_cut_then_topup_pretax": {
+"path_years": 1,
+"usd_real": 38.07
+},
+"deposit": {
+"path_years": 14,
+"usd_real": 177.47
+}
+}
+},
+{
+"case": "late_claim_62_70",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.999999884438611,
+"heirs_rule": 171728.22540872134,
+"heirs_owl": 171618.68230561307,
+"bequest_err_pct": 0.06382935799098544,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"income_cap_binding": {
+"path_years": 1,
+"usd_real": 91.15
+},
+"income_cap_w1_cut": {
+"path_years": 1,
+"usd_real": 91.15
+},
+"plan_edge_taxable": {
+"path_years": 3,
+"usd_real": 273.1
+},
+"deposit": {
+"path_years": 21,
+"usd_real": 96435.15
+}
+}
+},
+{
+"case": "other_inc_single",
+"plan": "optimized",
+"funds_need": true,
+"min_spend_ratio": 0.9999999999999998,
+"heirs_rule": 121261.14859658787,
+"heirs_owl": 121135.61417739466,
+"bequest_err_pct": 0.10363130615689276,
+"conv_rule_nominal": 66469.28960477984,
+"conv_owl_nominal": 66469.29,
+"events": {
+"income_cap_binding": {
+"path_years": 12,
+"usd_real": 62.09
+},
+"income_cap_w1_cut": {
+"path_years": 12,
+"usd_real": 62.09
+},
+"plan_edge_taxable": {
+"path_years": 23,
+"usd_real": 1615.29
+},
+"topup_any": {
+"path_years": 12,
+"usd_real": 19.3
+},
+"topup_taxable": {
+"path_years": 12,
+"usd_real": 19.3
+},
+"deposit": {
+"path_years": 7,
+"usd_real": 91.83
+}
+}
+},
+{
+"case": "other_inc_single",
+"plan": "base",
+"funds_need": true,
+"min_spend_ratio": 0.9999999565837717,
+"heirs_rule": 112364.56975391065,
+"heirs_owl": 112296.94043785275,
+"bequest_err_pct": 0.06022364972206873,
+"conv_rule_nominal": 0.0,
+"conv_owl_nominal": 0.0,
+"events": {
+"deposit": {
+"path_years": 25,
+"usd_real": 72154.29
+}
+}
+}
+]
+}

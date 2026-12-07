@@ -1,0 +1,48 @@
+{
+ "runs": [
+  {
+   "case": "torpedo_single",
+   "bank": "s1001x1000",
+   "shock": "none",
+   "cfg": {
+    "cfg": "F03",
+    "warm": true,
+    "relTol": true,
+    "proc": true,
+    "damp": 0.3
+   },
+   "target": 60000.0,
+   "n_paths": 1000,
+   "setup_s": 0.238,
+   "base": {
+    "replay_rank_s": 0.929,
+    "owl_spending_s": 3.178,
+    "owl_spending_solves": 200,
+    "owl_heirs_s": 1.002,
+    "owl_heirs_solves": 100,
+    "owl_heirs_infeasible": 0,
+    "tail_check_s": 4.184,
+    "owl_loop_iters_median": 9.0,
+    "replay_success": 0.606,
+    "replay_p10_sustainable": 52148.4375,
+    "replay_median_heirs": 62283.14088709618
+   },
+   "optimized": {
+    "replay_rank_s": 0.881,
+    "owl_spending_s": 3.102,
+    "owl_spending_solves": 200,
+    "owl_heirs_s": 1.043,
+    "owl_heirs_solves": 100,
+    "owl_heirs_infeasible": 0,
+    "tail_check_s": 4.149,
+    "owl_loop_iters_median": 9.0,
+    "replay_success": 0.642,
+    "replay_p10_sustainable": 52500.0,
+    "replay_median_heirs": 77545.13524267224
+   },
+   "tail_check_both_plans_s": 8.332,
+   "wall_s": 10.387
+  }
+ ],
+ "tail_check_both_plans_s_median": 8.332
+}

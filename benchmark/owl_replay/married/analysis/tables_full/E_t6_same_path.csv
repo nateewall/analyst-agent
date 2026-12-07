@@ -1,0 +1,5 @@
+measure,both,married_only,single_only
+rf_0.1%,0,266,540
+rf_bm,0,41,160
+fail,15376,12,3869
+owl_fail,14971,7,3582

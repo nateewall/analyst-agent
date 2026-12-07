@@ -1,0 +1,26 @@
+check,value
+ok replay cells,7904
+NaN in any of the seven figures,0
+cells where failing paths != paths with a failing year (topup_exhausted),0
+path-years with the RMD floor raising the share (rmd_floor),1054739
+path-years with pre-tax withdrawal below the RMD (rmd_unmet),0
+path-years with pre-tax share + conversion above balance,0
+path-years where an undefined share drained an account (plan_edge_drain),0
+plan years where the plan withdraws from an empty account,0
+plan years with a share above 1,0
+cells whose p10 spending sits at the bisection's upper end (2 x need),0
+"ties (failing paths within 0.1% of the need), all ok cells",3298
+mc100: paths rows,629200
+mc100: NaN in spending,0
+mc100: negative values in any per-path money field,0
+"mc100: failing paths with taxable, pre-tax or Roth money left after the first failing year",0
+mc100: failing paths with HSA money left after the first failing year,1559
+mc100: failing paths with HSA money at the start of the first failing year,23311
+mc100: paths where success and first failing year disagree,0
+s1001x1000: paths rows,1612000
+s1001x1000: NaN in spending,0
+s1001x1000: negative values in any per-path money field,0
+"s1001x1000: failing paths with taxable, pre-tax or Roth money left after the first failing year",0
+s1001x1000: failing paths with HSA money left after the first failing year,1130
+s1001x1000: failing paths with HSA money at the start of the first failing year,17073
+s1001x1000: paths where success and first failing year disagree,0

@@ -1,0 +1,60 @@
+{
+ "code": {
+  "rules/rules.py": {
+   "sha256": "bbffcf61731996a9cb773bd64911ab1be051d0ed3b7468b75fa270a0ae6957fa",
+   "mtime": "2026-12-07 00:23:38 UTC"
+  },
+  "rules/run_cell.py": {
+   "sha256": "76418a7d76f552700dae1ec0e2d0c629f172355efb9edaf4d2116facaa5d963a",
+   "mtime": "2026-12-06 22:41:45 UTC"
+  },
+  "rules/cases.py": {
+   "sha256": "a4f9e86f4abf883edaf05aaab0b499f66e747a5729b721fea0068bfeebe871de",
+   "mtime": "2026-12-06 22:41:39 UTC"
+  },
+  "run/grid.py": {
+   "sha256": "5b9aa3c3f645b1b571f76f27d9efe4a75ba79b94899e8e93a0c53c114e9db77f",
+   "mtime": "2026-12-07 00:43:53 UTC"
+  },
+  "run/replay_phase.py": {
+   "sha256": "465d4dce0ed665639392c7b48b3bceaf6fef375e33bd7dae4821cd1af403f631",
+   "mtime": "2026-12-06 18:44:25 UTC"
+  },
+  "topup/run_topup.py": {
+   "sha256": "ee41d911200fd5d9c08feb5822b1ad43a8b22502d3299c937b4843b53441f3a9",
+   "mtime": "2026-12-07 00:44:17 UTC"
+  },
+  "archive/2026-12-07_before_topup/rules/rules.py": {
+   "sha256": "408ddf8ff86c9708c29784ccea5fb2172b4eff3fe8de16b163bf0fee4814d137",
+   "mtime": "2026-12-06 22:46:36 UTC"
+  }
+ },
+ "cells": {
+  "V0": {
+   "files": 2288,
+   "mtime_min": "2026-12-07 00:44:31 UTC",
+   "mtime_max": "2026-12-07 01:56:27 UTC",
+   "rules_rev": {
+    "2026-12-06b": 2288
+   }
+  },
+  "V6": {
+   "files": 2288,
+   "mtime_min": "2026-12-07 00:44:34 UTC",
+   "mtime_max": "2026-12-07 01:56:28 UTC",
+   "rules_rev": {
+    "2026-12-06b": 2288
+   }
+  },
+  "V7": {
+   "files": 2288,
+   "mtime_min": "2026-12-07 00:44:36 UTC",
+   "mtime_max": "2026-12-07 01:56:30 UTC",
+   "rules_rev": {
+    "2026-12-06b": 2288
+   }
+  }
+ },
+ "tmp_files_left": 0,
+ "rules_py_older_than_every_cell": true
+}

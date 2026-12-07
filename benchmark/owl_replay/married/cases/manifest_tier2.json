@@ -1,0 +1,960 @@
+{
+ "cases": {
+  "couple_doc": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 731006.6832275669,
+    "g0": 90000.0,
+    "objective_value": 731006.6832275669,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     400337.88,
+     67523.45
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 625234.5873001928,
+    "g0": 90000.0,
+    "objective_value": 625234.5873001928,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 35,
+   "n_d": 29,
+   "i_d": 1,
+   "i_s": 0,
+   "horizons": [
+    35,
+    29
+   ],
+   "n595": [
+    1,
+    0
+   ],
+   "yobs": [
+    1968,
+    1966
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     150000.0,
+     900000.0,
+     130000.0,
+     0.0
+    ],
+    [
+     80000.0,
+     600000.0,
+     60000.0,
+     0.0
+    ]
+   ],
+   "target": 90000.0,
+   "xmax": 100000.0,
+   "horizon": 35,
+   "year0": 2026,
+   "solve_s": 2.3,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "974af5c99caa521b-2026.11.19-2026-12-06-tier2",
+   "wall_s": 2.3
+  },
+  "tests_couple": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 1185237.7176375792,
+    "g0": 90000.0,
+    "objective_value": 1185237.7176375792,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     666851.98,
+     75127.29
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 1070883.1624365696,
+    "g0": 90000.0,
+    "objective_value": 1070883.1624365696,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 31,
+   "n_d": 23,
+   "i_d": 1,
+   "i_s": 0,
+   "horizons": [
+    31,
+    23
+   ],
+   "n595": [
+    0,
+    0
+   ],
+   "yobs": [
+    1964,
+    1960
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     150000.0,
+     900000.0,
+     130000.0,
+     0.0
+    ],
+    [
+     80000.0,
+     600000.0,
+     60000.0,
+     0.0
+    ]
+   ],
+   "target": 90000.0,
+   "xmax": 100000.0,
+   "horizon": 31,
+   "year0": 2026,
+   "solve_s": 1.1,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "9f2235a869c95f8e-2026.11.19-2026-12-06-tier2",
+   "wall_s": 1.1
+  },
+  "couple50": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 969073.8671743418,
+    "g0": 90000.0,
+    "objective_value": 969073.8671743418,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     426713.99,
+     75129.20999999999
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 787737.7523448507,
+    "g0": 90000.0,
+    "objective_value": 787737.7523448507,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 50,
+   "n_d": 38,
+   "i_d": 1,
+   "i_s": 0,
+   "horizons": [
+    50,
+    38
+   ],
+   "n595": [
+    0,
+    0
+   ],
+   "yobs": [
+    1964,
+    1960
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     150000.0,
+     900000.0,
+     130000.0,
+     0.0
+    ],
+    [
+     80000.0,
+     600000.0,
+     60000.0,
+     0.0
+    ]
+   ],
+   "target": 90000.0,
+   "xmax": 100000.0,
+   "horizon": 50,
+   "year0": 2026,
+   "solve_s": 5.7,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "5df7c2ae8a08f9e1-2026.11.19-2026-12-06-tier2",
+   "wall_s": 5.7
+  },
+  "big_ira_couple": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 3632400.375999576,
+    "g0": 180000.0,
+    "objective_value": 3632400.375999576,
+    "gap": 0.001,
+    "convergence": "monotonic",
+    "conversions_by_person_nominal": [
+     214043.42,
+     1495229.9400000002
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 3373944.1974040456,
+    "g0": 180000.0,
+    "objective_value": 3373944.1974040456,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 23,
+   "n_d": 18,
+   "i_d": 0,
+   "i_s": 1,
+   "horizons": [
+    18,
+    23
+   ],
+   "n595": [
+    0,
+    0
+   ],
+   "yobs": [
+    1954,
+    1955
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     300000.0,
+     3000000.0,
+     100000.0,
+     0.0
+    ],
+    [
+     100000.0,
+     2000000.0,
+     50000.0,
+     0.0
+    ]
+   ],
+   "target": 180000.0,
+   "xmax": 200000.0,
+   "horizon": 23,
+   "year0": 2026,
+   "solve_s": 0.4,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "984c27294c424e9a-2026.11.19-2026-12-06-tier2",
+   "wall_s": 0.4
+  },
+  "modest_couple": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 400071.69382738555,
+    "g0": 62000.0,
+    "objective_value": 400071.69382738555,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     263033.13,
+     19891.23
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 351663.32561886497,
+    "g0": 62000.0,
+    "objective_value": 351663.32561886497,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 23,
+   "n_d": 19,
+   "i_d": 1,
+   "i_s": 0,
+   "horizons": [
+    23,
+    19
+   ],
+   "n595": [
+    0,
+    0
+   ],
+   "yobs": [
+    1957,
+    1956
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     50000.0,
+     350000.0,
+     20000.0,
+     0.0
+    ],
+    [
+     30000.0,
+     250000.0,
+     20000.0,
+     0.0
+    ]
+   ],
+   "target": 62000.0,
+   "xmax": 50000.0,
+   "horizon": 23,
+   "year0": 2026,
+   "solve_s": 1.2,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "59cd6e28d0cefced-2026.11.19-2026-12-06-tier2",
+   "wall_s": 1.2
+  },
+  "age_gap_couple": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 522031.43416153925,
+    "g0": 79000.0,
+    "objective_value": 522031.43416153925,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     78179.79000000001,
+     243194.44
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 422140.7709497973,
+    "g0": 79000.0,
+    "objective_value": 422140.7709497973,
+    "gap": 0.0011935396946691397,
+    "convergence": "oscillatory (cycle length 2)",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 40,
+   "n_d": 13,
+   "i_d": 0,
+   "i_s": 1,
+   "horizons": [
+    13,
+    40
+   ],
+   "n595": [
+    0,
+    6
+   ],
+   "yobs": [
+    1952,
+    1972
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     100000.0,
+     500000.0,
+     20000.0,
+     0.0
+    ],
+    [
+     50000.0,
+     250000.0,
+     40000.0,
+     0.0
+    ]
+   ],
+   "target": 79000.0,
+   "xmax": 100000.0,
+   "horizon": 40,
+   "year0": 2026,
+   "solve_s": 2.3,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "55bcb3b054f49f78-2026.11.19-2026-12-06-tier2",
+   "wall_s": 2.3
+  },
+  "couple_doc@rev": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 731006.6832275669,
+    "g0": 90000.0,
+    "objective_value": 731006.6832275669,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     67523.45,
+     400337.88
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 625234.5873001928,
+    "g0": 90000.0,
+    "objective_value": 625234.5873001928,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 35,
+   "n_d": 29,
+   "i_d": 0,
+   "i_s": 1,
+   "horizons": [
+    29,
+    35
+   ],
+   "n595": [
+    0,
+    1
+   ],
+   "yobs": [
+    1966,
+    1968
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     80000.0,
+     600000.0,
+     60000.0,
+     0.0
+    ],
+    [
+     150000.0,
+     900000.0,
+     130000.0,
+     0.0
+    ]
+   ],
+   "target": 90000.0,
+   "xmax": 100000.0,
+   "horizon": 35,
+   "year0": 2026,
+   "solve_s": 1.7,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "fccf8e1b2dea14b1-2026.11.19-2026-12-06-tier2",
+   "wall_s": 1.7
+  },
+  "tests_couple@rev": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 1185227.1224196323,
+    "g0": 90000.0,
+    "objective_value": 1185227.1224196323,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     75127.29,
+     666851.98
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 1070883.1624365696,
+    "g0": 90000.0,
+    "objective_value": 1070883.1624365696,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 31,
+   "n_d": 23,
+   "i_d": 0,
+   "i_s": 1,
+   "horizons": [
+    23,
+    31
+   ],
+   "n595": [
+    0,
+    0
+   ],
+   "yobs": [
+    1960,
+    1964
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     80000.0,
+     600000.0,
+     60000.0,
+     0.0
+    ],
+    [
+     150000.0,
+     900000.0,
+     130000.0,
+     0.0
+    ]
+   ],
+   "target": 90000.0,
+   "xmax": 100000.0,
+   "horizon": 31,
+   "year0": 2026,
+   "solve_s": 1.4,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "ddb82918abcd28bf-2026.11.19-2026-12-06-tier2",
+   "wall_s": 1.4
+  },
+  "couple50@rev": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 969073.8168967739,
+    "g0": 90000.0,
+    "objective_value": 969073.8168967739,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     75129.20999999999,
+     426713.98
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 787737.7523448507,
+    "g0": 90000.0,
+    "objective_value": 787737.7523448507,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 50,
+   "n_d": 38,
+   "i_d": 0,
+   "i_s": 1,
+   "horizons": [
+    38,
+    50
+   ],
+   "n595": [
+    0,
+    0
+   ],
+   "yobs": [
+    1960,
+    1964
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     80000.0,
+     600000.0,
+     60000.0,
+     0.0
+    ],
+    [
+     150000.0,
+     900000.0,
+     130000.0,
+     0.0
+    ]
+   ],
+   "target": 90000.0,
+   "xmax": 100000.0,
+   "horizon": 50,
+   "year0": 2026,
+   "solve_s": 5.5,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "33cb0a849826fedb-2026.11.19-2026-12-06-tier2",
+   "wall_s": 5.5
+  },
+  "big_ira_couple@rev": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 3632400.375999576,
+    "g0": 180000.0,
+    "objective_value": 3632400.375999576,
+    "gap": 0.001,
+    "convergence": "monotonic",
+    "conversions_by_person_nominal": [
+     1495229.9400000002,
+     214043.42
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 3373944.1974040456,
+    "g0": 180000.0,
+    "objective_value": 3373944.1974040456,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 23,
+   "n_d": 18,
+   "i_d": 1,
+   "i_s": 0,
+   "horizons": [
+    23,
+    18
+   ],
+   "n595": [
+    0,
+    0
+   ],
+   "yobs": [
+    1955,
+    1954
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     100000.0,
+     2000000.0,
+     50000.0,
+     0.0
+    ],
+    [
+     300000.0,
+     3000000.0,
+     100000.0,
+     0.0
+    ]
+   ],
+   "target": 180000.0,
+   "xmax": 200000.0,
+   "horizon": 23,
+   "year0": 2026,
+   "solve_s": 0.3,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "279497c629bc5fae-2026.11.19-2026-12-06-tier2",
+   "wall_s": 0.3
+  },
+  "modest_couple@rev": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 400071.69382738555,
+    "g0": 62000.0,
+    "objective_value": 400071.69382738555,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     19891.23,
+     263033.13
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 351663.32561886497,
+    "g0": 62000.0,
+    "objective_value": 351663.32561886497,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 23,
+   "n_d": 19,
+   "i_d": 0,
+   "i_s": 1,
+   "horizons": [
+    19,
+    23
+   ],
+   "n595": [
+    0,
+    0
+   ],
+   "yobs": [
+    1956,
+    1957
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     30000.0,
+     250000.0,
+     20000.0,
+     0.0
+    ],
+    [
+     50000.0,
+     350000.0,
+     20000.0,
+     0.0
+    ]
+   ],
+   "target": 62000.0,
+   "xmax": 50000.0,
+   "horizon": 23,
+   "year0": 2026,
+   "solve_s": 0.8,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "099ef360a3630c31-2026.11.19-2026-12-06-tier2",
+   "wall_s": 0.8
+  },
+  "age_gap_couple@rev": {
+   "status": "ok",
+   "tier": "2",
+   "from_cache": false,
+   "optimized": {
+    "bequest_real": 522028.96235634177,
+    "g0": 79000.0,
+    "objective_value": 522028.96235634177,
+    "gap": 0.001,
+    "convergence": "oscillatory",
+    "conversions_by_person_nominal": [
+     243192.77000000002,
+     78179.79000000001
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "base": {
+    "bequest_real": 422140.7709497973,
+    "g0": 79000.0,
+    "objective_value": 422140.7709497973,
+    "gap": 0.0011935449052226648,
+    "convergence": "oscillatory (cycle length 2)",
+    "conversions_by_person_nominal": [
+     0.0,
+     0.0
+    ],
+    "deceased_after_nd_max": 0.0
+   },
+   "N": 40,
+   "n_d": 13,
+   "i_d": 1,
+   "i_s": 0,
+   "horizons": [
+    40,
+    13
+   ],
+   "n595": [
+    6,
+    0
+   ],
+   "yobs": [
+    1972,
+    1952
+   ],
+   "eta": 0.5,
+   "chi": 0.6,
+   "phi": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "beta_ij": [
+    [
+     50000.0,
+     250000.0,
+     40000.0,
+     0.0
+    ],
+    [
+     100000.0,
+     500000.0,
+     20000.0,
+     0.0
+    ]
+   ],
+   "target": 79000.0,
+   "xmax": 100000.0,
+   "horizon": 40,
+   "year0": 2026,
+   "solve_s": 2.1,
+   "view_check": {
+    "optimized": [],
+    "base": []
+   },
+   "key": "bbb916990b4ba752-2026.11.19-2026-12-06-tier2",
+   "wall_s": 2.1
+  },
+  "pension_couple": {
+   "status": "unsupported",
+   "reason": "unsupported: a pension (Pat's $1,500 a month from 65, not indexed; Owl's piBar_in is nonzero). The replay carries no pension income (replay_base asserts piBar_in == 0, design A.6), so neither tier can run it",
+   "tier": "2",
+   "evidence": {
+    "pensionAmounts_monthly": [
+     1500,
+     0
+    ],
+    "pi_in_first_year_paid": [
+     0,
+     null
+    ],
+    "pi_in_max_nominal": 18000.0,
+    "note": "Owl's piBar_in (the LP's pension income) is pi_in indexed; nonzero when pi_in is"
+   }
+  }
+ },
+ "built": "2026-12-07 09:54:10",
+ "date_pin": "2026-12-06",
+ "note": "Tier 2 cases (rules/rules2.py): the vcases couples where both spouses hold money, and their spouse-reversed versions (<case>@rev) for the spouse-order test. Setups solved by Owl as committed (cases.Setup), cached in rules/out/setup_cache_t2/."
+}

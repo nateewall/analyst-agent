@@ -1,0 +1,10 @@
+variant,class,count,median_age_p1,median_age_p2,median_rel_year,median_years_before_end
+V0,rule,51,95.0,95.0,9.0,0.0
+V0,market,13650,89.0,87.0,3.0,6.0
+V0,tie,103,95.0,94.0,9.0,0.0
+V7,rule,28,95.0,95.0,9.0,0.0
+V7,market,13648,89.0,87.0,3.0,6.0
+V7,tie,72,95.0,94.0,9.0,0.0
+VS1,rule,51,95.0,95.0,9.0,0.0
+VS1,market,13650,89.0,87.0,3.0,6.0
+VS1,tie,103,95.0,94.0,9.0,0.0

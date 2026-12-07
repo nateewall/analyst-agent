@@ -1,0 +1,48 @@
+{
+ "runs": [
+  {
+   "case": "demo",
+   "bank": "mc100",
+   "shock": "higher_inflation",
+   "cfg": {
+    "cfg": "today",
+    "warm": false,
+    "relTol": false,
+    "proc": false,
+    "damp": 0.3
+   },
+   "target": 52000.0,
+   "n_paths": 100,
+   "setup_s": 0.391,
+   "base": {
+    "replay_rank_s": 0.598,
+    "owl_spending_s": 2.249,
+    "owl_spending_solves": 20,
+    "owl_heirs_s": 0.937,
+    "owl_heirs_solves": 10,
+    "owl_heirs_infeasible": 0,
+    "tail_check_s": 3.188,
+    "owl_loop_iters_median": 7.0,
+    "replay_success": 0.35,
+    "replay_p10_sustainable": 41127.734375,
+    "replay_median_heirs": 0.0
+   },
+   "optimized": {
+    "replay_rank_s": 0.551,
+    "owl_spending_s": 2.256,
+    "owl_spending_solves": 20,
+    "owl_heirs_s": 0.65,
+    "owl_heirs_solves": 10,
+    "owl_heirs_infeasible": 0,
+    "tail_check_s": 2.908,
+    "owl_loop_iters_median": 7.0,
+    "replay_success": 0.39,
+    "replay_p10_sustainable": 41528.90625,
+    "replay_median_heirs": 0.0
+   },
+   "tail_check_both_plans_s": 6.097,
+   "wall_s": 7.64
+  }
+ ],
+ "tail_check_both_plans_s_median": 6.097
+}

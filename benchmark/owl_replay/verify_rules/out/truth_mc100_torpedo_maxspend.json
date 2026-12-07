@@ -1,0 +1,85 @@
+{
+ "case": "torpedo_maxspend",
+ "bank": "mc100",
+ "target": 64979.94,
+ "optimized": {
+  "figures": {
+   "probability_of_success": 0.4,
+   "shortfall_severity": 0.08668998463218039,
+   "sustainable_spending": 55916.593,
+   "median_net_to_heirs": 0.0,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.24,
+   "inflation_risk": 0.24
+  },
+  "wall_s": 21.56,
+  "batches": [
+   [
+    "maxSpending",
+    100,
+    10.04
+   ],
+   [
+    "maxBequest",
+    40,
+    3.57
+   ],
+   [
+    "maxSpending",
+    25,
+    2.39
+   ],
+   [
+    "maxSpending",
+    25,
+    2.84
+   ],
+   [
+    "maxSpending",
+    25,
+    2.71
+   ]
+  ],
+  "bequest_none_on_funded": 0
+ },
+ "base": {
+  "figures": {
+   "probability_of_success": 0.38,
+   "shortfall_severity": 0.08942936850972785,
+   "sustainable_spending": 55586.537000000004,
+   "median_net_to_heirs": 0.0,
+   "healthcare_risk": 0.0,
+   "early_retirement_risk": 0.24,
+   "inflation_risk": 0.24
+  },
+  "wall_s": 21.47,
+  "batches": [
+   [
+    "maxSpending",
+    100,
+    10.29
+   ],
+   [
+    "maxBequest",
+    38,
+    2.95
+   ],
+   [
+    "maxSpending",
+    25,
+    2.73
+   ],
+   [
+    "maxSpending",
+    25,
+    2.81
+   ],
+   [
+    "maxSpending",
+    25,
+    2.69
+   ]
+  ],
+  "bequest_none_on_funded": 0
+ }
+}

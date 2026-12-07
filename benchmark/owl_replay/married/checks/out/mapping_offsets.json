@@ -1,0 +1,793 @@
+{
+ "check": "mapping_offsets",
+ "date_pin": "2026-12-06",
+ "units": "today's dollars (nominal / gamma_n)",
+ "summary": {
+  "records_without_gap_years": [
+   "IV-1_r0",
+   "IV-1_r7"
+  ],
+  "records_with_s_at_or_above_s_star": [
+   "IV-1_r1",
+   "IV-1_r5",
+   "IV-1_r6"
+  ],
+  "pre65_years_range": [
+   3,
+   8
+  ],
+  "pre65_offset_total_today_range": [
+   7304.4,
+   19478.4
+  ],
+  "ss_gap_single_minus_married_today_range": [
+   0.0,
+   120782.2
+  ],
+  "survivor_S2_owl_minus_record_pct": {
+   "IV-1_r0": -29.08,
+   "IV-1_r1": 0.01,
+   "IV-1_r2": -5.57,
+   "IV-1_r3": -22.95,
+   "IV-1_r4": -25.25,
+   "IV-1_r5": 0.01,
+   "IV-1_r6": -0.01,
+   "IV-1_r7": -1.08
+  },
+  "survivor_S1_owl_minus_record_pct": {
+   "IV-1_r0": -29.08,
+   "IV-1_r1": 0.01,
+   "IV-1_r2": -5.57,
+   "IV-1_r3": -22.95,
+   "IV-1_r4": -25.25,
+   "IV-1_r5": 0.01,
+   "IV-1_r6": -0.01,
+   "IV-1_r7": -1.08
+  },
+  "survivor_years": {
+   "IV-1_r0": {
+    "S2": 10,
+    "S1": 10
+   },
+   "IV-1_r1": {
+    "S2": 10,
+    "S1": 7
+   },
+   "IV-1_r2": {
+    "S2": 10,
+    "S1": 9
+   },
+   "IV-1_r3": {
+    "S2": 10,
+    "S1": 9
+   },
+   "IV-1_r4": {
+    "S2": 10,
+    "S1": 6
+   },
+   "IV-1_r5": {
+    "S2": 10,
+    "S1": 7
+   },
+   "IV-1_r6": {
+    "S2": 10,
+    "S1": 8
+   },
+   "IV-1_r7": {
+    "S2": 10,
+    "S1": 10
+   }
+  },
+  "reading": "T6 and the survivor arms carry these mapping offsets. Replay-against-truth classes on the same plan are unaffected. Survivor-level results (S2, S2-60, S1) are cleanest on the records with s >= s*; T6 can also be read on the records without gap years, where only the pre-65 and IRMAA offsets remain."
+ },
+ "rows": [
+  {
+   "record": "IV-1_r0",
+   "s_record": 0.0146,
+   "s_owl": 0.3012,
+   "s_star": 0.3012,
+   "ss_record_today": 57922.76,
+   "birth_years": [
+    1964,
+    1964
+   ],
+   "B0_today": 2434.8,
+   "netSpending_married": 97195.26,
+   "netSpending_single": 99630.05,
+   "netSpending_single_minus_married": 2434.8,
+   "pre65": {
+    "years": [
+     0,
+     1,
+     2
+    ],
+    "n_years": 3,
+    "offset_by_year_today": {
+     "0": 2434.8,
+     "1": 2434.8,
+     "2": 2434.8
+    },
+    "offset_total_today": 7304.4,
+    "offset_year0_pct_of_married_need": 2.505
+   },
+   "planned_outflow_single_minus_married": {
+    "total_today": 18253.2,
+    "first_years_today": [
+     2434.8,
+     2434.8,
+     2434.8,
+     1148.4,
+     1148.4,
+     1148.4,
+     1148.4,
+     6355.2,
+     -0.0,
+     -0.0
+    ],
+    "beyond_pre65_offset_total_today": 10948.8,
+    "note": "Owl's spending plus Medicare premiums at each plan's own MAGI; beyond the pre-65 offset: IRMAA (single thresholds) and the medical price growth of p2's premium"
+   },
+   "ss": {
+    "gap_years": [],
+    "n_gap_years": 0,
+    "single_minus_married_in_gap_years_today": 0.0,
+    "single_minus_married_other_years_today": -374.68,
+    "single_minus_married_lifetime_today": -374.68,
+    "largest_gap_year_today": 0.0,
+    "married_minus_record_in_gap_years_today": 0.0,
+    "married_minus_record_lifetime_today": -4496.27,
+    "married_minus_record_lifetime_pct": -0.288
+   },
+   "single_position_minus_married_total_today": -18627.88,
+   "survivor": {
+    "S2": {
+     "survivor": "p2",
+     "n_d": 24,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 40479.36,
+     "record_max_share_ss_today": 57078.43,
+     "owl_minus_record_today": -16599.07,
+     "owl_minus_record_pct": -29.08,
+     "owl_minus_record_over_survivor_years_today": -165990.73
+    },
+    "S1": {
+     "survivor": "p1",
+     "n_d": 24,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 40479.36,
+     "record_max_share_ss_today": 57078.43,
+     "owl_minus_record_today": -16599.07,
+     "owl_minus_record_pct": -29.08,
+     "owl_minus_record_over_survivor_years_today": -165990.73
+    }
+   }
+  },
+  {
+   "record": "IV-1_r1",
+   "s_record": 0.4679,
+   "s_owl": 0.4679,
+   "s_star": 0.2874,
+   "ss_record_today": 88522.85,
+   "birth_years": [
+    1966,
+    1969
+   ],
+   "B0_today": 2434.8,
+   "netSpending_married": 90977.68,
+   "netSpending_single": 93412.48,
+   "netSpending_single_minus_married": 2434.8,
+   "pre65": {
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "n_years": 8,
+    "offset_by_year_today": {
+     "0": 2434.8,
+     "1": 2434.8,
+     "2": 2434.8,
+     "3": 2434.8,
+     "4": 2434.8,
+     "5": 2434.8,
+     "6": 2434.8,
+     "7": 2434.8
+    },
+    "offset_total_today": 19478.4,
+    "offset_year0_pct_of_married_need": 2.676
+   },
+   "planned_outflow_single_minus_married": {
+    "total_today": 28130.4,
+    "first_years_today": [
+     2434.8,
+     2434.8,
+     2434.8,
+     2434.8,
+     2434.8,
+     3583.2,
+     3583.2,
+     8790.0,
+     -0.0,
+     -0.0
+    ],
+    "beyond_pre65_offset_total_today": 8652.0,
+    "note": "Owl's spending plus Medicare premiums at each plan's own MAGI; beyond the pre-65 offset: IRMAA (single thresholds) and the medical price growth of p2's premium"
+   },
+   "ss": {
+    "gap_years": [
+     10,
+     11,
+     12
+    ],
+    "n_gap_years": 3,
+    "single_minus_married_in_gap_years_today": 120782.2,
+    "single_minus_married_other_years_today": 3109.92,
+    "single_minus_married_lifetime_today": 123892.12,
+    "largest_gap_year_today": 41411.04,
+    "married_minus_record_in_gap_years_today": -3911.01,
+    "married_minus_record_lifetime_today": -7060.8,
+    "married_minus_record_lifetime_pct": -0.324
+   },
+   "single_position_minus_married_total_today": 95761.72,
+   "survivor": {
+    "S2": {
+     "survivor": "p2",
+     "n_d": 26,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 47110.08,
+     "record_max_share_ss_today": 47105.14,
+     "owl_minus_record_today": 4.94,
+     "owl_minus_record_pct": 0.01,
+     "owl_minus_record_over_survivor_years_today": 49.44
+    },
+    "S1": {
+     "survivor": "p1",
+     "n_d": 29,
+     "survivor_years": 7,
+     "owl_survivor_ss_today": 47110.08,
+     "record_max_share_ss_today": 47105.14,
+     "owl_minus_record_today": 4.94,
+     "owl_minus_record_pct": 0.01,
+     "owl_minus_record_over_survivor_years_today": 34.61
+    }
+   }
+  },
+  {
+   "record": "IV-1_r2",
+   "s_record": 0.2454,
+   "s_owl": 0.2874,
+   "s_star": 0.2874,
+   "ss_record_today": 65424.47,
+   "birth_years": [
+    1965,
+    1966
+   ],
+   "B0_today": 2434.8,
+   "netSpending_married": 93910.79,
+   "netSpending_single": 96345.59,
+   "netSpending_single_minus_married": 2434.8,
+   "pre65": {
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "n_years": 5,
+    "offset_by_year_today": {
+     "0": 2434.8,
+     "1": 2434.8,
+     "2": 2434.8,
+     "3": 2434.8,
+     "4": 2434.8
+    },
+    "offset_total_today": 12174.0,
+    "offset_year0_pct_of_married_need": 2.593
+   },
+   "planned_outflow_single_minus_married": {
+    "total_today": 18504.0,
+    "first_years_today": [
+     2434.8,
+     2434.8,
+     2434.8,
+     2434.8,
+     3583.2,
+     1148.4,
+     1148.4,
+     2884.8,
+     -0.0,
+     -0.0
+    ],
+    "beyond_pre65_offset_total_today": 6330.0,
+    "note": "Owl's spending plus Medicare premiums at each plan's own MAGI; beyond the pre-65 offset: IRMAA (single thresholds) and the medical price growth of p2's premium"
+   },
+   "ss": {
+    "gap_years": [
+     9
+    ],
+    "n_gap_years": 1,
+    "single_minus_married_in_gap_years_today": 17240.96,
+    "single_minus_married_other_years_today": 1567.36,
+    "single_minus_married_lifetime_today": 18808.32,
+    "largest_gap_year_today": 17240.96,
+    "married_minus_record_in_gap_years_today": -6633.07,
+    "married_minus_record_lifetime_today": -8128.26,
+    "married_minus_record_lifetime_pct": -0.482
+   },
+   "single_position_minus_married_total_today": 304.32,
+   "survivor": {
+    "S2": {
+     "survivor": "p2",
+     "n_d": 25,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 46619.04,
+     "record_max_share_ss_today": 49367.19,
+     "owl_minus_record_today": -2748.15,
+     "owl_minus_record_pct": -5.57,
+     "owl_minus_record_over_survivor_years_today": -27481.5
+    },
+    "S1": {
+     "survivor": "p1",
+     "n_d": 26,
+     "survivor_years": 9,
+     "owl_survivor_ss_today": 46619.04,
+     "record_max_share_ss_today": 49367.19,
+     "owl_minus_record_today": -2748.15,
+     "owl_minus_record_pct": -5.57,
+     "owl_minus_record_over_survivor_years_today": -24733.35
+    }
+   }
+  },
+  {
+   "record": "IV-1_r3",
+   "s_record": 0.0751,
+   "s_owl": 0.2874,
+   "s_star": 0.2874,
+   "ss_record_today": 99075.19,
+   "birth_years": [
+    1964,
+    1965
+   ],
+   "B0_today": 2434.8,
+   "netSpending_married": 97589.13,
+   "netSpending_single": 100023.93,
+   "netSpending_single_minus_married": 2434.8,
+   "pre65": {
+    "years": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "n_years": 4,
+    "offset_by_year_today": {
+     "0": 2434.8,
+     "1": 2434.8,
+     "2": 2434.8,
+     "3": 2434.8
+    },
+    "offset_total_today": 9739.2,
+    "offset_year0_pct_of_married_need": 2.495
+   },
+   "planned_outflow_single_minus_married": {
+    "total_today": 75439.2,
+    "first_years_today": [
+     2434.8,
+     2434.8,
+     2434.8,
+     3583.2,
+     1148.4,
+     1148.4,
+     6355.2,
+     6355.2,
+     -0.0,
+     1148.4
+    ],
+    "beyond_pre65_offset_total_today": 65700.0,
+    "note": "Owl's spending plus Medicare premiums at each plan's own MAGI; beyond the pre-65 offset: IRMAA (single thresholds) and the medical price growth of p2's premium"
+   },
+   "ss": {
+    "gap_years": [
+     8
+    ],
+    "n_gap_years": 1,
+    "single_minus_married_in_gap_years_today": 26093.32,
+    "single_minus_married_other_years_today": 2001.36,
+    "single_minus_married_lifetime_today": 28094.68,
+    "largest_gap_year_today": 26093.32,
+    "married_minus_record_in_gap_years_today": -26916.79,
+    "married_minus_record_lifetime_today": -29021.91,
+    "married_minus_record_lifetime_pct": -1.13
+   },
+   "single_position_minus_married_total_today": -47344.52,
+   "survivor": {
+    "S2": {
+     "survivor": "p2",
+     "n_d": 24,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 70605.6,
+     "record_max_share_ss_today": 91638.59,
+     "owl_minus_record_today": -21032.99,
+     "owl_minus_record_pct": -22.95,
+     "owl_minus_record_over_survivor_years_today": -210329.86
+    },
+    "S1": {
+     "survivor": "p1",
+     "n_d": 25,
+     "survivor_years": 9,
+     "owl_survivor_ss_today": 70605.6,
+     "record_max_share_ss_today": 91638.59,
+     "owl_minus_record_today": -21032.99,
+     "owl_minus_record_pct": -22.95,
+     "owl_minus_record_over_survivor_years_today": -189296.87
+    }
+   }
+  },
+  {
+   "record": "IV-1_r4",
+   "s_record": 0.0466,
+   "s_owl": 0.2874,
+   "s_star": 0.2874,
+   "ss_record_today": 87958.84,
+   "birth_years": [
+    1964,
+    1968
+   ],
+   "B0_today": 2434.8,
+   "netSpending_married": 126218.5,
+   "netSpending_single": 128653.3,
+   "netSpending_single_minus_married": 2434.8,
+   "pre65": {
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "n_years": 7,
+    "offset_by_year_today": {
+     "0": 2434.8,
+     "1": 2434.8,
+     "2": 2434.8,
+     "3": 2434.8,
+     "4": 2434.8,
+     "5": 2434.8,
+     "6": 2434.8
+    },
+    "offset_total_today": 17043.6,
+    "offset_year0_pct_of_married_need": 1.929
+   },
+   "planned_outflow_single_minus_married": {
+    "total_today": 48050.4,
+    "first_years_today": [
+     2434.8,
+     2434.8,
+     2434.8,
+     3583.2,
+     3583.2,
+     3583.2,
+     3583.2,
+     1148.4,
+     0.0,
+     0.0
+    ],
+    "beyond_pre65_offset_total_today": 31006.8,
+    "note": "Owl's spending plus Medicare premiums at each plan's own MAGI; beyond the pre-65 offset: IRMAA (single thresholds) and the medical price growth of p2's premium"
+   },
+   "ss": {
+    "gap_years": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "n_gap_years": 4,
+    "single_minus_married_in_gap_years_today": 98959.44,
+    "single_minus_married_other_years_today": 1779.4,
+    "single_minus_married_lifetime_today": 100738.84,
+    "largest_gap_year_today": 25266.24,
+    "married_minus_record_in_gap_years_today": -89907.08,
+    "married_minus_record_lifetime_today": -91756.07,
+    "married_minus_record_lifetime_pct": -4.041
+   },
+   "single_position_minus_married_total_today": 52688.44,
+   "survivor": {
+    "S2": {
+     "survivor": "p2",
+     "n_d": 24,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 62689.44,
+     "record_max_share_ss_today": 83860.18,
+     "owl_minus_record_today": -21170.74,
+     "owl_minus_record_pct": -25.25,
+     "owl_minus_record_over_survivor_years_today": -211707.4
+    },
+    "S1": {
+     "survivor": "p1",
+     "n_d": 28,
+     "survivor_years": 6,
+     "owl_survivor_ss_today": 62689.44,
+     "record_max_share_ss_today": 83860.18,
+     "owl_minus_record_today": -21170.74,
+     "owl_minus_record_pct": -25.25,
+     "owl_minus_record_over_survivor_years_today": -127024.44
+    }
+   }
+  },
+  {
+   "record": "IV-1_r5",
+   "s_record": 0.4428,
+   "s_owl": 0.4428,
+   "s_star": 0.2874,
+   "ss_record_today": 89848.9,
+   "birth_years": [
+    1965,
+    1968
+   ],
+   "B0_today": 2434.8,
+   "netSpending_married": 125454.14,
+   "netSpending_single": 127888.94,
+   "netSpending_single_minus_married": 2434.8,
+   "pre65": {
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "n_years": 7,
+    "offset_by_year_today": {
+     "0": 2434.8,
+     "1": 2434.8,
+     "2": 2434.8,
+     "3": 2434.8,
+     "4": 2434.8,
+     "5": 2434.8,
+     "6": 2434.8
+    },
+    "offset_total_today": 17043.6,
+    "offset_year0_pct_of_married_need": 1.941
+   },
+   "planned_outflow_single_minus_married": {
+    "total_today": 48663.6,
+    "first_years_today": [
+     2434.8,
+     2434.8,
+     2434.8,
+     2434.8,
+     3583.2,
+     3583.2,
+     3583.2,
+     6355.2,
+     -0.0,
+     -0.0
+    ],
+    "beyond_pre65_offset_total_today": 31620.0,
+    "note": "Owl's spending plus Medicare premiums at each plan's own MAGI; beyond the pre-65 offset: IRMAA (single thresholds) and the medical price growth of p2's premium"
+   },
+   "ss": {
+    "gap_years": [
+     9,
+     10,
+     11
+    ],
+    "n_gap_years": 3,
+    "single_minus_married_in_gap_years_today": 116008.2,
+    "single_minus_married_other_years_today": 2973.52,
+    "single_minus_married_lifetime_today": 118981.72,
+    "largest_gap_year_today": 39774.24,
+    "married_minus_record_in_gap_years_today": -4161.52,
+    "married_minus_record_lifetime_today": -7214.72,
+    "married_minus_record_lifetime_pct": -0.325
+   },
+   "single_position_minus_married_total_today": 70318.12,
+   "survivor": {
+    "S2": {
+     "survivor": "p2",
+     "n_d": 25,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 50071.2,
+     "record_max_share_ss_today": 50067.51,
+     "owl_minus_record_today": 3.69,
+     "owl_minus_record_pct": 0.01,
+     "owl_minus_record_over_survivor_years_today": 36.92
+    },
+    "S1": {
+     "survivor": "p1",
+     "n_d": 28,
+     "survivor_years": 7,
+     "owl_survivor_ss_today": 50071.2,
+     "record_max_share_ss_today": 50067.51,
+     "owl_minus_record_today": 3.69,
+     "owl_minus_record_pct": 0.01,
+     "owl_minus_record_over_survivor_years_today": 25.84
+    }
+   }
+  },
+  {
+   "record": "IV-1_r6",
+   "s_record": 0.497,
+   "s_owl": 0.497,
+   "s_star": 0.2874,
+   "ss_record_today": 83749.71,
+   "birth_years": [
+    1966,
+    1968
+   ],
+   "B0_today": 2434.8,
+   "netSpending_married": 97539.69,
+   "netSpending_single": 99974.49,
+   "netSpending_single_minus_married": 2434.8,
+   "pre65": {
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "n_years": 7,
+    "offset_by_year_today": {
+     "0": 2434.8,
+     "1": 2434.8,
+     "2": 2434.8,
+     "3": 2434.8,
+     "4": 2434.8,
+     "5": 2434.8,
+     "6": 2434.8
+    },
+    "offset_total_today": 17043.6,
+    "offset_year0_pct_of_married_need": 2.496
+   },
+   "planned_outflow_single_minus_married": {
+    "total_today": 23960.4,
+    "first_years_today": [
+     2434.8,
+     2434.8,
+     2434.8,
+     2434.8,
+     2434.8,
+     3583.2,
+     3583.2,
+     4620.0,
+     0.0,
+     0.0
+    ],
+    "beyond_pre65_offset_total_today": 6916.8,
+    "note": "Owl's spending plus Medicare premiums at each plan's own MAGI; beyond the pre-65 offset: IRMAA (single thresholds) and the medical price growth of p2's premium"
+   },
+   "ss": {
+    "gap_years": [
+     10,
+     11
+    ],
+    "n_gap_years": 2,
+    "single_minus_married_in_gap_years_today": 79770.44,
+    "single_minus_married_other_years_today": 3112.4,
+    "single_minus_married_lifetime_today": 82882.84,
+    "largest_gap_year_today": 41619.36,
+    "married_minus_record_in_gap_years_today": -3518.52,
+    "married_minus_record_lifetime_today": -6752.71,
+    "married_minus_record_lifetime_pct": -0.322
+   },
+   "single_position_minus_married_total_today": 58922.44,
+   "survivor": {
+    "S2": {
+     "survivor": "p2",
+     "n_d": 26,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 42125.28,
+     "record_max_share_ss_today": 42129.32,
+     "owl_minus_record_today": -4.04,
+     "owl_minus_record_pct": -0.01,
+     "owl_minus_record_over_survivor_years_today": -40.39
+    },
+    "S1": {
+     "survivor": "p1",
+     "n_d": 28,
+     "survivor_years": 8,
+     "owl_survivor_ss_today": 42125.28,
+     "record_max_share_ss_today": 42129.32,
+     "owl_minus_record_today": -4.04,
+     "owl_minus_record_pct": -0.01,
+     "owl_minus_record_over_survivor_years_today": -32.31
+    }
+   }
+  },
+  {
+   "record": "IV-1_r7",
+   "s_record": 0.2797,
+   "s_owl": 0.2874,
+   "s_star": 0.2874,
+   "ss_record_today": 99355.1,
+   "birth_years": [
+    1964,
+    1964
+   ],
+   "B0_today": 2434.8,
+   "netSpending_married": 115718.5,
+   "netSpending_single": 118153.3,
+   "netSpending_single_minus_married": 2434.8,
+   "pre65": {
+    "years": [
+     0,
+     1,
+     2
+    ],
+    "n_years": 3,
+    "offset_by_year_today": {
+     "0": 2434.8,
+     "1": 2434.8,
+     "2": 2434.8
+    },
+    "offset_total_today": 7304.4,
+    "offset_year0_pct_of_married_need": 2.104
+   },
+   "planned_outflow_single_minus_married": {
+    "total_today": 18253.2,
+    "first_years_today": [
+     2434.8,
+     2434.8,
+     2434.8,
+     1148.4,
+     1148.4,
+     1148.4,
+     1148.4,
+     6355.2,
+     -0.0,
+     -0.0
+    ],
+    "beyond_pre65_offset_total_today": 10948.8,
+    "note": "Owl's spending plus Medicare premiums at each plan's own MAGI; beyond the pre-65 offset: IRMAA (single thresholds) and the medical price growth of p2's premium"
+   },
+   "ss": {
+    "gap_years": [],
+    "n_gap_years": 0,
+    "single_minus_married_in_gap_years_today": 0.0,
+    "single_minus_married_other_years_today": -0.0,
+    "single_minus_married_lifetime_today": -0.0,
+    "largest_gap_year_today": 0.0,
+    "married_minus_record_in_gap_years_today": 0.0,
+    "married_minus_record_lifetime_today": -8314.29,
+    "married_minus_record_lifetime_pct": -0.322
+   },
+   "single_position_minus_married_total_today": -18253.2,
+   "survivor": {
+    "S2": {
+     "survivor": "p2",
+     "n_d": 24,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 70799.04,
+     "record_max_share_ss_today": 71570.34,
+     "owl_minus_record_today": -771.3,
+     "owl_minus_record_pct": -1.08,
+     "owl_minus_record_over_survivor_years_today": -7713.02
+    },
+    "S1": {
+     "survivor": "p1",
+     "n_d": 24,
+     "survivor_years": 10,
+     "owl_survivor_ss_today": 70799.04,
+     "record_max_share_ss_today": 71570.34,
+     "owl_minus_record_today": -771.3,
+     "owl_minus_record_pct": -1.08,
+     "owl_minus_record_over_survivor_years_today": -7713.02
+    }
+   }
+  }
+ ]
+}

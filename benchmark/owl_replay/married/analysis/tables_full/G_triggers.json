@@ -1,0 +1,429 @@
+{
+ "T1_married": {
+  "a_headroom_cut_path_years": 356625.0,
+  "a_paths_x_head_years": 1694000.0,
+  "a_pct": 21.05224321133412,
+  "a_pct_by_plan": {
+   "base": 14.6468,
+   "optimized": 26.141313559322032
+  },
+  "a_fires": true,
+  "paths_with_cut": 62714,
+  "paths": 140000,
+  "b_rule_fail_pct_cut_0.1%": 0.14031954587492426,
+  "b_rule_fail_pct_other_0.1%": 0.6974096214062055,
+  "b_diff_pp_0.1%": [
+   -0.5570900755312812,
+   -0.7016535816067975,
+   -0.4193898170006889
+  ],
+  "b_ci_excludes_0_above_0.1%": false,
+  "b_rule_fail_pct_cut_b_m": 0.011161782058232612,
+  "b_rule_fail_pct_other_b_m": 0.10351163211965944,
+  "b_diff_pp_b_m": [
+   -0.09234985006142683,
+   -0.13542806496359278,
+   -0.05388427273990524
+  ],
+  "b_ci_excludes_0_above_b_m": false,
+  "b_heirs_gap_cut_pct": -2.998578334053481,
+  "b_heirs_gap_other_pct": -2.400755152962042,
+  "b_heirs_gap_cut_minus_other_pp": -0.5978231810914392,
+  "b_fires": false,
+  "T1_fires": false
+ },
+ "T1_single_versions": {
+  "a_headroom_cut_path_years": 123853.0,
+  "a_paths_x_head_years": 947000.0,
+  "a_pct": 13.07845828933474,
+  "a_pct_by_plan": {
+   "base": 3.5711798839458413,
+   "optimized": 24.509302325581395
+  },
+  "a_fires": true,
+  "paths_with_cut": 23282,
+  "paths": 64000,
+  "b_rule_fail_pct_cut_0.1%": 0.5068293101967185,
+  "b_rule_fail_pct_other_0.1%": 1.0363966796011592,
+  "b_diff_pp_0.1%": [
+   -0.5295673694044407,
+   -0.7219988392168839,
+   -0.3484030773057506
+  ],
+  "b_ci_excludes_0_above_0.1%": false,
+  "b_rule_fail_pct_cut_b_m": 0.15462589124645648,
+  "b_rule_fail_pct_other_b_m": 0.30453362149417945,
+  "b_diff_pp_b_m": [
+   -0.149907730247723,
+   -0.2681580783107504,
+   -0.04590986055066748
+  ],
+  "b_ci_excludes_0_above_b_m": false,
+  "b_heirs_gap_cut_pct": -3.9922358255358006,
+  "b_heirs_gap_other_pct": -1.2903673316406405,
+  "b_heirs_gap_cut_minus_other_pp": -2.70186849389516,
+  "b_fires": true,
+  "T1_fires": true
+ },
+ "T1_single52": {
+  "a_headroom_cut_path_years": 188870.0,
+  "a_paths_x_head_years": 999000.0,
+  "a_pct": 18.905905905905907,
+  "a_pct_by_plan": {
+   "base": 14.562677484787018,
+   "optimized": 23.137549407114623
+  },
+  "a_fires": true,
+  "paths_with_cut": 45866,
+  "paths": 104000,
+  "b_rule_fail_pct_cut_0.1%": 0.893908341691013,
+  "b_rule_fail_pct_other_0.1%": 1.561908693707641,
+  "b_diff_pp_0.1%": [
+   -0.668000352016628,
+   -1.0449455408488697,
+   -0.3065950026435816
+  ],
+  "b_ci_excludes_0_above_0.1%": false,
+  "b_rule_fail_pct_cut_b_m": 0.32049884445994853,
+  "b_rule_fail_pct_other_b_m": 0.5229297829153335,
+  "b_diff_pp_b_m": [
+   -0.20243093845538498,
+   -0.39276364167234923,
+   -0.01564724266960216
+  ],
+  "b_ci_excludes_0_above_b_m": false,
+  "b_heirs_gap_cut_pct": -3.536298741311772,
+  "b_heirs_gap_other_pct": -3.2317074346418395,
+  "b_heirs_gap_cut_minus_other_pp": -0.3045913066699324,
+  "b_fires": false,
+  "T1_fires": false
+ },
+ "T2_married": {
+  "optimized": {
+   "paths": 70000,
+   "paths_with_tier_above_pct": 11.657142857142858,
+   "usd_years_of_need_per_path": 0.05152206614124507,
+   "path_years": 60343,
+   "usd_total": 382912006.45000005,
+   "fires": true
+  },
+  "both": {
+   "paths": 140000,
+   "paths_with_tier_above_pct": 16.099285714285713,
+   "usd_years_of_need_per_path": 0.07334971591040962,
+   "path_years": 169335,
+   "usd_total": 1075854089.53,
+   "fires": true
+  },
+  "T2_fires": true
+ },
+ "T2_single_versions": {
+  "optimized": {
+   "paths": 32000,
+   "paths_with_tier_above_pct": 89.134375,
+   "usd_years_of_need_per_path": 0.15766796227976573,
+   "path_years": 198065,
+   "usd_total": 560120486.1899999,
+   "fires": true
+  },
+  "both": {
+   "paths": 64000,
+   "paths_with_tier_above_pct": 81.47031249999999,
+   "usd_years_of_need_per_path": 0.15357249348752844,
+   "path_years": 396214,
+   "usd_total": 1087445188.0,
+   "fires": true
+  },
+  "T2_fires": true
+ },
+ "T2_single52": {
+  "optimized": {
+   "paths": 52000,
+   "paths_with_tier_above_pct": 13.892307692307693,
+   "usd_years_of_need_per_path": 0.03759000435160936,
+   "path_years": 42372,
+   "usd_total": 125394228.52,
+   "fires": true
+  },
+  "both": {
+   "paths": 104000,
+   "paths_with_tier_above_pct": 15.4,
+   "usd_years_of_need_per_path": 0.04817096503774406,
+   "path_years": 102515,
+   "usd_total": 308915687.59,
+   "fires": true
+  },
+  "T2_fires": true
+ },
+ "T3": "Tier 2 (VM2 household xmax): tables_full/T2/T2_summary.json",
+ "T4": "Tier 2 (VM3 older spouse first): tables_full/T2/T2_summary.json",
+ "T5": {
+  "window": [
+   -1,
+   3
+  ],
+  "clause_b_threshold": 2.0,
+  "clause_b_threshold_note": "the factor 2 is an analysis choice (the design names a jump, not its size)",
+  "full": {
+   "rule_failures_0.1%": 51,
+   "in_window_0.1%": 0,
+   "ratio_in_out_0.1%": 0.0,
+   "rule_failures_b_m": 2,
+   "in_window_b_m": 0,
+   "ratio_in_out_b_m": 0.0,
+   "rmd_over_cap_before_pct": 18.396875,
+   "rmd_over_cap_after_pct": 27.48203125,
+   "rmd_over_cap_ratio": 1.4938423645320196,
+   "M1_ratio_same_years": 1.020752269779507,
+   "S2_minus_M1_after_pp": 4.117968749999999,
+   "clause_a_0.1%": false,
+   "clause_a_b_m": false,
+   "clause_b": false,
+   "fires": false
+  },
+  "all_base": {
+   "rule_failures_0.1%": 40,
+   "in_window_0.1%": 0,
+   "ratio_in_out_0.1%": 0.0,
+   "rule_failures_b_m": 0,
+   "in_window_b_m": 0,
+   "ratio_in_out_b_m": Infinity,
+   "rmd_over_cap_before_pct": 20.489583333333332,
+   "rmd_over_cap_after_pct": 29.360416666666666,
+   "rmd_over_cap_ratio": 1.4329435688866294,
+   "M1_ratio_same_years": 1.0167501436899582,
+   "S2_minus_M1_after_pp": 3.5625,
+   "clause_a_0.1%": false,
+   "clause_a_b_m": false,
+   "clause_b": false,
+   "fires": false
+  },
+  "T5_fires": false,
+  "rule": "clause a: per-year rate of S2 V0 rule failures with first failing year in [n_d-1, n_d+3] more than twice the rate in the other years; clause b: rmd_over_cap path share in [n_d, n_d+3] more than twice the share in [n_d-4, n_d-1] (the factor 2 is an analysis choice)"
+ },
+ "T6": {
+  "band_b_m": 0.004401617089869743,
+  "records": 32,
+  "rule_fail_diff_per100_0.1%": [
+   -0.428125,
+   -0.5671875,
+   -0.3
+  ],
+  "rule_fail_diff_per100_b_m": [
+   -0.1859375,
+   -0.2641015625,
+   -0.1171875
+  ],
+  "married_rule_fail_0.1%": 266,
+  "single_rule_fail_0.1%": 540,
+  "married_rule_fail_b_m": 41,
+  "single_rule_fail_b_m": 160,
+  "heirs_gap_diff_pp_both_plans": [
+   0.3767432614190045,
+   -0.01853636199322689,
+   0.8662267645579093
+  ],
+  "by_plan": {
+   "optimized": {
+    "diff_per100_0.1%": [
+     -0.525,
+     -0.7437499999999999,
+     -0.3375
+    ],
+    "diff_per100_b_m": [
+     -0.24375,
+     -0.375,
+     -0.12812500000000002
+    ]
+   },
+   "base": {
+    "diff_per100_0.1%": [
+     -0.33125,
+     -0.5875,
+     -0.096875
+    ],
+    "diff_per100_b_m": [
+     -0.128125,
+     -0.2625,
+     -0.0375
+    ]
+   }
+  },
+  "by_spec": {
+   "IV-1": {
+    "records": 8,
+    "diff_per100_0.1%": [
+     -0.5875,
+     -0.8375,
+     -0.33125
+    ],
+    "diff_per100_b_m": [
+     -0.2,
+     -0.34375,
+     -0.075
+    ],
+    "heirs_gap_diff_pp": [
+     0.0051832430617126946,
+     -0.3929123615481611,
+     0.6136289385893204
+    ],
+    "fires": false
+   },
+   "BU-4": {
+    "records": 4,
+    "diff_per100_0.1%": [
+     -0.4,
+     -0.6375,
+     -0.21250000000000002
+    ],
+    "diff_per100_b_m": [
+     -0.1,
+     -0.17500000000000002,
+     -0.025
+    ],
+    "heirs_gap_diff_pp": [
+     2.921464680868458,
+     1.8946883207505696,
+     4.279240349300306
+    ],
+    "fires": false
+   },
+   "IV-2": {
+    "records": 4,
+    "diff_per100_0.1%": [
+     -0.225,
+     -0.3,
+     -0.15
+    ],
+    "diff_per100_b_m": [
+     -0.1875,
+     -0.22499999999999998,
+     -0.15
+    ],
+    "heirs_gap_diff_pp": [
+     0.13954948765022568,
+     -0.28926831438428335,
+     0.43415711405020985
+    ],
+    "fires": false
+   },
+   "IV-3": {
+    "records": 4,
+    "diff_per100_0.1%": [
+     -0.325,
+     -0.9249999999999999,
+     0.075
+    ],
+    "diff_per100_b_m": [
+     -0.175,
+     -0.4875,
+     0.025
+    ],
+    "heirs_gap_diff_pp": [
+     -0.1515866106055863,
+     -0.9082884674573299,
+     0.2524451862849275
+    ],
+    "fires": false
+   },
+   "IV-5": {
+    "records": 4,
+    "diff_per100_0.1%": [
+     -0.8125,
+     -1.2,
+     -0.42500000000000004
+    ],
+    "diff_per100_b_m": [
+     -0.425,
+     -0.7250000000000001,
+     -0.125
+    ],
+    "heirs_gap_diff_pp": [
+     1.0384568303940136,
+     -0.5832051172613766,
+     2.4242211887196885
+    ],
+    "fires": false
+   },
+   "IV-7": {
+    "records": 4,
+    "diff_per100_0.1%": [
+     -0.3,
+     -0.5499999999999999,
+     -0.0125
+    ],
+    "diff_per100_b_m": [
+     -0.0625,
+     -0.125,
+     -0.0125
+    ],
+    "heirs_gap_diff_pp": [
+     1.5809952937340501,
+     0.39736831708223574,
+     1.7971876511273521
+    ],
+    "fires": false
+   },
+   "BR-7": {
+    "records": 4,
+    "diff_per100_0.1%": [
+     -0.1875,
+     -0.41250000000000003,
+     0.0
+    ],
+    "diff_per100_b_m": [
+     -0.1375,
+     -0.2875,
+     0.0
+    ],
+    "heirs_gap_diff_pp": [
+     -0.8413369780620403,
+     -2.0843933185637544,
+     0.19485737824397287
+    ],
+    "fires": false
+   }
+  },
+  "without_flagged_diff_per100_0.1%": [
+   -0.435,
+   -0.5819672131147541,
+   -0.29491525423728815
+  ],
+  "fires_rule_failure_ci_above_0": false,
+  "fires_heirs_gap_worse_than_2pp": false,
+  "T6_fires": false,
+  "T6_fires_in_any_spec": false,
+  "rule": "T6 fires if the record-cluster CI of (married - single) rule failures per 100 paths lies above 0, or the married heirs gap to Owl is more than 2 points worse than the single one"
+ },
+ "VM4_guard_check_pilot": {
+  "threshold": "rules.irmaa_guard_threshold: irmaaBrackets[1 + plan tier] x g_n (1 + i_n)(1 + i_n+1), i the plan's expected inflation (design option (b)); the margin is IRMAA_MARGIN = $1",
+  "married_m1": {
+   "cases": 8,
+   "cases_with_a_cut": 6,
+   "cut_path_years": 15,
+   "missed_path_years": 11,
+   "miss_rate": 0.7333,
+   "missed_usd_real": 24116.4,
+   "short_path_years": 449,
+   "undone_path_years": 8,
+   "above_plan_path_years_V0": 583,
+   "above_plan_path_years_VM4": 581,
+   "above_plan_usd_real_V0": 2950022.4,
+   "above_plan_usd_real_VM4": 2941951.2
+  },
+  "single_52": {
+   "cases": 52,
+   "cases_with_a_cut": 6,
+   "cut_path_years": 33,
+   "missed_path_years": 16,
+   "miss_rate": 0.4848,
+   "missed_usd_real": 20698.8,
+   "short_path_years": 1764,
+   "undone_path_years": 57,
+   "above_plan_path_years_V0": 2601,
+   "above_plan_path_years_VM4": 2593,
+   "above_plan_usd_real_V0": 5850795.6,
+   "above_plan_usd_real_VM4": 5845636.8
+  }
+ }
+}

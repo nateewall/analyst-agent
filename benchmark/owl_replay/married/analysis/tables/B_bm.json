@@ -1,0 +1,25 @@
+{
+ "b_m": 0.004401617089869743,
+ "b_m_pct": 0.44016170898697426,
+ "term1_f03_vs_today_max_gap": 0.004401617089869743,
+ "term1_where": {
+  "case": "IV-1_r3",
+  "plan": "optimized",
+  "path": 90,
+  "f03": 146734.29,
+  "today": 147163.84,
+  "need": 97589.134
+ },
+ "term1_cells": 16,
+ "term2_v0_rule_funds_owl_fails_paths": 8,
+ "term2_v0_max_owl_miss": 0.003294494757917099,
+ "all_variants_rule_funds_owl_fails_max_miss": 0.003294494757917099,
+ "single_reference_f03_vs_today_max_gap": 0.00638045510144583,
+ "single_reference_cells": 94,
+ "single_band_used_by_broad": 0.0064,
+ "near_need_2pct_paths_married": 72,
+ "near_need_2pct_max_gap_married": 0.0010624599724242943,
+ "near_need_2pct_paths_single": 620,
+ "near_need_2pct_max_gap_single": 0.001841346153846154,
+ "rule": "b_m = max(term1, term2) (design D.2); bands 0.1%, 0.2%, 0.31%, 0.64% are also shown"
+}

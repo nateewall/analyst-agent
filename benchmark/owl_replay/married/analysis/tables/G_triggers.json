@@ -1,0 +1,253 @@
+{
+ "T1_married": {
+  "a_headroom_cut_path_years": 41425.0,
+  "a_paths_x_head_years": 163000.0,
+  "a_pct": 25.414110429447852,
+  "a_pct_by_plan": {
+   "base": 7.4487804878048784,
+   "optimized": 31.451639344262293
+  },
+  "a_fires": true,
+  "paths_with_cut": 6821,
+  "paths": 16000,
+  "b_rule_fail_pct_cut_0.1%": 0.13194546254214926,
+  "b_rule_fail_pct_other_0.1%": 0.435777317790609,
+  "b_diff_pp_0.1%": [
+   -0.3038318552484597,
+   -0.6800837720644505,
+   -0.06353820410825695
+  ],
+  "b_ci_excludes_0_above_0.1%": false,
+  "b_rule_fail_pct_cut_b_m": 0.014660606949127694,
+  "b_rule_fail_pct_other_b_m": 0.0871554635581218,
+  "b_diff_pp_b_m": [
+   -0.07249485660899412,
+   -0.17859743175349801,
+   -0.010230041186376151
+  ],
+  "b_ci_excludes_0_above_b_m": false,
+  "b_heirs_gap_cut_pct": -1.8467373532098486,
+  "b_heirs_gap_other_pct": -1.2041087334034473,
+  "b_heirs_gap_cut_minus_other_pp": -0.6426286198064013,
+  "b_fires": false,
+  "T1_fires": false
+ },
+ "T1_single_versions": {
+  "a_headroom_cut_path_years": 27200.0,
+  "a_paths_x_head_years": 203000.0,
+  "a_pct": 13.399014778325123,
+  "a_pct_by_plan": {
+   "base": 1.0076271186440677,
+   "optimized": 30.601176470588236
+  },
+  "a_fires": true,
+  "paths_with_cut": 4631,
+  "paths": 16000,
+  "b_rule_fail_pct_cut_0.1%": 0.32390412437918376,
+  "b_rule_fail_pct_other_0.1%": 1.1258685900255079,
+  "b_diff_pp_0.1%": [
+   -0.8019644656463243,
+   -1.1302331361592473,
+   -0.48374485466662204
+  ],
+  "b_ci_excludes_0_above_0.1%": false,
+  "b_rule_fail_pct_cut_b_m": 0.08637443316778233,
+  "b_rule_fail_pct_other_b_m": 0.3254463893042484,
+  "b_diff_pp_b_m": [
+   -0.2390719561364661,
+   -0.4232830188443806,
+   -0.09546027386821891
+  ],
+  "b_ci_excludes_0_above_b_m": false,
+  "b_heirs_gap_cut_pct": -3.65604812074547,
+  "b_heirs_gap_other_pct": -0.8987888304134273,
+  "b_heirs_gap_cut_minus_other_pp": -2.7572592903320423,
+  "b_fires": true,
+  "T1_fires": true
+ },
+ "T1_single52": {
+  "a_headroom_cut_path_years": 188870.0,
+  "a_paths_x_head_years": 999000.0,
+  "a_pct": 18.905905905905907,
+  "a_pct_by_plan": {
+   "base": 14.562677484787018,
+   "optimized": 23.137549407114623
+  },
+  "a_fires": true,
+  "paths_with_cut": 45866,
+  "paths": 104000,
+  "b_rule_fail_pct_cut_0.1%": 0.893908341691013,
+  "b_rule_fail_pct_other_0.1%": 1.561908693707641,
+  "b_diff_pp_0.1%": [
+   -0.668000352016628,
+   -1.0449455408488697,
+   -0.3065950026435816
+  ],
+  "b_ci_excludes_0_above_0.1%": false,
+  "b_rule_fail_pct_cut_b_m": 0.32049884445994853,
+  "b_rule_fail_pct_other_b_m": 0.5229297829153335,
+  "b_diff_pp_b_m": [
+   -0.20243093845538498,
+   -0.39276364167234923,
+   -0.01564724266960216
+  ],
+  "b_ci_excludes_0_above_b_m": false,
+  "b_heirs_gap_cut_pct": -3.536298741311772,
+  "b_heirs_gap_other_pct": -3.2317074346418395,
+  "b_heirs_gap_cut_minus_other_pp": -0.3045913066699324,
+  "b_fires": false,
+  "T1_fires": false
+ },
+ "T2_married": {
+  "optimized": {
+   "paths": 8000,
+   "paths_with_tier_above_pct": 14.075,
+   "usd_years_of_need_per_path": 0.06712470115909311,
+   "path_years": 8904,
+   "usd_total": 56983208.34,
+   "fires": true
+  },
+  "both": {
+   "paths": 16000,
+   "paths_with_tier_above_pct": 19.48125,
+   "usd_years_of_need_per_path": 0.0985572136316014,
+   "path_years": 25608,
+   "usd_total": 165849057.56,
+   "fires": true
+  },
+  "T2_fires": true
+ },
+ "T2_single_versions": {
+  "optimized": {
+   "paths": 8000,
+   "paths_with_tier_above_pct": 90.5625,
+   "usd_years_of_need_per_path": 0.16815742999694805,
+   "path_years": 48228,
+   "usd_total": 146921341.09,
+   "fires": true
+  },
+  "both": {
+   "paths": 16000,
+   "paths_with_tier_above_pct": 78.89375,
+   "usd_years_of_need_per_path": 0.15638444033519955,
+   "path_years": 91715,
+   "usd_total": 271222993.53,
+   "fires": true
+  },
+  "T2_fires": true
+ },
+ "T2_single52": {
+  "optimized": {
+   "paths": 52000,
+   "paths_with_tier_above_pct": 13.892307692307693,
+   "usd_years_of_need_per_path": 0.03759000435160936,
+   "path_years": 42372,
+   "usd_total": 125394228.52,
+   "fires": true
+  },
+  "both": {
+   "paths": 104000,
+   "paths_with_tier_above_pct": 15.4,
+   "usd_years_of_need_per_path": 0.04817096503774406,
+   "path_years": 102515,
+   "usd_total": 308915687.59,
+   "fires": true
+  },
+  "T2_fires": true
+ },
+ "T3": "Tier 2 only (VM2 household xmax); not evaluable in the pilot (no Tier 2 runs)",
+ "T4": "Tier 2 only (VM3 older spouse first); not evaluable in the pilot. Its inputs are shown for reference: under M1 every rmd_over_cap path-year is p1's (tables/F_counters.csv)",
+ "T5": {
+  "rule_failures_S2_V0_0.1%": 34,
+  "in_window_0.1%": 0,
+  "ratio_per_year_in_vs_out_0.1%": 0.0,
+  "rule_failures_S2_V0_b_m": 2,
+  "in_window_b_m": 0,
+  "ratio_per_year_in_vs_out_b_m": 0.0,
+  "window": [
+   -1,
+   3
+  ],
+  "rmd_over_cap_share_before_pct": 22.203125,
+  "rmd_over_cap_share_after_pct": 28.8859375,
+  "rmd_over_cap_ratio": 1.300985221674877,
+  "rmd_over_cap_M1_ratio_same_years": 1.0163043478260871,
+  "rmd_over_cap_S2_minus_M1_after_pp": 3.4656249999999993,
+  "clause_a_fires_0.1%": false,
+  "clause_a_fires_b_m": false,
+  "clause_b_fires": false,
+  "T5_fires": false,
+  "rule": "clause a: per-year rate of S2 V0 rule failures with first failing year in [n_d-1, n_d+3] more than twice the rate in the other years; clause b: rmd_over_cap path share in [n_d, n_d+3] more than twice the share in [n_d-4, n_d-1]"
+ },
+ "T6": {
+  "band_b_m": 0.004401617089869743,
+  "rule_fail_diff_per100_0.1%": [
+   -0.5875,
+   -0.8375,
+   -0.33125
+  ],
+  "rule_fail_diff_per100_b_m": [
+   -0.2,
+   -0.34375,
+   -0.075
+  ],
+  "married_rule_fail_0.1%": 49,
+  "single_rule_fail_0.1%": 143,
+  "married_rule_fail_b_m": 9,
+  "single_rule_fail_b_m": 41,
+  "heirs_gap_diff_pp_both_plans": [
+   0.0051832430617126946,
+   -0.3846755405820554,
+   0.6310702699399384
+  ],
+  "heirs_gap_diff_pp_by_plan": {
+   "optimized": [
+    0.9733916972369245,
+    0.32209641525580146,
+    1.4579466278609639
+   ],
+   "base": [
+    0.22698733725933784,
+    -0.17501707310192544,
+    0.5907591330138189
+   ]
+  },
+  "median_heirs_gap_married_pct": -1.571291189095081,
+  "median_heirs_gap_single_pct": -1.5764744321567936,
+  "fires_rule_failure_ci_above_0": false,
+  "fires_heirs_gap_worse_than_2pp": false,
+  "T6_fires": false,
+  "rule": "T6 fires if the record-cluster CI of (married - single) rule failures per 100 paths lies above 0, or the married heirs gap to Owl is more than 2 points worse than the single one"
+ },
+ "VM4_guard_check": {
+  "threshold": "rules.irmaa_guard_threshold: irmaaBrackets[1 + plan tier] x g_n (1 + i_n)(1 + i_n+1), i the plan's expected inflation (design option (b)); the margin is IRMAA_MARGIN = $1",
+  "married_m1": {
+   "cases": 8,
+   "cases_with_a_cut": 6,
+   "cut_path_years": 15,
+   "missed_path_years": 11,
+   "miss_rate": 0.7333,
+   "missed_usd_real": 24116.4,
+   "short_path_years": 449,
+   "undone_path_years": 8,
+   "above_plan_path_years_V0": 583,
+   "above_plan_path_years_VM4": 581,
+   "above_plan_usd_real_V0": 2950022.4,
+   "above_plan_usd_real_VM4": 2941951.2
+  },
+  "single_52": {
+   "cases": 52,
+   "cases_with_a_cut": 6,
+   "cut_path_years": 33,
+   "missed_path_years": 16,
+   "miss_rate": 0.4848,
+   "missed_usd_real": 20698.8,
+   "short_path_years": 1764,
+   "undone_path_years": 57,
+   "above_plan_path_years_V0": 2601,
+   "above_plan_path_years_VM4": 2593,
+   "above_plan_usd_real_V0": 5850795.6,
+   "above_plan_usd_real_VM4": 5845636.8
+  }
+ }
+}

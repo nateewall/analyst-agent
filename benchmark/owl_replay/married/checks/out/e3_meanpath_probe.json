@@ -1,0 +1,3990 @@
+{
+ "check": "E3",
+ "probe": true,
+ "cases": [
+  "IV-5_r0",
+  "IV-5_r2",
+  "IV-5_r1",
+  "IV-5_r4",
+  "IV-5_r5",
+  "IV-5_r2@S2",
+  "BU-4_r0",
+  "BU-4_r1",
+  "SR-3_r1"
+ ],
+ "ok": true,
+ "gate": "owl_loop run meets every bar on every cell; every plain miss starts at or after a year where Owl's accepted iterate is off its own exact formula (Psi, LTCG room, NIIT); counters on/off identical",
+ "bars": {
+  "conv_year_usd": 20.0,
+  "conv_total_pct": 0.01,
+  "heirs_pct": 0.55,
+  "nd_balance_pct": 0.01
+ },
+ "by_arm": {
+  "M1": {
+   "cells": 16,
+   "pass": 16,
+   "plain_meets_bars": 15,
+   "owl_loop_meets_bars": 16,
+   "all_funded": true,
+   "plain": {
+    "conv_max_abs_year_err_worst": 95.224,
+    "conv_total_err_pct_worst_abs": 0.02778,
+    "heirs_err_pct_worst_abs": 0.1069,
+    "withdrawal_max_abs_year_err_worst": 3152.31
+   },
+   "owl_loop": {
+    "conv_max_abs_year_err_worst": 0.0633,
+    "conv_total_err_pct_worst_abs": 3e-05,
+    "heirs_err_pct_worst_abs": 0.0003,
+    "withdrawal_max_abs_year_err_worst": 0.48
+   }
+  },
+  "S2": {
+   "cells": 2,
+   "pass": 2,
+   "plain_meets_bars": 2,
+   "owl_loop_meets_bars": 2,
+   "all_funded": true,
+   "plain": {
+    "conv_max_abs_year_err_worst": 1.0,
+    "conv_total_err_pct_worst_abs": 0.00013,
+    "heirs_err_pct_worst_abs": 0.0088,
+    "withdrawal_max_abs_year_err_worst": 162.83,
+    "nd_balance_err_pct_worst_abs": 0.00553
+   },
+   "owl_loop": {
+    "conv_max_abs_year_err_worst": 1.0,
+    "conv_total_err_pct_worst_abs": 0.00043,
+    "heirs_err_pct_worst_abs": 0.0001,
+    "withdrawal_max_abs_year_err_worst": 5.18,
+    "nd_balance_err_pct_worst_abs": 8e-05
+   }
+  }
+ },
+ "psi_trace": {
+  "cells_with_loop_residual": 17,
+  "residual_years_by_kind": {
+   "psi": 228,
+   "ltcg": 1,
+   "niit": 12,
+   "medicare": 0
+  },
+  "largest_by_kind": {
+   "psi": {
+    "cell": "SR-3_r1 optimized",
+    "n": 24,
+    "kind": "psi",
+    "owl_minus_exact": 21307.21,
+    "ss": 93059.41,
+    "psi_owl": 0.75199,
+    "psi_worksheet": 0.52303,
+    "conversion_owl": 0.0
+   },
+   "ltcg": {
+    "cell": "IV-5_r0 base",
+    "n": 2,
+    "kind": "ltcg",
+    "owl_minus_exact": -644.31
+   },
+   "niit": {
+    "cell": "IV-5_r0 base",
+    "n": 26,
+    "kind": "niit",
+    "owl_minus_exact": 13.94
+   },
+   "medicare": null
+  },
+  "by_convergence": {
+   "oscillatory": {
+    "cells": 13,
+    "with_residual": 12
+   },
+   "oscillatory (cycle length 2)": {
+    "cells": 5,
+    "with_residual": 5
+   }
+  },
+  "s2_probe_gap": "the probe's $506.64 S2 taxable gap is the Psi mechanism: at Owl's own flows its taxable SS (Psi_n SS_n) differs from the worksheet, the replay pays a different tax, and the difference lands in the taxable account; with Owl's loop values the S2 cells meet every bar"
+ },
+ "plain_misses": [
+  "IV-5_r2 optimized"
+ ],
+ "failing": [],
+ "cells": {
+  "IV-5_r0 optimized": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999991593734018,
+    "conv_total_rule": 974791.71,
+    "conv_total_owl": 974791.77,
+    "conv_total_err_pct": -1e-05,
+    "conv_max_abs_year_err": 0.0139,
+    "conv_max_err_year": 16,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.05,
+     "pretax": 102.62,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 81.16,
+    "heirs_rule": 1597296.08,
+    "heirs_owl_plan": 1597329.43,
+    "heirs_err_pct": -0.0021,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 1,
+      "usd_real": 163.28
+     },
+     "income_cap_w1_cut": {
+      "path_years": 1,
+      "usd_real": 163.28
+     },
+     "topup_any": {
+      "path_years": 16,
+      "usd_real": 287.36
+     },
+     "topup_pretax": {
+      "path_years": 16,
+      "usd_real": 287.33
+     },
+     "cap_cut_then_topup_pretax": {
+      "path_years": 1,
+      "usd_real": 163.28
+     },
+     "deposit": {
+      "path_years": 1,
+      "usd_real": 0.51
+     },
+     "topup_pretax_in_room": {
+      "path_years": 15,
+      "usd_real": 93.32
+     },
+     "topup_pretax_over_cap": {
+      "path_years": 1,
+      "usd_real": 194.01
+     },
+     "topup_raised_income_over_cap": {
+      "path_years": 1,
+      "usd_real": 194.01
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 1,
+      "usd_real": 163.28
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.999999954920927,
+    "conv_total_rule": 974791.71,
+    "conv_total_owl": 974791.77,
+    "conv_total_err_pct": -1e-05,
+    "conv_max_abs_year_err": 0.0097,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.21,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.16,
+    "heirs_rule": 1597329.45,
+    "heirs_owl_plan": 1597329.43,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": -261.1,
+     "ss": 92205.66,
+     "psi_owl": 0.84717,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 17,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r0 base": {
+   "arm": "M1",
+   "convergence": "oscillatory (cycle length 2)",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999679410309,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 37.68,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 640.69,
+    "heirs_rule": 1351749.24,
+    "heirs_owl_plan": 1352574.24,
+    "heirs_err_pct": -0.061,
+    "first_divergence_year": 3,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "topup_any": {
+      "path_years": 3,
+      "usd_real": 157.27
+     },
+     "topup_taxable": {
+      "path_years": 3,
+      "usd_real": 157.27
+     },
+     "deposit": {
+      "path_years": 29,
+      "usd_real": 117728.58
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999679410309,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 1352574.24,
+    "heirs_owl_plan": 1352574.24,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 2,
+     "kind": "ltcg",
+     "owl_minus_exact": -644.31
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 203.28,
+     "ss": 65922.09,
+     "psi_owl": 0.72089,
+     "psi_worksheet": 0.71781,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "niit",
+     "owl_minus_exact": 10.77
+    },
+    {
+     "n": 23,
+     "kind": "niit",
+     "owl_minus_exact": 11.56
+    },
+    {
+     "n": 24,
+     "kind": "niit",
+     "owl_minus_exact": 12.38
+    },
+    {
+     "n": 25,
+     "kind": "niit",
+     "owl_minus_exact": 13.23
+    },
+    {
+     "n": 26,
+     "kind": "niit",
+     "owl_minus_exact": 13.94
+    },
+    {
+     "n": 27,
+     "kind": "niit",
+     "owl_minus_exact": -8.09
+    },
+    {
+     "n": 28,
+     "kind": "niit",
+     "owl_minus_exact": -7.91
+    },
+    {
+     "n": 29,
+     "kind": "niit",
+     "owl_minus_exact": -7.72
+    },
+    {
+     "n": 30,
+     "kind": "niit",
+     "owl_minus_exact": -7.51
+    },
+    {
+     "n": 31,
+     "kind": "niit",
+     "owl_minus_exact": -7.28
+    },
+    {
+     "n": 32,
+     "kind": "niit",
+     "owl_minus_exact": -7.04
+    },
+    {
+     "n": 33,
+     "kind": "niit",
+     "owl_minus_exact": -6.79
+    }
+   ],
+   "first_loop_residual_year": 2,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r2 optimized": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999834215729,
+    "conv_total_rule": 989039.9,
+    "conv_total_owl": 989314.7,
+    "conv_total_err_pct": -0.02778,
+    "conv_max_abs_year_err": 95.224,
+    "conv_max_err_year": 9,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 43.56,
+     "pretax": 45.06,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 48.77,
+    "heirs_rule": 1848400.58,
+    "heirs_owl_plan": 1848383.07,
+    "heirs_err_pct": 0.0009,
+    "first_divergence_year": 9,
+    "gates": {
+     "funded": true,
+     "conv_year": false,
+     "conv_total": false,
+     "heirs": true
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 22,
+      "usd_real": 288.98
+     },
+     "income_cap_conv_cut": {
+      "path_years": 18,
+      "usd_real": 168.52
+     },
+     "income_cap_w1_cut": {
+      "path_years": 4,
+      "usd_real": 120.46
+     },
+     "plan_edge_taxable": {
+      "path_years": 23,
+      "usd_real": 2252.73
+     },
+     "topup_any": {
+      "path_years": 1,
+      "usd_real": 3.01
+     },
+     "topup_taxable": {
+      "path_years": 1,
+      "usd_real": 3.01
+     },
+     "deposit": {
+      "path_years": 24,
+      "usd_real": 242.65
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 22,
+      "usd_real": 288.98
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999978292333219,
+    "conv_total_rule": 989314.41,
+    "conv_total_owl": 989314.7,
+    "conv_total_err_pct": -3e-05,
+    "conv_max_abs_year_err": 0.0633,
+    "conv_max_err_year": 30,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.48,
+     "pretax": 0.33,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.25,
+    "heirs_rule": 1848383.54,
+    "heirs_owl_plan": 1848383.07,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": -95.22,
+     "ss": 64567.52,
+     "psi_owl": 0.84853,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 10236.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 149.41,
+     "ss": 72409.54,
+     "psi_owl": 0.65966,
+     "psi_worksheet": 0.6576,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 16.96,
+     "ss": 107574.44,
+     "psi_owl": 0.53095,
+     "psi_worksheet": 0.5308,
+     "conversion_owl": 4846.88
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 15.6,
+     "ss": 113683.37,
+     "psi_owl": 0.52692,
+     "psi_worksheet": 0.52678,
+     "conversion_owl": 6900.1
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 15.83,
+     "ss": 116866.5,
+     "psi_owl": 0.53099,
+     "psi_worksheet": 0.53085,
+     "conversion_owl": 6618.23
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 10.89,
+     "ss": 120138.77,
+     "psi_owl": 0.53492,
+     "psi_worksheet": 0.53483,
+     "conversion_owl": 6328.04
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 9.52,
+     "ss": 123502.65,
+     "psi_owl": 0.53876,
+     "psi_worksheet": 0.53868,
+     "conversion_owl": 6029.43
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 10.33,
+     "ss": 126960.73,
+     "psi_owl": 0.5425,
+     "psi_worksheet": 0.54242,
+     "conversion_owl": 5722.45
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 10.07,
+     "ss": 130515.63,
+     "psi_owl": 0.54613,
+     "psi_worksheet": 0.54605,
+     "conversion_owl": 5406.88
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 10.13,
+     "ss": 134170.06,
+     "psi_owl": 0.54967,
+     "psi_worksheet": 0.54959,
+     "conversion_owl": 5082.47
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 11.29,
+     "ss": 137926.83,
+     "psi_owl": 0.55311,
+     "psi_worksheet": 0.55303,
+     "conversion_owl": 4748.38
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 12.11,
+     "ss": 141788.78,
+     "psi_owl": 0.55645,
+     "psi_worksheet": 0.55636,
+     "conversion_owl": 4404.59
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 11.95,
+     "ss": 145758.86,
+     "psi_owl": 0.55969,
+     "psi_worksheet": 0.55961,
+     "conversion_owl": 4051.17
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 11.88,
+     "ss": 149840.11,
+     "psi_owl": 0.56285,
+     "psi_worksheet": 0.56277,
+     "conversion_owl": 3687.86
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 12.03,
+     "ss": 154035.63,
+     "psi_owl": 0.56592,
+     "psi_worksheet": 0.56584,
+     "conversion_owl": 3314.37
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 11.08,
+     "ss": 158348.63,
+     "psi_owl": 0.56892,
+     "psi_worksheet": 0.56885,
+     "conversion_owl": 2933.04
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 3.5,
+     "ss": 162782.39,
+     "psi_owl": 0.57188,
+     "psi_worksheet": 0.57185,
+     "conversion_owl": 2552.11
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 12.4,
+     "ss": 167340.3,
+     "psi_owl": 0.57473,
+     "psi_worksheet": 0.57465,
+     "conversion_owl": 2141.19
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 2.71,
+     "ss": 172025.83,
+     "psi_owl": 0.57749,
+     "psi_worksheet": 0.57747,
+     "conversion_owl": 1734.53
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 10.5,
+     "ss": 176842.55,
+     "psi_owl": 0.5802,
+     "psi_worksheet": 0.58014,
+     "conversion_owl": 1305.22
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 3.9,
+     "ss": 181794.14,
+     "psi_owl": 0.58279,
+     "psi_worksheet": 0.58277,
+     "conversion_owl": 868.8
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 34.44,
+     "ss": 186884.38,
+     "psi_owl": 0.58543,
+     "psi_worksheet": 0.58524,
+     "conversion_owl": 402.96
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": 36.81,
+     "ss": 192117.14,
+     "psi_owl": 0.5879,
+     "psi_worksheet": 0.58771,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": 8.9,
+     "ss": 197496.42,
+     "psi_owl": 0.59023,
+     "psi_worksheet": 0.59019,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": 42.88,
+     "ss": 203026.32,
+     "psi_owl": 0.59266,
+     "psi_worksheet": 0.59245,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": 101.95,
+     "ss": 208711.06,
+     "psi_owl": 0.59509,
+     "psi_worksheet": 0.5946,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 9,
+   "plain_miss_explained_by_owl_loop": true,
+   "taxable_withdrawal_gap_by_year": {
+    "12": 43.56,
+    "32": 7.28
+   },
+   "conversion_gap_by_year": {
+    "9": -95.22,
+    "15": -2.04,
+    "16": -2.16,
+    "17": -2.9,
+    "18": -3.56,
+    "19": -3.73,
+    "20": -4.15,
+    "21": -5.21,
+    "22": -6.38,
+    "23": -7.64,
+    "24": -9.76,
+    "25": -15.87,
+    "26": -14.05,
+    "27": -22.42,
+    "28": -23.14,
+    "29": -32.55,
+    "30": -25.16
+   },
+   "pass": true
+  },
+  "IV-5_r2 base": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998652139399,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.24,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 74.81,
+    "heirs_rule": 1457893.56,
+    "heirs_owl_plan": 1457788.64,
+    "heirs_err_pct": 0.0072,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "deposit": {
+      "path_years": 27,
+      "usd_real": 171091.77
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998652139399,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.4,
+    "heirs_rule": 1457787.8,
+    "heirs_owl_plan": 1457788.64,
+    "heirs_err_pct": -0.0001,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 13.05,
+     "ss": 64567.52,
+     "psi_owl": 0.69048,
+     "psi_worksheet": 0.69027,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 39.44,
+     "ss": 72409.54,
+     "psi_owl": 0.65884,
+     "psi_worksheet": 0.65829,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 370.93,
+     "ss": 107574.44,
+     "psi_owl": 0.53273,
+     "psi_worksheet": 0.52929,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": -1.22,
+     "ss": 116866.5,
+     "psi_owl": 0.79536,
+     "psi_worksheet": 0.79537,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 161.17,
+     "ss": 120138.77,
+     "psi_owl": 0.81334,
+     "psi_worksheet": 0.812,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 63.75,
+     "ss": 123502.65,
+     "psi_owl": 0.83179,
+     "psi_worksheet": 0.83128,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": -33.7,
+     "ss": 126960.73,
+     "psi_owl": 0.84792,
+     "psi_worksheet": 0.84819,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": -61.79,
+     "ss": 130515.63,
+     "psi_owl": 0.84953,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": -23.36,
+     "ss": 134170.06,
+     "psi_owl": 0.84983,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 9,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r1 optimized": {
+   "arm": "M1",
+   "convergence": "oscillatory (cycle length 2)",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999471761235,
+    "conv_total_rule": 1338293.95,
+    "conv_total_owl": 1338293.95,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0082,
+    "conv_max_err_year": 5,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 769.77,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 794.76,
+    "heirs_rule": 2143324.87,
+    "heirs_owl_plan": 2142716.85,
+    "heirs_err_pct": 0.0284,
+    "first_divergence_year": 15,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "plan_edge_taxable": {
+      "path_years": 13,
+      "usd_real": 5039.06
+     },
+     "deposit": {
+      "path_years": 25,
+      "usd_real": 28003.56
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999471761235,
+    "conv_total_rule": 1338293.69,
+    "conv_total_owl": 1338293.95,
+    "conv_total_err_pct": -2e-05,
+    "conv_max_abs_year_err": 0.0464,
+    "conv_max_err_year": 31,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.09,
+     "pretax": 0.1,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.1,
+    "heirs_rule": 2142716.86,
+    "heirs_owl_plan": 2142716.85,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 284.27,
+     "ss": 90882.47,
+     "psi_owl": 0.69806,
+     "psi_worksheet": 0.69493,
+     "conversion_owl": 63238.07
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 307.05,
+     "ss": 97411.63,
+     "psi_owl": 0.69608,
+     "psi_worksheet": 0.69293,
+     "conversion_owl": 66249.94
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 33.76,
+     "ss": 100139.15,
+     "psi_owl": 0.70203,
+     "psi_worksheet": 0.7017,
+     "conversion_owl": 32264.42
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 284.49,
+     "ss": 102943.05,
+     "psi_owl": 0.713,
+     "psi_worksheet": 0.71024,
+     "conversion_owl": 20858.29
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 275.07,
+     "ss": 105825.45,
+     "psi_owl": 0.72114,
+     "psi_worksheet": 0.71854,
+     "conversion_owl": 21313.05
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 265.41,
+     "ss": 108788.57,
+     "psi_owl": 0.72907,
+     "psi_worksheet": 0.72663,
+     "conversion_owl": 21772.41
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 255.43,
+     "ss": 111834.65,
+     "psi_owl": 0.73677,
+     "psi_worksheet": 0.73449,
+     "conversion_owl": 22261.13
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 245.19,
+     "ss": 114966.02,
+     "psi_owl": 0.74427,
+     "psi_worksheet": 0.74213,
+     "conversion_owl": 22755.17
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 234.68,
+     "ss": 118185.07,
+     "psi_owl": 0.75156,
+     "psi_worksheet": 0.74957,
+     "conversion_owl": 23263.04
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 223.88,
+     "ss": 121494.25,
+     "psi_owl": 0.75865,
+     "psi_worksheet": 0.75681,
+     "conversion_owl": 23785.13
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 212.76,
+     "ss": 124896.09,
+     "psi_owl": 0.76555,
+     "psi_worksheet": 0.76385,
+     "conversion_owl": 24321.84
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 201.32,
+     "ss": 128393.18,
+     "psi_owl": 0.77227,
+     "psi_worksheet": 0.7707,
+     "conversion_owl": 24873.58
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 189.58,
+     "ss": 131988.19,
+     "psi_owl": 0.7788,
+     "psi_worksheet": 0.77736,
+     "conversion_owl": 25440.77
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 177.5,
+     "ss": 135683.86,
+     "psi_owl": 0.78515,
+     "psi_worksheet": 0.78384,
+     "conversion_owl": 26023.84
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 224.42,
+     "ss": 139483.0,
+     "psi_owl": 0.79175,
+     "psi_worksheet": 0.79014,
+     "conversion_owl": 26623.24
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 217.63,
+     "ss": 143388.53,
+     "psi_owl": 0.79779,
+     "psi_worksheet": 0.79627,
+     "conversion_owl": 27239.41
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 198.88,
+     "ss": 147403.41,
+     "psi_owl": 0.80359,
+     "psi_worksheet": 0.80224,
+     "conversion_owl": 27872.85
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 179.61,
+     "ss": 151530.7,
+     "psi_owl": 0.80923,
+     "psi_worksheet": 0.80804,
+     "conversion_owl": 28524.01
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 159.78,
+     "ss": 155773.56,
+     "psi_owl": 0.81471,
+     "psi_worksheet": 0.81368,
+     "conversion_owl": 29193.41
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 139.45,
+     "ss": 160135.22,
+     "psi_owl": 0.82005,
+     "psi_worksheet": 0.81917,
+     "conversion_owl": 29881.56
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 118.5,
+     "ss": 164619.01,
+     "psi_owl": 0.82524,
+     "psi_worksheet": 0.82452,
+     "conversion_owl": 30588.97
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 96.98,
+     "ss": 169228.34,
+     "psi_owl": 0.83028,
+     "psi_worksheet": 0.82971,
+     "conversion_owl": 31316.19
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 74.86,
+     "ss": 173966.73,
+     "psi_owl": 0.8352,
+     "psi_worksheet": 0.83476,
+     "conversion_owl": 32063.77
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": 52.13,
+     "ss": 178837.8,
+     "psi_owl": 0.83997,
+     "psi_worksheet": 0.83968,
+     "conversion_owl": 32832.28
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": 14.86,
+     "ss": 183845.26,
+     "psi_owl": 0.84454,
+     "psi_worksheet": 0.84446,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": 4.73,
+     "ss": 188992.93,
+     "psi_owl": 0.84914,
+     "psi_worksheet": 0.84912,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 8,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r1 base": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999097274538,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.03,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.02,
+    "heirs_rule": 1886322.04,
+    "heirs_owl_plan": 1886321.99,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "deposit": {
+      "path_years": 18,
+      "usd_real": 84614.86
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999097274538,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.04,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.03,
+    "heirs_rule": 1886322.03,
+    "heirs_owl_plan": 1886321.99,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [],
+   "first_loop_residual_year": null,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r4 optimized": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999495723325,
+    "conv_total_rule": 779918.08,
+    "conv_total_owl": 779918.11,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0101,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 348.07,
+     "pretax": 321.78,
+     "roth": 0.0,
+     "hsa": 0.01
+    },
+    "deposit_max_abs_year_err": 25.19,
+    "heirs_rule": 933751.01,
+    "heirs_owl_plan": 933666.65,
+    "heirs_err_pct": 0.009,
+    "first_divergence_year": 28,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 5,
+      "usd_real": 559.26
+     },
+     "income_cap_w1_cut": {
+      "path_years": 5,
+      "usd_real": 559.26
+     },
+     "plan_edge_taxable": {
+      "path_years": 17,
+      "usd_real": 1115.92
+     },
+     "topup_any": {
+      "path_years": 4,
+      "usd_real": 334.56
+     },
+     "topup_taxable": {
+      "path_years": 1,
+      "usd_real": 152.01
+     },
+     "topup_pretax": {
+      "path_years": 4,
+      "usd_real": 182.55
+     },
+     "cap_cut_then_topup_pretax": {
+      "path_years": 4,
+      "usd_real": 182.55
+     },
+     "deposit": {
+      "path_years": 17,
+      "usd_real": 128.09
+     },
+     "topup_pretax_over_cap": {
+      "path_years": 4,
+      "usd_real": 182.55
+     },
+     "topup_raised_income_over_cap": {
+      "path_years": 4,
+      "usd_real": 253.88
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 1,
+      "usd_real": 211.45
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999495723325,
+    "conv_total_rule": 779918.08,
+    "conv_total_owl": 779918.11,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0101,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.01
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 933666.7,
+    "heirs_owl_plan": 933666.65,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 4.79,
+     "ss": 111030.41,
+     "psi_owl": 0.7853,
+     "psi_worksheet": 0.78526,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 29.24,
+     "ss": 114139.26,
+     "psi_owl": 0.77571,
+     "psi_worksheet": 0.77545,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 42.22,
+     "ss": 117335.16,
+     "psi_owl": 0.76626,
+     "psi_worksheet": 0.7659,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 52.77,
+     "ss": 120620.55,
+     "psi_owl": 0.75706,
+     "psi_worksheet": 0.75662,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 60.28,
+     "ss": 123997.92,
+     "psi_owl": 0.74807,
+     "psi_worksheet": 0.74759,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 67.3,
+     "ss": 127469.87,
+     "psi_owl": 0.73933,
+     "psi_worksheet": 0.7388,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 74.5,
+     "ss": 131039.02,
+     "psi_owl": 0.73082,
+     "psi_worksheet": 0.73025,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 81.89,
+     "ss": 134708.11,
+     "psi_owl": 0.72255,
+     "psi_worksheet": 0.72194,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 89.51,
+     "ss": 138479.94,
+     "psi_owl": 0.7145,
+     "psi_worksheet": 0.71385,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 97.33,
+     "ss": 142357.38,
+     "psi_owl": 0.70667,
+     "psi_worksheet": 0.70598,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 105.38,
+     "ss": 146343.39,
+     "psi_owl": 0.69905,
+     "psi_worksheet": 0.69833,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 113.65,
+     "ss": 150441.0,
+     "psi_owl": 0.69164,
+     "psi_worksheet": 0.69088,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 122.16,
+     "ss": 154653.35,
+     "psi_owl": 0.68443,
+     "psi_worksheet": 0.68364,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 130.89,
+     "ss": 158983.64,
+     "psi_owl": 0.67742,
+     "psi_worksheet": 0.6766,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 139.85,
+     "ss": 163435.18,
+     "psi_owl": 0.6706,
+     "psi_worksheet": 0.66975,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 182.36,
+     "ss": 168011.37,
+     "psi_owl": 0.66416,
+     "psi_worksheet": 0.66308,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 158.58,
+     "ss": 172715.69,
+     "psi_owl": 0.65751,
+     "psi_worksheet": 0.65659,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 168.35,
+     "ss": 177551.73,
+     "psi_owl": 0.65123,
+     "psi_worksheet": 0.65029,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": -880.16,
+     "ss": 182523.18,
+     "psi_owl": 0.68325,
+     "psi_worksheet": 0.68807,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": -39.55,
+     "ss": 187633.83,
+     "psi_owl": 0.84813,
+     "psi_worksheet": 0.84834,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": -125.24,
+     "ss": 192887.57,
+     "psi_owl": 0.84935,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": -44.13,
+     "ss": 203840.5,
+     "psi_owl": 0.84978,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 12,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r4 base": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999549418058,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 18.91,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 94.29,
+    "heirs_rule": 720509.64,
+    "heirs_owl_plan": 720310.05,
+    "heirs_err_pct": 0.0277,
+    "first_divergence_year": 18,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "rmd_over_cap": {
+      "path_years": 15,
+      "usd_real": 66.95
+     },
+     "deposit": {
+      "path_years": 24,
+      "usd_real": 6254.18
+     },
+     "rmd_over_cap_p1": {
+      "path_years": 15,
+      "usd_real": 66.95
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999549418058,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 720310.1,
+    "heirs_owl_plan": 720310.05,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 144.66,
+     "ss": 105418.82,
+     "psi_owl": 0.82333,
+     "psi_worksheet": 0.82196,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 187.71,
+     "ss": 111030.41,
+     "psi_owl": 0.81317,
+     "psi_worksheet": 0.81148,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 175.78,
+     "ss": 114139.26,
+     "psi_owl": 0.817,
+     "psi_worksheet": 0.81546,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 163.86,
+     "ss": 117335.16,
+     "psi_owl": 0.82071,
+     "psi_worksheet": 0.81931,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 151.95,
+     "ss": 120620.55,
+     "psi_owl": 0.82429,
+     "psi_worksheet": 0.82303,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 140.41,
+     "ss": 123997.92,
+     "psi_owl": 0.82775,
+     "psi_worksheet": 0.82662,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 368.35,
+     "ss": 127469.87,
+     "psi_owl": 0.83473,
+     "psi_worksheet": 0.83184,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 23.09,
+     "ss": 131039.02,
+     "psi_owl": 0.84518,
+     "psi_worksheet": 0.845,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": -25.16,
+     "ss": 134708.11,
+     "psi_owl": 0.84981,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 11,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r5 optimized": {
+   "arm": "M1",
+   "convergence": "oscillatory (cycle length 2)",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999645762532,
+    "conv_total_rule": 702951.05,
+    "conv_total_owl": 702951.07,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0115,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.08,
+     "pretax": 4.49,
+     "roth": 0.0,
+     "hsa": 0.01
+    },
+    "deposit_max_abs_year_err": 54.65,
+    "heirs_rule": 958489.03,
+    "heirs_owl_plan": 958021.1,
+    "heirs_err_pct": 0.0488,
+    "first_divergence_year": 22,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 4,
+      "usd_real": 41.39
+     },
+     "income_cap_w1_cut": {
+      "path_years": 4,
+      "usd_real": 41.39
+     },
+     "plan_edge_taxable": {
+      "path_years": 18,
+      "usd_real": 4553.43
+     },
+     "topup_any": {
+      "path_years": 4,
+      "usd_real": 52.97
+     },
+     "topup_pretax": {
+      "path_years": 4,
+      "usd_real": 52.91
+     },
+     "cap_cut_then_topup_pretax": {
+      "path_years": 4,
+      "usd_real": 41.39
+     },
+     "deposit": {
+      "path_years": 19,
+      "usd_real": 372.11
+     },
+     "topup_pretax_over_cap": {
+      "path_years": 4,
+      "usd_real": 52.91
+     },
+     "topup_raised_income_over_cap": {
+      "path_years": 4,
+      "usd_real": 60.19
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999645762532,
+    "conv_total_rule": 702951.05,
+    "conv_total_owl": 702951.07,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0115,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.01
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 958021.14,
+    "heirs_owl_plan": 958021.1,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": -13.44,
+     "ss": 97274.55,
+     "psi_owl": 0.84986,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": -22.82,
+     "ss": 102737.07,
+     "psi_owl": 0.84978,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": -17.5,
+     "ss": 105613.71,
+     "psi_owl": 0.84981,
+     "psi_worksheet": 0.84997,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": -18.49,
+     "ss": 108570.89,
+     "psi_owl": 0.84983,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 370.47,
+     "ss": 111610.88,
+     "psi_owl": 0.49553,
+     "psi_worksheet": 0.49222,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 375.5,
+     "ss": 114735.98,
+     "psi_owl": 0.50315,
+     "psi_worksheet": 0.49988,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 274.11,
+     "ss": 117948.59,
+     "psi_owl": 0.50966,
+     "psi_worksheet": 0.50733,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 384.07,
+     "ss": 121251.15,
+     "psi_owl": 0.51775,
+     "psi_worksheet": 0.51458,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 277.6,
+     "ss": 124646.18,
+     "psi_owl": 0.52386,
+     "psi_worksheet": 0.52164,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 279.4,
+     "ss": 128136.27,
+     "psi_owl": 0.53068,
+     "psi_worksheet": 0.5285,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 281.27,
+     "ss": 131724.09,
+     "psi_owl": 0.53731,
+     "psi_worksheet": 0.53517,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 283.19,
+     "ss": 135412.36,
+     "psi_owl": 0.54376,
+     "psi_worksheet": 0.54167,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 285.15,
+     "ss": 139203.91,
+     "psi_owl": 0.55003,
+     "psi_worksheet": 0.54798,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 287.14,
+     "ss": 143101.62,
+     "psi_owl": 0.55613,
+     "psi_worksheet": 0.55413,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 289.25,
+     "ss": 147108.46,
+     "psi_owl": 0.56207,
+     "psi_worksheet": 0.5601,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 291.37,
+     "ss": 151227.5,
+     "psi_owl": 0.56784,
+     "psi_worksheet": 0.56592,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 293.57,
+     "ss": 155461.87,
+     "psi_owl": 0.57346,
+     "psi_worksheet": 0.57157,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 295.81,
+     "ss": 159814.8,
+     "psi_owl": 0.57892,
+     "psi_worksheet": 0.57707,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": 298.14,
+     "ss": 164289.62,
+     "psi_owl": 0.58424,
+     "psi_worksheet": 0.58242,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": 300.53,
+     "ss": 168889.73,
+     "psi_owl": 0.58941,
+     "psi_worksheet": 0.58763,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": 302.99,
+     "ss": 173618.64,
+     "psi_owl": 0.59444,
+     "psi_worksheet": 0.59269,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": 305.51,
+     "ss": 178479.96,
+     "psi_owl": 0.59933,
+     "psi_worksheet": 0.59762,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 35,
+     "kind": "psi",
+     "owl_minus_exact": 308.09,
+     "ss": 183477.4,
+     "psi_owl": 0.60409,
+     "psi_worksheet": 0.60241,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 13,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r5 base": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999010976539,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 88.92,
+     "pretax": 5.15,
+     "roth": 0.0,
+     "hsa": 0.01
+    },
+    "deposit_max_abs_year_err": 200.67,
+    "heirs_rule": 793580.3,
+    "heirs_owl_plan": 793399.84,
+    "heirs_err_pct": 0.0227,
+    "first_divergence_year": 21,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 2,
+      "usd_real": 7.16
+     },
+     "income_cap_w1_cut": {
+      "path_years": 2,
+      "usd_real": 7.16
+     },
+     "plan_edge_taxable": {
+      "path_years": 3,
+      "usd_real": 437.68
+     },
+     "topup_any": {
+      "path_years": 2,
+      "usd_real": 7.5
+     },
+     "topup_taxable": {
+      "path_years": 2,
+      "usd_real": 7.5
+     },
+     "deposit": {
+      "path_years": 25,
+      "usd_real": 149745.18
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999010976539,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.01
+    },
+    "deposit_max_abs_year_err": 0.17,
+    "heirs_rule": 793399.21,
+    "heirs_owl_plan": 793399.84,
+    "heirs_err_pct": -0.0001,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 85.97,
+     "ss": 55788.29,
+     "psi_owl": 0.42643,
+     "psi_worksheet": 0.42489,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 251.19,
+     "ss": 62564.04,
+     "psi_owl": 0.43963,
+     "psi_worksheet": 0.43562,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 249.7,
+     "ss": 64315.83,
+     "psi_owl": 0.45317,
+     "psi_worksheet": 0.44929,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 760.89,
+     "ss": 66116.67,
+     "psi_owl": 0.47409,
+     "psi_worksheet": 0.46258,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 9,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "IV-5_r2@S2 optimized": {
+   "arm": "S2",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998534022384,
+    "conv_total_rule": 967465.08,
+    "conv_total_owl": 967466.37,
+    "conv_total_err_pct": -0.00013,
+    "conv_max_abs_year_err": 1.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 162.83,
+     "pretax": 4.56,
+     "roth": 0.1,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 156.22,
+    "heirs_rule": 1567374.73,
+    "heirs_owl_plan": 1567286.92,
+    "heirs_err_pct": 0.0056,
+    "first_divergence_year": null,
+    "survivor": {
+     "n_d": 25,
+     "i_s": 1,
+     "household_balance_at_nd": 3588641.71,
+     "owl_survivor_balance_at_nd": 3588481.89,
+     "balance_err_pct": 0.00445,
+     "by_account_err": [
+      162.83,
+      1.07,
+      -4.08,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "death_transfer_events": 1,
+     "death_transfer_year": 24,
+     "death_transfer_real": 1799294.42
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 10,
+      "usd_real": 58.16
+     },
+     "income_cap_w1_cut": {
+      "path_years": 10,
+      "usd_real": 58.16
+     },
+     "plan_edge_taxable": {
+      "path_years": 21,
+      "usd_real": 1365.79
+     },
+     "topup_any": {
+      "path_years": 9,
+      "usd_real": 17.67
+     },
+     "topup_taxable": {
+      "path_years": 9,
+      "usd_real": 17.67
+     },
+     "deposit": {
+      "path_years": 15,
+      "usd_real": 3259.46
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 1799294.42
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999984440663208,
+    "conv_total_rule": 967462.17,
+    "conv_total_owl": 967466.37,
+    "conv_total_err_pct": -0.00043,
+    "conv_max_abs_year_err": 1.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 5.18,
+     "pretax": 0.43,
+     "roth": 0.2,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 4.99,
+    "heirs_rule": 1567287.55,
+    "heirs_owl_plan": 1567286.92,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "survivor": {
+     "n_d": 25,
+     "i_s": 1,
+     "household_balance_at_nd": 3588482.21,
+     "owl_survivor_balance_at_nd": 3588481.89,
+     "balance_err_pct": 1e-05,
+     "by_account_err": [
+      5.18,
+      3.33,
+      -8.19,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "death_transfer_events": 1,
+     "death_transfer_year": 24,
+     "death_transfer_real": 1799214.45
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 261.32,
+     "ss": 107574.44,
+     "psi_owl": 0.53218,
+     "psi_worksheet": 0.52975,
+     "conversion_owl": 4716.84
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 13.97,
+     "ss": 113683.37,
+     "psi_owl": 0.52691,
+     "psi_worksheet": 0.52679,
+     "conversion_owl": 6896.74
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 15.4,
+     "ss": 116866.5,
+     "psi_owl": 0.53098,
+     "psi_worksheet": 0.53085,
+     "conversion_owl": 6614.05
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 16.87,
+     "ss": 120138.77,
+     "psi_owl": 0.53494,
+     "psi_worksheet": 0.5348,
+     "conversion_owl": 6323.44
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 19.22,
+     "ss": 123502.65,
+     "psi_owl": 0.5388,
+     "psi_worksheet": 0.53865,
+     "conversion_owl": 6024.23
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 22.55,
+     "ss": 126960.73,
+     "psi_owl": 0.54256,
+     "psi_worksheet": 0.54238,
+     "conversion_owl": 5716.16
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 16.33,
+     "ss": 130515.63,
+     "psi_owl": 0.54617,
+     "psi_worksheet": 0.54604,
+     "conversion_owl": 5404.67
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 13.62,
+     "ss": 134170.06,
+     "psi_owl": 0.5497,
+     "psi_worksheet": 0.5496,
+     "conversion_owl": 5082.47
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 16.15,
+     "ss": 137926.83,
+     "psi_owl": 0.55315,
+     "psi_worksheet": 0.55304,
+     "conversion_owl": 4748.38
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 19.37,
+     "ss": 141788.78,
+     "psi_owl": 0.55651,
+     "psi_worksheet": 0.55638,
+     "conversion_owl": 4404.59
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 22.7,
+     "ss": 145758.86,
+     "psi_owl": 0.55979,
+     "psi_worksheet": 0.55963,
+     "conversion_owl": 4051.17
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 27.88,
+     "ss": 149840.11,
+     "psi_owl": 0.56297,
+     "psi_worksheet": 0.56279,
+     "conversion_owl": 3686.9
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 35.73,
+     "ss": 154035.63,
+     "psi_owl": 0.56608,
+     "psi_worksheet": 0.56585,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 43.77,
+     "ss": 158348.63,
+     "psi_owl": 0.56911,
+     "psi_worksheet": 0.56883,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": -3.58,
+     "ss": 109570.21,
+     "psi_owl": 0.62749,
+     "psi_worksheet": 0.62752,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 1.23,
+     "ss": 112638.17,
+     "psi_owl": 0.63034,
+     "psi_worksheet": 0.63033,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 1.22,
+     "ss": 115792.04,
+     "psi_owl": 0.63353,
+     "psi_worksheet": 0.63351,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 1.25,
+     "ss": 119034.22,
+     "psi_owl": 0.63663,
+     "psi_worksheet": 0.63662,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 1.29,
+     "ss": 122367.18,
+     "psi_owl": 0.63965,
+     "psi_worksheet": 0.63964,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 1.29,
+     "ss": 125793.46,
+     "psi_owl": 0.64258,
+     "psi_worksheet": 0.64257,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": 1.31,
+     "ss": 129315.68,
+     "psi_owl": 0.64544,
+     "psi_worksheet": 0.64543,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": 1.33,
+     "ss": 132936.52,
+     "psi_owl": 0.64822,
+     "psi_worksheet": 0.64821,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": 1.35,
+     "ss": 136658.74,
+     "psi_owl": 0.65092,
+     "psi_worksheet": 0.65091,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": 1.38,
+     "ss": 140485.18,
+     "psi_owl": 0.65355,
+     "psi_worksheet": 0.65354,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 11,
+   "plain_miss_explained_by_owl_loop": true,
+   "taxable_withdrawal_gap_by_year": {
+    "25": 162.83,
+    "26": 4.12,
+    "27": 4.22,
+    "28": 4.31,
+    "29": 4.4,
+    "30": 4.47,
+    "31": 4.57,
+    "32": 4.73,
+    "33": 4.83,
+    "34": 4.88
+   },
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "IV-5_r2@S2 base": {
+   "arm": "S2",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999636549165,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 9.44,
+     "pretax": 0.08,
+     "roth": 0.0,
+     "hsa": 0.01
+    },
+    "deposit_max_abs_year_err": 93.26,
+    "heirs_rule": 1173515.19,
+    "heirs_owl_plan": 1173411.58,
+    "heirs_err_pct": 0.0088,
+    "first_divergence_year": null,
+    "survivor": {
+     "n_d": 25,
+     "i_s": 1,
+     "household_balance_at_nd": 3499482.51,
+     "owl_survivor_balance_at_nd": 3499289.07,
+     "balance_err_pct": 0.00553,
+     "by_account_err": [
+      193.67,
+      -0.23,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "death_transfer_events": 1,
+     "death_transfer_year": 24,
+     "death_transfer_real": 1754591.26
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "rmd_over_cap": {
+      "path_years": 10,
+      "usd_real": 23.27
+     },
+     "topup_any": {
+      "path_years": 2,
+      "usd_real": 1.44
+     },
+     "topup_taxable": {
+      "path_years": 2,
+      "usd_real": 1.44
+     },
+     "deposit": {
+      "path_years": 24,
+      "usd_real": 95238.94
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 1754591.26
+     },
+     "rmd_over_cap_p2": {
+      "path_years": 10,
+      "usd_real": 23.27
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999636549165,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.87,
+     "pretax": 0.08,
+     "roth": 0.0,
+     "hsa": 0.01
+    },
+    "deposit_max_abs_year_err": 0.66,
+    "heirs_rule": 1173410.71,
+    "heirs_owl_plan": 1173411.58,
+    "heirs_err_pct": -0.0001,
+    "first_divergence_year": null,
+    "survivor": {
+     "n_d": 25,
+     "i_s": 1,
+     "household_balance_at_nd": 3499291.71,
+     "owl_survivor_balance_at_nd": 3499289.07,
+     "balance_err_pct": 8e-05,
+     "by_account_err": [
+      2.86,
+      -0.23,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "death_transfer_events": 1,
+     "death_transfer_year": 24,
+     "death_transfer_real": 1754495.59
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 65.89,
+     "ss": 64567.52,
+     "psi_owl": 0.69092,
+     "psi_worksheet": 0.6899,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 199.15,
+     "ss": 72409.54,
+     "psi_owl": 0.66003,
+     "psi_worksheet": 0.65728,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 460.19,
+     "ss": 107574.44,
+     "psi_owl": 0.53318,
+     "psi_worksheet": 0.5289,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 37.15,
+     "ss": 113683.37,
+     "psi_owl": 0.7895,
+     "psi_worksheet": 0.78918,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 33.88,
+     "ss": 116866.5,
+     "psi_owl": 0.79414,
+     "psi_worksheet": 0.79385,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 164.11,
+     "ss": 120138.77,
+     "psi_owl": 0.82165,
+     "psi_worksheet": 0.82029,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": -33.75,
+     "ss": 123502.65,
+     "psi_owl": 0.83982,
+     "psi_worksheet": 0.84009,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": -185.77,
+     "ss": 126960.73,
+     "psi_owl": 0.84854,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": -110.31,
+     "ss": 130515.63,
+     "psi_owl": 0.84915,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": -30.47,
+     "ss": 134170.06,
+     "psi_owl": 0.84977,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 9,
+   "plain_miss_explained_by_owl_loop": true,
+   "taxable_withdrawal_gap_by_year": {
+    "11": 1.2,
+    "25": 6.84,
+    "26": 7.16,
+    "27": 7.81,
+    "28": 8.12,
+    "29": 8.55,
+    "30": 8.91,
+    "31": 9.44,
+    "32": 4.6,
+    "33": 3.63,
+    "34": 3.68
+   },
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "BU-4_r0 optimized": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999726549701,
+    "conv_total_rule": 19948.4,
+    "conv_total_owl": 19948.41,
+    "conv_total_err_pct": -5e-05,
+    "conv_max_abs_year_err": 0.0097,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 10.66,
+     "pretax": 10.22,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 28.9,
+    "heirs_rule": 569652.08,
+    "heirs_owl_plan": 569423.05,
+    "heirs_err_pct": 0.0402,
+    "first_divergence_year": 15,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 5,
+      "usd_real": 50.52
+     },
+     "income_cap_w1_cut": {
+      "path_years": 5,
+      "usd_real": 50.52
+     },
+     "plan_edge_taxable": {
+      "path_years": 19,
+      "usd_real": 2992.37
+     },
+     "topup_any": {
+      "path_years": 5,
+      "usd_real": 23.78
+     },
+     "topup_taxable": {
+      "path_years": 5,
+      "usd_real": 23.78
+     },
+     "deposit": {
+      "path_years": 14,
+      "usd_real": 174.38
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999654721224,
+    "conv_total_rule": 19948.41,
+    "conv_total_owl": 19948.41,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0001,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 569423.09,
+    "heirs_owl_plan": 569423.05,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 194.31,
+     "ss": 89870.98,
+     "psi_owl": 0.78419,
+     "psi_worksheet": 0.78203,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 184.42,
+     "ss": 92387.37,
+     "psi_owl": 0.78924,
+     "psi_worksheet": 0.78725,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 174.26,
+     "ss": 94974.21,
+     "psi_owl": 0.79416,
+     "psi_worksheet": 0.79233,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 163.8,
+     "ss": 97633.49,
+     "psi_owl": 0.79894,
+     "psi_worksheet": 0.79726,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 153.03,
+     "ss": 100367.23,
+     "psi_owl": 0.80359,
+     "psi_worksheet": 0.80207,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 141.97,
+     "ss": 103177.51,
+     "psi_owl": 0.80812,
+     "psi_worksheet": 0.80674,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 130.61,
+     "ss": 106066.48,
+     "psi_owl": 0.81252,
+     "psi_worksheet": 0.81129,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 118.93,
+     "ss": 109036.34,
+     "psi_owl": 0.81681,
+     "psi_worksheet": 0.81571,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 106.91,
+     "ss": 112089.36,
+     "psi_owl": 0.82097,
+     "psi_worksheet": 0.82002,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 94.54,
+     "ss": 115227.86,
+     "psi_owl": 0.82502,
+     "psi_worksheet": 0.8242,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 81.86,
+     "ss": 118454.24,
+     "psi_owl": 0.82897,
+     "psi_worksheet": 0.82827,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 68.82,
+     "ss": 121770.96,
+     "psi_owl": 0.8328,
+     "psi_worksheet": 0.83224,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 55.39,
+     "ss": 125180.55,
+     "psi_owl": 0.83653,
+     "psi_worksheet": 0.83609,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 41.61,
+     "ss": 128685.6,
+     "psi_owl": 0.84016,
+     "psi_worksheet": 0.83984,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 27.43,
+     "ss": 132288.8,
+     "psi_owl": 0.84369,
+     "psi_worksheet": 0.84348,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 12.86,
+     "ss": 135992.89,
+     "psi_owl": 0.84712,
+     "psi_worksheet": 0.84703,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 6,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "BU-4_r0 base": {
+   "arm": "M1",
+   "convergence": "oscillatory (cycle length 2)",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999418785861,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 11.07,
+     "pretax": 10.61,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 35.2,
+    "heirs_rule": 570445.31,
+    "heirs_owl_plan": 570207.24,
+    "heirs_err_pct": 0.0418,
+    "first_divergence_year": 14,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 5,
+      "usd_real": 52.98
+     },
+     "income_cap_w1_cut": {
+      "path_years": 5,
+      "usd_real": 52.98
+     },
+     "plan_edge_taxable": {
+      "path_years": 19,
+      "usd_real": 3143.08
+     },
+     "topup_any": {
+      "path_years": 5,
+      "usd_real": 24.86
+     },
+     "topup_taxable": {
+      "path_years": 5,
+      "usd_real": 24.86
+     },
+     "deposit": {
+      "path_years": 15,
+      "usd_real": 22928.49
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.999999963029864,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 570207.28,
+    "heirs_owl_plan": 570207.24,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 236.67,
+     "ss": 89870.98,
+     "psi_owl": 0.78679,
+     "psi_worksheet": 0.78416,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 199.95,
+     "ss": 92387.37,
+     "psi_owl": 0.78933,
+     "psi_worksheet": 0.78717,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 174.26,
+     "ss": 94974.21,
+     "psi_owl": 0.79416,
+     "psi_worksheet": 0.79233,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 163.8,
+     "ss": 97633.49,
+     "psi_owl": 0.79894,
+     "psi_worksheet": 0.79726,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 153.03,
+     "ss": 100367.23,
+     "psi_owl": 0.80359,
+     "psi_worksheet": 0.80207,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 141.97,
+     "ss": 103177.51,
+     "psi_owl": 0.80812,
+     "psi_worksheet": 0.80674,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 130.61,
+     "ss": 106066.48,
+     "psi_owl": 0.81252,
+     "psi_worksheet": 0.81129,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 118.93,
+     "ss": 109036.34,
+     "psi_owl": 0.81681,
+     "psi_worksheet": 0.81571,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 106.91,
+     "ss": 112089.36,
+     "psi_owl": 0.82097,
+     "psi_worksheet": 0.82002,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 94.54,
+     "ss": 115227.86,
+     "psi_owl": 0.82502,
+     "psi_worksheet": 0.8242,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 81.86,
+     "ss": 118454.24,
+     "psi_owl": 0.82897,
+     "psi_worksheet": 0.82827,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 68.82,
+     "ss": 121770.96,
+     "psi_owl": 0.8328,
+     "psi_worksheet": 0.83224,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 55.39,
+     "ss": 125180.55,
+     "psi_owl": 0.83653,
+     "psi_worksheet": 0.83609,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 41.61,
+     "ss": 128685.6,
+     "psi_owl": 0.84016,
+     "psi_worksheet": 0.83984,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 27.43,
+     "ss": 132288.8,
+     "psi_owl": 0.84369,
+     "psi_worksheet": 0.84348,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 12.86,
+     "ss": 135992.89,
+     "psi_owl": 0.84712,
+     "psi_worksheet": 0.84703,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 6,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "BU-4_r1 optimized": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999529348153,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 11.59,
+     "pretax": 10.55,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 47.81,
+    "heirs_rule": 668379.15,
+    "heirs_owl_plan": 668110.69,
+    "heirs_err_pct": 0.0402,
+    "first_divergence_year": 13,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 16,
+      "usd_real": 310.37
+     },
+     "income_cap_w1_cut": {
+      "path_years": 16,
+      "usd_real": 310.37
+     },
+     "plan_edge_taxable": {
+      "path_years": 22,
+      "usd_real": 3982.33
+     },
+     "topup_any": {
+      "path_years": 16,
+      "usd_real": 85.35
+     },
+     "topup_taxable": {
+      "path_years": 16,
+      "usd_real": 85.35
+     },
+     "deposit": {
+      "path_years": 7,
+      "usd_real": 198.37
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999457529304,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 668110.73,
+    "heirs_owl_plan": 668110.69,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 237.98,
+     "ss": 93022.45,
+     "psi_owl": 0.47647,
+     "psi_worksheet": 0.47392,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 233.36,
+     "ss": 95627.08,
+     "psi_owl": 0.49382,
+     "psi_worksheet": 0.49138,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 229.39,
+     "ss": 98304.64,
+     "psi_owl": 0.50947,
+     "psi_worksheet": 0.50713,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 225.16,
+     "ss": 101057.17,
+     "psi_owl": 0.52492,
+     "psi_worksheet": 0.5227,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 261.22,
+     "ss": 103886.77,
+     "psi_owl": 0.53877,
+     "psi_worksheet": 0.53626,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 329.88,
+     "ss": 106795.6,
+     "psi_owl": 0.55451,
+     "psi_worksheet": 0.55142,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 229.2,
+     "ss": 109785.87,
+     "psi_owl": 0.72903,
+     "psi_worksheet": 0.72694,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 6,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "BU-4_r1 base": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999529348153,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 11.59,
+     "pretax": 10.55,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 47.81,
+    "heirs_rule": 668379.15,
+    "heirs_owl_plan": 668110.69,
+    "heirs_err_pct": 0.0402,
+    "first_divergence_year": 13,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 16,
+      "usd_real": 310.37
+     },
+     "income_cap_w1_cut": {
+      "path_years": 16,
+      "usd_real": 310.37
+     },
+     "plan_edge_taxable": {
+      "path_years": 22,
+      "usd_real": 3982.33
+     },
+     "topup_any": {
+      "path_years": 16,
+      "usd_real": 85.35
+     },
+     "topup_taxable": {
+      "path_years": 16,
+      "usd_real": 85.35
+     },
+     "deposit": {
+      "path_years": 7,
+      "usd_real": 198.37
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999457529304,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 668110.73,
+    "heirs_owl_plan": 668110.69,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 237.98,
+     "ss": 93022.45,
+     "psi_owl": 0.47647,
+     "psi_worksheet": 0.47392,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 233.36,
+     "ss": 95627.08,
+     "psi_owl": 0.49382,
+     "psi_worksheet": 0.49138,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 229.39,
+     "ss": 98304.64,
+     "psi_owl": 0.50947,
+     "psi_worksheet": 0.50713,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 225.16,
+     "ss": 101057.17,
+     "psi_owl": 0.52492,
+     "psi_worksheet": 0.5227,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 261.22,
+     "ss": 103886.77,
+     "psi_owl": 0.53877,
+     "psi_worksheet": 0.53626,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 329.88,
+     "ss": 106795.6,
+     "psi_owl": 0.55451,
+     "psi_worksheet": 0.55142,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 229.2,
+     "ss": 109785.87,
+     "psi_owl": 0.72903,
+     "psi_worksheet": 0.72694,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 6,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "SR-3_r1 optimized": {
+   "arm": "M1",
+   "convergence": "oscillatory (cycle length 2)",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999618032545,
+    "conv_total_rule": 372111.75,
+    "conv_total_owl": 372111.76,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0099,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 3152.31,
+     "pretax": 2680.56,
+     "roth": 190.29,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 3007.93,
+    "heirs_rule": 204362.83,
+    "heirs_owl_plan": 204447.56,
+    "heirs_err_pct": -0.0414,
+    "first_divergence_year": 21,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 3,
+      "usd_real": 9693.0
+     },
+     "income_cap_w1_cut": {
+      "path_years": 3,
+      "usd_real": 9693.0
+     },
+     "plan_edge_taxable": {
+      "path_years": 10,
+      "usd_real": 1948.07
+     },
+     "topup_any": {
+      "path_years": 9,
+      "usd_real": 12486.15
+     },
+     "topup_taxable": {
+      "path_years": 2,
+      "usd_real": 1918.8
+     },
+     "topup_pretax": {
+      "path_years": 8,
+      "usd_real": 10484.24
+     },
+     "topup_roth": {
+      "path_years": 1,
+      "usd_real": 83.11
+     },
+     "cap_cut_then_topup_pretax": {
+      "path_years": 3,
+      "usd_real": 8597.28
+     },
+     "deposit": {
+      "path_years": 10,
+      "usd_real": 1881.62
+     },
+     "topup_pretax_in_room": {
+      "path_years": 5,
+      "usd_real": 320.21
+     },
+     "topup_pretax_over_cap": {
+      "path_years": 5,
+      "usd_real": 10164.02
+     },
+     "topup_raised_income_over_cap": {
+      "path_years": 5,
+      "usd_real": 13505.75
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 3,
+      "usd_real": 9693.0
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999470027461,
+    "conv_total_rule": 372111.75,
+    "conv_total_owl": 372111.76,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0099,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.0,
+    "heirs_rule": 204447.59,
+    "heirs_owl_plan": 204447.56,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 7.27,
+     "ss": 66810.22,
+     "psi_owl": 0.41711,
+     "psi_worksheet": 0.417,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 7.59,
+     "ss": 68680.91,
+     "psi_owl": 0.43676,
+     "psi_worksheet": 0.43665,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 7.17,
+     "ss": 70603.97,
+     "psi_owl": 0.45606,
+     "psi_worksheet": 0.45595,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 8.75,
+     "ss": 72580.88,
+     "psi_owl": 0.47504,
+     "psi_worksheet": 0.47492,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 7.03,
+     "ss": 74613.15,
+     "psi_owl": 0.49112,
+     "psi_worksheet": 0.49102,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 8.71,
+     "ss": 76702.32,
+     "psi_owl": 0.50939,
+     "psi_worksheet": 0.50927,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 8.71,
+     "ss": 78849.98,
+     "psi_owl": 0.52445,
+     "psi_worksheet": 0.52434,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 8.58,
+     "ss": 81057.78,
+     "psi_owl": 0.54195,
+     "psi_worksheet": 0.54185,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 3796.07,
+     "ss": 83327.4,
+     "psi_owl": 0.60134,
+     "psi_worksheet": 0.55578,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": -10618.8,
+     "ss": 85660.57,
+     "psi_owl": 0.6084,
+     "psi_worksheet": 0.73237,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": -7083.15,
+     "ss": 88059.06,
+     "psi_owl": 0.76956,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": -13.66,
+     "ss": 90524.72,
+     "psi_owl": 0.84985,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 21307.21,
+     "ss": 93059.41,
+     "psi_owl": 0.75199,
+     "psi_worksheet": 0.52303,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": -5825.5,
+     "ss": 95665.07,
+     "psi_owl": 0.78911,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": -19.62,
+     "ss": 98343.69,
+     "psi_owl": 0.8498,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 12,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  },
+  "SR-3_r1 base": {
+   "arm": "M1",
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999172200957,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 122.32,
+     "pretax": 52.78,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 190.31,
+    "heirs_rule": 146480.73,
+    "heirs_owl_plan": 146324.3,
+    "heirs_err_pct": 0.1069,
+    "first_divergence_year": 14,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 11,
+      "usd_real": 142.79
+     },
+     "income_cap_w1_cut": {
+      "path_years": 11,
+      "usd_real": 142.79
+     },
+     "plan_edge_taxable": {
+      "path_years": 12,
+      "usd_real": 978.5
+     },
+     "topup_any": {
+      "path_years": 11,
+      "usd_real": 80.8
+     },
+     "topup_taxable": {
+      "path_years": 11,
+      "usd_real": 80.8
+     },
+     "deposit": {
+      "path_years": 16,
+      "usd_real": 201192.45
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 11,
+      "usd_real": 142.79
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999172200957,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.19,
+    "heirs_rule": 146323.85,
+    "heirs_owl_plan": 146324.3,
+    "heirs_err_pct": -0.0003,
+    "first_divergence_year": null,
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 10.18,
+     "ss": 56608.84,
+     "psi_owl": 0.37664,
+     "psi_worksheet": 0.37646,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 9.95,
+     "ss": 58193.88,
+     "psi_owl": 0.38356,
+     "psi_worksheet": 0.38338,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 9.69,
+     "ss": 59823.31,
+     "psi_owl": 0.39023,
+     "psi_worksheet": 0.39007,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 9.43,
+     "ss": 61498.36,
+     "psi_owl": 0.39667,
+     "psi_worksheet": 0.39652,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 259.56,
+     "ss": 63220.32,
+     "psi_owl": 0.64831,
+     "psi_worksheet": 0.6442,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 239.69,
+     "ss": 64990.49,
+     "psi_owl": 0.66713,
+     "psi_worksheet": 0.66344,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 223.25,
+     "ss": 66810.22,
+     "psi_owl": 0.68265,
+     "psi_worksheet": 0.67931,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 464.64,
+     "ss": 68680.91,
+     "psi_owl": 0.70481,
+     "psi_worksheet": 0.69804,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": -48.0,
+     "ss": 70603.97,
+     "psi_owl": 0.84932,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": -20.65,
+     "ss": 72580.88,
+     "psi_owl": 0.84972,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": -13.79,
+     "ss": 74613.15,
+     "psi_owl": 0.84982,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": -6.71,
+     "ss": 76702.32,
+     "psi_owl": 0.84991,
+     "psi_worksheet": 0.85,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 6,
+   "plain_miss_explained_by_owl_loop": true,
+   "pass": true
+  }
+ }
+}

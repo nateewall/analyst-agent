@@ -1,0 +1,795 @@
+{
+ "IV-1_r3 optimized": {
+  "case": "IV-1_r3",
+  "plan": "optimized",
+  "arm": "M1",
+  "view_reproduces_tier1": true,
+  "view_fields_differ": [],
+  "replays": {
+   "base V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base V1": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base V2": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base V3": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base V4": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base V5": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base V6": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base V7": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base VM1": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base VM4": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base VM5": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "base VS1": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "stress_early V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "stress_inflation V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "stress_healthcare V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "lower_returns V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "higher_inflation V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "higher_volatility V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "resampled_history V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "social_security_cut V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   },
+   "tax_cuts_expire_early V0": {
+    "max_abs": {
+     "spend_real": 0.0,
+     "x_n": 0.0,
+     "w_n": 0.0,
+     "d_n": 0.0,
+     "bal_n": 0.0,
+     "tax_n": 0.0,
+     "O_n": 0.0
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.0,
+    "spend_max_rel_need": 0.0,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 0.0,
+    "pass": true
+   }
+  },
+  "figures_counters_v0": {
+   "figures_max_abs_diff": 0.0,
+   "figures_diff": {},
+   "events_differ": [],
+   "ties_equal": true,
+   "pass": true
+  },
+  "worst": {
+   "max_abs_usd": 0.0,
+   "spend_rel_need": 0.0
+  },
+  "pass": true,
+  "wall_s": 10.1
+ },
+ "IV-1_r3@S2 optimized": {
+  "case": "IV-1_r3@S2",
+  "plan": "optimized",
+  "arm": "S2",
+  "view_reproduces_tier1": true,
+  "view_fields_differ": [],
+  "replays": {
+   "base V0": {
+    "max_abs": {
+     "spend_real": 0.000279,
+     "x_n": 0.646896,
+     "w_n": 3.065341,
+     "d_n": 1.718741,
+     "bal_n": 13.810196,
+     "tax_n": 1.457644,
+     "O_n": 5.870911
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.471154,
+    "spend_max_rel_need": 2.855117664681974e-09,
+    "conv_total_diff_nominal_max": 1.8072,
+    "p2_balance_max": 20540844.4446,
+    "pass": true
+   },
+   "base V1": {
+    "max_abs": {
+     "spend_real": 0.000228,
+     "x_n": 0.646896,
+     "w_n": 4.717336,
+     "d_n": 1.899606,
+     "bal_n": 4.717336,
+     "tax_n": 1.309061,
+     "O_n": 8.727071
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.471154,
+    "spend_max_rel_need": 2.331522016349631e-09,
+    "conv_total_diff_nominal_max": 0.6763,
+    "p2_balance_max": 21157024.3387,
+    "pass": true
+   },
+   "base V2": {
+    "max_abs": {
+     "spend_real": 0.000279,
+     "x_n": 0.646896,
+     "w_n": 3.065341,
+     "d_n": 1.718741,
+     "bal_n": 13.810196,
+     "tax_n": 1.457644,
+     "O_n": 5.870911
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.471154,
+    "spend_max_rel_need": 2.855117664681974e-09,
+    "conv_total_diff_nominal_max": 1.8072,
+    "p2_balance_max": 20540844.4446,
+    "pass": true
+   },
+   "base V3": {
+    "max_abs": {
+     "spend_real": 0.000279,
+     "x_n": 0.646896,
+     "w_n": 3.065341,
+     "d_n": 1.718741,
+     "bal_n": 13.810195,
+     "tax_n": 1.457644,
+     "O_n": 5.870911
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.471154,
+    "spend_max_rel_need": 2.855117664681974e-09,
+    "conv_total_diff_nominal_max": 1.8072,
+    "p2_balance_max": 20724530.6056,
+    "pass": true
+   },
+   "base V4": {
+    "max_abs": {
+     "spend_real": 0.002444,
+     "x_n": 0.0,
+     "w_n": 0.614065,
+     "d_n": 0.56117,
+     "bal_n": 1.231191,
+     "tax_n": 0.068701,
+     "O_n": 0.38256
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.091067,
+    "spend_max_rel_need": 2.5044284710125666e-08,
+    "conv_total_diff_nominal_max": 0.0,
+    "p2_balance_max": 25953610.2975,
+    "pass": true
+   },
+   "base V5": {
+    "max_abs": {
+     "spend_real": 0.000981,
+     "x_n": 3.821106,
+     "w_n": 4.533383,
+     "d_n": 2.360797,
+     "bal_n": 23.669853,
+     "tax_n": 2.077632,
+     "O_n": 8.386759
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 1.88999,
+    "spend_max_rel_need": 1.0047691423485285e-08,
+    "conv_total_diff_nominal_max": 2.8211,
+    "p2_balance_max": 20560328.3948,
+    "pass": true
+   },
+   "base V6": {
+    "max_abs": {
+     "spend_real": 7.7e-05,
+     "x_n": 0.368272,
+     "w_n": 2.376466,
+     "d_n": 2.464225,
+     "bal_n": 9.95422,
+     "tax_n": 0.243415,
+     "O_n": 0.928476
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.641768,
+    "spend_max_rel_need": 7.880955689824654e-10,
+    "conv_total_diff_nominal_max": 1.6649,
+    "p2_balance_max": 20540844.4446,
+    "pass": true
+   },
+   "base V7": {
+    "max_abs": {
+     "spend_real": 0.000176,
+     "x_n": 0.416595,
+     "w_n": 3.114016,
+     "d_n": 1.765554,
+     "bal_n": 6.26328,
+     "tax_n": 0.86414,
+     "O_n": 5.76093
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.566438,
+    "spend_max_rel_need": 1.802730934779949e-09,
+    "conv_total_diff_nominal_max": 1.8252,
+    "p2_balance_max": 20540844.4446,
+    "pass": true
+   },
+   "base VM1": {
+    "max_abs": {
+     "spend_real": 0.000279,
+     "x_n": 0.646896,
+     "w_n": 4.553609,
+     "d_n": 1.994881,
+     "bal_n": 7.821043,
+     "tax_n": 1.263627,
+     "O_n": 8.424177
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.471154,
+    "spend_max_rel_need": 2.8551146824001086e-09,
+    "conv_total_diff_nominal_max": 1.6922,
+    "p2_balance_max": 20216083.8768,
+    "pass": true
+   },
+   "base VM4": {
+    "max_abs": {
+     "spend_real": 0.000279,
+     "x_n": 0.646896,
+     "w_n": 3.065341,
+     "d_n": 1.72536,
+     "bal_n": 13.810196,
+     "tax_n": 1.457644,
+     "O_n": 5.870911
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.471154,
+    "spend_max_rel_need": 2.855117664681974e-09,
+    "conv_total_diff_nominal_max": 1.8072,
+    "p2_balance_max": 20540844.4446,
+    "pass": true
+   },
+   "base VM5": {
+    "max_abs": {
+     "spend_real": 0.000354,
+     "x_n": 0.661032,
+     "w_n": 3.102458,
+     "d_n": 1.765554,
+     "bal_n": 13.791977,
+     "tax_n": 1.447982,
+     "O_n": 5.939701
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.426622,
+    "spend_max_rel_need": 3.6270626862235283e-09,
+    "conv_total_diff_nominal_max": 1.8195,
+    "p2_balance_max": 20540844.4446,
+    "pass": true
+   },
+   "base VS1": {
+    "max_abs": {
+     "spend_real": 0.000279,
+     "x_n": 0.646896,
+     "w_n": 3.065341,
+     "d_n": 1.718741,
+     "bal_n": 11.216046,
+     "tax_n": 1.457644,
+     "O_n": 5.830575
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.471154,
+    "spend_max_rel_need": 2.855117664681974e-09,
+    "conv_total_diff_nominal_max": 1.6436,
+    "p2_balance_max": 20540844.4446,
+    "pass": true
+   },
+   "stress_early V0": {
+    "max_abs": {
+     "spend_real": 0.003938,
+     "x_n": 0.347212,
+     "w_n": 4.47718,
+     "d_n": 1.585457,
+     "bal_n": 6.046427,
+     "tax_n": 1.242417,
+     "O_n": 8.282783
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.380522,
+    "spend_max_rel_need": 4.035626712782141e-08,
+    "conv_total_diff_nominal_max": 1.7056,
+    "p2_balance_max": 16506476.0185,
+    "pass": true
+   },
+   "stress_inflation V0": {
+    "max_abs": {
+     "spend_real": 0.002298,
+     "x_n": 0.63743,
+     "w_n": 5.505397,
+     "d_n": 1.745598,
+     "bal_n": 5.538125,
+     "tax_n": 1.527748,
+     "O_n": 10.184984
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.25904,
+    "spend_max_rel_need": 2.3543914211616648e-08,
+    "conv_total_diff_nominal_max": 1.2414,
+    "p2_balance_max": 20178521.1513,
+    "pass": true
+   },
+   "stress_healthcare V0": {
+    "max_abs": {
+     "spend_real": 0.004018,
+     "x_n": 0.650605,
+     "w_n": 10.298905,
+     "d_n": 1.664102,
+     "bal_n": 10.298905,
+     "tax_n": 2.857946,
+     "O_n": 19.052975
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.426128,
+    "spend_max_rel_need": 4.117113836895998e-08,
+    "conv_total_diff_nominal_max": 1.7835,
+    "p2_balance_max": 20141916.2794,
+    "pass": true
+   },
+   "lower_returns V0": {
+    "max_abs": {
+     "spend_real": 0.002077,
+     "x_n": 0.378312,
+     "w_n": 4.767253,
+     "d_n": 1.616301,
+     "bal_n": 4.767253,
+     "tax_n": 1.322913,
+     "O_n": 8.819418
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.426595,
+    "spend_max_rel_need": 2.1282402007622705e-08,
+    "conv_total_diff_nominal_max": 1.5468,
+    "p2_balance_max": 15916062.3608,
+    "pass": true
+   },
+   "higher_inflation V0": {
+    "max_abs": {
+     "spend_real": 0.066395,
+     "x_n": 0.65891,
+     "w_n": 4.99938,
+     "d_n": 1.89556,
+     "bal_n": 5.374328,
+     "tax_n": 1.387328,
+     "O_n": 9.248853
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.433381,
+    "spend_max_rel_need": 6.803563597122239e-07,
+    "conv_total_diff_nominal_max": 1.7344,
+    "p2_balance_max": 19873218.9146,
+    "pass": true
+   },
+   "higher_volatility V0": {
+    "max_abs": {
+     "spend_real": 0.001132,
+     "x_n": 0.529822,
+     "w_n": 6.380223,
+     "d_n": 1.870442,
+     "bal_n": 17.288229,
+     "tax_n": 1.198335,
+     "O_n": 11.803413
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.526956,
+    "spend_max_rel_need": 1.1597808321988807e-08,
+    "conv_total_diff_nominal_max": 1.9714,
+    "p2_balance_max": 26438564.7765,
+    "pass": true
+   },
+   "resampled_history V0": {
+    "max_abs": {
+     "spend_real": 3.5e-05,
+     "x_n": 0.960187,
+     "w_n": 8.592428,
+     "d_n": 5.15329,
+     "bal_n": 15.748671,
+     "tax_n": 2.384399,
+     "O_n": 15.895991
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 2.337389,
+    "spend_max_rel_need": 3.5462880292472647e-10,
+    "conv_total_diff_nominal_max": 2.1979,
+    "p2_balance_max": 81271055.6382,
+    "pass": true
+   },
+   "social_security_cut V0": {
+    "max_abs": {
+     "spend_real": 0.022513,
+     "x_n": 0.85273,
+     "w_n": 2.859919,
+     "d_n": 1.685354,
+     "bal_n": 4.556258,
+     "tax_n": 1.46587,
+     "O_n": 5.863481
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.414053,
+    "spend_max_rel_need": 2.3069321241827267e-07,
+    "conv_total_diff_nominal_max": 1.3719,
+    "p2_balance_max": 19458626.2317,
+    "pass": true
+   },
+   "tax_cuts_expire_early V0": {
+    "max_abs": {
+     "spend_real": 0.00011,
+     "x_n": 0.696395,
+     "w_n": 2.521314,
+     "d_n": 1.700314,
+     "bal_n": 14.740854,
+     "tax_n": 1.198946,
+     "O_n": 4.795783
+    },
+    "success_disagree": 0,
+    "first_fail_disagree": 0,
+    "heirs_max_abs": 0.428412,
+    "spend_max_rel_need": 1.131210676310271e-09,
+    "conv_total_diff_nominal_max": 2.0127,
+    "p2_balance_max": 20299264.5007,
+    "pass": true
+   }
+  },
+  "worst": {
+   "max_abs_usd": 23.669852558523417,
+   "spend_rel_need": 6.803563597122239e-07
+  },
+  "pass": true,
+  "wall_s": 4.2
+ }
+}

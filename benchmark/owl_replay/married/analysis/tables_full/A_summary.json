@@ -1,0 +1,293 @@
+{
+ "records_by_arm": {
+  "M1": {
+   "ok": 70,
+   "owl_failed": 26
+  },
+  "single": {
+   "ok": 32,
+   "owl_failed": 20
+  },
+  "S2": {
+   "ok": 60,
+   "owl_failed": 10
+  },
+  "S2-60": {
+   "ok": 70,
+   "owl_failed": 0
+  },
+  "S1": {
+   "ok": 64,
+   "owl_failed": 6
+  },
+  "xmax167": {
+   "ok": 8,
+   "owl_failed": 0
+  }
+ },
+ "m1_ok_records": 70,
+ "m1_ok_by_spec": {
+  "BR-7": 8,
+  "BU-4": 8,
+  "IV-1": 8,
+  "IV-2": 8,
+  "IV-3": 8,
+  "IV-5": 8,
+  "IV-7": 8,
+  "SR-2": 6,
+  "SR-3": 8
+ },
+ "max_iteration_plans": [
+  "IV-1_r1@S2 optimized",
+  "IV-1_r6@S2 optimized",
+  "IV-1_r5@xmax167 optimized",
+  "IV-1_r6@xmax167 optimized",
+  "IV-2_r0 optimized",
+  "SR-2_r1 optimized",
+  "SR-2_r2 optimized",
+  "SR-2_r3 optimized",
+  "SR-3_r6 optimized",
+  "BU-4_r1@single optimized",
+  "BU-4_r1@single base",
+  "BU-4_r2@single optimized",
+  "BR-7_r1@single optimized",
+  "IV-2_r3@S2 optimized",
+  "SR-2_r3@S2 optimized",
+  "SR-3_r5@S2 optimized",
+  "SR-2_r3@S2-60 optimized",
+  "SR-3_r6@S2-60 optimized"
+ ],
+ "gap_pct_max_ok_plans": 2.4974188338576457,
+ "optimized_below_base_beyond_gap": [
+  {
+   "case": "BU-4_r0",
+   "optimized_minus_base_pct": -0.138
+  },
+  {
+   "case": "BU-4_r0@S2",
+   "optimized_minus_base_pct": -0.554
+  },
+  {
+   "case": "BU-4_r0@S2-60",
+   "optimized_minus_base_pct": -0.165
+  }
+ ],
+ "run_counts_full_totals": {
+  "replay": {
+   "cells": 23174,
+   "finished": 23174,
+   "status": {
+    "ok": 22430,
+    "skipped": 744
+   }
+  },
+  "truth F03": {
+   "cells": 2204,
+   "finished": 2204,
+   "status": {
+    "ok": 2204
+   }
+  },
+  "truth today": {
+   "cells": 30,
+   "finished": 30,
+   "status": {
+    "ok": 30
+   }
+  }
+ },
+ "run_counts_tier2": {
+  "complete": true,
+  "totals": {
+   "replay": {
+    "cells": 2268,
+    "finished": 2268,
+    "status": {
+     "ok": 2196,
+     "skipped": 72
+    },
+    "cell_s": 8428.2
+   },
+   "truth F03": {
+    "cells": 120,
+    "finished": 120,
+    "status": {
+     "ok": 120
+    },
+    "cell_s": 1335.0
+   },
+   "truth today": {
+    "cells": 12,
+    "finished": 12,
+    "status": {
+     "ok": 12
+    },
+    "cell_s": 861.7
+   }
+  },
+  "errors": {
+   "log_error_lines_tier2": [],
+   "tmp_files": [],
+   "stray_files": [],
+   "running_tier2_drivers_pid_files": []
+  }
+ },
+ "pins": {
+  "replay_date_pin": {
+   "2026-12-06": 31094
+  },
+  "replay_rules_rev": {
+   "2026-12-06b": 31094
+  },
+  "truth_date_pin_married": {
+   "2026-12-06": 2770
+  },
+  "tier2_replay_ok_by_date_pin_rules_rev": {
+   "2026-12-06 2026-12-06b": 2196
+  },
+  "tier2_truth_ok_by_date_pin": {
+   "2026-12-06": 132
+  },
+  "all_ok_replay_cells": 33290,
+  "all_married_truth_cells": 2902
+ },
+ "state_tax_check": {
+  "plans_with_state_tax": 512,
+  "pass": 512,
+  "states": [
+   "CA",
+   "FL",
+   "MN",
+   "NJ",
+   "NV",
+   "NY",
+   "OR",
+   "TN",
+   "TX",
+   "WA"
+  ],
+  "pass_by_spec_arm": {
+   "BR-7 M1": "16/16",
+   "BR-7 S1": "16/16",
+   "BR-7 S2": "16/16",
+   "BR-7 S2-60": "16/16",
+   "BR-7 single": "8/8",
+   "BU-4 M1": "16/16",
+   "BU-4 S1": "16/16",
+   "BU-4 S2": "16/16",
+   "BU-4 S2-60": "16/16",
+   "BU-4 single": "8/8",
+   "IV-2 M1": "16/16",
+   "IV-2 S1": "16/16",
+   "IV-2 S2": "16/16",
+   "IV-2 S2-60": "16/16",
+   "IV-2 single": "8/8",
+   "IV-3 M1": "16/16",
+   "IV-3 S1": "16/16",
+   "IV-3 S2": "16/16",
+   "IV-3 S2-60": "16/16",
+   "IV-3 single": "8/8",
+   "IV-5 M1": "16/16",
+   "IV-5 S1": "16/16",
+   "IV-5 S2": "16/16",
+   "IV-5 S2-60": "16/16",
+   "IV-5 single": "8/8",
+   "IV-7 M1": "16/16",
+   "IV-7 S1": "16/16",
+   "IV-7 S2": "16/16",
+   "IV-7 S2-60": "16/16",
+   "IV-7 single": "8/8",
+   "SR-2 M1": "12/12",
+   "SR-2 S1": "4/4",
+   "SR-2 S2": "2/2",
+   "SR-2 S2-60": "12/12",
+   "SR-3 M1": "16/16",
+   "SR-3 S1": "12/12",
+   "SR-3 S2": "6/6",
+   "SR-3 S2-60": "16/16"
+  },
+  "fidelity_max_abs_all": 0.002762,
+  "owl_loop_lifetime_diff_pct_range": [
+   -9e-05,
+   0.00079
+  ],
+  "owl_loop_max_abs_year_diff_all": 0.267,
+  "plain_lifetime_diff_pct_range": [
+   -0.11972,
+   0.11427
+  ],
+  "plain_max_abs_year_diff_all": 111.5964,
+  "cases_without_state_tax": 0,
+  "their_owl_state_tax_all_zero": true
+ },
+ "gate_review": {
+  "verdict": "strict gates fail on E3 (2 cells), E4 (4 plans) and E7 (15 cells); every failure is on Owl's side (its accepted loop iterate is off its own exact formulas) or in E7's harness tolerances (a 0.1% bequest floor and cent-exact pins); none points at the replay",
+  "E3_failing": [
+   "SR-2_r3@S2 base",
+   "SR-2_r3@S2-60 base"
+  ],
+  "E4_failing": [
+   "BU-4_r0@single optimized",
+   "BU-4_r1@single optimized",
+   "BU-4_r1@single base",
+   "BU-4_r2@single optimized"
+  ],
+  "E4_failing_convergence": {
+   "BU-4_r0@single optimized": "oscillatory (cycle length 3)",
+   "BU-4_r1@single optimized": "max iteration",
+   "BU-4_r1@single base": "max iteration",
+   "BU-4_r2@single optimized": "max iteration"
+  },
+  "E7": {
+   "ok": false,
+   "cells": 166,
+   "pass": 151,
+   "failing": [
+    "IV-2_r1 base",
+    "IV-3_r6 base",
+    "BR-7_r4 base",
+    "BU-4_r1@S2 optimized",
+    "BU-4_r1@S2 base",
+    "BU-4_r2@S2 optimized",
+    "BU-4_r2@S2 base",
+    "IV-2_r0@S2 base",
+    "IV-2_r1@S2 base",
+    "IV-3_r0@S2 base",
+    "IV-5_r0@S2 base",
+    "IV-7_r1@S2 base",
+    "BR-7_r0@S2 base",
+    "BR-7_r1@S2 base",
+    "SR-2_r3@S2 base"
+   ]
+  }
+ },
+ "e10_section_a": {
+  "pass": true
+ },
+ "e10_sections": {
+  "A_pass": true,
+  "B": {
+   "scope": "every F03 truth cell of the full grid, every scenario (full_truth_m1_f03, full_truth_single_version, full_truth_s2, full_truth_s2_base, full_truth_s2_60, full_truth_s1)",
+   "gates": "status ok, date_pin, setup from the cache; per-person sums equal the household keys within $0.011; under M1 p2's conversions and withdrawals exactly 0 on every solved path; in the survivor arms the deceased's conversions and withdrawals at most $0.01 from n_d",
+   "cells": 2204,
+   "pass_cells": 2204,
+   "pass": true,
+   "by_set": {
+    "full_truth_m1_f03": "1240/1240",
+    "full_truth_single_version": "480/480",
+    "full_truth_s2": "160/160",
+    "full_truth_s2_base": "88/88",
+    "full_truth_s2_60": "124/124",
+    "full_truth_s1": "112/112"
+   }
+  }
+ },
+ "flagged_plans_pending_owner": [
+  "SR-2_r3@S2 base",
+  "SR-2_r3@S2-60 base",
+  "BU-4_r0@single optimized",
+  "BU-4_r1@single optimized",
+  "BU-4_r1@single base",
+  "BU-4_r2@single optimized"
+ ]
+}

@@ -1,0 +1,66 @@
+M1 records ok: 70
+M1 pooled                          owl  31.82% (n=140000)
+   V0    fail  32.49%  n= 140000  rule@0.1%   627 (0.448/100)  rule@bm   87
+   V6    fail  32.19%  n= 140000  rule@0.1%   342 (0.244/100)  rule@bm   33
+   V7    fail  32.32%  n= 140000  rule@0.1%   450 (0.321/100)  rule@bm   55
+   VM1   fail  32.49%  n= 140000  rule@0.1%   625 (0.446/100)  rule@bm   87
+   VM5   fail  32.47%  n= 140000  rule@0.1%   615 (0.439/100)  rule@bm   83
+M1 optimized VM4                   owl  31.02% (n=70000)
+   V0    fail  31.89%  n=  70000  rule@0.1%   426 (0.609/100)  rule@bm   67
+   VM4   fail  31.89%  n=  70000  rule@0.1%   426 (0.609/100)  rule@bm   67
+M1 IV-1 (8)                        owl  22.18% (n=16000)
+   V0    fail  22.60%  n=  16000  rule@0.1%    49 (0.306/100)  rule@bm    9
+M1 BU-4 (8)                        owl  44.69% (n=16000)
+   V0    fail  45.37%  n=  16000  rule@0.1%    55 (0.344/100)  rule@bm    0
+M1 IV-2 (8)                        owl  17.94% (n=16000)
+   V0    fail  18.71%  n=  16000  rule@0.1%    85 (0.531/100)  rule@bm   17
+M1 IV-3 (8)                        owl  19.86% (n=16000)
+   V0    fail  20.72%  n=  16000  rule@0.1%   103 (0.644/100)  rule@bm   21
+M1 IV-5 (8)                        owl  19.54% (n=16000)
+   V0    fail  19.93%  n=  16000  rule@0.1%    44 (0.275/100)  rule@bm    6
+M1 IV-7 (8)                        owl  20.16% (n=16000)
+   V0    fail  20.69%  n=  16000  rule@0.1%    59 (0.369/100)  rule@bm    5
+M1 BR-7 (8)                        owl  27.84% (n=16000)
+   V0    fail  29.05%  n=  16000  rule@0.1%   132 (0.825/100)  rule@bm   26
+M1 SR-2 (6)                        owl  63.89% (n=12000)
+   V0    fail  64.42%  n=  12000  rule@0.1%    44 (0.367/100)  rule@bm    1
+M1 SR-3 (8)                        owl  58.31% (n=16000)
+   V0    fail  58.92%  n=  16000  rule@0.1%    56 (0.350/100)  rule@bm    2
+single versions ok: 32
+single versions                    owl  28.99% (n=64000)
+   V0    fail  30.07%  n=  64000  rule@0.1%   540 (0.844/100)  rule@bm  160
+   V6    fail  29.71%  n=  64000  rule@0.1%   342 (0.534/100)  rule@bm   80
+   V7    fail  29.85%  n=  64000  rule@0.1%   409 (0.639/100)  rule@bm   98
+T6 paired (32 records): married rule@0.1% 266 vs single 540; per 100 0.416 vs 0.844 diff -0.428; at bm 41 vs 160
+@S2 base scenario (60)             owl  28.89% (n=12000)
+   V0    fail  29.48%  n=  12000  rule@0.1%    40 (0.333/100)  rule@bm    0
+   V7    fail  29.32%  n=  12000  rule@0.1%    31 (0.258/100)  rule@bm    0
+@S2-60 base scenario (70)          owl  14.65% (n=14000)
+   V0    fail  15.24%  n=  14000  rule@0.1%    55 (0.393/100)  rule@bm    6
+   V7    fail  15.04%  n=  14000  rule@0.1%    38 (0.271/100)  rule@bm    4
+@S1 base scenario (64)             owl  29.35% (n=12800)
+   V0    fail  29.98%  n=  12800  rule@0.1%    61 (0.477/100)  rule@bm    3
+   V7    fail  29.89%  n=  12800  rule@0.1%    44 (0.344/100)  rule@bm    1
+@S2 IV-1+BU-4 10 scen (16)         owl  42.82% (n=32000)
+   V0    fail  43.14%  n=  32000  rule@0.1%    51 (0.159/100)  rule@bm    2
+   V7    fail  42.96%  n=  32000  rule@0.1%    28 (0.087/100)  rule@bm    1
+   VS1   fail  43.14%  n=  32000  rule@0.1%    51 (0.159/100)  rule@bm    2
+M1 base scen, S2 records (60)      owl  19.73% (n=12000)
+   V0    fail  20.50%  n=  12000  rule@0.1%    60 (0.500/100)  rule@bm    7
+Tier 2 couples ok: ['age_gap_couple', 'big_ira_couple', 'couple50', 'couple_doc', 'modest_couple', 'tests_couple']
+Tier 2                             owl  24.38% (n=12000)
+   V0    fail  26.29%  n=  12000  rule@0.1%   189 (1.575/100)  rule@bm   87
+   V6    fail  24.96%  n=  12000  rule@0.1%    46 (0.383/100)  rule@bm    7
+   V7    fail  25.94%  n=  12000  rule@0.1%   149 (1.242/100)  rule@bm   53
+   VM1   fail  26.31%  n=  12000  rule@0.1%   191 (1.592/100)  rule@bm   87
+   VM3   fail  26.31%  n=  12000  rule@0.1%   194 (1.617/100)  rule@bm   85
+Tier 2 optimized VM2               owl  23.18% (n=6000)
+   V0    fail  25.98%  n=   6000  rule@0.1%   150 (2.500/100)  rule@bm   83
+   VM2   fail  25.98%  n=   6000  rule@0.1%   149 (2.483/100)  rule@bm   80
+   VM2r  fail  25.98%  n=   6000  rule@0.1%   150 (2.500/100)  rule@bm   83
+   age_gap_couple   optimized V0 rule@0.1% 39
+   big_ira_couple   optimized V0 rule@0.1% 2
+   couple50         optimized V0 rule@0.1% 22
+   couple_doc       optimized V0 rule@0.1% 23
+   modest_couple    optimized V0 rule@0.1% 35
+   tests_couple     optimized V0 rule@0.1% 29

@@ -1,0 +1,823 @@
+{
+ "check": "E2 (probe, part C)",
+ "date_pin": "2026-12-06",
+ "C_solved_plans": {
+  "plans_checked": 18,
+  "cases_not_ok": [
+   "SR-5_r3"
+  ],
+  "cases_not_ok_status": {
+   "SR-5_r3": "owl_failed"
+  },
+  "pass_by_arm": {
+   "M1": "16/16",
+   "S2": "2/2"
+  },
+  "pass": true,
+  "rows": [
+   {
+    "case": "IV-5_r0",
+    "arm": "M1",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": -0.003,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 34,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 34,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 25,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.014,
+      0.014
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -0.307
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r0",
+    "arm": "M1",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": -0.003,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 34,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 34,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 25,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.014,
+      0.014
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -0.307
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r2",
+    "arm": "M1",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": 0.004,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 35,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 35,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 23,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0055,
+      0.0055
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -0.323
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r2",
+    "arm": "M1",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": 0.004,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 35,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 35,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 23,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0055,
+      0.0055
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -0.323
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r1",
+    "arm": "M1",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": -0.002,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 34,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 34,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 25,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0105,
+      0.0105
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -0.304
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r1",
+    "arm": "M1",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": -0.002,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 34,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 34,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 25,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0105,
+      0.0105
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -0.304
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r4",
+    "arm": "M1",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": -0.003,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 35,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 35,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 23,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0038,
+      0.0038
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -1.749
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r4",
+    "arm": "M1",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": -0.003,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 35,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 35,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 23,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0038,
+      0.0038
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -1.749
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r5",
+    "arm": "M1",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": -0.001,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 36,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 36,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 22,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.012,
+      0.012
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -0.314
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r5",
+    "arm": "M1",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": -0.001,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 36,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 36,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 22,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.012,
+      0.012
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -0.314
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r2@S2",
+    "arm": "S2",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": 0.004,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 25,
+     "i_d": 0,
+     "i_s": 1,
+     "N_n": 35,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "n_d_expected": 25,
+     "n_d_ok": true,
+     "filing_mfj_then_single": true,
+     "ss_before_n_d_minus_m1_max_abs": 0.0,
+     "ss_before_n_d_ok": true,
+     "i_d_is_p1": true,
+     "p2_total_max_before_n_d": 3.08,
+     "p1_total_max_from_n_d": 0.0,
+     "non_holder_flow_max": {
+      "w": 0.0,
+      "x": 1.0,
+      "d": 0.0
+     },
+     "token_ok": true,
+     "p2_pretax_start": 1.0
+    },
+    "pass": true
+   },
+   {
+    "case": "IV-5_r2@S2",
+    "arm": "S2",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": 0.004,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 25,
+     "i_d": 0,
+     "i_s": 1,
+     "N_n": 35,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "n_d_expected": 25,
+     "n_d_ok": true,
+     "filing_mfj_then_single": true,
+     "ss_before_n_d_minus_m1_max_abs": 0.0,
+     "ss_before_n_d_ok": true,
+     "i_d_is_p1": true,
+     "p2_total_max_before_n_d": 2.14,
+     "p1_total_max_from_n_d": 0.0,
+     "non_holder_flow_max": {
+      "w": 0.12,
+      "x": 0.0,
+      "d": 0.0
+     },
+     "token_ok": true,
+     "p2_pretax_start": 1.0
+    },
+    "pass": true
+   },
+   {
+    "case": "BU-4_r0",
+    "arm": "M1",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": 0.003,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 26,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 26,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 26,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0019,
+      0.0019
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": 0.002
+    },
+    "pass": true
+   },
+   {
+    "case": "BU-4_r0",
+    "arm": "M1",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": 0.003,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 26,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 26,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 26,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0019,
+      0.0019
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": 0.002
+    },
+    "pass": true
+   },
+   {
+    "case": "BU-4_r1",
+    "arm": "M1",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": -0.003,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 29,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 29,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 25,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.009,
+      0.009
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -4.271
+    },
+    "pass": true
+   },
+   {
+    "case": "BU-4_r1",
+    "arm": "M1",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": -0.003,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 29,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 29,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 25,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.009,
+      0.009
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -4.271
+    },
+    "pass": true
+   },
+   {
+    "case": "SR-3_r1",
+    "arm": "M1",
+    "plan": "optimized",
+    "checks": {
+     "g0_minus_netSpending": -0.004,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 31,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 31,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 26,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0387,
+      0.0387
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -4.65
+    },
+    "pass": true
+   },
+   {
+    "case": "SR-3_r1",
+    "arm": "M1",
+    "plan": "base",
+    "checks": {
+     "g0_minus_netSpending": -0.004,
+     "g0_ok": true,
+     "N_i": 2,
+     "n_d": 31,
+     "i_d": 0,
+     "i_s": -1,
+     "N_n": 31,
+     "eta": 0.0,
+     "chi": 1.0,
+     "phi_j": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "eta_phi_ok": true,
+     "chi_ok": true,
+     "pias_equal_mapping": true,
+     "p2_max_abs": {
+      "b_ijn": 0.0,
+      "w_ijn": 0.0,
+      "x_in": 0.0,
+      "d_in": 0.0
+     },
+     "p2_exactly_zero": true,
+     "mfj_every_year": true,
+     "n_d_equals_N": true,
+     "ss_minus_probe_ss_max_abs": 0.0,
+     "pias_equal_probe_ss_option_b": true,
+     "ss_probe_ok": true,
+     "ss_both_claimed_years": 26,
+     "ss_both_claimed_diff_pct_of_ss_min_max": [
+      0.0387,
+      0.0387
+     ],
+     "ss_record_ok": true,
+     "ss_lifetime_owl_minus_record_pct": -4.65
+    },
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

@@ -1,0 +1,691 @@
+{
+ "couple_doc": {
+  "names": [
+   "Alex",
+   "Sam"
+  ],
+  "date_of_birth": [
+   "1968-03-15",
+   "1966-08-01"
+  ],
+  "ages_first_year": [
+   58,
+   60
+  ],
+  "life_expectancy": [
+   92,
+   88
+  ],
+  "horizons": [
+   35,
+   29
+  ],
+  "N_n": 35,
+  "n_d": 29,
+  "i_d (dies first)": 1,
+  "i_s (survivor)": 0,
+  "survivor_years": 6,
+  "first_death_last_year": 2054,
+  "plan_last_year": 2060,
+  "chi_survivor_spending": 0.6,
+  "eta_surplus_to_p2": 0.5,
+  "state": "MN",
+  "taxable_k": [
+   150.0,
+   80.0
+  ],
+  "tax_deferred_k": [
+   900.0,
+   600.0
+  ],
+  "roth_k": [
+   130.0,
+   60.0
+  ],
+  "hsa_k": null,
+  "beta_ij_k": [
+   [
+    150.0,
+    900.0,
+    130.0,
+    0.0
+   ],
+   [
+    80.0,
+    600.0,
+    60.0,
+    0.0
+   ]
+  ],
+  "pia_monthly": [
+   2600,
+   2200
+  ],
+  "ss_ages": [
+   67.0,
+   67.0
+  ],
+  "pension_monthly": null,
+  "zeta_first_year_by_person": [
+   0.0,
+   0.0
+  ],
+  "zeta_first_paid_year_by_person": [
+   2035,
+   2033
+  ],
+  "zeta_year_before_death": [
+   31200.0,
+   26576.0
+  ],
+  "zeta_year_after_death": [
+   31200.0,
+   0.0
+  ],
+  "rho_first_year_by_person": [
+   2043,
+   2041
+  ],
+  "n595": [
+   1,
+   0
+  ],
+  "netSpending_k": 90.0,
+  "maxRothConversion_k": 100.0,
+  "objective": "maxBequest",
+  "timeseries": false,
+  "state_pension_exemption": false,
+  "replay_refusals_other_than_two_people": []
+ },
+ "tests_couple": {
+  "names": [
+   "Alex",
+   "Sam"
+  ],
+  "date_of_birth": [
+   "1964-03-15",
+   "1960-08-01"
+  ],
+  "ages_first_year": [
+   62,
+   66
+  ],
+  "life_expectancy": [
+   92,
+   88
+  ],
+  "horizons": [
+   31,
+   23
+  ],
+  "N_n": 31,
+  "n_d": 23,
+  "i_d (dies first)": 1,
+  "i_s (survivor)": 0,
+  "survivor_years": 8,
+  "first_death_last_year": 2048,
+  "plan_last_year": 2056,
+  "chi_survivor_spending": 0.6,
+  "eta_surplus_to_p2": 0.5,
+  "state": "MN",
+  "taxable_k": [
+   150.0,
+   80.0
+  ],
+  "tax_deferred_k": [
+   900.0,
+   600.0
+  ],
+  "roth_k": [
+   130.0,
+   60.0
+  ],
+  "hsa_k": null,
+  "beta_ij_k": [
+   [
+    150.0,
+    900.0,
+    130.0,
+    0.0
+   ],
+   [
+    80.0,
+    600.0,
+    60.0,
+    0.0
+   ]
+  ],
+  "pia_monthly": [
+   2600,
+   2200
+  ],
+  "ss_ages": [
+   67.0,
+   67.0
+  ],
+  "pension_monthly": null,
+  "zeta_first_year_by_person": [
+   0.0,
+   0.0
+  ],
+  "zeta_first_paid_year_by_person": [
+   2031,
+   2027
+  ],
+  "zeta_year_before_death": [
+   31200.0,
+   26576.0
+  ],
+  "zeta_year_after_death": [
+   31200.0,
+   0.0
+  ],
+  "rho_first_year_by_person": [
+   2039,
+   2035
+  ],
+  "n595": [
+   0,
+   0
+  ],
+  "netSpending_k": 90.0,
+  "maxRothConversion_k": 100.0,
+  "objective": "maxBequest",
+  "timeseries": false,
+  "state_pension_exemption": false,
+  "replay_refusals_other_than_two_people": []
+ },
+ "couple50": {
+  "names": [
+   "Alex",
+   "Sam"
+  ],
+  "date_of_birth": [
+   "1964-03-15",
+   "1960-08-01"
+  ],
+  "ages_first_year": [
+   62,
+   66
+  ],
+  "life_expectancy": [
+   111,
+   103
+  ],
+  "horizons": [
+   50,
+   38
+  ],
+  "N_n": 50,
+  "n_d": 38,
+  "i_d (dies first)": 1,
+  "i_s (survivor)": 0,
+  "survivor_years": 12,
+  "first_death_last_year": 2063,
+  "plan_last_year": 2075,
+  "chi_survivor_spending": 0.6,
+  "eta_surplus_to_p2": 0.5,
+  "state": "MN",
+  "taxable_k": [
+   150.0,
+   80.0
+  ],
+  "tax_deferred_k": [
+   900.0,
+   600.0
+  ],
+  "roth_k": [
+   130.0,
+   60.0
+  ],
+  "hsa_k": null,
+  "beta_ij_k": [
+   [
+    150.0,
+    900.0,
+    130.0,
+    0.0
+   ],
+   [
+    80.0,
+    600.0,
+    60.0,
+    0.0
+   ]
+  ],
+  "pia_monthly": [
+   2600,
+   2200
+  ],
+  "ss_ages": [
+   67.0,
+   67.0
+  ],
+  "pension_monthly": null,
+  "zeta_first_year_by_person": [
+   0.0,
+   0.0
+  ],
+  "zeta_first_paid_year_by_person": [
+   2031,
+   2027
+  ],
+  "zeta_year_before_death": [
+   31200.0,
+   26576.0
+  ],
+  "zeta_year_after_death": [
+   31200.0,
+   0.0
+  ],
+  "rho_first_year_by_person": [
+   2039,
+   2035
+  ],
+  "n595": [
+   0,
+   0
+  ],
+  "netSpending_k": 90.0,
+  "maxRothConversion_k": 100.0,
+  "objective": "maxBequest",
+  "timeseries": false,
+  "state_pension_exemption": false,
+  "replay_refusals_other_than_two_people": []
+ },
+ "big_ira_couple": {
+  "names": [
+   "Lee",
+   "Kim"
+  ],
+  "date_of_birth": [
+   "1954-02-10",
+   "1955-09-30"
+  ],
+  "ages_first_year": [
+   72,
+   71
+  ],
+  "life_expectancy": [
+   89,
+   93
+  ],
+  "horizons": [
+   18,
+   23
+  ],
+  "N_n": 23,
+  "n_d": 18,
+  "i_d (dies first)": 0,
+  "i_s (survivor)": 1,
+  "survivor_years": 5,
+  "first_death_last_year": 2043,
+  "plan_last_year": 2048,
+  "chi_survivor_spending": 0.6,
+  "eta_surplus_to_p2": 0.5,
+  "state": "MN",
+  "taxable_k": [
+   300.0,
+   100.0
+  ],
+  "tax_deferred_k": [
+   3000.0,
+   2000.0
+  ],
+  "roth_k": [
+   100.0,
+   50.0
+  ],
+  "hsa_k": null,
+  "beta_ij_k": [
+   [
+    300.0,
+    3000.0,
+    100.0,
+    0.0
+   ],
+   [
+    100.0,
+    2000.0,
+    50.0,
+    0.0
+   ]
+  ],
+  "pia_monthly": [
+   3200,
+   2800
+  ],
+  "ss_ages": [
+   70.0,
+   70.0
+  ],
+  "pension_monthly": null,
+  "zeta_first_year_by_person": [
+   50688.0,
+   43904.0
+  ],
+  "zeta_first_paid_year_by_person": [
+   2026,
+   2026
+  ],
+  "zeta_year_before_death": [
+   50688.0,
+   43904.0
+  ],
+  "zeta_year_after_death": [
+   0.0,
+   50688.0
+  ],
+  "rho_first_year_by_person": [
+   2027,
+   2028
+  ],
+  "n595": [
+   0,
+   0
+  ],
+  "netSpending_k": 180.0,
+  "maxRothConversion_k": 200.0,
+  "objective": "maxBequest",
+  "timeseries": false,
+  "state_pension_exemption": false,
+  "replay_refusals_other_than_two_people": []
+ },
+ "modest_couple": {
+  "names": [
+   "Dana",
+   "Chris"
+  ],
+  "date_of_birth": [
+   "1957-04-01",
+   "1956-11-11"
+  ],
+  "ages_first_year": [
+   69,
+   70
+  ],
+  "life_expectancy": [
+   91,
+   88
+  ],
+  "horizons": [
+   23,
+   19
+  ],
+  "N_n": 23,
+  "n_d": 19,
+  "i_d (dies first)": 1,
+  "i_s (survivor)": 0,
+  "survivor_years": 4,
+  "first_death_last_year": 2044,
+  "plan_last_year": 2048,
+  "chi_survivor_spending": 0.6,
+  "eta_surplus_to_p2": 0.5,
+  "state": "MN",
+  "taxable_k": [
+   50.0,
+   30.0
+  ],
+  "tax_deferred_k": [
+   350.0,
+   250.0
+  ],
+  "roth_k": [
+   20.0,
+   20.0
+  ],
+  "hsa_k": null,
+  "beta_ij_k": [
+   [
+    50.0,
+    350.0,
+    20.0,
+    0.0
+   ],
+   [
+    30.0,
+    250.0,
+    20.0,
+    0.0
+   ]
+  ],
+  "pia_monthly": [
+   1500,
+   2000
+  ],
+  "ss_ages": [
+   67.0,
+   67.0
+  ],
+  "pension_monthly": null,
+  "zeta_first_year_by_person": [
+   18840.0,
+   25280.0
+  ],
+  "zeta_first_paid_year_by_person": [
+   2026,
+   2026
+  ],
+  "zeta_year_before_death": [
+   18840.0,
+   25280.0
+  ],
+  "zeta_year_after_death": [
+   25280.0,
+   0.0
+  ],
+  "rho_first_year_by_person": [
+   2030,
+   2029
+  ],
+  "n595": [
+   0,
+   0
+  ],
+  "netSpending_k": 62.0,
+  "maxRothConversion_k": 50.0,
+  "objective": "maxBequest",
+  "timeseries": false,
+  "state_pension_exemption": false,
+  "replay_refusals_other_than_two_people": []
+ },
+ "age_gap_couple": {
+  "names": [
+   "Chris",
+   "Jamie"
+  ],
+  "date_of_birth": [
+   "1952-04-21",
+   "1972-10-02"
+  ],
+  "ages_first_year": [
+   74,
+   54
+  ],
+  "life_expectancy": [
+   86,
+   93
+  ],
+  "horizons": [
+   13,
+   40
+  ],
+  "N_n": 40,
+  "n_d": 13,
+  "i_d (dies first)": 0,
+  "i_s (survivor)": 1,
+  "survivor_years": 27,
+  "first_death_last_year": 2038,
+  "plan_last_year": 2065,
+  "chi_survivor_spending": 0.6,
+  "eta_surplus_to_p2": 0.5,
+  "state": "MN",
+  "taxable_k": [
+   100.0,
+   50.0
+  ],
+  "tax_deferred_k": [
+   500.0,
+   250.0
+  ],
+  "roth_k": [
+   20.0,
+   40.0
+  ],
+  "hsa_k": null,
+  "beta_ij_k": [
+   [
+    100.0,
+    500.0,
+    20.0,
+    0.0
+   ],
+   [
+    50.0,
+    250.0,
+    40.0,
+    0.0
+   ]
+  ],
+  "pia_monthly": [
+   2600,
+   1400
+  ],
+  "ss_ages": [
+   70.0,
+   67.0
+  ],
+  "pension_monthly": null,
+  "zeta_first_year_by_person": [
+   41184.0,
+   0.0
+  ],
+  "zeta_first_paid_year_by_person": [
+   2026,
+   2039
+  ],
+  "zeta_year_before_death": [
+   41184.0,
+   0.0
+  ],
+  "zeta_year_after_death": [
+   0.0,
+   39926.0
+  ],
+  "rho_first_year_by_person": [
+   2026,
+   2047
+  ],
+  "n595": [
+   0,
+   6
+  ],
+  "netSpending_k": 79.0,
+  "maxRothConversion_k": 100.0,
+  "objective": "maxBequest",
+  "timeseries": false,
+  "state_pension_exemption": false,
+  "replay_refusals_other_than_two_people": []
+ },
+ "pension_couple": {
+  "names": [
+   "Pat",
+   "Lou"
+  ],
+  "date_of_birth": [
+   "1960-06-14",
+   "1963-01-30"
+  ],
+  "ages_first_year": [
+   66,
+   63
+  ],
+  "life_expectancy": [
+   87,
+   91
+  ],
+  "horizons": [
+   22,
+   29
+  ],
+  "N_n": 29,
+  "n_d": 22,
+  "i_d (dies first)": 0,
+  "i_s (survivor)": 1,
+  "survivor_years": 7,
+  "first_death_last_year": 2047,
+  "plan_last_year": 2054,
+  "chi_survivor_spending": 0.6,
+  "eta_surplus_to_p2": 0.5,
+  "state": "MN",
+  "taxable_k": [
+   40.0,
+   20.0
+  ],
+  "tax_deferred_k": [
+   250.0,
+   150.0
+  ],
+  "roth_k": [
+   10.0,
+   10.0
+  ],
+  "hsa_k": null,
+  "beta_ij_k": [
+   [
+    40.0,
+    250.0,
+    10.0,
+    0.0
+   ],
+   [
+    20.0,
+    150.0,
+    10.0,
+    0.0
+   ]
+  ],
+  "pia_monthly": [
+   1700,
+   1300
+  ],
+  "ss_ages": [
+   67.0,
+   67.0
+  ],
+  "pension_monthly": [
+   1500,
+   0
+  ],
+  "zeta_first_year_by_person": [
+   0.0,
+   0.0
+  ],
+  "zeta_first_paid_year_by_person": [
+   2027,
+   2030
+  ],
+  "zeta_year_before_death": [
+   20400.0,
+   15600.0
+  ],
+  "zeta_year_after_death": [
+   0.0,
+   20400.0
+  ],
+  "rho_first_year_by_person": [
+   2035,
+   2038
+  ],
+  "n595": [
+   0,
+   0
+  ],
+  "netSpending_k": 54.0,
+  "maxRothConversion_k": 50.0,
+  "objective": "maxBequest",
+  "timeseries": false,
+  "state_pension_exemption": false,
+  "replay_refusals_other_than_two_people": []
+ }
+}

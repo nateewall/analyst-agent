@@ -1,0 +1,384 @@
+{
+ "t4": {
+  "couple_doc optimized": {
+   "rmd_over_cap_path_years": 313,
+   "older_py": 200,
+   "younger_py": 311,
+   "path_years_counted_for_both": 198,
+   "older_share_by_path_years": 0.3913894324853229,
+   "older_share_by_usd": 0.10648381756451017,
+   "rmd_first_year_by_person": [
+    17,
+    15
+   ],
+   "older": 1,
+   "n_d": 29
+  },
+  "couple_doc base": {
+   "rmd_over_cap_path_years": 299,
+   "older_py": 167,
+   "younger_py": 297,
+   "path_years_counted_for_both": 165,
+   "older_share_by_path_years": 0.3599137931034483,
+   "older_share_by_usd": 0.08277647685227743,
+   "rmd_first_year_by_person": [
+    17,
+    15
+   ],
+   "older": 1,
+   "n_d": 29
+  },
+  "tests_couple optimized": {
+   "rmd_over_cap_path_years": 383,
+   "older_py": 162,
+   "younger_py": 383,
+   "path_years_counted_for_both": 162,
+   "older_share_by_path_years": 0.29724770642201837,
+   "older_share_by_usd": 0.07937483999341081,
+   "rmd_first_year_by_person": [
+    13,
+    9
+   ],
+   "older": 1,
+   "n_d": 23
+  },
+  "tests_couple base": {
+   "rmd_over_cap_path_years": 506,
+   "older_py": 184,
+   "younger_py": 505,
+   "path_years_counted_for_both": 183,
+   "older_share_by_path_years": 0.26705370101596515,
+   "older_share_by_usd": 0.035518094720339996,
+   "rmd_first_year_by_person": [
+    13,
+    9
+   ],
+   "older": 1,
+   "n_d": 23
+  },
+  "couple50 optimized": {
+   "rmd_over_cap_path_years": 1497,
+   "older_py": 1041,
+   "younger_py": 1493,
+   "path_years_counted_for_both": 1037,
+   "older_share_by_path_years": 0.4108129439621152,
+   "older_share_by_usd": 0.1548782934383177,
+   "rmd_first_year_by_person": [
+    13,
+    9
+   ],
+   "older": 1,
+   "n_d": 38
+  },
+  "couple50 base": {
+   "rmd_over_cap_path_years": 1507,
+   "older_py": 1072,
+   "younger_py": 1451,
+   "path_years_counted_for_both": 1016,
+   "older_share_by_path_years": 0.42489100277447484,
+   "older_share_by_usd": 0.16956857401545197,
+   "rmd_first_year_by_person": [
+    13,
+    9
+   ],
+   "older": 1,
+   "n_d": 38
+  },
+  "big_ira_couple optimized": {
+   "rmd_over_cap_path_years": 647,
+   "older_py": 433,
+   "younger_py": 647,
+   "path_years_counted_for_both": 433,
+   "older_share_by_path_years": 0.4009259259259259,
+   "older_share_by_usd": 0.42428664190675774,
+   "rmd_first_year_by_person": [
+    1,
+    2
+   ],
+   "older": 0,
+   "n_d": 18
+  },
+  "big_ira_couple base": {
+   "rmd_over_cap_path_years": 888,
+   "older_py": 692,
+   "younger_py": 855,
+   "path_years_counted_for_both": 659,
+   "older_share_by_path_years": 0.4473173884938591,
+   "older_share_by_usd": 0.4079372942901844,
+   "rmd_first_year_by_person": [
+    1,
+    2
+   ],
+   "older": 0,
+   "n_d": 18
+  },
+  "modest_couple optimized": {
+   "rmd_over_cap_path_years": 216,
+   "older_py": 121,
+   "younger_py": 216,
+   "path_years_counted_for_both": 121,
+   "older_share_by_path_years": 0.3590504451038576,
+   "older_share_by_usd": 0.2356495804802411,
+   "rmd_first_year_by_person": [
+    4,
+    3
+   ],
+   "older": 1,
+   "n_d": 19
+  },
+  "modest_couple base": {
+   "rmd_over_cap_path_years": 271,
+   "older_py": 227,
+   "younger_py": 271,
+   "path_years_counted_for_both": 227,
+   "older_share_by_path_years": 0.45582329317269077,
+   "older_share_by_usd": 0.1717669552333651,
+   "rmd_first_year_by_person": [
+    4,
+    3
+   ],
+   "older": 1,
+   "n_d": 19
+  },
+  "age_gap_couple optimized": {
+   "rmd_over_cap_path_years": 520,
+   "older_py": 9,
+   "younger_py": 511,
+   "path_years_counted_for_both": 0,
+   "older_share_by_path_years": 0.01730769230769231,
+   "older_share_by_usd": 0.003073455456862062,
+   "rmd_first_year_by_person": [
+    0,
+    21
+   ],
+   "older": 0,
+   "n_d": 13
+  },
+  "age_gap_couple base": {
+   "rmd_over_cap_path_years": 511,
+   "older_py": 15,
+   "younger_py": 496,
+   "path_years_counted_for_both": 0,
+   "older_share_by_path_years": 0.029354207436399216,
+   "older_share_by_usd": 0.008805517061193693,
+   "rmd_first_year_by_person": [
+    0,
+    21
+   ],
+   "older": 0,
+   "n_d": 13
+  }
+ },
+ "vm2": {
+  "couple_doc": {
+   "V0": {
+    "conv_total_real_mean": 397535.232407609,
+    "success": 0.61,
+    "heirs_median": 246483.16886023624,
+    "xmax_other_room_py": 85,
+    "xmax_other_room_usd": 1035331.78,
+    "vm2_moved_py": 0,
+    "vm2_moved_usd": 0.0,
+    "income_cap_conv_cut_usd": 3658873.6
+   },
+   "VM2": {
+    "conv_total_real_mean": 399846.07127821824,
+    "success": 0.61,
+    "heirs_median": 246183.53380872856,
+    "xmax_other_room_py": 86,
+    "xmax_other_room_usd": 1063762.67,
+    "vm2_moved_py": 86,
+    "vm2_moved_usd": 1063762.67,
+    "income_cap_conv_cut_usd": 4583662.23
+   },
+   "VM2_minus_V0_conv_real_per_path": 2310.8388706092373,
+   "VM2_moved_real_per_path": 10637.626699999999,
+   "paths_success_differ": 0
+  },
+  "tests_couple": {
+   "V0": {
+    "conv_total_real_mean": 577250.0652078721,
+    "success": 0.95,
+    "heirs_median": 718239.4446917153,
+    "xmax_other_room_py": 138,
+    "xmax_other_room_usd": 2082936.4,
+    "vm2_moved_py": 0,
+    "vm2_moved_usd": 0.0,
+    "income_cap_conv_cut_usd": 9806354.21
+   },
+   "VM2": {
+    "conv_total_real_mean": 582984.5156864838,
+    "success": 0.95,
+    "heirs_median": 717914.5584381064,
+    "xmax_other_room_py": 142,
+    "xmax_other_room_usd": 2224489.63,
+    "vm2_moved_py": 142,
+    "vm2_moved_usd": 2224489.63,
+    "income_cap_conv_cut_usd": 11863619.65
+   },
+   "VM2_minus_V0_conv_real_per_path": 5734.450478611747,
+   "VM2_moved_real_per_path": 22244.8963,
+   "paths_success_differ": 0
+  },
+  "couple50": {
+   "V0": {
+    "conv_total_real_mean": 430489.4642642808,
+    "success": 0.68,
+    "heirs_median": 396078.50737710216,
+    "xmax_other_room_py": 105,
+    "xmax_other_room_usd": 1560284.58,
+    "vm2_moved_py": 0,
+    "vm2_moved_usd": 0.0,
+    "income_cap_conv_cut_usd": 4863502.42
+   },
+   "VM2": {
+    "conv_total_real_mean": 434191.4345400107,
+    "success": 0.68,
+    "heirs_median": 394717.86765673966,
+    "xmax_other_room_py": 106,
+    "xmax_other_room_usd": 1610907.17,
+    "vm2_moved_py": 106,
+    "vm2_moved_usd": 1610907.17,
+    "income_cap_conv_cut_usd": 6276548.58
+   },
+   "VM2_minus_V0_conv_real_per_path": 3701.9702757298946,
+   "VM2_moved_real_per_path": 16109.071699999999,
+   "paths_success_differ": 0
+  },
+  "big_ira_couple": {
+   "V0": {
+    "conv_total_real_mean": 1254972.0141121582,
+    "success": 1.0,
+    "heirs_median": 2708387.7352895574,
+    "xmax_other_room_py": 212,
+    "xmax_other_room_usd": 9888004.66,
+    "vm2_moved_py": 0,
+    "vm2_moved_usd": 0.0,
+    "income_cap_conv_cut_usd": 26568295.88
+   },
+   "VM2": {
+    "conv_total_real_mean": 1260293.309003453,
+    "success": 1.0,
+    "heirs_median": 2706552.2654452655,
+    "xmax_other_room_py": 215,
+    "xmax_other_room_usd": 10716467.57,
+    "vm2_moved_py": 215,
+    "vm2_moved_usd": 10716467.57,
+    "income_cap_conv_cut_usd": 37944801.73
+   },
+   "VM2_minus_V0_conv_real_per_path": 5321.29489129479,
+   "VM2_moved_real_per_path": 107164.6757,
+   "paths_success_differ": 0
+  },
+  "modest_couple": {
+   "V0": {
+    "conv_total_real_mean": 231002.58909677918,
+    "success": 0.96,
+    "heirs_median": 253641.46647328697,
+    "xmax_other_room_py": 95,
+    "xmax_other_room_usd": 799556.75,
+    "vm2_moved_py": 0,
+    "vm2_moved_usd": 0.0,
+    "income_cap_conv_cut_usd": 3115431.17
+   },
+   "VM2": {
+    "conv_total_real_mean": 231771.22536450502,
+    "success": 0.96,
+    "heirs_median": 253785.78616851574,
+    "xmax_other_room_py": 98,
+    "xmax_other_room_usd": 891444.84,
+    "vm2_moved_py": 98,
+    "vm2_moved_usd": 891444.84,
+    "income_cap_conv_cut_usd": 4099902.27
+   },
+   "VM2_minus_V0_conv_real_per_path": 768.6362677258439,
+   "VM2_moved_real_per_path": 8914.4484,
+   "paths_success_differ": 0
+  },
+  "age_gap_couple": {
+   "V0": {
+    "conv_total_real_mean": 287154.5566984139,
+    "success": 0.72,
+    "heirs_median": 204421.3347687848,
+    "xmax_other_room_py": 42,
+    "xmax_other_room_usd": 430394.44,
+    "vm2_moved_py": 0,
+    "vm2_moved_usd": 0.0,
+    "income_cap_conv_cut_usd": 2433188.71
+   },
+   "VM2": {
+    "conv_total_real_mean": 287573.8388883172,
+    "success": 0.72,
+    "heirs_median": 204421.3347687848,
+    "xmax_other_room_py": 44,
+    "xmax_other_room_usd": 496286.97,
+    "vm2_moved_py": 44,
+    "vm2_moved_usd": 496286.97,
+    "income_cap_conv_cut_usd": 3117739.37
+   },
+   "VM2_minus_V0_conv_real_per_path": 419.28218990325695,
+   "VM2_moved_real_per_path": 4962.869699999999,
+   "paths_success_differ": 0
+  }
+ },
+ "roth_block": {
+  "couple_doc optimized": {
+   "p1": {
+    "years": [
+     0
+    ],
+    "roth_start": 130000.0,
+    "plan_roth_withdrawn_in_blocked_years": 0.0,
+    "plan_x_in_blocked_years": 100000.0
+   }
+  },
+  "couple_doc base": {
+   "p1": {
+    "years": [
+     0
+    ],
+    "roth_start": 130000.0,
+    "plan_roth_withdrawn_in_blocked_years": 0.0,
+    "plan_x_in_blocked_years": 0.0
+   }
+  },
+  "tests_couple optimized": {},
+  "tests_couple base": {},
+  "couple50 optimized": {},
+  "couple50 base": {},
+  "big_ira_couple optimized": {},
+  "big_ira_couple base": {},
+  "modest_couple optimized": {},
+  "modest_couple base": {},
+  "age_gap_couple optimized": {
+   "p2": {
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "roth_start": 40000.0,
+    "plan_roth_withdrawn_in_blocked_years": 0.0,
+    "plan_x_in_blocked_years": 239413.61000000002
+   }
+  },
+  "age_gap_couple base": {
+   "p2": {
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "roth_start": 40000.0,
+    "plan_roth_withdrawn_in_blocked_years": 0.0,
+    "plan_x_in_blocked_years": 0.0
+   }
+  }
+ }
+}

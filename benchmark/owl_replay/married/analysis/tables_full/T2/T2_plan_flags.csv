@@ -1,0 +1,13 @@
+case,plan,convergence,loop_gap_worst_usd,loop_gap_worst_kind,loop_gap_worst_year,loop_flag
+age_gap_couple,base,oscillatory (cycle length 2),10377.35,ordinary_income,25.0,True
+age_gap_couple,optimized,oscillatory,93.43,ordinary_income,3.0,True
+big_ira_couple,base,oscillatory,529.66,ordinary_income,0.0,True
+big_ira_couple,optimized,monotonic,0.03,niit,22.0,False
+couple50,base,oscillatory,968.72,ordinary_income,12.0,True
+couple50,optimized,oscillatory,1449.98,ordinary_income,48.0,True
+couple_doc,base,oscillatory,415.23,ordinary_income,17.0,True
+couple_doc,optimized,oscillatory,823.33,ordinary_income,13.0,True
+modest_couple,base,oscillatory,1221.07,ordinary_income,14.0,True
+modest_couple,optimized,oscillatory,112.17,ordinary_income,1.0,True
+tests_couple,base,oscillatory,1097.81,ordinary_income,12.0,True
+tests_couple,optimized,oscillatory,1635.61,ordinary_income,30.0,True

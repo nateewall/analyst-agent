@@ -1,0 +1,9 @@
+measure,group,plan,higher_by_more_than_1usd,lower_by_more_than_1usd,higher_strict,lower_strict,higher_by_more_than_1e-6_yrs,lower_by_more_than_1e-6_yrs
+"V7 heirs vs V0, paths all three fund",IV-4,base,11.0,30.0,11,30,,
+"V7 heirs vs V0, paths all three fund",IV-4,optimized,2329.0,2928.0,2368,2959,,
+"V7 heirs vs V0, paths all three fund",all,base,14308.0,3976.0,14361,4018,,
+"V7 heirs vs V0, paths all three fund",all,optimized,18816.0,7692.0,19008,7814,,
+"V7 heirs vs V0, paths all three fund",vcases,base,956.0,1445.0,963,1450,,
+"V7 heirs vs V0, paths all three fund",vcases,optimized,2347.0,1294.0,2372,1311,,
+"V6 lifetime tax vs V0, paths both fund",all,both,,,26218,20947,26164.0,20930.0
+"V7 lifetime tax vs V0, paths both fund",all,both,,,20226,24961,20107.0,24930.0

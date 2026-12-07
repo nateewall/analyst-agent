@@ -1,0 +1,1111 @@
+{
+ "check": "E1a",
+ "ok": true,
+ "date_pin": "2026-12-06",
+ "note": "ok gates on items 1-2 (the modules); item 3 (fresh solve against the cached setup) says whether the plan facts in the sidecar belong to the cached plans; it is reported, and a mismatch is flagged for the cases concerned",
+ "summary": {
+  "cases": 52,
+  "plans": 104,
+  "params_fields_compared": 47,
+  "plans_params_mismatch": 0,
+  "plans_married_fields_set": 0,
+  "plans_ruleparams_mismatch": 0,
+  "plans_fresh_vs_cached_mismatch": 0,
+  "targets_equal": true
+ },
+ "wall_s": 28.2,
+ "rows": [
+  {
+   "case": "BU-1_r0",
+   "solve_s": 0.38,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-1_r0.pkl"
+  },
+  {
+   "case": "BU-1_r1",
+   "solve_s": 0.45,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-1_r1.pkl"
+  },
+  {
+   "case": "BU-1_r2",
+   "solve_s": 0.32,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-1_r2.pkl"
+  },
+  {
+   "case": "BU-1_r3",
+   "solve_s": 0.32,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-1_r3.pkl"
+  },
+  {
+   "case": "BU-1_r4",
+   "solve_s": 0.33,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-1_r4.pkl"
+  },
+  {
+   "case": "BU-1_r5",
+   "solve_s": 0.27,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-1_r5.pkl"
+  },
+  {
+   "case": "BU-1_r6",
+   "solve_s": 0.39,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-1_r6.pkl"
+  },
+  {
+   "case": "BU-1_r7",
+   "solve_s": 0.37,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-1_r7.pkl"
+  },
+  {
+   "case": "BU-2_r0",
+   "solve_s": 0.49,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-2_r0.pkl"
+  },
+  {
+   "case": "BU-2_r1",
+   "solve_s": 0.76,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-2_r1.pkl"
+  },
+  {
+   "case": "BU-2_r2",
+   "solve_s": 0.64,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-2_r2.pkl"
+  },
+  {
+   "case": "BU-2_r3",
+   "solve_s": 0.73,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-2_r3.pkl"
+  },
+  {
+   "case": "BU-2_r4",
+   "solve_s": 0.32,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-2_r4.pkl"
+  },
+  {
+   "case": "BU-2_r5",
+   "solve_s": 0.87,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-2_r5.pkl"
+  },
+  {
+   "case": "BU-2_r6",
+   "solve_s": 0.46,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-2_r6.pkl"
+  },
+  {
+   "case": "BU-2_r7",
+   "solve_s": 0.59,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-2_r7.pkl"
+  },
+  {
+   "case": "BU-3_r0",
+   "solve_s": 0.71,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-3_r0.pkl"
+  },
+  {
+   "case": "BU-3_r1",
+   "solve_s": 0.76,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-3_r1.pkl"
+  },
+  {
+   "case": "BU-3_r2",
+   "solve_s": 0.73,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-3_r2.pkl"
+  },
+  {
+   "case": "BU-3_r3",
+   "solve_s": 0.45,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-3_r3.pkl"
+  },
+  {
+   "case": "BU-3_r4",
+   "solve_s": 0.81,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-3_r4.pkl"
+  },
+  {
+   "case": "BU-3_r5",
+   "solve_s": 0.62,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-3_r5.pkl"
+  },
+  {
+   "case": "BU-3_r6",
+   "solve_s": 0.68,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-3_r6.pkl"
+  },
+  {
+   "case": "BU-3_r7",
+   "solve_s": 0.78,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-3_r7.pkl"
+  },
+  {
+   "case": "BU-5_r0",
+   "solve_s": 0.58,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-5_r0.pkl"
+  },
+  {
+   "case": "BU-5_r1",
+   "solve_s": 0.38,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-5_r1.pkl"
+  },
+  {
+   "case": "BU-5_r2",
+   "solve_s": 0.53,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-5_r2.pkl"
+  },
+  {
+   "case": "BU-5_r3",
+   "solve_s": 0.36,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-5_r3.pkl"
+  },
+  {
+   "case": "BU-5_r4",
+   "solve_s": 0.3,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-5_r4.pkl"
+  },
+  {
+   "case": "BU-5_r5",
+   "solve_s": 0.44,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-5_r5.pkl"
+  },
+  {
+   "case": "BU-5_r6",
+   "solve_s": 0.39,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-5_r6.pkl"
+  },
+  {
+   "case": "BU-5_r7",
+   "solve_s": 0.48,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "BU-5_r7.pkl"
+  },
+  {
+   "case": "IV-4_r0",
+   "solve_s": 0.54,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "IV-4_r0.pkl"
+  },
+  {
+   "case": "IV-4_r1",
+   "solve_s": 0.46,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "IV-4_r1.pkl"
+  },
+  {
+   "case": "IV-4_r2",
+   "solve_s": 0.5,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "IV-4_r2.pkl"
+  },
+  {
+   "case": "IV-4_r3",
+   "solve_s": 0.76,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "IV-4_r3.pkl"
+  },
+  {
+   "case": "IV-4_r4",
+   "solve_s": 0.43,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "IV-4_r4.pkl"
+  },
+  {
+   "case": "IV-4_r5",
+   "solve_s": 0.69,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "IV-4_r5.pkl"
+  },
+  {
+   "case": "IV-4_r6",
+   "solve_s": 0.39,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "IV-4_r6.pkl"
+  },
+  {
+   "case": "IV-4_r7",
+   "solve_s": 0.75,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "IV-4_r7.pkl"
+  },
+  {
+   "case": "demo",
+   "solve_s": 0.4,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "demo.pkl"
+  },
+  {
+   "case": "demo_ns42",
+   "solve_s": 0.8,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "demo_ns42.pkl"
+  },
+  {
+   "case": "demo_ns46",
+   "solve_s": 0.72,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "demo_ns46.pkl"
+  },
+  {
+   "case": "demo_ns58",
+   "solve_s": 0.54,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "demo_ns58.pkl"
+  },
+  {
+   "case": "demo_maxspend",
+   "solve_s": 0.75,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "demo_maxspend.pkl"
+  },
+  {
+   "case": "demo_CA",
+   "solve_s": 0.55,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "demo_CA.pkl"
+  },
+  {
+   "case": "widow72_FL",
+   "solve_s": 0.2,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "widow72_FL.pkl"
+  },
+  {
+   "case": "modest_single",
+   "solve_s": 0.5,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "modest_single.pkl"
+  },
+  {
+   "case": "torpedo_single",
+   "solve_s": 0.44,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "torpedo_single.pkl"
+  },
+  {
+   "case": "torpedo_maxspend",
+   "solve_s": 0.62,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "torpedo_maxspend.pkl"
+  },
+  {
+   "case": "late_claim_62_70",
+   "solve_s": 0.61,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "late_claim_62_70.pkl"
+  },
+  {
+   "case": "other_inc_single",
+   "solve_s": 0.38,
+   "optimized": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "base": {
+    "params_fields": 47,
+    "params_mismatch": [],
+    "married_only_not_none": [],
+    "ruleparams_mismatch": [],
+    "fresh_vs_cached_mismatch": [],
+    "target_equal": true
+   },
+   "sidecar": "other_inc_single.pkl"
+  }
+ ]
+}

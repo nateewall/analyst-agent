@@ -1,0 +1,64 @@
+case,source,status,owl_max_share_of_need,reason
+BU-1_r0,BU-1,ok,,
+BU-1_r1,BU-1,ok,,
+BU-1_r2,BU-1,ok,,
+BU-1_r3,BU-1,ok,,
+BU-1_r4,BU-1,ok,,
+BU-1_r5,BU-1,ok,,
+BU-1_r6,BU-1,ok,,
+BU-1_r7,BU-1,ok,,
+BU-2_r0,BU-2,ok,,
+BU-2_r1,BU-2,ok,,
+BU-2_r2,BU-2,ok,,
+BU-2_r3,BU-2,ok,,
+BU-2_r4,BU-2,ok,,
+BU-2_r5,BU-2,ok,,
+BU-2_r6,BU-2,ok,,
+BU-2_r7,BU-2,ok,,
+BU-3_r0,BU-3,ok,,
+BU-3_r1,BU-3,ok,,
+BU-3_r2,BU-3,ok,,
+BU-3_r3,BU-3,ok,,
+BU-3_r4,BU-3,ok,,
+BU-3_r5,BU-3,ok,,
+BU-3_r6,BU-3,ok,,
+BU-3_r7,BU-3,ok,,
+BU-5_r0,BU-5,ok,,
+BU-5_r1,BU-5,ok,,
+BU-5_r2,BU-5,ok,,
+BU-5_r3,BU-5,ok,,
+BU-5_r4,BU-5,ok,,
+BU-5_r5,BU-5,ok,,
+BU-5_r6,BU-5,ok,,
+BU-5_r7,BU-5,ok,,
+IV-4_r0,IV-4,ok,,
+IV-4_r1,IV-4,ok,,
+IV-4_r2,IV-4,ok,,
+IV-4_r3,IV-4,ok,,
+IV-4_r4,IV-4,ok,,
+IV-4_r5,IV-4,ok,,
+IV-4_r6,IV-4,ok,,
+IV-4_r7,IV-4,ok,,
+SR-4_r0,SR-4,owl_failed,0.6095,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+SR-4_r1,SR-4,owl_failed,0.7782,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+SR-4_r2,SR-4,owl_failed,0.5887,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+SR-4_r3,SR-4,owl_failed,0.5677,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+SR-4_r4,SR-4,owl_failed,0.7019,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+SR-4_r5,SR-4,owl_failed,0.8503,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+SR-4_r6,SR-4,owl_failed,0.3865,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+SR-4_r7,SR-4,owl_failed,0.6105,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+demo,vcases,ok,,
+demo_ns42,vcases,ok,,
+demo_ns46,vcases,ok,,
+demo_ns58,vcases,ok,,
+demo_ns64,vcases,owl_failed,0.9306,optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set highe
+demo_maxspend,vcases,ok,,
+demo_aca12,vcases,unsupported,,ACA premium before 65 (slcsp_annual 12): the replay refuses ACA (replay_base.params_from_plan asserts slcsp_annual == 0) [optimized: replay refuses: replay prot
+demo_CA,vcases,ok,,
+widow72_FL,vcases,ok,,
+modest_single,vcases,ok,,
+torpedo_single,vcases,ok,,
+torpedo_maxspend,vcases,ok,,
+late_claim_62_70,vcases,ok,,
+other_inc_single,vcases,ok,,
+working_bypass,vcases,excluded,,a working household: vrun.py adds wages and 401(k) contributions past the adapter's retirees-only refusal; the document alone would drop them

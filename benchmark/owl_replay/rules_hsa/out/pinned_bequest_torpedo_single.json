@@ -1,0 +1,102 @@
+{
+ "optimized": {
+  "R0": {
+   "replay_heirs": 156326,
+   "owl_heirs_pinned": 167184,
+   "diff_pct": -6.495,
+   "owl": "unsolvable iterate"
+  },
+  "R0n": {
+   "replay_heirs": 156326,
+   "owl_heirs_pinned": 167184,
+   "diff_pct": -6.495,
+   "owl": "unsolvable iterate"
+  },
+  "R1": {
+   "replay_heirs": 156326,
+   "owl_heirs_pinned": 167184,
+   "diff_pct": -6.495,
+   "owl": "unsolvable iterate"
+  },
+  "R2": {
+   "replay_heirs": 156334,
+   "owl_heirs_pinned": 167188,
+   "diff_pct": -6.492,
+   "owl": "unsolvable iterate"
+  },
+  "R3": {
+   "replay_heirs": 150478,
+   "owl_heirs_pinned": 158381,
+   "diff_pct": -4.99,
+   "owl": "unsolvable iterate"
+  },
+  "R4": {
+   "replay_heirs": 150477,
+   "owl_heirs_pinned": 158380,
+   "diff_pct": -4.99,
+   "owl": "unsolvable iterate"
+  },
+  "R5": {
+   "replay_heirs": 156334,
+   "owl_heirs_pinned": 167188,
+   "diff_pct": -6.492,
+   "owl": "unsolvable iterate"
+  },
+  "R6": {
+   "replay_heirs": 156334,
+   "owl_heirs_pinned": 167188,
+   "diff_pct": -6.492,
+   "owl": "unsolvable iterate"
+  }
+ },
+ "base": {
+  "R0": {
+   "replay_heirs": 137202,
+   "owl_heirs_pinned": 137056,
+   "diff_pct": 0.107,
+   "owl": "oscillatory"
+  },
+  "R0n": {
+   "replay_heirs": 137202,
+   "owl_heirs_pinned": 137056,
+   "diff_pct": 0.107,
+   "owl": "oscillatory"
+  },
+  "R1": {
+   "replay_heirs": 137202,
+   "owl_heirs_pinned": 137056,
+   "diff_pct": 0.107,
+   "owl": "oscillatory"
+  },
+  "R2": {
+   "replay_heirs": 140275,
+   "owl_heirs_pinned": 140102,
+   "diff_pct": 0.123,
+   "owl": "oscillatory"
+  },
+  "R3": {
+   "replay_heirs": 140010,
+   "owl_heirs_pinned": 139825,
+   "diff_pct": 0.132,
+   "owl": "oscillatory (cycle length 2)"
+  },
+  "R4": {
+   "replay_heirs": 140010,
+   "owl_heirs_pinned": 139825,
+   "diff_pct": 0.132,
+   "owl": "oscillatory (cycle length 2)"
+  },
+  "R5": {
+   "replay_heirs": 140275,
+   "owl_heirs_pinned": 140102,
+   "diff_pct": 0.123,
+   "owl": "oscillatory"
+  },
+  "R6": {
+   "replay_heirs": 140275,
+   "owl_heirs_pinned": 140102,
+   "diff_pct": 0.123,
+   "owl": "oscillatory"
+  }
+ }
+}

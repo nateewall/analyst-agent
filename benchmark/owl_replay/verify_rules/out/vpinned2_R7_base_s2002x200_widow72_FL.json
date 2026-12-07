@@ -1,0 +1,28 @@
+{
+ "6": {
+  "replay_heirs": 1034113,
+  "nofloor": {
+   "g0_minus_need": 81.0,
+   "owl_bequest": 1002759,
+   "conv": "monotonic"
+  },
+  "floor": {
+   "g0_minus_need": 5.2,
+   "owl_bequest": 1032045,
+   "conv": "monotonic"
+  }
+ },
+ "29": {
+  "replay_heirs": 608858,
+  "nofloor": {
+   "g0_minus_need": 17.4,
+   "owl_bequest": 569431,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": -11.1,
+   "owl_bequest": 607640,
+   "conv": "oscillatory"
+  }
+ }
+}

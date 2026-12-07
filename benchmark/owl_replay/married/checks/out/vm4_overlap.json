@@ -1,0 +1,107 @@
+{
+ "check": "vm4_overlap",
+ "date_pin": "2026-12-06",
+ "cells": "VM4, optimized, mc100, 10 scenarios (faster_healthcare_costs left out)",
+ "sets": {
+  "m1": {
+   "cut": 164,
+   "undone": 125,
+   "short": 7391,
+   "undone_and_cut": 0,
+   "short_and_cut": 26,
+   "undone_with_conversion": 108,
+   "missed": 133,
+   "above_plan": 8898,
+   "grid": {
+    "cells": 80,
+    "cut": 164,
+    "undone": 125,
+    "short": 7391,
+    "missed": 133,
+    "above_plan": 8898
+   },
+   "matches_grid": true,
+   "cases": 8
+  },
+  "single_version": {
+   "cut": 5507,
+   "undone": 10561,
+   "short": 27037,
+   "undone_and_cut": 240,
+   "short_and_cut": 400,
+   "undone_with_conversion": 6271,
+   "missed": 3468,
+   "above_plan": 47593,
+   "grid": {
+    "cells": 80,
+    "cut": 5507,
+    "undone": 10561,
+    "short": 27037,
+    "missed": 3468,
+    "above_plan": 47593
+   },
+   "matches_grid": true,
+   "cases": 8
+  },
+  "side_vm": {
+   "cut": 375,
+   "undone": 727,
+   "short": 32988,
+   "undone_and_cut": 12,
+   "short_and_cut": 7,
+   "undone_with_conversion": 668,
+   "missed": 205,
+   "above_plan": 42294,
+   "grid": {
+    "cells": 520,
+    "cut": 375,
+    "undone": 727,
+    "short": 32988,
+    "missed": 205,
+    "above_plan": 42294
+   },
+   "matches_grid": true,
+   "cases": 52
+  },
+  "full_m1": {
+   "cut": 265,
+   "undone": 406,
+   "short": 41542,
+   "undone_and_cut": 0,
+   "short_and_cut": 100,
+   "undone_with_conversion": 212,
+   "missed": 196,
+   "above_plan": 51423,
+   "grid": {
+    "cells": 620,
+    "cut": 265,
+    "undone": 406,
+    "short": 41542,
+    "missed": 196,
+    "above_plan": 51423
+   },
+   "matches_grid": true,
+   "cases": 62
+  },
+  "full_single_version": {
+   "cut": 11625,
+   "undone": 39520,
+   "short": 80484,
+   "undone_and_cut": 713,
+   "short_and_cut": 486,
+   "undone_with_conversion": 14622,
+   "missed": 6787,
+   "above_plan": 148528,
+   "grid": {
+    "cells": 240,
+    "cut": 11625,
+    "undone": 39520,
+    "short": 80484,
+    "missed": 6787,
+    "above_plan": 148528
+   },
+   "matches_grid": true,
+   "cases": 24
+  }
+ }
+}

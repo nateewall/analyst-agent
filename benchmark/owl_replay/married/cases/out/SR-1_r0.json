@@ -1,0 +1,14 @@
+{
+ "id": "SR-1_r0",
+ "date_pin": "2026-12-06",
+ "married_rev": "married1",
+ "status": "owl_failed",
+ "error": "Owl cannot solve the plan: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.",
+ "max_spending_probe": {
+  "ok": true,
+  "first_year_spending_today": 78486.72,
+  "share_of_need": 0.5274,
+  "wall_s": 0.33
+ },
+ "wall_s": 0.4
+}

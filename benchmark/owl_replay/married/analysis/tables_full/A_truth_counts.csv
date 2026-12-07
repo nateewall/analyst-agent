@@ -1,0 +1,17 @@
+source,set,set_raw,cfg,status,cells
+broad,broad_truth,broad_truth,F03,ok,1144
+broad,broad_truth,broad_truth,today,ok,94
+married,truth_m1_f03,full_truth_m1_f03,F03,ok,1240
+married,truth_m1_f03,truth_m1_f03,F03,ok,160
+married,truth_m1_today,full_truth_m1_today,today,ok,30
+married,truth_m1_today,truth_m1_today,today,ok,16
+married,truth_s1,full_truth_s1,F03,ok,112
+married,truth_s1,truth_s1,F03,ok,16
+married,truth_s2,full_truth_s2,F03,ok,160
+married,truth_s2,full_truth_s2_base,F03,ok,88
+married,truth_s2,truth_s2,F03,ok,160
+married,truth_s2_60,full_truth_s2_60,F03,ok,124
+married,truth_s2_60,truth_s2_60,F03,ok,16
+married,truth_single_version,full_truth_single_version,F03,ok,480
+married,truth_single_version,truth_single_version,F03,ok,160
+married,truth_xmax167,truth_xmax167,F03,ok,8

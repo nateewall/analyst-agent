@@ -1,0 +1,56 @@
+{
+ "id": "SR-4_r6",
+ "facts": {
+  "plan_first_year": 2026,
+  "plan_last_year": 2058,
+  "horizon_years": 33,
+  "birth_year": 1963,
+  "age_first_year": 63,
+  "state": "TN",
+  "filing_status": "single",
+  "objective": "maxBequest",
+  "net_spending_option_k": 87.56807,
+  "max_roth_conversion_k": 100.0,
+  "balances_start": {
+   "taxable": 59417,
+   "tax_deferred": 360499,
+   "roth": 18900,
+   "hsa": 10978
+  },
+  "hsa_balance": 10978,
+  "other_medical_expenses_today": 5269.96,
+  "ss_claim_age": 69.83333333333333,
+  "ss_first_full_year_today": 25112.32,
+  "ss_first_payment_year": 2032,
+  "medicare_first_year": 2028,
+  "stock_share_first_year": 0.4,
+  "aca_slcsp": 0.0
+ },
+ "xmax_nominal": 100000.0,
+ "owl": {
+  "target": {
+   "ok": true,
+   "value": 87568.07,
+   "wall_s": 0.0
+  },
+  "optimized": {
+   "ok": false,
+   "error": "SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.",
+   "wall_s": 0.01
+  },
+  "base": {
+   "ok": false,
+   "error": "SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.",
+   "wall_s": 0.01
+  },
+  "max_spending_probe": {
+   "ok": true,
+   "first_year_spending_today": 33842.05,
+   "share_of_need": 0.3865,
+   "wall_s": 0.26
+  }
+ },
+ "wall_s": 0.29,
+ "status": "owl_failed",
+ "error": "optimized: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.; base: SolveFailed: Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support."
+}

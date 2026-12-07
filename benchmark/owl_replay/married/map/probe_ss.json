@@ -1,0 +1,4994 @@
+[
+ {
+  "case": "BR-7_r0",
+  "s": 0.0613,
+  "ss_income": 60283.43,
+  "ss_age": 64.25,
+  "b1": 1965,
+  "gap": 0,
+  "f1": 0.8167,
+  "f2": 0.8167,
+  "fsp2": 0.7708,
+  "N": 35,
+  "record_total": 1929069.77,
+  "T": {
+   "lifetime_diff": -20209.44,
+   "lifetime_diff_pct_of_record": -1.048
+  },
+  "A": {
+   "married_part_lifetime": 735220.83,
+   "married_part_pct_of_record": 38.113,
+   "married_part_max_year": 23217.5,
+   "married_part_years_over_100": 32,
+   "pias": [
+    5774,
+    377
+   ],
+   "spousal_topup_p2_annual_both_claimed": 23217.5,
+   "diff_per_year_both_claimed_full": 23213.87,
+   "diff_pct_of_ss_both_claimed": 38.508,
+   "lifetime_diff": 715011.39,
+   "lifetime_diff_pct_of_record": 37.065,
+   "max_abs_year_diff": 23213.87,
+   "years_abs_diff_over_100": 32
+  },
+  "B": {
+   "married_part_lifetime": 310.33,
+   "married_part_pct_of_record": 0.016,
+   "married_part_max_year": 9.8,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4101,
+    2051
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 6.17,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -19899.11,
+   "lifetime_diff_pct_of_record": -1.032,
+   "max_abs_year_diff": 20090.36,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BR-7_r1",
+  "s": 0.3341,
+  "ss_income": 44410.03,
+  "ss_age": 64.4167,
+  "b1": 1965,
+  "gap": 0,
+  "f1": 0.8278,
+  "f2": 0.8278,
+  "fsp2": 0.7847,
+  "N": 35,
+  "record_total": 1421120.97,
+  "T": {
+   "lifetime_diff": -22145.07,
+   "lifetime_diff_pct_of_record": -1.558
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2977,
+    1494
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.9,
+   "diff_pct_of_ss_both_claimed": 0.004,
+   "lifetime_diff": -22145.07,
+   "lifetime_diff_pct_of_record": -1.558,
+   "max_abs_year_diff": 22204.06,
+   "years_abs_diff_over_100": 1
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2977,
+    1494
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.9,
+   "diff_pct_of_ss_both_claimed": 0.004,
+   "lifetime_diff": -22145.07,
+   "lifetime_diff_pct_of_record": -1.558,
+   "max_abs_year_diff": 22204.06,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BR-7_r2",
+  "s": 0.3926,
+  "ss_income": 69388.89,
+  "ss_age": 65.0,
+  "b1": 1965,
+  "gap": 3,
+  "f1": 0.8667,
+  "f2": 0.8667,
+  "fsp2": 0.8333,
+  "N": 35,
+  "record_total": 2138722.1,
+  "T": {
+   "lifetime_diff": -75164.5,
+   "lifetime_diff_pct_of_record": -3.514
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4053,
+    2619
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -0.09,
+   "diff_pct_of_ss_both_claimed": -0.0,
+   "lifetime_diff": -75164.5,
+   "lifetime_diff_pct_of_record": -3.514,
+   "max_abs_year_diff": 42148.11,
+   "years_abs_diff_over_100": 4
+  },
+  "B": {
+   "married_part_lifetime": 290.33,
+   "married_part_pct_of_record": 0.014,
+   "married_part_max_year": 10.4,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4053,
+    2620
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 10.31,
+   "diff_pct_of_ss_both_claimed": 0.015,
+   "lifetime_diff": -74874.17,
+   "lifetime_diff_pct_of_record": -3.501,
+   "max_abs_year_diff": 42148.11,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BR-7_r3",
+  "s": 0.3229,
+  "ss_income": 64943.45,
+  "ss_age": 64.5,
+  "b1": 1965,
+  "gap": 3,
+  "f1": 0.8333,
+  "f2": 0.8333,
+  "fsp2": 0.7917,
+  "N": 35,
+  "record_total": 2015277.7,
+  "T": {
+   "lifetime_diff": -37989.37,
+   "lifetime_diff_pct_of_record": -1.885
+  },
+  "A": {
+   "married_part_lifetime": 27400.77,
+   "married_part_pct_of_record": 1.36,
+   "married_part_max_year": 964.25,
+   "married_part_years_over_100": 29,
+   "pias": [
+    4397,
+    2097
+   ],
+   "spousal_topup_p2_annual_both_claimed": 964.25,
+   "diff_per_year_both_claimed_full": 960.8,
+   "diff_pct_of_ss_both_claimed": 1.479,
+   "lifetime_diff": -10588.6,
+   "lifetime_diff_pct_of_record": -0.525,
+   "max_abs_year_diff": 25651.76,
+   "years_abs_diff_over_100": 30
+  },
+  "B": {
+   "married_part_lifetime": -1725.83,
+   "married_part_pct_of_record": -0.086,
+   "married_part_max_year": 670.0,
+   "married_part_years_over_100": 4,
+   "pias": [
+    4330,
+    2165
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 6.55,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -39715.2,
+   "lifetime_diff_pct_of_record": -1.971,
+   "max_abs_year_diff": 25930.93,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BR-7_r4",
+  "s": 0.4009,
+  "ss_income": 59303.04,
+  "ss_age": 64.25,
+  "b1": 1965,
+  "gap": 0,
+  "f1": 0.8167,
+  "f2": 0.8167,
+  "fsp2": 0.7708,
+  "N": 35,
+  "record_total": 1897697.39,
+  "T": {
+   "lifetime_diff": -19560.06,
+   "lifetime_diff_pct_of_record": -1.031
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3626,
+    2426
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 6.56,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -19560.06,
+   "lifetime_diff_pct_of_record": -1.031,
+   "max_abs_year_diff": 19763.31,
+   "years_abs_diff_over_100": 1
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3626,
+    2426
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 6.56,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -19560.06,
+   "lifetime_diff_pct_of_record": -1.031,
+   "max_abs_year_diff": 19763.31,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BR-7_r5",
+  "s": 0.3039,
+  "ss_income": 64797.4,
+  "ss_age": 64.6667,
+  "b1": 1965,
+  "gap": 4,
+  "f1": 0.8444,
+  "f2": 0.8444,
+  "fsp2": 0.8056,
+  "N": 35,
+  "record_total": 1994755.74,
+  "T": {
+   "lifetime_diff": -48745.34,
+   "lifetime_diff_pct_of_record": -2.444
+  },
+  "A": {
+   "married_part_lifetime": 74415.21,
+   "married_part_pct_of_record": 3.731,
+   "married_part_max_year": 2730.83,
+   "married_part_years_over_100": 28,
+   "pias": [
+    4451,
+    1943
+   ],
+   "spousal_topup_p2_annual_both_claimed": 2730.83,
+   "diff_per_year_both_claimed_full": 2725.96,
+   "diff_pct_of_ss_both_claimed": 4.207,
+   "lifetime_diff": 25669.87,
+   "lifetime_diff_pct_of_record": 1.287,
+   "max_abs_year_diff": 33831.24,
+   "years_abs_diff_over_100": 29
+  },
+  "B": {
+   "married_part_lifetime": -7344.13,
+   "married_part_pct_of_record": -0.368,
+   "married_part_max_year": 1905.07,
+   "married_part_years_over_100": 5,
+   "pias": [
+    4263,
+    2132
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.26,
+   "diff_pct_of_ss_both_claimed": 0.008,
+   "lifetime_diff": -56089.47,
+   "lifetime_diff_pct_of_record": -2.812,
+   "max_abs_year_diff": 34307.5,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BR-7_r6",
+  "s": 0.2931,
+  "ss_income": 65518.59,
+  "ss_age": 64.3333,
+  "b1": 1965,
+  "gap": 0,
+  "f1": 0.8222,
+  "f2": 0.8222,
+  "fsp2": 0.7778,
+  "N": 35,
+  "record_total": 2096594.78,
+  "T": {
+   "lifetime_diff": -27423.22,
+   "lifetime_diff_pct_of_record": -1.308
+  },
+  "A": {
+   "married_part_lifetime": 118205.89,
+   "married_part_pct_of_record": 5.638,
+   "married_part_max_year": 3742.67,
+   "married_part_years_over_100": 32,
+   "pias": [
+    4694,
+    1946
+   ],
+   "spousal_topup_p2_annual_both_claimed": 3742.67,
+   "diff_per_year_both_claimed_full": 3738.75,
+   "diff_pct_of_ss_both_claimed": 5.706,
+   "lifetime_diff": 90782.66,
+   "lifetime_diff_pct_of_record": 4.33,
+   "max_abs_year_diff": 25118.48,
+   "years_abs_diff_over_100": 32
+  },
+  "B": {
+   "married_part_lifetime": 311.62,
+   "married_part_pct_of_record": 0.015,
+   "married_part_max_year": 9.87,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4427,
+    2214
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.95,
+   "diff_pct_of_ss_both_claimed": 0.009,
+   "lifetime_diff": -27111.6,
+   "lifetime_diff_pct_of_record": -1.293,
+   "max_abs_year_diff": 27295.94,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BR-7_r7",
+  "s": 0.3041,
+  "ss_income": 50614.69,
+  "ss_age": 64.3333,
+  "b1": 1965,
+  "gap": 3,
+  "f1": 0.8222,
+  "f2": 0.8222,
+  "fsp2": 0.7778,
+  "N": 35,
+  "record_total": 1573494.49,
+  "T": {
+   "lifetime_diff": -21048.49,
+   "lifetime_diff_pct_of_record": -1.338
+  },
+  "A": {
+   "married_part_lifetime": 60025.0,
+   "married_part_pct_of_record": 3.815,
+   "married_part_max_year": 2100.0,
+   "married_part_years_over_100": 29,
+   "pias": [
+    3570,
+    1560
+   ],
+   "spousal_topup_p2_annual_both_claimed": 2100.0,
+   "diff_per_year_both_claimed_full": 2101.31,
+   "diff_pct_of_ss_both_claimed": 4.152,
+   "lifetime_diff": 38976.51,
+   "lifetime_diff_pct_of_record": 2.477,
+   "max_abs_year_diff": 14675.48,
+   "years_abs_diff_over_100": 30
+  },
+  "B": {
+   "married_part_lifetime": -4440.0,
+   "married_part_pct_of_record": -0.282,
+   "married_part_max_year": 1480.0,
+   "married_part_years_over_100": 4,
+   "pias": [
+    3420,
+    1710
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 1.31,
+   "diff_pct_of_ss_both_claimed": 0.003,
+   "lifetime_diff": -25488.49,
+   "lifetime_diff_pct_of_record": -1.62,
+   "max_abs_year_diff": 15538.82,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BU-4_r0",
+  "s": 0.0,
+  "ss_income": 76146.94,
+  "ss_age": 66.75,
+  "b1": 1956,
+  "gap": 0,
+  "f1": 1.0333,
+  "f2": 1.0333,
+  "fsp2": 1.0,
+  "N": 26,
+  "record_total": 1979820.43,
+  "T": {
+   "lifetime_diff": 37.97,
+   "lifetime_diff_pct_of_record": 0.002
+  },
+  "A": {
+   "married_part_lifetime": 957996.0,
+   "married_part_pct_of_record": 48.388,
+   "married_part_max_year": 36846.0,
+   "married_part_years_over_100": 26,
+   "pias": [
+    6141,
+    0
+   ],
+   "spousal_topup_p2_annual_both_claimed": 36846.0,
+   "diff_per_year_both_claimed_full": 36847.46,
+   "diff_pct_of_ss_both_claimed": 48.39,
+   "lifetime_diff": 958033.97,
+   "lifetime_diff_pct_of_record": 48.39,
+   "max_abs_year_diff": 36847.46,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4138,
+    2003
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.46,
+   "diff_pct_of_ss_both_claimed": 0.002,
+   "lifetime_diff": 37.97,
+   "lifetime_diff_pct_of_record": 0.002,
+   "max_abs_year_diff": 1.46,
+   "years_abs_diff_over_100": 0
+  },
+  "s_star": 0.3261
+ },
+ {
+  "case": "BU-4_r1",
+  "s": 0.0,
+  "ss_income": 78811.58,
+  "ss_age": 66.6667,
+  "b1": 1959,
+  "gap": 4,
+  "f1": 0.9889,
+  "f2": 0.9778,
+  "fsp2": 0.9722,
+  "N": 29,
+  "record_total": 2285535.86,
+  "T": {
+   "lifetime_diff": -146.4,
+   "lifetime_diff_pct_of_record": -0.006
+  },
+  "A": {
+   "married_part_lifetime": 978163.96,
+   "married_part_pct_of_record": 42.798,
+   "married_part_max_year": 38739.17,
+   "married_part_years_over_100": 26,
+   "pias": [
+    6641,
+    0
+   ],
+   "spousal_topup_p2_annual_both_claimed": 38739.17,
+   "diff_per_year_both_claimed_full": 38734.12,
+   "diff_pct_of_ss_both_claimed": 49.148,
+   "lifetime_diff": 978017.56,
+   "lifetime_diff_pct_of_record": 42.792,
+   "max_abs_year_diff": 38734.12,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -97460.13,
+   "married_part_pct_of_record": -4.264,
+   "married_part_max_year": 26071.07,
+   "married_part_years_over_100": 4,
+   "pias": [
+    4444,
+    2223
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 7.09,
+   "diff_pct_of_ss_both_claimed": 0.009,
+   "lifetime_diff": -97606.53,
+   "lifetime_diff_pct_of_record": -4.271,
+   "max_abs_year_diff": 26076.11,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3308
+ },
+ {
+  "case": "BU-4_r2",
+  "s": 0.0,
+  "ss_income": 79331.63,
+  "ss_age": 66.6667,
+  "b1": 1959,
+  "gap": 4,
+  "f1": 0.9889,
+  "f2": 0.9778,
+  "fsp2": 0.9722,
+  "N": 29,
+  "record_total": 2300617.29,
+  "T": {
+   "lifetime_diff": -85.95,
+   "lifetime_diff_pct_of_record": -0.004
+  },
+  "A": {
+   "married_part_lifetime": 984644.79,
+   "married_part_pct_of_record": 42.799,
+   "married_part_max_year": 38995.83,
+   "married_part_years_over_100": 26,
+   "pias": [
+    6685,
+    0
+   ],
+   "spousal_topup_p2_annual_both_claimed": 38995.83,
+   "diff_per_year_both_claimed_full": 38992.87,
+   "diff_pct_of_ss_both_claimed": 49.152,
+   "lifetime_diff": 984558.84,
+   "lifetime_diff_pct_of_record": 42.795,
+   "max_abs_year_diff": 38992.87,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -98130.27,
+   "married_part_pct_of_record": -4.265,
+   "married_part_max_year": 26237.2,
+   "married_part_years_over_100": 4,
+   "pias": [
+    4474,
+    2237
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 7.3,
+   "diff_pct_of_ss_both_claimed": 0.009,
+   "lifetime_diff": -98216.22,
+   "lifetime_diff_pct_of_record": -4.269,
+   "max_abs_year_diff": 26240.16,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3308
+ },
+ {
+  "case": "BU-4_r3",
+  "s": 0.0,
+  "ss_income": 77634.42,
+  "ss_age": 66.5833,
+  "b1": 1959,
+  "gap": 0,
+  "f1": 0.9833,
+  "f2": 0.9833,
+  "fsp2": 0.9792,
+  "N": 29,
+  "record_total": 2251398.23,
+  "T": {
+   "lifetime_diff": -64.43,
+   "lifetime_diff_pct_of_record": -0.003
+  },
+  "A": {
+   "married_part_lifetime": 1120897.12,
+   "married_part_pct_of_record": 49.787,
+   "married_part_max_year": 38651.62,
+   "married_part_years_over_100": 29,
+   "pias": [
+    6579,
+    0
+   ],
+   "spousal_topup_p2_annual_both_claimed": 38651.62,
+   "diff_per_year_both_claimed_full": 38649.4,
+   "diff_pct_of_ss_both_claimed": 49.784,
+   "lifetime_diff": 1120832.7,
+   "lifetime_diff_pct_of_record": 49.784,
+   "max_abs_year_diff": 38649.4,
+   "years_abs_diff_over_100": 29
+  },
+  "B": {
+   "married_part_lifetime": 342.2,
+   "married_part_pct_of_record": 0.015,
+   "married_part_max_year": 11.8,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4386,
+    2194
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 9.58,
+   "diff_pct_of_ss_both_claimed": 0.012,
+   "lifetime_diff": 277.77,
+   "lifetime_diff_pct_of_record": 0.012,
+   "max_abs_year_diff": 9.58,
+   "years_abs_diff_over_100": 0
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "BU-4_r4",
+  "s": 0.0,
+  "ss_income": 74869.39,
+  "ss_age": 66.8333,
+  "b1": 1958,
+  "gap": 4,
+  "f1": 1.0133,
+  "f2": 0.9889,
+  "fsp2": 0.9861,
+  "N": 28,
+  "record_total": 2096342.81,
+  "T": {
+   "lifetime_diff": -7.45,
+   "lifetime_diff_pct_of_record": -0.0
+  },
+  "A": {
+   "married_part_lifetime": 913758.66,
+   "married_part_pct_of_record": 43.588,
+   "married_part_max_year": 36428.92,
+   "married_part_years_over_100": 26,
+   "pias": [
+    6157,
+    0
+   ],
+   "spousal_topup_p2_annual_both_claimed": 36428.92,
+   "diff_per_year_both_claimed_full": 36428.65,
+   "diff_pct_of_ss_both_claimed": 48.656,
+   "lifetime_diff": 913751.21,
+   "lifetime_diff_pct_of_record": 43.588,
+   "max_abs_year_diff": 36428.65,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -71579.78,
+   "married_part_pct_of_record": -3.415,
+   "married_part_max_year": 24551.04,
+   "married_part_years_over_100": 3,
+   "pias": [
+    4138,
+    2069
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 0.83,
+   "diff_pct_of_ss_both_claimed": 0.001,
+   "lifetime_diff": -71587.23,
+   "lifetime_diff_pct_of_record": -3.415,
+   "max_abs_year_diff": 24551.31,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.3279
+ },
+ {
+  "case": "BU-4_r5",
+  "s": 0.0,
+  "ss_income": 73906.75,
+  "ss_age": 66.5,
+  "b1": 1958,
+  "gap": 3,
+  "f1": 0.9889,
+  "f2": 0.9667,
+  "fsp2": 0.9583,
+  "N": 28,
+  "record_total": 2069388.87,
+  "T": {
+   "lifetime_diff": -32.07,
+   "lifetime_diff_pct_of_record": -0.002
+  },
+  "A": {
+   "married_part_lifetime": 946007.25,
+   "married_part_pct_of_record": 45.714,
+   "married_part_max_year": 35811.0,
+   "married_part_years_over_100": 27,
+   "pias": [
+    6228,
+    0
+   ],
+   "spousal_topup_p2_annual_both_claimed": 35811.0,
+   "diff_per_year_both_claimed_full": 35809.85,
+   "diff_pct_of_ss_both_claimed": 48.453,
+   "lifetime_diff": 945975.18,
+   "lifetime_diff_pct_of_record": 45.713,
+   "max_abs_year_diff": 35809.85,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -38426.8,
+   "married_part_pct_of_record": -1.857,
+   "married_part_max_year": 24267.33,
+   "married_part_years_over_100": 2,
+   "pias": [
+    4183,
+    2092
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -1.28,
+   "diff_pct_of_ss_both_claimed": -0.002,
+   "lifetime_diff": -38458.87,
+   "lifetime_diff_pct_of_record": -1.858,
+   "max_abs_year_diff": 24268.48,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3283
+ },
+ {
+  "case": "BU-4_r6",
+  "s": 0.0,
+  "ss_income": 75907.59,
+  "ss_age": 66.5833,
+  "b1": 1957,
+  "gap": 2,
+  "f1": 1.0067,
+  "f2": 0.9833,
+  "fsp2": 0.9792,
+  "N": 27,
+  "record_total": 2049504.96,
+  "T": {
+   "lifetime_diff": 84.48,
+   "lifetime_diff_pct_of_record": 0.004
+  },
+  "A": {
+   "married_part_lifetime": 996799.5,
+   "married_part_pct_of_record": 48.636,
+   "married_part_max_year": 36918.5,
+   "married_part_years_over_100": 27,
+   "pias": [
+    6284,
+    0
+   ],
+   "spousal_topup_p2_annual_both_claimed": 36918.5,
+   "diff_per_year_both_claimed_full": 36921.63,
+   "diff_pct_of_ss_both_claimed": 48.64,
+   "lifetime_diff": 996883.98,
+   "lifetime_diff_pct_of_record": 48.64,
+   "max_abs_year_diff": 36921.63,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": 22.68,
+   "married_part_pct_of_record": 0.001,
+   "married_part_max_year": 0.84,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4222,
+    2111
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 3.97,
+   "diff_pct_of_ss_both_claimed": 0.005,
+   "lifetime_diff": 107.16,
+   "lifetime_diff_pct_of_record": 0.005,
+   "max_abs_year_diff": 3.97,
+   "years_abs_diff_over_100": 0
+  },
+  "s_star": 0.3281
+ },
+ {
+  "case": "BU-4_r7",
+  "s": 0.0,
+  "ss_income": 76453.47,
+  "ss_age": 66.9167,
+  "b1": 1957,
+  "gap": 0,
+  "f1": 1.0333,
+  "f2": 1.0333,
+  "fsp2": 1.0,
+  "N": 27,
+  "record_total": 2064243.61,
+  "T": {
+   "lifetime_diff": 133.19,
+   "lifetime_diff_pct_of_record": 0.006
+  },
+  "A": {
+   "married_part_lifetime": 998892.0,
+   "married_part_pct_of_record": 48.39,
+   "married_part_max_year": 36996.0,
+   "married_part_years_over_100": 27,
+   "pias": [
+    6166,
+    0
+   ],
+   "spousal_topup_p2_annual_both_claimed": 36996.0,
+   "diff_per_year_both_claimed_full": 37000.93,
+   "diff_pct_of_ss_both_claimed": 48.397,
+   "lifetime_diff": 999025.19,
+   "lifetime_diff_pct_of_record": 48.397,
+   "max_abs_year_diff": 37000.93,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4155,
+    2011
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 4.93,
+   "diff_pct_of_ss_both_claimed": 0.006,
+   "lifetime_diff": 133.19,
+   "lifetime_diff_pct_of_record": 0.006,
+   "max_abs_year_diff": 4.93,
+   "years_abs_diff_over_100": 0
+  },
+  "s_star": 0.3261
+ },
+ {
+  "case": "IV-1_r0",
+  "s": 0.0146,
+  "ss_income": 57922.76,
+  "ss_age": 69.0,
+  "b1": 1964,
+  "gap": 0,
+  "f1": 1.16,
+  "f2": 1.16,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 1563914.43,
+  "T": {
+   "lifetime_diff": -4870.95,
+   "lifetime_diff_pct_of_record": -0.311
+  },
+  "A": {
+   "married_part_lifetime": 639294.52,
+   "married_part_pct_of_record": 40.878,
+   "married_part_max_year": 23750.88,
+   "married_part_years_over_100": 27,
+   "pias": [
+    4100,
+    61
+   ],
+   "spousal_topup_p2_annual_both_claimed": 23750.88,
+   "diff_per_year_both_claimed_full": 23749.24,
+   "diff_pct_of_ss_both_claimed": 41.002,
+   "lifetime_diff": 634423.57,
+   "lifetime_diff_pct_of_record": 40.566,
+   "max_abs_year_diff": 23749.24,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": 374.68,
+   "married_part_pct_of_record": 0.024,
+   "married_part_max_year": 13.92,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2908,
+    1254
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 12.28,
+   "diff_pct_of_ss_both_claimed": 0.021,
+   "lifetime_diff": -4496.27,
+   "lifetime_diff_pct_of_record": -0.288,
+   "max_abs_year_diff": 4815.64,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3012
+ },
+ {
+  "case": "IV-1_r1",
+  "s": 0.4679,
+  "ss_income": 88522.85,
+  "ss_age": 70.0,
+  "b1": 1966,
+  "gap": 3,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 2177341.04,
+  "T": {
+   "lifetime_diff": -7401.8,
+   "lifetime_diff_pct_of_record": -0.34
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3166,
+    2783
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -1.73,
+   "diff_pct_of_ss_both_claimed": -0.002,
+   "lifetime_diff": -7401.8,
+   "lifetime_diff_pct_of_record": -0.34,
+   "max_abs_year_diff": 3920.9,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 341.0,
+   "married_part_pct_of_record": 0.016,
+   "married_part_max_year": 14.88,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3166,
+    2784
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 13.15,
+   "diff_pct_of_ss_both_claimed": 0.015,
+   "lifetime_diff": -7060.8,
+   "lifetime_diff_pct_of_record": -0.324,
+   "max_abs_year_diff": 3920.9,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-1_r2",
+  "s": 0.2454,
+  "ss_income": 65424.47,
+  "ss_age": 70.0,
+  "b1": 1965,
+  "gap": 1,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 35,
+  "record_total": 1684979.02,
+  "T": {
+   "lifetime_diff": -5375.46,
+   "lifetime_diff_pct_of_record": -0.319
+  },
+  "A": {
+   "married_part_lifetime": 95990.96,
+   "married_part_pct_of_record": 5.697,
+   "married_part_max_year": 3852.48,
+   "married_part_years_over_100": 25,
+   "pias": [
+    3318,
+    1079
+   ],
+   "spousal_topup_p2_annual_both_claimed": 3852.48,
+   "diff_per_year_both_claimed_full": 3855.37,
+   "diff_pct_of_ss_both_claimed": 5.893,
+   "lifetime_diff": 90615.5,
+   "lifetime_diff_pct_of_record": 5.378,
+   "max_abs_year_diff": 4109.67,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -2752.8,
+   "married_part_pct_of_record": -0.163,
+   "married_part_max_year": 2523.4,
+   "married_part_years_over_100": 2,
+   "pias": [
+    3133,
+    1264
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 2.89,
+   "diff_pct_of_ss_both_claimed": 0.004,
+   "lifetime_diff": -8128.26,
+   "lifetime_diff_pct_of_record": -0.482,
+   "max_abs_year_diff": 6633.07,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-1_r3",
+  "s": 0.0751,
+  "ss_income": 99075.19,
+  "ss_age": 70.0,
+  "b1": 1964,
+  "gap": 1,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 2568518.35,
+  "T": {
+   "lifetime_diff": -7981.59,
+   "lifetime_diff_pct_of_record": -0.311
+  },
+  "A": {
+   "married_part_lifetime": 735390.5,
+   "married_part_pct_of_record": 28.631,
+   "married_part_max_year": 29514.0,
+   "married_part_years_over_100": 25,
+   "pias": [
+    6159,
+    500
+   ],
+   "spousal_topup_p2_annual_both_claimed": 29514.0,
+   "diff_per_year_both_claimed_full": 29524.73,
+   "diff_pct_of_ss_both_claimed": 29.8,
+   "lifetime_diff": 727408.91,
+   "lifetime_diff_pct_of_record": 28.32,
+   "max_abs_year_diff": 29524.73,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -21040.32,
+   "married_part_pct_of_record": -0.819,
+   "married_part_max_year": 19286.96,
+   "married_part_years_over_100": 2,
+   "pias": [
+    4745,
+    1914
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 10.73,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -29021.91,
+   "lifetime_diff_pct_of_record": -1.13,
+   "max_abs_year_diff": 26916.79,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-1_r4",
+  "s": 0.0466,
+  "ss_income": 87958.84,
+  "ss_age": 70.0,
+  "b1": 1964,
+  "gap": 4,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 2270535.27,
+  "T": {
+   "lifetime_diff": -7385.23,
+   "lifetime_diff_pct_of_record": -0.325
+  },
+  "A": {
+   "married_part_lifetime": 651451.0,
+   "married_part_pct_of_record": 28.692,
+   "married_part_max_year": 29724.0,
+   "married_part_years_over_100": 22,
+   "pias": [
+    5636,
+    275
+   ],
+   "spousal_topup_p2_annual_both_claimed": 29724.0,
+   "diff_per_year_both_claimed_full": 29720.84,
+   "diff_pct_of_ss_both_claimed": 33.789,
+   "lifetime_diff": 644065.77,
+   "lifetime_diff_pct_of_record": 28.366,
+   "max_abs_year_diff": 29720.84,
+   "years_abs_diff_over_100": 23
+  },
+  "B": {
+   "married_part_lifetime": -84370.84,
+   "married_part_pct_of_record": -3.716,
+   "married_part_max_year": 21174.24,
+   "married_part_years_over_100": 5,
+   "pias": [
+    4213,
+    1699
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 11.72,
+   "diff_pct_of_ss_both_claimed": 0.013,
+   "lifetime_diff": -91756.07,
+   "lifetime_diff_pct_of_record": -4.041,
+   "max_abs_year_diff": 26394.86,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-1_r5",
+  "s": 0.4428,
+  "ss_income": 89848.9,
+  "ss_age": 70.0,
+  "b1": 1965,
+  "gap": 3,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 35,
+  "record_total": 2216727.32,
+  "T": {
+   "lifetime_diff": -7555.72,
+   "lifetime_diff_pct_of_record": -0.341
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3365,
+    2673
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -3.46,
+   "diff_pct_of_ss_both_claimed": -0.004,
+   "lifetime_diff": -7555.72,
+   "lifetime_diff_pct_of_record": -0.341,
+   "max_abs_year_diff": 4168.91,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 341.0,
+   "married_part_pct_of_record": 0.015,
+   "married_part_max_year": 14.88,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3365,
+    2674
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 11.42,
+   "diff_pct_of_ss_both_claimed": 0.013,
+   "lifetime_diff": -7214.72,
+   "lifetime_diff_pct_of_record": -0.325,
+   "max_abs_year_diff": 4168.91,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-1_r6",
+  "s": 0.497,
+  "ss_income": 83749.71,
+  "ss_age": 70.0,
+  "b1": 1966,
+  "gap": 2,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 2094251.79,
+  "T": {
+   "lifetime_diff": -7108.59,
+   "lifetime_diff_pct_of_record": -0.339
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2831,
+    2797
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -5.07,
+   "diff_pct_of_ss_both_claimed": -0.006,
+   "lifetime_diff": -7108.59,
+   "lifetime_diff_pct_of_record": -0.339,
+   "max_abs_year_diff": 3514.48,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 355.88,
+   "married_part_pct_of_record": 0.017,
+   "married_part_max_year": 14.88,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2831,
+    2798
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 9.81,
+   "diff_pct_of_ss_both_claimed": 0.012,
+   "lifetime_diff": -6752.71,
+   "lifetime_diff_pct_of_record": -0.322,
+   "max_abs_year_diff": 3514.48,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-1_r7",
+  "s": 0.2797,
+  "ss_income": 99355.1,
+  "ss_age": 70.0,
+  "b1": 1964,
+  "gap": 0,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 2583232.57,
+  "T": {
+   "lifetime_diff": -8314.29,
+   "lifetime_diff_pct_of_record": -0.322
+  },
+  "A": {
+   "married_part_lifetime": 27965.12,
+   "married_part_pct_of_record": 1.083,
+   "married_part_max_year": 1079.04,
+   "married_part_years_over_100": 26,
+   "pias": [
+    4810,
+    1867
+   ],
+   "spousal_topup_p2_annual_both_claimed": 1079.04,
+   "diff_per_year_both_claimed_full": 1077.7,
+   "diff_pct_of_ss_both_claimed": 1.085,
+   "lifetime_diff": 19650.83,
+   "lifetime_diff_pct_of_record": 0.761,
+   "max_abs_year_diff": 7291.7,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    4758,
+    1919
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -1.34,
+   "diff_pct_of_ss_both_claimed": -0.001,
+   "lifetime_diff": -8314.29,
+   "lifetime_diff_pct_of_record": -0.322,
+   "max_abs_year_diff": 8280.82,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-2_r0",
+  "s": 0.4161,
+  "ss_income": 75480.18,
+  "ss_age": 66.25,
+  "b1": 1962,
+  "gap": 3,
+  "f1": 0.95,
+  "f2": 0.95,
+  "fsp2": 0.9375,
+  "N": 32,
+  "record_total": 2170189.99,
+  "T": {
+   "lifetime_diff": -25188.79,
+   "lifetime_diff_pct_of_record": -1.161
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3866,
+    2755
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -0.78,
+   "diff_pct_of_ss_both_claimed": -0.001,
+   "lifetime_diff": -25188.79,
+   "lifetime_diff_pct_of_record": -1.161,
+   "max_abs_year_diff": 14693.45,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3866,
+    2755
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -0.78,
+   "diff_pct_of_ss_both_claimed": -0.001,
+   "lifetime_diff": -25188.79,
+   "lifetime_diff_pct_of_record": -1.161,
+   "max_abs_year_diff": 14693.45,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-2_r1",
+  "s": 0.443,
+  "ss_income": 73278.1,
+  "ss_age": 66.25,
+  "b1": 1962,
+  "gap": 1,
+  "f1": 0.95,
+  "f2": 0.95,
+  "fsp2": 0.9375,
+  "N": 32,
+  "record_total": 2165877.91,
+  "T": {
+   "lifetime_diff": -24395.51,
+   "lifetime_diff_pct_of_record": -1.126
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3580,
+    2848
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.1,
+   "diff_pct_of_ss_both_claimed": 0.002,
+   "lifetime_diff": -24395.51,
+   "lifetime_diff_pct_of_record": -1.126,
+   "max_abs_year_diff": 13605.0,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3580,
+    2848
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.1,
+   "diff_pct_of_ss_both_claimed": 0.002,
+   "lifetime_diff": -24395.51,
+   "lifetime_diff_pct_of_record": -1.126,
+   "max_abs_year_diff": 13605.0,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-2_r2",
+  "s": 0.1907,
+  "ss_income": 77213.43,
+  "ss_age": 66.5,
+  "b1": 1962,
+  "gap": 4,
+  "f1": 0.9667,
+  "f2": 0.9667,
+  "fsp2": 0.9583,
+  "N": 32,
+  "record_total": 2257515.6,
+  "T": {
+   "lifetime_diff": -45148.13,
+   "lifetime_diff_pct_of_record": -2.0
+  },
+  "A": {
+   "married_part_lifetime": 416369.48,
+   "married_part_pct_of_record": 18.444,
+   "married_part_max_year": 16381.75,
+   "married_part_years_over_100": 26,
+   "pias": [
+    5387,
+    1269
+   ],
+   "spousal_topup_p2_annual_both_claimed": 16381.75,
+   "diff_per_year_both_claimed_full": 16377.92,
+   "diff_pct_of_ss_both_claimed": 21.211,
+   "lifetime_diff": 371221.35,
+   "lifetime_diff_pct_of_record": 16.444,
+   "max_abs_year_diff": 36454.47,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -43738.77,
+   "married_part_pct_of_record": -1.937,
+   "married_part_max_year": 11008.4,
+   "married_part_years_over_100": 5,
+   "pias": [
+    4438,
+    2219
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 7.77,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -88886.9,
+   "lifetime_diff_pct_of_record": -3.937,
+   "max_abs_year_diff": 41041.3,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-2_r3",
+  "s": 0.2879,
+  "ss_income": 59201.82,
+  "ss_age": 67.1667,
+  "b1": 1962,
+  "gap": 0,
+  "f1": 1.0133,
+  "f2": 1.0133,
+  "fsp2": 1.0,
+  "N": 32,
+  "record_total": 1716852.75,
+  "T": {
+   "lifetime_diff": -14650.35,
+   "lifetime_diff_pct_of_record": -0.853
+  },
+  "A": {
+   "married_part_lifetime": 107918.3,
+   "married_part_pct_of_record": 6.286,
+   "married_part_max_year": 3753.68,
+   "married_part_years_over_100": 29,
+   "pias": [
+    3467,
+    1402
+   ],
+   "spousal_topup_p2_annual_both_claimed": 3753.68,
+   "diff_per_year_both_claimed_full": 3758.9,
+   "diff_pct_of_ss_both_claimed": 6.349,
+   "lifetime_diff": 93267.95,
+   "lifetime_diff_pct_of_record": 5.432,
+   "max_abs_year_diff": 11981.28,
+   "years_abs_diff_over_100": 29
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3260,
+    1609
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.22,
+   "diff_pct_of_ss_both_claimed": 0.009,
+   "lifetime_diff": -14650.35,
+   "lifetime_diff_pct_of_record": -0.853,
+   "max_abs_year_diff": 14796.54,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3304
+ },
+ {
+  "case": "IV-2_r4",
+  "s": 0.3908,
+  "ss_income": 68310.04,
+  "ss_age": 66.4167,
+  "b1": 1962,
+  "gap": 2,
+  "f1": 0.9611,
+  "f2": 0.9611,
+  "fsp2": 0.9514,
+  "N": 32,
+  "record_total": 1995911.13,
+  "T": {
+   "lifetime_diff": -34108.43,
+   "lifetime_diff_pct_of_record": -1.709
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3608,
+    2315
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.9,
+   "diff_pct_of_ss_both_claimed": 0.003,
+   "lifetime_diff": -34108.43,
+   "lifetime_diff_pct_of_record": -1.709,
+   "max_abs_year_diff": 20808.9,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3608,
+    2315
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.9,
+   "diff_pct_of_ss_both_claimed": 0.003,
+   "lifetime_diff": -34108.43,
+   "lifetime_diff_pct_of_record": -1.709,
+   "max_abs_year_diff": 20808.9,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-2_r5",
+  "s": 0.3694,
+  "ss_income": 62905.64,
+  "ss_age": 66.4167,
+  "b1": 1962,
+  "gap": 1,
+  "f1": 0.9611,
+  "f2": 0.9611,
+  "fsp2": 0.9514,
+  "N": 32,
+  "record_total": 1863930.46,
+  "T": {
+   "lifetime_diff": -31537.53,
+   "lifetime_diff_pct_of_record": -1.692
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3439,
+    2015
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -2.84,
+   "diff_pct_of_ss_both_claimed": -0.005,
+   "lifetime_diff": -31537.53,
+   "lifetime_diff_pct_of_record": -1.692,
+   "max_abs_year_diff": 19835.42,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3439,
+    2015
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -2.84,
+   "diff_pct_of_ss_both_claimed": -0.005,
+   "lifetime_diff": -31537.53,
+   "lifetime_diff_pct_of_record": -1.692,
+   "max_abs_year_diff": 19835.42,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-2_r6",
+  "s": 0.0329,
+  "ss_income": 62302.63,
+  "ss_age": 66.25,
+  "b1": 1962,
+  "gap": 4,
+  "f1": 0.95,
+  "f2": 0.95,
+  "fsp2": 0.9375,
+  "N": 32,
+  "record_total": 1860887.54,
+  "T": {
+   "lifetime_diff": -20494.34,
+   "lifetime_diff_pct_of_record": -1.101
+  },
+  "A": {
+   "married_part_lifetime": 711191.25,
+   "married_part_pct_of_record": 38.218,
+   "married_part_max_year": 27708.75,
+   "married_part_years_over_100": 26,
+   "pias": [
+    5286,
+    180
+   ],
+   "spousal_topup_p2_annual_both_claimed": 27708.75,
+   "diff_per_year_both_claimed_full": 27718.52,
+   "diff_pct_of_ss_both_claimed": 44.49,
+   "lifetime_diff": 690696.91,
+   "lifetime_diff_pct_of_record": 37.117,
+   "max_abs_year_diff": 27718.52,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -75213.4,
+   "married_part_pct_of_record": -4.042,
+   "married_part_max_year": 18730.2,
+   "married_part_years_over_100": 5,
+   "pias": [
+    3643,
+    1822
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -1.63,
+   "diff_pct_of_ss_both_claimed": -0.003,
+   "lifetime_diff": -95707.74,
+   "lifetime_diff_pct_of_record": -5.143,
+   "max_abs_year_diff": 32567.98,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-2_r7",
+  "s": 0.337,
+  "ss_income": 59162.67,
+  "ss_age": 66.9167,
+  "b1": 1962,
+  "gap": 1,
+  "f1": 0.9944,
+  "f2": 0.9944,
+  "fsp2": 0.9931,
+  "N": 32,
+  "record_total": 1754945.21,
+  "T": {
+   "lifetime_diff": -59087.28,
+   "lifetime_diff_pct_of_record": -3.367
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3287,
+    1671
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 2.8,
+   "diff_pct_of_ss_both_claimed": 0.005,
+   "lifetime_diff": -59087.28,
+   "lifetime_diff_pct_of_record": -3.367,
+   "max_abs_year_diff": 39227.76,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3287,
+    1671
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 2.8,
+   "diff_pct_of_ss_both_claimed": 0.005,
+   "lifetime_diff": -59087.28,
+   "lifetime_diff_pct_of_record": -3.367,
+   "max_abs_year_diff": 39227.76,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-3_r0",
+  "s": 0.2155,
+  "ss_income": 76410.61,
+  "ss_age": 66.5,
+  "b1": 1961,
+  "gap": 1,
+  "f1": 0.9667,
+  "f2": 0.9667,
+  "fsp2": 0.9583,
+  "N": 31,
+  "record_total": 2275848.22,
+  "T": {
+   "lifetime_diff": -44616.26,
+   "lifetime_diff_pct_of_record": -1.96
+  },
+  "A": {
+   "married_part_lifetime": 380222.1,
+   "married_part_pct_of_record": 16.707,
+   "married_part_max_year": 13380.25,
+   "married_part_years_over_100": 29,
+   "pias": [
+    5167,
+    1420
+   ],
+   "spousal_topup_p2_annual_both_claimed": 13380.25,
+   "diff_per_year_both_claimed_full": 13378.84,
+   "diff_pct_of_ss_both_claimed": 17.509,
+   "lifetime_diff": 335605.85,
+   "lifetime_diff_pct_of_record": 14.746,
+   "max_abs_year_diff": 34966.61,
+   "years_abs_diff_over_100": 30
+  },
+  "B": {
+   "married_part_lifetime": -9001.6,
+   "married_part_pct_of_record": -0.396,
+   "married_part_max_year": 5250.93,
+   "married_part_years_over_100": 2,
+   "pias": [
+    4391,
+    2196
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -1.41,
+   "diff_pct_of_ss_both_claimed": -0.002,
+   "lifetime_diff": -53617.86,
+   "lifetime_diff_pct_of_record": -2.356,
+   "max_abs_year_diff": 38717.28,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-3_r1",
+  "s": 0.0435,
+  "ss_income": 76541.17,
+  "ss_age": 66.1667,
+  "b1": 1961,
+  "gap": 4,
+  "f1": 0.9444,
+  "f2": 0.9444,
+  "fsp2": 0.9306,
+  "N": 31,
+  "record_total": 2282903.21,
+  "T": {
+   "lifetime_diff": -19007.55,
+   "lifetime_diff_pct_of_record": -0.833
+  },
+  "A": {
+   "married_part_lifetime": 844222.33,
+   "married_part_pct_of_record": 36.98,
+   "married_part_max_year": 32785.33,
+   "married_part_years_over_100": 26,
+   "pias": [
+    6460,
+    294
+   ],
+   "spousal_topup_p2_annual_both_claimed": 32785.33,
+   "diff_per_year_both_claimed_full": 32789.5,
+   "diff_pct_of_ss_both_claimed": 42.839,
+   "lifetime_diff": 825214.79,
+   "lifetime_diff_pct_of_record": 36.148,
+   "max_abs_year_diff": 32789.5,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -88762.67,
+   "married_part_pct_of_record": -3.888,
+   "married_part_max_year": 22190.67,
+   "married_part_years_over_100": 5,
+   "pias": [
+    4502,
+    2252
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 4.17,
+   "diff_pct_of_ss_both_claimed": 0.005,
+   "lifetime_diff": -107770.21,
+   "lifetime_diff_pct_of_record": -4.721,
+   "max_abs_year_diff": 34941.22,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-3_r2",
+  "s": 0.2187,
+  "ss_income": 68467.19,
+  "ss_age": 66.6667,
+  "b1": 1961,
+  "gap": 0,
+  "f1": 0.9778,
+  "f2": 0.9778,
+  "fsp2": 0.9722,
+  "N": 31,
+  "record_total": 2054015.76,
+  "T": {
+   "lifetime_diff": -51443.76,
+   "lifetime_diff_pct_of_record": -2.505
+  },
+  "A": {
+   "married_part_lifetime": 342444.38,
+   "married_part_pct_of_record": 16.672,
+   "married_part_max_year": 11707.5,
+   "married_part_years_over_100": 30,
+   "pias": [
+    4559,
+    1276
+   ],
+   "spousal_topup_p2_annual_both_claimed": 11707.5,
+   "diff_per_year_both_claimed_full": 11704.31,
+   "diff_pct_of_ss_both_claimed": 17.095,
+   "lifetime_diff": 291000.62,
+   "lifetime_diff_pct_of_record": 14.167,
+   "max_abs_year_diff": 48424.32,
+   "years_abs_diff_over_100": 30
+  },
+  "B": {
+   "married_part_lifetime": 343.2,
+   "married_part_pct_of_record": 0.017,
+   "married_part_max_year": 11.73,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3890,
+    1946
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 8.54,
+   "diff_pct_of_ss_both_claimed": 0.012,
+   "lifetime_diff": -51100.56,
+   "lifetime_diff_pct_of_record": -2.488,
+   "max_abs_year_diff": 51348.26,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-3_r3",
+  "s": 0.3681,
+  "ss_income": 45745.71,
+  "ss_age": 66.5,
+  "b1": 1961,
+  "gap": 4,
+  "f1": 0.9667,
+  "f2": 0.9667,
+  "fsp2": 0.9583,
+  "N": 31,
+  "record_total": 1305009.88,
+  "T": {
+   "lifetime_diff": -26558.41,
+   "lifetime_diff_pct_of_record": -2.035
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2492,
+    1452
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 4.69,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -26558.41,
+   "lifetime_diff_pct_of_record": -2.035,
+   "max_abs_year_diff": 16860.67,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2492,
+    1452
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 4.69,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -26558.41,
+   "lifetime_diff_pct_of_record": -2.035,
+   "max_abs_year_diff": 16860.67,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-3_r4",
+  "s": 0.0956,
+  "ss_income": 47724.78,
+  "ss_age": 66.8333,
+  "b1": 1961,
+  "gap": 2,
+  "f1": 0.9889,
+  "f2": 0.9889,
+  "fsp2": 0.9861,
+  "N": 31,
+  "record_total": 1422619.41,
+  "T": {
+   "lifetime_diff": -43996.56,
+   "lifetime_diff_pct_of_record": -3.093
+  },
+  "A": {
+   "married_part_lifetime": 459737.33,
+   "married_part_pct_of_record": 32.316,
+   "married_part_max_year": 16974.92,
+   "married_part_years_over_100": 28,
+   "pias": [
+    3637,
+    384
+   ],
+   "spousal_topup_p2_annual_both_claimed": 16974.92,
+   "diff_per_year_both_claimed_full": 16966.01,
+   "diff_pct_of_ss_both_claimed": 35.55,
+   "lifetime_diff": 415740.77,
+   "lifetime_diff_pct_of_record": 29.224,
+   "max_abs_year_diff": 39566.23,
+   "years_abs_diff_over_100": 29
+  },
+  "B": {
+   "married_part_lifetime": -22367.68,
+   "married_part_pct_of_record": -1.572,
+   "married_part_max_year": 11344.53,
+   "married_part_years_over_100": 3,
+   "pias": [
+    2681,
+    1341
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 2.96,
+   "diff_pct_of_ss_both_claimed": 0.006,
+   "lifetime_diff": -66364.23,
+   "lifetime_diff_pct_of_record": -4.665,
+   "max_abs_year_diff": 40511.61,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-3_r5",
+  "s": 0.3068,
+  "ss_income": 52677.2,
+  "ss_age": 66.3333,
+  "b1": 1961,
+  "gap": 0,
+  "f1": 0.9556,
+  "f2": 0.9556,
+  "fsp2": 0.9444,
+  "N": 31,
+  "record_total": 1580315.87,
+  "T": {
+   "lifetime_diff": -21928.99,
+   "lifetime_diff_pct_of_record": -1.388
+  },
+  "A": {
+   "married_part_lifetime": 61020.56,
+   "married_part_pct_of_record": 3.861,
+   "married_part_max_year": 2062.67,
+   "married_part_years_over_100": 30,
+   "pias": [
+    3184,
+    1410
+   ],
+   "spousal_topup_p2_annual_both_claimed": 2062.67,
+   "diff_per_year_both_claimed_full": 2063.34,
+   "diff_pct_of_ss_both_claimed": 3.917,
+   "lifetime_diff": 39091.57,
+   "lifetime_diff_pct_of_record": 2.474,
+   "max_abs_year_diff": 20745.22,
+   "years_abs_diff_over_100": 30
+  },
+  "B": {
+   "married_part_lifetime": 339.22,
+   "married_part_pct_of_record": 0.021,
+   "married_part_max_year": 11.47,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3063,
+    1532
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 12.14,
+   "diff_pct_of_ss_both_claimed": 0.023,
+   "lifetime_diff": -21589.76,
+   "lifetime_diff_pct_of_record": -1.366,
+   "max_abs_year_diff": 21941.75,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-3_r6",
+  "s": 0.0704,
+  "ss_income": 74133.38,
+  "ss_age": 66.5,
+  "b1": 1961,
+  "gap": 1,
+  "f1": 0.9667,
+  "f2": 0.9667,
+  "fsp2": 0.9583,
+  "N": 31,
+  "record_total": 2218783.88,
+  "T": {
+   "lifetime_diff": -43181.64,
+   "lifetime_diff_pct_of_record": -1.946
+  },
+  "A": {
+   "married_part_lifetime": 823678.4,
+   "married_part_pct_of_record": 37.123,
+   "married_part_max_year": 28985.75,
+   "married_part_years_over_100": 29,
+   "pias": [
+    5941,
+    450
+   ],
+   "spousal_topup_p2_annual_both_claimed": 28985.75,
+   "diff_per_year_both_claimed_full": 28987.97,
+   "diff_pct_of_ss_both_claimed": 39.102,
+   "lifetime_diff": 780496.75,
+   "lifetime_diff_pct_of_record": 35.177,
+   "max_abs_year_diff": 40200.89,
+   "years_abs_diff_over_100": 30
+  },
+  "B": {
+   "married_part_lifetime": -19158.37,
+   "married_part_pct_of_record": -0.863,
+   "married_part_max_year": 11363.17,
+   "married_part_years_over_100": 2,
+   "pias": [
+    4261,
+    2131
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 13.82,
+   "diff_pct_of_ss_both_claimed": 0.019,
+   "lifetime_diff": -62340.01,
+   "lifetime_diff_pct_of_record": -2.81,
+   "max_abs_year_diff": 48320.89,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-3_r7",
+  "s": 0.3151,
+  "ss_income": 53070.99,
+  "ss_age": 66.5833,
+  "b1": 1961,
+  "gap": 1,
+  "f1": 0.9722,
+  "f2": 0.9722,
+  "fsp2": 0.9653,
+  "N": 31,
+  "record_total": 1575405.39,
+  "T": {
+   "lifetime_diff": -35366.5,
+   "lifetime_diff_pct_of_record": -2.245
+  },
+  "A": {
+   "married_part_lifetime": 40532.01,
+   "married_part_pct_of_record": 2.573,
+   "married_part_max_year": 1430.54,
+   "married_part_years_over_100": 29,
+   "pias": [
+    3115,
+    1434
+   ],
+   "spousal_topup_p2_annual_both_claimed": 1430.54,
+   "diff_per_year_both_claimed_full": 1431.22,
+   "diff_pct_of_ss_both_claimed": 2.697,
+   "lifetime_diff": 5165.52,
+   "lifetime_diff_pct_of_record": 0.328,
+   "max_abs_year_diff": 24232.7,
+   "years_abs_diff_over_100": 30
+  },
+  "B": {
+   "married_part_lifetime": -626.11,
+   "married_part_pct_of_record": -0.04,
+   "married_part_max_year": 633.89,
+   "married_part_years_over_100": 2,
+   "pias": [
+    3033,
+    1517
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 12.34,
+   "diff_pct_of_ss_both_claimed": 0.023,
+   "lifetime_diff": -35992.61,
+   "lifetime_diff_pct_of_record": -2.285,
+   "max_abs_year_diff": 24551.59,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "IV-5_r0",
+  "s": 0.0155,
+  "ss_income": 57651.92,
+  "ss_age": 70.0,
+  "b1": 1964,
+  "gap": 0,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 1498949.93,
+  "T": {
+   "lifetime_diff": -4980.57,
+   "lifetime_diff_pct_of_record": -0.332
+  },
+  "A": {
+   "married_part_lifetime": 569938.6,
+   "married_part_pct_of_record": 38.023,
+   "married_part_max_year": 21991.2,
+   "married_part_years_over_100": 26,
+   "pias": [
+    3814,
+    60
+   ],
+   "spousal_topup_p2_annual_both_claimed": 21991.2,
+   "diff_per_year_both_claimed_full": 21984.4,
+   "diff_pct_of_ss_both_claimed": 38.133,
+   "lifetime_diff": 564958.03,
+   "lifetime_diff_pct_of_record": 37.69,
+   "max_abs_year_diff": 21984.4,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": 385.64,
+   "married_part_pct_of_record": 0.026,
+   "married_part_max_year": 14.88,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2761,
+    1114
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 8.08,
+   "diff_pct_of_ss_both_claimed": 0.014,
+   "lifetime_diff": -4594.93,
+   "lifetime_diff_pct_of_record": -0.307,
+   "max_abs_year_diff": 4796.92,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-5_r1",
+  "s": 0.4909,
+  "ss_income": 75967.37,
+  "ss_age": 69.0,
+  "b1": 1964,
+  "gap": 1,
+  "f1": 1.16,
+  "f2": 1.16,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 2013828.9,
+  "T": {
+   "lifetime_diff": -6117.14,
+   "lifetime_diff_pct_of_record": -0.304
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2779,
+    2679
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 7.99,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -6117.14,
+   "lifetime_diff_pct_of_record": -0.304,
+   "max_abs_year_diff": 3217.34,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2779,
+    2679
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 7.99,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -6117.14,
+   "lifetime_diff_pct_of_record": -0.304,
+   "max_abs_year_diff": 3217.34,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3012
+ },
+ {
+  "case": "IV-5_r2",
+  "s": 0.3269,
+  "ss_income": 81612.35,
+  "ss_age": 70.0,
+  "b1": 1965,
+  "gap": 2,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 35,
+  "record_total": 2068562.38,
+  "T": {
+   "lifetime_diff": -6686.66,
+   "lifetime_diff_pct_of_record": -0.323
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3692,
+    1793
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 4.45,
+   "diff_pct_of_ss_both_claimed": 0.005,
+   "lifetime_diff": -6686.66,
+   "lifetime_diff_pct_of_record": -0.323,
+   "max_abs_year_diff": 4574.12,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3692,
+    1793
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 4.45,
+   "diff_pct_of_ss_both_claimed": 0.005,
+   "lifetime_diff": -6686.66,
+   "lifetime_diff_pct_of_record": -0.323,
+   "max_abs_year_diff": 4574.12,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-5_r3",
+  "s": 0.1711,
+  "ss_income": 81370.85,
+  "ss_age": 69.0,
+  "b1": 1965,
+  "gap": 4,
+  "f1": 1.16,
+  "f2": 1.16,
+  "fsp2": 1.0,
+  "N": 35,
+  "record_total": 2141321.86,
+  "T": {
+   "lifetime_diff": -6997.26,
+   "lifetime_diff_pct_of_record": -0.327
+  },
+  "A": {
+   "married_part_lifetime": 347187.5,
+   "married_part_pct_of_record": 16.214,
+   "married_part_max_year": 15150.0,
+   "married_part_years_over_100": 23,
+   "pias": [
+    4845,
+    1000
+   ],
+   "spousal_topup_p2_annual_both_claimed": 15150.0,
+   "diff_per_year_both_claimed_full": 15141.55,
+   "diff_pct_of_ss_both_claimed": 18.608,
+   "lifetime_diff": 340190.24,
+   "lifetime_diff_pct_of_record": 15.887,
+   "max_abs_year_diff": 15141.55,
+   "years_abs_diff_over_100": 24
+  },
+  "B": {
+   "married_part_lifetime": -41997.8,
+   "married_part_pct_of_record": -1.961,
+   "married_part_max_year": 10579.2,
+   "married_part_years_over_100": 5,
+   "pias": [
+    4085,
+    1761
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 5.47,
+   "diff_pct_of_ss_both_claimed": 0.007,
+   "lifetime_diff": -48995.06,
+   "lifetime_diff_pct_of_record": -2.288,
+   "max_abs_year_diff": 15323.45,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3012
+ },
+ {
+  "case": "IV-5_r4",
+  "s": 0.1031,
+  "ss_income": 79709.09,
+  "ss_age": 70.0,
+  "b1": 1965,
+  "gap": 2,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 35,
+  "record_total": 2055998.6,
+  "T": {
+   "lifetime_diff": -6938.28,
+   "lifetime_diff_pct_of_record": -0.337
+  },
+  "A": {
+   "married_part_lifetime": 492928.24,
+   "married_part_pct_of_record": 23.975,
+   "married_part_max_year": 20610.24,
+   "married_part_years_over_100": 24,
+   "pias": [
+    4804,
+    552
+   ],
+   "spousal_topup_p2_annual_both_claimed": 20610.24,
+   "diff_per_year_both_claimed_full": 20598.43,
+   "diff_pct_of_ss_both_claimed": 25.842,
+   "lifetime_diff": 485989.96,
+   "lifetime_diff_pct_of_record": 23.638,
+   "max_abs_year_diff": 20598.43,
+   "years_abs_diff_over_100": 25
+  },
+  "B": {
+   "married_part_lifetime": -29017.24,
+   "married_part_pct_of_record": -1.411,
+   "married_part_max_year": 14686.56,
+   "married_part_years_over_100": 3,
+   "pias": [
+    3817,
+    1540
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 3.07,
+   "diff_pct_of_ss_both_claimed": 0.004,
+   "lifetime_diff": -35955.52,
+   "lifetime_diff_pct_of_record": -1.749,
+   "max_abs_year_diff": 19426.29,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-5_r5",
+  "s": 0.3198,
+  "ss_income": 69786.53,
+  "ss_age": 69.0,
+  "b1": 1966,
+  "gap": 4,
+  "f1": 1.16,
+  "f2": 1.16,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 1794975.07,
+  "T": {
+   "lifetime_diff": -5959.27,
+   "lifetime_diff_pct_of_record": -0.332
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3410,
+    1603
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -5.57,
+   "diff_pct_of_ss_both_claimed": -0.008,
+   "lifetime_diff": -5959.27,
+   "lifetime_diff_pct_of_record": -0.332,
+   "max_abs_year_diff": 3959.63,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 319.0,
+   "married_part_pct_of_record": 0.018,
+   "married_part_max_year": 13.92,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3410,
+    1604
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 8.35,
+   "diff_pct_of_ss_both_claimed": 0.012,
+   "lifetime_diff": -5640.27,
+   "lifetime_diff_pct_of_record": -0.314,
+   "max_abs_year_diff": 3959.63,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3012
+ },
+ {
+  "case": "IV-5_r6",
+  "s": 0.1954,
+  "ss_income": 85217.4,
+  "ss_age": 70.0,
+  "b1": 1966,
+  "gap": 4,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 2149040.17,
+  "T": {
+   "lifetime_diff": -7082.77,
+   "lifetime_diff_pct_of_record": -0.33
+  },
+  "A": {
+   "married_part_lifetime": 241023.72,
+   "married_part_pct_of_record": 11.215,
+   "married_part_max_year": 10997.28,
+   "married_part_years_over_100": 22,
+   "pias": [
+    4608,
+    1119
+   ],
+   "spousal_topup_p2_annual_both_claimed": 10997.28,
+   "diff_per_year_both_claimed_full": 10997.64,
+   "diff_pct_of_ss_both_claimed": 12.905,
+   "lifetime_diff": 233940.95,
+   "lifetime_diff_pct_of_record": 10.886,
+   "max_abs_year_diff": 10997.64,
+   "years_abs_diff_over_100": 23
+  },
+  "B": {
+   "married_part_lifetime": -31367.04,
+   "married_part_pct_of_record": -1.46,
+   "married_part_max_year": 7841.76,
+   "married_part_years_over_100": 5,
+   "pias": [
+    4081,
+    1646
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 0.36,
+   "diff_pct_of_ss_both_claimed": 0.0,
+   "lifetime_diff": -38449.81,
+   "lifetime_diff_pct_of_record": -1.789,
+   "max_abs_year_diff": 12899.48,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-5_r7",
+  "s": 0.205,
+  "ss_income": 94410.15,
+  "ss_age": 70.0,
+  "b1": 1966,
+  "gap": 3,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 2396609.19,
+  "T": {
+   "lifetime_diff": -7800.03,
+   "lifetime_diff_pct_of_record": -0.325
+  },
+  "A": {
+   "married_part_lifetime": 249909.0,
+   "married_part_pct_of_record": 10.428,
+   "married_part_max_year": 10905.12,
+   "married_part_years_over_100": 23,
+   "pias": [
+    5044,
+    1301
+   ],
+   "spousal_topup_p2_annual_both_claimed": 10905.12,
+   "diff_per_year_both_claimed_full": 10908.57,
+   "diff_pct_of_ss_both_claimed": 11.554,
+   "lifetime_diff": 242108.97,
+   "lifetime_diff_pct_of_record": 10.102,
+   "max_abs_year_diff": 10908.57,
+   "years_abs_diff_over_100": 24
+  },
+  "B": {
+   "married_part_lifetime": -22961.08,
+   "married_part_pct_of_record": -0.958,
+   "married_part_max_year": 7767.36,
+   "married_part_years_over_100": 4,
+   "pias": [
+    4522,
+    1824
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 18.33,
+   "diff_pct_of_ss_both_claimed": 0.019,
+   "lifetime_diff": -30761.11,
+   "lifetime_diff_pct_of_record": -1.284,
+   "max_abs_year_diff": 13378.51,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-7_r0",
+  "s": 0.124,
+  "ss_income": 99626.38,
+  "ss_age": 70.0,
+  "b1": 1965,
+  "gap": 3,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 35,
+  "record_total": 2553219.68,
+  "T": {
+   "lifetime_diff": -8411.08,
+   "lifetime_diff_pct_of_record": -0.329
+  },
+  "A": {
+   "married_part_lifetime": 523407.5,
+   "married_part_pct_of_record": 20.5,
+   "married_part_max_year": 22839.6,
+   "married_part_years_over_100": 23,
+   "pias": [
+    5865,
+    830
+   ],
+   "spousal_topup_p2_annual_both_claimed": 22839.6,
+   "diff_per_year_both_claimed_full": 22834.82,
+   "diff_pct_of_ss_both_claimed": 22.92,
+   "lifetime_diff": 514996.42,
+   "lifetime_diff_pct_of_record": 20.17,
+   "max_abs_year_diff": 22834.82,
+   "years_abs_diff_over_100": 24
+  },
+  "B": {
+   "married_part_lifetime": -48836.16,
+   "married_part_pct_of_record": -1.913,
+   "married_part_max_year": 16278.72,
+   "married_part_years_over_100": 4,
+   "pias": [
+    4771,
+    1924
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": -4.78,
+   "diff_pct_of_ss_both_claimed": -0.005,
+   "lifetime_diff": -57247.24,
+   "lifetime_diff_pct_of_record": -2.242,
+   "max_abs_year_diff": 22194.57,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-7_r1",
+  "s": 0.18,
+  "ss_income": 93756.26,
+  "ss_age": 70.0,
+  "b1": 1966,
+  "gap": 2,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 2403903.33,
+  "T": {
+   "lifetime_diff": -8119.17,
+   "lifetime_diff_pct_of_record": -0.338
+  },
+  "A": {
+   "married_part_lifetime": 337753.08,
+   "married_part_pct_of_record": 14.05,
+   "married_part_max_year": 14122.08,
+   "married_part_years_over_100": 24,
+   "pias": [
+    5166,
+    1134
+   ],
+   "spousal_topup_p2_annual_both_claimed": 14122.08,
+   "diff_per_year_both_claimed_full": 14109.82,
+   "diff_pct_of_ss_both_claimed": 15.049,
+   "lifetime_diff": 329633.91,
+   "lifetime_diff_pct_of_record": 13.712,
+   "max_abs_year_diff": 14109.82,
+   "years_abs_diff_over_100": 25
+  },
+  "B": {
+   "married_part_lifetime": -19761.88,
+   "married_part_pct_of_record": -0.822,
+   "married_part_max_year": 10058.88,
+   "married_part_years_over_100": 3,
+   "pias": [
+    4490,
+    1811
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 2.62,
+   "diff_pct_of_ss_both_claimed": 0.003,
+   "lifetime_diff": -27881.05,
+   "lifetime_diff_pct_of_record": -1.16,
+   "max_abs_year_diff": 15632.91,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-7_r2",
+  "s": 0.4464,
+  "ss_income": 65610.75,
+  "ss_age": 70.0,
+  "b1": 1966,
+  "gap": 1,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 1676590.7,
+  "T": {
+   "lifetime_diff": -5587.78,
+   "lifetime_diff_pct_of_record": -0.333
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2441,
+    1968
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -4.83,
+   "diff_pct_of_ss_both_claimed": -0.007,
+   "lifetime_diff": -5587.78,
+   "lifetime_diff_pct_of_record": -0.333,
+   "max_abs_year_diff": 3026.67,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 370.76,
+   "married_part_pct_of_record": 0.022,
+   "married_part_max_year": 14.88,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2441,
+    1969
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 10.05,
+   "diff_pct_of_ss_both_claimed": 0.015,
+   "lifetime_diff": -5217.02,
+   "lifetime_diff_pct_of_record": -0.311,
+   "max_abs_year_diff": 3026.67,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-7_r3",
+  "s": 0.039,
+  "ss_income": 60600.11,
+  "ss_age": 70.0,
+  "b1": 1966,
+  "gap": 3,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 1568509.98,
+  "T": {
+   "lifetime_diff": -4896.02,
+   "lifetime_diff_pct_of_record": -0.312
+  },
+  "A": {
+   "married_part_lifetime": 483956.0,
+   "married_part_pct_of_record": 30.855,
+   "married_part_max_year": 21118.08,
+   "married_part_years_over_100": 23,
+   "pias": [
+    3914,
+    159
+   ],
+   "spousal_topup_p2_annual_both_claimed": 21118.08,
+   "diff_per_year_both_claimed_full": 21124.21,
+   "diff_pct_of_ss_both_claimed": 34.858,
+   "lifetime_diff": 479059.98,
+   "lifetime_diff_pct_of_record": 30.542,
+   "max_abs_year_diff": 21124.21,
+   "years_abs_diff_over_100": 24
+  },
+  "B": {
+   "married_part_lifetime": -45175.68,
+   "married_part_pct_of_record": -2.88,
+   "married_part_max_year": 15058.56,
+   "married_part_years_over_100": 4,
+   "pias": [
+    2902,
+    1171
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 6.13,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -50071.7,
+   "lifetime_diff_pct_of_record": -3.192,
+   "max_abs_year_diff": 18652.54,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-7_r4",
+  "s": 0.1211,
+  "ss_income": 99852.32,
+  "ss_age": 69.0,
+  "b1": 1966,
+  "gap": 4,
+  "f1": 1.16,
+  "f2": 1.16,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 2647653.21,
+  "T": {
+   "lifetime_diff": -8084.81,
+   "lifetime_diff_pct_of_record": -0.305
+  },
+  "A": {
+   "married_part_lifetime": 589726.5,
+   "married_part_pct_of_record": 22.274,
+   "married_part_max_year": 25733.52,
+   "married_part_years_over_100": 23,
+   "pias": [
+    6305,
+    869
+   ],
+   "spousal_topup_p2_annual_both_claimed": 25733.52,
+   "diff_per_year_both_claimed_full": 25743.28,
+   "diff_pct_of_ss_both_claimed": 25.781,
+   "lifetime_diff": 581641.69,
+   "lifetime_diff_pct_of_record": 21.968,
+   "max_abs_year_diff": 25743.28,
+   "years_abs_diff_over_100": 24
+  },
+  "B": {
+   "married_part_lifetime": -71938.56,
+   "married_part_pct_of_record": -2.717,
+   "married_part_max_year": 17984.64,
+   "married_part_years_over_100": 5,
+   "pias": [
+    5013,
+    2161
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 9.76,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -80023.37,
+   "lifetime_diff_pct_of_record": -3.022,
+   "max_abs_year_diff": 23796.6,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3012
+ },
+ {
+  "case": "IV-7_r5",
+  "s": 0.1308,
+  "ss_income": 66558.95,
+  "ss_age": 70.0,
+  "b1": 1964,
+  "gap": 1,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 1721826.07,
+  "T": {
+   "lifetime_diff": -5563.15,
+   "lifetime_diff_pct_of_record": -0.323
+  },
+  "A": {
+   "married_part_lifetime": 364361.4,
+   "married_part_pct_of_record": 21.161,
+   "married_part_max_year": 14623.2,
+   "married_part_years_over_100": 25,
+   "pias": [
+    3888,
+    585
+   ],
+   "spousal_topup_p2_annual_both_claimed": 14623.2,
+   "diff_per_year_both_claimed_full": 14622.49,
+   "diff_pct_of_ss_both_claimed": 21.969,
+   "lifetime_diff": 358798.25,
+   "lifetime_diff_pct_of_record": 20.838,
+   "max_abs_year_diff": 14622.49,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -10045.24,
+   "married_part_pct_of_record": -0.583,
+   "married_part_max_year": 9548.0,
+   "married_part_years_over_100": 2,
+   "pias": [
+    3188,
+    1286
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 14.17,
+   "diff_pct_of_ss_both_claimed": 0.021,
+   "lifetime_diff": -15608.39,
+   "lifetime_diff_pct_of_record": -0.907,
+   "max_abs_year_diff": 14367.88,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-7_r6",
+  "s": 0.3953,
+  "ss_income": 66646.15,
+  "ss_age": 70.0,
+  "b1": 1965,
+  "gap": 0,
+  "f1": 1.24,
+  "f2": 1.24,
+  "fsp2": 1.0,
+  "N": 35,
+  "record_total": 1732799.95,
+  "T": {
+   "lifetime_diff": -5518.39,
+   "lifetime_diff_pct_of_record": -0.318
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2708,
+    1771
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.37,
+   "diff_pct_of_ss_both_claimed": 0.002,
+   "lifetime_diff": -5518.39,
+   "lifetime_diff_pct_of_record": -0.318,
+   "max_abs_year_diff": 5552.59,
+   "years_abs_diff_over_100": 1
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2708,
+    1771
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.37,
+   "diff_pct_of_ss_both_claimed": 0.002,
+   "lifetime_diff": -5518.39,
+   "lifetime_diff_pct_of_record": -0.318,
+   "max_abs_year_diff": 5552.59,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.2874
+ },
+ {
+  "case": "IV-7_r7",
+  "s": 0.2293,
+  "ss_income": 61622.23,
+  "ss_age": 69.0,
+  "b1": 1966,
+  "gap": 2,
+  "f1": 1.16,
+  "f2": 1.16,
+  "fsp2": 1.0,
+  "N": 36,
+  "record_total": 1635545.29,
+  "T": {
+   "lifetime_diff": -5094.53,
+   "lifetime_diff_pct_of_record": -0.311
+  },
+  "A": {
+   "married_part_lifetime": 158051.4,
+   "married_part_pct_of_record": 9.664,
+   "married_part_max_year": 6343.2,
+   "married_part_years_over_100": 25,
+   "pias": [
+    3412,
+    1015
+   ],
+   "spousal_topup_p2_annual_both_claimed": 6343.2,
+   "diff_per_year_both_claimed_full": 6344.81,
+   "diff_pct_of_ss_both_claimed": 10.296,
+   "lifetime_diff": 152956.87,
+   "lifetime_diff_pct_of_record": 9.352,
+   "max_abs_year_diff": 6344.81,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -8880.96,
+   "married_part_pct_of_record": -0.543,
+   "married_part_max_year": 4440.48,
+   "married_part_years_over_100": 3,
+   "pias": [
+    3093,
+    1334
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.61,
+   "diff_pct_of_ss_both_claimed": 0.003,
+   "lifetime_diff": -13975.49,
+   "lifetime_diff_pct_of_record": -0.854,
+   "max_abs_year_diff": 8028.07,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.3012
+ },
+ {
+  "case": "SR-1_r0",
+  "s": 0.2239,
+  "ss_income": 41900.05,
+  "ss_age": 68.5,
+  "b1": 1962,
+  "gap": 4,
+  "f1": 1.12,
+  "f2": 1.12,
+  "fsp2": 1.0,
+  "N": 32,
+  "record_total": 1135668.62,
+  "T": {
+   "lifetime_diff": -24640.94,
+   "lifetime_diff_pct_of_record": -2.17
+  },
+  "A": {
+   "married_part_lifetime": 120194.94,
+   "married_part_pct_of_record": 10.584,
+   "married_part_max_year": 5132.88,
+   "married_part_years_over_100": 24,
+   "pias": [
+    2419,
+    698
+   ],
+   "spousal_topup_p2_annual_both_claimed": 5132.88,
+   "diff_per_year_both_claimed_full": 5125.31,
+   "diff_pct_of_ss_both_claimed": 12.232,
+   "lifetime_diff": 95554.0,
+   "lifetime_diff_pct_of_record": 8.414,
+   "max_abs_year_diff": 18970.43,
+   "years_abs_diff_over_100": 25
+  },
+  "B": {
+   "married_part_lifetime": -13877.92,
+   "married_part_pct_of_record": -1.222,
+   "married_part_max_year": 3548.16,
+   "married_part_years_over_100": 5,
+   "pias": [
+    2155,
+    963
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.87,
+   "diff_pct_of_ss_both_claimed": 0.014,
+   "lifetime_diff": -38518.86,
+   "lifetime_diff_pct_of_record": -3.392,
+   "max_abs_year_diff": 20448.83,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3086
+ },
+ {
+  "case": "SR-1_r1",
+  "s": 0.1526,
+  "ss_income": 54408.53,
+  "ss_age": 68.9167,
+  "b1": 1963,
+  "gap": 3,
+  "f1": 1.1533,
+  "f2": 1.1533,
+  "fsp2": 1.0,
+  "N": 33,
+  "record_total": 1498525.27,
+  "T": {
+   "lifetime_diff": -54501.19,
+   "lifetime_diff_pct_of_record": -3.637
+  },
+  "A": {
+   "married_part_lifetime": 280368.0,
+   "married_part_pct_of_record": 18.71,
+   "married_part_max_year": 11682.0,
+   "married_part_years_over_100": 24,
+   "pias": [
+    3331,
+    600
+   ],
+   "spousal_topup_p2_annual_both_claimed": 11682.0,
+   "diff_per_year_both_claimed_full": 11678.51,
+   "diff_pct_of_ss_both_claimed": 21.464,
+   "lifetime_diff": 225866.81,
+   "lifetime_diff_pct_of_record": 15.073,
+   "max_abs_year_diff": 46103.98,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -24455.28,
+   "married_part_pct_of_record": -1.632,
+   "married_part_max_year": 8151.76,
+   "married_part_years_over_100": 3,
+   "pias": [
+    2742,
+    1189
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -3.49,
+   "diff_pct_of_ss_both_claimed": -0.006,
+   "lifetime_diff": -78956.47,
+   "lifetime_diff_pct_of_record": -5.269,
+   "max_abs_year_diff": 46103.98,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3024
+ },
+ {
+  "case": "SR-1_r2",
+  "s": 0.0292,
+  "ss_income": 53693.39,
+  "ss_age": 67.1667,
+  "b1": 1960,
+  "gap": 4,
+  "f1": 1.0133,
+  "f2": 1.0133,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1550846.16,
+  "T": {
+   "lifetime_diff": -13287.12,
+   "lifetime_diff_pct_of_record": -0.857
+  },
+  "A": {
+   "married_part_lifetime": 597795.66,
+   "married_part_pct_of_record": 38.546,
+   "married_part_max_year": 24153.36,
+   "married_part_years_over_100": 25,
+   "pias": [
+    4287,
+    129
+   ],
+   "spousal_topup_p2_annual_both_claimed": 24153.36,
+   "diff_per_year_both_claimed_full": 24158.53,
+   "diff_pct_of_ss_both_claimed": 44.994,
+   "lifetime_diff": 584508.54,
+   "lifetime_diff_pct_of_record": 37.69,
+   "max_abs_year_diff": 24158.53,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -64677.34,
+   "married_part_pct_of_record": -4.17,
+   "married_part_max_year": 16172.8,
+   "married_part_years_over_100": 5,
+   "pias": [
+    2957,
+    1459
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.56,
+   "diff_per_year_both_claimed_full": 5.73,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -77964.46,
+   "lifetime_diff_pct_of_record": -5.027,
+   "max_abs_year_diff": 25160.04,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3304
+ },
+ {
+  "case": "SR-1_r3",
+  "s": 0.3868,
+  "ss_income": 60414.85,
+  "ss_age": 67.0833,
+  "b1": 1961,
+  "gap": 3,
+  "f1": 1.0067,
+  "f2": 1.0067,
+  "fsp2": 1.0,
+  "N": 31,
+  "record_total": 1681923.26,
+  "T": {
+   "lifetime_diff": -9817.72,
+   "lifetime_diff_pct_of_record": -0.584
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3067,
+    1935
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 9.31,
+   "diff_pct_of_ss_both_claimed": 0.015,
+   "lifetime_diff": -9817.72,
+   "lifetime_diff_pct_of_record": -0.584,
+   "max_abs_year_diff": 6171.27,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3067,
+    1935
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 9.31,
+   "diff_pct_of_ss_both_claimed": 0.015,
+   "lifetime_diff": -9817.72,
+   "lifetime_diff_pct_of_record": -0.584,
+   "max_abs_year_diff": 6171.27,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3319
+ },
+ {
+  "case": "SR-1_r4",
+  "s": 0.1572,
+  "ss_income": 54416.09,
+  "ss_age": 69.5833,
+  "b1": 1962,
+  "gap": 4,
+  "f1": 1.2067,
+  "f2": 1.2067,
+  "fsp2": 1.0,
+  "N": 32,
+  "record_total": 1435012.62,
+  "T": {
+   "lifetime_diff": -36292.89,
+   "lifetime_diff_pct_of_record": -2.529
+  },
+  "A": {
+   "married_part_lifetime": 233256.48,
+   "married_part_pct_of_record": 16.255,
+   "married_part_max_year": 10444.32,
+   "married_part_years_over_100": 23,
+   "pias": [
+    3167,
+    591
+   ],
+   "spousal_topup_p2_annual_both_claimed": 10444.32,
+   "diff_per_year_both_claimed_full": 10444.07,
+   "diff_pct_of_ss_both_claimed": 19.193,
+   "lifetime_diff": 196963.59,
+   "lifetime_diff_pct_of_record": 13.726,
+   "max_abs_year_diff": 30574.59,
+   "years_abs_diff_over_100": 24
+  },
+  "B": {
+   "married_part_lifetime": -29539.2,
+   "married_part_pct_of_record": -2.058,
+   "married_part_max_year": 7384.8,
+   "married_part_years_over_100": 5,
+   "pias": [
+    2657,
+    1101
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -0.25,
+   "diff_pct_of_ss_both_claimed": -0.0,
+   "lifetime_diff": -65832.09,
+   "lifetime_diff_pct_of_record": -4.588,
+   "max_abs_year_diff": 33036.19,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.293
+ },
+ {
+  "case": "SR-1_r5",
+  "s": 0.3539,
+  "ss_income": 44820.63,
+  "ss_age": 69.0833,
+  "b1": 1960,
+  "gap": 1,
+  "f1": 1.1667,
+  "f2": 1.1667,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1194296.22,
+  "T": {
+   "lifetime_diff": -7273.55,
+   "lifetime_diff_pct_of_record": -0.609
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2069,
+    1133
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 7.37,
+   "diff_pct_of_ss_both_claimed": 0.016,
+   "lifetime_diff": -7273.55,
+   "lifetime_diff_pct_of_record": -0.609,
+   "max_abs_year_diff": 4821.61,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2069,
+    1133
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 7.37,
+   "diff_pct_of_ss_both_claimed": 0.016,
+   "lifetime_diff": -7273.55,
+   "lifetime_diff_pct_of_record": -0.609,
+   "max_abs_year_diff": 4821.61,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3
+ },
+ {
+  "case": "SR-1_r6",
+  "s": 0.0693,
+  "ss_income": 59582.64,
+  "ss_age": 68.8333,
+  "b1": 1961,
+  "gap": 0,
+  "f1": 1.1467,
+  "f2": 1.1467,
+  "fsp2": 1.0,
+  "N": 31,
+  "record_total": 1668313.86,
+  "T": {
+   "lifetime_diff": -54667.19,
+   "lifetime_diff_pct_of_record": -3.277
+  },
+  "A": {
+   "married_part_lifetime": 543075.0,
+   "married_part_pct_of_record": 32.552,
+   "married_part_max_year": 20052.0,
+   "married_part_years_over_100": 28,
+   "pias": [
+    4030,
+    300
+   ],
+   "spousal_topup_p2_annual_both_claimed": 20052.0,
+   "diff_per_year_both_claimed_full": 20050.16,
+   "diff_pct_of_ss_both_claimed": 33.651,
+   "lifetime_diff": 488407.81,
+   "lifetime_diff_pct_of_record": 29.276,
+   "max_abs_year_diff": 52946.57,
+   "years_abs_diff_over_100": 28
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3015,
+    1315
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -1.84,
+   "diff_pct_of_ss_both_claimed": -0.003,
+   "lifetime_diff": -54667.19,
+   "lifetime_diff_pct_of_record": -3.277,
+   "max_abs_year_diff": 54617.57,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3036
+ },
+ {
+  "case": "SR-1_r7",
+  "s": 0.0741,
+  "ss_income": 40514.43,
+  "ss_age": 68.5833,
+  "b1": 1963,
+  "gap": 2,
+  "f1": 1.1267,
+  "f2": 1.1267,
+  "fsp2": 1.0,
+  "N": 33,
+  "record_total": 1128398.08,
+  "T": {
+   "lifetime_diff": -26869.6,
+   "lifetime_diff_pct_of_record": -2.381
+  },
+  "A": {
+   "married_part_lifetime": 345763.52,
+   "married_part_pct_of_record": 30.642,
+   "married_part_max_year": 13648.56,
+   "married_part_years_over_100": 26,
+   "pias": [
+    2775,
+    222
+   ],
+   "spousal_topup_p2_annual_both_claimed": 13648.56,
+   "diff_per_year_both_claimed_full": 13653.57,
+   "diff_pct_of_ss_both_claimed": 33.701,
+   "lifetime_diff": 318893.92,
+   "lifetime_diff_pct_of_record": 28.261,
+   "max_abs_year_diff": 25005.43,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -18558.45,
+   "married_part_pct_of_record": -1.645,
+   "married_part_max_year": 9450.48,
+   "married_part_years_over_100": 3,
+   "pias": [
+    2076,
+    922
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 18.53,
+   "diff_pct_of_ss_both_claimed": 0.046,
+   "lifetime_diff": -45428.05,
+   "lifetime_diff_pct_of_record": -4.026,
+   "max_abs_year_diff": 28155.59,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.3074
+ },
+ {
+  "case": "SR-2_r0",
+  "s": 0.2186,
+  "ss_income": 56877.3,
+  "ss_age": 69.4167,
+  "b1": 1961,
+  "gap": 2,
+  "f1": 1.1933,
+  "f2": 1.1933,
+  "fsp2": 1.0,
+  "N": 31,
+  "record_total": 1510815.54,
+  "T": {
+   "lifetime_diff": -28759.98,
+   "lifetime_diff_pct_of_record": -1.904
+  },
+  "A": {
+   "married_part_lifetime": 151611.88,
+   "married_part_pct_of_record": 10.035,
+   "married_part_max_year": 6188.24,
+   "married_part_years_over_100": 25,
+   "pias": [
+    3103,
+    868
+   ],
+   "spousal_topup_p2_annual_both_claimed": 6188.24,
+   "diff_per_year_both_claimed_full": 6175.66,
+   "diff_pct_of_ss_both_claimed": 10.858,
+   "lifetime_diff": 122851.9,
+   "lifetime_diff_pct_of_record": 8.131,
+   "max_abs_year_diff": 22224.04,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -8355.72,
+   "married_part_pct_of_record": -0.553,
+   "married_part_max_year": 4353.28,
+   "married_part_years_over_100": 3,
+   "pias": [
+    2799,
+    1173
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 1.74,
+   "diff_pct_of_ss_both_claimed": 0.003,
+   "lifetime_diff": -37115.7,
+   "lifetime_diff_pct_of_record": -2.457,
+   "max_abs_year_diff": 24400.68,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.2953
+ },
+ {
+  "case": "SR-2_r1",
+  "s": 0.3135,
+  "ss_income": 50801.45,
+  "ss_age": 67.6667,
+  "b1": 1963,
+  "gap": 4,
+  "f1": 1.0533,
+  "f2": 1.0533,
+  "fsp2": 1.0,
+  "N": 33,
+  "record_total": 1409533.67,
+  "T": {
+   "lifetime_diff": -38134.75,
+   "lifetime_diff_pct_of_record": -2.705
+  },
+  "A": {
+   "married_part_lifetime": 15219.3,
+   "married_part_pct_of_record": 1.08,
+   "married_part_max_year": 627.6,
+   "married_part_years_over_100": 25,
+   "pias": [
+    2759,
+    1260
+   ],
+   "spousal_topup_p2_annual_both_claimed": 627.6,
+   "diff_per_year_both_claimed_full": 626.31,
+   "diff_pct_of_ss_both_claimed": 1.233,
+   "lifetime_diff": -22915.45,
+   "lifetime_diff_pct_of_record": -1.626,
+   "max_abs_year_diff": 26155.91,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -1719.04,
+   "married_part_pct_of_record": -0.122,
+   "married_part_max_year": 429.76,
+   "married_part_years_over_100": 5,
+   "pias": [
+    2725,
+    1294
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -1.29,
+   "diff_pct_of_ss_both_claimed": -0.003,
+   "lifetime_diff": -39853.79,
+   "lifetime_diff_pct_of_record": -2.827,
+   "max_abs_year_diff": 26263.35,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3219
+ },
+ {
+  "case": "SR-2_r2",
+  "s": 0.3256,
+  "ss_income": 53328.67,
+  "ss_age": 68.9167,
+  "b1": 1963,
+  "gap": 1,
+  "f1": 1.1533,
+  "f2": 1.1533,
+  "fsp2": 1.0,
+  "N": 33,
+  "record_total": 1475837.49,
+  "T": {
+   "lifetime_diff": -53043.97,
+   "lifetime_diff_pct_of_record": -3.594
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2599,
+    1255
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 10.69,
+   "diff_pct_of_ss_both_claimed": 0.02,
+   "lifetime_diff": -53043.97,
+   "lifetime_diff_pct_of_record": -3.594,
+   "max_abs_year_diff": 35963.49,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2599,
+    1255
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 10.69,
+   "diff_pct_of_ss_both_claimed": 0.02,
+   "lifetime_diff": -53043.97,
+   "lifetime_diff_pct_of_record": -3.594,
+   "max_abs_year_diff": 35963.49,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3024
+ },
+ {
+  "case": "SR-2_r3",
+  "s": 0.1735,
+  "ss_income": 43946.17,
+  "ss_age": 69.9167,
+  "b1": 1961,
+  "gap": 1,
+  "f1": 1.2333,
+  "f2": 1.2333,
+  "fsp2": 1.0,
+  "N": 31,
+  "record_total": 1178920.94,
+  "T": {
+   "lifetime_diff": -44071.74,
+   "lifetime_diff_pct_of_record": -3.738
+  },
+  "A": {
+   "married_part_lifetime": 177550.0,
+   "married_part_pct_of_record": 15.06,
+   "married_part_max_year": 7102.0,
+   "married_part_years_over_100": 25,
+   "pias": [
+    2454,
+    515
+   ],
+   "spousal_topup_p2_annual_both_claimed": 7102.0,
+   "diff_per_year_both_claimed_full": 7097.03,
+   "diff_pct_of_ss_both_claimed": 16.149,
+   "lifetime_diff": 133478.26,
+   "lifetime_diff_pct_of_record": 11.322,
+   "max_abs_year_diff": 36320.5,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -4676.8,
+   "married_part_pct_of_record": -0.397,
+   "married_part_max_year": 5046.8,
+   "married_part_years_over_100": 1,
+   "pias": [
+    2113,
+    857
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 9.83,
+   "diff_pct_of_ss_both_claimed": 0.022,
+   "lifetime_diff": -48748.54,
+   "lifetime_diff_pct_of_record": -4.135,
+   "max_abs_year_diff": 36320.5,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2885
+ },
+ {
+  "case": "SR-2_r4",
+  "s": 0.1526,
+  "ss_income": 66532.08,
+  "ss_age": 68.6667,
+  "b1": 1964,
+  "gap": 3,
+  "f1": 1.1333,
+  "f2": 1.1333,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 1832449.43,
+  "T": {
+   "lifetime_diff": -49911.03,
+   "lifetime_diff_pct_of_record": -2.724
+  },
+  "A": {
+   "married_part_lifetime": 357212.2,
+   "married_part_pct_of_record": 19.494,
+   "married_part_max_year": 14730.4,
+   "married_part_years_over_100": 25,
+   "pias": [
+    4146,
+    746
+   ],
+   "spousal_topup_p2_annual_both_claimed": 14730.4,
+   "diff_per_year_both_claimed_full": 14729.52,
+   "diff_pct_of_ss_both_claimed": 22.139,
+   "lifetime_diff": 307301.17,
+   "lifetime_diff_pct_of_record": 16.77,
+   "max_abs_year_diff": 42286.07,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -30681.6,
+   "married_part_pct_of_record": -1.674,
+   "married_part_max_year": 10227.2,
+   "married_part_years_over_100": 4,
+   "pias": [
+    3394,
+    1498
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -0.88,
+   "diff_pct_of_ss_both_claimed": -0.001,
+   "lifetime_diff": -80592.63,
+   "lifetime_diff_pct_of_record": -4.398,
+   "max_abs_year_diff": 44842.87,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3061
+ },
+ {
+  "case": "SR-2_r5",
+  "s": 0.2389,
+  "ss_income": 59395.41,
+  "ss_age": 68.4167,
+  "b1": 1960,
+  "gap": 1,
+  "f1": 1.1133,
+  "f2": 1.1133,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1648882.63,
+  "T": {
+   "lifetime_diff": -29610.55,
+   "lifetime_diff_pct_of_record": -1.796
+  },
+  "A": {
+   "married_part_lifetime": 162065.52,
+   "married_part_pct_of_record": 9.829,
+   "married_part_max_year": 6115.68,
+   "married_part_years_over_100": 27,
+   "pias": [
+    3384,
+    1062
+   ],
+   "spousal_topup_p2_annual_both_claimed": 6115.68,
+   "diff_per_year_both_claimed_full": 6118.83,
+   "diff_pct_of_ss_both_claimed": 10.302,
+   "lifetime_diff": 132454.97,
+   "lifetime_diff_pct_of_record": 8.033,
+   "max_abs_year_diff": 22601.52,
+   "years_abs_diff_over_100": 28
+  },
+  "B": {
+   "married_part_lifetime": -4221.76,
+   "married_part_pct_of_record": -0.256,
+   "married_part_max_year": 2110.88,
+   "married_part_years_over_100": 2,
+   "pias": [
+    3068,
+    1378
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 3.15,
+   "diff_pct_of_ss_both_claimed": 0.005,
+   "lifetime_diff": -33832.31,
+   "lifetime_diff_pct_of_record": -2.052,
+   "max_abs_year_diff": 24712.4,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3099
+ },
+ {
+  "case": "SR-2_r6",
+  "s": 0.3406,
+  "ss_income": 40484.42,
+  "ss_age": 68.0,
+  "b1": 1962,
+  "gap": 0,
+  "f1": 1.08,
+  "f2": 1.08,
+  "fsp2": 1.0,
+  "N": 32,
+  "record_total": 1133563.8,
+  "T": {
+   "lifetime_diff": -3300.6,
+   "lifetime_diff_pct_of_record": -0.291
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2060,
+    1064
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 2.62,
+   "diff_pct_of_ss_both_claimed": 0.006,
+   "lifetime_diff": -3300.6,
+   "lifetime_diff_pct_of_record": -0.291,
+   "max_abs_year_diff": 3371.3,
+   "years_abs_diff_over_100": 1
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2060,
+    1064
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 2.62,
+   "diff_pct_of_ss_both_claimed": 0.006,
+   "lifetime_diff": -3300.6,
+   "lifetime_diff_pct_of_record": -0.291,
+   "max_abs_year_diff": 3371.3,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3165
+ },
+ {
+  "case": "SR-2_r7",
+  "s": 0.481,
+  "ss_income": 43359.6,
+  "ss_age": 68.5,
+  "b1": 1960,
+  "gap": 1,
+  "f1": 1.12,
+  "f2": 1.12,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1193211.52,
+  "T": {
+   "lifetime_diff": -25353.92,
+   "lifetime_diff_pct_of_record": -2.125
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    1674,
+    1552
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -2.16,
+   "diff_pct_of_ss_both_claimed": -0.005,
+   "lifetime_diff": -25353.92,
+   "lifetime_diff_pct_of_record": -2.125,
+   "max_abs_year_diff": 13127.87,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    1674,
+    1552
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -2.16,
+   "diff_pct_of_ss_both_claimed": -0.005,
+   "lifetime_diff": -25353.92,
+   "lifetime_diff_pct_of_record": -2.125,
+   "max_abs_year_diff": 13127.87,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3086
+ },
+ {
+  "case": "SR-3_r0",
+  "s": 0.198,
+  "ss_income": 63663.78,
+  "ss_age": 69.75,
+  "b1": 1963,
+  "gap": 0,
+  "f1": 1.22,
+  "f2": 1.22,
+  "fsp2": 1.0,
+  "N": 33,
+  "record_total": 1718922.1,
+  "T": {
+   "lifetime_diff": -53290.26,
+   "lifetime_diff_pct_of_record": -3.1
+  },
+  "A": {
+   "married_part_lifetime": 217627.12,
+   "married_part_pct_of_record": 12.661,
+   "married_part_max_year": 8316.96,
+   "married_part_years_over_100": 27,
+   "pias": [
+    3487,
+    861
+   ],
+   "spousal_topup_p2_annual_both_claimed": 8316.96,
+   "diff_per_year_both_claimed_full": 8307.9,
+   "diff_pct_of_ss_both_claimed": 13.05,
+   "lifetime_diff": 164336.86,
+   "lifetime_diff_pct_of_record": 9.56,
+   "max_abs_year_diff": 51668.5,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": 383.08,
+   "married_part_pct_of_record": 0.022,
+   "married_part_max_year": 14.64,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3084,
+    1265
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.58,
+   "diff_pct_of_ss_both_claimed": 0.009,
+   "lifetime_diff": -52907.18,
+   "lifetime_diff_pct_of_record": -3.078,
+   "max_abs_year_diff": 53052.22,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.2907
+ },
+ {
+  "case": "SR-3_r1",
+  "s": 0.1451,
+  "ss_income": 47946.58,
+  "ss_age": 67.9167,
+  "b1": 1961,
+  "gap": 2,
+  "f1": 1.0733,
+  "f2": 1.0733,
+  "fsp2": 1.0,
+  "N": 31,
+  "record_total": 1376537.41,
+  "T": {
+   "lifetime_diff": -48145.73,
+   "lifetime_diff_pct_of_record": -3.498
+  },
+  "A": {
+   "married_part_lifetime": 315556.8,
+   "married_part_pct_of_record": 22.924,
+   "married_part_max_year": 12136.8,
+   "married_part_years_over_100": 26,
+   "pias": [
+    3182,
+    540
+   ],
+   "spousal_topup_p2_annual_both_claimed": 12136.8,
+   "diff_per_year_both_claimed_full": 12129.58,
+   "diff_pct_of_ss_both_claimed": 25.298,
+   "lifetime_diff": 267411.07,
+   "lifetime_diff_pct_of_record": 19.426,
+   "max_abs_year_diff": 40989.93,
+   "years_abs_diff_over_100": 28
+  },
+  "B": {
+   "married_part_lifetime": -15868.16,
+   "married_part_pct_of_record": -1.153,
+   "married_part_max_year": 8268.96,
+   "married_part_years_over_100": 2,
+   "pias": [
+    2540,
+    1184
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 18.54,
+   "diff_pct_of_ss_both_claimed": 0.039,
+   "lifetime_diff": -64013.89,
+   "lifetime_diff_pct_of_record": -4.65,
+   "max_abs_year_diff": 40989.93,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.3178
+ },
+ {
+  "case": "SR-3_r2",
+  "s": 0.2974,
+  "ss_income": 65491.83,
+  "ss_age": 68.6667,
+  "b1": 1962,
+  "gap": 2,
+  "f1": 1.1333,
+  "f2": 1.1333,
+  "fsp2": 1.0,
+  "N": 32,
+  "record_total": 1794817.19,
+  "T": {
+   "lifetime_diff": -49328.59,
+   "lifetime_diff_pct_of_record": -2.748
+  },
+  "A": {
+   "married_part_lifetime": 20775.7,
+   "married_part_pct_of_record": 1.158,
+   "married_part_max_year": 822.8,
+   "married_part_years_over_100": 26,
+   "pias": [
+    3383,
+    1432
+   ],
+   "spousal_topup_p2_annual_both_claimed": 822.8,
+   "diff_per_year_both_claimed_full": 814.97,
+   "diff_pct_of_ss_both_claimed": 1.244,
+   "lifetime_diff": -28552.89,
+   "lifetime_diff_pct_of_record": -1.591,
+   "max_abs_year_diff": 34512.6,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -799.0,
+   "married_part_pct_of_record": -0.045,
+   "married_part_max_year": 571.2,
+   "married_part_years_over_100": 3,
+   "pias": [
+    3341,
+    1475
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.77,
+   "diff_pct_of_ss_both_claimed": 0.009,
+   "lifetime_diff": -50127.59,
+   "lifetime_diff_pct_of_record": -2.793,
+   "max_abs_year_diff": 34655.4,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.3061
+ },
+ {
+  "case": "SR-3_r3",
+  "s": 0.0577,
+  "ss_income": 44357.07,
+  "ss_age": 68.75,
+  "b1": 1961,
+  "gap": 4,
+  "f1": 1.14,
+  "f2": 1.14,
+  "fsp2": 1.0,
+  "N": 31,
+  "record_total": 1231760.36,
+  "T": {
+   "lifetime_diff": -37136.12,
+   "lifetime_diff_pct_of_record": -3.015
+  },
+  "A": {
+   "married_part_lifetime": 365380.96,
+   "married_part_pct_of_record": 29.663,
+   "married_part_max_year": 15771.84,
+   "married_part_years_over_100": 24,
+   "pias": [
+    3055,
+    187
+   ],
+   "spousal_topup_p2_annual_both_claimed": 15771.84,
+   "diff_per_year_both_claimed_full": 15765.33,
+   "diff_pct_of_ss_both_claimed": 35.542,
+   "lifetime_diff": 328244.84,
+   "lifetime_diff_pct_of_record": 26.648,
+   "max_abs_year_diff": 34832.29,
+   "years_abs_diff_over_100": 25
+  },
+  "B": {
+   "married_part_lifetime": -43513.8,
+   "married_part_pct_of_record": -3.533,
+   "married_part_max_year": 10957.68,
+   "married_part_years_over_100": 5,
+   "pias": [
+    2254,
+    989
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 7.17,
+   "diff_pct_of_ss_both_claimed": 0.016,
+   "lifetime_diff": -80649.92,
+   "lifetime_diff_pct_of_record": -6.548,
+   "max_abs_year_diff": 36658.57,
+   "years_abs_diff_over_100": 5
+  },
+  "s_star": 0.3049
+ },
+ {
+  "case": "SR-3_r4",
+  "s": 0.1107,
+  "ss_income": 49653.48,
+  "ss_age": 69.3333,
+  "b1": 1960,
+  "gap": 2,
+  "f1": 1.1867,
+  "f2": 1.1867,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1329646.15,
+  "T": {
+   "lifetime_diff": -20647.2,
+   "lifetime_diff_pct_of_record": -1.553
+  },
+  "A": {
+   "married_part_lifetime": 322271.77,
+   "married_part_pct_of_record": 24.237,
+   "married_part_max_year": 13109.36,
+   "married_part_years_over_100": 25,
+   "pias": [
+    3101,
+    386
+   ],
+   "spousal_topup_p2_annual_both_claimed": 13109.36,
+   "diff_per_year_both_claimed_full": 13110.76,
+   "diff_pct_of_ss_both_claimed": 26.405,
+   "lifetime_diff": 301624.57,
+   "lifetime_diff_pct_of_record": 22.685,
+   "max_abs_year_diff": 18395.55,
+   "years_abs_diff_over_100": 26
+  },
+  "B": {
+   "married_part_lifetime": -18455.04,
+   "married_part_pct_of_record": -1.388,
+   "married_part_max_year": 9227.52,
+   "married_part_years_over_100": 3,
+   "pias": [
+    2453,
+    1034
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 1.4,
+   "diff_pct_of_ss_both_claimed": 0.003,
+   "lifetime_diff": -39102.24,
+   "lifetime_diff_pct_of_record": -2.941,
+   "max_abs_year_diff": 23778.27,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.2964
+ },
+ {
+  "case": "SR-3_r5",
+  "s": 0.0488,
+  "ss_income": 47327.4,
+  "ss_age": 69.6667,
+  "b1": 1962,
+  "gap": 0,
+  "f1": 1.2133,
+  "f2": 1.2133,
+  "fsp2": 1.0,
+  "N": 32,
+  "record_total": 1277839.89,
+  "T": {
+   "lifetime_diff": -35689.89,
+   "lifetime_diff_pct_of_record": -2.793
+  },
+  "A": {
+   "married_part_lifetime": 426602.4,
+   "married_part_pct_of_record": 33.385,
+   "married_part_max_year": 16251.52,
+   "married_part_years_over_100": 27,
+   "pias": [
+    3092,
+    158
+   ],
+   "spousal_topup_p2_annual_both_claimed": 16251.52,
+   "diff_per_year_both_claimed_full": 16244.12,
+   "diff_pct_of_ss_both_claimed": 34.323,
+   "lifetime_diff": 390912.51,
+   "lifetime_diff_pct_of_record": 30.592,
+   "max_abs_year_diff": 31434.52,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": 382.2,
+   "married_part_pct_of_record": 0.03,
+   "married_part_max_year": 14.56,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2302,
+    949
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 7.16,
+   "diff_pct_of_ss_both_claimed": 0.015,
+   "lifetime_diff": -35307.69,
+   "lifetime_diff_pct_of_record": -2.763,
+   "max_abs_year_diff": 35493.76,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.2918
+ },
+ {
+  "case": "SR-3_r6",
+  "s": 0.484,
+  "ss_income": 41223.8,
+  "ss_age": 69.6667,
+  "b1": 1960,
+  "gap": 3,
+  "f1": 1.2133,
+  "f2": 1.2133,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1053189.37,
+  "T": {
+   "lifetime_diff": -31022.77,
+   "lifetime_diff_pct_of_record": -2.946
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    1461,
+    1370
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -4.44,
+   "diff_pct_of_ss_both_claimed": -0.011,
+   "lifetime_diff": -31022.77,
+   "lifetime_diff_pct_of_record": -2.946,
+   "max_abs_year_diff": 15954.67,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 338.52,
+   "married_part_pct_of_record": 0.032,
+   "married_part_max_year": 14.56,
+   "married_part_years_over_100": 0,
+   "pias": [
+    1461,
+    1371
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 10.12,
+   "diff_pct_of_ss_both_claimed": 0.025,
+   "lifetime_diff": -30684.25,
+   "lifetime_diff_pct_of_record": -2.913,
+   "max_abs_year_diff": 15954.67,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2918
+ },
+ {
+  "case": "SR-3_r7",
+  "s": 0.1882,
+  "ss_income": 63182.61,
+  "ss_age": 69.5,
+  "b1": 1960,
+  "gap": 1,
+  "f1": 1.2,
+  "f2": 1.2,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1694036.57,
+  "T": {
+   "lifetime_diff": -36735.77,
+   "lifetime_diff_pct_of_record": -2.169
+  },
+  "A": {
+   "married_part_lifetime": 240889.0,
+   "married_part_pct_of_record": 14.22,
+   "married_part_max_year": 9477.6,
+   "married_part_years_over_100": 26,
+   "pias": [
+    3562,
+    826
+   ],
+   "spousal_topup_p2_annual_both_claimed": 9477.6,
+   "diff_per_year_both_claimed_full": 9482.19,
+   "diff_pct_of_ss_both_claimed": 15.008,
+   "lifetime_diff": 204153.23,
+   "lifetime_diff_pct_of_record": 12.051,
+   "max_abs_year_diff": 29916.62,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -6696.0,
+   "married_part_pct_of_record": -0.395,
+   "married_part_max_year": 3906.0,
+   "married_part_years_over_100": 2,
+   "pias": [
+    3097,
+    1291
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 4.59,
+   "diff_pct_of_ss_both_claimed": 0.007,
+   "lifetime_diff": -43431.77,
+   "lifetime_diff_pct_of_record": -2.564,
+   "max_abs_year_diff": 32706.62,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2941
+ },
+ {
+  "case": "SR-5_r0",
+  "s": 0.237,
+  "ss_income": 42273.5,
+  "ss_age": 67.5,
+  "b1": 1962,
+  "gap": 2,
+  "f1": 1.04,
+  "f2": 1.04,
+  "fsp2": 1.0,
+  "N": 32,
+  "record_total": 1205897.29,
+  "T": {
+   "lifetime_diff": -24419.85,
+   "lifetime_diff_pct_of_record": -2.025
+  },
+  "A": {
+   "married_part_lifetime": 144989.46,
+   "married_part_pct_of_record": 12.023,
+   "married_part_max_year": 5488.56,
+   "married_part_years_over_100": 27,
+   "pias": [
+    2585,
+    803
+   ],
+   "spousal_topup_p2_annual_both_claimed": 5488.56,
+   "diff_per_year_both_claimed_full": 5497.3,
+   "diff_pct_of_ss_both_claimed": 13.004,
+   "lifetime_diff": 120569.61,
+   "lifetime_diff_pct_of_record": 9.998,
+   "max_abs_year_diff": 18814.36,
+   "years_abs_diff_over_100": 28
+  },
+  "B": {
+   "married_part_lifetime": -7413.12,
+   "married_part_pct_of_record": -0.615,
+   "married_part_max_year": 3706.56,
+   "married_part_years_over_100": 3,
+   "pias": [
+    2288,
+    1100
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 8.74,
+   "diff_pct_of_ss_both_claimed": 0.021,
+   "lifetime_diff": -31832.97,
+   "lifetime_diff_pct_of_record": -2.64,
+   "max_abs_year_diff": 20358.76,
+   "years_abs_diff_over_100": 3
+  },
+  "s_star": 0.3247
+ },
+ {
+  "case": "SR-5_r1",
+  "s": 0.0489,
+  "ss_income": 57510.69,
+  "ss_age": 67.75,
+  "b1": 1964,
+  "gap": 3,
+  "f1": 1.06,
+  "f2": 1.06,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 1659373.82,
+  "T": {
+   "lifetime_diff": -48023.3,
+   "lifetime_diff_pct_of_record": -2.894
+  },
+  "A": {
+   "married_part_lifetime": 578553.48,
+   "married_part_pct_of_record": 34.866,
+   "married_part_max_year": 22988.88,
+   "married_part_years_over_100": 26,
+   "pias": [
+    4300,
+    221
+   ],
+   "spousal_topup_p2_annual_both_claimed": 22988.88,
+   "diff_per_year_both_claimed_full": 22985.31,
+   "diff_pct_of_ss_both_claimed": 39.967,
+   "lifetime_diff": 530530.18,
+   "lifetime_diff_pct_of_record": 31.972,
+   "max_abs_year_diff": 45582.65,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -46540.36,
+   "married_part_pct_of_record": -2.805,
+   "married_part_max_year": 15620.16,
+   "married_part_years_over_100": 4,
+   "pias": [
+    3072,
+    1450
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 9.15,
+   "diff_pct_of_ss_both_claimed": 0.016,
+   "lifetime_diff": -94563.66,
+   "lifetime_diff_pct_of_record": -5.699,
+   "max_abs_year_diff": 48186.01,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3205
+ },
+ {
+  "case": "SR-5_r2",
+  "s": 0.0113,
+  "ss_income": 43909.71,
+  "ss_age": 69.5,
+  "b1": 1960,
+  "gap": 1,
+  "f1": 1.2,
+  "f2": 1.2,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1185066.63,
+  "T": {
+   "lifetime_diff": -25716.63,
+   "lifetime_diff_pct_of_record": -2.17
+  },
+  "A": {
+   "married_part_lifetime": 447343.5,
+   "married_part_pct_of_record": 37.748,
+   "married_part_max_year": 17600.4,
+   "married_part_years_over_100": 26,
+   "pias": [
+    3015,
+    34
+   ],
+   "spousal_topup_p2_annual_both_claimed": 17600.4,
+   "diff_per_year_both_claimed_full": 17596.29,
+   "diff_pct_of_ss_both_claimed": 40.074,
+   "lifetime_diff": 421626.87,
+   "lifetime_diff_pct_of_record": 35.578,
+   "max_abs_year_diff": 25324.29,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -12427.2,
+   "married_part_pct_of_record": -1.049,
+   "married_part_max_year": 7249.2,
+   "married_part_years_over_100": 2,
+   "pias": [
+    2152,
+    897
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -4.11,
+   "diff_pct_of_ss_both_claimed": -0.009,
+   "lifetime_diff": -38143.83,
+   "lifetime_diff_pct_of_record": -3.219,
+   "max_abs_year_diff": 30502.29,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.2941
+ },
+ {
+  "case": "SR-5_r3",
+  "s": 0.1059,
+  "ss_income": 69010.22,
+  "ss_age": 69.8333,
+  "b1": 1963,
+  "gap": 0,
+  "f1": 1.2267,
+  "f2": 1.2267,
+  "fsp2": 1.0,
+  "N": 33,
+  "record_total": 1863275.98,
+  "T": {
+   "lifetime_diff": -62950.06,
+   "lifetime_diff_pct_of_record": -3.378
+  },
+  "A": {
+   "married_part_lifetime": 465226.51,
+   "married_part_pct_of_record": 24.968,
+   "married_part_max_year": 17836.16,
+   "married_part_years_over_100": 27,
+   "pias": [
+    4192,
+    497
+   ],
+   "spousal_topup_p2_annual_both_claimed": 17836.16,
+   "diff_per_year_both_claimed_full": 17848.02,
+   "diff_pct_of_ss_both_claimed": 25.863,
+   "lifetime_diff": 402276.45,
+   "lifetime_diff_pct_of_record": 21.59,
+   "max_abs_year_diff": 61772.03,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -0.0,
+   "married_part_pct_of_record": -0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3331,
+    1358
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 11.86,
+   "diff_pct_of_ss_both_claimed": 0.017,
+   "lifetime_diff": -62950.06,
+   "lifetime_diff_pct_of_record": -3.378,
+   "max_abs_year_diff": 63258.38,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.2896
+ },
+ {
+  "case": "SR-5_r4",
+  "s": 0.3369,
+  "ss_income": 48533.49,
+  "ss_age": 69.0,
+  "b1": 1960,
+  "gap": 0,
+  "f1": 1.16,
+  "f2": 1.16,
+  "fsp2": 1.0,
+  "N": 30,
+  "record_total": 1310404.12,
+  "T": {
+   "lifetime_diff": -3894.96,
+   "lifetime_diff_pct_of_record": -0.297
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2312,
+    1175
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.55,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -3894.96,
+   "lifetime_diff_pct_of_record": -0.297,
+   "max_abs_year_diff": 4039.37,
+   "years_abs_diff_over_100": 1
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2312,
+    1175
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.55,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -3894.96,
+   "lifetime_diff_pct_of_record": -0.297,
+   "max_abs_year_diff": 4039.37,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3012
+ },
+ {
+  "case": "SR-5_r5",
+  "s": 0.2973,
+  "ss_income": 64197.86,
+  "ss_age": 67.9167,
+  "b1": 1964,
+  "gap": 3,
+  "f1": 1.0733,
+  "f2": 1.0733,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 1804470.49,
+  "T": {
+   "lifetime_diff": -64305.21,
+   "lifetime_diff_pct_of_record": -3.564
+  },
+  "A": {
+   "married_part_lifetime": 48096.0,
+   "married_part_pct_of_record": 2.665,
+   "married_part_max_year": 1923.84,
+   "married_part_years_over_100": 25,
+   "pias": [
+    3502,
+    1482
+   ],
+   "spousal_topup_p2_annual_both_claimed": 1923.84,
+   "diff_per_year_both_claimed_full": 1919.9,
+   "diff_pct_of_ss_both_claimed": 2.991,
+   "lifetime_diff": -16209.21,
+   "lifetime_diff_pct_of_record": -0.898,
+   "max_abs_year_diff": 45108.7,
+   "years_abs_diff_over_100": 27
+  },
+  "B": {
+   "married_part_lifetime": -3941.28,
+   "married_part_pct_of_record": -0.218,
+   "married_part_max_year": 1313.76,
+   "married_part_years_over_100": 3,
+   "pias": [
+    3400,
+    1584
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -3.94,
+   "diff_pct_of_ss_both_claimed": -0.006,
+   "lifetime_diff": -68246.49,
+   "lifetime_diff_pct_of_record": -3.782,
+   "max_abs_year_diff": 45108.7,
+   "years_abs_diff_over_100": 4
+  },
+  "s_star": 0.3178
+ },
+ {
+  "case": "SR-5_r6",
+  "s": 0.4552,
+  "ss_income": 54956.18,
+  "ss_age": 67.5,
+  "b1": 1964,
+  "gap": 3,
+  "f1": 1.04,
+  "f2": 1.04,
+  "fsp2": 1.0,
+  "N": 34,
+  "record_total": 1518684.9,
+  "T": {
+   "lifetime_diff": -32234.74,
+   "lifetime_diff_pct_of_record": -2.123
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2399,
+    2004
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": -6.74,
+   "diff_pct_of_ss_both_claimed": -0.012,
+   "lifetime_diff": -32234.74,
+   "lifetime_diff_pct_of_record": -2.123,
+   "max_abs_year_diff": 17466.64,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 317.2,
+   "married_part_pct_of_record": 0.021,
+   "married_part_max_year": 12.48,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2399,
+    2005
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 5.74,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -31917.54,
+   "lifetime_diff_pct_of_record": -2.102,
+   "max_abs_year_diff": 17466.64,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3247
+ },
+ {
+  "case": "SR-5_r7",
+  "s": 0.4751,
+  "ss_income": 61456.93,
+  "ss_age": 67.5833,
+  "b1": 1963,
+  "gap": 0,
+  "f1": 1.0467,
+  "f2": 1.0467,
+  "fsp2": 1.0,
+  "N": 33,
+  "record_total": 1782250.96,
+  "T": {
+   "lifetime_diff": -40995.36,
+   "lifetime_diff_pct_of_record": -2.3
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2568,
+    2325
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -0.85,
+   "diff_pct_of_ss_both_claimed": -0.001,
+   "lifetime_diff": -40995.36,
+   "lifetime_diff_pct_of_record": -2.3,
+   "max_abs_year_diff": 40971.57,
+   "years_abs_diff_over_100": 1
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    2568,
+    2325
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -0.85,
+   "diff_pct_of_ss_both_claimed": -0.001,
+   "lifetime_diff": -40995.36,
+   "lifetime_diff_pct_of_record": -2.3,
+   "max_abs_year_diff": 40971.57,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3233
+ },
+ {
+  "case": "SR-7_r0",
+  "s": 0.2253,
+  "ss_income": 40111.78,
+  "ss_age": 62.3333,
+  "b1": 1964,
+  "gap": 1,
+  "f1": 0.7167,
+  "f2": 0.7167,
+  "fsp2": 0.6667,
+  "N": 34,
+  "record_total": 1354762.22,
+  "T": {
+   "lifetime_diff": -16759.88,
+   "lifetime_diff_pct_of_record": -1.237
+  },
+  "A": {
+   "married_part_lifetime": 196933.67,
+   "married_part_pct_of_record": 14.536,
+   "married_part_max_year": 6044.0,
+   "married_part_years_over_100": 33,
+   "pias": [
+    3613,
+    1051
+   ],
+   "spousal_topup_p2_annual_both_claimed": 6044.0,
+   "diff_per_year_both_claimed_full": 6042.62,
+   "diff_pct_of_ss_both_claimed": 15.064,
+   "lifetime_diff": 180173.78,
+   "lifetime_diff_pct_of_record": 13.299,
+   "max_abs_year_diff": 12948.15,
+   "years_abs_diff_over_100": 34
+  },
+  "B": {
+   "married_part_lifetime": -4334.4,
+   "married_part_pct_of_record": -0.32,
+   "married_part_max_year": 2528.4,
+   "married_part_years_over_100": 2,
+   "pias": [
+    3109,
+    1555
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": -1.38,
+   "diff_pct_of_ss_both_claimed": -0.003,
+   "lifetime_diff": -21094.28,
+   "lifetime_diff_pct_of_record": -1.557,
+   "max_abs_year_diff": 15476.55,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "SR-7_r1",
+  "s": 0.2102,
+  "ss_income": 45134.82,
+  "ss_age": 62.3333,
+  "b1": 1965,
+  "gap": 1,
+  "f1": 0.7167,
+  "f2": 0.7167,
+  "fsp2": 0.6667,
+  "N": 35,
+  "record_total": 1525095.73,
+  "T": {
+   "lifetime_diff": -18871.67,
+   "lifetime_diff_pct_of_record": -1.237
+  },
+  "A": {
+   "married_part_lifetime": 252716.33,
+   "married_part_pct_of_record": 16.571,
+   "married_part_max_year": 7756.0,
+   "married_part_years_over_100": 33,
+   "pias": [
+    4145,
+    1103
+   ],
+   "spousal_topup_p2_annual_both_claimed": 7756.0,
+   "diff_per_year_both_claimed_full": 7753.98,
+   "diff_pct_of_ss_both_claimed": 17.18,
+   "lifetime_diff": 233844.67,
+   "lifetime_diff_pct_of_record": 15.333,
+   "max_abs_year_diff": 14852.62,
+   "years_abs_diff_over_100": 34
+  },
+  "B": {
+   "married_part_lifetime": -5275.38,
+   "married_part_pct_of_record": -0.346,
+   "married_part_max_year": 3240.77,
+   "married_part_years_over_100": 2,
+   "pias": [
+    3499,
+    1750
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 6.58,
+   "diff_pct_of_ss_both_claimed": 0.015,
+   "lifetime_diff": -24147.05,
+   "lifetime_diff_pct_of_record": -1.583,
+   "max_abs_year_diff": 18093.38,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "SR-7_r2",
+  "s": 0.3556,
+  "ss_income": 56188.94,
+  "ss_age": 63.1667,
+  "b1": 1964,
+  "gap": 3,
+  "f1": 0.7583,
+  "f2": 0.7583,
+  "fsp2": 0.7083,
+  "N": 34,
+  "record_total": 1794298.45,
+  "T": {
+   "lifetime_diff": -14215.6,
+   "lifetime_diff_pct_of_record": -0.792
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3979,
+    2195
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": -5.54,
+   "diff_pct_of_ss_both_claimed": -0.01,
+   "lifetime_diff": -14215.6,
+   "lifetime_diff_pct_of_record": -0.792,
+   "max_abs_year_diff": 9053.39,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 270.72,
+   "married_part_pct_of_record": 0.015,
+   "married_part_max_year": 9.1,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3979,
+    2196
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 3.56,
+   "diff_pct_of_ss_both_claimed": 0.006,
+   "lifetime_diff": -13944.88,
+   "lifetime_diff_pct_of_record": -0.777,
+   "max_abs_year_diff": 9053.39,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "SR-7_r3",
+  "s": 0.1751,
+  "ss_income": 47908.62,
+  "ss_age": 62.75,
+  "b1": 1965,
+  "gap": 0,
+  "f1": 0.7375,
+  "f2": 0.7375,
+  "fsp2": 0.6875,
+  "N": 35,
+  "record_total": 1628893.0,
+  "T": {
+   "lifetime_diff": -40042.18,
+   "lifetime_diff_pct_of_record": -2.458
+  },
+  "A": {
+   "married_part_lifetime": 351471.31,
+   "married_part_pct_of_record": 21.577,
+   "married_part_max_year": 10597.12,
+   "married_part_years_over_100": 34,
+   "pias": [
+    4465,
+    948
+   ],
+   "spousal_topup_p2_annual_both_claimed": 10597.13,
+   "diff_per_year_both_claimed_full": 10593.56,
+   "diff_pct_of_ss_both_claimed": 22.112,
+   "lifetime_diff": 311429.13,
+   "lifetime_diff_pct_of_record": 19.119,
+   "max_abs_year_diff": 38158.26,
+   "years_abs_diff_over_100": 34
+  },
+  "B": {
+   "married_part_lifetime": 293.52,
+   "married_part_pct_of_record": 0.018,
+   "married_part_max_year": 8.85,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3609,
+    1805
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 5.28,
+   "diff_pct_of_ss_both_claimed": 0.011,
+   "lifetime_diff": -39748.65,
+   "lifetime_diff_pct_of_record": -2.44,
+   "max_abs_year_diff": 39922.97,
+   "years_abs_diff_over_100": 1
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "SR-7_r4",
+  "s": 0.4342,
+  "ss_income": 55346.13,
+  "ss_age": 63.8333,
+  "b1": 1965,
+  "gap": 4,
+  "f1": 0.7917,
+  "f2": 0.7917,
+  "fsp2": 0.7417,
+  "N": 35,
+  "record_total": 1730287.29,
+  "T": {
+   "lifetime_diff": -50711.04,
+   "lifetime_diff_pct_of_record": -2.931
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3296,
+    2530
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 0.87,
+   "diff_pct_of_ss_both_claimed": 0.002,
+   "lifetime_diff": -50711.04,
+   "lifetime_diff_pct_of_record": -2.931,
+   "max_abs_year_diff": 28703.04,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3296,
+    2530
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 0.87,
+   "diff_pct_of_ss_both_claimed": 0.002,
+   "lifetime_diff": -50711.04,
+   "lifetime_diff_pct_of_record": -2.931,
+   "max_abs_year_diff": 28703.04,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "SR-7_r5",
+  "s": 0.3363,
+  "ss_income": 40941.45,
+  "ss_age": 62.0833,
+  "b1": 1964,
+  "gap": 1,
+  "f1": 0.7042,
+  "f2": 0.7042,
+  "fsp2": 0.6542,
+  "N": 34,
+  "record_total": 1378238.97,
+  "T": {
+   "lifetime_diff": -6581.45,
+   "lifetime_diff_pct_of_record": -0.478
+  },
+  "A": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3216,
+    1630
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 7.25,
+   "diff_pct_of_ss_both_claimed": 0.018,
+   "lifetime_diff": -6581.45,
+   "lifetime_diff_pct_of_record": -0.478,
+   "max_abs_year_diff": 4525.04,
+   "years_abs_diff_over_100": 2
+  },
+  "B": {
+   "married_part_lifetime": 0.0,
+   "married_part_pct_of_record": 0.0,
+   "married_part_max_year": 0.0,
+   "married_part_years_over_100": 0,
+   "pias": [
+    3216,
+    1630
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 7.25,
+   "diff_pct_of_ss_both_claimed": 0.018,
+   "lifetime_diff": -6581.45,
+   "lifetime_diff_pct_of_record": -0.478,
+   "max_abs_year_diff": 4525.04,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "SR-7_r6",
+  "s": 0.0035,
+  "ss_income": 59525.97,
+  "ss_age": 62.6667,
+  "b1": 1964,
+  "gap": 1,
+  "f1": 0.7333,
+  "f2": 0.7333,
+  "fsp2": 0.6833,
+  "N": 34,
+  "record_total": 2023674.74,
+  "T": {
+   "lifetime_diff": -44446.94,
+   "lifetime_diff_pct_of_record": -2.196
+  },
+  "A": {
+   "married_part_lifetime": 884981.93,
+   "married_part_pct_of_record": 43.731,
+   "married_part_max_year": 27441.3,
+   "married_part_years_over_100": 33,
+   "pias": [
+    6741,
+    24
+   ],
+   "spousal_topup_p2_annual_both_claimed": 27441.3,
+   "diff_per_year_both_claimed_full": 27447.33,
+   "diff_pct_of_ss_both_claimed": 46.11,
+   "lifetime_diff": 840534.98,
+   "lifetime_diff_pct_of_record": 41.535,
+   "max_abs_year_diff": 44487.53,
+   "years_abs_diff_over_100": 34
+  },
+  "B": {
+   "married_part_lifetime": -19632.8,
+   "married_part_pct_of_record": -0.97,
+   "married_part_max_year": 14724.6,
+   "married_part_years_over_100": 2,
+   "pias": [
+    4510,
+    2255
+   ],
+   "spousal_topup_p2_annual_both_claimed": 0.0,
+   "diff_per_year_both_claimed_full": 6.03,
+   "diff_pct_of_ss_both_claimed": 0.01,
+   "lifetime_diff": -64079.74,
+   "lifetime_diff_pct_of_record": -3.167,
+   "max_abs_year_diff": 49395.73,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ },
+ {
+  "case": "SR-7_r7",
+  "s": 0.3021,
+  "ss_income": 49767.16,
+  "ss_age": 63.5833,
+  "b1": 1965,
+  "gap": 1,
+  "f1": 0.7792,
+  "f2": 0.7792,
+  "fsp2": 0.7292,
+  "N": 35,
+  "record_total": 1627282.4,
+  "T": {
+   "lifetime_diff": -33085.58,
+   "lifetime_diff_pct_of_record": -2.033
+  },
+  "A": {
+   "married_part_lifetime": 68404.58,
+   "married_part_pct_of_record": 4.204,
+   "married_part_max_year": 2183.12,
+   "married_part_years_over_100": 32,
+   "pias": [
+    3715,
+    1608
+   ],
+   "spousal_topup_p2_annual_both_claimed": 2183.12,
+   "diff_per_year_both_claimed_full": 2186.01,
+   "diff_pct_of_ss_both_claimed": 4.392,
+   "lifetime_diff": 35319.0,
+   "lifetime_diff_pct_of_record": 2.17,
+   "max_abs_year_diff": 23154.8,
+   "years_abs_diff_over_100": 33
+  },
+  "B": {
+   "married_part_lifetime": -1561.45,
+   "married_part_pct_of_record": -0.096,
+   "married_part_max_year": 1040.97,
+   "married_part_years_over_100": 2,
+   "pias": [
+    3548,
+    1775
+   ],
+   "spousal_topup_p2_annual_both_claimed": -0.0,
+   "diff_per_year_both_claimed_full": 2.89,
+   "diff_pct_of_ss_both_claimed": 0.006,
+   "lifetime_diff": -34647.03,
+   "lifetime_diff_pct_of_record": -2.129,
+   "max_abs_year_diff": 23675.28,
+   "years_abs_diff_over_100": 2
+  },
+  "s_star": 0.3333
+ }
+]

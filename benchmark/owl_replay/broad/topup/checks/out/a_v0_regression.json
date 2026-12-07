@@ -1,0 +1,3314 @@
+{
+ "ok": true,
+ "part1_stored_cells": {
+  "cells": 134,
+  "cells_base_mc100": 104,
+  "cells_s1001x1000": 10,
+  "cells_other_scenarios": 20,
+  "cells_with_diffs": 0,
+  "added_keys_seen": [
+   "roth_while_pretax_left",
+   "topup_pretax_in_room",
+   "topup_pretax_over_cap",
+   "topup_raised_income_over_cap"
+  ],
+  "stored_rules_rev": [
+   "2026-12-06b"
+  ],
+  "rows": [
+   {
+    "case": "BU-1_r0",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.36
+   },
+   {
+    "case": "BU-1_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.49
+   },
+   {
+    "case": "BU-1_r1",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.47
+   },
+   {
+    "case": "BU-1_r1",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.43
+   },
+   {
+    "case": "BU-1_r2",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.45
+   },
+   {
+    "case": "BU-1_r2",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.39
+   },
+   {
+    "case": "BU-1_r3",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.51
+   },
+   {
+    "case": "BU-1_r3",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.42
+   },
+   {
+    "case": "BU-1_r4",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.45
+   },
+   {
+    "case": "BU-1_r4",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.28
+   },
+   {
+    "case": "BU-1_r5",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.46
+   },
+   {
+    "case": "BU-1_r5",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.45
+   },
+   {
+    "case": "BU-1_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.38
+   },
+   {
+    "case": "BU-1_r6",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.36
+   },
+   {
+    "case": "BU-1_r7",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.45
+   },
+   {
+    "case": "BU-1_r7",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.49
+   },
+   {
+    "case": "BU-2_r0",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.37
+   },
+   {
+    "case": "BU-2_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.51
+   },
+   {
+    "case": "BU-2_r1",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.16
+   },
+   {
+    "case": "BU-2_r1",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.16
+   },
+   {
+    "case": "BU-2_r2",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.23
+   },
+   {
+    "case": "BU-2_r2",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.25
+   },
+   {
+    "case": "BU-2_r3",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.4
+   },
+   {
+    "case": "BU-2_r3",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.29
+   },
+   {
+    "case": "BU-2_r4",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.41
+   },
+   {
+    "case": "BU-2_r4",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.37
+   },
+   {
+    "case": "BU-2_r5",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.19
+   },
+   {
+    "case": "BU-2_r5",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.2
+   },
+   {
+    "case": "BU-2_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.27
+   },
+   {
+    "case": "BU-2_r6",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.49
+   },
+   {
+    "case": "BU-2_r7",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.44
+   },
+   {
+    "case": "BU-2_r7",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.44
+   },
+   {
+    "case": "BU-3_r0",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.29
+   },
+   {
+    "case": "BU-3_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.17
+   },
+   {
+    "case": "BU-3_r1",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.2
+   },
+   {
+    "case": "BU-3_r1",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.17
+   },
+   {
+    "case": "BU-3_r2",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.04
+   },
+   {
+    "case": "BU-3_r2",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 0.81
+   },
+   {
+    "case": "BU-3_r3",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.14
+   },
+   {
+    "case": "BU-3_r3",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.15
+   },
+   {
+    "case": "BU-3_r4",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.33
+   },
+   {
+    "case": "BU-3_r4",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.38
+   },
+   {
+    "case": "BU-3_r5",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.24
+   },
+   {
+    "case": "BU-3_r5",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.19
+   },
+   {
+    "case": "BU-3_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.12
+   },
+   {
+    "case": "BU-3_r6",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.23
+   },
+   {
+    "case": "BU-3_r7",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.08
+   },
+   {
+    "case": "BU-3_r7",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.15
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.36
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.42
+   },
+   {
+    "case": "BU-5_r1",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.39
+   },
+   {
+    "case": "BU-5_r1",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.47
+   },
+   {
+    "case": "BU-5_r2",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.31
+   },
+   {
+    "case": "BU-5_r2",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.38
+   },
+   {
+    "case": "BU-5_r3",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.43
+   },
+   {
+    "case": "BU-5_r3",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.55
+   },
+   {
+    "case": "BU-5_r4",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.47
+   },
+   {
+    "case": "BU-5_r4",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.61
+   },
+   {
+    "case": "BU-5_r5",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.49
+   },
+   {
+    "case": "BU-5_r5",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.51
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.52
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.54
+   },
+   {
+    "case": "BU-5_r7",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.34
+   },
+   {
+    "case": "BU-5_r7",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.32
+   },
+   {
+    "case": "IV-4_r0",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.64
+   },
+   {
+    "case": "IV-4_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.64
+   },
+   {
+    "case": "IV-4_r1",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.87
+   },
+   {
+    "case": "IV-4_r1",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.57
+   },
+   {
+    "case": "IV-4_r2",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.81
+   },
+   {
+    "case": "IV-4_r2",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.64
+   },
+   {
+    "case": "IV-4_r3",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.84
+   },
+   {
+    "case": "IV-4_r3",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.63
+   },
+   {
+    "case": "IV-4_r4",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.58
+   },
+   {
+    "case": "IV-4_r4",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.41
+   },
+   {
+    "case": "IV-4_r5",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.78
+   },
+   {
+    "case": "IV-4_r5",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.23
+   },
+   {
+    "case": "IV-4_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.77
+   },
+   {
+    "case": "IV-4_r6",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.26
+   },
+   {
+    "case": "IV-4_r7",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.81
+   },
+   {
+    "case": "IV-4_r7",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.51
+   },
+   {
+    "case": "demo",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.69
+   },
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.6
+   },
+   {
+    "case": "demo_CA",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.7
+   },
+   {
+    "case": "demo_CA",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.63
+   },
+   {
+    "case": "demo_maxspend",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.68
+   },
+   {
+    "case": "demo_maxspend",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.81
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.54
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.35
+   },
+   {
+    "case": "demo_ns46",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.35
+   },
+   {
+    "case": "demo_ns46",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.54
+   },
+   {
+    "case": "demo_ns58",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.8
+   },
+   {
+    "case": "demo_ns58",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.65
+   },
+   {
+    "case": "late_claim_62_70",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.41
+   },
+   {
+    "case": "late_claim_62_70",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.28
+   },
+   {
+    "case": "modest_single",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.15
+   },
+   {
+    "case": "modest_single",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.33
+   },
+   {
+    "case": "other_inc_single",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.59
+   },
+   {
+    "case": "other_inc_single",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.5
+   },
+   {
+    "case": "torpedo_maxspend",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.37
+   },
+   {
+    "case": "torpedo_maxspend",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 0.97
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.14
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.19
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 0.89
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.05
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.59
+   },
+   {
+    "case": "demo_ns46",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.56
+   },
+   {
+    "case": "BU-1_r0",
+    "plan": "optimized",
+    "scenario": "higher_inflation",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.69
+   },
+   {
+    "case": "BU-5_r1",
+    "plan": "base",
+    "scenario": "higher_inflation",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.91
+   },
+   {
+    "case": "BU-2_r0",
+    "plan": "optimized",
+    "scenario": "higher_volatility",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.79
+   },
+   {
+    "case": "BU-2_r5",
+    "plan": "optimized",
+    "scenario": "higher_volatility",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.26
+   },
+   {
+    "case": "IV-4_r2",
+    "plan": "optimized",
+    "scenario": "lower_returns",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.82
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "optimized",
+    "scenario": "lower_returns",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.96
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "base",
+    "scenario": "resampled_history",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.54
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "base",
+    "scenario": "resampled_history",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.95
+   },
+   {
+    "case": "BU-2_r0",
+    "plan": "base",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.45
+   },
+   {
+    "case": "BU-3_r0",
+    "plan": "base",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.55
+   },
+   {
+    "case": "BU-2_r1",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.35
+   },
+   {
+    "case": "demo_maxspend",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.25
+   },
+   {
+    "case": "BU-1_r5",
+    "plan": "base",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.91
+   },
+   {
+    "case": "BU-1_r5",
+    "plan": "optimized",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.86
+   },
+   {
+    "case": "BU-2_r1",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.54
+   },
+   {
+    "case": "BU-3_r3",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.51
+   },
+   {
+    "case": "IV-4_r7",
+    "plan": "base",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.17
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "base",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.69
+   },
+   {
+    "case": "BU-1_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.79
+   },
+   {
+    "case": "BU-2_r3",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.52
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 3.05
+   },
+   {
+    "case": "IV-4_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 4.36
+   },
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 3.39
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "lower_returns",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.18
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "base",
+    "scenario": "social_security_cut",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 1.97
+   },
+   {
+    "case": "BU-3_r0",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.79
+   },
+   {
+    "case": "IV-4_r4",
+    "plan": "base",
+    "scenario": "stress_healthcare",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 6.14
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "s1001x1000",
+    "n_diffs": 0,
+    "diffs": [],
+    "n_added": 20,
+    "added_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ],
+    "stored_rules_rev": "2026-12-06b",
+    "wall_s": 2.89
+   }
+  ]
+ },
+ "part2_against_archived_module": {
+  "figures_v_cells": 40,
+  "figures_v_cells_with_mismatch": 0,
+  "replay_v_detail_runs": 48,
+  "replay_v_detail_runs_with_mismatch": 0,
+  "tax_evals_equal_all": true,
+  "figures_v": [
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-1_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-2_r3",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-3_r0",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "IV-4_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "IV-4_r4",
+    "plan": "base",
+    "scenario": "stress_healthcare",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "lower_returns",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "base",
+    "scenario": "social_security_cut",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "s1001x1000",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-2_r1",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "demo_maxspend",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-2_r1",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-3_r3",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-1_r5",
+    "plan": "optimized",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-1_r5",
+    "plan": "base",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "optimized",
+    "scenario": "lower_returns",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "IV-4_r2",
+    "plan": "optimized",
+    "scenario": "lower_returns",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-1_r0",
+    "plan": "optimized",
+    "scenario": "higher_inflation",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-5_r1",
+    "plan": "base",
+    "scenario": "higher_inflation",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-2_r0",
+    "plan": "optimized",
+    "scenario": "higher_volatility",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-2_r5",
+    "plan": "optimized",
+    "scenario": "higher_volatility",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "base",
+    "scenario": "resampled_history",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "base",
+    "scenario": "resampled_history",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-3_r0",
+    "plan": "base",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-2_r0",
+    "plan": "base",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "IV-4_r7",
+    "plan": "base",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "base",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "demo_ns42",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "demo_ns46",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-1_r0",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-1_r5",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-2_r3",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-3_r0",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-3_r6",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "BU-5_r3",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "IV-4_r1",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "IV-4_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "demo_maxspend",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   },
+   {
+    "case": "torpedo_maxspend",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "mismatches": [],
+    "new_keys": [
+     "roth_while_pretax_left",
+     "topup_pretax_in_room",
+     "topup_pretax_over_cap",
+     "topup_raised_income_over_cap"
+    ]
+   }
+  ],
+  "replay_v_detail": [
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V0",
+    "mismatches": [],
+    "tax_evals_new": 483,
+    "tax_evals_old": 483
+   },
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V1",
+    "mismatches": [],
+    "tax_evals_new": 314,
+    "tax_evals_old": 314
+   },
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V2",
+    "mismatches": [],
+    "tax_evals_new": 483,
+    "tax_evals_old": 483
+   },
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V3",
+    "mismatches": [],
+    "tax_evals_new": 483,
+    "tax_evals_old": 483
+   },
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V4",
+    "mismatches": [],
+    "tax_evals_new": 483,
+    "tax_evals_old": 483
+   },
+   {
+    "case": "demo",
+    "plan": "optimized",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V5",
+    "mismatches": [],
+    "tax_evals_new": 279,
+    "tax_evals_old": 279
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "variant": "V0",
+    "mismatches": [],
+    "tax_evals_new": 423,
+    "tax_evals_old": 423
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "variant": "V1",
+    "mismatches": [],
+    "tax_evals_new": 268,
+    "tax_evals_old": 268
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "variant": "V2",
+    "mismatches": [],
+    "tax_evals_new": 423,
+    "tax_evals_old": 423
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "variant": "V3",
+    "mismatches": [],
+    "tax_evals_new": 423,
+    "tax_evals_old": 423
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "variant": "V4",
+    "mismatches": [],
+    "tax_evals_new": 415,
+    "tax_evals_old": 415
+   },
+   {
+    "case": "BU-5_r0",
+    "plan": "optimized",
+    "scenario": "stress_healthcare",
+    "bank": "mc100",
+    "variant": "V5",
+    "mismatches": [],
+    "tax_evals_new": 252,
+    "tax_evals_old": 252
+   },
+   {
+    "case": "BU-3_r2",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "variant": "V0",
+    "mismatches": [],
+    "tax_evals_new": 347,
+    "tax_evals_old": 347
+   },
+   {
+    "case": "BU-3_r2",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "variant": "V1",
+    "mismatches": [],
+    "tax_evals_new": 234,
+    "tax_evals_old": 234
+   },
+   {
+    "case": "BU-3_r2",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "variant": "V2",
+    "mismatches": [],
+    "tax_evals_new": 347,
+    "tax_evals_old": 347
+   },
+   {
+    "case": "BU-3_r2",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "variant": "V3",
+    "mismatches": [],
+    "tax_evals_new": 347,
+    "tax_evals_old": 347
+   },
+   {
+    "case": "BU-3_r2",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "variant": "V4",
+    "mismatches": [],
+    "tax_evals_new": 347,
+    "tax_evals_old": 347
+   },
+   {
+    "case": "BU-3_r2",
+    "plan": "base",
+    "scenario": "stress_inflation",
+    "bank": "mc100",
+    "variant": "V5",
+    "mismatches": [],
+    "tax_evals_new": 201,
+    "tax_evals_old": 201
+   },
+   {
+    "case": "IV-4_r3",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "variant": "V0",
+    "mismatches": [],
+    "tax_evals_new": 423,
+    "tax_evals_old": 423
+   },
+   {
+    "case": "IV-4_r3",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "variant": "V1",
+    "mismatches": [],
+    "tax_evals_new": 296,
+    "tax_evals_old": 296
+   },
+   {
+    "case": "IV-4_r3",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "variant": "V2",
+    "mismatches": [],
+    "tax_evals_new": 423,
+    "tax_evals_old": 423
+   },
+   {
+    "case": "IV-4_r3",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "variant": "V3",
+    "mismatches": [],
+    "tax_evals_new": 423,
+    "tax_evals_old": 423
+   },
+   {
+    "case": "IV-4_r3",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "variant": "V4",
+    "mismatches": [],
+    "tax_evals_new": 378,
+    "tax_evals_old": 378
+   },
+   {
+    "case": "IV-4_r3",
+    "plan": "optimized",
+    "scenario": "stress_early",
+    "bank": "mc100",
+    "variant": "V5",
+    "mismatches": [],
+    "tax_evals_new": 261,
+    "tax_evals_old": 261
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V0",
+    "mismatches": [],
+    "tax_evals_new": 407,
+    "tax_evals_old": 407
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V1",
+    "mismatches": [],
+    "tax_evals_new": 268,
+    "tax_evals_old": 268
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V2",
+    "mismatches": [],
+    "tax_evals_new": 407,
+    "tax_evals_old": 407
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V3",
+    "mismatches": [],
+    "tax_evals_new": 407,
+    "tax_evals_old": 407
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V4",
+    "mismatches": [],
+    "tax_evals_new": 407,
+    "tax_evals_old": 407
+   },
+   {
+    "case": "BU-5_r6",
+    "plan": "base",
+    "scenario": "base",
+    "bank": "mc100",
+    "variant": "V5",
+    "mismatches": [],
+    "tax_evals_new": 225,
+    "tax_evals_old": 225
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "variant": "V0",
+    "mismatches": [],
+    "tax_evals_new": 331,
+    "tax_evals_old": 331
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "variant": "V1",
+    "mismatches": [],
+    "tax_evals_new": 203,
+    "tax_evals_old": 203
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "variant": "V2",
+    "mismatches": [],
+    "tax_evals_new": 331,
+    "tax_evals_old": 331
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "variant": "V3",
+    "mismatches": [],
+    "tax_evals_new": 331,
+    "tax_evals_old": 331
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "variant": "V4",
+    "mismatches": [],
+    "tax_evals_new": 319,
+    "tax_evals_old": 319
+   },
+   {
+    "case": "torpedo_single",
+    "plan": "optimized",
+    "scenario": "social_security_cut",
+    "bank": "mc100",
+    "variant": "V5",
+    "mismatches": [],
+    "tax_evals_new": 195,
+    "tax_evals_old": 195
+   },
+   {
+    "case": "BU-1_r4",
+    "plan": "optimized",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "variant": "V0",
+    "mismatches": [],
+    "tax_evals_new": 394,
+    "tax_evals_old": 394
+   },
+   {
+    "case": "BU-1_r4",
+    "plan": "optimized",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "variant": "V1",
+    "mismatches": [],
+    "tax_evals_new": 243,
+    "tax_evals_old": 243
+   },
+   {
+    "case": "BU-1_r4",
+    "plan": "optimized",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "variant": "V2",
+    "mismatches": [],
+    "tax_evals_new": 394,
+    "tax_evals_old": 394
+   },
+   {
+    "case": "BU-1_r4",
+    "plan": "optimized",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "variant": "V3",
+    "mismatches": [],
+    "tax_evals_new": 394,
+    "tax_evals_old": 394
+   },
+   {
+    "case": "BU-1_r4",
+    "plan": "optimized",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "variant": "V4",
+    "mismatches": [],
+    "tax_evals_new": 394,
+    "tax_evals_old": 394
+   },
+   {
+    "case": "BU-1_r4",
+    "plan": "optimized",
+    "scenario": "tax_cuts_expire_early",
+    "bank": "mc100",
+    "variant": "V5",
+    "mismatches": [],
+    "tax_evals_new": 218,
+    "tax_evals_old": 218
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "variant": "V0",
+    "mismatches": [],
+    "tax_evals_new": 346,
+    "tax_evals_old": 346
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "variant": "V1",
+    "mismatches": [],
+    "tax_evals_new": 210,
+    "tax_evals_old": 210
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "variant": "V2",
+    "mismatches": [],
+    "tax_evals_new": 346,
+    "tax_evals_old": 346
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "variant": "V3",
+    "mismatches": [],
+    "tax_evals_new": 346,
+    "tax_evals_old": 346
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "variant": "V4",
+    "mismatches": [],
+    "tax_evals_new": 343,
+    "tax_evals_old": 343
+   },
+   {
+    "case": "widow72_FL",
+    "plan": "optimized",
+    "scenario": "faster_healthcare_costs",
+    "bank": "mc100",
+    "variant": "V5",
+    "mismatches": [],
+    "tax_evals_new": 189,
+    "tax_evals_old": 189
+   }
+  ]
+ },
+ "wall_s": {
+  "part1": 56.2,
+  "part2": 165.7
+ }
+}

@@ -1,0 +1,7822 @@
+{
+ "check": "E9",
+ "ok": true,
+ "date_pin": "2026-12-06",
+ "tier2_rev": "tier2-2",
+ "bars": {
+  "conv_year_usd": 20.0,
+  "conv_total_pct": 0.01,
+  "heirs_pct": 0.55,
+  "nd_balance_pct": 0.01,
+  "spouse_order_agree_min": 0.99,
+  "tie_band": 0.001,
+  "spouse_order_heirs_band": "1e-3 x max(heirs, need): an analysis choice (the gate); the design's tie band 1e-3 x need is reported as *_need_band"
+ },
+ "spouse_order_scope": "code symmetry and Owl's withdrawal split only: the reversed plans mirror the per-person conversions, eta is 0.5 for every couple and rules2 is symmetric in the person index; the conversion split is probed by e9_split_probe.py",
+ "refused": {
+  "pension_couple": "unsupported: a pension (Pat's $1,500 a month from 65, not indexed; Owl's piBar_in is nonzero). The replay carries no pension income (replay_base asserts piBar_in == 0, design A.6), so neither tier can run it"
+ },
+ "summary": {
+  "mean_path_cells": 24,
+  "mean_path_pass": 24,
+  "plain_meets_bars": 12,
+  "owl_loop_meets_bars": 24,
+  "owl_loop_worst": {
+   "conv_max_abs_year_err": 0.0099,
+   "conv_total_err_pct_abs": 1e-05,
+   "heirs_err_pct_abs": 0.0002,
+   "nd_balance_err_pct_abs": 0.00011,
+   "per_person_conv_max_abs_year_err": 0.0099
+  },
+  "plain_worst": {
+   "conv_max_abs_year_err": 25.8793,
+   "heirs_err_pct_abs": 0.3542
+  },
+  "spouse_order_tests": 36,
+  "spouse_order_pass": 36,
+  "spouse_order_min_agree": 1.0,
+  "spouse_order_pass_need_band": 32,
+  "spouse_order_min_agree_need_band": 0.9,
+  "spouse_order_conv_mirror_max_year_diff": 6.310000000012224,
+  "spouse_order_withdrawal_mirror_max_year_diff": 1325.2199999999975,
+  "wall_s": 318.2
+ },
+ "failing_mean_path": [],
+ "failing_spouse_order": [],
+ "failing_spouse_order_need_band": [
+  "tests_couple optimized V0: 0.90",
+  "tests_couple optimized VM3: 0.92",
+  "tests_couple optimized VM2: 0.91",
+  "tests_couple optimized VM2r: 0.90"
+ ],
+ "mean_path": {
+  "couple_doc optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999419949034,
+    "conv_total_rule": 467861.31,
+    "conv_total_owl": 467861.33,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0099,
+    "conv_max_err_year": 4,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 7.62,
+     "pretax": 7.53,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 165.94,
+    "heirs_rule": 731169.16,
+    "heirs_owl_plan": 731006.68,
+    "heirs_err_pct": 0.0222,
+    "first_divergence_year": 15,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0099,
+      0.0004
+     ],
+     "conv_total_rule": [
+      400337.86,
+      67523.45
+     ],
+     "conv_total_owl": [
+      400337.88,
+      67523.45
+     ],
+     "balance_max_err_pct_of_household": [
+      0.02543,
+      0.00657
+     ]
+    },
+    "survivor": {
+     "n_d": 29,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 1855864.73,
+     "owl_survivor_balance_at_nd": 1855496.26,
+     "balance_err_pct": 0.01986,
+     "by_account_err": [
+      251.65,
+      116.89,
+      -0.07,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 125.36,
+     "death_transfer_events": 1,
+     "death_transfer_year": 28,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": false
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 21,
+      "usd_real": 277.19
+     },
+     "income_cap_w1_cut": {
+      "path_years": 21,
+      "usd_real": 277.19
+     },
+     "plan_edge_taxable": {
+      "path_years": 22,
+      "usd_real": 2446.56
+     },
+     "topup_any": {
+      "path_years": 21,
+      "usd_real": 63.07
+     },
+     "topup_taxable": {
+      "path_years": 21,
+      "usd_real": 63.07
+     },
+     "deposit": {
+      "path_years": 2,
+      "usd_real": 118.62
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 21,
+      "usd_real": 277.19
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 56.28
+     },
+     "income_cap_cut_p1": {
+      "path_years": 21,
+      "usd_real": 277.19
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999099866776,
+    "conv_total_rule": 467861.31,
+    "conv_total_owl": 467861.33,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0099,
+    "conv_max_err_year": 4,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 731006.74,
+    "heirs_owl_plan": 731006.68,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0099,
+      0.0004
+     ],
+     "conv_total_rule": [
+      400337.86,
+      67523.45
+     ],
+     "conv_total_owl": [
+      400337.88,
+      67523.45
+     ],
+     "balance_max_err_pct_of_household": [
+      1e-05,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 29,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 1855496.37,
+     "owl_survivor_balance_at_nd": 1855496.26,
+     "balance_err_pct": 1e-05,
+     "by_account_err": [
+      0.09,
+      0.09,
+      -0.07,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 0.04,
+     "death_transfer_events": 0,
+     "death_transfer_year": null,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 1.4,
+     "ss": 76151.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 5.46,
+     "ss": 78283.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 25.0,
+     "ss": 80475.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 823.33,
+     "ss": 82729.04,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 10,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "couple_doc base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999966627640497,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 86.72,
+     "pretax": 133.75,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 47.82,
+    "heirs_rule": 625231.45,
+    "heirs_owl_plan": 625234.59,
+    "heirs_err_pct": -0.0005,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0065,
+      0.00536
+     ]
+    },
+    "survivor": {
+     "n_d": 29,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 1766018.8,
+     "owl_survivor_balance_at_nd": 1766028.44,
+     "balance_err_pct": -0.00055,
+     "by_account_err": [
+      -5.87,
+      -3.77,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 396524.78,
+     "death_transfer_events": 1,
+     "death_transfer_year": 28,
+     "owl_deceased_start_of_nd_minus_1": 363478.55
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 3,
+      "usd_real": 285.82
+     },
+     "income_cap_w1_cut": {
+      "path_years": 3,
+      "usd_real": 285.82
+     },
+     "plan_edge_taxable": {
+      "path_years": 8,
+      "usd_real": 392.27
+     },
+     "topup_any": {
+      "path_years": 3,
+      "usd_real": 387.15
+     },
+     "topup_taxable": {
+      "path_years": 2,
+      "usd_real": 100.66
+     },
+     "topup_pretax": {
+      "path_years": 2,
+      "usd_real": 286.5
+     },
+     "cap_cut_then_topup_pretax": {
+      "path_years": 2,
+      "usd_real": 207.24
+     },
+     "deposit": {
+      "path_years": 16,
+      "usd_real": 144412.19
+     },
+     "topup_pretax_over_cap": {
+      "path_years": 2,
+      "usd_real": 286.5
+     },
+     "topup_raised_income_over_cap": {
+      "path_years": 2,
+      "usd_real": 497.78
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 3,
+      "usd_real": 285.82
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 178020.49
+     },
+     "income_cap_cut_p1": {
+      "path_years": 3,
+      "usd_real": 285.82
+     },
+     "topup_pretax_p1": {
+      "path_years": 2,
+      "usd_real": 286.5
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998869383936,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 625234.63,
+    "heirs_owl_plan": 625234.59,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      1e-05,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 29,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 1766028.53,
+     "owl_survivor_balance_at_nd": 1766028.44,
+     "balance_err_pct": 1e-05,
+     "by_account_err": [
+      0.06,
+      0.03,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 396527.78,
+     "death_transfer_events": 1,
+     "death_transfer_year": 28,
+     "owl_deceased_start_of_nd_minus_1": 363478.55
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 85.9,
+     "ss": 33146.26,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 63.95,
+     "ss": 64076.61,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 103.46,
+     "ss": 76151.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 103.33,
+     "ss": 78283.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 103.17,
+     "ss": 80475.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 160.44,
+     "ss": 82729.04,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 22.41,
+     "ss": 85045.45,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": -119.47,
+     "ss": 87426.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": -265.31,
+     "ss": 89874.67,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": -415.23,
+     "ss": 92391.16,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 8,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "tests_couple optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999967893772134,
+    "conv_total_rule": 741953.36,
+    "conv_total_owl": 741979.27,
+    "conv_total_err_pct": -0.00349,
+    "conv_max_abs_year_err": 25.8793,
+    "conv_max_err_year": 7,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 14.66,
+     "roth": 0.44,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 359.82,
+    "heirs_rule": 1185402.76,
+    "heirs_owl_plan": 1185237.72,
+    "heirs_err_pct": 0.0139,
+    "first_divergence_year": 7,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      25.8793,
+      0.0007
+     ],
+     "conv_total_rule": [
+      666826.07,
+      75127.29
+     ],
+     "conv_total_owl": [
+      666851.98,
+      75127.29
+     ],
+     "balance_max_err_pct_of_household": [
+      0.01393,
+      0.00071
+     ]
+    },
+    "survivor": {
+     "n_d": 23,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 2361471.44,
+     "owl_survivor_balance_at_nd": 2361456.45,
+     "balance_err_pct": 0.00063,
+     "by_account_err": [
+      33.64,
+      34.77,
+      -53.41,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 17.64,
+     "death_transfer_events": 1,
+     "death_transfer_year": 22,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": false,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": false
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 18,
+      "usd_real": 50.7
+     },
+     "income_cap_conv_cut": {
+      "path_years": 4,
+      "usd_real": 23.76
+     },
+     "income_cap_w1_cut": {
+      "path_years": 14,
+      "usd_real": 26.93
+     },
+     "plan_edge_taxable": {
+      "path_years": 17,
+      "usd_real": 286.05
+     },
+     "deposit": {
+      "path_years": 12,
+      "usd_real": 186.06
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 14,
+      "usd_real": 26.93
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 9.35
+     },
+     "income_cap_cut_p1": {
+      "path_years": 17,
+      "usd_real": 49.65
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999322498234,
+    "conv_total_rule": 741979.26,
+    "conv_total_owl": 741979.27,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0025,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 1185237.76,
+    "heirs_owl_plan": 1185237.72,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0018,
+      0.0007
+     ],
+     "conv_total_rule": [
+      666851.97,
+      75127.29
+     ],
+     "conv_total_owl": [
+      666851.98,
+      75127.29
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 23,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 2361456.51,
+     "owl_survivor_balance_at_nd": 2361456.45,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.09,
+      0.02,
+      -0.05,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 0.04,
+     "death_transfer_events": 0,
+     "death_transfer_year": null,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": -25.88,
+     "ss": 70096.97,
+     "conversion_owl": 20745.13
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 43.73,
+     "ss": 82729.04,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 6.11,
+     "ss": 85045.45,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 1.78,
+     "ss": 87426.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 3.35,
+     "ss": 89874.67,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 3.38,
+     "ss": 92391.16,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 3.42,
+     "ss": 94978.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 6.87,
+     "ss": 97637.5,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 3.52,
+     "ss": 100371.35,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 8.28,
+     "ss": 103181.75,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 3.59,
+     "ss": 106070.84,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 1.89,
+     "ss": 58883.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 1.86,
+     "ss": 60532.6,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 1.8,
+     "ss": 62227.52,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 8.96,
+     "ss": 63969.89,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 8.72,
+     "ss": 65761.04,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 19.15,
+     "ss": 67602.35,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 46.68,
+     "ss": 69495.22,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 1635.61,
+     "ss": 71441.08,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 7,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {
+    "7": -25.88
+   },
+   "pass": true
+  },
+  "tests_couple base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998761457852,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 1097.06,
+     "pretax": 1100.6,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 65.21,
+    "heirs_rule": 1070762.88,
+    "heirs_owl_plan": 1070883.16,
+    "heirs_err_pct": -0.0112,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0269,
+      0.02973
+     ]
+    },
+    "survivor": {
+     "n_d": 23,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 2505035.38,
+     "owl_survivor_balance_at_nd": 2504982.67,
+     "balance_err_pct": 0.0021,
+     "by_account_err": [
+      -908.51,
+      961.22,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 291448.99,
+     "death_transfer_events": 1,
+     "death_transfer_year": 22,
+     "owl_deceased_start_of_nd_minus_1": 268625.33
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 2,
+      "usd_real": 813.87
+     },
+     "income_cap_w1_cut": {
+      "path_years": 2,
+      "usd_real": 813.87
+     },
+     "rmd_floor": {
+      "path_years": 10,
+      "usd_real": 123.39
+     },
+     "plan_edge_taxable": {
+      "path_years": 7,
+      "usd_real": 263.59
+     },
+     "plan_edge_pretax": {
+      "path_years": 10,
+      "usd_real": 2126.58
+     },
+     "topup_any": {
+      "path_years": 1,
+      "usd_real": 787.61
+     },
+     "topup_taxable": {
+      "path_years": 1,
+      "usd_real": 787.61
+     },
+     "deposit": {
+      "path_years": 26,
+      "usd_real": 171937.11
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 2,
+      "usd_real": 813.87
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 154426.18
+     },
+     "income_cap_cut_p1": {
+      "path_years": 2,
+      "usd_real": 571.91
+     },
+     "income_cap_cut_p2": {
+      "path_years": 1,
+      "usd_real": 241.96
+     },
+     "rmd_floor_p2": {
+      "path_years": 10,
+      "usd_real": 123.39
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999513241495,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 1070883.19,
+    "heirs_owl_plan": 1070883.16,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 23,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 2504982.72,
+     "owl_survivor_balance_at_nd": 2504982.67,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.05,
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 290662.4,
+     "death_transfer_events": 1,
+     "death_transfer_year": 22,
+     "owl_deceased_start_of_nd_minus_1": 268625.33
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 164.07,
+     "ss": 68187.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 161.36,
+     "ss": 70096.97,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 46.16,
+     "ss": 72059.69,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 103.6,
+     "ss": 74077.36,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 103.46,
+     "ss": 76151.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 103.33,
+     "ss": 78283.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": -1097.81,
+     "ss": 80475.72,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 6,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "couple50 optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999547108044,
+    "conv_total_rule": 501843.18,
+    "conv_total_owl": 501843.2,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.008,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 498.99,
+     "pretax": 396.85,
+     "roth": 0.01,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 415.67,
+    "heirs_rule": 969217.9,
+    "heirs_owl_plan": 969073.87,
+    "heirs_err_pct": 0.0149,
+    "first_divergence_year": 38,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.008,
+      0.0007
+     ],
+     "conv_total_rule": [
+      426713.97,
+      75129.21
+     ],
+     "conv_total_owl": [
+      426713.99,
+      75129.21
+     ],
+     "balance_max_err_pct_of_household": [
+      0.01629,
+      0.00462
+     ]
+    },
+    "survivor": {
+     "n_d": 38,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 3066579.3,
+     "owl_survivor_balance_at_nd": 3066268.13,
+     "balance_err_pct": 0.01015,
+     "by_account_err": [
+      311.24,
+      -0.01,
+      -0.06,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 155.06,
+     "death_transfer_events": 1,
+     "death_transfer_year": 37,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": false
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 3,
+      "usd_real": 235.13
+     },
+     "income_cap_w1_cut": {
+      "path_years": 3,
+      "usd_real": 235.13
+     },
+     "rmd_over_cap": {
+      "path_years": 1,
+      "usd_real": 0.94
+     },
+     "plan_edge_taxable": {
+      "path_years": 25,
+      "usd_real": 2166.32
+     },
+     "topup_any": {
+      "path_years": 3,
+      "usd_real": 219.21
+     },
+     "topup_taxable": {
+      "path_years": 3,
+      "usd_real": 142.86
+     },
+     "topup_pretax": {
+      "path_years": 1,
+      "usd_real": 76.35
+     },
+     "cap_cut_then_topup_pretax": {
+      "path_years": 1,
+      "usd_real": 76.35
+     },
+     "deposit": {
+      "path_years": 21,
+      "usd_real": 209.6
+     },
+     "topup_pretax_over_cap": {
+      "path_years": 1,
+      "usd_real": 76.35
+     },
+     "topup_raised_income_over_cap": {
+      "path_years": 1,
+      "usd_real": 136.46
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 1,
+      "usd_real": 45.1
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 54.3
+     },
+     "rmd_over_cap_p1": {
+      "path_years": 1,
+      "usd_real": 0.94
+     },
+     "income_cap_cut_p1": {
+      "path_years": 3,
+      "usd_real": 235.13
+     },
+     "topup_pretax_p1": {
+      "path_years": 1,
+      "usd_real": 76.35
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999378162936,
+    "conv_total_rule": 501843.2,
+    "conv_total_owl": 501843.2,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0025,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.01,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 969073.96,
+    "heirs_owl_plan": 969073.87,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0018,
+      0.0007
+     ],
+     "conv_total_rule": [
+      426713.99,
+      75129.21
+     ],
+     "conv_total_owl": [
+      426713.99,
+      75129.21
+     ],
+     "balance_max_err_pct_of_household": [
+      1e-05,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 38,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 3066268.32,
+     "owl_survivor_balance_at_nd": 3066268.13,
+     "balance_err_pct": 1e-05,
+     "by_account_err": [
+      0.18,
+      -0.01,
+      0.01,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 0.1,
+     "death_transfer_events": 0,
+     "death_transfer_year": null,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 149.31,
+     "ss": 109040.82,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 80.83,
+     "ss": 112093.96,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 61.23,
+     "ss": 115232.59,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 56.47,
+     "ss": 118459.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 55.34,
+     "ss": 121775.96,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 55.85,
+     "ss": 125185.69,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 56.72,
+     "ss": 128690.89,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 57.94,
+     "ss": 132294.23,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": 56.64,
+     "ss": 135998.47,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": 64.1,
+     "ss": 139806.43,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": 69.26,
+     "ss": 143721.01,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": 80.18,
+     "ss": 147745.2,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 35,
+     "kind": "psi",
+     "owl_minus_exact": 90.03,
+     "ss": 151882.06,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 36,
+     "kind": "psi",
+     "owl_minus_exact": 85.45,
+     "ss": 156134.76,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 37,
+     "kind": "psi",
+     "owl_minus_exact": 87.27,
+     "ss": 160506.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 38,
+     "kind": "psi",
+     "owl_minus_exact": 12.15,
+     "ss": 89103.13,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 39,
+     "kind": "psi",
+     "owl_minus_exact": 16.64,
+     "ss": 91598.02,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 40,
+     "kind": "psi",
+     "owl_minus_exact": 44.8,
+     "ss": 94162.76,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 41,
+     "kind": "psi",
+     "owl_minus_exact": 31.13,
+     "ss": 96799.32,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 42,
+     "kind": "psi",
+     "owl_minus_exact": 64.21,
+     "ss": 99509.7,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 43,
+     "kind": "psi",
+     "owl_minus_exact": 49.38,
+     "ss": 102295.97,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 44,
+     "kind": "psi",
+     "owl_minus_exact": 25.96,
+     "ss": 105160.26,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 45,
+     "kind": "psi",
+     "owl_minus_exact": 52.05,
+     "ss": 108104.74,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 47,
+     "kind": "psi",
+     "owl_minus_exact": -1226.51,
+     "ss": 114243.36,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 48,
+     "kind": "psi",
+     "owl_minus_exact": 1449.98,
+     "ss": 117442.18,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 49,
+     "kind": "psi",
+     "owl_minus_exact": 1.54,
+     "ss": 120730.56,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 23,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "couple50 base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999212265941,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 125.46,
+     "pretax": 125.57,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 195.57,
+    "heirs_rule": 787950.22,
+    "heirs_owl_plan": 787737.75,
+    "heirs_err_pct": 0.027,
+    "first_divergence_year": 19,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.02848,
+      0.00442
+     ]
+    },
+    "survivor": {
+     "n_d": 38,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 2821649.37,
+     "owl_survivor_balance_at_nd": 2821074.11,
+     "balance_err_pct": 0.02039,
+     "by_account_err": [
+      575.28,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 499250.29,
+     "death_transfer_events": 1,
+     "death_transfer_year": 37,
+     "owl_deceased_start_of_nd_minus_1": 463400.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": true
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 2,
+      "usd_real": 72.19
+     },
+     "income_cap_w1_cut": {
+      "path_years": 2,
+      "usd_real": 72.19
+     },
+     "rmd_over_cap": {
+      "path_years": 10,
+      "usd_real": 92.8
+     },
+     "plan_edge_taxable": {
+      "path_years": 1,
+      "usd_real": 143.77
+     },
+     "topup_any": {
+      "path_years": 2,
+      "usd_real": 19.91
+     },
+     "topup_taxable": {
+      "path_years": 2,
+      "usd_real": 19.91
+     },
+     "deposit": {
+      "path_years": 35,
+      "usd_real": 417573.33
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 2,
+      "usd_real": 72.19
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 174815.51
+     },
+     "rmd_over_cap_p1": {
+      "path_years": 10,
+      "usd_real": 92.8
+     },
+     "income_cap_cut_p1": {
+      "path_years": 2,
+      "usd_real": 72.19
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999982699590036,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.73,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.59,
+    "heirs_rule": 787736.55,
+    "heirs_owl_plan": 787737.75,
+    "heirs_err_pct": -0.0002,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00018,
+      1e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 38,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 2821071.93,
+     "owl_survivor_balance_at_nd": 2821074.11,
+     "balance_err_pct": -8e-05,
+     "by_account_err": [
+      -2.16,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 499273.44,
+     "death_transfer_events": 1,
+     "death_transfer_year": 37,
+     "owl_deceased_start_of_nd_minus_1": 463400.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 2.19,
+     "ss": 78283.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 968.72,
+     "ss": 80475.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "ltcg",
+     "owl_minus_exact": -1.24
+    },
+    {
+     "n": 29,
+     "kind": "niit",
+     "owl_minus_exact": -1.07
+    },
+    {
+     "n": 32,
+     "kind": "ltcg",
+     "owl_minus_exact": -1.38
+    },
+    {
+     "n": 33,
+     "kind": "ltcg",
+     "owl_minus_exact": -1.48
+    },
+    {
+     "n": 42,
+     "kind": "ltcg",
+     "owl_minus_exact": -1.97
+    },
+    {
+     "n": 45,
+     "kind": "psi",
+     "owl_minus_exact": -4.87,
+     "ss": 108104.74,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 46,
+     "kind": "psi",
+     "owl_minus_exact": -75.57,
+     "ss": 111131.68,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 47,
+     "kind": "psi",
+     "owl_minus_exact": -47.21,
+     "ss": 114243.36,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 48,
+     "kind": "psi",
+     "owl_minus_exact": -193.61,
+     "ss": 117442.18,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 11,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "big_ira_couple optimized": {
+   "convergence": "monotonic",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999853706666,
+    "conv_total_rule": 1709273.26,
+    "conv_total_owl": 1709273.36,
+    "conv_total_err_pct": -1e-05,
+    "conv_max_abs_year_err": 0.0193,
+    "conv_max_err_year": 5,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.03,
+    "heirs_rule": 3632400.33,
+    "heirs_owl_plan": 3632400.38,
+    "heirs_err_pct": -0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0001,
+      0.0193
+     ],
+     "conv_total_rule": [
+      214043.42,
+      1495229.84
+     ],
+     "conv_total_owl": [
+      214043.42,
+      1495229.94
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 18,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 6942837.45,
+     "owl_survivor_balance_at_nd": 6942837.43,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.11,
+      0.07,
+      -0.16,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 3222094.37,
+     "death_transfer_events": 1,
+     "death_transfer_year": 17,
+     "owl_deceased_start_of_nd_minus_1": 3273915.83
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "deposit": {
+      "path_years": 7,
+      "usd_real": 169876.02
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 1960027.62
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.999999980105111,
+    "conv_total_rule": 1709273.32,
+    "conv_total_owl": 1709273.36,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0073,
+    "conv_max_err_year": 12,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.03,
+    "heirs_rule": 3632400.36,
+    "heirs_owl_plan": 3632400.38,
+    "heirs_err_pct": -0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0002,
+      0.0073
+     ],
+     "conv_total_rule": [
+      214043.42,
+      1495229.9
+     ],
+     "conv_total_owl": [
+      214043.42,
+      1495229.94
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 18,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 6942837.48,
+     "owl_survivor_balance_at_nd": 6942837.43,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.09,
+      0.01,
+      -0.05,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 3222094.36,
+     "death_transfer_events": 1,
+     "death_transfer_year": 17,
+     "owl_deceased_start_of_nd_minus_1": 3273915.83
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [],
+   "first_loop_residual_year": null,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "big_ira_couple base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 55.93,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 106.32,
+    "heirs_rule": 3374074.37,
+    "heirs_owl_plan": 3373944.2,
+    "heirs_err_pct": 0.0039,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00098,
+      0.00327
+     ]
+    },
+    "survivor": {
+     "n_d": 18,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 7242441.14,
+     "owl_survivor_balance_at_nd": 7242232.87,
+     "balance_err_pct": 0.00288,
+     "by_account_err": [
+      208.29,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 3438058.0,
+     "death_transfer_events": 1,
+     "death_transfer_year": 17,
+     "owl_deceased_start_of_nd_minus_1": 3468796.04
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "deposit": {
+      "path_years": 23,
+      "usd_real": 1584111.96
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 2091400.15
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.36,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.7,
+    "heirs_rule": 3373938.19,
+    "heirs_owl_plan": 3373944.2,
+    "heirs_err_pct": -0.0002,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      3e-05,
+      0.00015
+     ]
+    },
+    "survivor": {
+     "n_d": 18,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 7242224.91,
+     "owl_survivor_balance_at_nd": 7242232.87,
+     "balance_err_pct": -0.00011,
+     "by_account_err": [
+      -7.94,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 3438071.47,
+     "death_transfer_events": 1,
+     "death_transfer_year": 17,
+     "owl_deceased_start_of_nd_minus_1": 3468796.04
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 0,
+     "kind": "psi",
+     "owl_minus_exact": 529.66,
+     "ss": 94592.0,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 0,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "modest_couple optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 282924.36,
+    "conv_total_owl": 282924.36,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0011,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 10.16,
+     "pretax": 0.01,
+     "roth": 0.02,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 19.32,
+    "heirs_rule": 400143.71,
+    "heirs_owl_plan": 400071.69,
+    "heirs_err_pct": 0.018,
+    "first_divergence_year": 14,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0011,
+      0.0
+     ],
+     "conv_total_rule": [
+      263033.13,
+      19891.23
+     ],
+     "conv_total_owl": [
+      263033.13,
+      19891.23
+     ],
+     "balance_max_err_pct_of_household": [
+      0.018,
+      0.00837
+     ]
+    },
+    "survivor": {
+     "n_d": 19,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 730282.21,
+     "owl_survivor_balance_at_nd": 730173.97,
+     "balance_err_pct": 0.01482,
+     "by_account_err": [
+      108.25,
+      -0.03,
+      0.02,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 65.64,
+     "death_transfer_events": 1,
+     "death_transfer_year": 18,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": false
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "plan_edge_taxable": {
+      "path_years": 21,
+      "usd_real": 993.69
+     },
+     "deposit": {
+      "path_years": 22,
+      "usd_real": 59.61
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 38.84
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998900582285,
+    "conv_total_rule": 282924.34,
+    "conv_total_owl": 282924.36,
+    "conv_total_err_pct": -1e-05,
+    "conv_max_abs_year_err": 0.0067,
+    "conv_max_err_year": 5,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.01,
+     "roth": 0.02,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 400071.72,
+    "heirs_owl_plan": 400071.69,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0067,
+      0.0001
+     ],
+     "conv_total_rule": [
+      263033.11,
+      19891.23
+     ],
+     "conv_total_owl": [
+      263033.13,
+      19891.23
+     ],
+     "balance_max_err_pct_of_household": [
+      1e-05,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 19,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 730174.0,
+     "owl_survivor_balance_at_nd": 730173.97,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.05,
+      -0.01,
+      -0.01,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 0.03,
+     "death_transfer_events": 0,
+     "death_transfer_year": null,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 1,
+     "kind": "psi",
+     "owl_minus_exact": 112.17,
+     "ss": 45355.36,
+     "conversion_owl": 49320.71
+    },
+    {
+     "n": 2,
+     "kind": "psi",
+     "owl_minus_exact": 47.23,
+     "ss": 46625.31,
+     "conversion_owl": 50000.0
+    },
+    {
+     "n": 3,
+     "kind": "psi",
+     "owl_minus_exact": 15.86,
+     "ss": 47930.82,
+     "conversion_owl": 33153.91
+    },
+    {
+     "n": 4,
+     "kind": "psi",
+     "owl_minus_exact": 8.67,
+     "ss": 49272.88,
+     "conversion_owl": 19887.74
+    },
+    {
+     "n": 5,
+     "kind": "psi",
+     "owl_minus_exact": 8.3,
+     "ss": 50652.52,
+     "conversion_owl": 36607.5
+    },
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 14.91,
+     "ss": 52070.79,
+     "conversion_owl": 12233.94
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 14.91,
+     "ss": 53528.78,
+     "conversion_owl": 2976.21
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 14.88,
+     "ss": 55027.58,
+     "conversion_owl": 2584.54
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 14.85,
+     "ss": 56568.35,
+     "conversion_owl": 2181.9
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 14.86,
+     "ss": 58152.27,
+     "conversion_owl": 1767.98
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 14.85,
+     "ss": 59780.53,
+     "conversion_owl": 1342.47
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 14.84,
+     "ss": 61454.39,
+     "conversion_owl": 905.05
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 14.83,
+     "ss": 63175.11,
+     "conversion_owl": 455.38
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 14.84,
+     "ss": 64944.01,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 15.0,
+     "ss": 66762.44,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 15.16,
+     "ss": 68631.79,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 15.33,
+     "ss": 70553.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 15.47,
+     "ss": 72528.98,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 13.62,
+     "ss": 42721.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 13.54,
+     "ss": 43917.68,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 13.57,
+     "ss": 45147.37,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 13.61,
+     "ss": 46411.5,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 1,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "modest_couple base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 140.7,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 245.78,
+    "heirs_rule": 351869.01,
+    "heirs_owl_plan": 351663.33,
+    "heirs_err_pct": 0.0585,
+    "first_divergence_year": 15,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.05849,
+      0.01832
+     ]
+    },
+    "survivor": {
+     "n_d": 19,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 710616.29,
+     "owl_survivor_balance_at_nd": 710283.27,
+     "balance_err_pct": 0.04689,
+     "by_account_err": [
+      333.01,
+      0.01,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 70875.37,
+     "death_transfer_events": 1,
+     "death_transfer_year": 18,
+     "owl_deceased_start_of_nd_minus_1": 58758.88
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": true
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "plan_edge_taxable": {
+      "path_years": 4,
+      "usd_real": 98.62
+     },
+     "deposit": {
+      "path_years": 23,
+      "usd_real": 253382.59
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 41939.78
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999164890621,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 351663.34,
+    "heirs_owl_plan": 351663.33,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      1e-05,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 19,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 710283.3,
+     "owl_survivor_balance_at_nd": 710283.27,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.01,
+      0.02,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 70799.0,
+     "death_transfer_events": 1,
+     "death_transfer_year": 18,
+     "owl_deceased_start_of_nd_minus_1": 58758.88
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 0,
+     "kind": "psi",
+     "owl_minus_exact": -2.18,
+     "ss": 44120.0,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 1,
+     "kind": "psi",
+     "owl_minus_exact": 4.83,
+     "ss": 45355.36,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 2,
+     "kind": "psi",
+     "owl_minus_exact": 2.65,
+     "ss": 46625.31,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 3,
+     "kind": "psi",
+     "owl_minus_exact": 10.1,
+     "ss": 47930.82,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 4,
+     "kind": "psi",
+     "owl_minus_exact": 23.48,
+     "ss": 49272.88,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 5,
+     "kind": "psi",
+     "owl_minus_exact": 1.64,
+     "ss": 50652.52,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 8.55,
+     "ss": 52070.79,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 8.47,
+     "ss": 53528.78,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 8.71,
+     "ss": 55027.58,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 9.34,
+     "ss": 56568.35,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 10.0,
+     "ss": 58152.27,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 10.67,
+     "ss": 59780.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 11.21,
+     "ss": 61454.39,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 27.14,
+     "ss": 63175.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 1221.07,
+     "ss": 64944.01,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 1.41,
+     "ss": 70553.48,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 0,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "age_gap_couple optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999742911536,
+    "conv_total_rule": 321374.24,
+    "conv_total_owl": 321374.23,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0065,
+    "conv_max_err_year": 3,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.01,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 16.1,
+    "heirs_rule": 522089.17,
+    "heirs_owl_plan": 522031.43,
+    "heirs_err_pct": 0.0111,
+    "first_divergence_year": 37,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0065
+     ],
+     "conv_total_rule": [
+      78179.79,
+      243194.45
+     ],
+     "conv_total_owl": [
+      78179.79,
+      243194.44
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00199,
+      0.01106
+     ]
+    },
+    "survivor": {
+     "n_d": 13,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 773934.08,
+     "owl_survivor_balance_at_nd": 773900.2,
+     "balance_err_pct": 0.00438,
+     "by_account_err": [
+      33.88,
+      -0.0,
+      0.01,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 244758.67,
+     "death_transfer_events": 1,
+     "death_transfer_year": 12,
+     "owl_deceased_start_of_nd_minus_1": 271634.97
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "plan_edge_taxable": {
+      "path_years": 36,
+      "usd_real": 1208.04
+     },
+     "deposit": {
+      "path_years": 15,
+      "usd_real": 25.06
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 170933.66
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998767254542,
+    "conv_total_rule": 321374.22,
+    "conv_total_owl": 321374.23,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0025,
+    "conv_max_err_year": 17,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.01,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 522031.51,
+    "heirs_owl_plan": 522031.43,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0025
+     ],
+     "conv_total_rule": [
+      78179.79,
+      243194.43
+     ],
+     "conv_total_owl": [
+      78179.79,
+      243194.44
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      2e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 13,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 773900.23,
+     "owl_survivor_balance_at_nd": 773900.2,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.03,
+      0.01,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 244741.86,
+     "death_transfer_events": 1,
+     "death_transfer_year": 12,
+     "owl_deceased_start_of_nd_minus_1": 271634.97
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 3,
+     "kind": "psi",
+     "owl_minus_exact": 93.43,
+     "ss": 44741.22,
+     "conversion_owl": 38092.38
+    },
+    {
+     "n": 4,
+     "kind": "psi",
+     "owl_minus_exact": 13.67,
+     "ss": 45993.98,
+     "conversion_owl": 9491.72
+    },
+    {
+     "n": 5,
+     "kind": "psi",
+     "owl_minus_exact": 9.27,
+     "ss": 47281.81,
+     "conversion_owl": 423.72
+    },
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 2.83,
+     "ss": 48605.7,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 2.83,
+     "ss": 49966.66,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 2.83,
+     "ss": 51365.73,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 2.88,
+     "ss": 52803.97,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 2.81,
+     "ss": 54282.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 2.63,
+     "ss": 55802.39,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 2.62,
+     "ss": 57364.86,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 5.37,
+     "ss": 57170.35,
+     "conversion_owl": 1433.08
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 5.39,
+     "ss": 58771.12,
+     "conversion_owl": 1103.97
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 5.43,
+     "ss": 60416.71,
+     "conversion_owl": 765.64
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 5.48,
+     "ss": 62108.38,
+     "conversion_owl": 417.84
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 5.53,
+     "ss": 63847.41,
+     "conversion_owl": 60.3
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 5.56,
+     "ss": 65635.14,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 5.64,
+     "ss": 67472.92,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 5.74,
+     "ss": 69362.16,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 8.2,
+     "ss": 71304.3,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 8.43,
+     "ss": 73300.82,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 8.7,
+     "ss": 75353.25,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 8.98,
+     "ss": 77463.14,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 9.25,
+     "ss": 79632.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 10.69,
+     "ss": 81861.81,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 11.14,
+     "ss": 84153.94,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 11.48,
+     "ss": 86510.25,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 11.94,
+     "ss": 88932.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 12.39,
+     "ss": 91422.64,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": 10.62,
+     "ss": 93982.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": 13.28,
+     "ss": 96613.99,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": 16.8,
+     "ss": 99319.18,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": 13.77,
+     "ss": 102100.12,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 35,
+     "kind": "psi",
+     "owl_minus_exact": 14.26,
+     "ss": 104958.92,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 36,
+     "kind": "psi",
+     "owl_minus_exact": 22.48,
+     "ss": 107897.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 37,
+     "kind": "psi",
+     "owl_minus_exact": 23.2,
+     "ss": 110918.91,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 38,
+     "kind": "psi",
+     "owl_minus_exact": 21.33,
+     "ss": 114024.64,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 39,
+     "kind": "psi",
+     "owl_minus_exact": 13.96,
+     "ss": 117217.33,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 3,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "age_gap_couple base": {
+   "convergence": "oscillatory (cycle length 2)",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 12.4,
+     "pretax": 4964.47,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 5362.72,
+    "heirs_rule": 420645.72,
+    "heirs_owl_plan": 422140.77,
+    "heirs_err_pct": -0.3542,
+    "first_divergence_year": 26,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00258,
+      0.2606
+     ]
+    },
+    "survivor": {
+     "n_d": 13,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 873255.61,
+     "owl_survivor_balance_at_nd": 873219.51,
+     "balance_err_pct": 0.00413,
+     "by_account_err": [
+      28.64,
+      7.45,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 316857.42,
+     "death_transfer_events": 1,
+     "death_transfer_year": 12,
+     "owl_deceased_start_of_nd_minus_1": 340126.49
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 4,
+      "usd_real": 2492.26
+     },
+     "income_cap_w1_cut": {
+      "path_years": 4,
+      "usd_real": 2492.26
+     },
+     "plan_edge_taxable": {
+      "path_years": 8,
+      "usd_real": 60.69
+     },
+     "deposit": {
+      "path_years": 38,
+      "usd_real": 237219.62
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 221285.72
+     },
+     "income_cap_cut_p1": {
+      "path_years": 3,
+      "usd_real": 2.68
+     },
+     "income_cap_cut_p2": {
+      "path_years": 1,
+      "usd_real": 2489.58
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999651072613,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 422140.78,
+    "heirs_owl_plan": 422140.77,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 13,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 873219.52,
+     "owl_survivor_balance_at_nd": 873219.51,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.01,
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 316826.99,
+     "death_transfer_events": 1,
+     "death_transfer_year": 12,
+     "owl_deceased_start_of_nd_minus_1": 340126.49
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 0,
+     "kind": "psi",
+     "owl_minus_exact": 127.9,
+     "ss": 41184.0,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": -9.46,
+     "ss": 71304.3,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "ltcg",
+     "owl_minus_exact": -106.78
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": -10377.35,
+     "ss": 79632.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": -84.5,
+     "ss": 81861.81,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": -85.88,
+     "ss": 84153.94,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": -87.21,
+     "ss": 86510.25,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": -88.51,
+     "ss": 88932.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": -89.84,
+     "ss": 91422.64,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": -91.16,
+     "ss": 93982.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": -92.44,
+     "ss": 96613.99,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": -93.7,
+     "ss": 99319.18,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": -94.94,
+     "ss": 102100.12,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 35,
+     "kind": "psi",
+     "owl_minus_exact": -96.15,
+     "ss": 104958.92,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 36,
+     "kind": "psi",
+     "owl_minus_exact": -97.33,
+     "ss": 107897.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 37,
+     "kind": "psi",
+     "owl_minus_exact": -98.5,
+     "ss": 110918.91,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 38,
+     "kind": "psi",
+     "owl_minus_exact": -99.63,
+     "ss": 114024.64,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 39,
+     "kind": "psi",
+     "owl_minus_exact": -100.74,
+     "ss": 117217.33,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 0,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "couple_doc@rev optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999419949034,
+    "conv_total_rule": 467861.31,
+    "conv_total_owl": 467861.33,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0099,
+    "conv_max_err_year": 4,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 7.62,
+     "pretax": 7.53,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 165.94,
+    "heirs_rule": 731169.17,
+    "heirs_owl_plan": 731006.68,
+    "heirs_err_pct": 0.0222,
+    "first_divergence_year": 15,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0004,
+      0.0099
+     ],
+     "conv_total_rule": [
+      67523.45,
+      400337.86
+     ],
+     "conv_total_owl": [
+      67523.45,
+      400337.88
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00657,
+      0.02543
+     ]
+    },
+    "survivor": {
+     "n_d": 29,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 1855864.74,
+     "owl_survivor_balance_at_nd": 1855496.26,
+     "balance_err_pct": 0.01986,
+     "by_account_err": [
+      251.67,
+      116.89,
+      -0.08,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 125.37,
+     "death_transfer_events": 1,
+     "death_transfer_year": 28,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": false
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 21,
+      "usd_real": 277.19
+     },
+     "income_cap_w1_cut": {
+      "path_years": 21,
+      "usd_real": 277.19
+     },
+     "plan_edge_taxable": {
+      "path_years": 22,
+      "usd_real": 2446.76
+     },
+     "topup_any": {
+      "path_years": 21,
+      "usd_real": 63.08
+     },
+     "topup_taxable": {
+      "path_years": 21,
+      "usd_real": 63.08
+     },
+     "deposit": {
+      "path_years": 2,
+      "usd_real": 119.11
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 21,
+      "usd_real": 277.19
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 56.29
+     },
+     "income_cap_cut_p2": {
+      "path_years": 21,
+      "usd_real": 277.19
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999079683383,
+    "conv_total_rule": 467861.31,
+    "conv_total_owl": 467861.33,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0099,
+    "conv_max_err_year": 4,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 731006.73,
+    "heirs_owl_plan": 731006.68,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0004,
+      0.0099
+     ],
+     "conv_total_rule": [
+      67523.45,
+      400337.86
+     ],
+     "conv_total_owl": [
+      67523.45,
+      400337.88
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      1e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 29,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 1855496.36,
+     "owl_survivor_balance_at_nd": 1855496.26,
+     "balance_err_pct": 1e-05,
+     "by_account_err": [
+      0.09,
+      0.08,
+      -0.08,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 0.05,
+     "death_transfer_events": 0,
+     "death_transfer_year": null,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 1.96,
+     "ss": 78283.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 29.44,
+     "ss": 80475.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 823.33,
+     "ss": 82729.04,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 11,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "couple_doc@rev base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999966627640497,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 86.72,
+     "pretax": 133.75,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 47.82,
+    "heirs_rule": 625231.45,
+    "heirs_owl_plan": 625234.59,
+    "heirs_err_pct": -0.0005,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00536,
+      0.0065
+     ]
+    },
+    "survivor": {
+     "n_d": 29,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 1766018.8,
+     "owl_survivor_balance_at_nd": 1766028.44,
+     "balance_err_pct": -0.00055,
+     "by_account_err": [
+      -5.87,
+      -3.77,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 396524.78,
+     "death_transfer_events": 1,
+     "death_transfer_year": 28,
+     "owl_deceased_start_of_nd_minus_1": 363478.55
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 3,
+      "usd_real": 285.82
+     },
+     "income_cap_w1_cut": {
+      "path_years": 3,
+      "usd_real": 285.82
+     },
+     "plan_edge_taxable": {
+      "path_years": 8,
+      "usd_real": 392.27
+     },
+     "topup_any": {
+      "path_years": 3,
+      "usd_real": 387.15
+     },
+     "topup_taxable": {
+      "path_years": 2,
+      "usd_real": 100.66
+     },
+     "topup_pretax": {
+      "path_years": 2,
+      "usd_real": 286.5
+     },
+     "cap_cut_then_topup_pretax": {
+      "path_years": 2,
+      "usd_real": 207.24
+     },
+     "deposit": {
+      "path_years": 16,
+      "usd_real": 144412.19
+     },
+     "topup_pretax_over_cap": {
+      "path_years": 2,
+      "usd_real": 286.5
+     },
+     "topup_raised_income_over_cap": {
+      "path_years": 2,
+      "usd_real": 497.78
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 3,
+      "usd_real": 285.82
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 178020.49
+     },
+     "income_cap_cut_p2": {
+      "path_years": 3,
+      "usd_real": 285.82
+     },
+     "topup_pretax_p2": {
+      "path_years": 2,
+      "usd_real": 286.5
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998869383936,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 625234.63,
+    "heirs_owl_plan": 625234.59,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      1e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 29,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 1766028.53,
+     "owl_survivor_balance_at_nd": 1766028.44,
+     "balance_err_pct": 1e-05,
+     "by_account_err": [
+      0.06,
+      0.03,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 396527.78,
+     "death_transfer_events": 1,
+     "death_transfer_year": 28,
+     "owl_deceased_start_of_nd_minus_1": 363478.55
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 85.9,
+     "ss": 33146.26,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 63.95,
+     "ss": 64076.61,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 103.46,
+     "ss": 76151.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 103.33,
+     "ss": 78283.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 103.17,
+     "ss": 80475.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 160.44,
+     "ss": 82729.04,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 22.41,
+     "ss": 85045.45,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": -119.47,
+     "ss": 87426.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": -265.31,
+     "ss": 89874.67,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": -415.23,
+     "ss": 92391.16,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 8,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "tests_couple@rev optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999995386517081,
+    "conv_total_rule": 741979.23,
+    "conv_total_owl": 741979.27,
+    "conv_total_err_pct": -1e-05,
+    "conv_max_abs_year_err": 0.011,
+    "conv_max_err_year": 6,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 7.18,
+     "pretax": 7.07,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 128.86,
+    "heirs_rule": 1185390.01,
+    "heirs_owl_plan": 1185227.12,
+    "heirs_err_pct": 0.0137,
+    "first_divergence_year": 18,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0007,
+      0.011
+     ],
+     "conv_total_rule": [
+      75127.29,
+      666851.94
+     ],
+     "conv_total_owl": [
+      75127.29,
+      666851.98
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00531,
+      0.01485
+     ]
+    },
+    "survivor": {
+     "n_d": 23,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 2361266.77,
+     "owl_survivor_balance_at_nd": 2360982.57,
+     "balance_err_pct": 0.01204,
+     "by_account_err": [
+      256.27,
+      28.04,
+      -0.11,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 127.67,
+     "death_transfer_events": 1,
+     "death_transfer_year": 22,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": false
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 15,
+      "usd_real": 134.66
+     },
+     "income_cap_w1_cut": {
+      "path_years": 15,
+      "usd_real": 134.66
+     },
+     "plan_edge_taxable": {
+      "path_years": 17,
+      "usd_real": 2232.6
+     },
+     "topup_any": {
+      "path_years": 15,
+      "usd_real": 38.89
+     },
+     "topup_taxable": {
+      "path_years": 15,
+      "usd_real": 38.89
+     },
+     "deposit": {
+      "path_years": 2,
+      "usd_real": 123.67
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 15,
+      "usd_real": 134.66
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 67.64
+     },
+     "income_cap_cut_p2": {
+      "path_years": 15,
+      "usd_real": 134.66
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999372160298,
+    "conv_total_rule": 741979.26,
+    "conv_total_owl": 741979.27,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0025,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 1185227.18,
+    "heirs_owl_plan": 1185227.12,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0007,
+      0.0018
+     ],
+     "conv_total_rule": [
+      75127.29,
+      666851.97
+     ],
+     "conv_total_owl": [
+      75127.29,
+      666851.98
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      1e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 23,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 2360982.65,
+     "owl_survivor_balance_at_nd": 2360982.57,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.07,
+      0.05,
+      -0.04,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 0.04,
+     "death_transfer_events": 0,
+     "death_transfer_year": null,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 597.18,
+     "ss": 82729.04,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 236.22,
+     "ss": 85045.45,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 9.03,
+     "ss": 87426.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 7.51,
+     "ss": 89874.67,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 4.01,
+     "ss": 92391.16,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 4.01,
+     "ss": 94978.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 4.0,
+     "ss": 97637.5,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 4.0,
+     "ss": 100371.35,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 3.99,
+     "ss": 103181.75,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 3.98,
+     "ss": 106070.84,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 1.89,
+     "ss": 58883.85,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 1.86,
+     "ss": 60532.6,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 1.8,
+     "ss": 62227.52,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 1.77,
+     "ss": 63969.89,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 1.71,
+     "ss": 65761.04,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 1.68,
+     "ss": 67602.35,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 1.67,
+     "ss": 69495.22,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 4.09,
+     "ss": 71441.08,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 13,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "tests_couple@rev base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998761457852,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 1097.06,
+     "pretax": 1100.6,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 65.21,
+    "heirs_rule": 1070762.88,
+    "heirs_owl_plan": 1070883.16,
+    "heirs_err_pct": -0.0112,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.02973,
+      0.0269
+     ]
+    },
+    "survivor": {
+     "n_d": 23,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 2505035.38,
+     "owl_survivor_balance_at_nd": 2504982.67,
+     "balance_err_pct": 0.0021,
+     "by_account_err": [
+      -908.51,
+      961.22,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 291448.99,
+     "death_transfer_events": 1,
+     "death_transfer_year": 22,
+     "owl_deceased_start_of_nd_minus_1": 268625.33
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 2,
+      "usd_real": 813.87
+     },
+     "income_cap_w1_cut": {
+      "path_years": 2,
+      "usd_real": 813.87
+     },
+     "rmd_floor": {
+      "path_years": 10,
+      "usd_real": 123.39
+     },
+     "plan_edge_taxable": {
+      "path_years": 7,
+      "usd_real": 263.59
+     },
+     "plan_edge_pretax": {
+      "path_years": 10,
+      "usd_real": 2126.58
+     },
+     "topup_any": {
+      "path_years": 1,
+      "usd_real": 787.61
+     },
+     "topup_taxable": {
+      "path_years": 1,
+      "usd_real": 787.61
+     },
+     "deposit": {
+      "path_years": 26,
+      "usd_real": 171937.11
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 2,
+      "usd_real": 813.87
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 154426.18
+     },
+     "income_cap_cut_p1": {
+      "path_years": 1,
+      "usd_real": 241.96
+     },
+     "income_cap_cut_p2": {
+      "path_years": 2,
+      "usd_real": 571.91
+     },
+     "rmd_floor_p1": {
+      "path_years": 10,
+      "usd_real": 123.39
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999513241495,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 1070883.19,
+    "heirs_owl_plan": 1070883.16,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 23,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 2504982.72,
+     "owl_survivor_balance_at_nd": 2504982.67,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.05,
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 290662.4,
+     "death_transfer_events": 1,
+     "death_transfer_year": 22,
+     "owl_deceased_start_of_nd_minus_1": 268625.33
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 164.07,
+     "ss": 68187.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 161.36,
+     "ss": 70096.97,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 46.16,
+     "ss": 72059.69,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 103.6,
+     "ss": 74077.36,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 103.46,
+     "ss": 76151.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 103.33,
+     "ss": 78283.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": -1097.81,
+     "ss": 80475.72,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 6,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "couple50@rev optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.999999739574981,
+    "conv_total_rule": 501843.17,
+    "conv_total_owl": 501843.19,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.008,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 490.35,
+     "pretax": 16.83,
+     "roth": 0.01,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 426.22,
+    "heirs_rule": 969189.24,
+    "heirs_owl_plan": 969073.82,
+    "heirs_err_pct": 0.0119,
+    "first_divergence_year": 38,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0007,
+      0.008
+     ],
+     "conv_total_rule": [
+      75129.21,
+      426713.96
+     ],
+     "conv_total_owl": [
+      75129.21,
+      426713.98
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00462,
+      0.01377
+     ]
+    },
+    "survivor": {
+     "n_d": 38,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 3066579.53,
+     "owl_survivor_balance_at_nd": 3066268.14,
+     "balance_err_pct": 0.01016,
+     "by_account_err": [
+      311.5,
+      -0.02,
+      -0.09,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 155.2,
+     "death_transfer_events": 1,
+     "death_transfer_year": 37,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": false
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 2,
+      "usd_real": 376.82
+     },
+     "income_cap_w1_cut": {
+      "path_years": 2,
+      "usd_real": 376.82
+     },
+     "rmd_over_cap": {
+      "path_years": 1,
+      "usd_real": 0.94
+     },
+     "plan_edge_taxable": {
+      "path_years": 24,
+      "usd_real": 2029.49
+     },
+     "topup_any": {
+      "path_years": 3,
+      "usd_real": 523.18
+     },
+     "topup_taxable": {
+      "path_years": 2,
+      "usd_real": 140.63
+     },
+     "topup_pretax": {
+      "path_years": 2,
+      "usd_real": 382.55
+     },
+     "cap_cut_then_topup_pretax": {
+      "path_years": 1,
+      "usd_real": 375.74
+     },
+     "deposit": {
+      "path_years": 21,
+      "usd_real": 212.86
+     },
+     "topup_pretax_in_room": {
+      "path_years": 1,
+      "usd_real": 2.09
+     },
+     "topup_pretax_over_cap": {
+      "path_years": 1,
+      "usd_real": 380.46
+     },
+     "topup_raised_income_over_cap": {
+      "path_years": 1,
+      "usd_real": 699.07
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 1,
+      "usd_real": 1.09
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 54.34
+     },
+     "rmd_over_cap_p2": {
+      "path_years": 1,
+      "usd_real": 0.94
+     },
+     "income_cap_cut_p2": {
+      "path_years": 2,
+      "usd_real": 376.82
+     },
+     "topup_pretax_p2": {
+      "path_years": 2,
+      "usd_real": 382.55
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999238375691,
+    "conv_total_rule": 501843.19,
+    "conv_total_owl": 501843.19,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0025,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.01,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 969073.91,
+    "heirs_owl_plan": 969073.82,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0007,
+      0.0018
+     ],
+     "conv_total_rule": [
+      75129.21,
+      426713.98
+     ],
+     "conv_total_owl": [
+      75129.21,
+      426713.98
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      1e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 38,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 3066268.34,
+     "owl_survivor_balance_at_nd": 3066268.14,
+     "balance_err_pct": 1e-05,
+     "by_account_err": [
+      0.22,
+      0.0,
+      -0.03,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 0.12,
+     "death_transfer_events": 0,
+     "death_transfer_year": null,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 149.91,
+     "ss": 109040.82,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 76.88,
+     "ss": 112093.96,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 60.57,
+     "ss": 115232.59,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 56.67,
+     "ss": 118459.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 55.53,
+     "ss": 121775.96,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 56.07,
+     "ss": 125185.69,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 56.95,
+     "ss": 128690.89,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 58.16,
+     "ss": 132294.23,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": 59.89,
+     "ss": 135998.47,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": 58.25,
+     "ss": 139806.43,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": 59.92,
+     "ss": 143721.01,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": 77.68,
+     "ss": 147745.2,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 35,
+     "kind": "psi",
+     "owl_minus_exact": 90.55,
+     "ss": 151882.06,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 36,
+     "kind": "psi",
+     "owl_minus_exact": 106.02,
+     "ss": 156134.76,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 37,
+     "kind": "psi",
+     "owl_minus_exact": 88.02,
+     "ss": 160506.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 38,
+     "kind": "psi",
+     "owl_minus_exact": 12.16,
+     "ss": 89103.13,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 39,
+     "kind": "psi",
+     "owl_minus_exact": 18.61,
+     "ss": 91598.02,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 40,
+     "kind": "psi",
+     "owl_minus_exact": 36.13,
+     "ss": 94162.76,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 41,
+     "kind": "psi",
+     "owl_minus_exact": 49.28,
+     "ss": 96799.32,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 42,
+     "kind": "psi",
+     "owl_minus_exact": 67.97,
+     "ss": 99509.7,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 43,
+     "kind": "psi",
+     "owl_minus_exact": 47.56,
+     "ss": 102295.97,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 44,
+     "kind": "psi",
+     "owl_minus_exact": 22.39,
+     "ss": 105160.26,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 45,
+     "kind": "psi",
+     "owl_minus_exact": 43.91,
+     "ss": 108104.74,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 46,
+     "kind": "psi",
+     "owl_minus_exact": -2451.62,
+     "ss": 111131.68,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 48,
+     "kind": "psi",
+     "owl_minus_exact": 2853.6,
+     "ss": 117442.18,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 49,
+     "kind": "psi",
+     "owl_minus_exact": 1.45,
+     "ss": 120730.56,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 23,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "couple50@rev base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999212265941,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 125.46,
+     "pretax": 125.57,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 195.57,
+    "heirs_rule": 787950.22,
+    "heirs_owl_plan": 787737.75,
+    "heirs_err_pct": 0.027,
+    "first_divergence_year": 19,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00442,
+      0.02848
+     ]
+    },
+    "survivor": {
+     "n_d": 38,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 2821649.37,
+     "owl_survivor_balance_at_nd": 2821074.11,
+     "balance_err_pct": 0.02039,
+     "by_account_err": [
+      575.28,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 499250.29,
+     "death_transfer_events": 1,
+     "death_transfer_year": 37,
+     "owl_deceased_start_of_nd_minus_1": 463400.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": true
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 2,
+      "usd_real": 72.19
+     },
+     "income_cap_w1_cut": {
+      "path_years": 2,
+      "usd_real": 72.19
+     },
+     "rmd_over_cap": {
+      "path_years": 10,
+      "usd_real": 92.8
+     },
+     "plan_edge_taxable": {
+      "path_years": 1,
+      "usd_real": 143.77
+     },
+     "topup_any": {
+      "path_years": 2,
+      "usd_real": 19.91
+     },
+     "topup_taxable": {
+      "path_years": 2,
+      "usd_real": 19.91
+     },
+     "deposit": {
+      "path_years": 35,
+      "usd_real": 417573.33
+     },
+     "income_cap_cut_headroom": {
+      "path_years": 2,
+      "usd_real": 72.19
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 174815.51
+     },
+     "rmd_over_cap_p2": {
+      "path_years": 10,
+      "usd_real": 92.8
+     },
+     "income_cap_cut_p2": {
+      "path_years": 2,
+      "usd_real": 72.19
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999982699590036,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.73,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.59,
+    "heirs_rule": 787736.55,
+    "heirs_owl_plan": 787737.75,
+    "heirs_err_pct": -0.0002,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      1e-05,
+      0.00018
+     ]
+    },
+    "survivor": {
+     "n_d": 38,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 2821071.93,
+     "owl_survivor_balance_at_nd": 2821074.11,
+     "balance_err_pct": -8e-05,
+     "by_account_err": [
+      -2.16,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 499273.44,
+     "death_transfer_events": 1,
+     "death_transfer_year": 37,
+     "owl_deceased_start_of_nd_minus_1": 463400.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 2.19,
+     "ss": 78283.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 968.72,
+     "ss": 80475.72,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "ltcg",
+     "owl_minus_exact": -1.24
+    },
+    {
+     "n": 29,
+     "kind": "niit",
+     "owl_minus_exact": -1.07
+    },
+    {
+     "n": 32,
+     "kind": "ltcg",
+     "owl_minus_exact": -1.38
+    },
+    {
+     "n": 33,
+     "kind": "ltcg",
+     "owl_minus_exact": -1.48
+    },
+    {
+     "n": 42,
+     "kind": "ltcg",
+     "owl_minus_exact": -1.97
+    },
+    {
+     "n": 45,
+     "kind": "psi",
+     "owl_minus_exact": -4.87,
+     "ss": 108104.74,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 46,
+     "kind": "psi",
+     "owl_minus_exact": -75.57,
+     "ss": 111131.68,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 47,
+     "kind": "psi",
+     "owl_minus_exact": -47.21,
+     "ss": 114243.36,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 48,
+     "kind": "psi",
+     "owl_minus_exact": -193.61,
+     "ss": 117442.18,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 11,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "big_ira_couple@rev optimized": {
+   "convergence": "monotonic",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999853706666,
+    "conv_total_rule": 1709273.26,
+    "conv_total_owl": 1709273.36,
+    "conv_total_err_pct": -1e-05,
+    "conv_max_abs_year_err": 0.0193,
+    "conv_max_err_year": 5,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.03,
+    "heirs_rule": 3632400.33,
+    "heirs_owl_plan": 3632400.38,
+    "heirs_err_pct": -0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0193,
+      0.0001
+     ],
+     "conv_total_rule": [
+      1495229.84,
+      214043.42
+     ],
+     "conv_total_owl": [
+      1495229.94,
+      214043.42
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 18,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 6942837.45,
+     "owl_survivor_balance_at_nd": 6942837.43,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.11,
+      0.07,
+      -0.16,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 3222094.37,
+     "death_transfer_events": 1,
+     "death_transfer_year": 17,
+     "owl_deceased_start_of_nd_minus_1": 3273915.83
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "deposit": {
+      "path_years": 7,
+      "usd_real": 169876.02
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 1960027.62
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.999999980105111,
+    "conv_total_rule": 1709273.32,
+    "conv_total_owl": 1709273.36,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0073,
+    "conv_max_err_year": 12,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.03,
+    "heirs_rule": 3632400.36,
+    "heirs_owl_plan": 3632400.38,
+    "heirs_err_pct": -0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0073,
+      0.0002
+     ],
+     "conv_total_rule": [
+      1495229.9,
+      214043.42
+     ],
+     "conv_total_owl": [
+      1495229.94,
+      214043.42
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 18,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 6942837.48,
+     "owl_survivor_balance_at_nd": 6942837.43,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.09,
+      0.01,
+      -0.05,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 3222094.36,
+     "death_transfer_events": 1,
+     "death_transfer_year": 17,
+     "owl_deceased_start_of_nd_minus_1": 3273915.83
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [],
+   "first_loop_residual_year": null,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "big_ira_couple@rev base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 55.93,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 106.32,
+    "heirs_rule": 3374074.37,
+    "heirs_owl_plan": 3373944.2,
+    "heirs_err_pct": 0.0039,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00327,
+      0.00098
+     ]
+    },
+    "survivor": {
+     "n_d": 18,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 7242441.14,
+     "owl_survivor_balance_at_nd": 7242232.87,
+     "balance_err_pct": 0.00288,
+     "by_account_err": [
+      208.29,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 3438058.0,
+     "death_transfer_events": 1,
+     "death_transfer_year": 17,
+     "owl_deceased_start_of_nd_minus_1": 3468796.04
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "deposit": {
+      "path_years": 23,
+      "usd_real": 1584111.96
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 2091400.15
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.36,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.7,
+    "heirs_rule": 3373938.19,
+    "heirs_owl_plan": 3373944.2,
+    "heirs_err_pct": -0.0002,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00015,
+      3e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 18,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 7242224.91,
+     "owl_survivor_balance_at_nd": 7242232.87,
+     "balance_err_pct": -0.00011,
+     "by_account_err": [
+      -7.94,
+      -0.02,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 3438071.47,
+     "death_transfer_events": 1,
+     "death_transfer_year": 17,
+     "owl_deceased_start_of_nd_minus_1": 3468796.04
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 0,
+     "kind": "psi",
+     "owl_minus_exact": 529.66,
+     "ss": 94592.0,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 0,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "modest_couple@rev optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 282924.36,
+    "conv_total_owl": 282924.36,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0011,
+    "conv_max_err_year": 2,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 10.16,
+     "pretax": 0.01,
+     "roth": 0.02,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 19.32,
+    "heirs_rule": 400143.71,
+    "heirs_owl_plan": 400071.69,
+    "heirs_err_pct": 0.018,
+    "first_divergence_year": 14,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0011
+     ],
+     "conv_total_rule": [
+      19891.23,
+      263033.13
+     ],
+     "conv_total_owl": [
+      19891.23,
+      263033.13
+     ],
+     "balance_max_err_pct_of_household": [
+      0.00837,
+      0.018
+     ]
+    },
+    "survivor": {
+     "n_d": 19,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 730282.21,
+     "owl_survivor_balance_at_nd": 730173.97,
+     "balance_err_pct": 0.01482,
+     "by_account_err": [
+      108.25,
+      -0.03,
+      0.02,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 65.64,
+     "death_transfer_events": 1,
+     "death_transfer_year": 18,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": false
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "plan_edge_taxable": {
+      "path_years": 21,
+      "usd_real": 993.69
+     },
+     "deposit": {
+      "path_years": 22,
+      "usd_real": 59.61
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 38.84
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998900582285,
+    "conv_total_rule": 282924.34,
+    "conv_total_owl": 282924.36,
+    "conv_total_err_pct": -1e-05,
+    "conv_max_abs_year_err": 0.0067,
+    "conv_max_err_year": 5,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.0,
+     "pretax": 0.01,
+     "roth": 0.02,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 400071.72,
+    "heirs_owl_plan": 400071.69,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0001,
+      0.0067
+     ],
+     "conv_total_rule": [
+      19891.23,
+      263033.11
+     ],
+     "conv_total_owl": [
+      19891.23,
+      263033.13
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      1e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 19,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 730174.0,
+     "owl_survivor_balance_at_nd": 730173.97,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.05,
+      -0.01,
+      -0.01,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 0.03,
+     "death_transfer_events": 0,
+     "death_transfer_year": null,
+     "owl_deceased_start_of_nd_minus_1": 0.0
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 1,
+     "kind": "psi",
+     "owl_minus_exact": 112.17,
+     "ss": 45355.36,
+     "conversion_owl": 49320.71
+    },
+    {
+     "n": 2,
+     "kind": "psi",
+     "owl_minus_exact": 47.23,
+     "ss": 46625.31,
+     "conversion_owl": 50000.0
+    },
+    {
+     "n": 3,
+     "kind": "psi",
+     "owl_minus_exact": 15.86,
+     "ss": 47930.82,
+     "conversion_owl": 33153.91
+    },
+    {
+     "n": 4,
+     "kind": "psi",
+     "owl_minus_exact": 8.67,
+     "ss": 49272.88,
+     "conversion_owl": 19887.74
+    },
+    {
+     "n": 5,
+     "kind": "psi",
+     "owl_minus_exact": 8.3,
+     "ss": 50652.52,
+     "conversion_owl": 36607.5
+    },
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 14.91,
+     "ss": 52070.79,
+     "conversion_owl": 12233.94
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 14.91,
+     "ss": 53528.78,
+     "conversion_owl": 2976.21
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 14.88,
+     "ss": 55027.58,
+     "conversion_owl": 2584.54
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 14.85,
+     "ss": 56568.35,
+     "conversion_owl": 2181.9
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 14.86,
+     "ss": 58152.27,
+     "conversion_owl": 1767.98
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 14.85,
+     "ss": 59780.53,
+     "conversion_owl": 1342.47
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 14.84,
+     "ss": 61454.39,
+     "conversion_owl": 905.05
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 14.83,
+     "ss": 63175.11,
+     "conversion_owl": 455.38
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 14.84,
+     "ss": 64944.01,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 15.0,
+     "ss": 66762.44,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 15.16,
+     "ss": 68631.79,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 15.33,
+     "ss": 70553.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 15.47,
+     "ss": 72528.98,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 13.62,
+     "ss": 42721.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 13.54,
+     "ss": 43917.68,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 13.57,
+     "ss": 45147.37,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 13.61,
+     "ss": 46411.5,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 1,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "modest_couple@rev base": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 140.7,
+     "pretax": 0.01,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 245.78,
+    "heirs_rule": 351869.01,
+    "heirs_owl_plan": 351663.33,
+    "heirs_err_pct": 0.0585,
+    "first_divergence_year": 15,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.01832,
+      0.05849
+     ]
+    },
+    "survivor": {
+     "n_d": 19,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 710616.29,
+     "owl_survivor_balance_at_nd": 710283.27,
+     "balance_err_pct": 0.04689,
+     "by_account_err": [
+      333.01,
+      0.01,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 70875.37,
+     "death_transfer_events": 1,
+     "death_transfer_year": 18,
+     "owl_deceased_start_of_nd_minus_1": 58758.88
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": false,
+     "one_death_transfer": true
+    },
+    "pass": false,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "plan_edge_taxable": {
+      "path_years": 4,
+      "usd_real": 98.62
+     },
+     "deposit": {
+      "path_years": 23,
+      "usd_real": 253382.59
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 41939.78
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999164890621,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 351663.34,
+    "heirs_owl_plan": 351663.33,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      1e-05
+     ]
+    },
+    "survivor": {
+     "n_d": 19,
+     "i_s": 1,
+     "i_d": 0,
+     "household_balance_at_nd": 710283.3,
+     "owl_survivor_balance_at_nd": 710283.27,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.01,
+      0.02,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 70799.0,
+     "death_transfer_events": 1,
+     "death_transfer_year": 18,
+     "owl_deceased_start_of_nd_minus_1": 58758.88
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 0,
+     "kind": "psi",
+     "owl_minus_exact": -2.18,
+     "ss": 44120.0,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 1,
+     "kind": "psi",
+     "owl_minus_exact": 4.83,
+     "ss": 45355.36,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 2,
+     "kind": "psi",
+     "owl_minus_exact": 2.65,
+     "ss": 46625.31,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 3,
+     "kind": "psi",
+     "owl_minus_exact": 10.1,
+     "ss": 47930.82,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 4,
+     "kind": "psi",
+     "owl_minus_exact": 23.48,
+     "ss": 49272.88,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 5,
+     "kind": "psi",
+     "owl_minus_exact": 1.64,
+     "ss": 50652.52,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 8.55,
+     "ss": 52070.79,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 8.47,
+     "ss": 53528.78,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 8.71,
+     "ss": 55027.58,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 9.34,
+     "ss": 56568.35,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 10.0,
+     "ss": 58152.27,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 10.67,
+     "ss": 59780.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 11.21,
+     "ss": 61454.39,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 27.14,
+     "ss": 63175.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 1221.07,
+     "ss": 64944.01,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 1.41,
+     "ss": 70553.48,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 0,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "age_gap_couple@rev optimized": {
+   "convergence": "oscillatory",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999742911536,
+    "conv_total_rule": 321372.57,
+    "conv_total_owl": 321372.56,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0082,
+    "conv_max_err_year": 3,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.01,
+     "roth": 0.02,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 16.87,
+    "heirs_rule": 522089.97,
+    "heirs_owl_plan": 522028.96,
+    "heirs_err_pct": 0.0117,
+    "first_divergence_year": 36,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0082,
+      0.0
+     ],
+     "conv_total_rule": [
+      243192.78,
+      78179.79
+     ],
+     "conv_total_owl": [
+      243192.77,
+      78179.79
+     ],
+     "balance_max_err_pct_of_household": [
+      0.01169,
+      0.00218
+     ]
+    },
+    "survivor": {
+     "n_d": 13,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 773935.23,
+     "owl_survivor_balance_at_nd": 773898.17,
+     "balance_err_pct": 0.00479,
+     "by_account_err": [
+      37.06,
+      0.01,
+      -0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 244758.22,
+     "death_transfer_events": 1,
+     "death_transfer_year": 12,
+     "owl_deceased_start_of_nd_minus_1": 271633.03
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "plan_edge_taxable": {
+      "path_years": 36,
+      "usd_real": 1295.57
+     },
+     "deposit": {
+      "path_years": 13,
+      "usd_real": 25.87
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 170933.34
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999998506533913,
+    "conv_total_rule": 321372.55,
+    "conv_total_owl": 321372.56,
+    "conv_total_err_pct": -0.0,
+    "conv_max_abs_year_err": 0.0038,
+    "conv_max_err_year": 17,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.02,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 522029.06,
+    "heirs_owl_plan": 522028.96,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0038,
+      0.0
+     ],
+     "conv_total_rule": [
+      243192.76,
+      78179.79
+     ],
+     "conv_total_owl": [
+      243192.77,
+      78179.79
+     ],
+     "balance_max_err_pct_of_household": [
+      2e-05,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 13,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 773898.22,
+     "owl_survivor_balance_at_nd": 773898.17,
+     "balance_err_pct": 1e-05,
+     "by_account_err": [
+      0.04,
+      0.02,
+      -0.01,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 244739.84,
+     "death_transfer_events": 1,
+     "death_transfer_year": 12,
+     "owl_deceased_start_of_nd_minus_1": 271633.03
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 3,
+     "kind": "psi",
+     "owl_minus_exact": 97.92,
+     "ss": 44741.22,
+     "conversion_owl": 38089.98
+    },
+    {
+     "n": 4,
+     "kind": "psi",
+     "owl_minus_exact": 21.55,
+     "ss": 45993.98,
+     "conversion_owl": 9486.14
+    },
+    {
+     "n": 5,
+     "kind": "psi",
+     "owl_minus_exact": 9.27,
+     "ss": 47281.81,
+     "conversion_owl": 423.72
+    },
+    {
+     "n": 6,
+     "kind": "psi",
+     "owl_minus_exact": 2.83,
+     "ss": 48605.7,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 7,
+     "kind": "psi",
+     "owl_minus_exact": 2.89,
+     "ss": 49966.66,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 8,
+     "kind": "psi",
+     "owl_minus_exact": 2.83,
+     "ss": 51365.73,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 9,
+     "kind": "psi",
+     "owl_minus_exact": 2.82,
+     "ss": 52803.97,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 10,
+     "kind": "psi",
+     "owl_minus_exact": 2.81,
+     "ss": 54282.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 11,
+     "kind": "psi",
+     "owl_minus_exact": 2.63,
+     "ss": 55802.39,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 12,
+     "kind": "psi",
+     "owl_minus_exact": 2.62,
+     "ss": 57364.86,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 13,
+     "kind": "psi",
+     "owl_minus_exact": 5.37,
+     "ss": 57170.35,
+     "conversion_owl": 1433.08
+    },
+    {
+     "n": 14,
+     "kind": "psi",
+     "owl_minus_exact": 5.39,
+     "ss": 58771.12,
+     "conversion_owl": 1103.97
+    },
+    {
+     "n": 15,
+     "kind": "psi",
+     "owl_minus_exact": 5.43,
+     "ss": 60416.71,
+     "conversion_owl": 765.64
+    },
+    {
+     "n": 16,
+     "kind": "psi",
+     "owl_minus_exact": 5.48,
+     "ss": 62108.38,
+     "conversion_owl": 417.84
+    },
+    {
+     "n": 17,
+     "kind": "psi",
+     "owl_minus_exact": 5.53,
+     "ss": 63847.41,
+     "conversion_owl": 60.3
+    },
+    {
+     "n": 18,
+     "kind": "psi",
+     "owl_minus_exact": 5.56,
+     "ss": 65635.14,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 19,
+     "kind": "psi",
+     "owl_minus_exact": 5.64,
+     "ss": 67472.92,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 20,
+     "kind": "psi",
+     "owl_minus_exact": 5.74,
+     "ss": 69362.16,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": 8.2,
+     "ss": 71304.3,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 22,
+     "kind": "psi",
+     "owl_minus_exact": 8.43,
+     "ss": 73300.82,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 23,
+     "kind": "psi",
+     "owl_minus_exact": 8.7,
+     "ss": 75353.25,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 24,
+     "kind": "psi",
+     "owl_minus_exact": 8.98,
+     "ss": 77463.14,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": 9.25,
+     "ss": 79632.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": 10.34,
+     "ss": 81861.81,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": 9.79,
+     "ss": 84153.94,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": 11.48,
+     "ss": 86510.25,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": 10.34,
+     "ss": 88932.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": 12.34,
+     "ss": 91422.64,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": 12.8,
+     "ss": 93982.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": 13.28,
+     "ss": 96613.99,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": 13.77,
+     "ss": 99319.18,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": 14.25,
+     "ss": 102100.12,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 35,
+     "kind": "psi",
+     "owl_minus_exact": 21.73,
+     "ss": 104958.92,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 36,
+     "kind": "psi",
+     "owl_minus_exact": 18.17,
+     "ss": 107897.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 37,
+     "kind": "psi",
+     "owl_minus_exact": 23.2,
+     "ss": 110918.91,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 38,
+     "kind": "psi",
+     "owl_minus_exact": 14.52,
+     "ss": 114024.64,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 39,
+     "kind": "psi",
+     "owl_minus_exact": 24.75,
+     "ss": 117217.33,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 3,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  },
+  "age_gap_couple@rev base": {
+   "convergence": "oscillatory (cycle length 2)",
+   "plain": {
+    "success_at_need": true,
+    "min_spend_ratio": 1.0,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 12.4,
+     "pretax": 4964.47,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 5362.72,
+    "heirs_rule": 420645.72,
+    "heirs_owl_plan": 422140.77,
+    "heirs_err_pct": -0.3542,
+    "first_divergence_year": 26,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.2606,
+      0.00258
+     ]
+    },
+    "survivor": {
+     "n_d": 13,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 873255.61,
+     "owl_survivor_balance_at_nd": 873219.51,
+     "balance_err_pct": 0.00413,
+     "by_account_err": [
+      28.64,
+      7.45,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 316857.42,
+     "death_transfer_events": 1,
+     "death_transfer_year": 12,
+     "owl_deceased_start_of_nd_minus_1": 340126.49
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true,
+    "counters_on_off_identical": true,
+    "events_on_mean_path": {
+     "income_cap_binding": {
+      "path_years": 4,
+      "usd_real": 2492.26
+     },
+     "income_cap_w1_cut": {
+      "path_years": 4,
+      "usd_real": 2492.26
+     },
+     "plan_edge_taxable": {
+      "path_years": 8,
+      "usd_real": 60.69
+     },
+     "deposit": {
+      "path_years": 38,
+      "usd_real": 237219.62
+     },
+     "death_transfer": {
+      "path_years": 1,
+      "usd_real": 221285.72
+     },
+     "income_cap_cut_p1": {
+      "path_years": 1,
+      "usd_real": 2489.58
+     },
+     "income_cap_cut_p2": {
+      "path_years": 3,
+      "usd_real": 2.68
+     }
+    }
+   },
+   "owl_loop": {
+    "success_at_need": true,
+    "min_spend_ratio": 0.9999999651072613,
+    "conv_total_rule": 0.0,
+    "conv_total_owl": 0.0,
+    "conv_total_err_pct": 0.0,
+    "conv_max_abs_year_err": 0.0,
+    "conv_max_err_year": 0,
+    "withdrawal_max_abs_year_err": {
+     "taxable": 0.01,
+     "pretax": 0.0,
+     "roth": 0.0,
+     "hsa": 0.0
+    },
+    "deposit_max_abs_year_err": 0.01,
+    "heirs_rule": 422140.78,
+    "heirs_owl_plan": 422140.77,
+    "heirs_err_pct": 0.0,
+    "first_divergence_year": null,
+    "per_person": {
+     "conv_max_abs_year_err": [
+      0.0,
+      0.0
+     ],
+     "conv_total_rule": [
+      0.0,
+      0.0
+     ],
+     "conv_total_owl": [
+      0.0,
+      0.0
+     ],
+     "balance_max_err_pct_of_household": [
+      0.0,
+      0.0
+     ]
+    },
+    "survivor": {
+     "n_d": 13,
+     "i_s": 0,
+     "i_d": 1,
+     "household_balance_at_nd": 873219.52,
+     "owl_survivor_balance_at_nd": 873219.51,
+     "balance_err_pct": 0.0,
+     "by_account_err": [
+      0.01,
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "owl_deceased_row_at_nd": 0.0,
+     "replay_deceased_at_nd": 0.0,
+     "moved_at_nd": 316826.99,
+     "death_transfer_events": 1,
+     "death_transfer_year": 12,
+     "owl_deceased_start_of_nd_minus_1": 340126.49
+    },
+    "gates": {
+     "funded": true,
+     "conv_year": true,
+     "conv_total": true,
+     "heirs": true,
+     "nd_balance": true,
+     "one_death_transfer": true
+    },
+    "pass": true
+   },
+   "loop_residual_years": [
+    {
+     "n": 0,
+     "kind": "psi",
+     "owl_minus_exact": 127.9,
+     "ss": 41184.0,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 21,
+     "kind": "psi",
+     "owl_minus_exact": -9.46,
+     "ss": 71304.3,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 25,
+     "kind": "ltcg",
+     "owl_minus_exact": -106.78
+    },
+    {
+     "n": 25,
+     "kind": "psi",
+     "owl_minus_exact": -10377.35,
+     "ss": 79632.11,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 26,
+     "kind": "psi",
+     "owl_minus_exact": -84.5,
+     "ss": 81861.81,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 27,
+     "kind": "psi",
+     "owl_minus_exact": -85.88,
+     "ss": 84153.94,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 28,
+     "kind": "psi",
+     "owl_minus_exact": -87.21,
+     "ss": 86510.25,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 29,
+     "kind": "psi",
+     "owl_minus_exact": -88.51,
+     "ss": 88932.53,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 30,
+     "kind": "psi",
+     "owl_minus_exact": -89.84,
+     "ss": 91422.64,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 31,
+     "kind": "psi",
+     "owl_minus_exact": -91.16,
+     "ss": 93982.48,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 32,
+     "kind": "psi",
+     "owl_minus_exact": -92.44,
+     "ss": 96613.99,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 33,
+     "kind": "psi",
+     "owl_minus_exact": -93.7,
+     "ss": 99319.18,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 34,
+     "kind": "psi",
+     "owl_minus_exact": -94.94,
+     "ss": 102100.12,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 35,
+     "kind": "psi",
+     "owl_minus_exact": -96.15,
+     "ss": 104958.92,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 36,
+     "kind": "psi",
+     "owl_minus_exact": -97.33,
+     "ss": 107897.77,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 37,
+     "kind": "psi",
+     "owl_minus_exact": -98.5,
+     "ss": 110918.91,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 38,
+     "kind": "psi",
+     "owl_minus_exact": -99.63,
+     "ss": 114024.64,
+     "conversion_owl": 0.0
+    },
+    {
+     "n": 39,
+     "kind": "psi",
+     "owl_minus_exact": -100.74,
+     "ss": 117217.33,
+     "conversion_owl": 0.0
+    }
+   ],
+   "first_loop_residual_year": 0,
+   "plain_miss_explained_by_owl_loop": true,
+   "conversion_gap_by_year": {},
+   "pass": true
+  }
+ },
+ "roth_early_blocked": {
+  "couple_doc optimized need x1.0": {
+   "success": 0.61,
+   "roth_early_blocked": {
+    "path_years": 63,
+    "paths": 63,
+    "usd_real": 8190000.0,
+    "years": [
+     0
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [
+     0
+    ],
+    "p2": []
+   },
+   "roth_start_by_person": [
+    130000.0,
+    60000.0
+   ]
+  },
+  "couple_doc optimized need x1.3": {
+   "success": 0.14,
+   "roth_early_blocked": {
+    "path_years": 100,
+    "paths": 100,
+    "usd_real": 13000000.0,
+    "years": [
+     0
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [
+     0
+    ],
+    "p2": []
+   },
+   "roth_start_by_person": [
+    130000.0,
+    60000.0
+   ]
+  },
+  "couple_doc base need x1.0": {
+   "success": 0.6,
+   "roth_early_blocked": {
+    "path_years": 55,
+    "paths": 55,
+    "usd_real": 7150000.0,
+    "years": [
+     0
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [
+     0
+    ],
+    "p2": []
+   },
+   "roth_start_by_person": [
+    130000.0,
+    60000.0
+   ]
+  },
+  "couple_doc base need x1.3": {
+   "success": 0.13,
+   "roth_early_blocked": {
+    "path_years": 100,
+    "paths": 100,
+    "usd_real": 13000000.0,
+    "years": [
+     0
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [
+     0
+    ],
+    "p2": []
+   },
+   "roth_start_by_person": [
+    130000.0,
+    60000.0
+   ]
+  },
+  "age_gap_couple optimized need x1.0": {
+   "success": 0.72,
+   "roth_early_blocked": {
+    "path_years": 367,
+    "paths": 100,
+    "usd_real": 54590605.69,
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [],
+    "p2": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_start_by_person": [
+    20000.0,
+    40000.0
+   ]
+  },
+  "age_gap_couple optimized need x1.3": {
+   "success": 0.05,
+   "roth_early_blocked": {
+    "path_years": 600,
+    "paths": 100,
+    "usd_real": 98924942.96,
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 2,
+    "paths": 2,
+    "usd_real": 32374.92,
+    "years": [
+     5
+    ]
+   },
+   "blocked_years_by_person": {
+    "p1": [],
+    "p2": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_start_by_person": [
+    20000.0,
+    40000.0
+   ]
+  },
+  "age_gap_couple base need x1.0": {
+   "success": 0.72,
+   "roth_early_blocked": {
+    "path_years": 286,
+    "paths": 92,
+    "usd_real": 11022567.06,
+    "years": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [],
+    "p2": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_start_by_person": [
+    20000.0,
+    40000.0
+   ]
+  },
+  "age_gap_couple base need x1.3": {
+   "success": 0.05,
+   "roth_early_blocked": {
+    "path_years": 400,
+    "paths": 100,
+    "usd_real": 17115231.89,
+    "years": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [],
+    "p2": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_start_by_person": [
+    20000.0,
+    40000.0
+   ]
+  },
+  "couple_doc@rev optimized need x1.0": {
+   "success": 0.61,
+   "roth_early_blocked": {
+    "path_years": 63,
+    "paths": 63,
+    "usd_real": 8190000.0,
+    "years": [
+     0
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [],
+    "p2": [
+     0
+    ]
+   },
+   "roth_start_by_person": [
+    60000.0,
+    130000.0
+   ]
+  },
+  "couple_doc@rev optimized need x1.3": {
+   "success": 0.14,
+   "roth_early_blocked": {
+    "path_years": 100,
+    "paths": 100,
+    "usd_real": 13000000.0,
+    "years": [
+     0
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [],
+    "p2": [
+     0
+    ]
+   },
+   "roth_start_by_person": [
+    60000.0,
+    130000.0
+   ]
+  },
+  "couple_doc@rev base need x1.0": {
+   "success": 0.6,
+   "roth_early_blocked": {
+    "path_years": 55,
+    "paths": 55,
+    "usd_real": 7150000.0,
+    "years": [
+     0
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [],
+    "p2": [
+     0
+    ]
+   },
+   "roth_start_by_person": [
+    60000.0,
+    130000.0
+   ]
+  },
+  "couple_doc@rev base need x1.3": {
+   "success": 0.13,
+   "roth_early_blocked": {
+    "path_years": 100,
+    "paths": 100,
+    "usd_real": 13000000.0,
+    "years": [
+     0
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [],
+    "p2": [
+     0
+    ]
+   },
+   "roth_start_by_person": [
+    60000.0,
+    130000.0
+   ]
+  },
+  "age_gap_couple@rev optimized need x1.0": {
+   "success": 0.72,
+   "roth_early_blocked": {
+    "path_years": 367,
+    "paths": 100,
+    "usd_real": 54591233.16,
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "p2": []
+   },
+   "roth_start_by_person": [
+    40000.0,
+    20000.0
+   ]
+  },
+  "age_gap_couple@rev optimized need x1.3": {
+   "success": 0.05,
+   "roth_early_blocked": {
+    "path_years": 600,
+    "paths": 100,
+    "usd_real": 98926025.89,
+    "years": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 2,
+    "paths": 2,
+    "usd_real": 32375.06,
+    "years": [
+     5
+    ]
+   },
+   "blocked_years_by_person": {
+    "p1": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "p2": []
+   },
+   "roth_start_by_person": [
+    40000.0,
+    20000.0
+   ]
+  },
+  "age_gap_couple@rev base need x1.0": {
+   "success": 0.72,
+   "roth_early_blocked": {
+    "path_years": 286,
+    "paths": 92,
+    "usd_real": 11022567.06,
+    "years": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "p2": []
+   },
+   "roth_start_by_person": [
+    40000.0,
+    20000.0
+   ]
+  },
+  "age_gap_couple@rev base need x1.3": {
+   "success": 0.05,
+   "roth_early_blocked": {
+    "path_years": 400,
+    "paths": 100,
+    "usd_real": 17115231.89,
+    "years": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "roth_early_blocked_binding": {
+    "path_years": 0,
+    "paths": 0,
+    "usd_real": 0.0,
+    "years": []
+   },
+   "blocked_years_by_person": {
+    "p1": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "p2": []
+   },
+   "roth_start_by_person": [
+    40000.0,
+    20000.0
+   ]
+  }
+ },
+ "spouse_order": {
+  "couple_doc": {
+   "optimized plan": {
+    "bequest_case": 731006.6832275669,
+    "bequest_rev": 731006.6832275669,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     400337.88,
+     67523.45
+    ],
+    "conv_by_person_rev_mirrored": [
+     400337.88,
+     67523.45
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 2.4099999999998545
+   },
+   "optimized V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.61,
+    "success_rev": 0.61,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.5795445878757164,
+    "heirs_max_rel_diff": 2.2580208339666042e-06,
+    "heirs_median_case": 246483.16886023624,
+    "heirs_median_rev": 246483.18102756032,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.61,
+    "success_rev": 0.61,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.5567172016017139,
+    "heirs_max_rel_diff": 1.8061010564430268e-06,
+    "heirs_median_case": 246812.0396971833,
+    "heirs_median_rev": 246812.05192133316,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.61,
+    "success_rev": 0.61,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.5795445878757164,
+    "heirs_max_rel_diff": 2.2580208339666042e-06,
+    "heirs_median_case": 246183.53380872856,
+    "heirs_median_rev": 246183.5442611285,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2r": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.61,
+    "success_rev": 0.61,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.5795445878757164,
+    "heirs_max_rel_diff": 2.2580208339666042e-06,
+    "heirs_median_case": 246483.16886023624,
+    "heirs_median_rev": 246483.18102756032,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base plan": {
+    "bequest_case": 625234.5873001928,
+    "bequest_rev": 625234.5873001928,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     0.0,
+     0.0
+    ],
+    "conv_by_person_rev_mirrored": [
+     0.0,
+     0.0
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 0.0
+   },
+   "base V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.6,
+    "success_rev": 0.6,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 155000.800550084,
+    "heirs_median_rev": 155000.800550084,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.6,
+    "success_rev": 0.6,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 155027.79943402705,
+    "heirs_median_rev": 155027.79943402705,
+    "pass": true,
+    "pass_need_band": true
+   }
+  },
+  "tests_couple": {
+   "optimized plan": {
+    "bequest_case": 1185237.7176375792,
+    "bequest_rev": 1185227.1224196323,
+    "bequest_rel_diff": 8.93931891404473e-06,
+    "conv_by_person_case": [
+     666851.98,
+     75127.29
+    ],
+    "conv_by_person_rev_mirrored": [
+     666851.98,
+     75127.29
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 697.5800000000017
+   },
+   "optimized V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 0.9,
+    "success_case": 0.95,
+    "success_rev": 0.95,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 205.1319661946036,
+    "heirs_max_rel_diff": 0.00011309976744877243,
+    "heirs_median_case": 718239.4446917153,
+    "heirs_median_rev": 718240.136877769,
+    "pass": true,
+    "pass_need_band": false
+   },
+   "optimized VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 0.92,
+    "success_case": 0.95,
+    "success_rev": 0.95,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 198.199245353695,
+    "heirs_max_rel_diff": 0.00011552053266186373,
+    "heirs_median_case": 721694.904718944,
+    "heirs_median_rev": 721697.006141138,
+    "pass": true,
+    "pass_need_band": false
+   },
+   "optimized VM2": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 0.91,
+    "success_case": 0.95,
+    "success_rev": 0.95,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 205.34976351214573,
+    "heirs_max_rel_diff": 0.00011564454282302314,
+    "heirs_median_case": 717914.5584381064,
+    "heirs_median_rev": 717915.2498951037,
+    "pass": true,
+    "pass_need_band": false
+   },
+   "optimized VM2r": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 0.9,
+    "success_case": 0.95,
+    "success_rev": 0.95,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 205.1319661946036,
+    "heirs_max_rel_diff": 0.00011309976744877243,
+    "heirs_median_case": 718239.4446917153,
+    "heirs_median_rev": 718240.136877769,
+    "pass": true,
+    "pass_need_band": false
+   },
+   "base plan": {
+    "bequest_case": 1070883.1624365696,
+    "bequest_rev": 1070883.1624365696,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     0.0,
+     0.0
+    ],
+    "conv_by_person_rev_mirrored": [
+     0.0,
+     0.0
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 0.0
+   },
+   "base V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.95,
+    "success_rev": 0.95,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 674944.9532160782,
+    "heirs_median_rev": 674944.9532160782,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.95,
+    "success_rev": 0.95,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 674944.9532160782,
+    "heirs_median_rev": 674944.9532160782,
+    "pass": true,
+    "pass_need_band": true
+   }
+  },
+  "couple50": {
+   "optimized plan": {
+    "bequest_case": 969073.8671743418,
+    "bequest_rev": 969073.8168967739,
+    "bequest_rel_diff": 5.188208003260463e-08,
+    "conv_by_person_case": [
+     426713.99,
+     75129.20999999999
+    ],
+    "conv_by_person_rev_mirrored": [
+     426713.98,
+     75129.20999999999
+    ],
+    "conv_mirror_max_year_diff": 0.010000000002037268,
+    "withdrawal_mirror_max_year_diff": 1325.2199999999975
+   },
+   "optimized V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.68,
+    "success_rev": 0.68,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 88.4660693667829,
+    "heirs_max_rel_diff": 0.00013586825660624174,
+    "heirs_median_case": 396078.50737710216,
+    "heirs_median_rev": 396079.54627840884,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.68,
+    "success_rev": 0.68,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 88.46606926433742,
+    "heirs_max_rel_diff": 6.899999524717612e-05,
+    "heirs_median_case": 397133.82952865737,
+    "heirs_median_rev": 397134.8702463901,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.68,
+    "success_rev": 0.68,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 86.97014385648072,
+    "heirs_max_rel_diff": 1.6403191670946525e-05,
+    "heirs_median_case": 394717.86765673966,
+    "heirs_median_rev": 394718.9703305062,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2r": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.68,
+    "success_rev": 0.68,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 88.4660693667829,
+    "heirs_max_rel_diff": 0.00013586825660624174,
+    "heirs_median_case": 396078.50737710216,
+    "heirs_median_rev": 396079.54627840884,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base plan": {
+    "bequest_case": 787737.7523448507,
+    "bequest_rev": 787737.7523448507,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     0.0,
+     0.0
+    ],
+    "conv_by_person_rev_mirrored": [
+     0.0,
+     0.0
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 0.0
+   },
+   "base V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.65,
+    "success_rev": 0.65,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 320666.0564863309,
+    "heirs_median_rev": 320666.0564863309,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.65,
+    "success_rev": 0.65,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 322755.18732979265,
+    "heirs_median_rev": 322755.18732979265,
+    "pass": true,
+    "pass_need_band": true
+   }
+  },
+  "big_ira_couple": {
+   "optimized plan": {
+    "bequest_case": 3632400.375999576,
+    "bequest_rev": 3632400.375999576,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     214043.42,
+     1495229.9400000002
+    ],
+    "conv_by_person_rev_mirrored": [
+     214043.42,
+     1495229.9400000002
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 0.0
+   },
+   "optimized V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 1.0,
+    "success_rev": 1.0,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 2708387.7352895574,
+    "heirs_median_rev": 2708387.7352895574,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 1.0,
+    "success_rev": 1.0,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 2705317.3277739044,
+    "heirs_median_rev": 2705317.3277739044,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 1.0,
+    "success_rev": 1.0,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 2706552.2654452655,
+    "heirs_median_rev": 2706552.2654452655,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2r": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 1.0,
+    "success_rev": 1.0,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 2708387.7352895574,
+    "heirs_median_rev": 2708387.7352895574,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base plan": {
+    "bequest_case": 3373944.1974040456,
+    "bequest_rev": 3373944.1974040456,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     0.0,
+     0.0
+    ],
+    "conv_by_person_rev_mirrored": [
+     0.0,
+     0.0
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 0.0
+   },
+   "base V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.99,
+    "success_rev": 0.99,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 2550655.8073958736,
+    "heirs_median_rev": 2550655.8073958736,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.99,
+    "success_rev": 0.99,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 2550655.8073958736,
+    "heirs_median_rev": 2550655.8073958736,
+    "pass": true,
+    "pass_need_band": true
+   }
+  },
+  "modest_couple": {
+   "optimized plan": {
+    "bequest_case": 400071.69382738555,
+    "bequest_rev": 400071.69382738555,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     263033.13,
+     19891.23
+    ],
+    "conv_by_person_rev_mirrored": [
+     263033.13,
+     19891.23
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 0.0
+   },
+   "optimized V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.96,
+    "success_rev": 0.96,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 253641.46647328697,
+    "heirs_median_rev": 253641.46647328697,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.96,
+    "success_rev": 0.96,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 251764.75494717434,
+    "heirs_median_rev": 251764.75494717434,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.96,
+    "success_rev": 0.96,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 253785.78616851574,
+    "heirs_median_rev": 253785.78616851574,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2r": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.96,
+    "success_rev": 0.96,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 253641.46647328697,
+    "heirs_median_rev": 253641.46647328697,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base plan": {
+    "bequest_case": 351663.32561886497,
+    "bequest_rev": 351663.32561886497,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     0.0,
+     0.0
+    ],
+    "conv_by_person_rev_mirrored": [
+     0.0,
+     0.0
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 0.0
+   },
+   "base V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.96,
+    "success_rev": 0.96,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 228278.261477697,
+    "heirs_median_rev": 228278.261477697,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.96,
+    "success_rev": 0.96,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 228278.261477697,
+    "heirs_median_rev": 228278.261477697,
+    "pass": true,
+    "pass_need_band": true
+   }
+  },
+  "age_gap_couple": {
+   "optimized plan": {
+    "bequest_case": 522031.43416153925,
+    "bequest_rev": 522028.96235634177,
+    "bequest_rel_diff": 4.73497386502768e-06,
+    "conv_by_person_case": [
+     78179.79000000001,
+     243194.44
+    ],
+    "conv_by_person_rev_mirrored": [
+     78179.79000000001,
+     243192.77000000002
+    ],
+    "conv_mirror_max_year_diff": 6.310000000012224,
+    "withdrawal_mirror_max_year_diff": 5.8400000000001455
+   },
+   "optimized V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.72,
+    "success_rev": 0.72,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 11.745612380094826,
+    "heirs_max_rel_diff": 3.8967804922149415e-05,
+    "heirs_median_case": 204421.3347687848,
+    "heirs_median_rev": 204422.71859596053,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.72,
+    "success_rev": 0.72,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 11.745612380094826,
+    "heirs_max_rel_diff": 3.881930435247479e-05,
+    "heirs_median_case": 205732.60638896434,
+    "heirs_median_rev": 205734.00237728556,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.72,
+    "success_rev": 0.72,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 11.745612380094826,
+    "heirs_max_rel_diff": 3.8967804922149415e-05,
+    "heirs_median_case": 204421.3347687848,
+    "heirs_median_rev": 204422.71859596053,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "optimized VM2r": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.72,
+    "success_rev": 0.72,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 11.745612380094826,
+    "heirs_max_rel_diff": 3.8967804922149415e-05,
+    "heirs_median_case": 204421.3347687848,
+    "heirs_median_rev": 204422.71859596053,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base plan": {
+    "bequest_case": 422140.7709497973,
+    "bequest_rev": 422140.7709497973,
+    "bequest_rel_diff": 0.0,
+    "conv_by_person_case": [
+     0.0,
+     0.0
+    ],
+    "conv_by_person_rev_mirrored": [
+     0.0,
+     0.0
+    ],
+    "conv_mirror_max_year_diff": 0.0,
+    "withdrawal_mirror_max_year_diff": 0.0
+   },
+   "base V0": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.72,
+    "success_rev": 0.72,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 174119.41042316763,
+    "heirs_median_rev": 174119.41042316763,
+    "pass": true,
+    "pass_need_band": true
+   },
+   "base VM3": {
+    "agree_share": 1.0,
+    "agree_share_need_band": 1.0,
+    "success_case": 0.72,
+    "success_rev": 0.72,
+    "success_disagree": 0,
+    "heirs_max_abs_diff": 0.0,
+    "heirs_max_rel_diff": 0.0,
+    "heirs_median_case": 175115.327165074,
+    "heirs_median_rev": 175115.327165074,
+    "pass": true,
+    "pass_need_band": true
+   }
+  }
+ }
+}

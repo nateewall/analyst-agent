@@ -1,0 +1,41 @@
+{
+ "records_ok_M1": 8,
+ "arms_ok": {
+  "M1": 8,
+  "single": 8,
+  "S2": 8,
+  "S2-60": 8,
+  "S1": 8,
+  "xmax167": 8
+ },
+ "gap_pct_max_by_arm": {
+  "M1": 0.1,
+  "S1": 0.2198,
+  "S2": 0.1,
+  "S2-60": 0.1682,
+  "single": 0.1,
+  "xmax167": 2.4974
+ },
+ "max_iteration_plans": [
+  {
+   "case": "IV-1_r1@S2",
+   "plan": "optimized",
+   "gap_pct": 0.1
+  },
+  {
+   "case": "IV-1_r6@S2",
+   "plan": "optimized",
+   "gap_pct": 0.1
+  },
+  {
+   "case": "IV-1_r5@xmax167",
+   "plan": "optimized",
+   "gap_pct": 0.2628
+  },
+  {
+   "case": "IV-1_r6@xmax167",
+   "plan": "optimized",
+   "gap_pct": 0.1
+  }
+ ]
+}

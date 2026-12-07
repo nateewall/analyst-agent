@@ -1,0 +1,1 @@
+{"schema":"broad-replay-cell-1","case":"working_bypass","plan":"optimized","scenario":"base","bank":"mc100","variant":"V0","status":"excluded","reason":"broad/cases/manifest.json: a working household: vrun.py adds wages and 401(k) contributions past the adapter's retirees-only refusal; the document alone would drop them"}

@@ -1,0 +1,7 @@
+check,value
+Owl truth cells ok (F03 / today),1144 / 94
+funded paths where Owl's bequest solve failed,138
+paths with Owl fallback / walk-back (F03 spending batch),0 / 0
+loop end states seen (F03 spending batch),"monotonic, oscillatory"
+paths with NaN in Owl's recorded decisions,0
+NaN in Owl per-path spending,0

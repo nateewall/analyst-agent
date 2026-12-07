@@ -1,0 +1,11 @@
+variant,band,married_change_per100,single_version_change_per100,married_minus_single_per100,lo,hi,ci_excludes_0,verdict
+VM1,0.1%,0.0,-0.00625,0.00625,0.0,0.01875,False,general (judge on the 52 singles)
+VM1,b_m,0.0,0.0,0.0,0.0,0.0,False,general (judge on the 52 singles)
+VM4,0.1%,0.0,0.0,0.0,0.0,0.0,False,general (judge on the 52 singles)
+VM4,b_m,0.0,0.0125,-0.0125,-0.0375,0.0,False,general (judge on the 52 singles)
+VM5,0.1%,0.00625,0.0125,-0.00625,-0.025,0.0125,False,general (judge on the 52 singles)
+VM5,b_m,0.0,0.0,0.0,-0.01875,0.01875,False,general (judge on the 52 singles)
+V6,0.1%,-0.13125,-0.11875,-0.0125,-0.11875,0.1,False,general (judge on the 52 singles)
+V6,b_m,-0.0375,-0.00625,-0.03125,-0.1,0.0375,False,general (judge on the 52 singles)
+V7,0.1%,-0.04375,-0.05,0.00625,-0.10625000000000001,0.10625000000000001,False,general (judge on the 52 singles)
+V7,b_m,-0.025,0.00625,-0.03125,-0.11249999999999999,0.0375,False,general (judge on the 52 singles)

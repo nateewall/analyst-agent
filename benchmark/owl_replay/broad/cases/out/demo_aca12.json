@@ -1,0 +1,93 @@
+{
+ "id": "demo_aca12",
+ "facts": {
+  "plan_first_year": 2026,
+  "plan_last_year": 2060,
+  "horizon_years": 35,
+  "birth_year": 1968,
+  "age_first_year": 58,
+  "state": "MN",
+  "filing_status": "single",
+  "objective": "maxBequest",
+  "net_spending_option_k": 52.0,
+  "max_roth_conversion_k": 100.0,
+  "balances_start": {
+   "taxable": 150000,
+   "tax_deferred": 900000,
+   "roth": 130000,
+   "hsa": 0
+  },
+  "hsa_balance": 0,
+  "other_medical_expenses_today": 0.0,
+  "ss_claim_age": 67.0,
+  "ss_first_full_year_today": 31200.0,
+  "ss_first_payment_year": 2035,
+  "medicare_first_year": 2033,
+  "stock_share_first_year": 0.6,
+  "aca_slcsp": 12000.0
+ },
+ "xmax_nominal": 100000.0,
+ "owl": {
+  "target": {
+   "ok": true,
+   "value": 52000.0,
+   "wall_s": 0.0
+  },
+  "optimized": {
+   "ok": true,
+   "wall_s": 0.27,
+   "objective_value": 248855.73,
+   "gap": 0.001,
+   "convergence": "oscillatory",
+   "bequest_today": 248855.73,
+   "first_year_spending_today": 52000.0,
+   "first_year_conversion": 65274.11,
+   "total_conversions_nominal": 133549.4,
+   "converts": true,
+   "conversion_years": [
+    2026,
+    2027
+   ],
+   "n_conversion_years": 2,
+   "first_year_withdrawals": {
+    "taxable": 73382.13,
+    "tax_deferred": 0.0,
+    "roth": 0.0,
+    "hsa": 0.0
+   },
+   "hsa_withdrawals_total_nominal": 0.0,
+   "hsa_years_at_medical_cap": 0,
+   "medicare_first_year_nominal": 0.0,
+   "replay_ready": false
+  },
+  "base": {
+   "ok": true,
+   "wall_s": 0.21,
+   "objective_value": 266566.97,
+   "gap": 0.001,
+   "convergence": "oscillatory",
+   "bequest_today": 266566.97,
+   "first_year_spending_today": 52000.0,
+   "first_year_conversion": 0.0,
+   "total_conversions_nominal": 0.0,
+   "converts": false,
+   "conversion_years": null,
+   "n_conversion_years": 0,
+   "first_year_withdrawals": {
+    "taxable": 39264.31,
+    "tax_deferred": 14328.23,
+    "roth": 0.0,
+    "hsa": 0.0
+   },
+   "hsa_withdrawals_total_nominal": 0.0,
+   "hsa_years_at_medical_cap": 0,
+   "medicare_first_year_nominal": 0.0,
+   "replay_ready": false
+  },
+  "optimized_minus_base_pct": -6.644,
+  "optimized_below_base_beyond_gap": true
+ },
+ "wall_s": 0.49,
+ "status": "unsupported",
+ "error": "optimized: replay refuses: replay prototype: no ACA; base: replay refuses: replay prototype: no ACA"
+}

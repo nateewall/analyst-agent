@@ -1,0 +1,2310 @@
+{
+ "check": "E7",
+ "probe": false,
+ "ok": true,
+ "bar_usd": 25.0,
+ "date_pin": "2026-12-06",
+ "summary": {
+  "cells": 24,
+  "pass": 24,
+  "floor_heirs_g0_minus_need_range": [
+   -69.77,
+   6.94
+  ],
+  "floor0_g0_minus_need_range": [
+   -69.77,
+   336.03
+  ],
+  "exact_floor_heirs_g0_minus_need_range": [
+   -3.63,
+   7.76
+  ],
+  "loop_floor_heirs_within_bar": 16,
+  "not_solved": [],
+  "past_conversions_all_zero": true,
+  "wall_s": 21.9
+ },
+ "failing": [],
+ "cells": {
+  "IV-1_r0 optimized": {
+   "case": "IV-1_r0",
+   "plan": "optimized",
+   "arm": "M1",
+   "need": 97195.255,
+   "replay_success": true,
+   "replay_heirs": 1579714.72,
+   "owl_plan_heirs": 1582971.03,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004394668439999805,
+    "w_pinned_back": 0.02898021266446449,
+    "owl_g0_minus_need": -3.33,
+    "owl_bequest": 1579030.9,
+    "heirs_diff_pct": 0.0433
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004394668439999805,
+    "w_pinned_back": 0.02898021266446449,
+    "owl_g0_minus_need": -3.33,
+    "owl_bequest": 1579030.9,
+    "heirs_diff_pct": 0.0433
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.004394668439999805,
+    "w_pinned_back": 0.00488250756461639,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 1579650.12,
+    "heirs_diff_pct": 0.0041
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r0 base": {
+   "case": "IV-1_r0",
+   "plan": "base",
+   "arm": "M1",
+   "need": 97195.255,
+   "replay_success": true,
+   "replay_heirs": 1422872.54,
+   "owl_plan_heirs": 1422669.18,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004805131669854745,
+    "owl_g0_minus_need": 109.27,
+    "owl_bequest": 1254532.23,
+    "heirs_diff_pct": 13.4186
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004805131669854745,
+    "owl_g0_minus_need": -16.72,
+    "owl_bequest": 1421449.67,
+    "heirs_diff_pct": 0.1001
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.5,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004805131669854745,
+    "owl_g0_minus_need": 0.92,
+    "owl_bequest": 1421449.67,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r1 optimized": {
+   "case": "IV-1_r1",
+   "plan": "optimized",
+   "arm": "M1",
+   "need": 90977.676,
+   "replay_success": true,
+   "replay_heirs": 2020692.2,
+   "owl_plan_heirs": 2020533.36,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004965534186339937,
+    "w_pinned_back": 0.015969528642017394,
+    "owl_g0_minus_need": -31.89,
+    "owl_bequest": 2020648.28,
+    "heirs_diff_pct": 0.0022
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004965534186339937,
+    "w_pinned_back": 0.015969528642017394,
+    "owl_g0_minus_need": -31.89,
+    "owl_bequest": 2020648.27,
+    "heirs_diff_pct": 0.0022
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.004965534186339937,
+    "w_pinned_back": 0.0049020155929611064,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 2020683.79,
+    "heirs_diff_pct": 0.0004
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  },
+  "IV-1_r1 base": {
+   "case": "IV-1_r1",
+   "plan": "base",
+   "arm": "M1",
+   "need": 90977.676,
+   "replay_success": true,
+   "replay_heirs": 1669291.46,
+   "owl_plan_heirs": 1669386.81,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004483268174226396,
+    "owl_g0_minus_need": 172.59,
+    "owl_bequest": 1490754.33,
+    "heirs_diff_pct": 11.9763
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004483268174226396,
+    "owl_g0_minus_need": -8.86,
+    "owl_bequest": 1667622.17,
+    "heirs_diff_pct": 0.1001
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 21.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004483268174226396,
+    "owl_g0_minus_need": -3.63,
+    "owl_bequest": 1667622.17,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r2 optimized": {
+   "case": "IV-1_r2",
+   "plan": "optimized",
+   "arm": "M1",
+   "need": 93910.78600000001,
+   "replay_success": true,
+   "replay_heirs": 1008895.84,
+   "owl_plan_heirs": 1009324.51,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0038026329420972615,
+    "w_pinned_back": 0.0389681467495393,
+    "owl_g0_minus_need": -22.88,
+    "owl_bequest": 1009068.5,
+    "heirs_diff_pct": -0.0171
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0038026329420972615,
+    "w_pinned_back": 0.0389681467495393,
+    "owl_g0_minus_need": -22.88,
+    "owl_bequest": 1009068.5,
+    "heirs_diff_pct": -0.0171
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0038026329420972615,
+    "w_pinned_back": 0.004944393095421162,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 1008895.84,
+    "heirs_diff_pct": 0.0
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r2 base": {
+   "case": "IV-1_r2",
+   "plan": "base",
+   "arm": "M1",
+   "need": 93910.78600000001,
+   "replay_success": true,
+   "replay_heirs": 853107.95,
+   "owl_plan_heirs": 852938.27,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.020531512709567323,
+    "owl_g0_minus_need": -0.02,
+    "owl_bequest": 853479.99,
+    "heirs_diff_pct": -0.0436
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004651606810512021,
+    "owl_g0_minus_need": -19.27,
+    "owl_bequest": 852254.84,
+    "heirs_diff_pct": 0.1001
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.6,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.020531512709567323,
+    "owl_g0_minus_need": -0.02,
+    "owl_bequest": 852254.84,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r3 optimized": {
+   "case": "IV-1_r3",
+   "plan": "optimized",
+   "arm": "M1",
+   "need": 97589.134,
+   "replay_success": true,
+   "replay_heirs": 3781416.38,
+   "owl_plan_heirs": 3781137.82,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.1,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.00491176095965784,
+    "w_pinned_back": 0.0048368462739745155,
+    "owl_g0_minus_need": -1.37,
+    "owl_bequest": 3779671.86,
+    "heirs_diff_pct": 0.0462
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.00491176095965784,
+    "w_pinned_back": 0.0048368462739745155,
+    "owl_g0_minus_need": -12.77,
+    "owl_bequest": 3777634.96,
+    "heirs_diff_pct": 0.1001
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.00491176095965784,
+    "w_pinned_back": 0.0048368462739745155,
+    "owl_g0_minus_need": -0.0,
+    "owl_bequest": 3780609.16,
+    "heirs_diff_pct": 0.0214
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r3 base": {
+   "case": "IV-1_r3",
+   "plan": "base",
+   "arm": "M1",
+   "need": 97589.134,
+   "replay_success": true,
+   "replay_heirs": 3349855.24,
+   "owl_plan_heirs": 3349713.26,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.1,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.0045065589365549386,
+    "owl_g0_minus_need": 225.01,
+    "owl_bequest": 3247580.44,
+    "heirs_diff_pct": 3.1493
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.2099371374642942,
+    "owl_g0_minus_need": 6.94,
+    "owl_bequest": 3346505.39,
+    "heirs_diff_pct": 0.1001
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 2.6,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.22993713746473077,
+    "owl_g0_minus_need": 7.76,
+    "owl_bequest": 3346505.39,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r4 optimized": {
+   "case": "IV-1_r4",
+   "plan": "optimized",
+   "arm": "M1",
+   "need": 126218.504,
+   "replay_success": true,
+   "replay_heirs": 1704277.88,
+   "owl_plan_heirs": 1704171.45,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004534599400358275,
+    "w_pinned_back": 0.047355252056149766,
+    "owl_g0_minus_need": -19.88,
+    "owl_bequest": 1704495.02,
+    "heirs_diff_pct": -0.0127
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004534599400358275,
+    "w_pinned_back": 0.047355252056149766,
+    "owl_g0_minus_need": -19.88,
+    "owl_bequest": 1704495.02,
+    "heirs_diff_pct": -0.0127
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.004534599400358275,
+    "w_pinned_back": 0.02987799240509048,
+    "owl_g0_minus_need": -0.28,
+    "owl_bequest": 1704255.12,
+    "heirs_diff_pct": 0.0013
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r4 base": {
+   "case": "IV-1_r4",
+   "plan": "base",
+   "arm": "M1",
+   "need": 126218.504,
+   "replay_success": true,
+   "replay_heirs": 1436081.53,
+   "owl_plan_heirs": 1435884.16,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004920959065202624,
+    "owl_g0_minus_need": -49.47,
+    "owl_bequest": 1436991.49,
+    "heirs_diff_pct": -0.0633
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004920959065202624,
+    "owl_g0_minus_need": -49.47,
+    "owl_bequest": 1436991.12,
+    "heirs_diff_pct": -0.0633
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004920959065202624,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 1435839.92,
+    "heirs_diff_pct": 0.0168
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  },
+  "IV-1_r5 optimized": {
+   "case": "IV-1_r5",
+   "plan": "optimized",
+   "arm": "M1",
+   "need": 125454.138,
+   "replay_success": true,
+   "replay_heirs": 1580085.43,
+   "owl_plan_heirs": 1579891.49,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0047995522181736305,
+    "w_pinned_back": 0.05903543593012728,
+    "owl_g0_minus_need": -21.06,
+    "owl_bequest": 1580324.41,
+    "heirs_diff_pct": -0.0151
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0047995522181736305,
+    "w_pinned_back": 0.05903543593012728,
+    "owl_g0_minus_need": -21.06,
+    "owl_bequest": 1580324.41,
+    "heirs_diff_pct": -0.0151
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0047995522181736305,
+    "w_pinned_back": 0.33992753512966134,
+    "owl_g0_minus_need": -0.28,
+    "owl_bequest": 1580092.14,
+    "heirs_diff_pct": -0.0004
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r5 base": {
+   "case": "IV-1_r5",
+   "plan": "base",
+   "arm": "M1",
+   "need": 125454.138,
+   "replay_success": true,
+   "replay_heirs": 1369549.13,
+   "owl_plan_heirs": 1369141.63,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004993935857783072,
+    "owl_g0_minus_need": -11.19,
+    "owl_bequest": 1369046.16,
+    "heirs_diff_pct": 0.0367
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004993935857783072,
+    "owl_g0_minus_need": -12.47,
+    "owl_bequest": 1369048.8,
+    "heirs_diff_pct": 0.0365
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004993935857783072,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 1369061.06,
+    "heirs_diff_pct": 0.0357
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r6 optimized": {
+   "case": "IV-1_r6",
+   "plan": "optimized",
+   "arm": "M1",
+   "need": 97539.686,
+   "replay_success": true,
+   "replay_heirs": 1284513.19,
+   "owl_plan_heirs": 1285307.59,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.6,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004763234726851806,
+    "w_pinned_back": 0.38994038585070284,
+    "owl_g0_minus_need": -30.5,
+    "owl_bequest": 1284677.06,
+    "heirs_diff_pct": -0.0128
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.5,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004763234726851806,
+    "w_pinned_back": 0.38994038585070284,
+    "owl_g0_minus_need": -30.5,
+    "owl_bequest": 1284677.08,
+    "heirs_diff_pct": -0.0128
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.004763234726851806,
+    "w_pinned_back": 0.0048304920856026,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 1284513.19,
+    "heirs_diff_pct": 0.0
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  },
+  "IV-1_r6 base": {
+   "case": "IV-1_r6",
+   "plan": "base",
+   "arm": "M1",
+   "need": 97539.686,
+   "replay_success": true,
+   "replay_heirs": 1026946.5,
+   "owl_plan_heirs": 1026360.1,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.266180231643375,
+    "owl_g0_minus_need": 0.0,
+    "owl_bequest": 1027879.99,
+    "heirs_diff_pct": -0.0908
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.5,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004780695904628374,
+    "owl_g0_minus_need": -20.97,
+    "owl_bequest": 1025919.55,
+    "heirs_diff_pct": 0.1001
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 7.8,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.36618023163464386,
+    "owl_g0_minus_need": 0.0,
+    "owl_bequest": 1025919.55,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r7 optimized": {
+   "case": "IV-1_r7",
+   "plan": "optimized",
+   "arm": "M1",
+   "need": 115718.50200000001,
+   "replay_success": true,
+   "replay_heirs": 1789910.61,
+   "owl_plan_heirs": 1789885.55,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004608678882505046,
+    "w_pinned_back": 0.06793695795931853,
+    "owl_g0_minus_need": -43.93,
+    "owl_bequest": 1790087.25,
+    "heirs_diff_pct": -0.0099
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004608678882505046,
+    "w_pinned_back": 0.06793695795931853,
+    "owl_g0_minus_need": -43.93,
+    "owl_bequest": 1790087.25,
+    "heirs_diff_pct": -0.0099
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.004608678882505046,
+    "w_pinned_back": 0.10579722688748916,
+    "owl_g0_minus_need": -0.0,
+    "owl_bequest": 1789907.33,
+    "heirs_diff_pct": 0.0002
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  },
+  "IV-1_r7 base": {
+   "case": "IV-1_r7",
+   "plan": "base",
+   "arm": "M1",
+   "need": 115718.50200000001,
+   "replay_success": true,
+   "replay_heirs": 1482205.49,
+   "owl_plan_heirs": 1481776.59,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 0,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004883750720182434,
+    "owl_g0_minus_need": -30.44,
+    "owl_bequest": 1482037.7,
+    "heirs_diff_pct": 0.0113
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004883750720182434,
+    "owl_g0_minus_need": -30.44,
+    "owl_bequest": 1481760.22,
+    "heirs_diff_pct": 0.03
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004883750720182434,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 1480723.28,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  },
+  "IV-1_r0@S2 optimized": {
+   "case": "IV-1_r0@S2",
+   "plan": "optimized",
+   "arm": "S2",
+   "need": 97195.255,
+   "replay_success": true,
+   "replay_heirs": 1399668.09,
+   "owl_plan_heirs": 1400177.43,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004939806312904693,
+    "w_pinned_back": 0.004962791732395999,
+    "owl_g0_minus_need": -23.11,
+    "owl_bequest": 1399707.41,
+    "heirs_diff_pct": -0.0028
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004939806312904693,
+    "w_pinned_back": 0.004962791732395999,
+    "owl_g0_minus_need": -23.11,
+    "owl_bequest": 1399707.41,
+    "heirs_diff_pct": -0.0028
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.004939806312904693,
+    "w_pinned_back": 0.33999999999650754,
+    "owl_g0_minus_need": -0.22,
+    "owl_bequest": 1399669.23,
+    "heirs_diff_pct": -0.0001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r0@S2 base": {
+   "case": "IV-1_r0@S2",
+   "plan": "base",
+   "arm": "S2",
+   "need": 97195.255,
+   "replay_success": true,
+   "replay_heirs": 1202554.95,
+   "owl_plan_heirs": 1202554.92,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004939192469464615,
+    "owl_g0_minus_need": 336.03,
+    "owl_bequest": 1027080.81,
+    "heirs_diff_pct": 17.0847
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.1,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004939192469464615,
+    "owl_g0_minus_need": 2.29,
+    "owl_bequest": 1201352.4,
+    "heirs_diff_pct": 0.1001
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.7,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004939192469464615,
+    "owl_g0_minus_need": 2.29,
+    "owl_bequest": 1201352.4,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r2@S2 optimized": {
+   "case": "IV-1_r2@S2",
+   "plan": "optimized",
+   "arm": "S2",
+   "need": 93910.78600000001,
+   "replay_success": true,
+   "replay_heirs": 802633.72,
+   "owl_plan_heirs": 805188.07,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.5,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.003814839081314858,
+    "w_pinned_back": 0.0049391305292374454,
+    "owl_g0_minus_need": -22.92,
+    "owl_bequest": 802862.57,
+    "heirs_diff_pct": -0.0285
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.5,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.003814839081314858,
+    "w_pinned_back": 0.0049391305292374454,
+    "owl_g0_minus_need": -22.92,
+    "owl_bequest": 802862.57,
+    "heirs_diff_pct": -0.0285
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.003814839081314858,
+    "w_pinned_back": 0.33000000000174623,
+    "owl_g0_minus_need": -0.22,
+    "owl_bequest": 802635.22,
+    "heirs_diff_pct": -0.0002
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r2@S2 base": {
+   "case": "IV-1_r2@S2",
+   "plan": "base",
+   "arm": "S2",
+   "need": 93910.78600000001,
+   "replay_success": true,
+   "replay_heirs": 644087.31,
+   "owl_plan_heirs": 643891.63,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 10,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.13807076860393863,
+    "owl_g0_minus_need": 0.0,
+    "owl_bequest": 645073.21,
+    "heirs_diff_pct": -0.1528
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.020000000000000018,
+    "owl_g0_minus_need": -19.38,
+    "owl_bequest": 643443.23,
+    "heirs_diff_pct": 0.1001
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 2.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.32807076860626694,
+    "owl_g0_minus_need": 0.0,
+    "owl_bequest": 643443.22,
+    "heirs_diff_pct": 0.1001
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r5@S2 optimized": {
+   "case": "IV-1_r5@S2",
+   "plan": "optimized",
+   "arm": "S2",
+   "need": 125454.138,
+   "replay_success": true,
+   "replay_heirs": 1177996.6,
+   "owl_plan_heirs": 1177597.73,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.7,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0049409942002967,
+    "w_pinned_back": 0.004801953342393972,
+    "owl_g0_minus_need": -29.02,
+    "owl_bequest": 1177649.14,
+    "heirs_diff_pct": 0.0295
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0049409942002967,
+    "w_pinned_back": 0.004801953342393972,
+    "owl_g0_minus_need": -29.02,
+    "owl_bequest": 1177649.14,
+    "heirs_diff_pct": 0.0295
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0049409942002967,
+    "w_pinned_back": 0.19577429504715838,
+    "owl_g0_minus_need": -0.03,
+    "owl_bequest": 1177993.54,
+    "heirs_diff_pct": 0.0003
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  },
+  "IV-1_r5@S2 base": {
+   "case": "IV-1_r5@S2",
+   "plan": "base",
+   "arm": "S2",
+   "need": 125454.138,
+   "replay_success": true,
+   "replay_heirs": 953342.71,
+   "owl_plan_heirs": 952966.37,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 8,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.2,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.30314351680863183,
+    "owl_g0_minus_need": -10.86,
+    "owl_bequest": 953032.63,
+    "heirs_diff_pct": 0.0325
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.30314351680863183,
+    "owl_g0_minus_need": -10.86,
+    "owl_bequest": 953032.63,
+    "heirs_diff_pct": 0.0325
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.5,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.00490385602824972,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 952723.73,
+    "heirs_diff_pct": 0.065
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": true
+  },
+  "IV-1_r7@S2 optimized": {
+   "case": "IV-1_r7@S2",
+   "plan": "optimized",
+   "arm": "S2",
+   "need": 115718.50200000001,
+   "replay_success": true,
+   "replay_heirs": 1487265.27,
+   "owl_plan_heirs": 1487226.05,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004988837506971322,
+    "w_pinned_back": 0.0049839663987434335,
+    "owl_g0_minus_need": -36.59,
+    "owl_bequest": 1487046.65,
+    "heirs_diff_pct": 0.0147
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.004988837506971322,
+    "w_pinned_back": 0.0049839663987434335,
+    "owl_g0_minus_need": -36.59,
+    "owl_bequest": 1487046.65,
+    "heirs_diff_pct": 0.0147
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.7,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.004988837506971322,
+    "w_pinned_back": 0.3210303116356954,
+    "owl_g0_minus_need": -0.0,
+    "owl_bequest": 1487261.76,
+    "heirs_diff_pct": 0.0002
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  },
+  "IV-1_r7@S2 base": {
+   "case": "IV-1_r7@S2",
+   "plan": "base",
+   "arm": "S2",
+   "need": 115718.50200000001,
+   "replay_success": true,
+   "replay_heirs": 1162226.59,
+   "owl_plan_heirs": 1161864.62,
+   "most_negative_pin": 0.0,
+   "nonholder_pins_nonzero": 1,
+   "floor0": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.4,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004883750720182434,
+    "owl_g0_minus_need": -69.77,
+    "owl_bequest": 1162712.25,
+    "heirs_diff_pct": -0.0418
+   },
+   "floor_heirs": {
+    "status": "solved",
+    "convergence": "oscillatory (cycle length 2)",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "loop",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004883750720182434,
+    "owl_g0_minus_need": -69.77,
+    "owl_bequest": 1162712.25,
+    "heirs_diff_pct": -0.0418
+   },
+   "exact_floor_heirs": {
+    "status": "solved",
+    "convergence": "monotonic",
+    "solve_s": 0.3,
+    "past_conversions": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "method": "branch-and-bound (SS, LTCG, NIIT)",
+    "x_pinned_back": 0.0,
+    "w_pinned_back": 0.004883750720182434,
+    "owl_g0_minus_need": -0.01,
+    "owl_bequest": 1161657.34,
+    "heirs_diff_pct": 0.049
+   },
+   "past_conversions_zero": true,
+   "pass": true,
+   "loop_pass": false
+  }
+ }
+}

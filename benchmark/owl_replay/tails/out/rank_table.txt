@@ -1,0 +1,57 @@
+Against Owl truth (mc100 and s2002x200; 3 cases x 2 plans x 2 banks = 12 rankings): mean [min]
+stat                    spearman     bot recall     top recall    bot gap %need    top gap %need   top heirs cap
+S3_sustain       0.9997 [0.9989]   1.00 [0.95]   0.99 [0.90]    0.00 [max 0.01]    0.00 [max 0.04]  0.930 [0.885]
+S7_hybrid        0.9823 [0.9726]   1.00 [0.95]   0.71 [0.60]    0.00 [max 0.01]    3.34 [max 5.37]  1.000 [1.000]
+S1_wealth        0.9794 [0.9679]   0.83 [0.60]   0.71 [0.60]    0.79 [max 2.03]    3.34 [max 5.37]  1.000 [1.000]
+S2_worst_ratio   0.9683 [0.9560]   0.43 [0.10]   0.71 [0.60]    5.49 [max 9.37]    3.34 [max 5.37]  1.000 [1.000]
+S2b_short        0.7201 [0.3436]   0.83 [0.60]   0.16 [0.00]    0.79 [max 2.03]   31.51 [max 47.58]  0.296 [0.160]
+S4_ret10         0.8842 [0.8312]   0.62 [0.60]   0.79 [0.70]    3.06 [max 4.78]    3.49 [max 5.48]  0.837 [0.802]
+S5_ret_all       0.8469 [0.8052]   0.66 [0.55]   0.54 [0.40]    2.63 [max 3.89]    9.16 [max 12.11]  0.957 [0.932]
+S6_pv_ratio      0.9982 [0.9960]   0.98 [0.90]   0.97 [0.90]    0.01 [max 0.04]    0.14 [max 0.53]  0.924 [0.885]
+
+Cross-plan stability, Jaccard(base set, optimized set), per case and bank: bottom/top
+stat                   demo/mc100        demo/s2002        demo/s1001    widow72_/mc100    widow72_/s2002    widow72_/s1001    torpedo_/mc100    torpedo_/s2002    torpedo_/s1001
+S3_sustain              1.00/1.00         1.00/1.00         0.98/0.98         1.00/1.00         0.91/1.00         0.98/0.98         1.00/0.82         1.00/1.00         0.98/1.00
+S7_hybrid               1.00/1.00         1.00/1.00         0.98/1.00         1.00/1.00         0.91/1.00         0.98/0.96         1.00/1.00         1.00/0.91         0.98/0.98
+S1_wealth               1.00/1.00         1.00/1.00         0.96/1.00         1.00/1.00         1.00/1.00         0.96/0.96         0.82/1.00         1.00/0.91         0.98/0.98
+S2_worst_ratio          1.00/1.00         0.91/1.00         0.92/1.00         0.82/1.00         1.00/1.00         0.98/0.96         1.00/1.00         0.67/0.91         0.94/0.98
+S2b_short               1.00/0.25         1.00/0.08         0.96/0.16         1.00/0.05         1.00/0.05         0.96/0.08         0.82/0.05         1.00/0.05         0.98/0.10
+S4_ret10                1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00
+S5_ret_all              1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00
+S6_pv_ratio             1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00         1.00/1.00
+owl_truth               1.00/1.00         1.00/1.00                 -         1.00/1.00         1.00/1.00                 -         1.00/1.00         1.00/1.00                 -
+
+Agreement with S3 on 1,000 paths (optimized plan), Jaccard bottom/top
+S3_sustain      1.00/1.00 1.00/1.00 1.00/1.00
+S7_hybrid       1.00/0.59 1.00/0.59 1.00/0.61
+S1_wealth       0.65/0.59 0.89/0.59 0.72/0.61
+S2_worst_ratio  0.16/0.59 0.49/0.59 0.20/0.61
+S2b_short       0.65/0.05 0.89/0.10 0.72/0.01
+S4_ret10        0.47/0.47 0.57/0.65 0.59/0.57
+S5_ret_all      0.40/0.39 0.42/0.42 0.49/0.42
+S6_pv_ratio     0.98/0.91 0.98/0.98 0.98/0.98
+
+Per ranking (case bank plan): S3 bottom/top recall, S6 bottom/top recall, S7 top recall; replay vs owl success
+demo            mc100      base      S3 1.00/1.00  S6 1.00/0.90  S7top 0.80 S1 0.70/0.80 succ 0.590/0.590 owl tail mean %need 81.9/158.7
+demo            mc100      optimized S3 1.00/1.00  S6 1.00/0.90  S7top 0.80 S1 0.70/0.80 succ 0.600/0.600 owl tail mean %need 82.2/160.4
+demo            s2002x200  base      S3 1.00/1.00  S6 1.00/0.90  S7top 0.70 S1 0.85/0.70 succ 0.635/0.635 owl tail mean %need 81.1/156.5
+demo            s2002x200  optimized S3 1.00/1.00  S6 1.00/0.90  S7top 0.70 S1 0.85/0.70 succ 0.645/0.675 owl tail mean %need 81.6/158.3
+widow72_FL      mc100      base      S3 1.00/1.00  S6 1.00/1.00  S7top 0.80 S1 1.00/0.80 succ 0.780/0.840 owl tail mean %need 87.5/164.5
+widow72_FL      mc100      optimized S3 1.00/1.00  S6 1.00/1.00  S7top 0.80 S1 1.00/0.80 succ 0.790/0.840 owl tail mean %need 88.0/165.5
+widow72_FL      s2002x200  base      S3 1.00/1.00  S6 0.95/1.00  S7top 0.60 S1 0.95/0.60 succ 0.815/0.830 owl tail mean %need 86.7/170.9
+widow72_FL      s2002x200  optimized S3 0.95/1.00  S6 0.95/1.00  S7top 0.60 S1 0.95/0.60 succ 0.815/0.830 owl tail mean %need 87.2/171.9
+torpedo_single  mc100      base      S3 1.00/1.00  S6 0.90/1.00  S7top 0.60 S1 0.60/0.60 succ 0.600/0.640 owl tail mean %need 88.2/131.7
+torpedo_single  mc100      optimized S3 1.00/0.90  S6 0.90/1.00  S7top 0.60 S1 0.70/0.60 succ 0.640/0.660 owl tail mean %need 88.6/132.4
+torpedo_single  s2002x200  base      S3 1.00/1.00  S6 1.00/1.00  S7top 0.75 S1 0.80/0.75 succ 0.630/0.640 owl tail mean %need 85.7/138.5
+torpedo_single  s2002x200  optimized S3 1.00/1.00  S6 1.00/1.00  S7top 0.75 S1 0.80/0.75 succ 0.645/0.655 owl tail mean %need 86.1/139.3
+
+Timing (s): stats other than S3 / S3 16-step bisection on all paths
+demo mc100 {'base': {'stats_all_but_S3': 0.037, 'S3_bisection16': 0.782}, 'optimized': {'stats_all_but_S3': 0.041, 'S3_bisection16': 0.78}}
+demo s2002x200 {'base': {'stats_all_but_S3': 0.052, 'S3_bisection16': 0.954}, 'optimized': {'stats_all_but_S3': 0.053, 'S3_bisection16': 0.844}}
+demo s1001x1000 {'base': {'stats_all_but_S3': 0.099, 'S3_bisection16': 2.395}, 'optimized': {'stats_all_but_S3': 0.119, 'S3_bisection16': 2.454}}
+widow72_FL mc100 {'base': {'stats_all_but_S3': 0.021, 'S3_bisection16': 0.472}, 'optimized': {'stats_all_but_S3': 0.024, 'S3_bisection16': 0.557}}
+widow72_FL s2002x200 {'base': {'stats_all_but_S3': 0.043, 'S3_bisection16': 0.652}, 'optimized': {'stats_all_but_S3': 0.032, 'S3_bisection16': 0.494}}
+widow72_FL s1001x1000 {'base': {'stats_all_but_S3': 0.06, 'S3_bisection16': 1.342}, 'optimized': {'stats_all_but_S3': 0.062, 'S3_bisection16': 1.138}}
+torpedo_single mc100 {'base': {'stats_all_but_S3': 0.02, 'S3_bisection16': 0.501}, 'optimized': {'stats_all_but_S3': 0.026, 'S3_bisection16': 0.523}}
+torpedo_single s2002x200 {'base': {'stats_all_but_S3': 0.024, 'S3_bisection16': 0.605}, 'optimized': {'stats_all_but_S3': 0.035, 'S3_bisection16': 0.614}}
+torpedo_single s1001x1000 {'base': {'stats_all_but_S3': 0.054, 'S3_bisection16': 1.417}, 'optimized': {'stats_all_but_S3': 0.075, 'S3_bisection16': 1.404}}

@@ -1,0 +1,8 @@
+{
+ "cells": 1400,
+ "mean_gap_pp": 0.67,
+ "worst_gap_pp": 7.0,
+ "cells_gap_gt2": 93,
+ "cells_gap_ge2": 246,
+ "cells_rule_better": 31
+}

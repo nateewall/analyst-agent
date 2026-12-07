@@ -1,0 +1,297 @@
+{
+ "source": "raw/index.json (rebuilt by run/build_index.py after the top-up run) and topup/run_topup.log",
+ "index_built": "2026-12-07 01:57:22",
+ "ok_cases": 52,
+ "cases_in_manifest": 63,
+ "replay_cells_ok_cases_by_variant_bank": {
+  "V0/mc100": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V0/s1001x1000": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V1/mc100": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V1/s1001x1000": {
+   "ok": 104,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V2/mc100": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V2/s1001x1000": {
+   "ok": 104,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V3/mc100": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V3/s1001x1000": {
+   "ok": 104,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V4/mc100": {
+   "ok": 572,
+   "error": 0,
+   "skipped": 572,
+   "missing": 0
+  },
+  "V4/s1001x1000": {
+   "ok": 52,
+   "error": 0,
+   "skipped": 52,
+   "missing": 0
+  },
+  "V5/mc100": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V5/s1001x1000": {
+   "ok": 104,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V6/mc100": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V6/s1001x1000": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V7/mc100": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  },
+  "V7/s1001x1000": {
+   "ok": 1144,
+   "error": 0,
+   "skipped": 0,
+   "missing": 0
+  }
+ },
+ "replay_cells_non_ok_cases_by_variant_bank": {
+  "V0/mc100": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V0/s1001x1000": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V1/mc100": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V1/s1001x1000": {
+   "owl_failed": 18,
+   "unsupported": 2,
+   "excluded": 2
+  },
+  "V2/mc100": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V2/s1001x1000": {
+   "owl_failed": 18,
+   "unsupported": 2,
+   "excluded": 2
+  },
+  "V3/mc100": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V3/s1001x1000": {
+   "owl_failed": 18,
+   "unsupported": 2,
+   "excluded": 2
+  },
+  "V4/mc100": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V4/s1001x1000": {
+   "owl_failed": 18,
+   "unsupported": 2,
+   "excluded": 2
+  },
+  "V5/mc100": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V5/s1001x1000": {
+   "owl_failed": 18,
+   "unsupported": 2,
+   "excluded": 2
+  },
+  "V6/mc100": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V6/s1001x1000": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V7/mc100": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  },
+  "V7/s1001x1000": {
+   "owl_failed": 198,
+   "unsupported": 22,
+   "excluded": 22
+  }
+ },
+ "topup_run_V0_V6_V7": {
+  "V0/mc100": {
+   "cells": 1144,
+   "ok": 1144,
+   "paths_10_scenarios": 104000,
+   "failing_paths_10_scenarios": 34843,
+   "failing_paths_11_scenarios": 37879,
+   "summed_cell_wall_s": 1796.7
+  },
+  "V0/s1001x1000": {
+   "cells": 1144,
+   "ok": 1144,
+   "paths_10_scenarios": 1040000,
+   "failing_paths_10_scenarios": 335403,
+   "failing_paths_11_scenarios": 364854,
+   "summed_cell_wall_s": 3695.3
+  },
+  "V6/mc100": {
+   "cells": 1144,
+   "ok": 1144,
+   "paths_10_scenarios": 104000,
+   "failing_paths_10_scenarios": 33559,
+   "failing_paths_11_scenarios": 36446,
+   "summed_cell_wall_s": 1833.6
+  },
+  "V6/s1001x1000": {
+   "cells": 1144,
+   "ok": 1144,
+   "paths_10_scenarios": 1040000,
+   "failing_paths_10_scenarios": 323530,
+   "failing_paths_11_scenarios": 351679,
+   "summed_cell_wall_s": 3830.6
+  },
+  "V7/mc100": {
+   "cells": 1144,
+   "ok": 1144,
+   "paths_10_scenarios": 104000,
+   "failing_paths_10_scenarios": 34023,
+   "failing_paths_11_scenarios": 36971,
+   "summed_cell_wall_s": 1888.5
+  },
+  "V7/s1001x1000": {
+   "cells": 1144,
+   "ok": 1144,
+   "paths_10_scenarios": 1040000,
+   "failing_paths_10_scenarios": 327858,
+   "failing_paths_11_scenarios": 356491,
+   "summed_cell_wall_s": 3900.0
+  }
+ },
+ "topup_run_expected_cells_per_variant_bank": 1144,
+ "topup_run_all_ok": true,
+ "log_error_lines": 0,
+ "log_error_examples": [],
+ "log_start_lines": [
+  "2026-12-07 00:44:29 [1223] replay phase all: 1144 jobs, 6864 cells missing, 4 workers, banks ['mc100', 's1001x1000']",
+  "2026-12-07 00:48:05 [1459] replay phase all: 1104 jobs, 6613 cells missing, 4 workers, banks ['mc100', 's1001x1000']"
+ ],
+ "log_finish_lines": [
+  "2026-12-07 01:56:30 [1459] replay phase all finished: 6613 cells, 0 errors, 68.4 min wall, 16396s summed cell time"
+ ],
+ "index_counts": {
+  "replay:V0:excluded": 44,
+  "replay:V0:ok": 2288,
+  "replay:V0:owl_failed": 396,
+  "replay:V0:unsupported": 44,
+  "replay:V1:excluded": 24,
+  "replay:V1:ok": 1248,
+  "replay:V1:owl_failed": 216,
+  "replay:V1:unsupported": 24,
+  "replay:V2:excluded": 24,
+  "replay:V2:ok": 1248,
+  "replay:V2:owl_failed": 216,
+  "replay:V2:unsupported": 24,
+  "replay:V3:excluded": 24,
+  "replay:V3:ok": 1248,
+  "replay:V3:owl_failed": 216,
+  "replay:V3:unsupported": 24,
+  "replay:V4:excluded": 24,
+  "replay:V4:ok": 624,
+  "replay:V4:owl_failed": 216,
+  "replay:V4:skipped": 624,
+  "replay:V4:unsupported": 24,
+  "replay:V5:excluded": 24,
+  "replay:V5:ok": 1248,
+  "replay:V5:owl_failed": 216,
+  "replay:V5:unsupported": 24,
+  "replay:V6:excluded": 44,
+  "replay:V6:ok": 2288,
+  "replay:V6:owl_failed": 396,
+  "replay:V6:unsupported": 44,
+  "replay:V7:excluded": 44,
+  "replay:V7:ok": 2288,
+  "replay:V7:owl_failed": 396,
+  "replay:V7:unsupported": 44,
+  "truth:F03:excluded": 22,
+  "truth:F03:ok": 1144,
+  "truth:F03:owl_failed": 198,
+  "truth:F03:unsupported": 22,
+  "truth:today:ok": 94,
+  "truth:today:owl_failed": 16
+ },
+ "stray_files": 0,
+ "log_finished": [
+  {
+   "cells": 6613,
+   "errors": 0,
+   "wall_min": 68.4,
+   "summed_cell_s": 16396
+  }
+ ]
+}

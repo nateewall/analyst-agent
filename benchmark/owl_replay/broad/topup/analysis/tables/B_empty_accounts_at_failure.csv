@@ -1,0 +1,31 @@
+set,empty_at_fail_start,paths,share
+V0 rule failures,taxable+pretax,1312,0.9954476479514416
+V0 rule failures,taxable,4,0.0030349013657056147
+V0 rule failures,none,2,0.0015174506828528073
+V6 rule failures,taxable+roth,83,0.5928571428571429
+V6 rule failures,taxable,54,0.38571428571428573
+V6 rule failures,none,2,0.014285714285714285
+V6 rule failures,roth,1,0.007142857142857143
+V7 rule failures,taxable+pretax,507,0.9657142857142857
+V7 rule failures,taxable+roth,11,0.02095238095238095
+V7 rule failures,taxable,5,0.009523809523809525
+V7 rule failures,none,2,0.0038095238095238095
+"V7 rule failures, also V0 rule failures",taxable+pretax,503,0.971042471042471
+"V7 rule failures, also V0 rule failures",taxable+roth,8,0.015444015444015444
+"V7 rule failures, also V0 rule failures",taxable,5,0.009652509652509652
+"V7 rule failures, also V0 rule failures",none,2,0.003861003861003861
+"V7 rule failures, V0 funds",taxable+pretax,2,0.5
+"V7 rule failures, V0 funds",taxable+roth,2,0.5
+"V7 rule failures, V6 funds",taxable+pretax,334,0.9940476190476191
+"V7 rule failures, V6 funds",taxable,2,0.005952380952380952
+"V7 rule failures, V6 fails too",taxable+pretax,173,0.9153439153439153
+"V7 rule failures, V6 fails too",taxable+roth,11,0.0582010582010582
+"V7 rule failures, V6 fails too",taxable,3,0.015873015873015872
+"V7 rule failures, V6 fails too",none,2,0.010582010582010581
+V7 market failures,taxable+pretax,27113,0.8197182246946426
+V7 market failures,taxable+roth,4339,0.1311827306808562
+V7 market failures,taxable,1623,0.04906881122263877
+V7 market failures,taxable+pretax+roth,1,3.0233401862377556e-05
+V0 market failures,taxable+pretax,32393,0.9793505865279961
+V0 market failures,taxable,682,0.02061918007014149
+V0 market failures,none,1,3.0233401862377556e-05

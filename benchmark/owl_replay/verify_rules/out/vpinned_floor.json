@@ -1,0 +1,106 @@
+{
+ "widow72_FL/R7/base": {
+  "replay_heirs": 436069,
+  "nofloor": {
+   "g0_minus_need": 115.7,
+   "owl_bequest": 401861,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": 3.4,
+   "owl_bequest": 435197,
+   "conv": "oscillatory"
+  }
+ },
+ "widow72_FL/R7/optimized": {
+  "replay_heirs": 470551,
+  "nofloor": {
+   "g0_minus_need": -5.9,
+   "owl_bequest": 470616,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": -5.9,
+   "owl_bequest": 470616,
+   "conv": "oscillatory"
+  }
+ },
+ "widow72_FL/R0/base": {
+  "replay_heirs": 436069,
+  "nofloor": {
+   "g0_minus_need": 115.1,
+   "owl_bequest": 401875,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": 3.0,
+   "owl_bequest": 435197,
+   "conv": "oscillatory"
+  }
+ },
+ "widow72_FL/R0/optimized": {
+  "replay_heirs": 470552,
+  "nofloor": {
+   "g0_minus_need": -5.9,
+   "owl_bequest": 470617,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": -5.9,
+   "owl_bequest": 470617,
+   "conv": "oscillatory"
+  }
+ },
+ "modest_single/R7/base": {
+  "replay_heirs": 74022,
+  "nofloor": {
+   "g0_minus_need": 5.5,
+   "owl_bequest": 68644,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": -6.9,
+   "owl_bequest": 73873,
+   "conv": "oscillatory"
+  }
+ },
+ "modest_single/R7/optimized": {
+  "replay_heirs": 83502,
+  "nofloor": {
+   "g0_minus_need": -7.7,
+   "owl_bequest": 83382,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": -7.7,
+   "owl_bequest": 83382,
+   "conv": "oscillatory"
+  }
+ },
+ "modest_single/R0/base": {
+  "replay_heirs": 74016,
+  "nofloor": {
+   "g0_minus_need": 5.5,
+   "owl_bequest": 68607,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": -6.6,
+   "owl_bequest": 73868,
+   "conv": "oscillatory"
+  }
+ },
+ "modest_single/R0/optimized": {
+  "replay_heirs": 83494,
+  "nofloor": {
+   "g0_minus_need": -7.8,
+   "owl_bequest": 83342,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": -7.8,
+   "owl_bequest": 83342,
+   "conv": "oscillatory"
+  }
+ }
+}

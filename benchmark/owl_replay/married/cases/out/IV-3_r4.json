@@ -1,0 +1,474 @@
+{
+ "id": "IV-3_r4",
+ "date_pin": "2026-12-06",
+ "married_rev": "married1",
+ "setup": {
+  "built": true,
+  "cache_file": "rules/out/setup_cache/IV-3_r4.pkl",
+  "key": "f4e4429899cc37c5-2026.11.19-2026-12-06-M1",
+  "doc_hash": "f4e4429899cc37c5",
+  "target": 125795.242,
+  "horizon": 31,
+  "year0": 2026
+ },
+ "xmax_nominal": 100000.0,
+ "facts": {
+  "plan_first_year": 2026,
+  "plan_last_year": 2056,
+  "horizon_years": 31,
+  "people": 2,
+  "birth_years": [
+   1961,
+   1963
+  ],
+  "ages_first_year": [
+   65,
+   63
+  ],
+  "horizons": [
+   31,
+   31
+  ],
+  "n_d": 31,
+  "i_d": 0,
+  "i_s": -1,
+  "survivor_years": 0,
+  "eta": 0.0,
+  "chi": 1.0,
+  "phi_j": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "filing_status_first_last": [
+   1,
+   1
+  ],
+  "objective": "maxBequest",
+  "net_spending_option_k": 125.795242,
+  "max_roth_conversion_k": 100.0,
+  "balances_start": [
+   [
+    948756,
+    2081495,
+    35584,
+    10699
+   ],
+   [
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "ss_claim_ages": [
+   66.83333333333333,
+   66.83333333333333
+  ],
+  "ss_pias": [
+   2681.0,
+   1341.0
+  ],
+  "ss_first_payment_year": [
+   2027,
+   2029
+  ],
+  "medicare_first_year": [
+   2026,
+   2028
+  ],
+  "stock_share_first_year": 0.6
+ },
+ "owl": {
+  "optimized": {
+   "objective_value": 1563049.86,
+   "gap": 0.001,
+   "convergence": "monotonic",
+   "bequest_today": 1563049.86,
+   "first_year_spending_today": 125795.24,
+   "first_year_conversion": 100000.0,
+   "total_conversions_nominal": 1145132.39,
+   "converts": true,
+   "conversion_years": [
+    2026,
+    2037
+   ],
+   "n_conversion_years": 12,
+   "conversion_cap_years": 11,
+   "first_year_withdrawals": {
+    "taxable": 114456.78,
+    "tax_deferred": 27157.47,
+    "roth": 0.0,
+    "hsa": 0.0
+   },
+   "hsa_withdrawals_total_nominal": 44889.29,
+   "hsa_years_at_medical_cap": 0,
+   "medicare_first_year_nominal": 2434.8,
+   "per_person": {
+    "conversions_total_nominal": [
+     1145132.39,
+     0.0
+    ],
+    "withdrawals_total_nominal": [
+     4849928.63,
+     0.0
+    ],
+    "deposits_total_nominal": [
+     0.0,
+     0.0
+    ],
+    "balance_max_nominal": [
+     3811559.14,
+     0.0
+    ]
+   }
+  },
+  "base": {
+   "objective_value": 1355514.67,
+   "gap": 0.001,
+   "convergence": "oscillatory",
+   "bequest_today": 1355514.67,
+   "first_year_spending_today": 125795.24,
+   "first_year_conversion": 0.0,
+   "total_conversions_nominal": 0.0,
+   "converts": false,
+   "conversion_years": null,
+   "n_conversion_years": 0,
+   "conversion_cap_years": 0,
+   "first_year_withdrawals": {
+    "taxable": 15742.82,
+    "tax_deferred": 125658.21,
+    "roth": 0.0,
+    "hsa": 0.0
+   },
+   "hsa_withdrawals_total_nominal": 48496.19,
+   "hsa_years_at_medical_cap": 1,
+   "medicare_first_year_nominal": 2434.8,
+   "per_person": {
+    "conversions_total_nominal": [
+     0.0,
+     0.0
+    ],
+    "withdrawals_total_nominal": [
+     5856851.77,
+     0.0
+    ],
+    "deposits_total_nominal": [
+     580456.69,
+     0.0
+    ],
+    "balance_max_nominal": [
+     3804988.62,
+     0.0
+    ]
+   }
+  },
+  "optimized_minus_base_pct": 15.31,
+  "optimized_below_base_beyond_gap": false
+ },
+ "plan_info": {
+  "optimized": {
+   "conversions_total_nominal": 1145132.3900000001,
+   "bequest_real": 1563049.862756132,
+   "first_spending_real": 125795.24,
+   "hsa_start": 10699.035,
+   "other_medical_k": 10141.012999999999,
+   "medical_excess": 0.0,
+   "share_over_1_plan_years": 0,
+   "plan_empty_years": {
+    "taxable": 19,
+    "pretax": 0,
+    "roth": 0,
+    "hsa": 1
+   },
+   "plan_withdraws_from_empty_years": 0,
+   "people": 2,
+   "n_d": 31,
+   "i_d": 0,
+   "i_s": -1,
+   "horizons": [
+    31,
+    31
+   ],
+   "survivor_years": 0,
+   "holder_switch_years": [],
+   "per_person": {
+    "conversions_total_nominal": [
+     1145132.3900000001,
+     0.0
+    ],
+    "withdrawals_total_nominal": [
+     [
+      1216619.22,
+      3131300.62,
+      457119.50000000006,
+      44889.29
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "deposits_total_nominal": [
+     0.0,
+     0.0
+    ],
+    "balance_max_nominal": [
+     3811559.14,
+     0.0
+    ],
+    "ss_total_today": [
+     925272.6777777779,
+     430982.5000000002
+    ],
+    "start_balances": [
+     [
+      948755.5680000001,
+      2081494.656,
+      35583.99,
+      10699.035
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "head_n": [
+    0.0,
+    0.0,
+    0.0072,
+    0.0044,
+    121634.0181,
+    63336.1559,
+    113519.9879,
+    121254.9383,
+    129276.2642,
+    0.0,
+    67694.1582,
+    131077.7781,
+    0.0033,
+    0.0,
+    0.0,
+    0.0064,
+    0.0,
+    0.0,
+    0.0054,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0056,
+    0.0
+   ],
+   "irmaa_plan_tier": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "irmaa_plan_tier_fixes": 0,
+   "plan_years_at_bracket_edge": 24,
+   "plan_years_G_zero": 0,
+   "plan_years_head_ge_5k": 7,
+   "roth_x_past": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plan_extra": "plan_arrays"
+  },
+  "base": {
+   "conversions_total_nominal": 0.0,
+   "bequest_real": 1355514.671772818,
+   "first_spending_real": 125795.24,
+   "hsa_start": 10699.035,
+   "other_medical_k": 10141.012999999999,
+   "medical_excess": 0.0,
+   "share_over_1_plan_years": 0,
+   "plan_empty_years": {
+    "taxable": 0,
+    "pretax": 0,
+    "roth": 0,
+    "hsa": 0
+   },
+   "plan_withdraws_from_empty_years": 0,
+   "people": 2,
+   "n_d": 31,
+   "i_d": 0,
+   "i_s": -1,
+   "horizons": [
+    31,
+    31
+   ],
+   "survivor_years": 0,
+   "holder_switch_years": [],
+   "per_person": {
+    "conversions_total_nominal": [
+     0.0,
+     0.0
+    ],
+    "withdrawals_total_nominal": [
+     [
+      886343.2300000001,
+      4922012.350000001,
+      0.0,
+      48496.19
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "deposits_total_nominal": [
+     580456.69,
+     0.0
+    ],
+    "balance_max_nominal": [
+     3804988.62,
+     0.0
+    ],
+    "ss_total_today": [
+     925272.6777777779,
+     430982.5000000002
+    ],
+    "start_balances": [
+     [
+      948755.5680000001,
+      2081494.656,
+      35583.99,
+      10699.035
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "head_n": [
+    0.0,
+    0.0,
+    0.0072,
+    0.0044,
+    0.0062,
+    0.0011,
+    0.0056,
+    0.0,
+    0.0,
+    0.0,
+    0.0071,
+    0.0003,
+    0.0033,
+    148326.8567,
+    150796.9522,
+    153256.5971,
+    156294.143,
+    158761.4135,
+    161921.5493,
+    164405.3037,
+    167729.4475,
+    171174.935,
+    174765.4694,
+    179620.8787,
+    183613.492,
+    8119.4651,
+    0.0,
+    0.0,
+    0.0,
+    0.0042,
+    0.0
+   ],
+   "irmaa_plan_tier": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "irmaa_plan_tier_fixes": 0,
+   "plan_years_at_bracket_edge": 18,
+   "plan_years_G_zero": 0,
+   "plan_years_head_ge_5k": 12,
+   "roth_x_past": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "plan_extra": "plan_arrays"
+  }
+ },
+ "status": "ok",
+ "wall_s": 0.43
+}

@@ -1,0 +1,223 @@
+{
+ "record": "IV-1_r3",
+ "arms": {
+  "M1": {
+   "solve_s": 0.33,
+   "status": "solved",
+   "convergence": "oscillatory",
+   "N": 34,
+   "n_d": 34,
+   "i_d": 0,
+   "i_s": -1,
+   "horizons": [
+    34,
+    34
+   ],
+   "holder_switch_years": [],
+   "p2_total_max_before_nd": 0.0,
+   "p2_w_max_before_nd": 0.0,
+   "p2_x_max_before_nd": 0.0,
+   "p2_d_max_before_nd": 0.0,
+   "p1_total_max_from_nd": null,
+   "rmd_on_p2_any": false,
+   "x_last3_before_nd": [
+    79354.39,
+    0.0,
+    0.0
+   ],
+   "need": 97589.13366094991,
+   "g0": 97589.13,
+   "xi_last": 1.0,
+   "mean_path": {
+    "funded_every_year": true,
+    "min_spend_over_need": 0.9999999844215292,
+    "x_max_abs_err": 17.53,
+    "x_err_year": 31,
+    "x_total_replay": 2667515.1,
+    "x_total_plan": 2667547.89,
+    "w_max_abs_err_by_acct": [
+     13.21,
+     17.26,
+     0.0,
+     0.0
+    ],
+    "w_worst_year": 33,
+    "heirs_replay_real": 3781416.4,
+    "heirs_owl_real": 3781137.84,
+    "heirs_diff_pct": 0.0074,
+    "deposit_total_replay": 458613.75,
+    "deposit_total_plan": 458229.03
+   },
+   "interior_conversion_years_G_vs_edge": [
+    {
+     "n": 21,
+     "x": 37437.8,
+     "G": 187440.11,
+     "nearest_edge": 183125.4568,
+     "G_minus_edge": 4314.653235
+    },
+    {
+     "n": 22,
+     "x": 37268.33,
+     "G": 188252.97,
+     "nearest_edge": 188252.9696,
+     "G_minus_edge": 0.000446
+    },
+    {
+     "n": 23,
+     "x": 39117.96,
+     "G": 193524.06,
+     "nearest_edge": 193524.0527,
+     "G_minus_edge": 0.007298
+    },
+    {
+     "n": 24,
+     "x": 41335.32,
+     "G": 198942.73,
+     "nearest_edge": 198942.7262,
+     "G_minus_edge": 0.003822
+    },
+    {
+     "n": 25,
+     "x": 43998.41,
+     "G": 204513.13,
+     "nearest_edge": 204513.1225,
+     "G_minus_edge": 0.007489
+    },
+    {
+     "n": 26,
+     "x": 47606.95,
+     "G": 210239.49,
+     "nearest_edge": 210239.4899,
+     "G_minus_edge": 5.9e-05
+    },
+    {
+     "n": 27,
+     "x": 51522.71,
+     "G": 216126.2,
+     "nearest_edge": 216126.1957,
+     "G_minus_edge": 0.004341
+    },
+    {
+     "n": 28,
+     "x": 56677.87,
+     "G": 222177.73,
+     "nearest_edge": 222177.7291,
+     "G_minus_edge": 0.000862
+    },
+    {
+     "n": 29,
+     "x": 62882.25,
+     "G": 228398.7,
+     "nearest_edge": 228398.7056,
+     "G_minus_edge": -0.005554
+    },
+    {
+     "n": 30,
+     "x": 70345.9,
+     "G": 234793.87,
+     "nearest_edge": 234793.8693,
+     "G_minus_edge": 0.000691
+    },
+    {
+     "n": 31,
+     "x": 79354.39,
+     "G": 241368.1,
+     "nearest_edge": 241368.0976,
+     "G_minus_edge": 0.00235
+    }
+   ]
+  },
+  "S2": {
+   "solve_s": 0.24,
+   "status": "solved",
+   "convergence": "oscillatory",
+   "N": 34,
+   "n_d": 24,
+   "i_d": 0,
+   "i_s": 1,
+   "horizons": [
+    24,
+    34
+   ],
+   "holder_switch_years": [
+    24
+   ],
+   "p2_total_max_before_nd": 3.21,
+   "p2_w_max_before_nd": 0.0,
+   "p2_x_max_before_nd": 1.0,
+   "p2_d_max_before_nd": 0.0,
+   "p1_total_max_from_nd": 0.0,
+   "rmd_on_p2_any": true,
+   "x_last3_before_nd": [
+    100000.0,
+    0.0,
+    0.0
+   ],
+   "need": 97589.13366094991,
+   "g0": 97589.13,
+   "xi_last": 1.0,
+   "mean_path": {
+    "funded_every_year": true,
+    "min_spend_over_need": 0.9999999999999999,
+    "x_max_abs_err": 1.0,
+    "x_err_year": 0,
+    "x_total_replay": 2599359.89,
+    "x_total_plan": 2599362.91,
+    "w_max_abs_err_by_acct": [
+     506.64,
+     5.81,
+     0.04,
+     0.0
+    ],
+    "w_worst_year": 29,
+    "heirs_replay_real": 3461502.07,
+    "heirs_owl_real": 3461250.23,
+    "heirs_diff_pct": 0.0073,
+    "deposit_total_replay": 200157.88,
+    "deposit_total_plan": 198862.11
+   },
+   "interior_conversion_years_G_vs_edge": [
+    {
+     "n": 24,
+     "x": 96671.44,
+     "G": 240888.71,
+     "nearest_edge": 240888.7154,
+     "G_minus_edge": -0.00545
+    },
+    {
+     "n": 27,
+     "x": 68732.14,
+     "G": 199009.37,
+     "nearest_edge": 261695.2258,
+     "G_minus_edge": -62685.855795
+    },
+    {
+     "n": 28,
+     "x": 27311.95,
+     "G": 111088.86,
+     "nearest_edge": 111088.8646,
+     "G_minus_edge": -0.004569
+    },
+    {
+     "n": 29,
+     "x": 6646.38,
+     "G": 114199.36,
+     "nearest_edge": 114199.3528,
+     "G_minus_edge": 0.007223
+    }
+   ],
+   "survivor_rmd_plan": [
+    43930.22,
+    38915.83,
+    33065.29
+   ],
+   "survivor_rho_x_b": [
+    43930.22,
+    38915.83,
+    33065.29
+   ]
+  }
+ },
+ "wall_s": 0.6
+}

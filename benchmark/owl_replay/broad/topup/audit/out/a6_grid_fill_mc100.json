@@ -1,0 +1,49 @@
+{
+ "bank": "mc100",
+ "variants": [
+  "V0",
+  "V6",
+  "V7"
+ ],
+ "cases": 52,
+ "totals": {
+  "V0": {
+   "py": 5902050,
+   "fail_years": 574375,
+   "short_unexhausted_fail": 0,
+   "false_fail": 0,
+   "max_gain_at_Emax": 0.0,
+   "min_gap_over_gain": Infinity,
+   "max_room_left": 0.0,
+   "hsa_blk_py": 0,
+   "hsa_blk_py_pretax_decides": 0,
+   "hsa_blk_usd_pretax_excess_real": 0.0
+  },
+  "V6": {
+   "py": 5902050,
+   "fail_years": 550231,
+   "short_unexhausted_fail": 4961,
+   "false_fail": 0,
+   "max_gain_at_Emax": 0.9032403189921752,
+   "min_gap_over_gain": 36.50714397876785,
+   "max_room_left": 1.3633816135989036,
+   "hsa_blk_py": 8750,
+   "hsa_blk_py_pretax_decides": 0,
+   "hsa_blk_usd_pretax_excess_real": 0.0
+  },
+  "V7": {
+   "py": 5902050,
+   "fail_years": 555426,
+   "short_unexhausted_fail": 765,
+   "false_fail": 0,
+   "max_gain_at_Emax": 0.9628783575026318,
+   "min_gap_over_gain": 274.0209304899369,
+   "max_room_left": 1.4534012944204733,
+   "hsa_blk_py": 6460,
+   "hsa_blk_py_pretax_decides": 0,
+   "hsa_blk_usd_pretax_excess_real": 0.0
+  }
+ },
+ "false_fail_cells": [],
+ "wall_s": 292.6
+}

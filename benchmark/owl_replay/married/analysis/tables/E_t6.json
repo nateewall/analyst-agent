@@ -1,0 +1,40 @@
+{
+ "band_b_m": 0.004401617089869743,
+ "rule_fail_diff_per100_0.1%": [
+  -0.5875,
+  -0.8375,
+  -0.33125
+ ],
+ "rule_fail_diff_per100_b_m": [
+  -0.2,
+  -0.34375,
+  -0.075
+ ],
+ "married_rule_fail_0.1%": 49,
+ "single_rule_fail_0.1%": 143,
+ "married_rule_fail_b_m": 9,
+ "single_rule_fail_b_m": 41,
+ "heirs_gap_diff_pp_both_plans": [
+  0.0051832430617126946,
+  -0.3846755405820554,
+  0.6310702699399384
+ ],
+ "heirs_gap_diff_pp_by_plan": {
+  "optimized": [
+   0.9733916972369245,
+   0.32209641525580146,
+   1.4579466278609639
+  ],
+  "base": [
+   0.22698733725933784,
+   -0.17501707310192544,
+   0.5907591330138189
+  ]
+ },
+ "median_heirs_gap_married_pct": -1.571291189095081,
+ "median_heirs_gap_single_pct": -1.5764744321567936,
+ "fires_rule_failure_ci_above_0": false,
+ "fires_heirs_gap_worse_than_2pp": false,
+ "T6_fires": false,
+ "rule": "T6 fires if the record-cluster CI of (married - single) rule failures per 100 paths lies above 0, or the married heirs gap to Owl is more than 2 points worse than the single one"
+}

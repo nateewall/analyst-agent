@@ -1,0 +1,102 @@
+{
+ "optimized": {
+  "R0": {
+   "replay_heirs": 83494,
+   "owl_heirs_pinned": 88244,
+   "diff_pct": -5.382,
+   "owl": "unsolvable iterate"
+  },
+  "R0n": {
+   "replay_heirs": 83494,
+   "owl_heirs_pinned": 88244,
+   "diff_pct": -5.382,
+   "owl": "unsolvable iterate"
+  },
+  "R1": {
+   "replay_heirs": 83493,
+   "owl_heirs_pinned": 88244,
+   "diff_pct": -5.383,
+   "owl": "unsolvable iterate"
+  },
+  "R2": {
+   "replay_heirs": 83502,
+   "owl_heirs_pinned": 88230,
+   "diff_pct": -5.358,
+   "owl": "unsolvable iterate"
+  },
+  "R3": {
+   "replay_heirs": 77264,
+   "owl_heirs_pinned": 79363,
+   "diff_pct": -2.644,
+   "owl": "unsolvable iterate"
+  },
+  "R4": {
+   "replay_heirs": 77265,
+   "owl_heirs_pinned": 79363,
+   "diff_pct": -2.643,
+   "owl": "unsolvable iterate"
+  },
+  "R5": {
+   "replay_heirs": 83502,
+   "owl_heirs_pinned": 88230,
+   "diff_pct": -5.358,
+   "owl": "unsolvable iterate"
+  },
+  "R6": {
+   "replay_heirs": 83502,
+   "owl_heirs_pinned": 88230,
+   "diff_pct": -5.358,
+   "owl": "unsolvable iterate"
+  }
+ },
+ "base": {
+  "R0": {
+   "replay_heirs": 74016,
+   "owl_heirs_pinned": 74235,
+   "diff_pct": -0.295,
+   "owl": "unsolvable iterate"
+  },
+  "R0n": {
+   "replay_heirs": 74016,
+   "owl_heirs_pinned": 74235,
+   "diff_pct": -0.295,
+   "owl": "unsolvable iterate"
+  },
+  "R1": {
+   "replay_heirs": 74016,
+   "owl_heirs_pinned": 74235,
+   "diff_pct": -0.295,
+   "owl": "unsolvable iterate"
+  },
+  "R2": {
+   "replay_heirs": 72810,
+   "owl_heirs_pinned": 80694,
+   "diff_pct": -9.77,
+   "owl": "unsolvable iterate"
+  },
+  "R3": {
+   "replay_heirs": 72762,
+   "owl_heirs_pinned": 77476,
+   "diff_pct": -6.085,
+   "owl": "unsolvable iterate"
+  },
+  "R4": {
+   "replay_heirs": 72762,
+   "owl_heirs_pinned": 77476,
+   "diff_pct": -6.085,
+   "owl": "unsolvable iterate"
+  },
+  "R5": {
+   "replay_heirs": 72810,
+   "owl_heirs_pinned": 80694,
+   "diff_pct": -9.77,
+   "owl": "unsolvable iterate"
+  },
+  "R6": {
+   "replay_heirs": 72810,
+   "owl_heirs_pinned": 80694,
+   "diff_pct": -9.77,
+   "owl": "unsolvable iterate"
+  }
+ }
+}

@@ -1,0 +1,88 @@
+set,case,spec,plan,scenario,bank,variant,event,path_years,paths_total,plan_years_with_event,n_d,horizon,convergence,gap_pct,iteration_limit
+s2,IV-1_r1@S2,IV-1,optimized,base,mc100,V0,rmd_floor,75,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,base,mc100,V0,plan_edge_pretax,75,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,base,mc100,V7,rmd_floor,94,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,base,mc100,V7,plan_edge_pretax,94,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,base,mc100,VS1,rmd_floor,75,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,base,mc100,VS1,plan_edge_pretax,75,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_early,mc100,V0,rmd_floor,27,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_early,mc100,V0,plan_edge_pretax,27,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_early,mc100,V7,rmd_floor,41,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_early,mc100,V7,plan_edge_pretax,41,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_early,mc100,VS1,rmd_floor,27,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_early,mc100,VS1,plan_edge_pretax,27,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_inflation,mc100,V0,rmd_floor,23,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_inflation,mc100,V0,plan_edge_pretax,23,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_inflation,mc100,V7,rmd_floor,47,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_inflation,mc100,V7,plan_edge_pretax,47,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_inflation,mc100,VS1,rmd_floor,23,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_inflation,mc100,VS1,plan_edge_pretax,23,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_healthcare,mc100,V0,rmd_floor,71,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_healthcare,mc100,V0,plan_edge_pretax,71,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_healthcare,mc100,V7,rmd_floor,90,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_healthcare,mc100,V7,plan_edge_pretax,90,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_healthcare,mc100,VS1,rmd_floor,71,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,stress_healthcare,mc100,VS1,plan_edge_pretax,71,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,lower_returns,mc100,V0,rmd_floor,54,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,lower_returns,mc100,V0,plan_edge_pretax,54,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,lower_returns,mc100,V7,rmd_floor,69,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,lower_returns,mc100,V7,plan_edge_pretax,69,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,lower_returns,mc100,VS1,rmd_floor,54,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,lower_returns,mc100,VS1,plan_edge_pretax,54,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_inflation,mc100,V0,rmd_floor,48,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_inflation,mc100,V0,plan_edge_pretax,48,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_inflation,mc100,V7,rmd_floor,70,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_inflation,mc100,V7,plan_edge_pretax,70,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_inflation,mc100,VS1,rmd_floor,48,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_inflation,mc100,VS1,plan_edge_pretax,48,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_volatility,mc100,V0,rmd_floor,69,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_volatility,mc100,V0,plan_edge_pretax,69,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_volatility,mc100,V7,rmd_floor,82,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_volatility,mc100,V7,plan_edge_pretax,82,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_volatility,mc100,VS1,rmd_floor,69,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,higher_volatility,mc100,VS1,plan_edge_pretax,69,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,resampled_history,mc100,V0,rmd_floor,174,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,resampled_history,mc100,V0,plan_edge_pretax,174,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,resampled_history,mc100,V7,rmd_floor,182,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,resampled_history,mc100,V7,plan_edge_pretax,182,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,resampled_history,mc100,VS1,rmd_floor,174,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,resampled_history,mc100,VS1,plan_edge_pretax,174,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,social_security_cut,mc100,V0,rmd_floor,36,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,social_security_cut,mc100,V0,plan_edge_pretax,36,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,social_security_cut,mc100,V7,rmd_floor,62,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,social_security_cut,mc100,V7,plan_edge_pretax,62,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,social_security_cut,mc100,VS1,rmd_floor,36,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,social_security_cut,mc100,VS1,plan_edge_pretax,36,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,tax_cuts_expire_early,mc100,V0,rmd_floor,72,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,tax_cuts_expire_early,mc100,V0,plan_edge_pretax,72,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,tax_cuts_expire_early,mc100,V7,rmd_floor,94,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,tax_cuts_expire_early,mc100,V7,plan_edge_pretax,94,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,tax_cuts_expire_early,mc100,VS1,rmd_floor,72,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,tax_cuts_expire_early,mc100,VS1,plan_edge_pretax,72,100,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,base,s1001x1000,V0,rmd_floor,836,1000,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r1@S2,IV-1,optimized,base,s1001x1000,V0,plan_edge_pretax,836,1000,34 35,26,36,max iteration,0.1,True
+s2,IV-1_r4@S2,IV-1,base,base,s1001x1000,V0,rmd_floor,2,1000,16,24,34,oscillatory,0.1,False
+s2_dir,IV-1_r1@S2,IV-1,optimized,base,s1001x1000,VS1,rmd_floor,836,1000,34 35,26,36,max iteration,0.1,True
+s2_dir,IV-1_r1@S2,IV-1,optimized,base,s1001x1000,VS1,plan_edge_pretax,836,1000,34 35,26,36,max iteration,0.1,True
+s2_dir,IV-1_r1@S2,IV-1,optimized,base,s1001x1000,V7,rmd_floor,1012,1000,34 35,26,36,max iteration,0.1,True
+s2_dir,IV-1_r1@S2,IV-1,optimized,base,s1001x1000,V7,plan_edge_pretax,1012,1000,34 35,26,36,max iteration,0.1,True
+s2_dir,IV-1_r4@S2,IV-1,base,base,s1001x1000,VS1,rmd_floor,2,1000,16,24,34,oscillatory,0.1,False
+s2_dir,IV-1_r4@S2,IV-1,base,base,s1001x1000,V7,rmd_floor,2,1000,16,24,34,oscillatory,0.1,False
+s2_60,IV-1_r1@S2-60,IV-1,base,base,mc100,V0,rmd_floor,1,100,34,26,36,oscillatory,0.1,False
+s2_60,IV-1_r1@S2-60,IV-1,base,base,mc100,V7,rmd_floor,1,100,34,26,36,oscillatory,0.1,False
+s2_60,IV-1_r1@S2-60,IV-1,base,base,mc100,VS1,rmd_floor,1,100,34,26,36,oscillatory,0.1,False
+s2,IV-7_r4@S2,IV-7,optimized,base,mc100,V0,rmd_floor,50,100,35,26,36,oscillatory (cycle length 2),0.1,False
+s2,IV-7_r4@S2,IV-7,optimized,base,mc100,V0,plan_edge_pretax,50,100,35,26,36,oscillatory (cycle length 2),0.1,False
+s2,IV-7_r4@S2,IV-7,optimized,base,mc100,V7,rmd_floor,55,100,35,26,36,oscillatory (cycle length 2),0.1,False
+s2,IV-7_r4@S2,IV-7,optimized,base,mc100,V7,plan_edge_pretax,55,100,35,26,36,oscillatory (cycle length 2),0.1,False
+s2,IV-7_r4@S2,IV-7,optimized,base,mc100,VS1,rmd_floor,50,100,35,26,36,oscillatory (cycle length 2),0.1,False
+s2,IV-7_r4@S2,IV-7,optimized,base,mc100,VS1,plan_edge_pretax,50,100,35,26,36,oscillatory (cycle length 2),0.1,False
+s2_60,IV-7_r4@S2-60,IV-7,optimized,base,mc100,V0,rmd_floor,201,100,33 34 35,26,36,oscillatory,0.1,False
+s2_60,IV-7_r4@S2-60,IV-7,optimized,base,mc100,V0,plan_edge_pretax,201,100,33 34 35,26,36,oscillatory,0.1,False
+s2_60,IV-7_r4@S2-60,IV-7,optimized,base,mc100,V7,rmd_floor,213,100,33 34 35,26,36,oscillatory,0.1,False
+s2_60,IV-7_r4@S2-60,IV-7,optimized,base,mc100,V7,plan_edge_pretax,213,100,33 34 35,26,36,oscillatory,0.1,False
+s2_60,IV-7_r4@S2-60,IV-7,optimized,base,mc100,VS1,rmd_floor,201,100,33 34 35,26,36,oscillatory,0.1,False
+s2_60,IV-7_r4@S2-60,IV-7,optimized,base,mc100,VS1,plan_edge_pretax,201,100,33 34 35,26,36,oscillatory,0.1,False
+s1,IV-7_r4@S1,IV-7,optimized,base,mc100,V0,rmd_floor,3,100,33,30,36,oscillatory (cycle length 2),0.1,False
+s1,IV-7_r4@S1,IV-7,optimized,base,mc100,V7,rmd_floor,3,100,33,30,36,oscillatory (cycle length 2),0.1,False
+s1,IV-7_r4@S1,IV-7,optimized,base,mc100,VS1,rmd_floor,3,100,33,30,36,oscillatory (cycle length 2),0.1,False

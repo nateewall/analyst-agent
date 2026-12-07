@@ -1,0 +1,391 @@
+{
+ "case": "other_inc_single",
+ "target": 31500.0,
+ "rules": [
+  "R7"
+ ],
+ "owl_mean_path": {
+  "optimized": {
+   "mean_path_owl_maxSpending": 34814.7,
+   "mean_path_owl_maxBequest_at_need": 121119.77720219802,
+   "deterministic_plan_bequest": 121135.61417739466
+  },
+  "base": {
+   "mean_path_owl_maxSpending": 34723.91,
+   "mean_path_owl_maxBequest_at_need": 112296.94043785275,
+   "deterministic_plan_bequest": 112296.94043785275
+  }
+ },
+ "mc100": {
+  "owl": {
+   "optimized": {
+    "probability_of_success": 0.67,
+    "shortfall_severity": 0.0806069841269841,
+    "sustainable_spending": 27710.843999999997,
+    "median_net_to_heirs": 70370.87964780616,
+    "healthcare_risk": 0.07999999999999996,
+    "early_retirement_risk": 0.19999999999999996,
+    "inflation_risk": 0.27999999999999997
+   },
+   "base": {
+    "probability_of_success": 0.67,
+    "shortfall_severity": 0.08310000000000005,
+    "sustainable_spending": 27633.012,
+    "median_net_to_heirs": 65387.21173923442,
+    "healthcare_risk": 0.07999999999999996,
+    "early_retirement_risk": 0.19999999999999996,
+    "inflation_risk": 0.31999999999999995
+   }
+  },
+  "R7": {
+   "optimized": {
+    "figures": {
+     "probability_of_success": 0.67,
+     "shortfall_severity": 0.087890625,
+     "sustainable_spending": 27427.1484375,
+     "median_net_to_heirs": 68386.37405337079,
+     "healthcare_risk": 0.12,
+     "early_retirement_risk": 0.19999999999999996,
+     "inflation_risk": 0.31999999999999995
+    },
+    "wall_s": 0.7,
+    "agreement": {
+     "both": 67,
+     "rule_only": 0,
+     "owl_only": 0,
+     "neither": 33
+    },
+    "heirs_ratio_on_both_funded": {
+     "0.1": 0.83,
+     "0.5": 0.915,
+     "0.9": 0.981
+    },
+    "spending_err_on_both_failing_pct": {
+     "0.1": -1.03,
+     "0.5": -0.73,
+     "0.9": -0.5
+    },
+    "stress_agreement": {
+     "healthcare": {
+      "both": 12,
+      "rule_only": 0,
+      "owl_only": 1,
+      "neither": 12
+     },
+     "early": {
+      "both": 10,
+      "rule_only": 0,
+      "owl_only": 0,
+      "neither": 15
+     },
+     "inflation": {
+      "both": 7,
+      "rule_only": 0,
+      "owl_only": 1,
+      "neither": 17
+     }
+    },
+    "first_fail_years_rule_only_failures": [],
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "band": {
+     "1%": [
+      0,
+      0
+     ],
+     "2%": [
+      0,
+      0
+     ],
+     "3%": [
+      3,
+      0
+     ],
+     "5%": [
+      9,
+      0
+     ]
+    }
+   },
+   "base": {
+    "figures": {
+     "probability_of_success": 0.67,
+     "shortfall_severity": 0.0888671875,
+     "sustainable_spending": 27454.833984375,
+     "median_net_to_heirs": 64337.78861773906,
+     "healthcare_risk": 0.07999999999999996,
+     "early_retirement_risk": 0.19999999999999996,
+     "inflation_risk": 0.31999999999999995
+    },
+    "wall_s": 0.695,
+    "agreement": {
+     "both": 67,
+     "rule_only": 0,
+     "owl_only": 0,
+     "neither": 33
+    },
+    "heirs_ratio_on_both_funded": {
+     "0.1": 0.922,
+     "0.5": 0.962,
+     "0.9": 0.994
+    },
+    "spending_err_on_both_failing_pct": {
+     "0.1": -0.97,
+     "0.5": -0.49,
+     "0.9": -0.28
+    },
+    "stress_agreement": {
+     "healthcare": {
+      "both": 13,
+      "rule_only": 0,
+      "owl_only": 0,
+      "neither": 12
+     },
+     "early": {
+      "both": 10,
+      "rule_only": 0,
+      "owl_only": 0,
+      "neither": 15
+     },
+     "inflation": {
+      "both": 7,
+      "rule_only": 0,
+      "owl_only": 0,
+      "neither": 18
+     }
+    },
+    "first_fail_years_rule_only_failures": [],
+    "owl_only_rule_margin_pct": [],
+    "rule_only_owl_margin_pct": [],
+    "band": {
+     "1%": [
+      0,
+      0
+     ],
+     "2%": [
+      0,
+      0
+     ],
+     "3%": [
+      3,
+      0
+     ],
+     "5%": [
+      9,
+      0
+     ]
+    }
+   },
+   "gain_rule": 0.0,
+   "gain_owl": 0.0
+  },
+  "stress_paths": 25
+ },
+ "s2002x200": {
+  "owl": {
+   "optimized": {
+    "probability_of_success": 0.67,
+    "shortfall_severity": 0.06986603174603176,
+    "sustainable_spending": 27636.285,
+    "median_net_to_heirs": 82452.05334577062,
+    "healthcare_risk": 0.08000000000000007,
+    "early_retirement_risk": 0.20000000000000007,
+    "inflation_risk": 0.30000000000000004
+   },
+   "base": {
+    "probability_of_success": 0.67,
+    "shortfall_severity": 0.07110174603174603,
+    "sustainable_spending": 27570.277000000002,
+    "median_net_to_heirs": 76319.51267385218,
+    "healthcare_risk": 0.10000000000000009,
+    "early_retirement_risk": 0.20000000000000007,
+    "inflation_risk": 0.30000000000000004
+   }
+  },
+  "R7": {
+   "optimized": {
+    "figures": {
+     "probability_of_success": 0.66,
+     "shortfall_severity": 0.0732421875,
+     "sustainable_spending": 27374.853515625,
+     "median_net_to_heirs": 79558.45955287706,
+     "healthcare_risk": 0.08000000000000007,
+     "early_retirement_risk": 0.18000000000000005,
+     "inflation_risk": 0.30000000000000004
+    },
+    "wall_s": 0.773,
+    "agreement": {
+     "both": 132,
+     "rule_only": 0,
+     "owl_only": 2,
+     "neither": 66
+    },
+    "heirs_ratio_on_both_funded": {
+     "0.1": 0.87,
+     "0.5": 0.906,
+     "0.9": 0.98
+    },
+    "spending_err_on_both_failing_pct": {
+     "0.1": -1.06,
+     "0.5": -0.69,
+     "0.9": -0.5
+    },
+    "stress_agreement": {
+     "healthcare": {
+      "both": 29,
+      "rule_only": 0,
+      "owl_only": 1,
+      "neither": 20
+     },
+     "early": {
+      "both": 24,
+      "rule_only": 0,
+      "owl_only": 0,
+      "neither": 26
+     },
+     "inflation": {
+      "both": 18,
+      "rule_only": 0,
+      "owl_only": 1,
+      "neither": 31
+     }
+    },
+    "first_fail_years_rule_only_failures": [
+     26,
+     26
+    ],
+    "owl_only_rule_margin_pct": [
+     -0.49,
+     -0.2
+    ],
+    "rule_only_owl_margin_pct": [],
+    "band": {
+     "1%": [
+      3,
+      2
+     ],
+     "2%": [
+      7,
+      2
+     ],
+     "3%": [
+      12,
+      2
+     ],
+     "5%": [
+      19,
+      2
+     ]
+    }
+   },
+   "base": {
+    "figures": {
+     "probability_of_success": 0.66,
+     "shortfall_severity": 0.07373046875,
+     "sustainable_spending": 27430.224609375,
+     "median_net_to_heirs": 76379.64184728116,
+     "healthcare_risk": 0.08000000000000007,
+     "early_retirement_risk": 0.18000000000000005,
+     "inflation_risk": 0.28
+    },
+    "wall_s": 0.872,
+    "agreement": {
+     "both": 132,
+     "rule_only": 0,
+     "owl_only": 2,
+     "neither": 66
+    },
+    "heirs_ratio_on_both_funded": {
+     "0.1": 0.936,
+     "0.5": 0.961,
+     "0.9": 0.992
+    },
+    "spending_err_on_both_failing_pct": {
+     "0.1": -0.88,
+     "0.5": -0.47,
+     "0.9": -0.31
+    },
+    "stress_agreement": {
+     "healthcare": {
+      "both": 29,
+      "rule_only": 0,
+      "owl_only": 0,
+      "neither": 21
+     },
+     "early": {
+      "both": 24,
+      "rule_only": 0,
+      "owl_only": 0,
+      "neither": 26
+     },
+     "inflation": {
+      "both": 19,
+      "rule_only": 0,
+      "owl_only": 0,
+      "neither": 31
+     }
+    },
+    "first_fail_years_rule_only_failures": [
+     26,
+     26
+    ],
+    "owl_only_rule_margin_pct": [
+     -0.2,
+     -0.1
+    ],
+    "rule_only_owl_margin_pct": [],
+    "band": {
+     "1%": [
+      4,
+      2
+     ],
+     "2%": [
+      7,
+      2
+     ],
+     "3%": [
+      12,
+      2
+     ],
+     "5%": [
+      19,
+      2
+     ]
+    }
+   },
+   "gain_rule": 0.0,
+   "gain_owl": 0.0
+  },
+  "stress_paths": 50
+ },
+ "mean_path": {
+  "R7": {
+   "optimized": {
+    "success_at_need": true,
+    "heirs_rule": 121261,
+    "heirs_owl_plan": 121136,
+    "heirs_err_pct_vs_plan": 0.1,
+    "sustainable_rule": 34371,
+    "maxSpending_owl_same_pins": 34815,
+    "sustainable_err_pct_vs_owl": -1.27,
+    "conv_total_rule": 66469,
+    "conv_total_owl": 66469,
+    "conv_max_abs_year_err": 0,
+    "withdrawals_max_abs_year_err": 4
+   },
+   "base": {
+    "success_at_need": true,
+    "heirs_rule": 112365,
+    "heirs_owl_plan": 112297,
+    "heirs_err_pct_vs_plan": 0.06,
+    "sustainable_rule": 34452,
+    "maxSpending_owl_same_pins": 34724,
+    "sustainable_err_pct_vs_owl": -0.78,
+    "conv_total_rule": 0,
+    "conv_total_owl": 0,
+    "conv_max_abs_year_err": 0,
+    "withdrawals_max_abs_year_err": 9
+   }
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "what": "grid cells (raw/replay, mc100, 10 scenarios) against the side check raw/checks/topup_order_paths.parquet (V6 and V0) and the build checks' topup/checks/out/b_paths_v0_v6_v7.parquet (V7); side values rounded as run_cell stores them (cents; min ratio to 6 decimals), then exact equality",
+ "paths_grid": 104000,
+ "paths_side": 104000,
+ "paths_build_check": 104000,
+ "unmatched_rows_side": 0,
+ "v6_vs_side_check": {
+  "success": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "first_fail_year": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "lifetime_tax": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "heirs": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "min_spend_ratio": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  }
+ },
+ "v0_vs_side_check": {
+  "success": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "first_fail_year": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "lifetime_tax": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "heirs": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "min_spend_ratio": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  }
+ },
+ "unmatched_rows_build_check": 0,
+ "v7_vs_build_check": {
+  "success": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "first_fail_year": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "lifetime_tax": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "heirs": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  },
+  "min_spend_ratio": {
+   "paths_compared": 104000,
+   "mismatches": 0
+  }
+ },
+ "grid_totals_mc100_10_scenarios": {
+  "v0_fails": 34843,
+  "v6_fails": 33559,
+  "v7_fails": 34023,
+  "v6_funds_where_v0_fails": 1323,
+  "v6_fails_where_v0_funds": 39,
+  "v7_funds_where_v0_fails": 836,
+  "v7_fails_where_v0_funds": 16,
+  "v7_funds_where_v6_fails": 37,
+  "v7_fails_where_v6_funds": 501
+ },
+ "side_check_json": {
+  "paths": 104000,
+  "v0_fails": 34843,
+  "v6_fails": 33559,
+  "v6_funds_where_v0_fails": 1323,
+  "v6_fails_where_v0_funds": 39
+ },
+ "totals_match_side_check_json": true,
+ "totals_match_build_check_b": true,
+ "v6_ok": true,
+ "v0_ok": true,
+ "v7_ok": true,
+ "ok": true,
+ "wall_s": 1.2
+}

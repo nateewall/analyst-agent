@@ -1,0 +1,62 @@
+{
+ "check": "E1b",
+ "ok": true,
+ "summary": {
+  "cells_listed": 1924,
+  "cells_compared": 1924,
+  "cells_missing": 0,
+  "cells_with_diffs": 0,
+  "by_bank_variant": {
+   "mc100 V0": {
+    "cells": 1144,
+    "with_diffs": 0
+   },
+   "mc100 V1-V7": {
+    "cells": 676,
+    "with_diffs": 0
+   },
+   "s1001x1000 V0": {
+    "cells": 104,
+    "with_diffs": 0
+   }
+  },
+  "added_keys_seen": [
+   "date_pin",
+   "death_transfer",
+   "head_n",
+   "income_cap_cut_headroom",
+   "irmaa_guard_cut",
+   "irmaa_guard_missed",
+   "irmaa_guard_short",
+   "irmaa_guard_undone",
+   "irmaa_plan_tier",
+   "irmaa_plan_tier_fixes",
+   "irmaa_tier_above_plan",
+   "mapping",
+   "married_rev",
+   "plan_extra",
+   "plan_years_G_zero",
+   "plan_years_at_bracket_edge",
+   "plan_years_head_ge_5k",
+   "rmd_over_cap_p1",
+   "rmd_over_cap_p2",
+   "roth_retainer_breach",
+   "roth_while_pretax_left",
+   "roth_x_past",
+   "survivor_rmd_unmodeled",
+   "tier",
+   "topup_pretax_in_room",
+   "topup_pretax_over_cap",
+   "topup_raised_income_over_cap"
+  ],
+  "rules_rev_values": [
+   "2026-12-06b"
+  ],
+  "date_pin_values": [
+   "2026-12-06"
+  ]
+ },
+ "missing": [],
+ "rows_with_diffs": [],
+ "wall_s": 6.4
+}

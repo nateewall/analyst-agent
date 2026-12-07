@@ -1,0 +1,6 @@
+convergence,False,True
+max iteration,9,2
+monotonic,14,0
+oscillatory,304,4
+oscillatory (cycle length 2),92,2
+oscillatory (cycle length 3),1,0

@@ -1,0 +1,94 @@
+{
+ "demo/s7331x200/optimized": {
+  "heirs_band": -8.05,
+  "short_band_pts": 1.38,
+  "heirs_win3": -0.04,
+  "short_win3_pts": 0.11,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.01
+ },
+ "demo/s7331x200/base": {
+  "heirs_band": -3.55,
+  "short_band_pts": 0.75,
+  "heirs_win3": 0.0,
+  "short_win3_pts": 0.36,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.21
+ },
+ "demo_CA/mc100/optimized": {
+  "heirs_band": -3.86,
+  "short_band_pts": 0.44,
+  "heirs_win3": 0.0,
+  "short_win3_pts": 0.0,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "demo_CA/mc100/base": {
+  "heirs_band": 2.12,
+  "short_band_pts": 0.19,
+  "heirs_win3": 0.0,
+  "short_win3_pts": 0.0,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "demo_CA/s7331x200/optimized": {
+  "heirs_band": -0.7,
+  "short_band_pts": 0.34,
+  "heirs_win3": -0.11,
+  "short_win3_pts": 0.0,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "demo_CA/s7331x200/base": {
+  "heirs_band": -1.21,
+  "short_band_pts": 0.2,
+  "heirs_win3": 0.0,
+  "short_win3_pts": 0.0,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "torpedo_maxspend/mc100/optimized": {
+  "heirs_band": null,
+  "short_band_pts": 0.46,
+  "short_win3_pts": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "torpedo_maxspend/mc100/base": {
+  "heirs_band": null,
+  "short_band_pts": 0.19,
+  "short_win3_pts": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "late_claim_62_70/s7331x200/optimized": {
+  "heirs_band": -7.51,
+  "short_band_pts": 0.28,
+  "heirs_win3": 0.0,
+  "short_win3_pts": 0.0,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "late_claim_62_70/s7331x200/base": {
+  "heirs_band": -3.84,
+  "short_band_pts": 0.21,
+  "heirs_win3": 0.0,
+  "short_win3_pts": 0.0,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "modest_single/s7331x200/optimized": {
+  "heirs_band": -9.42,
+  "short_band_pts": 0.92,
+  "heirs_win3": 0.0,
+  "short_win3_pts": 0.0,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.0
+ },
+ "modest_single/s7331x200/base": {
+  "heirs_band": -0.6,
+  "short_band_pts": 0.74,
+  "heirs_win3": 0.0,
+  "short_win3_pts": 0.0,
+  "heirs_win5": 0.0,
+  "short_win5_pts": 0.0
+ }
+}

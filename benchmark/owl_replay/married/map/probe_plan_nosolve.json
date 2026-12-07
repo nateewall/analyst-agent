@@ -1,0 +1,178 @@
+{
+ "record": {
+  "birth_year": 1964,
+  "spouse_birth_year": 1965,
+  "planning_year": 2059,
+  "ss_age": 70,
+  "ss_income": 99075.19052312075,
+  "spouse_salary_share": 0.0750602138526747,
+  "expenses": 86292.59587535096,
+  "health_expenses": 16166.137785598956,
+  "balance_pre": 2118291.6410742253,
+  "balance_roth": 121107.82556810068,
+  "balance_taxable": 750572.266658209,
+  "balance_hsa": 15686.635065825725,
+  "state": "TN",
+  "target_asset_mix": 5
+ },
+ "pias": [
+  4745,
+  1914
+ ],
+ "s_owl": 0.28735632183908044,
+ "equal_horizons": {
+  "N_n": 34,
+  "horizons": [
+   34,
+   34
+  ],
+  "n_d": 34,
+  "i_d": 0,
+  "i_s": -1,
+  "eta": 0.0,
+  "phi_j": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "chi": 1.0,
+  "filing_status_by_year_first_last": [
+   1,
+   1
+  ],
+  "first_single_filing_year": null,
+  "first_single_irmaa_table_year": null,
+  "xi_first_last": [
+   1.0,
+   1.0
+  ],
+  "medicare_first_year_by_person": [
+   2029,
+   2030
+  ],
+  "rho_nonzero_first_year_by_person": [
+   2039,
+   2040
+  ],
+  "zeta_first10_by_person": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64722,
+    70606
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    26107
+   ]
+  ],
+  "zeta_last3_by_person": [
+   [
+    70606,
+    70606,
+    70606
+   ],
+   [
+    28480,
+    28480,
+    28480
+   ]
+  ]
+ },
+ "solved": "skipped (--no-solve)",
+ "both_to_95": {
+  "N_n": 35,
+  "horizons": [
+   34,
+   35
+  ],
+  "n_d": 34,
+  "i_d": 0,
+  "i_s": 1,
+  "eta": 0.0,
+  "phi_j": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "chi": 0.6,
+  "filing_status_by_year_first_last": [
+   1,
+   0
+  ],
+  "first_single_filing_year": 2060,
+  "first_single_irmaa_table_year": null,
+  "xi_first_last": [
+   1.0,
+   0.6
+  ],
+  "medicare_first_year_by_person": [
+   2029,
+   2030
+  ],
+  "rho_nonzero_first_year_by_person": [
+   2039,
+   2040
+  ],
+  "zeta_first10_by_person": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64722,
+    70606
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    26107
+   ]
+  ],
+  "zeta_last3_by_person": [
+   [
+    70606,
+    70606,
+    0
+   ],
+   [
+    28480,
+    28480,
+    70606
+   ]
+  ],
+  "survivor": {
+   "survivor_idx": 1,
+   "death_year_n": 34,
+   "claim_age": 95.0,
+   "annual_at_death": 70605.6
+  }
+ }
+}

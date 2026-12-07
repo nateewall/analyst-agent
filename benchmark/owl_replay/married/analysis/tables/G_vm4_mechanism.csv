@@ -1,0 +1,4 @@
+set,paths,above_plan_py_V0,above_plan_py_VM4,cut_py,missed_py,short_py,undone_py,paths_with_cut,undone_py_on_paths_without_cut,above_plan_py_VM4_on_paths_without_cut,year_level_undone_and_cut_py,year_level_short_and_cut_py,year_level_undone_with_conversion_py,year_level_check_matches_grid,miss_rate_pct,cut_pct_of_above_plan_V0
+married M1,8000,8904,8898,164,133,7391,125,128,121,7129,0,26,108,True,81.09756097560975,1.8418688230008984
+single versions,8000,48228,47593,5507,3468,27037,10561,2942,7476,14883,240,400,6271,True,62.97439622298892,11.418677946421166
+single 52 (broad),52000,42372,42294,375,205,32988,727,320,715,39934,12,7,668,True,54.666666666666664,0.8850184083828944

@@ -1,0 +1,28 @@
+{
+ "77": {
+  "replay_heirs": 662018,
+  "nofloor": {
+   "g0_minus_need": 0.0,
+   "owl_bequest": 653128,
+   "conv": "oscillatory (cycle length 2)"
+  },
+  "floor": {
+   "g0_minus_need": 0.0,
+   "owl_bequest": 660694,
+   "conv": "oscillatory"
+  }
+ },
+ "99": {
+  "replay_heirs": 163544,
+  "nofloor": {
+   "g0_minus_need": -4.4,
+   "owl_bequest": 160121,
+   "conv": "oscillatory"
+  },
+  "floor": {
+   "g0_minus_need": -7.1,
+   "owl_bequest": 163217,
+   "conv": "oscillatory"
+  }
+ }
+}

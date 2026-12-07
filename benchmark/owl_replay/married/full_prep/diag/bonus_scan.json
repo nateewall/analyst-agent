@@ -1,0 +1,3719 @@
+{
+ "plans": 512,
+ "with_residual": 48,
+ "rows": [
+  {
+   "case": "BU-4_r0",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r4",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r4",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r5",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r5",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r6",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r6",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r7",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r7",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.53
+   },
+   "max_abs": 3.53
+  },
+  {
+   "case": "IV-2_r2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r4",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 3)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r4",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r5",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.05
+   },
+   "max_abs": 3.05
+  },
+  {
+   "case": "IV-2_r5",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -4.14
+   },
+   "max_abs": 4.14
+  },
+  {
+   "case": "IV-2_r6",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r6",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r7",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -2.68
+   },
+   "max_abs": 2.68
+  },
+  {
+   "case": "IV-2_r7",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.28
+   },
+   "max_abs": 3.28
+  },
+  {
+   "case": "IV-3_r0",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r0",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -2.05,
+    "2": -3.09
+   },
+   "max_abs": 3.09
+  },
+  {
+   "case": "IV-3_r1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -1.23,
+    "1": -2.3,
+    "2": -3.44
+   },
+   "max_abs": 3.44
+  },
+  {
+   "case": "IV-3_r3",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r3",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r4",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {
+    "1": 1.13,
+    "2": 27.36
+   },
+   "max_abs": 27.36
+  },
+  {
+   "case": "IV-3_r4",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.41
+   },
+   "max_abs": 3.41
+  },
+  {
+   "case": "IV-3_r5",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r5",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -2.04,
+    "1": -3.54,
+    "2": -4.86
+   },
+   "max_abs": 4.86
+  },
+  {
+   "case": "IV-3_r6",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r6",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -3.08,
+    "2": -4.45
+   },
+   "max_abs": 4.45
+  },
+  {
+   "case": "IV-3_r7",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r7",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r0",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r0",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r4",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r4",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r5",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r5",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r6",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r6",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r7",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r7",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r4",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r4",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r5",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r5",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r6",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r6",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r7",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r7",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r4",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r4",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r5",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r5",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r6",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r6",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r7",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r7",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r1",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r2",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r3",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r3",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r5",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r5",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r6",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 4)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r6",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r7",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r7",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r0",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r0",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r3",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r3",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r4",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r4",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r5",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r5",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r6",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r6",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r7",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r7",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0@single",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 3)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0@single",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1@single",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1@single",
+   "plan": "base",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2@single",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r2@single",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {
+    "1": 4.31
+   },
+   "max_abs": 4.31
+  },
+  {
+   "case": "IV-2_r2@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r0@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r0@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r1@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r1@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r3@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r3@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r0@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r0@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1@single",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2@single",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0@single",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 4)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1@single",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3@single",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3@single",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1@S2",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2@S2",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r4@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r4@S2",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r5@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r5@S2",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r6@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r6@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r7@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r7@S2",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.53
+   },
+   "max_abs": 3.53
+  },
+  {
+   "case": "IV-2_r2@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r2@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3@S2",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r4@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r4@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r5@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r5@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -4.14
+   },
+   "max_abs": 4.14
+  },
+  {
+   "case": "IV-2_r6@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r6@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r7@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r7@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.28
+   },
+   "max_abs": 3.28
+  },
+  {
+   "case": "IV-3_r0@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r0@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -2.05,
+    "2": -3.09
+   },
+   "max_abs": 3.09
+  },
+  {
+   "case": "IV-3_r1@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r1@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -21.63
+   },
+   "max_abs": 21.63
+  },
+  {
+   "case": "IV-3_r2@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -1.23,
+    "1": -2.3,
+    "2": -3.44
+   },
+   "max_abs": 3.44
+  },
+  {
+   "case": "IV-3_r3@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r3@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r4@S2",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r4@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r5@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -2.1,
+    "1": -2.95
+   },
+   "max_abs": 2.95
+  },
+  {
+   "case": "IV-3_r5@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -2.04,
+    "1": -3.54,
+    "2": -4.86
+   },
+   "max_abs": 4.86
+  },
+  {
+   "case": "IV-3_r6@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r6@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r7@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -1.64,
+    "2": -2.42
+   },
+   "max_abs": 2.42
+  },
+  {
+   "case": "IV-3_r7@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -1.6,
+    "2": -2.54
+   },
+   "max_abs": 2.54
+  },
+  {
+   "case": "IV-5_r0@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r0@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r4@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r4@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r5@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r5@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r6@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r6@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r7@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r7@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2@S2",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r4@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r4@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r5@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r5@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r6@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r6@S2",
+   "plan": "base",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r7@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r7@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r4@S2",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r4@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r5@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r5@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r6@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r6@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r7@S2",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r7@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r3@S2",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r3@S2",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 3)",
+   "years": {
+    "1": 427.34,
+    "2": 8.45
+   },
+   "max_abs": 427.34
+  },
+  {
+   "case": "SR-3_r0@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r0@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r4@S2",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r4@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r5@S2",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r5@S2",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r4@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r4@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r5@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r5@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r6@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r6@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r7@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r7@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.53
+   },
+   "max_abs": 3.53
+  },
+  {
+   "case": "IV-2_r2@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r2@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r4@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r4@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r5@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r5@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -4.14
+   },
+   "max_abs": 4.14
+  },
+  {
+   "case": "IV-2_r6@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r6@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r7@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r7@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.28
+   },
+   "max_abs": 3.28
+  },
+  {
+   "case": "IV-3_r0@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r0@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r1@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r1@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -1.23,
+    "1": -2.3,
+    "2": -3.44
+   },
+   "max_abs": 3.44
+  },
+  {
+   "case": "IV-3_r3@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r3@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r4@S2-60",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {
+    "2": -3.24
+   },
+   "max_abs": 3.24
+  },
+  {
+   "case": "IV-3_r4@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.41
+   },
+   "max_abs": 3.41
+  },
+  {
+   "case": "IV-3_r5@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -2.1,
+    "1": -2.95
+   },
+   "max_abs": 2.95
+  },
+  {
+   "case": "IV-3_r5@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -2.04,
+    "1": -3.54,
+    "2": -4.86
+   },
+   "max_abs": 4.86
+  },
+  {
+   "case": "IV-3_r6@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r6@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r7@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -1.64,
+    "2": -2.42
+   },
+   "max_abs": 2.42
+  },
+  {
+   "case": "IV-3_r7@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -1.6,
+    "2": -2.54
+   },
+   "max_abs": 2.54
+  },
+  {
+   "case": "IV-5_r0@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r0@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r4@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r4@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r5@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r5@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r6@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r6@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r7@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r7@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2@S2-60",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r4@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r4@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r5@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r5@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r6@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r6@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r7@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r7@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r4@S2-60",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r4@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r5@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r5@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r6@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r6@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r7@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r7@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r1@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r1@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r2@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r2@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r3@S2-60",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r3@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -427.34,
+    "2": -40.72
+   },
+   "max_abs": 427.34
+  },
+  {
+   "case": "SR-2_r5@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r5@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r6@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r6@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r7@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r7@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r0@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r0@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r1@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r1@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r2@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r2@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r3@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r3@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r4@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r4@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r5@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r5@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r6@S2-60",
+   "plan": "optimized",
+   "convergence": "max iteration",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r6@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r7@S2-60",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r7@S2-60",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r0@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r1@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r2@S1",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r3@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r4@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r4@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r5@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r5@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r6@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r6@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r7@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BU-4_r7@S1",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r0@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r1@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.53
+   },
+   "max_abs": 3.53
+  },
+  {
+   "case": "IV-2_r2@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r2@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r3@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r4@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r4@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r5@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r5@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -4.14
+   },
+   "max_abs": 4.14
+  },
+  {
+   "case": "IV-2_r6@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r6@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r7@S1",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-2_r7@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.28
+   },
+   "max_abs": 3.28
+  },
+  {
+   "case": "IV-3_r0@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -6.57
+   },
+   "max_abs": 6.57
+  },
+  {
+   "case": "IV-3_r0@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -2.05,
+    "2": -3.09
+   },
+   "max_abs": 3.09
+  },
+  {
+   "case": "IV-3_r1@S1",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r1@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r2@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -1.23,
+    "1": -2.3,
+    "2": -3.44
+   },
+   "max_abs": 3.44
+  },
+  {
+   "case": "IV-3_r3@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r3@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r4@S1",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {
+    "2": -3.24
+   },
+   "max_abs": 3.24
+  },
+  {
+   "case": "IV-3_r4@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "2": -3.41
+   },
+   "max_abs": 3.41
+  },
+  {
+   "case": "IV-3_r5@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -2.1,
+    "1": -2.95
+   },
+   "max_abs": 2.95
+  },
+  {
+   "case": "IV-3_r5@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "0": -2.04,
+    "1": -3.54,
+    "2": -4.86
+   },
+   "max_abs": 4.86
+  },
+  {
+   "case": "IV-3_r6@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r6@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-3_r7@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -1.64,
+    "2": -2.42
+   },
+   "max_abs": 2.42
+  },
+  {
+   "case": "IV-3_r7@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {
+    "1": -1.6,
+    "2": -2.54
+   },
+   "max_abs": 2.54
+  },
+  {
+   "case": "IV-5_r0@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r0@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r1@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r2@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r3@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r4@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r4@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r5@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r5@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r6@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r6@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r7@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-5_r7@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r0@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r1@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2@S1",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r2@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r3@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r4@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r4@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r5@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r5@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r6@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r6@S1",
+   "plan": "base",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r7@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "IV-7_r7@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r0@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r1@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r2@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r3@S1",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r4@S1",
+   "plan": "optimized",
+   "convergence": "monotonic",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r4@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r5@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r5@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r6@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r6@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r7@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "BR-7_r7@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r2@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r2@S1",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {
+    "2": 26.05
+   },
+   "max_abs": 26.05
+  },
+  {
+   "case": "SR-2_r3@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-2_r3@S1",
+   "plan": "base",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {
+    "1": -266.8,
+    "2": -85.61
+   },
+   "max_abs": 266.8
+  },
+  {
+   "case": "SR-3_r0@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r0@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r1@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r1@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r3@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r3@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r4@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r4@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r5@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r5@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r6@S1",
+   "plan": "optimized",
+   "convergence": "oscillatory (cycle length 2)",
+   "years": {},
+   "max_abs": 0.0
+  },
+  {
+   "case": "SR-3_r6@S1",
+   "plan": "base",
+   "convergence": "oscillatory",
+   "years": {},
+   "max_abs": 0.0
+  }
+ ]
+}

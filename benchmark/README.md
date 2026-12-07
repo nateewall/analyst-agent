@@ -14,6 +14,7 @@ Synthetic benchmark inputs for the mccheck Monte Carlo checker (Build Playbook P
 | `ranges/retirees.py` | The specs the analyst-agent prototype draws from: every record retired before 2026, with no data gap (P8) and nothing Owl cannot model. `python3 -m benchmark.ranges.retirees` |
 | `ranges/ride_alongs.yaml` | Side claims `mccheck_lite` saw fire in 70%+ of a spec's draws; `build.py` adds them to the labels as secondary |
 | `mccheck_lite/` | A rough first checker: draws records from each spec, projects them at median returns, runs rough signature tests and writes `results/report.md` |
+| `owl_replay/` | The replay study: a decision rule that replays an Owl plan on market paths, tested against Owl's per-path hindsight re-solve for single and married retirees. Start with its `README.md` |
 
 The 77 specs cover the 11 claims in slots P1 to P5 and P8, P7 for every claim except tax bracket usage (no coherent partner), and P6 for IRA phase-out pressure. At three draws per spec they give 231 sampled records before mccheck accepts or rejects any.
 

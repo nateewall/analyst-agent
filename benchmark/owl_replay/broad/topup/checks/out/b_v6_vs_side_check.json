@@ -1,0 +1,182 @@
+{
+ "paths_new": 104000,
+ "paths_side": 104000,
+ "unmatched_rows": 0,
+ "v0_success_mismatches": 0,
+ "v0_first_fail_mismatches": 0,
+ "v0_min_ratio_mismatches": 0,
+ "v0_lifetime_tax_mismatches": 0,
+ "v0_bequest_real_mismatches": 0,
+ "v6_success_mismatches": 0,
+ "v6_first_fail_mismatches": 0,
+ "v6_min_ratio_mismatches": 0,
+ "v6_lifetime_tax_mismatches": 0,
+ "v6_bequest_real_mismatches": 0,
+ "counts_mc100_10_scenarios": {
+  "v0_fails": 34843,
+  "v6_fails": 33559,
+  "v7_fails": 34023,
+  "v6_funds_where_v0_fails": 1323,
+  "v6_fails_where_v0_funds": 39,
+  "v7_funds_where_v0_fails": 836,
+  "v7_fails_where_v0_funds": 16,
+  "v7_funds_where_v6_fails": 37,
+  "v7_fails_where_v6_funds": 501,
+  "note": "sanity read only; the Owl classes (rule failure, tie, market) are for the run agent"
+ },
+ "side_check_json_totals": {
+  "v0_fails": 34843,
+  "v6_fails": 33559,
+  "v6_funds_where_v0_fails": 1323,
+  "v6_fails_where_v0_funds": 39
+ },
+ "totals_match_side_check_json": true,
+ "events_main_replay_totals": {
+  "V0/cap_cut_then_topup_pretax": {
+   "path_years": 40463,
+   "paths": 17770,
+   "usd_real": 84582939.8,
+   "path_years_total": 3066000
+  },
+  "V0/roth_while_pretax_left": {
+   "path_years": 0,
+   "paths": 0,
+   "usd_real": 0.0,
+   "path_years_total": 3066000
+  },
+  "V0/topup_any": {
+   "path_years": 1770033,
+   "paths": 103125,
+   "usd_real": 31820554207.91,
+   "path_years_total": 3066000
+  },
+  "V0/topup_pretax": {
+   "path_years": 899275,
+   "paths": 81958,
+   "usd_real": 15139630183.42,
+   "path_years_total": 3066000
+  },
+  "V0/topup_pretax_in_room": {
+   "path_years": 842119,
+   "paths": 76355,
+   "usd_real": 9751679832.67,
+   "path_years_total": 3066000
+  },
+  "V0/topup_pretax_over_cap": {
+   "path_years": 624835,
+   "paths": 79338,
+   "usd_real": 5387949722.8,
+   "path_years_total": 3066000
+  },
+  "V0/topup_raised_income_over_cap": {
+   "path_years": 652657,
+   "paths": 86175,
+   "usd_real": 8143302661.63,
+   "path_years_total": 3066000
+  },
+  "V0/topup_roth": {
+   "path_years": 490409,
+   "paths": 62451,
+   "usd_real": 14107344216.72,
+   "path_years_total": 3066000
+  },
+  "V6/cap_cut_then_topup_pretax": {
+   "path_years": 4111,
+   "paths": 1269,
+   "usd_real": 26979698.68,
+   "path_years_total": 3066000
+  },
+  "V6/roth_while_pretax_left": {
+   "path_years": 1092829,
+   "paths": 75101,
+   "usd_real": 15237463731.46,
+   "path_years_total": 3066000
+  },
+  "V6/topup_any": {
+   "path_years": 1740416,
+   "paths": 103125,
+   "usd_real": 21751740506.6,
+   "path_years_total": 3066000
+  },
+  "V6/topup_pretax": {
+   "path_years": 150549,
+   "paths": 33328,
+   "usd_real": 3485401289.98,
+   "path_years_total": 3066000
+  },
+  "V6/topup_pretax_in_room": {
+   "path_years": 146359,
+   "paths": 32800,
+   "usd_real": 2040483373.68,
+   "path_years_total": 3066000
+  },
+  "V6/topup_pretax_over_cap": {
+   "path_years": 89837,
+   "paths": 29237,
+   "usd_real": 1444917915.44,
+   "path_years_total": 3066000
+  },
+  "V6/topup_raised_income_over_cap": {
+   "path_years": 122561,
+   "paths": 46490,
+   "usd_real": 1823233848.91,
+   "path_years_total": 3066000
+  },
+  "V6/topup_roth": {
+   "path_years": 1113902,
+   "paths": 75235,
+   "usd_real": 15557124381.56,
+   "path_years_total": 3066000
+  },
+  "V7/cap_cut_then_topup_pretax": {
+   "path_years": 1427,
+   "paths": 393,
+   "usd_real": 8392773.56,
+   "path_years_total": 3066000
+  },
+  "V7/roth_while_pretax_left": {
+   "path_years": 699388,
+   "paths": 70807,
+   "usd_real": 5816952770.49,
+   "path_years_total": 3066000
+  },
+  "V7/topup_any": {
+   "path_years": 1761692,
+   "paths": 103125,
+   "usd_real": 28508225956.15,
+   "path_years_total": 3066000
+  },
+  "V7/topup_pretax": {
+   "path_years": 991237,
+   "paths": 75974,
+   "usd_real": 11405554486.52,
+   "path_years_total": 3066000
+  },
+  "V7/topup_pretax_in_room": {
+   "path_years": 989791,
+   "paths": 75915,
+   "usd_real": 11195356657.7,
+   "path_years_total": 3066000
+  },
+  "V7/topup_pretax_over_cap": {
+   "path_years": 19293,
+   "paths": 4842,
+   "usd_real": 210197828.81,
+   "path_years_total": 3066000
+  },
+  "V7/topup_raised_income_over_cap": {
+   "path_years": 52816,
+   "paths": 23610,
+   "usd_real": 292010264.06,
+   "path_years_total": 3066000
+  },
+  "V7/topup_roth": {
+   "path_years": 996445,
+   "paths": 72264,
+   "usd_real": 14427838826.7,
+   "path_years_total": 3066000
+  }
+ },
+ "ok": true,
+ "wall_s": 70.2
+}

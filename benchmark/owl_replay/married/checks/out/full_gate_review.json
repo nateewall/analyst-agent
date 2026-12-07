@@ -1,0 +1,255 @@
+{
+ "check": "full grid: gate review of the preparation checks",
+ "date_pin": "2026-12-06",
+ "verdict": "strict gates fail on E3 (2 cells), E4 (4 plans) and E7 (15 cells); every failure is on Owl's side (its accepted loop iterate is off its own exact formulas) or in E7's harness tolerances (a 0.1% bequest floor and cent-exact pins); none points at the replay",
+ "gates": {
+  "feasibility": {
+   "ok": true,
+   "totals_by_arm": {
+    "M1": {
+     "ok": 62,
+     "owl_failed": 26
+    },
+    "single": {
+     "ok": 24,
+     "owl_failed": 20
+    },
+    "S2": {
+     "ok": 52,
+     "owl_failed": 10
+    },
+    "S2-60": {
+     "ok": 62
+    },
+    "S1": {
+     "ok": 56,
+     "owl_failed": 6
+    }
+   },
+   "crashed": [],
+   "stamp_bad": []
+  },
+  "E2": {
+   "pass": true,
+   "solved_plans": 512
+  },
+  "E4": {
+   "pass": false,
+   "pass_by_arm": {
+    "M1": "124/124",
+    "single": "44/48",
+    "S2": "104/104",
+    "S2-60": "124/124",
+    "S1": "112/112"
+   },
+   "failing": [
+    "BU-4_r0@single optimized",
+    "BU-4_r1@single optimized",
+    "BU-4_r1@single base",
+    "BU-4_r2@single optimized"
+   ],
+   "failing_convergence": {
+    "BU-4_r0@single optimized": "oscillatory (cycle length 3)",
+    "BU-4_r1@single optimized": "max iteration",
+    "BU-4_r1@single base": "max iteration",
+    "BU-4_r2@single optimized": "max iteration"
+   },
+   "state_income_tax": {
+    "plans_with_a_state_row": 512,
+    "plans_with_owl_state_tax": 72,
+    "states_with_owl_state_tax": [
+     "CA",
+     "MN",
+     "NJ",
+     "NY",
+     "OR"
+    ],
+    "pass": "512/512",
+    "owl_loop_max_abs_year_diff_all": 0.0952,
+    "plain_max_abs_year_diff_all": 112.9107,
+    "plans_without_a_state_row_st_T_n_zero": "0/0"
+   },
+   "mechanism": "Medicare only (the state item passes 512/512). (a) Owl's stored M_n is not the IRMAA tier of its own MAGI two years back (MAGI $18k-$71k from the nearest threshold; the replay's formula gives the same premium as the tier at Owl's MAGI): Owl's loop residual. (b) On the mean path the replay's MAGI is $29k-$41k higher, following Owl's taxable-SS (Psi) residuals of up to $42,812 in these plans (iteration-limit plans); under owl_loop E3 passes on all four. Owl's Medicare is never substituted (it is reported)."
+  },
+  "state_tax_mean_path": {
+   "ok": true,
+   "plans": 512,
+   "plans_with_owl_state_tax": 72,
+   "owl_loop_max_abs_year_diff": 0.267,
+   "owl_loop_lifetime_diff_pct_range": [
+    -9e-05,
+    0.00079
+   ],
+   "plain_max_abs_year_diff": 111.5964,
+   "fidelity_max_abs": 0.002762,
+   "note": "every ok plan has a state row; Owl's state tax is non-zero on 72 plans (IV-5: NY, MN, CA, NJ, OR); SR-5 has no ok setup, so no SR-5 plan is checked"
+  },
+  "E3": {
+   "ok": false,
+   "by_arm": {
+    "M1": "124/124",
+    "S2": "103/104",
+    "S2-60": "123/124",
+    "S1": "112/112",
+    "single": "48/48"
+   },
+   "failing": [
+    "SR-2_r3@S2 base",
+    "SR-2_r3@S2-60 base"
+   ],
+   "failing_convergence": {
+    "SR-2_r3@S2 base": "oscillatory (cycle length 3)",
+    "SR-2_r3@S2-60 base": "oscillatory"
+   },
+   "mechanism": "the senior bonus, which owl_loop does not substitute. In year 1 the deduction Owl's LP used (e_n) is $427.34 off the exact deduction at Owl's own accepted MAGI (the bonus phases out above $150,000 joint MAGI): S2 base e_n 48,494.00 against 48,066.66 at MAGI 153,561 (federal +$94.01 = 427.34 x 22%; year 2 +$1.86 = 8.45 x 22%); S2-60 base e_n 48,066.66 against 48,494.00 at MAGI 127,361 (-$51.28 = 427.34 x 12%; year 2 -$4.88 = 40.72 x 12%). Compounded to n_d these give the n_d balance errors -0.0247% and +0.0144% (bar 0.01%); every other bar is met on both cells.",
+   "senior_bonus_residual_scan": {
+    "plans": 512,
+    "plans_with_e_n_residual_over_1usd": 48,
+    "largest": [
+     {
+      "plan": "SR-2_r3@S2 base",
+      "max_abs": 427.34
+     },
+     {
+      "plan": "SR-2_r3@S2-60 base",
+      "max_abs": 427.34
+     },
+     {
+      "plan": "SR-2_r3@S1 base",
+      "max_abs": 266.8
+     },
+     {
+      "plan": "IV-3_r4 optimized",
+      "max_abs": 27.36
+     }
+    ]
+   },
+   "psi_trace": {
+    "cells_with_loop_residual": 442,
+    "residual_years_by_kind": {
+     "psi": 5027,
+     "ltcg": 36,
+     "niit": 51,
+     "medicare": 5
+    }
+   }
+  },
+  "E10_section_A": {
+   "pass": true,
+   "plans": 512,
+   "funded": 512,
+   "min_spending_minus_need": 204.027,
+   "heirs_minus_plan_pct_min_max": [
+    -3.0576,
+    0.2507
+   ],
+   "section_B": {
+    "pass": true,
+    "cells": 2204,
+    "pass_cells": 2204,
+    "scope": "every F03 truth cell of the full grid, every scenario (full_truth_m1_f03, full_truth_single_version, full_truth_s2, full_truth_s2_base, full_truth_s2_60, full_truth_s1)",
+    "gates": "status ok, date_pin, setup from the cache; per-person sums equal the household keys within $0.011; under M1 p2's conversions and withdrawals exactly 0 on every solved path; in the survivor arms the deceased's conversions and withdrawals at most $0.01 from n_d",
+    "by_set": {
+     "full_truth_m1_f03": "1240/1240",
+     "full_truth_single_version": "480/480",
+     "full_truth_s2": "160/160",
+     "full_truth_s2_base": "88/88",
+     "full_truth_s2_60": "124/124",
+     "full_truth_s1": "112/112"
+    },
+    "worst": {
+     "full_truth_m1_f03": {
+      "p2_under_M1": 0.0,
+      "deceased_from_n_d": 0.0,
+      "sum_minus_household": 0.0
+     },
+     "full_truth_single_version": {
+      "p2_under_M1": 0.0,
+      "deceased_from_n_d": 0.0,
+      "sum_minus_household": 0.0
+     },
+     "full_truth_s2": {
+      "p2_under_M1": 0.0,
+      "deceased_from_n_d": 0.0,
+      "sum_minus_household": 0.0
+     },
+     "full_truth_s2_base": {
+      "p2_under_M1": 0.0,
+      "deceased_from_n_d": 0.0,
+      "sum_minus_household": 0.0
+     },
+     "full_truth_s2_60": {
+      "p2_under_M1": 0.0,
+      "deceased_from_n_d": 0.0,
+      "sum_minus_household": 0.0
+     },
+     "full_truth_s1": {
+      "p2_under_M1": 0.0,
+      "deceased_from_n_d": 0.0,
+      "sum_minus_household": 0.0
+     }
+    }
+   }
+  },
+  "E7": {
+   "ok": false,
+   "cells": 166,
+   "pass": 151,
+   "pass_by_spec_arm": {
+    "BR-7 M1": "15/16",
+    "BR-7 S2": "2/4",
+    "BU-4 M1": "16/16",
+    "BU-4 S2": "12/16",
+    "IV-2 M1": "15/16",
+    "IV-2 S2": "2/4",
+    "IV-3 M1": "15/16",
+    "IV-3 S2": "3/4",
+    "IV-5 M1": "16/16",
+    "IV-5 S2": "3/4",
+    "IV-7 M1": "16/16",
+    "IV-7 S2": "3/4",
+    "SR-2 M1": "12/12",
+    "SR-2 S2": "1/2",
+    "SR-3 M1": "16/16",
+    "SR-3 S2": "4/4"
+   },
+   "failing": [
+    "IV-2_r1 base",
+    "IV-3_r6 base",
+    "BR-7_r4 base",
+    "BU-4_r1@S2 optimized",
+    "BU-4_r1@S2 base",
+    "BU-4_r2@S2 optimized",
+    "BU-4_r2@S2 base",
+    "IV-2_r0@S2 base",
+    "IV-2_r1@S2 base",
+    "IV-3_r0@S2 base",
+    "IV-5_r0@S2 base",
+    "IV-7_r1@S2 base",
+    "BR-7_r0@S2 base",
+    "BR-7_r1@S2 base",
+    "SR-2_r3@S2 base"
+   ],
+   "mechanism": {
+    "M1 base, 3 cells (IV-2_r1, IV-3_r6, BR-7_r4)": "the 99.9% bequest floor: these plans leave $2.4M-$2.6M to heirs, and Owl moves the 0.1% floor slack into spending (+$46.73 to +$60.71 a year, heirs exactly at the floor). At a 99.999% floor: +$0.47 to +$0.61.",
+    "S2, 12 cells": "infeasible with exact pins: one of V0's one-holder withdrawals sits cents off a hard bound of Owl's per-person LP (a last-year draw equal to the balance, or a holder's RMD next to the spouse's $1 pre-tax token). With every pin widened to +-$0.05: all 12 solve, first-year spending within +$0.06 to +$11.30 of the need at the 99.9% floor and +$0.01 to +$0.21 at 99.999%."
+   },
+   "relaxed_diagnostic_within_bar": {
+    "floor 0.999 width 0.0": 0,
+    "floor 0.999 width 0.05": 12,
+    "floor 0.999 width 1.0": 12,
+    "floor 0.99999 width 0.0": 3,
+    "floor 0.99999 width 0.05": 15,
+    "floor 0.99999 width 1.0": 15
+   },
+   "relaxed_diagnostic_g0_minus_need_range_floor_99999_width_005": [
+    0.01,
+    0.61
+   ]
+  }
+ },
+ "options_for_the_owner": [
+  "accept: keep every plan, flag the 6 E3/E4 plans (Owl loop exits: 3 at the iteration limit, 2 in a 3-cycle, 1 oscillatory) as Owl loop residual, and re-state E7's tolerances (floor 99.999%, pins +-$0.05) for the record, E7 as run stays recorded",
+  "drop: remove the E3/E4 plans (SR-2_r3@S2 base, SR-2_r3@S2-60 base, BU-4_r0/r1/r2@single) from the replay sets; this does not affect E7, which is a harness tolerance"
+ ]
+}

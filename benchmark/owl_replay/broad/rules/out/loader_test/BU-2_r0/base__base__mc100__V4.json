@@ -1,0 +1,1 @@
+{"schema":"broad-replay-cell-1","case":"BU-2_r0","plan":"base","scenario":"base","bank":"mc100","variant":"V4","variant_label":"V0 with no conversions (x = 0)","settings":{"tol":2e-05,"tie":0.001,"bisect":20,"fill_rel":0.25},"status":"skipped","reason":"V4 runs on the optimized plan only (the base plan converts nothing)","setup_s":0.011}

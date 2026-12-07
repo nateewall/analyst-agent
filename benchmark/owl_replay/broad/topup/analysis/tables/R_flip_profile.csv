@@ -1,0 +1,5 @@
+variant,set,failing_rule,paths,first_fail_in_last_year,first_fail_in_last_year_pct,worst_year_spend_pct_of_need_median,worst_year_spend_pct_of_need_min,sustainable_gap_pct_median,sustainable_gap_pct_max,owl_margin_pct_median
+V7,"rescues (V0 fails, variant funds)",V0,836,823,98.44497607655502,88.44730000000001,36.3739,0.33336018990175464,1.4305000000000123,0.8790599989366488
+V7,"breaks (V0 funds, variant fails)",V7,16,15,93.75,95.56035,55.3177,0.07381694825466245,0.38261538461538125,0.47937633821036885
+V6,"rescues (V0 fails, variant funds)",V0,1323,1226,92.66817838246409,84.03659999999999,27.5011,0.4769333333333403,2.4540000000000006,0.685570865828522
+V6,"breaks (V0 funds, variant fails)",V6,39,35,89.74358974358975,89.3426,48.5697,0.26502025086511116,0.8150172413793122,0.594521739130438

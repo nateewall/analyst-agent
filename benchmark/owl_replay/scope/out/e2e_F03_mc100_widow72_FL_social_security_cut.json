@@ -1,0 +1,169 @@
+{
+ "cfg": {
+  "cfg": "F03",
+  "warm": true,
+  "relTol": true,
+  "proc": true,
+  "damp": 0.3
+ },
+ "case": "widow72_FL",
+ "bank": "mc100",
+ "scenario": "social_security_cut",
+ "reps": 1,
+ "median": {
+  "A_optimum_base_params_s": 0.13,
+  "B_rule_figures_s": 1.149,
+  "first_answer_s": 1.279,
+  "C0_templates_s": 0.009,
+  "C0_stress_band_select_s": 0.219,
+  "C1_owl_s": 0.539,
+  "C2_owl_s": 0.641,
+  "C3_owl_s": 0.375,
+  "C_check_s": 1.784,
+  "checked_answer_s": 3.063,
+  "D0_rank_s": 0.789,
+  "D1_owl_s": 0.486,
+  "D2_owl_s": 0.216,
+  "D_tail_check_s": 1.492,
+  "total_s": 4.555
+ },
+ "runs": [
+  {
+   "A_optimum_base_params_s": 0.13,
+   "B_rule_figures_s": 1.149,
+   "first_answer_s": 1.279,
+   "C0_templates_s": 0.009,
+   "C0_stress_band_select_s": 0.219,
+   "C1_owl_s": 0.539,
+   "C2_owl_s": 0.641,
+   "C3_owl_s": 0.375,
+   "C_check_s": 1.784,
+   "checked_answer_s": 3.063,
+   "D0_rank_s": 0.789,
+   "D1_owl_s": 0.486,
+   "D2_owl_s": 0.216,
+   "D_tail_check_s": 1.492,
+   "total_s": 4.555
+  }
+ ],
+ "counts": {
+  "n_paths": 100,
+  "C1_jobs": 27,
+  "C2_jobs": 32,
+  "C3_jobs": 20,
+  "D1_jobs": 34,
+  "D2_jobs": 20,
+  "band": {
+   "base": 8,
+   "optimized": 8
+  }
+ },
+ "rule_figures": {
+  "base": {
+   "probability_of_success": 0.64,
+   "shortfall_severity": 0.07861328125,
+   "sustainable_spending": 51351.5625,
+   "median_net_to_heirs": 129177.25495972105,
+   "healthcare_risk": 0.040000000000000036,
+   "early_retirement_risk": 0.2,
+   "inflation_risk": 0.24
+  },
+  "optimized": {
+   "probability_of_success": 0.65,
+   "shortfall_severity": 0.083984375,
+   "sustainable_spending": 51175.78125,
+   "median_net_to_heirs": 127035.9195775642,
+   "healthcare_risk": 0.040000000000000036,
+   "early_retirement_risk": 0.2,
+   "inflation_risk": 0.24
+  }
+ },
+ "checked_figures": {
+  "base": {
+   "probability_of_success": 0.68,
+   "shortfall_severity": 0.08052925000000002,
+   "sustainable_spending": 51530.954000000005,
+   "median_net_to_heirs": 134823.56639119377,
+   "healthcare_risk": 0.040000000000000036,
+   "early_retirement_risk": 0.24000000000000005,
+   "inflation_risk": 0.28
+  },
+  "optimized": {
+   "probability_of_success": 0.7,
+   "shortfall_severity": 0.08807716666666662,
+   "sustainable_spending": 51793.106,
+   "median_net_to_heirs": 143416.53427751022,
+   "healthcare_risk": 0.12,
+   "early_retirement_risk": 0.32,
+   "inflation_risk": 0.32
+  }
+ },
+ "tail_measures": {
+  "base": {
+   "ES_r_pct": 78.7305,
+   "ES_o_pct": 79.2917,
+   "REC_B_pts": 0.5612,
+   "SR_B": 0.0,
+   "SF_r_pts": 21.2695,
+   "SF_o_pts": 20.7083,
+   "worst_s_r_pct": 73.5352,
+   "worst_s_o_pct": 74.0745,
+   "HEAD_T_pct": 54.9609,
+   "LS_T_pts": 0.8325,
+   "LB_T_dollars": -1404.8003,
+   "LB_T_share": -0.001,
+   "AVOID_B": 0.0264
+  },
+  "optimized": {
+   "ES_r_pct": 78.4277,
+   "ES_o_pct": 79.6534,
+   "REC_B_pts": 1.2256,
+   "SR_B": 0.0,
+   "SF_r_pts": 21.5723,
+   "SF_o_pts": 20.3466,
+   "worst_s_r_pct": 73.3398,
+   "worst_s_o_pct": 74.3319,
+   "HEAD_T_pct": 54.5215,
+   "LS_T_pts": 2.2183,
+   "LB_T_dollars": 108418.299,
+   "LB_T_share": 0.0715,
+   "AVOID_B": 0.0568
+  }
+ },
+ "truth": {
+  "base": {
+   "owl_s": 3.87,
+   "figures": {
+    "probability_of_success": 0.68,
+    "shortfall_severity": 0.08052925000000002,
+    "sustainable_spending": 51530.954000000005,
+    "median_net_to_heirs": 134823.56639119377,
+    "healthcare_risk": 0.040000000000000036,
+    "early_retirement_risk": 0.24000000000000005,
+    "inflation_risk": 0.28
+   },
+   "owl_only": 4,
+   "rule_only": 0,
+   "max_abs_pipeline_vs_truth_spend": 0.0,
+   "bottom_recall": 1.0,
+   "top_recall_heirs": 1.0
+  },
+  "optimized": {
+   "owl_s": 4.15,
+   "figures": {
+    "probability_of_success": 0.7,
+    "shortfall_severity": 0.08807716666666662,
+    "sustainable_spending": 51793.106,
+    "median_net_to_heirs": 143416.53427751022,
+    "healthcare_risk": 0.12,
+    "early_retirement_risk": 0.32,
+    "inflation_risk": 0.32
+   },
+   "owl_only": 5,
+   "rule_only": 0,
+   "max_abs_pipeline_vs_truth_spend": 0.0,
+   "bottom_recall": 1.0,
+   "top_recall_heirs": 1.0
+  }
+ }
+}

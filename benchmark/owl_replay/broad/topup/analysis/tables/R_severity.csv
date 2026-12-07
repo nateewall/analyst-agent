@@ -1,0 +1,11 @@
+measure,value
+paths both V0 and V7 fail,34007.0
+"V7 shortfall smaller, paths",21584.0
+"V7 shortfall larger, paths",2793.0
+"V7 minus V0 shortfall, mean, points",-0.19416586871052904
+cells,1040.0
+"per cell V7 minus V0 severity, mean, points",0.021177796989959176
+"per cell composition part, mean, points",0.22863100230936445
+"per cell same-paths part, mean, points",-0.20745320531940525
+"check: largest gap to the cells' stored V0 severity, points",1.5767899775198657e-05
+"check: largest gap to the cells' stored V7 severity, points",1.5767899775198657e-05
