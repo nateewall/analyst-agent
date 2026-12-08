@@ -30,13 +30,22 @@ from analyst_agent.counterfactual import (  # noqa: E402
     workbench_for,
 )
 from analyst_agent.engines import CannotRepresent, OutOfScope  # noqa: E402
-from analyst_agent.engines.owl import owl_engines  # noqa: E402
+from analyst_agent.engines.owl import clock, owl_engines  # noqa: E402
 from analyst_agent.engines.owl.case import OwlCase  # noqa: E402
 from analyst_agent.fixtures import job_loss_at_58, job_loss_at_58_owl  # noqa: E402
 from analyst_agent.logs import MemoryLog  # noqa: E402
 from analyst_agent.placeholders import METRICS, MarketSet  # noqa: E402
 
 TINY = MarketSet("owl-test", 6, 1001, "run")
+DEFAULT_DAY = date(2026, 12, 6)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _default_planning_date():
+    """These tests check the default planning date, whatever the environment sets."""
+    assert Settings().planning_day == DEFAULT_DAY
+    with clock.pinned(DEFAULT_DAY):
+        yield
 
 
 @pytest.fixture(scope="module")
@@ -134,7 +143,7 @@ def test_a_missing_birth_date_is_refused_not_defaulted():
 
 def _with_timeseries(years=None, **columns) -> PlanDocument:
     plan = job_loss_at_58_owl()
-    year = date.today().year
+    year = clock.today().year
     series = {"years": years or [year, year + 1], **columns}
     return plan.model_copy(update={"body": {**plan.body, "timeseries": {"Alex": series}}})
 
@@ -166,7 +175,7 @@ def test_a_working_column_at_zero_is_retired():
 def test_wages_and_contributions_before_the_plan_are_history_not_work():
     # Owl reads the five years before the plan: past wages for the Social Security
     # earnings test, Roth contributions for the five-year rule.
-    two_years_ago = date.today().year - 2
+    two_years_ago = clock.today().year - 2
     plan = _with_timeseries(
         years=[two_years_ago], **{"anticipated wages": [60_000], "Roth IRA ctrb": [7_000]}
     )
@@ -178,7 +187,7 @@ def test_wages_and_contributions_before_the_plan_are_history_not_work():
 
 @pytest.mark.parametrize("offset", [-6, 92 - 58 + 1])
 def test_a_year_outside_the_case_is_malformed_not_out_of_scope(offset):
-    plan = _with_timeseries(years=[date.today().year + offset], **{"anticipated wages": [1]})
+    plan = _with_timeseries(years=[clock.today().year + offset], **{"anticipated wages": [1]})
     with pytest.raises(CannotRepresent, match="outside") as refused:
         OwlCase.from_document(plan)
     assert not isinstance(refused.value, OutOfScope)
@@ -293,7 +302,7 @@ def test_a_schedule_never_beats_a_settled_optimum(engines, plan, solution):
 
 
 def _couple() -> PlanDocument:
-    year = date.today().year
+    year = clock.today().year
     return job_loss_at_58_owl(
         basic_info={
             "names": ["Alex", "Sam"],
@@ -361,7 +370,7 @@ def test_a_loop_that_did_not_settle_is_not_an_optimum(monkeypatch, plan):
 
 def test_the_optimizer_returns_the_strategy_by_person_and_year(solution):
     assert solution.objective == "maxBequest" and solution.objective_value > 0
-    assert solution.first_year == date.today().year
+    assert solution.first_year == clock.today().year
     conversions = solution.decisions["roth_conversion:Alex"]
     assert len(conversions) == len(solution.yearly) and conversions[0] > 0
     assert solution.yearly[0].age == 58
@@ -385,11 +394,14 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
     assert response.status == "answered", response
     assert response.text.startswith("The optimized plan's probability of success is")
     assert Analyst(deps).manifest.engine.startswith("owl-")
+    assert Analyst(deps).manifest.planning_date == "2026-12-06"
+    snapshot = deps.log.of("input_snapshot")[0]
+    assert snapshot.manifest.planning_date == "2026-12-06"
 
 
 def test_a_strategy_from_another_year_is_refused(engines, plan, solution):
     stale = solution.model_copy(update={"first_year": solution.first_year - 1})
-    with pytest.raises(CannotRepresent, match="current year"):
+    with pytest.raises(CannotRepresent, match="planning year"):
         engines.simulator.simulate(plan, stale, TINY)
 
 
@@ -421,3 +433,52 @@ def test_a_card_runs_on_owl_and_labels_its_forms(engines, plan, solution):
     # Six paths are too few for a median; the 10th percentile of spending is steadier.
     spending = next(r for r in card.simulated if r.name == "sustainable_spending")
     assert spending.damage > 0
+
+
+# the planning date -------------------------------------------------------------------
+
+
+def test_the_pin_reaches_every_owl_module_that_reads_the_date():
+    import pathlib
+    import re
+
+    import owlplanner
+
+    def imports_date(text: str) -> bool:
+        names = re.findall(r"^from datetime import (.+)$", text, flags=re.MULTILINE)
+        return any("date" in [n.strip() for n in line.split(",")] for line in names)
+
+    root = pathlib.Path(owlplanner.__file__).parent
+    readers = {
+        "owlplanner." + ".".join(path.relative_to(root).with_suffix("").parts)
+        for path in root.rglob("*.py")
+        if imports_date(path.read_text("utf-8"))
+        and path.relative_to(root).parts[0] not in ("assistant", "cli")
+    }
+    assert "owlplanner.plan" in readers
+    assert readers <= set(clock.OWL_DATE_MODULES)
+    import importlib
+
+    for name in clock.OWL_DATE_MODULES:
+        assert importlib.import_module(name).date.today() == DEFAULT_DAY, name
+
+
+def test_owl_plans_start_in_the_pinned_year_not_the_real_one():
+    assumptions = owl_engines().counterfactual.library().resolve(BASE).assumptions
+    with clock.pinned(date(2031, 6, 1)):
+        plan = job_loss_at_58_owl()
+        built = OwlCase.from_document(plan).build(assumptions)
+        assert int(built.year_n[0]) == 2031
+        assert plan.body["case"]["basic_info"]["date_of_birth"] == ["1973-03-15"]
+        assert isinstance(date(2020, 1, 1), __import__("owlplanner").plan.date)
+    assert clock.current_pin() == DEFAULT_DAY
+    assert int(OwlCase.from_document(job_loss_at_58_owl()).build(assumptions).year_n[0]) == 2026
+
+
+def test_a_second_planning_date_in_one_process_is_refused():
+    with pytest.raises(clock.PinConflict, match="2026-12-06"):
+        owl_engines(Settings(planning_date="2030-01-01"))
+    with pytest.raises(clock.PinConflict):
+        clock.pin(None)
+    owl_engines(Settings())  # the date already in place is fine
+    assert owl_engines().planning_date == "2026-12-06"

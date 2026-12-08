@@ -51,7 +51,6 @@ import os
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import date
 
 import numpy as np
 
@@ -67,7 +66,7 @@ from ...counterfactual import (
 )
 from ...placeholders import METRICS
 from ..base import CannotRepresent
-from . import market
+from . import clock, market
 from .case import OwlCase
 
 ACCOUNTS = ("taxable", "tax_deferred", "tax_free", "hsa")
@@ -148,7 +147,8 @@ class OwlCore:
         return self.case.build(scenario.assumptions)
 
     def first_year(self) -> int:
-        return date.today().year
+        """The year Owl plans start in: the pinned planning date's year (see clock)."""
+        return clock.today().year
 
     def horizon(self) -> int:
         """Plan years under the base assumptions (Owl's N_n)."""
@@ -271,7 +271,7 @@ class OwlCore:
         if strategy.first_year is not None and strategy.first_year != self.first_year():
             raise CannotRepresent(
                 f"strategy {strategy.label!r} starts in {strategy.first_year}; Owl plans start "
-                f"in the current year, {self.first_year()}. Re-run the plan."
+                f"in the planning year, {self.first_year()}. Re-run the plan."
             )
         whole = self.pinned_whole(strategy, carry)
         committed = None if whole else carry.committed_years

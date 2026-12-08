@@ -113,7 +113,8 @@ Work top to bottom. Each block ends with the check that says it is done.
       and is imported only when selected;
     - read "Owl, the prototype engine" in the agent spec: Owl re-plans each simulated
       path with hindsight, so its success rates are optimistic next to a fixed
-      schedule, and its figures change on 1 January for the same inputs.
+      schedule. Its plans start in the year it treats as today, so that date is pinned
+      (`ANALYST_AGENT_PLANNING_DATE`, 2026-12-06 by default) and recorded on each log.
 - [ ] **A contract plan.** Write one retired client as an Owl case: a `PlanDocument` JSON file
       with `schema_version` `owl-case-1` and a body of `{"case": {...}}` in Owl's
       schema (see `fixtures.job_loss_at_58_owl` and `engines/owl/case.py`). Set
@@ -199,10 +200,11 @@ Work top to bottom. Each block ends with the check that says it is done.
       fill brackets that the income valley and bracket usage labels count as unused.
       Decide before the baseline whether to accept the slower option for the base plan
       or to re-check those labels on Owl's base plan;
-    - the records are in 2026 dollars and Owl plans start in the current year, so age
-      the household when the year changes.
+    - the records are in 2026 dollars and Owl plans start in the planning date's year,
+      pinned to 2026-12-06, so the records line up; a later planning year would need
+      the household aged and the balances restated.
 - [ ] Compute the engine side once per plan. Every Owl run is deterministic for a
-      given plan, market set and calendar year. It takes about 64 s for a single
+      given plan, market set and planning date. It takes about 64 s for a single
       retiree and about 100 s for a retired couple, so 250 plans with 5 repeats would
       take roughly 22-35 hours on four cores if repeated in full (roughly 4-6.6 hours
       with the safe speed changes, 2.4-5 hours with the damping change as well;
@@ -356,7 +358,7 @@ more than twenty tuning steps.
 | Weakness rules and labels from the same source | Detection scores cannot catch a rule error the label shares | The expert read, and the library owner's own tests |
 | A silent model fallback in the gateway | Scores would mix two models under one manifest | Confirm in stage 0 that the gateway reports the model that served each call |
 | Owl flatters the plans | Each simulated path is re-planned with hindsight, so success is higher than a fixed schedule would reach | The figures carry their strategy form; the weakness rules and the panel are told; the supplied simulator replaces Owl before any figure is pitched |
-| The calendar year changes the figures | Owl plans start in the current year | Run each benchmark pass within one calendar year, and record the year with the scores |
+| The calendar year changes the figures | Owl plans start in the year it treats as today | The planning date is pinned (2026-12-06 by default) and recorded on every log record's manifest |
 | Retirees only | Four of the eleven weaknesses need wages and are never exercised; scores say nothing about people still working | Report weakness detection only for the weaknesses the set contains; widen the scope after the prototype |
 
 ## Decisions and open points

@@ -21,6 +21,8 @@ class Wording(Frozen):
     input_tokens: int | None = None
     output_tokens: int | None = None
     seconds: float | None = None
+    # What the call cost in USD, when it went through the spend ledger.
+    cost_usd: float | None = None
 
 
 class AgentPolicy(Protocol):

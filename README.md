@@ -111,6 +111,23 @@ factory is called with the `Settings` and returns the component.
 | Weakness library | `ANALYST_AGENT_WEAKNESSES` | `stub` | `WeaknessLibrary` | `weaknesses/base.py` |
 | Market set | `ANALYST_AGENT_MARKET_SET` | `loop-v0`; `owl-mc-v0` on Owl | | `placeholders.py` |
 | Log | `ANALYST_AGENT_LOG` | `memory` | A `LogSink` (or use `jsonl`) | `logs.py` |
+| Planning date | `ANALYST_AGENT_PLANNING_DATE` | `2026-12-06`; `today` for the real date | | `engines/owl/clock.py` |
+| Spend cap | `ANALYST_AGENT_SPEND_CAP_USD`, `ANALYST_AGENT_SPEND_LEDGER` | `25`, `~/.analyst-agent/llm-spend.jsonl`; `off` | | `agent/spend.py` |
+
+The planning date is the day the engines treat as today. Owl starts every plan in that
+year, so it is pinned: without the pin, the same plan gives different figures after
+1 January. It is recorded on every log record's manifest.
+
+The spend cap stops the model-backed policy (`ANALYST_AGENT_POLICY=llm`) before a call
+to the Anthropic API that could take the total past the cap. The total is kept in a
+ledger file that persists across runs; `analyst-agent spend` shows it. The policy makes
+its own retries, and each attempt holds its worst case first, then settles at the price
+of the tokens reported (a timeout or dropped connection is charged its hold), so the
+ledger overstates rather than understates. A ledger line it cannot read stops every
+call until it is fixed. The default model's prices are built in; another model, or a
+provider other than the Anthropic API, needs `ANALYST_AGENT_PRICE_INPUT_PER_MTOK` and
+`ANALYST_AGENT_PRICE_OUTPUT_PER_MTOK` (USD per million tokens) to be metered. A spend
+limit in the Anthropic Console is the backstop.
 
 ```bash
 cp .env.example .env
@@ -193,8 +210,8 @@ uv run python -m benchmark.ranges.retirees
 What Owl's figures mean, and their limits, are in the agent spec under
 [Owl, the prototype engine](docs/agent-spec/README.md#owl-the-prototype-engine). In
 short: Owl re-plans each simulated path knowing the whole path, so its success rates
-are optimistic next to a fixed schedule; its plans start in the current calendar year;
-and it is GPL-3.0, so check its licence before using it in the internal environment.
+are optimistic next to a fixed schedule; its plans start in the planning date's year
+(above); and it is GPL-3.0, so check its licence before using it in the internal environment.
 It is an optional dependency group, imported only when selected.
 
 The counterfactual tools run on Owl too:

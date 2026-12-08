@@ -244,6 +244,7 @@ class Harness:
             input_tokens=wording.input_tokens,
             output_tokens=wording.output_tokens,
             seconds=wording.seconds,
+            cost_usd=wording.cost_usd,
         )
         return {"packet": packet, "wording": wording, "text": wording.text, "route": "guard"}
 

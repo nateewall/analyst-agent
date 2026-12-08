@@ -280,8 +280,10 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
     (within about 0.2% on the demo; borderline verdicts and heirs can move more). A
     third, Owl's damping weight, would bring it to about 7 s but moves borderline
     verdicts and heirs figures further.
-  - Plans start in the current calendar year, so figures change on 1 January for
-    the same inputs. Balances are as of 1 January unless the case sets
+  - Plans start in the year Owl treats as today, which the adapter pins to the
+    planning date (`ANALYST_AGENT_PLANNING_DATE`, 2026-12-06 by default, recorded on
+    every log record's manifest). With `today` instead, figures change on 1 January
+    for the same inputs. Balances are as of 1 January unless the case sets
     `basic_info.start_date` (a missing, null or blank one is 1 January). "today", Owl's
     own default, is refused because the figures would change from day to day, and so
     is 29 February.

@@ -55,21 +55,27 @@ def demo_deps(
     )
 
 
-def job_loss_at_58_owl(**case_overrides) -> PlanDocument:
+def job_loss_at_58_owl(planning_year: int | None = None, **case_overrides) -> PlanDocument:
     """The same household as an Owl case, for ``ANALYST_AGENT_ENGINES=owl``.
 
     Alex has not worked since the job loss and is treated as retired: no wages or
     contributions, spending from this year, Social Security at 67. That keeps the case
     inside the prototype's scope, which covers people in retirement only.
 
-    Owl plans start in the current calendar year, so the birth date is set from it to
-    keep the client 58. Balances and the spending need are in thousands of dollars.
+    Owl plans start in the year it treats as today (the planning date), so the birth
+    date is set from it to keep the client 58. ``planning_year`` defaults to the date
+    pinned in this process, or else the one the Owl engines will pin: the planning date
+    in the environment, or today's with ``today``. Balances and the spending need are in
+    thousands of dollars.
     """
-    from datetime import date
-
+    from .config import Settings
+    from .engines.owl import clock
     from .engines.owl.case import OWL_SCHEMA
 
-    born = date.today().year - 58
+    if planning_year is None:
+        day = clock.current_pin() or Settings.from_env().planning_day or clock.today()
+        planning_year = day.year
+    born = planning_year - 58
     case = {
         "case_name": "retired after a job loss at 58",
         "basic_info": {

@@ -37,14 +37,14 @@ from ...counterfactual import (
 from ...counterfactual.records import plan_version
 from ...placeholders import MarketSet
 from ..base import ENGINE_CONTRACT_VERSION, CannotRepresent, Engines
-from . import market
+from . import clock, market
 from .case import OWL_SCHEMA, OwlCase
 from .core import NotSettled, OwlCore
 
 OWL_VERSION_PIN = "2026.11.19"
 # The adapter's own version: it decides how Owl's output becomes figures, so a change
 # here changes the figures as much as a new Owl release. Bump it with any such change.
-ADAPTER_VERSION = "2"
+ADAPTER_VERSION = "3"  # 3: Owl's today is pinned to the planning date (clock.py)
 
 __all__ = ["OWL_SCHEMA", "OwlCore", "OwlCase", "owl_engines", "owl_library"]
 
@@ -255,19 +255,28 @@ class OwlCounterfactualEngines:
 
 
 def owl_engines(settings: object | None = None) -> Engines:
-    """The factory ``ANALYST_AGENT_ENGINES=owl`` resolves to."""
+    """The factory ``ANALYST_AGENT_ENGINES=owl`` resolves to.
+
+    Pins Owl's today to the settings' planning date (2026-12-06 by default) for the
+    whole process; see clock.py. Without settings, the default planning date is used.
+    """
+    from ...config import Settings
+
     try:
         version = f"owl-{_owl_version()}+adapter{ADAPTER_VERSION}"
     except Exception as error:  # PackageNotFoundError, or a broken install
         raise ImportError(
             "ANALYST_AGENT_ENGINES=owl needs owlplanner: uv sync --group owl"
         ) from error
+    day = (settings if isinstance(settings, Settings) else Settings()).planning_day
+    clock.pin(day)
     cores = _Cores()
     return Engines(
         optimizer=OwlOptimizer(cores, version),
         simulator=OwlSimulator(cores, version),
         contract_version=ENGINE_CONTRACT_VERSION,
         counterfactual=OwlCounterfactualEngines(cores, version),
+        planning_date=day.isoformat() if day else None,
     )
 
 

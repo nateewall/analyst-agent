@@ -1,10 +1,11 @@
-"""A small command line for the scaffold: `analyst-agent demo`, `run`, `doctor`."""
+"""A small command line for the scaffold: `analyst-agent demo`, `run`, `doctor`, `spend`."""
 
 import argparse
 import dataclasses
 import json
 import os
 import sys
+from datetime import date
 from pathlib import Path
 
 from .analyst import Analyst
@@ -57,7 +58,9 @@ def _run_plan(args: argparse.Namespace, plan: PlanDocument) -> int:
 
 def _demo_plan(settings: Settings) -> PlanDocument:
     """The demo household, in the schema the configured engines read."""
-    return job_loss_at_58_owl() if settings.engines == "owl" else job_loss_at_58()
+    if settings.engines != "owl":
+        return job_loss_at_58()
+    return job_loss_at_58_owl(planning_year=(settings.planning_day or date.today()).year)
 
 
 def _demo(args: argparse.Namespace) -> int:
@@ -169,6 +172,8 @@ def _doctor(args: argparse.Namespace) -> int:
     print("keys present in the environment")
     for name in ("ANTHROPIC_API_KEY", "ANALYST_AGENT_LLM_GATEWAY_API_KEY"):
         print(f"  {name:34} {'set' if os.environ.get(name) else 'not set'}")
+    print("spend")
+    print(f"  {_spend_line(settings)}")
     try:
         analyst = Analyst(build_deps(settings, log=MemoryLog()))
     except Exception as error:  # report, do not hide, a plug-in that fails to load
@@ -178,6 +183,39 @@ def _doctor(args: argparse.Namespace) -> int:
     for key, value in analyst.manifest.model_dump().items():
         print(f"  {key:22} {value}")
     print("\nok: every component built. Run `analyst-agent demo` to run the example plan.")
+    return 0
+
+
+def _spend_line(settings: Settings) -> str:
+    from .agent.llm import is_metered
+    from .agent.spend import SpendLedger
+
+    if settings.spend_cap_usd is None:
+        return "the spend cap is off (ANALYST_AGENT_SPEND_CAP_USD=off)"
+    if not is_metered(settings):
+        return (
+            f"provider {settings.llm_provider!r} is not metered, so the "
+            f"${settings.spend_cap_usd:,.2f} cap does not apply to it: set "
+            "ANALYST_AGENT_PRICE_INPUT_PER_MTOK and ANALYST_AGENT_PRICE_OUTPUT_PER_MTOK to cap it"
+        )
+    try:
+        ledger = SpendLedger.from_settings(settings)
+    except Exception as error:  # an unpriced model: say so, do not hide it
+        return f"cannot meter {settings.model!r}: {error}"
+    try:
+        settled, held = ledger.spent()
+    except Exception as error:  # a ledger it cannot read: report it, do not crash
+        return f"cannot read the spend ledger {ledger.path}: {error}"
+    left = ledger.cap_usd - settled - held
+    return (
+        f"${settled:,.4f} spent, ${held:,.4f} held, ${left:,.4f} left of the "
+        f"${ledger.cap_usd:,.2f} cap (ledger {ledger.path})"
+    )
+
+
+def _spend(args: argparse.Namespace) -> int:
+    """Show what the model-backed policy has spent against the cap."""
+    print(_spend_line(Settings.from_env()))
     return 0
 
 
@@ -253,6 +291,9 @@ def main(argv: list[str] | None = None) -> int:
     doctor = commands.add_parser("doctor", help="show and build the configured components")
     doctor.add_argument("--live", action="store_true", help="check the model-backed policy")
     doctor.set_defaults(run=_doctor)
+
+    spend = commands.add_parser("spend", help="show the model spend so far against the cap")
+    spend.set_defaults(run=_spend)
 
     contracts = commands.add_parser(
         "contracts", help="print what the supplied components must return, as JSON schema"

@@ -129,9 +129,10 @@ This is not built. When it is, the harness step and the explanation need:
   Owl's profile-neutral basis, which differs by about 8% on a "smile" profile.
 - **A strategy pinned whole** (the plan as it stands, or a schedule) holds no
   conversion in the extra years of a longer-life scenario.
-- **Plans start in the current calendar year,** with balances as of 1 January unless
-  the case sets `basic_info.start_date` ("today" and 29 February are refused; null or
-  blank is 1 January). A stored strategy from an earlier year is
-  refused, and figures change on 1 January for the same inputs.
+- **Plans start in the planning date's year** (`ANALYST_AGENT_PLANNING_DATE`, pinned to
+  2026-12-06 by default; `today` follows the real date, and then figures change on
+  1 January for the same inputs), with balances as of 1 January unless the case sets
+  `basic_info.start_date` ("today" and 29 February are refused; null or blank is
+  1 January). A stored strategy from another year is refused.
 - **The three stress metrics** run on the first quarter of the paths (25 of 100), so
   one path moves them by 4 points.

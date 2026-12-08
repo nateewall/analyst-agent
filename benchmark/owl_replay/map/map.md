@@ -191,7 +191,7 @@ A fixed policy is more pessimistic than Owl. Verified optimized success was 0.64
 
 **Changes**
 
-- Give the simulator its own version (for example `...+replay1`) so the optimizer version stays stable, or bump `ADAPTER_VERSION` to `"3"`. `Engines.version` (`base.py:78-88`) joins both parts in either case.
+- Give the simulator its own version (for example `...+replay1`) so the optimizer version stays stable, or bump `ADAPTER_VERSION` to `"4"` (`"3"` is now the planning-date pin). `Engines.version` (`base.py:78-88`) joins both parts in either case.
 - The tail re-solve key can go either way:
   - inside the simulate key, through `carry.key` or an extra key element: tail fraction, ranking statistic id;
   - or as a new `RunKind` `"tail_resolve"` (`records.py:22`), with the key (scenario_id, values_hash, strategy fingerprint, bank fingerprint, tail spec, ranking statistic). Then replay runs stay cached when the advisor toggles tails.

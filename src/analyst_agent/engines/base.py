@@ -82,6 +82,9 @@ class Engines:
     contract_version: str = ENGINE_CONTRACT_VERSION
     # Set by an engine package that supports scenarios; None otherwise.
     counterfactual: "CounterfactualEngines | None" = None
+    # The date the engines treat as today (YYYY-MM-DD), when they read the calendar
+    # and it is pinned; None otherwise. Recorded on the version manifest.
+    planning_date: str | None = None
 
     @property
     def version(self) -> str:

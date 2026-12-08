@@ -13,13 +13,55 @@ component supplied there:
 A factory named by an import string is called with the `Settings` and returns the
 component. Secrets are never held here: each client reads its own key from the
 environment when it is built.
+
+Two settings hold an experiment still:
+
+    ANALYST_AGENT_PLANNING_DATE  YYYY-MM-DD the engines treat as today (default
+                                 2026-12-06), or "today" for the real date
+    ANALYST_AGENT_SPEND_CAP_USD  the most the model-backed policy may spend on the
+                                 Anthropic API, across runs (default 25), or "off"
 """
 
+import math
 import os
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from datetime import date
 
 DEFAULT_MODEL = "claude-haiku-5-5"
+
+# Owl plans start in the year it reads as today, so every figure depends on it. The
+# replay study ran with this date, and the MVP1 experiment keeps it.
+DEFAULT_PLANNING_DATE = "2026-12-06"
+DEFAULT_SPEND_CAP_USD = 25.0
+DEFAULT_SPEND_LEDGER = "~/.analyst-agent/llm-spend.jsonl"
+
+
+def parse_planning_date(text: str) -> date | None:
+    """A pinned date, or None for "today" (the real date, read on each use)."""
+    text = text.strip()
+    if text.lower() == "today":
+        return None
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        raise ValueError(
+            f"ANALYST_AGENT_PLANNING_DATE {text!r} must be YYYY-MM-DD or 'today'"
+        ) from None
+
+
+def _optional_float(name: str, text: str) -> float | None:
+    if not text or text.lower() == "off":
+        return None
+    try:
+        value = float(text)
+    except ValueError:
+        raise ValueError(f"{name} {text!r} must be a number or 'off'") from None
+    if not math.isfinite(value):
+        raise ValueError(f"{name} {text!r} must be a finite number, or 'off'")
+    if value < 0:
+        raise ValueError(f"{name} must not be negative")
+    return value
 
 
 @dataclass(frozen=True)
@@ -51,10 +93,27 @@ class Settings:
     log: str = "memory"
     log_path: str = "logs/analyst-agent.jsonl"
 
+    # The date the engines treat as today: YYYY-MM-DD, or "today" for the real date.
+    # Recorded on the version manifest.
+    planning_date: str = DEFAULT_PLANNING_DATE
+
+    # A hard stop on what the model-backed policy spends on the Anthropic API, kept in
+    # a ledger that persists across runs. None turns the stop off. The prices are per
+    # million tokens; leave them unset for the default model, whose prices are known.
+    spend_cap_usd: float | None = DEFAULT_SPEND_CAP_USD
+    spend_ledger_path: str = DEFAULT_SPEND_LEDGER
+    price_input_per_mtok: float | None = None
+    price_output_per_mtok: float | None = None
+
     # Recorded on the version manifest. Defaults to the LLM provider's name.
     serving: str | None = None
 
     extra: Mapping[str, str] = field(default_factory=dict)
+
+    @property
+    def planning_day(self) -> date | None:
+        """The pinned planning date, or None when the engines read the real date."""
+        return parse_planning_date(self.planning_date)
 
     @property
     def serving_label(self) -> str:
@@ -87,6 +146,23 @@ class Settings:
             ),
             log=get("ANALYST_AGENT_LOG", "memory"),
             log_path=get("ANALYST_AGENT_LOG_PATH", "logs/analyst-agent.jsonl"),
+            planning_date=_checked_date(get("ANALYST_AGENT_PLANNING_DATE", DEFAULT_PLANNING_DATE)),
+            spend_cap_usd=_optional_float(
+                "ANALYST_AGENT_SPEND_CAP_USD",
+                get("ANALYST_AGENT_SPEND_CAP_USD", str(DEFAULT_SPEND_CAP_USD)),
+            ),
+            spend_ledger_path=get("ANALYST_AGENT_SPEND_LEDGER", DEFAULT_SPEND_LEDGER),
+            price_input_per_mtok=_optional_float(
+                "ANALYST_AGENT_PRICE_INPUT_PER_MTOK", get("ANALYST_AGENT_PRICE_INPUT_PER_MTOK")
+            ),
+            price_output_per_mtok=_optional_float(
+                "ANALYST_AGENT_PRICE_OUTPUT_PER_MTOK", get("ANALYST_AGENT_PRICE_OUTPUT_PER_MTOK")
+            ),
             serving=get("ANALYST_AGENT_SERVING") or None,
             extra={k: v for k, v in env.items() if k.startswith("ANALYST_AGENT_X_")},
         )
+
+
+def _checked_date(text: str) -> str:
+    parse_planning_date(text)
+    return text.strip()

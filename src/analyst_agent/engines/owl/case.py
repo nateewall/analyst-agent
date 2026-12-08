@@ -55,6 +55,7 @@ from typing import Any
 
 from ...contracts import PlanDocument
 from ..base import CannotRepresent, OutOfScope
+from . import clock
 
 OWL_SCHEMA = "owl-case-1"
 UNITS = {"1": 1.0, "k": 1_000.0, "M": 1_000_000.0}
@@ -199,9 +200,9 @@ class OwlCase:
         if options.get("solver", "HiGHS") not in ("HiGHS", "default"):
             raise _refuse("the prototype solves with HiGHS only")
         timeseries = body.get("timeseries") or {}
-        # Owl plans start in the current year and run to each person's birth year plus
-        # life expectancy.
-        first_year = date.today().year
+        # Owl plans start in the year it reads as today (the pinned planning date, see
+        # clock) and run to each person's birth year plus life expectancy.
+        first_year = clock.today().year
         try:
             last_years = {
                 name: int(str(born)[:4]) + int(expectancy)

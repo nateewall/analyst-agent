@@ -524,7 +524,7 @@ Changes this requires:
 Add a sentence to `claims.py` naming the form. Today it discloses only the path count, at lines 235-247.
 
 **Records, cache key and version:**
-- `ADAPTER_VERSION` "2" becomes "3" (`engines/owl/__init__.py:47`). Alternatively, give the simulator its own version suffix, for example `owl-2026.11.19+adapter3+r7c1`, so the optimizer's cache survives. `Engines.version` joins both.
+- `ADAPTER_VERSION` becomes "4" ("3" went to the planning-date pin; `engines/owl/__init__.py`). Alternatively, give the simulator its own version suffix, for example `owl-2026.11.19+adapter3+r7c1`, so the optimizer's cache survives. `Engines.version` joins both.
 - The counterfactual run key (`workbench.py:176-185`) already includes `carry.key`. With the rule id and check spec in the key, nothing else changes.
 - The tail check gets its own `RunKind`, `"tail_resolve"` (`records.py:22`), keyed by scenario id, values hash, strategy fingerprint, bank fingerprint and tail spec (fraction, ranking, rule id). Turning tails on or off then never invalidates a cached replay.
 - The single-run harness record (`harness/run.py:92-115`) has no form field. Put the form in the version string.

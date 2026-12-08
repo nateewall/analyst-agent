@@ -2,10 +2,17 @@
 
 The model is reached through the provider ``ANALYST_AGENT_LLM_PROVIDER`` names. In
 the internal environment that is the LLM gateway, supplied separately.
+
+Calls to the Anthropic API are metered by a `SpendLedger` and stop at the cap in the
+settings (spend.py), as are calls through any provider given prices in the settings.
+A chat model passed in directly is metered only if a ledger is passed with it. A metered
+model must not retry by itself: the policy retries, so the ledger sees every attempt.
 """
 
 import json
+import random
 import time
+from email.utils import parsedate_to_datetime
 from typing import Any
 
 from langchain_core.language_models import BaseChatModel
@@ -16,11 +23,22 @@ from ..contracts import ExplanationPacket, Render
 from ..plugins import PluginError, is_import_string, load_factory
 from .policy import Wording
 from .prompts import render_prompt
+from .spend import SpendLedger, UnpricedUsage, cost_of, worst_case
 
 __all__ = ["DEFAULT_MODEL", "LLMPolicy", "anthropic_chat_model", "chat_model"]
 
+# Retries after a failed attempt: the client's own (anthropic_chat_model), or the
+# policy's when it meters the calls (LLMPolicy._invoke). Each attempt may be billed.
+MAX_RETRIES = 2
+# The anthropic SDK's retry rule, which the policy follows when it retries itself:
+# connection errors, timeouts, 408, 409, 429 and 5xx (unless the response says
+# x-should-retry: false), waiting retry-after when given (up to a minute) or else
+# 0.5 s doubling to 8 s, less up to a quarter at random.
+RETRY_STATUS = frozenset({408, 409, 429})
+INITIAL_RETRY_DELAY, MAX_RETRY_DELAY = 0.5, 8.0
 
-def anthropic_chat_model(settings: Settings) -> BaseChatModel:
+
+def anthropic_chat_model(settings: Settings, *, max_retries: int = MAX_RETRIES) -> BaseChatModel:
     """The Anthropic API, or an Anthropic-compatible endpoint at ANALYST_AGENT_LLM_BASE_URL.
 
     Reads ANTHROPIC_API_KEY from the environment. Thinking is adaptive by default on
@@ -36,7 +54,7 @@ def anthropic_chat_model(settings: Settings) -> BaseChatModel:
         model=settings.model,
         max_tokens=settings.max_tokens,
         effort=settings.effort,
-        max_retries=2,
+        max_retries=max_retries,
         **options,
     )
 
@@ -93,20 +111,187 @@ def _claims_payload(packet: ExplanationPacket) -> str:
     )
 
 
+def is_metered(settings: Settings) -> bool:
+    """The Anthropic API is always metered; another provider when it is given prices."""
+    priced = settings.price_input_per_mtok is not None or settings.price_output_per_mtok is not None
+    return settings.spend_cap_usd is not None and (settings.llm_provider == "anthropic" or priced)
+
+
+def _causes(error: BaseException):
+    seen: BaseException | None = error
+    while seen is not None:
+        yield seen
+        seen = seen.__cause__
+
+
+def _status(error: BaseException) -> int | None:
+    """The HTTP status of a failed call, from the error or the API error it wraps."""
+    for seen in _causes(error):
+        status = getattr(seen, "status_code", None)
+        if isinstance(status, int):
+            return status
+    return None
+
+
+def _headers(error: BaseException) -> Any:
+    for seen in _causes(error):
+        response = getattr(seen, "response", None)
+        if response is not None and getattr(response, "headers", None) is not None:
+            return response.headers
+    return {}
+
+
+def _retry_after(headers: Any) -> float | None:
+    """Seconds from ``retry-after-ms`` or ``retry-after``, if given and at most a minute."""
+    try:
+        seconds = float(headers.get("retry-after-ms")) / 1000.0
+    except (TypeError, ValueError):
+        text = headers.get("retry-after")
+        try:
+            seconds = float(text)
+        except (TypeError, ValueError):
+            try:
+                seconds = parsedate_to_datetime(text).timestamp() - time.time()
+            except (TypeError, ValueError, IndexError):
+                return None
+    return seconds if 0 < seconds <= 60 else None
+
+
+def _retry_delay(error: BaseException, retries_done: int) -> float | None:
+    """Seconds to wait before trying again, or None when the error is final."""
+    import anthropic
+
+    connection = any(isinstance(e, anthropic.APIConnectionError) for e in _causes(error))
+    status = _status(error)
+    headers = _headers(error)
+    flag = str(headers.get("x-should-retry") or "").lower()
+    if flag == "false" or not (
+        connection or flag == "true" or status in RETRY_STATUS or (status or 0) >= 500
+    ):
+        return None
+    after = _retry_after(headers)
+    if after is not None:
+        return after
+    delay = min(INITIAL_RETRY_DELAY * 2.0**retries_done, MAX_RETRY_DELAY)
+    return delay * (1 - 0.25 * random.random())
+
+
+def _usage(reply: AIMessage) -> dict | None:
+    """The reply's usage in Anthropic's terms: ``response_metadata["usage"]`` from the
+    Anthropic API, else LangChain's ``usage_metadata`` (which counts cache reads and
+    writes inside its input tokens)."""
+    usage = reply.response_metadata.get("usage")
+    if isinstance(usage, dict) and usage.get("output_tokens") is not None:
+        return usage
+    meta = reply.usage_metadata
+    if not meta or meta.get("output_tokens") is None:
+        return None
+    details = meta.get("input_token_details") or {}
+    read = int(details.get("cache_read") or 0)
+    written = int(details.get("cache_creation") or 0)
+    return {
+        "input_tokens": max(0, int(meta.get("input_tokens") or 0) - read - written),
+        "output_tokens": int(meta["output_tokens"]),
+        "cache_read_input_tokens": read,
+        "cache_creation_input_tokens": written,
+    }
+
+
 class LLMPolicy:
-    def __init__(self, model: BaseChatModel | None = None, settings: Settings | None = None):
-        self.model = model or chat_model(settings)
+    def __init__(
+        self,
+        model: BaseChatModel | None = None,
+        settings: Settings | None = None,
+        ledger: SpendLedger | None = None,
+    ):
+        # Retries the policy makes itself, when it meters the calls.
+        self.retries = 0
+        if model is None:
+            settings = settings or Settings.from_env()
+            # Check the prices before building the client, so a model with no known
+            # price is refused before anything can be sent.
+            if ledger is None and is_metered(settings):
+                ledger = SpendLedger.from_settings(settings)
+            if ledger is not None and settings.llm_provider == "anthropic":
+                model, self.retries = anthropic_chat_model(settings, max_retries=0), MAX_RETRIES
+            else:
+                model = chat_model(settings)
+        own = getattr(model, "max_retries", None)
+        if ledger is not None and isinstance(own, int) and own > 0:
+            raise PluginError(
+                f"a metered chat model must not retry by itself (it has max_retries={own}): "
+                "the ledger could not see the attempts. Build it with max_retries=0."
+            )
+        self.model = model
+        self.ledger = ledger
+        self._sleep = time.sleep
+        # The reply's ceiling, for the ledger's worst case: the client's own setting.
+        self.max_tokens = int(
+            getattr(model, "max_tokens", None) or (settings or Settings()).max_tokens
+        )
         self.model_id = str(
             getattr(self.model, "model", None)
             or getattr(self.model, "model_name", None)
             or type(self.model).__name__
         )
 
+    def _invoke(self, messages: list) -> tuple[AIMessage, float | None]:
+        """Send the call through the ledger, if there is one. Each attempt is reserved,
+        sent and settled on its own; the cost is the sum over the attempts."""
+        if self.ledger is None:
+            return self.model.invoke(messages), None
+        prompt_bytes = sum(len(str(m.content).encode("utf-8")) for m in messages)
+        hold = worst_case(prompt_bytes, self.max_tokens, 1, self.ledger.price)
+        cost = 0.0
+        for attempt in range(1, self.retries + 2):
+            key = self.ledger.reserve(
+                hold, model=self.model_id, prompt_bytes=prompt_bytes, attempt=attempt
+            )
+            try:
+                reply = self.model.invoke(messages)
+            except BaseException as error:
+                status = _status(error)
+                refused = status is not None and 400 <= status < 500
+                cost += self.ledger.settle(
+                    key,
+                    0.0 if refused else hold,
+                    error=type(error).__name__,
+                    status=status,
+                    basis="refused, not billed" if refused else "unknown, charged the reservation",
+                )
+                delay = _retry_delay(error, attempt - 1) if isinstance(error, Exception) else None
+                if delay is None or attempt > self.retries:
+                    raise
+                self._sleep(delay)
+                continue
+            return reply, cost + self._settle(key, reply, hold)
+        raise AssertionError("unreachable: the last attempt returns or raises")
+
+    def _settle(self, key: str, reply: AIMessage, hold: float) -> float:
+        assert self.ledger is not None
+        usage = _usage(reply)
+        if usage is None:
+            return self.ledger.settle(key, hold, basis="no usage reported, charged the reservation")
+        try:
+            usd = cost_of(usage, self.ledger.price)
+        except UnpricedUsage as error:
+            return self.ledger.settle(key, hold, basis=f"{error}, charged the reservation")
+        return self.ledger.settle(
+            key,
+            usd,
+            basis="usage",
+            input_tokens=usage.get("input_tokens"),
+            output_tokens=usage.get("output_tokens"),
+            cache_read=usage.get("cache_read_input_tokens"),
+            cache_write=usage.get("cache_creation_input_tokens"),
+            inference_geo=usage.get("inference_geo"),
+        )
+
     def word_claims(self, packet: ExplanationPacket, render: Render) -> Wording:
         """Ask the model to word the claims. A declined request returns empty text; the
         guard then blocks it and the code-written reply is sent."""
         started = time.monotonic()
-        reply = self.model.invoke(
+        reply, cost = self._invoke(
             [SystemMessage(render_prompt(render)), HumanMessage(_claims_payload(packet))]
         )
         usage = reply.usage_metadata or {}
@@ -118,4 +303,5 @@ class LLMPolicy:
             input_tokens=usage.get("input_tokens"),
             output_tokens=usage.get("output_tokens"),
             seconds=round(time.monotonic() - started, 3),
+            cost_usd=cost,
         )

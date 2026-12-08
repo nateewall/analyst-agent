@@ -24,7 +24,8 @@ build-backend = "uv_build"
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "benchmark"]
-addopts = "-q"
+# The replay study's scripts are not tests (one is named test_fix.py and reads argv).
+addopts = "-q --ignore=benchmark/owl_replay"
 
 [tool.ruff]
 line-length = 100
