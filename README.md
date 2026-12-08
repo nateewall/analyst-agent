@@ -185,8 +185,11 @@ year, once. The simulator then replays each plan on the 1,000 paths without Owl
 (`engines/owl/replay/`, from the replay study in `benchmark/owl_replay/`): the
 optimized plan by its own rule, drawing and converting the solved plan's share of each
 balance, with any shortfall topped up from taxable, pre-tax, the HSA and Roth last; the
-base plan as it stands by a fixed order, with no Roth conversion. Each simulation takes a
-few seconds: a median of 3.9 s over both plans of the 144 benchmark records
+base plan as it stands by a fixed order, with no Roth conversion. In the optimized plan
+the HSA pays for anything once its holder is 65, above the year's medical costs as
+ordinary income, and is spent down by the plan's end; the base plan still draws the HSA
+last, capped at medical costs. Each simulation takes a few seconds: a median of 3.9 s
+over both plans of the 144 benchmark records
 (`benchmark/mvp1/replay_table.md`).
 A plan the replay does not cover, such as one with a pension or savings held by both
 spouses, is handed to the advisor as `out_of_scope`, with a note that names what is not

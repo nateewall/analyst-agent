@@ -4,8 +4,11 @@ As of 2026-12-06, for `owlplanner` 2026.11.19 with `highspy` 1.16.1 and adapter 
 
 **Since MVP1 step 2 (2026-12-08), the Owl engine no longer simulates with Owl.** Owl
 still optimizes; the simulator is the replay (`engines/owl/replay/`), which plays the
-optimized plan forward by a fixed rule (V0) and the base plan by the fixed order (B0).
-A simulation takes a few seconds on 1,000 paths. Where this page describes simulated
+optimized plan forward by a fixed rule (V0h) and the base plan by the fixed order (B0).
+Since MVP1 step 2b the optimized plan's HSA pays for anything from 65, above the year's
+medical costs as ordinary income, and is spent down by the plan's end; the base plan
+still draws the HSA last, capped at medical costs. A simulation takes a few seconds on
+1,000 paths. Where this page describes simulated
 paths, run times or the unfunded rate, it describes the per-path Owl simulator that
 step 2 replaced. The replay's figures for every MVP1 record are in
 [benchmark/mvp1/replay_table.md](../../benchmark/mvp1/replay_table.md). The replay reads
@@ -230,7 +233,9 @@ Owl holds is an adapter change, likely cheap but not measured.
 
 - Owl's state data taxes Minnesota Social Security in full.
 - Owl enters New Jersey's pension and IRA exclusion as zero.
-- Owl caps HSA withdrawals at qualified medical costs in every year.
+- Owl caps HSA withdrawals at qualified medical costs in every year. Since MVP1 step 2b
+  the replay keeps that cap for the base plan, and for the optimized plan only until
+  the holder is 65.
 - Owl discounts tax-deferred and HSA money left to heirs by the plan's heirs' rate
   (30% in the demo); the checker takes 24% off pre-tax money only and counts the HSA in
   full.
@@ -545,7 +550,8 @@ simulated figures support would mislead.
 ## Speed options
 
 These options were for the per-path Owl simulator. MVP1 step 2 took the last one, a
-replay simulator, with its own rules (V0 and B0) rather than the fixed schedule
+replay simulator, with its own rules (V0h, from the study's V0, and B0) rather than the
+fixed schedule
 measured here.
 
 **Safe to adopt now**, in order of value, all measured on the demo unless marked:

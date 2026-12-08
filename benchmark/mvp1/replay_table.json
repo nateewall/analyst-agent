@@ -2,7 +2,7 @@
  "planning_date": "2026-12-06",
  "market_set": "loop-v0",
  "workers": 4,
- "total_s": 559.9,
+ "total_s": 568.8,
  "rows": [
   {
    "record_id": "BR-7_r0",
@@ -32,28 +32,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.52
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 806,
+     "reaches_65": true,
+     "median": 47212.688849266946,
+     "over_1k": 1.0,
+     "max_nominal": 650063.8005551421
+    },
+    "wall_s": 2.82
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.834,
-     "shortfall_severity": 0.06948423385620103,
-     "sustainable_spending": 93106.81009268951,
-     "median_net_to_heirs": 869071.6095558474,
+     "shortfall_severity": 0.0689978599548339,
+     "sustainable_spending": 93116.34581295386,
+     "median_net_to_heirs": 869993.7102045359,
      "healthcare_risk": 0.03600000000000003,
      "early_retirement_risk": 0.128,
      "inflation_risk": 0.30399999999999994
     },
     "empty_account_draws": {
-     "taxable": 0.438,
-     "tax_deferred": 0.577,
+     "taxable": 0.415,
+     "tax_deferred": 0.567,
      "tax_free": 0.0,
-     "hsa": 0.564,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.636
+     "any": 0.62
     },
     "rescued": 1,
-    "wall_s": 3.18
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 834,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.26
    },
    "stage_0": true
   },
@@ -85,28 +101,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.78
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 693,
+     "reaches_65": true,
+     "median": 40706.080022474074,
+     "over_1k": 0.9985569985569985,
+     "max_nominal": 522127.1395261465
+    },
+    "wall_s": 4.22
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.725,
-     "shortfall_severity": 0.0884695053100584,
-     "sustainable_spending": 73372.3238047453,
-     "median_net_to_heirs": 498550.50423642725,
+     "shortfall_severity": 0.08811092376708972,
+     "sustainable_spending": 73379.63889293518,
+     "median_net_to_heirs": 497699.18442081974,
      "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.15200000000000002,
      "inflation_risk": 0.348
     },
     "empty_account_draws": {
-     "taxable": 0.174,
+     "taxable": 0.168,
      "tax_deferred": 0.584,
      "tax_free": 0.063,
-     "hsa": 0.508,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.597
+     "any": 0.596
     },
     "rescued": 1,
-    "wall_s": 3.35
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 725,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.52
    },
    "stage_0": true
   },
@@ -138,14 +170,22 @@
      "any": 0.0
     },
     "rescued": 6,
-    "wall_s": 4.97
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 575,
+     "reaches_65": true,
+     "median": 1486.9548796953331,
+     "over_1k": 0.7878260869565218,
+     "max_nominal": 19962.12237569267
+    },
+    "wall_s": 4.04
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.624,
-     "shortfall_severity": 0.06935453414916981,
-     "sustainable_spending": 86501.19768094881,
-     "median_net_to_heirs": 232606.58370692126,
+     "shortfall_severity": 0.06934165954589833,
+     "sustainable_spending": 86501.70940266903,
+     "median_net_to_heirs": 232631.58365188725,
      "healthcare_risk": 0.04800000000000004,
      "early_retirement_risk": 0.2,
      "inflation_risk": 0.29200000000000004
@@ -154,12 +194,20 @@
      "taxable": 0.325,
      "tax_deferred": 0.59,
      "tax_free": 0.158,
-     "hsa": 0.522,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.633
     },
     "rescued": 4,
-    "wall_s": 4.1
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 624,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.3
    },
    "stage_0": true
   },
@@ -191,28 +239,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 7.35
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 963,
+     "reaches_65": true,
+     "median": 17200.382067246912,
+     "over_1k": 1.0,
+     "max_nominal": 381726.23495309154
+    },
+    "wall_s": 6.9
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.965,
-     "shortfall_severity": 0.03476047515869169,
-     "sustainable_spending": 81391.6262835617,
-     "median_net_to_heirs": 1155555.0046113334,
+     "shortfall_severity": 0.03479099273681657,
+     "sustainable_spending": 81388.41402499007,
+     "median_net_to_heirs": 1155496.8243047954,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.040000000000000036,
      "inflation_risk": 0.07599999999999996
     },
     "empty_account_draws": {
      "taxable": 0.562,
-     "tax_deferred": 0.54,
+     "tax_deferred": 0.542,
      "tax_free": 0.0,
-     "hsa": 0.54,
+     "hsa": 0.0,
      "roth_conversion": 0.287,
-     "any": 0.584
+     "any": 0.585
     },
     "rescued": 1,
-    "wall_s": 8.87
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 965,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.69
    },
    "stage_0": true
   },
@@ -244,28 +308,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 6.04
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 902,
+     "reaches_65": true,
+     "median": 6976.9729004320325,
+     "over_1k": 0.9988913525498891,
+     "max_nominal": 178901.02431442044
+    },
+    "wall_s": 5.18
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.909,
-     "shortfall_severity": 0.06246185302734396,
-     "sustainable_spending": 86671.31824149973,
-     "median_net_to_heirs": 1585832.7209805534,
+     "shortfall_severity": 0.06246471405029315,
+     "sustainable_spending": 86670.64663823797,
+     "median_net_to_heirs": 1585782.2306562138,
      "healthcare_risk": 0.02399999999999991,
      "early_retirement_risk": 0.10399999999999998,
      "inflation_risk": 0.132
     },
     "empty_account_draws": {
-     "taxable": 0.686,
+     "taxable": 0.685,
      "tax_deferred": 0.527,
      "tax_free": 0.0,
      "hsa": 0.0,
      "roth_conversion": 0.463,
-     "any": 0.69
+     "any": 0.689
     },
     "rescued": 2,
-    "wall_s": 6.23
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 909,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 7.62
    },
    "stage_0": true
   },
@@ -297,14 +377,22 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.12
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 754,
+     "reaches_65": true,
+     "median": 4085.380251767885,
+     "over_1k": 0.993368700265252,
+     "max_nominal": 76579.20506863634
+    },
+    "wall_s": 3.51
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.787,
      "shortfall_severity": 0.08141708374023449,
      "sustainable_spending": 88277.91012550316,
-     "median_net_to_heirs": 723252.0513178785,
+     "median_net_to_heirs": 723251.2077314192,
      "healthcare_risk": 0.039999999999999925,
      "early_retirement_risk": 0.19199999999999995,
      "inflation_risk": 0.264
@@ -318,7 +406,15 @@
      "any": 0.676
     },
     "rescued": 4,
-    "wall_s": 3.86
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 787,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.36
    },
    "stage_0": true
   },
@@ -350,28 +446,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.84
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 552,
+     "reaches_65": true,
+     "median": 60516.972164088715,
+     "over_1k": 1.0,
+     "max_nominal": 689141.3750114668
+    },
+    "wall_s": 4.44
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.624,
-     "shortfall_severity": 0.08402299880981437,
-     "sustainable_spending": 92025.46255430259,
-     "median_net_to_heirs": 244089.79293461528,
+     "probability_of_success": 0.625,
+     "shortfall_severity": 0.08458042144775388,
+     "sustainable_spending": 92042.1367187954,
+     "median_net_to_heirs": 243802.1785486867,
      "healthcare_risk": 0.05600000000000005,
      "early_retirement_risk": 0.20400000000000001,
      "inflation_risk": 0.336
     },
     "empty_account_draws": {
-     "taxable": 0.323,
+     "taxable": 0.311,
      "tax_deferred": 0.592,
      "tax_free": 0.146,
-     "hsa": 0.562,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.633
+     "any": 0.63
     },
     "rescued": 4,
-    "wall_s": 3.36
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 625,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.0
    },
    "stage_0": true
   },
@@ -403,20 +515,28 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.79
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 814,
+     "reaches_65": true,
+     "median": 23528.51241355035,
+     "over_1k": 1.0,
+     "max_nominal": 387267.61776588886
+    },
+    "wall_s": 3.08
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.835,
-     "shortfall_severity": 0.08066558837890611,
-     "sustainable_spending": 83169.85700229797,
-     "median_net_to_heirs": 1028621.5037224437,
+     "shortfall_severity": 0.08063507080078111,
+     "sustainable_spending": 83170.1857192871,
+     "median_net_to_heirs": 1028610.5574570815,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.14800000000000002,
      "inflation_risk": 0.252
     },
     "empty_account_draws": {
-     "taxable": 0.456,
+     "taxable": 0.452,
      "tax_deferred": 0.561,
      "tax_free": 0.0,
      "hsa": 0.0,
@@ -424,7 +544,15 @@
      "any": 0.634
     },
     "rescued": 0,
-    "wall_s": 2.93
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 835,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.35
    },
    "stage_0": true
   },
@@ -456,28 +584,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.55
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 614,
+     "reaches_65": true,
+     "median": 29114.296371800425,
+     "over_1k": 1.0,
+     "max_nominal": 557535.0085472383
+    },
+    "wall_s": 2.19
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.62,
-     "shortfall_severity": 0.11206674575805663,
-     "sustainable_spending": 74191.73341756058,
-     "median_net_to_heirs": 240479.8095064268,
-     "healthcare_risk": 0.01200000000000001,
-     "early_retirement_risk": 0.20799999999999996,
-     "inflation_risk": 0.176
+     "probability_of_success": 0.621,
+     "shortfall_severity": 0.11225605010986336,
+     "sustainable_spending": 74179.87901979256,
+     "median_net_to_heirs": 243814.32923418493,
+     "healthcare_risk": 0.016000000000000014,
+     "early_retirement_risk": 0.21199999999999997,
+     "inflation_risk": 0.18
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.626,
+     "tax_deferred": 0.623,
      "tax_free": 0.363,
-     "hsa": 0.612,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.626
+     "any": 0.623
     },
-    "rescued": 0,
-    "wall_s": 3.53
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 621,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.08
    },
    "stage_0": true
   },
@@ -509,28 +653,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 1.99
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 757,
+     "reaches_65": true,
+     "median": 22792.30677277992,
+     "over_1k": 1.0,
+     "max_nominal": 264545.910505157
+    },
+    "wall_s": 2.08
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.763,
-     "shortfall_severity": 0.078958511352539,
-     "sustainable_spending": 80201.84488281289,
-     "median_net_to_heirs": 421601.9986913962,
-     "healthcare_risk": 0.016000000000000014,
-     "early_retirement_risk": 0.2360000000000001,
-     "inflation_risk": 0.35600000000000004
+     "probability_of_success": 0.764,
+     "shortfall_severity": 0.07920408248901373,
+     "sustainable_spending": 80236.27324437199,
+     "median_net_to_heirs": 423607.86079468194,
+     "healthcare_risk": 0.020000000000000018,
+     "early_retirement_risk": 0.2400000000000001,
+     "inflation_risk": 0.36000000000000004
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.614,
+     "tax_deferred": 0.608,
      "tax_free": 0.208,
-     "hsa": 0.57,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.614
+     "any": 0.608
     },
-    "rescued": 1,
-    "wall_s": 3.25
+    "rescued": 2,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 764,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.2
    },
    "stage_0": true
   },
@@ -562,28 +722,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.24
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 634,
+     "reaches_65": true,
+     "median": 14983.517988101179,
+     "over_1k": 1.0,
+     "max_nominal": 239566.87610576826
+    },
+    "wall_s": 2.2
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.637,
-     "shortfall_severity": 0.09506130218505861,
-     "sustainable_spending": 76249.53015161993,
-     "median_net_to_heirs": 251554.85065109114,
+     "shortfall_severity": 0.09505939483642586,
+     "sustainable_spending": 76244.3256668377,
+     "median_net_to_heirs": 251481.96802692616,
      "healthcare_risk": 0.01200000000000001,
-     "early_retirement_risk": 0.16799999999999998,
+     "early_retirement_risk": 0.16399999999999998,
      "inflation_risk": 0.22399999999999998
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.59,
+     "tax_deferred": 0.587,
      "tax_free": 0.338,
-     "hsa": 0.588,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.59
+     "any": 0.587
     },
-    "rescued": 1,
-    "wall_s": 3.39
+    "rescued": 2,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 637,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.23
    },
    "stage_0": true
   },
@@ -615,28 +791,44 @@
      "any": 0.0
     },
     "rescued": 6,
-    "wall_s": 2.31
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 672,
+     "reaches_65": true,
+     "median": 10818.945560551776,
+     "over_1k": 1.0,
+     "max_nominal": 116676.28595909067
+    },
+    "wall_s": 2.04
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.678,
-     "shortfall_severity": 0.08638238906860352,
-     "sustainable_spending": 80535.41479964,
-     "median_net_to_heirs": 243039.27747873723,
+     "shortfall_severity": 0.08624553680419925,
+     "sustainable_spending": 80554.39438645553,
+     "median_net_to_heirs": 244213.70070156694,
      "healthcare_risk": 0.027999999999999914,
      "early_retirement_risk": 0.22399999999999998,
      "inflation_risk": 0.38799999999999996
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.616,
+     "tax_deferred": 0.612,
      "tax_free": 0.296,
-     "hsa": 0.604,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.616
+     "any": 0.612
     },
-    "rescued": 3,
-    "wall_s": 3.64
+    "rescued": 4,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 678,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.47
    },
    "stage_0": true
   },
@@ -668,28 +860,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.12
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 703,
+     "reaches_65": true,
+     "median": 3128.5033991833316,
+     "over_1k": 0.9957325746799431,
+     "max_nominal": 31451.78279424572
+    },
+    "wall_s": 2.25
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.712,
-     "shortfall_severity": 0.09203767776489258,
-     "sustainable_spending": 76515.06792931884,
-     "median_net_to_heirs": 316968.35304625,
+     "shortfall_severity": 0.09195709228515617,
+     "sustainable_spending": 76516.91644876233,
+     "median_net_to_heirs": 316954.70175736916,
      "healthcare_risk": 0.02400000000000002,
      "early_retirement_risk": 0.20399999999999996,
      "inflation_risk": 0.27999999999999997
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.562,
+     "tax_deferred": 0.561,
      "tax_free": 0.256,
-     "hsa": 0.561,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.562
+     "any": 0.561
     },
     "rescued": 4,
-    "wall_s": 3.09
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 712,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.39
    },
    "stage_0": true
   },
@@ -721,28 +929,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.32
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 616,
+     "reaches_65": true,
+     "median": 1952.1218176031234,
+     "over_1k": 0.9301948051948052,
+     "max_nominal": 30092.60063026053
+    },
+    "wall_s": 2.06
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.624,
-     "shortfall_severity": 0.10607576370239272,
-     "sustainable_spending": 75266.75289162397,
-     "median_net_to_heirs": 197783.70178723393,
+     "shortfall_severity": 0.10606527328491228,
+     "sustainable_spending": 75265.7985329747,
+     "median_net_to_heirs": 197747.71808682592,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.20800000000000002,
      "inflation_risk": 0.296
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.561,
+     "tax_deferred": 0.562,
      "tax_free": 0.348,
-     "hsa": 0.544,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.561
+     "any": 0.562
     },
     "rescued": 3,
-    "wall_s": 3.37
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 624,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.97
    },
    "stage_0": true
   },
@@ -774,14 +998,22 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.49
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 808,
+     "reaches_65": true,
+     "median": 2880.7135365588465,
+     "over_1k": 0.9938118811881188,
+     "max_nominal": 34448.32378732784
+    },
+    "wall_s": 1.92
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.811,
-     "shortfall_severity": 0.0809125900268554,
-     "sustainable_spending": 83431.22777338713,
-     "median_net_to_heirs": 511626.53027024836,
+     "shortfall_severity": 0.08090782165527335,
+     "sustainable_spending": 83434.39951023711,
+     "median_net_to_heirs": 512040.55096555036,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.16799999999999993,
      "inflation_risk": 0.31999999999999995
@@ -790,12 +1022,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.612,
      "tax_free": 0.165,
-     "hsa": 0.585,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.612
     },
     "rescued": 1,
-    "wall_s": 2.63
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 811,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.5
    },
    "stage_0": true
   },
@@ -827,28 +1067,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.44
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 652,
+     "reaches_65": true,
+     "median": 17639.090932834362,
+     "over_1k": 1.0,
+     "max_nominal": 319428.4743899681
+    },
+    "wall_s": 2.16
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.657,
-     "shortfall_severity": 0.10280513763427745,
-     "sustainable_spending": 76799.27131301726,
-     "median_net_to_heirs": 367456.3536505993,
+     "shortfall_severity": 0.1028108596801758,
+     "sustainable_spending": 76804.26888034114,
+     "median_net_to_heirs": 368855.22375589365,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.132,
      "inflation_risk": 0.15599999999999997
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.614,
+     "tax_deferred": 0.61,
      "tax_free": 0.313,
-     "hsa": 0.61,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.614
+     "any": 0.61
     },
     "rescued": 1,
-    "wall_s": 3.05
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 657,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.32
    },
    "stage_0": true
   },
@@ -880,28 +1136,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.62
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 674,
+     "reaches_65": true,
+     "median": 2483.837292448137,
+     "over_1k": 0.983679525222552,
+     "max_nominal": 37017.675531017456
+    },
+    "wall_s": 2.13
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.693,
-     "shortfall_severity": 0.0941677093505858,
-     "sustainable_spending": 66254.517848372,
-     "median_net_to_heirs": 318878.88119904953,
+     "shortfall_severity": 0.0941705703735349,
+     "sustainable_spending": 66260.20708205081,
+     "median_net_to_heirs": 318853.50922127586,
      "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.14400000000000002,
      "inflation_risk": 0.25600000000000006
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.559,
+     "tax_deferred": 0.558,
      "tax_free": 0.274,
-     "hsa": 0.479,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.559
+     "any": 0.558
     },
     "rescued": 5,
-    "wall_s": 3.02
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 693,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.81
    },
    "stage_0": true
   },
@@ -933,28 +1205,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 3.4
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 807,
+     "reaches_65": true,
+     "median": 9525.660666048969,
+     "over_1k": 0.9987608426270136,
+     "max_nominal": 157683.5206671461
+    },
+    "wall_s": 2.89
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.819,
-     "shortfall_severity": 0.0800600051879881,
-     "sustainable_spending": 71122.94560057258,
-     "median_net_to_heirs": 560455.8019932125,
+     "shortfall_severity": 0.08009243011474616,
+     "sustainable_spending": 71130.61240065077,
+     "median_net_to_heirs": 560169.7942345107,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.18000000000000005,
      "inflation_risk": 0.248
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.56,
+     "tax_deferred": 0.561,
      "tax_free": 0.163,
-     "hsa": 0.473,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.56
+     "any": 0.561
     },
-    "rescued": 0,
-    "wall_s": 2.32
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 819,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.12
    },
    "stage_0": true
   },
@@ -986,28 +1274,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.21
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 705,
+     "reaches_65": true,
+     "median": 22006.82413168302,
+     "over_1k": 1.0,
+     "max_nominal": 352472.5485729269
+    },
+    "wall_s": 2.38
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.715,
-     "shortfall_severity": 0.10465335845947235,
-     "sustainable_spending": 66671.2194510395,
-     "median_net_to_heirs": 395897.17749059264,
-     "healthcare_risk": 0.008000000000000007,
-     "early_retirement_risk": 0.19999999999999996,
-     "inflation_risk": 0.26
+     "probability_of_success": 0.714,
+     "shortfall_severity": 0.10432958602905254,
+     "sustainable_spending": 66674.13962718392,
+     "median_net_to_heirs": 395656.72941707075,
+     "healthcare_risk": 0.0040000000000000036,
+     "early_retirement_risk": 0.19599999999999995,
+     "inflation_risk": 0.256
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.556,
-     "tax_free": 0.248,
-     "hsa": 0.547,
+     "tax_deferred": 0.555,
+     "tax_free": 0.247,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.556
+     "any": 0.555
     },
-    "rescued": 2,
-    "wall_s": 2.82
+    "rescued": 0,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 714,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.89
    },
    "stage_0": true
   },
@@ -1039,28 +1343,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 3.14
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 654,
+     "reaches_65": true,
+     "median": 21610.4768680379,
+     "over_1k": 1.0,
+     "max_nominal": 429971.6662081792
+    },
+    "wall_s": 2.79
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.667,
-     "shortfall_severity": 0.12351131439208995,
-     "sustainable_spending": 62290.04232661286,
-     "median_net_to_heirs": 386660.9888736106,
+     "shortfall_severity": 0.12340164184570329,
+     "sustainable_spending": 62309.34939591636,
+     "median_net_to_heirs": 386950.67657887633,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.15599999999999997,
      "inflation_risk": 0.132
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.622,
-     "tax_free": 0.307,
-     "hsa": 0.612,
+     "tax_deferred": 0.615,
+     "tax_free": 0.306,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.622
+     "any": 0.615
     },
     "rescued": 2,
-    "wall_s": 2.94
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 667,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.48
    },
    "stage_0": true
   },
@@ -1092,14 +1412,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.63
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 652,
+     "reaches_65": true,
+     "median": 5619.492732175928,
+     "over_1k": 1.0,
+     "max_nominal": 99391.4039030731
+    },
+    "wall_s": 2.22
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.663,
-     "shortfall_severity": 0.12573814392089847,
-     "sustainable_spending": 64071.94824357939,
-     "median_net_to_heirs": 258377.2610013347,
+     "shortfall_severity": 0.1255207061767578,
+     "sustainable_spending": 64080.896423815735,
+     "median_net_to_heirs": 258546.2939492021,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.24000000000000005,
      "inflation_risk": 0.24400000000000005
@@ -1108,12 +1436,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.561,
      "tax_free": 0.321,
-     "hsa": 0.536,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.561
     },
     "rescued": 1,
-    "wall_s": 3.15
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 663,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.03
    },
    "stage_0": true
   },
@@ -1145,14 +1481,22 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.19
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 818,
+     "reaches_65": true,
+     "median": 2531.5885823349317,
+     "over_1k": 0.988997555012225,
+     "max_nominal": 39044.5272165769
+    },
+    "wall_s": 2.32
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.825,
-     "shortfall_severity": 0.09621524810791042,
-     "sustainable_spending": 70629.32350351334,
-     "median_net_to_heirs": 543626.7429968414,
+     "shortfall_severity": 0.09622287750244134,
+     "sustainable_spending": 70628.74319581434,
+     "median_net_to_heirs": 543539.4558428942,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.14800000000000002,
      "inflation_risk": 0.272
@@ -1161,12 +1505,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.549,
      "tax_free": 0.155,
-     "hsa": 0.523,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.549
     },
     "rescued": 0,
-    "wall_s": 2.78
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 825,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.8
    },
    "stage_0": true
   },
@@ -1198,14 +1550,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.36
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 681,
+     "reaches_65": true,
+     "median": 5930.554196942427,
+     "over_1k": 1.0,
+     "max_nominal": 79252.15129826372
+    },
+    "wall_s": 2.84
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.692,
-     "shortfall_severity": 0.11246824264526356,
-     "sustainable_spending": 63161.9498335556,
-     "median_net_to_heirs": 279449.5631026855,
+     "shortfall_severity": 0.11236858367919916,
+     "sustainable_spending": 63154.001204821296,
+     "median_net_to_heirs": 279308.5977393689,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.256,
      "inflation_risk": 0.36
@@ -1214,12 +1574,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.61,
      "tax_free": 0.283,
-     "hsa": 0.585,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.61
     },
     "rescued": 1,
-    "wall_s": 3.57
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 692,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.85
    },
    "stage_0": true
   },
@@ -1251,28 +1619,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.92
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 616,
+     "reaches_65": true,
+     "median": 17587.1339383742,
+     "over_1k": 0.9983766233766234,
+     "max_nominal": 224145.86462421954
+    },
+    "wall_s": 3.11
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.64,
-     "shortfall_severity": 0.1037425994873047,
-     "sustainable_spending": 64589.117373498724,
-     "median_net_to_heirs": 183654.178441738,
+     "shortfall_severity": 0.1037507057189943,
+     "sustainable_spending": 64595.7078209033,
+     "median_net_to_heirs": 184227.62131015077,
      "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.272,
      "inflation_risk": 0.36000000000000004
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.612,
+     "tax_deferred": 0.606,
      "tax_free": 0.324,
-     "hsa": 0.589,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.612
+     "any": 0.606
     },
-    "rescued": 4,
-    "wall_s": 3.8
+    "rescued": 3,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 640,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.33
    },
    "stage_0": true
   },
@@ -1304,28 +1688,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.39
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 785,
+     "reaches_65": true,
+     "median": 13516.82562792771,
+     "over_1k": 1.0,
+     "max_nominal": 277732.42960345064
+    },
+    "wall_s": 2.27
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.79,
-     "shortfall_severity": 0.10636520385742189,
-     "sustainable_spending": 53780.78498835278,
-     "median_net_to_heirs": 551170.1016422687,
+     "shortfall_severity": 0.10634088516235364,
+     "sustainable_spending": 53802.82987823391,
+     "median_net_to_heirs": 550912.3841994209,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.18400000000000005,
      "inflation_risk": 0.19200000000000006
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.583,
+     "tax_deferred": 0.58,
      "tax_free": 0.167,
-     "hsa": 0.58,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.583
+     "any": 0.58
     },
     "rescued": 0,
-    "wall_s": 2.86
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 790,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.77
    },
    "stage_0": true
   },
@@ -1357,28 +1757,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.0
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 719,
+     "reaches_65": true,
+     "median": 2512.4983521078516,
+     "over_1k": 0.9652294853963839,
+     "max_nominal": 47008.27499948245
+    },
+    "wall_s": 2.63
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.73,
-     "shortfall_severity": 0.10614252090454102,
-     "sustainable_spending": 51681.55171180554,
-     "median_net_to_heirs": 349457.8104486738,
+     "shortfall_severity": 0.10614109039306639,
+     "sustainable_spending": 51686.00061384508,
+     "median_net_to_heirs": 349545.4385668152,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.21599999999999997,
      "inflation_risk": 0.22399999999999998
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.55,
+     "tax_deferred": 0.551,
      "tax_free": 0.239,
-     "hsa": 0.53,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.55
+     "any": 0.551
     },
     "rescued": 3,
-    "wall_s": 3.38
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 730,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.09
    },
    "stage_0": true
   },
@@ -1410,14 +1826,22 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 2.07
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 868,
+     "reaches_65": true,
+     "median": 2259.218301884659,
+     "over_1k": 0.9642857142857143,
+     "max_nominal": 36102.91448554606
+    },
+    "wall_s": 2.36
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.875,
-     "shortfall_severity": 0.08278656005859382,
-     "sustainable_spending": 58403.25816688042,
-     "median_net_to_heirs": 599791.9225395222,
+     "shortfall_severity": 0.08281898498535151,
+     "sustainable_spending": 58401.772813908196,
+     "median_net_to_heirs": 600076.3618044942,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.09999999999999998,
      "inflation_risk": 0.21599999999999997
@@ -1426,12 +1850,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.534,
      "tax_free": 0.108,
-     "hsa": 0.49,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.534
     },
     "rescued": 4,
-    "wall_s": 2.84
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 875,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.22
    },
    "stage_0": true
   },
@@ -1463,28 +1895,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.54
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 830,
+     "reaches_65": true,
+     "median": 11152.97074284697,
+     "over_1k": 0.9975903614457832,
+     "max_nominal": 187485.29936436113
+    },
+    "wall_s": 1.92
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.833,
-     "shortfall_severity": 0.08229255676269528,
-     "sustainable_spending": 57016.592894888774,
-     "median_net_to_heirs": 525234.5035502545,
+     "shortfall_severity": 0.08184146881103499,
+     "sustainable_spending": 57030.65264053802,
+     "median_net_to_heirs": 525697.0858134754,
      "healthcare_risk": 0.019999999999999907,
-     "early_retirement_risk": 0.16799999999999993,
+     "early_retirement_risk": 0.16399999999999992,
      "inflation_risk": 0.248
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.548,
+     "tax_deferred": 0.545,
      "tax_free": 0.149,
-     "hsa": 0.481,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.548
+     "any": 0.545
     },
     "rescued": 1,
-    "wall_s": 2.81
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 833,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.67
    },
    "stage_0": true
   },
@@ -1516,28 +1964,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.22
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 690,
+     "reaches_65": true,
+     "median": 20057.649995825326,
+     "over_1k": 0.9985507246376811,
+     "max_nominal": 403621.2775740945
+    },
+    "wall_s": 2.38
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.699,
-     "shortfall_severity": 0.13107681274414057,
-     "sustainable_spending": 47789.8732404191,
-     "median_net_to_heirs": 323447.33175751986,
+     "shortfall_severity": 0.13117504119873039,
+     "sustainable_spending": 47803.80710756139,
+     "median_net_to_heirs": 323936.59837511095,
      "healthcare_risk": 0.016000000000000014,
-     "early_retirement_risk": 0.292,
+     "early_retirement_risk": 0.288,
      "inflation_risk": 0.3
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.626,
+     "tax_deferred": 0.625,
      "tax_free": 0.254,
-     "hsa": 0.611,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.626
+     "any": 0.625
     },
     "rescued": 0,
-    "wall_s": 4.15
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 699,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.25
    },
    "stage_0": true
   },
@@ -1569,28 +2033,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 1.96
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 877,
+     "reaches_65": true,
+     "median": 14583.868368694319,
+     "over_1k": 1.0,
+     "max_nominal": 310302.2350162557
+    },
+    "wall_s": 1.93
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.879,
-     "shortfall_severity": 0.11151409149169926,
-     "sustainable_spending": 58945.128532567694,
-     "median_net_to_heirs": 778597.1567683492,
+     "probability_of_success": 0.88,
+     "shortfall_severity": 0.11158561706542965,
+     "sustainable_spending": 58964.99493917912,
+     "median_net_to_heirs": 780476.1508986958,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.15200000000000002,
      "inflation_risk": 0.16400000000000003
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.548,
+     "tax_deferred": 0.546,
      "tax_free": 0.072,
-     "hsa": 0.539,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.548
+     "any": 0.546
     },
-    "rescued": 0,
-    "wall_s": 2.27
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 880,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.05
    },
    "stage_0": true
   },
@@ -1622,28 +2102,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.7
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 823,
+     "reaches_65": true,
+     "median": 18939.521547066255,
+     "over_1k": 0.9987849331713244,
+     "max_nominal": 453310.53399412346
+    },
+    "wall_s": 2.03
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.825,
-     "shortfall_severity": 0.11746788024902337,
-     "sustainable_spending": 55319.332258982475,
-     "median_net_to_heirs": 778108.2148526397,
+     "shortfall_severity": 0.11733341217041031,
+     "sustainable_spending": 55308.06205013886,
+     "median_net_to_heirs": 778501.8130198102,
      "healthcare_risk": 0.015999999999999903,
-     "early_retirement_risk": 0.22399999999999998,
+     "early_retirement_risk": 0.21999999999999997,
      "inflation_risk": 0.21599999999999997
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.607,
+     "tax_deferred": 0.602,
      "tax_free": 0.13,
-     "hsa": 0.599,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.607
+     "any": 0.602
     },
     "rescued": 0,
-    "wall_s": 2.96
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 825,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.89
    },
    "stage_0": true
   },
@@ -1675,28 +2171,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.59
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 857,
+     "reaches_65": true,
+     "median": 5960.075558974552,
+     "over_1k": 0.9988331388564761,
+     "max_nominal": 94405.26584693426
+    },
+    "wall_s": 2.02
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.863,
-     "shortfall_severity": 0.08097362518310523,
-     "sustainable_spending": 58577.4514927494,
-     "median_net_to_heirs": 546928.5892058478,
+     "shortfall_severity": 0.08100032806396464,
+     "sustainable_spending": 58578.029653529265,
+     "median_net_to_heirs": 546767.2004602544,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.10399999999999998,
      "inflation_risk": 0.21999999999999997
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.536,
+     "tax_deferred": 0.534,
      "tax_free": 0.113,
-     "hsa": 0.527,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.536
+     "any": 0.534
     },
     "rescued": 1,
-    "wall_s": 2.94
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 863,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.37
    },
    "stage_0": true
   },
@@ -1728,14 +2240,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.93
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 642,
+     "reaches_65": true,
+     "median": 11240.869282660518,
+     "over_1k": 1.0,
+     "max_nominal": 84504.2199003401
+    },
+    "wall_s": 2.13
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.643,
-     "shortfall_severity": 0.08729934692382794,
-     "sustainable_spending": 139933.3101426505,
-     "median_net_to_heirs": 299927.51399484434,
+     "shortfall_severity": 0.08733844757080077,
+     "sustainable_spending": 139926.37073664172,
+     "median_net_to_heirs": 299991.02668598085,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.21600000000000003,
      "inflation_risk": 0.31200000000000006
@@ -1744,12 +2264,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.545,
      "tax_free": 0.314,
-     "hsa": 0.268,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.545
     },
     "rescued": 0,
-    "wall_s": 4.06
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 643,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.92
    },
    "stage_0": true
   },
@@ -1781,14 +2309,22 @@
      "any": 0.0
     },
     "rescued": 4,
-    "wall_s": 3.2
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 560,
+     "reaches_65": true,
+     "median": 13574.615478507527,
+     "over_1k": 1.0,
+     "max_nominal": 166193.68667569495
+    },
+    "wall_s": 3.08
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.563,
-     "shortfall_severity": 0.09567451477050765,
-     "sustainable_spending": 131691.75917509347,
-     "median_net_to_heirs": 179872.48729455267,
+     "shortfall_severity": 0.0956506729125976,
+     "sustainable_spending": 131701.83977310435,
+     "median_net_to_heirs": 180032.57161296112,
      "healthcare_risk": 0.02399999999999991,
      "early_retirement_risk": 0.24399999999999994,
      "inflation_risk": 0.30399999999999994
@@ -1796,13 +2332,21 @@
     "empty_account_draws": {
      "taxable": 0.0,
      "tax_deferred": 0.614,
-     "tax_free": 0.384,
-     "hsa": 0.593,
+     "tax_free": 0.385,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.614
     },
-    "rescued": 2,
-    "wall_s": 4.23
+    "rescued": 3,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 563,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.62
    },
    "stage_0": true
   },
@@ -1834,14 +2378,22 @@
      "any": 0.0
     },
     "rescued": 7,
-    "wall_s": 3.24
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 600,
+     "reaches_65": true,
+     "median": 11832.102555680163,
+     "over_1k": 0.9983333333333333,
+     "max_nominal": 180414.18488672082
+    },
+    "wall_s": 2.43
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.596,
-     "shortfall_severity": 0.1100015640258787,
-     "sustainable_spending": 128915.63183680555,
-     "median_net_to_heirs": 250274.1419096791,
+     "shortfall_severity": 0.10995340347290025,
+     "sustainable_spending": 128915.92401974004,
+     "median_net_to_heirs": 250868.90246610777,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.27599999999999997,
      "inflation_risk": 0.304
@@ -1850,12 +2402,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.627,
      "tax_free": 0.368,
-     "hsa": 0.61,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.627
     },
-    "rescued": 2,
-    "wall_s": 3.91
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 596,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.75
    },
    "stage_0": true
   },
@@ -1887,28 +2447,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.68
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 645,
+     "reaches_65": true,
+     "median": 17307.21880791533,
+     "over_1k": 0.9984496124031008,
+     "max_nominal": 224197.95356781248
+    },
+    "wall_s": 3.37
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.653,
-     "shortfall_severity": 0.09898662567138679,
-     "sustainable_spending": 133255.1988341484,
-     "median_net_to_heirs": 367958.95060346485,
-     "healthcare_risk": 0.02400000000000002,
-     "early_retirement_risk": 0.26800000000000007,
-     "inflation_risk": 0.36400000000000005
+     "probability_of_success": 0.652,
+     "shortfall_severity": 0.099027633666992,
+     "sustainable_spending": 133254.92388230137,
+     "median_net_to_heirs": 367610.1011707217,
+     "healthcare_risk": 0.020000000000000018,
+     "early_retirement_risk": 0.26400000000000007,
+     "inflation_risk": 0.36000000000000004
     },
     "empty_account_draws": {
      "taxable": 0.0,
      "tax_deferred": 0.613,
-     "tax_free": 0.317,
-     "hsa": 0.588,
+     "tax_free": 0.316,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.613
     },
-    "rescued": 3,
-    "wall_s": 4.09
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 652,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.24
    },
    "stage_0": true
   },
@@ -1940,28 +2516,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.67
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 586,
+     "reaches_65": true,
+     "median": 9228.565136167064,
+     "over_1k": 1.0,
+     "max_nominal": 172799.6628268666
+    },
+    "wall_s": 2.7
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.586,
-     "shortfall_severity": 0.1447129249572754,
-     "sustainable_spending": 126768.5632128239,
-     "median_net_to_heirs": 280866.3884303033,
+     "shortfall_severity": 0.14471578598022455,
+     "sustainable_spending": 126766.55923994065,
+     "median_net_to_heirs": 280704.67838319344,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.22799999999999998,
      "inflation_risk": 0.21999999999999997
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.621,
+     "tax_deferred": 0.62,
      "tax_free": 0.396,
-     "hsa": 0.607,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.621
+     "any": 0.62
     },
     "rescued": 0,
-    "wall_s": 4.41
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 586,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.11
    },
    "stage_0": true
   },
@@ -1993,28 +2585,44 @@
      "any": 0.0
     },
     "rescued": 4,
-    "wall_s": 3.21
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 623,
+     "reaches_65": true,
+     "median": 8020.342856682149,
+     "over_1k": 0.9983948635634029,
+     "max_nominal": 154909.61977114773
+    },
+    "wall_s": 2.3
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.623,
-     "shortfall_severity": 0.13366413116455073,
-     "sustainable_spending": 127209.79394259948,
-     "median_net_to_heirs": 485537.83464295324,
+     "shortfall_severity": 0.1336288452148437,
+     "sustainable_spending": 127204.91874787465,
+     "median_net_to_heirs": 485433.7987209958,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.19999999999999996,
      "inflation_risk": 0.176
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.619,
+     "tax_deferred": 0.616,
      "tax_free": 0.36,
-     "hsa": 0.616,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.619
+     "any": 0.616
     },
     "rescued": 1,
-    "wall_s": 4.57
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 623,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.02
    },
    "stage_0": true
   },
@@ -2046,14 +2654,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.58
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 733,
+     "reaches_65": true,
+     "median": 9193.515057547806,
+     "over_1k": 1.0,
+     "max_nominal": 150189.3777370935
+    },
+    "wall_s": 1.95
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.734,
-     "shortfall_severity": 0.09348249435424813,
-     "sustainable_spending": 145791.04724631313,
-     "median_net_to_heirs": 807089.2533011369,
+     "shortfall_severity": 0.0934567451477052,
+     "sustainable_spending": 145791.09491277364,
+     "median_net_to_heirs": 807256.3893626084,
      "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.19600000000000006,
      "inflation_risk": 0.264
@@ -2062,12 +2678,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.554,
      "tax_free": 0.232,
-     "hsa": 0.537,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.554
     },
     "rescued": 1,
-    "wall_s": 3.87
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 734,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.78
    },
    "stage_0": true
   },
@@ -2099,14 +2723,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.67
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 676,
+     "reaches_65": true,
+     "median": 2911.5698631572927,
+     "over_1k": 0.9807692307692307,
+     "max_nominal": 52622.641719017636
+    },
+    "wall_s": 2.3
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.677,
-     "shortfall_severity": 0.11193656921386709,
-     "sustainable_spending": 136027.62534100362,
-     "median_net_to_heirs": 601631.1389841494,
+     "shortfall_severity": 0.11193180084228492,
+     "sustainable_spending": 136028.99606137618,
+     "median_net_to_heirs": 601545.2067260235,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.21999999999999997,
      "inflation_risk": 0.23999999999999994
@@ -2115,12 +2747,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.564,
      "tax_free": 0.29,
-     "hsa": 0.545,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.564
     },
     "rescued": 1,
-    "wall_s": 3.51
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 677,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.81
    },
    "stage_0": true
   },
@@ -2152,14 +2792,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.1
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 750,
+     "reaches_65": true,
+     "median": 5916.970265630797,
+     "over_1k": 1.0,
+     "max_nominal": 102412.54742217554
+    },
+    "wall_s": 2.87
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.751,
-     "shortfall_severity": 0.10185146331787108,
-     "sustainable_spending": 77531.94855140688,
-     "median_net_to_heirs": 505135.0080620247,
+     "shortfall_severity": 0.10176849365234374,
+     "sustainable_spending": 77534.52189510727,
+     "median_net_to_heirs": 505485.0134094872,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.28400000000000003,
      "inflation_risk": 0.31200000000000006
@@ -2167,13 +2815,21 @@
     "empty_account_draws": {
      "taxable": 0.0,
      "tax_deferred": 0.627,
-     "tax_free": 0.22,
-     "hsa": 0.571,
+     "tax_free": 0.219,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.627
     },
     "rescued": 0,
-    "wall_s": 3.71
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 751,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.59
    },
    "stage_0": true
   },
@@ -2205,28 +2861,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.32
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 611,
+     "reaches_65": true,
+     "median": 6210.481936750982,
+     "over_1k": 0.9983633387888707,
+     "max_nominal": 93255.04513896002
+    },
+    "wall_s": 2.82
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.621,
-     "shortfall_severity": 0.12294387817382786,
-     "sustainable_spending": 72620.64563458617,
-     "median_net_to_heirs": 231214.42810329597,
+     "shortfall_severity": 0.12314605712890632,
+     "sustainable_spending": 72614.28430416013,
+     "median_net_to_heirs": 231876.83183466067,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.28800000000000003,
      "inflation_risk": 0.256
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.593,
+     "tax_deferred": 0.592,
      "tax_free": 0.341,
-     "hsa": 0.592,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.593
+     "any": 0.592
     },
     "rescued": 3,
-    "wall_s": 3.77
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 621,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.04
    },
    "stage_0": true
   },
@@ -2258,28 +2930,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.6
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 732,
+     "reaches_65": true,
+     "median": 23135.14951723482,
+     "over_1k": 1.0,
+     "max_nominal": 393118.54829090723
+    },
+    "wall_s": 2.37
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.742,
-     "shortfall_severity": 0.0975899696350098,
-     "sustainable_spending": 77235.11552036017,
-     "median_net_to_heirs": 482697.0447057498,
+     "shortfall_severity": 0.09728479385375975,
+     "sustainable_spending": 77307.73069803658,
+     "median_net_to_heirs": 484264.4681083271,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.21599999999999997,
      "inflation_risk": 0.20799999999999996
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.594,
+     "tax_deferred": 0.589,
      "tax_free": 0.233,
-     "hsa": 0.57,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.594
+     "any": 0.589
     },
-    "rescued": 1,
-    "wall_s": 3.25
+    "rescued": 0,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 742,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.08
    },
    "stage_0": true
   },
@@ -2311,14 +2999,22 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.21
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 560,
+     "reaches_65": true,
+     "median": 1182.658320014757,
+     "over_1k": 0.6071428571428571,
+     "max_nominal": 19255.24060963955
+    },
+    "wall_s": 2.36
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.572,
-     "shortfall_severity": 0.11897611618041966,
-     "sustainable_spending": 73757.49009077053,
-     "median_net_to_heirs": 108105.39115573316,
+     "shortfall_severity": 0.11894273757934545,
+     "sustainable_spending": 73757.14886139793,
+     "median_net_to_heirs": 108200.79756690306,
      "healthcare_risk": 0.0119999999999999,
      "early_retirement_risk": 0.21599999999999997,
      "inflation_risk": 0.24799999999999994
@@ -2327,12 +3023,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.522,
      "tax_free": 0.404,
-     "hsa": 0.522,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.522
     },
     "rescued": 3,
-    "wall_s": 4.73
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 572,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.61
    },
    "stage_0": true
   },
@@ -2364,28 +3068,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.55
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 557,
+     "reaches_65": true,
+     "median": 13595.172601166287,
+     "over_1k": 0.9982046678635548,
+     "max_nominal": 243922.90099118653
+    },
+    "wall_s": 2.86
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.559,
-     "shortfall_severity": 0.1453533172607423,
-     "sustainable_spending": 70692.84848528253,
-     "median_net_to_heirs": 106003.84167720025,
+     "shortfall_severity": 0.14534568786621108,
+     "sustainable_spending": 70718.41584102488,
+     "median_net_to_heirs": 106563.03051605355,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.24000000000000005,
      "inflation_risk": 0.22800000000000004
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.631,
+     "tax_deferred": 0.625,
      "tax_free": 0.413,
-     "hsa": 0.623,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.631
+     "any": 0.625
     },
     "rescued": 0,
-    "wall_s": 3.99
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 559,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.65
    },
    "stage_0": true
   },
@@ -2417,28 +3137,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.9
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 692,
+     "reaches_65": true,
+     "median": 9246.673965894392,
+     "over_1k": 0.9985549132947977,
+     "max_nominal": 187788.9795787228
+    },
+    "wall_s": 2.76
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.698,
-     "shortfall_severity": 0.10365962982177726,
-     "sustainable_spending": 73601.11394340993,
-     "median_net_to_heirs": 376334.11617637065,
+     "shortfall_severity": 0.10340213775634766,
+     "sustainable_spending": 73605.4813813448,
+     "median_net_to_heirs": 376930.467142115,
      "healthcare_risk": 0.020000000000000018,
      "early_retirement_risk": 0.292,
      "inflation_risk": 0.308
     },
     "empty_account_draws": {
-     "taxable": 0.515,
-     "tax_deferred": 0.645,
+     "taxable": 0.46,
+     "tax_deferred": 0.642,
      "tax_free": 0.28,
-     "hsa": 0.636,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.831
+     "any": 0.812
     },
-    "rescued": 2,
-    "wall_s": 3.78
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 698,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.32
    },
    "stage_0": true
   },
@@ -2470,28 +3206,44 @@
      "any": 0.0
     },
     "rescued": 5,
-    "wall_s": 3.19
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 604,
+     "reaches_65": true,
+     "median": 5983.944663025271,
+     "over_1k": 0.9950331125827815,
+     "max_nominal": 75860.84372175489
+    },
+    "wall_s": 2.99
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.615,
-     "shortfall_severity": 0.08539581298828113,
-     "sustainable_spending": 77486.79201863802,
-     "median_net_to_heirs": 148633.43234813845,
-     "healthcare_risk": 0.05600000000000005,
+     "shortfall_severity": 0.0853929519653318,
+     "sustainable_spending": 77493.45652145222,
+     "median_net_to_heirs": 148957.9464765611,
+     "healthcare_risk": 0.052000000000000046,
      "early_retirement_risk": 0.26,
      "inflation_risk": 0.35200000000000004
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.62,
-     "tax_free": 0.344,
-     "hsa": 0.617,
+     "tax_deferred": 0.617,
+     "tax_free": 0.343,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.62
+     "any": 0.617
     },
     "rescued": 3,
-    "wall_s": 3.5
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 615,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.04
    },
    "stage_0": true
   },
@@ -2523,14 +3275,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 2.74
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 753,
+     "reaches_65": true,
+     "median": 3938.5120335315128,
+     "over_1k": 0.9960159362549801,
+     "max_nominal": 58290.00546187007
+    },
+    "wall_s": 2.35
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.759,
-     "shortfall_severity": 0.07227897644042981,
-     "sustainable_spending": 81525.86072884103,
-     "median_net_to_heirs": 404831.93310514616,
+     "shortfall_severity": 0.07228755950927748,
+     "sustainable_spending": 81521.01714849625,
+     "median_net_to_heirs": 404645.17868624884,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.16400000000000003,
      "inflation_risk": 0.29200000000000004
@@ -2539,12 +3299,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.56,
      "tax_free": 0.198,
-     "hsa": 0.203,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.56
     },
     "rescued": 4,
-    "wall_s": 3.73
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 759,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.23
    },
    "stage_0": true
   },
@@ -2576,28 +3344,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.91
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 732,
+     "reaches_65": true,
+     "median": 11575.281116697184,
+     "over_1k": 0.994535519125683,
+     "max_nominal": 556668.154421582
+    },
+    "wall_s": 3.72
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.765,
-     "shortfall_severity": 0.11383533477783214,
-     "sustainable_spending": 84297.92992589567,
-     "median_net_to_heirs": 811982.1476590084,
+     "shortfall_severity": 0.11386203765869167,
+     "sustainable_spending": 84311.63916415263,
+     "median_net_to_heirs": 812206.2196745018,
      "healthcare_risk": 0.040000000000000036,
      "early_retirement_risk": 0.20000000000000007,
      "inflation_risk": 0.19600000000000006
     },
     "empty_account_draws": {
-     "taxable": 0.46,
+     "taxable": 0.455,
      "tax_deferred": 0.555,
      "tax_free": 0.0,
-     "hsa": 0.502,
+     "hsa": 0.0,
      "roth_conversion": 0.004,
-     "any": 0.611
+     "any": 0.609
     },
     "rescued": 0,
-    "wall_s": 3.58
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 765,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.89
    },
    "stage_0": true
   },
@@ -2629,14 +3413,22 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 6.65
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 964,
+     "reaches_65": true,
+     "median": 49155.75172748102,
+     "over_1k": 1.0,
+     "max_nominal": 1269118.3517672187
+    },
+    "wall_s": 6.41
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.97,
-     "shortfall_severity": 0.04399585723876942,
-     "sustainable_spending": 98145.06934216004,
-     "median_net_to_heirs": 1329361.848032796,
+     "shortfall_severity": 0.04396533966064438,
+     "sustainable_spending": 98141.36455894435,
+     "median_net_to_heirs": 1329023.924430261,
      "healthcare_risk": 0.020000000000000018,
      "early_retirement_risk": 0.06399999999999995,
      "inflation_risk": 0.05599999999999994
@@ -2645,12 +3437,20 @@
      "taxable": 0.503,
      "tax_deferred": 0.496,
      "tax_free": 0.0,
-     "hsa": 0.496,
+     "hsa": 0.0,
      "roth_conversion": 0.481,
      "any": 0.505
     },
     "rescued": 0,
-    "wall_s": 6.66
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 970,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.99
    },
    "stage_0": true
   },
@@ -2682,28 +3482,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.79
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 579,
+     "reaches_65": true,
+     "median": 61445.97783485929,
+     "over_1k": 1.0,
+     "max_nominal": 1160038.6648195933
+    },
+    "wall_s": 4.55
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.629,
-     "shortfall_severity": 0.1019067764282227,
-     "sustainable_spending": 79031.5235797989,
-     "median_net_to_heirs": 340483.76634984114,
+     "shortfall_severity": 0.10162639617919926,
+     "sustainable_spending": 79030.91456972732,
+     "median_net_to_heirs": 339683.74520481966,
      "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.24400000000000005,
      "inflation_risk": 0.24000000000000005
     },
     "empty_account_draws": {
-     "taxable": 0.329,
-     "tax_deferred": 0.641,
+     "taxable": 0.321,
+     "tax_deferred": 0.633,
      "tax_free": 0.183,
-     "hsa": 0.628,
+     "hsa": 0.0,
      "roth_conversion": 0.008,
-     "any": 0.651
+     "any": 0.643
     },
     "rescued": 0,
-    "wall_s": 3.55
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 629,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.24
    },
    "stage_0": true
   },
@@ -2735,28 +3551,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.88
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 1000,
+     "reaches_65": true,
+     "median": 27213.457631662954,
+     "over_1k": 1.0,
+     "max_nominal": 1392328.8384849331
+    },
+    "wall_s": 3.97
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 1.0,
      "shortfall_severity": 0.0,
-     "sustainable_spending": 128174.30212232436,
-     "median_net_to_heirs": 2863773.407453673,
+     "sustainable_spending": 128189.60254273225,
+     "median_net_to_heirs": 2860419.772354012,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.0,
      "inflation_risk": 0.0
     },
     "empty_account_draws": {
-     "taxable": 0.453,
+     "taxable": 0.44,
      "tax_deferred": 0.032,
      "tax_free": 0.0,
-     "hsa": 0.026,
-     "roth_conversion": 0.02,
-     "any": 0.453
+     "hsa": 0.0,
+     "roth_conversion": 0.015,
+     "any": 0.44
     },
     "rescued": 0,
-    "wall_s": 6.28
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 1000,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.97
    },
    "stage_0": true
   },
@@ -2788,28 +3620,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.41
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 766,
+     "reaches_65": true,
+     "median": 46944.32655964101,
+     "over_1k": 0.9973890339425587,
+     "max_nominal": 1929415.8312443148
+    },
+    "wall_s": 3.01
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.804,
-     "shortfall_severity": 0.08088111877441423,
-     "sustainable_spending": 116140.78624750745,
-     "median_net_to_heirs": 1013118.5376850591,
+     "shortfall_severity": 0.08086633682250977,
+     "sustainable_spending": 116135.17694280624,
+     "median_net_to_heirs": 1013783.4789649039,
      "healthcare_risk": 0.020000000000000018,
-     "early_retirement_risk": 0.19600000000000006,
+     "early_retirement_risk": 0.20000000000000007,
      "inflation_risk": 0.21600000000000008
     },
     "empty_account_draws": {
-     "taxable": 0.441,
+     "taxable": 0.431,
      "tax_deferred": 0.553,
      "tax_free": 0.003,
-     "hsa": 0.553,
+     "hsa": 0.0,
      "roth_conversion": 0.013,
-     "any": 0.588
+     "any": 0.584
     },
     "rescued": 0,
-    "wall_s": 2.9
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 804,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.76
    },
    "stage_0": true
   },
@@ -2841,28 +3689,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 3.95
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 634,
+     "reaches_65": true,
+     "median": 34356.960241461886,
+     "over_1k": 1.0,
+     "max_nominal": 683170.2899420101
+    },
+    "wall_s": 3.65
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.673,
-     "shortfall_severity": 0.0897855758666993,
-     "sustainable_spending": 108082.03914552726,
-     "median_net_to_heirs": 621126.342891617,
+     "shortfall_severity": 0.08970832824707033,
+     "sustainable_spending": 108075.51863531054,
+     "median_net_to_heirs": 620441.0758502987,
      "healthcare_risk": 0.015999999999999903,
      "early_retirement_risk": 0.19199999999999995,
      "inflation_risk": 0.19599999999999995
     },
     "empty_account_draws": {
-     "taxable": 0.542,
+     "taxable": 0.54,
      "tax_deferred": 0.634,
      "tax_free": 0.011,
-     "hsa": 0.631,
+     "hsa": 0.0,
      "roth_conversion": 0.001,
      "any": 0.684
     },
     "rescued": 1,
-    "wall_s": 3.9
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 673,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.19
    },
    "stage_0": true
   },
@@ -2894,28 +3758,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 4.57
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 862,
+     "reaches_65": true,
+     "median": 29476.448067357003,
+     "over_1k": 0.9988399071925754,
+     "max_nominal": 581357.6859324642
+    },
+    "wall_s": 3.78
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.882,
-     "shortfall_severity": 0.04514074325561544,
-     "sustainable_spending": 96252.77638168374,
-     "median_net_to_heirs": 851420.8783260939,
+     "shortfall_severity": 0.0451598167419435,
+     "sustainable_spending": 96257.10186252538,
+     "median_net_to_heirs": 852155.4972462006,
      "healthcare_risk": 0.016000000000000014,
-     "early_retirement_risk": 0.124,
+     "early_retirement_risk": 0.128,
      "inflation_risk": 0.20400000000000007
     },
     "empty_account_draws": {
-     "taxable": 0.449,
+     "taxable": 0.446,
      "tax_deferred": 0.553,
      "tax_free": 0.025,
-     "hsa": 0.466,
+     "hsa": 0.0,
      "roth_conversion": 0.001,
-     "any": 0.592
+     "any": 0.591
     },
     "rescued": 1,
-    "wall_s": 3.05
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 882,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.36
    },
    "stage_0": true
   },
@@ -2947,28 +3827,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 7.55
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 947,
+     "reaches_65": true,
+     "median": 3094.1212803029134,
+     "over_1k": 0.9514255543822597,
+     "max_nominal": 120722.29402799228
+    },
+    "wall_s": 5.93
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.965,
-     "shortfall_severity": 0.03714466094970699,
-     "sustainable_spending": 121485.5338509247,
-     "median_net_to_heirs": 1325714.6889323196,
+     "shortfall_severity": 0.03714847564697257,
+     "sustainable_spending": 121484.94895477923,
+     "median_net_to_heirs": 1325704.0921409624,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.08399999999999996,
      "inflation_risk": 0.128
     },
     "empty_account_draws": {
-     "taxable": 0.451,
+     "taxable": 0.45,
      "tax_deferred": 0.527,
      "tax_free": 0.0,
-     "hsa": 0.015,
+     "hsa": 0.0,
      "roth_conversion": 0.023,
      "any": 0.56
     },
     "rescued": 0,
-    "wall_s": 6.23
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 965,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.6
    },
    "stage_0": true
   },
@@ -3000,28 +3896,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 4.54
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 619,
+     "reaches_65": true,
+     "median": 58353.1217189441,
+     "over_1k": 1.0,
+     "max_nominal": 1218890.2286985028
+    },
+    "wall_s": 4.2
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.652,
-     "shortfall_severity": 0.10929250717163085,
-     "sustainable_spending": 107784.08461607093,
-     "median_net_to_heirs": 539115.3984956297,
+     "probability_of_success": 0.653,
+     "shortfall_severity": 0.10967350006103498,
+     "sustainable_spending": 107802.38093570023,
+     "median_net_to_heirs": 539011.8746139118,
      "healthcare_risk": 0.0119999999999999,
      "early_retirement_risk": 0.24399999999999994,
-     "inflation_risk": 0.24799999999999994
+     "inflation_risk": 0.25199999999999995
     },
     "empty_account_draws": {
-     "taxable": 0.499,
-     "tax_deferred": 0.589,
+     "taxable": 0.482,
+     "tax_deferred": 0.585,
      "tax_free": 0.282,
-     "hsa": 0.566,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.658
+     "any": 0.653
     },
-    "rescued": 1,
-    "wall_s": 4.04
+    "rescued": 2,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 653,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.76
    },
    "stage_0": true
   },
@@ -3053,28 +3965,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 6.15
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 990,
+     "reaches_65": true,
+     "median": 10353.800520092696,
+     "over_1k": 1.0,
+     "max_nominal": 268031.46254424896
+    },
+    "wall_s": 4.85
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.992,
-     "shortfall_severity": 0.05342531204223623,
-     "sustainable_spending": 109875.73806200408,
-     "median_net_to_heirs": 2020257.5158232613,
+     "shortfall_severity": 0.05340433120727543,
+     "sustainable_spending": 109875.01417208862,
+     "median_net_to_heirs": 2019424.8212786799,
      "healthcare_risk": 0.0040000000000000036,
      "early_retirement_risk": 0.02400000000000002,
      "inflation_risk": 0.03600000000000003
     },
     "empty_account_draws": {
-     "taxable": 0.466,
-     "tax_deferred": 0.429,
+     "taxable": 0.459,
+     "tax_deferred": 0.418,
      "tax_free": 0.0,
-     "hsa": 0.405,
-     "roth_conversion": 0.322,
-     "any": 0.467
+     "hsa": 0.0,
+     "roth_conversion": 0.316,
+     "any": 0.46
     },
     "rescued": 0,
-    "wall_s": 7.34
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 992,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.19
    },
    "stage_0": true
   },
@@ -3106,28 +4034,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 5.55
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 980,
+     "reaches_65": true,
+     "median": 26199.941730989318,
+     "over_1k": 1.0,
+     "max_nominal": 674539.9046576838
+    },
+    "wall_s": 5.39
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.983,
-     "shortfall_severity": 0.03315448760986335,
-     "sustainable_spending": 120238.58108338929,
-     "median_net_to_heirs": 2229580.4644375294,
+     "shortfall_severity": 0.03314399719238285,
+     "sustainable_spending": 120243.66811461639,
+     "median_net_to_heirs": 2227583.1015684865,
      "healthcare_risk": 0.0040000000000000036,
      "early_retirement_risk": 0.04799999999999993,
      "inflation_risk": 0.07199999999999995
     },
     "empty_account_draws": {
-     "taxable": 0.545,
-     "tax_deferred": 0.504,
+     "taxable": 0.536,
+     "tax_deferred": 0.509,
      "tax_free": 0.0,
-     "hsa": 0.31,
-     "roth_conversion": 0.446,
-     "any": 0.552
+     "hsa": 0.0,
+     "roth_conversion": 0.455,
+     "any": 0.548
     },
     "rescued": 0,
-    "wall_s": 7.29
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 983,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.28
    },
    "stage_0": true
   },
@@ -3159,28 +4103,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.72
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 682,
+     "reaches_65": true,
+     "median": 1841.9322817934215,
+     "over_1k": 0.8929618768328446,
+     "max_nominal": 28128.843334922833
+    },
+    "wall_s": 4.04
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.726,
-     "shortfall_severity": 0.08467769622802739,
-     "sustainable_spending": 89366.0271289839,
-     "median_net_to_heirs": 543210.7312987943,
+     "shortfall_severity": 0.08465194702148435,
+     "sustainable_spending": 89366.89066554967,
+     "median_net_to_heirs": 543194.9279462955,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.18399999999999994,
      "inflation_risk": 0.284
     },
     "empty_account_draws": {
-     "taxable": 0.34,
+     "taxable": 0.338,
      "tax_deferred": 0.561,
      "tax_free": 0.186,
-     "hsa": 0.511,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.594
     },
     "rescued": 4,
-    "wall_s": 3.77
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 726,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.86
    },
    "stage_0": true
   },
@@ -3212,28 +4172,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 4.13
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 696,
+     "reaches_65": true,
+     "median": 57880.46284719916,
+     "over_1k": 0.9985632183908046,
+     "max_nominal": 1318890.7380338619
+    },
+    "wall_s": 4.47
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.715,
-     "shortfall_severity": 0.10286331176757812,
-     "sustainable_spending": 102939.12508382797,
-     "median_net_to_heirs": 796945.968542221,
+     "shortfall_severity": 0.1024322509765625,
+     "sustainable_spending": 102933.99504185915,
+     "median_net_to_heirs": 794851.8680235851,
      "healthcare_risk": 0.02400000000000002,
      "early_retirement_risk": 0.236,
      "inflation_risk": 0.236
     },
     "empty_account_draws": {
-     "taxable": 0.429,
-     "tax_deferred": 0.578,
-     "tax_free": 0.113,
-     "hsa": 0.57,
+     "taxable": 0.407,
+     "tax_deferred": 0.576,
+     "tax_free": 0.112,
+     "hsa": 0.0,
      "roth_conversion": 0.002,
-     "any": 0.618
+     "any": 0.611
     },
-    "rescued": 2,
-    "wall_s": 3.91
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 715,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.16
    },
    "stage_0": true
   },
@@ -3265,14 +4241,22 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 1.94
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 877,
+     "reaches_65": true,
+     "median": 3864.6683914450387,
+     "over_1k": 0.9783352337514253,
+     "max_nominal": 110619.25257656584
+    },
+    "wall_s": 2.06
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.889,
-     "shortfall_severity": 0.07263946533203136,
-     "sustainable_spending": 100968.98075824833,
-     "median_net_to_heirs": 1585101.904765035,
+     "shortfall_severity": 0.07264137268066419,
+     "sustainable_spending": 100967.17885905247,
+     "median_net_to_heirs": 1584833.3551159878,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.132,
      "inflation_risk": 0.14
@@ -3281,12 +4265,20 @@
      "taxable": 0.568,
      "tax_deferred": 0.538,
      "tax_free": 0.0,
-     "hsa": 0.363,
+     "hsa": 0.0,
      "roth_conversion": 0.497,
      "any": 0.581
     },
     "rescued": 0,
-    "wall_s": 2.32
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 889,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.15
    },
    "stage_0": true
   },
@@ -3318,14 +4310,22 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 3.57
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 859,
+     "reaches_65": true,
+     "median": 221.86172520233674,
+     "over_1k": 0.024447031431897557,
+     "max_nominal": 6257.643319185099
+    },
+    "wall_s": 3.24
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.878,
-     "shortfall_severity": 0.06032609939575193,
-     "sustainable_spending": 87398.81020634995,
-     "median_net_to_heirs": 1094000.6365476735,
+     "shortfall_severity": 0.06032371520996086,
+     "sustainable_spending": 87398.95500841085,
+     "median_net_to_heirs": 1094017.9365786407,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.136,
      "inflation_risk": 0.14800000000000002
@@ -3334,12 +4334,20 @@
      "taxable": 0.529,
      "tax_deferred": 0.564,
      "tax_free": 0.043,
-     "hsa": 0.434,
+     "hsa": 0.0,
      "roth_conversion": 0.007,
      "any": 0.622
     },
     "rescued": 2,
-    "wall_s": 2.53
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 878,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.76
    },
    "stage_0": true
   },
@@ -3371,28 +4379,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 1.92
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 890,
+     "reaches_65": true,
+     "median": 5908.835227025633,
+     "over_1k": 1.0,
+     "max_nominal": 109532.68702705397
+    },
+    "wall_s": 2.01
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.894,
-     "shortfall_severity": 0.06141424179077158,
-     "sustainable_spending": 109221.29910863581,
-     "median_net_to_heirs": 1591913.3216685608,
+     "shortfall_severity": 0.0614318847656251,
+     "sustainable_spending": 109220.68187004852,
+     "median_net_to_heirs": 1591857.7778843842,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.10399999999999998,
      "inflation_risk": 0.16000000000000003
     },
     "empty_account_draws": {
-     "taxable": 0.533,
+     "taxable": 0.531,
      "tax_deferred": 0.525,
      "tax_free": 0.0,
-     "hsa": 0.001,
+     "hsa": 0.0,
      "roth_conversion": 0.478,
-     "any": 0.604
+     "any": 0.603
     },
     "rescued": 0,
-    "wall_s": 2.64
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 894,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.06
    },
    "stage_0": true
   },
@@ -3424,28 +4448,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.44
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 869,
+     "reaches_65": true,
+     "median": 28120.33055283603,
+     "over_1k": 1.0,
+     "max_nominal": 389344.90419708355
+    },
+    "wall_s": 2.5
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.878,
-     "shortfall_severity": 0.05915975570678704,
-     "sustainable_spending": 123418.45994743824,
-     "median_net_to_heirs": 1149655.0428438871,
+     "shortfall_severity": 0.05904579162597652,
+     "sustainable_spending": 123411.65360362959,
+     "median_net_to_heirs": 1149933.931131312,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.15200000000000002,
      "inflation_risk": 0.248
     },
     "empty_account_draws": {
-     "taxable": 0.536,
-     "tax_deferred": 0.546,
+     "taxable": 0.518,
+     "tax_deferred": 0.545,
      "tax_free": 0.11,
-     "hsa": 0.498,
-     "roth_conversion": 0.083,
-     "any": 0.604
+     "hsa": 0.0,
+     "roth_conversion": 0.074,
+     "any": 0.595
     },
     "rescued": 2,
-    "wall_s": 2.84
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 878,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.2
    },
    "stage_0": true
   },
@@ -3477,28 +4517,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.58
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 993,
+     "reaches_65": true,
+     "median": 6248.491867496464,
+     "over_1k": 0.9979859013091642,
+     "max_nominal": 95134.93677577913
+    },
+    "wall_s": 4.42
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.994,
-     "shortfall_severity": 0.05574035644531248,
-     "sustainable_spending": 125086.41852037038,
-     "median_net_to_heirs": 2206057.8594416613,
+     "shortfall_severity": 0.05572128295898431,
+     "sustainable_spending": 125085.20738144274,
+     "median_net_to_heirs": 2205539.9264839645,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.008000000000000007,
      "inflation_risk": 0.016000000000000014
     },
     "empty_account_draws": {
-     "taxable": 0.573,
+     "taxable": 0.571,
      "tax_deferred": 0.468,
      "tax_free": 0.0,
-     "hsa": 0.005,
-     "roth_conversion": 0.392,
-     "any": 0.573
+     "hsa": 0.0,
+     "roth_conversion": 0.393,
+     "any": 0.571
     },
     "rescued": 0,
-    "wall_s": 6.25
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 994,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.69
    },
    "stage_0": true
   },
@@ -3530,28 +4586,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.8
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 991,
+     "reaches_65": true,
+     "median": 18799.127611706193,
+     "over_1k": 1.0,
+     "max_nominal": 286041.7819549627
+    },
+    "wall_s": 4.14
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.992,
-     "shortfall_severity": 0.06956291198730485,
-     "sustainable_spending": 114486.96528375197,
-     "median_net_to_heirs": 1973090.3606785305,
+     "shortfall_severity": 0.06954669952392578,
+     "sustainable_spending": 114491.61451257992,
+     "median_net_to_heirs": 1971661.7214158198,
      "healthcare_risk": 0.0040000000000000036,
      "early_retirement_risk": 0.01200000000000001,
      "inflation_risk": 0.03200000000000003
     },
     "empty_account_draws": {
-     "taxable": 0.462,
-     "tax_deferred": 0.43,
+     "taxable": 0.445,
+     "tax_deferred": 0.422,
      "tax_free": 0.0,
-     "hsa": 0.4,
-     "roth_conversion": 0.306,
-     "any": 0.464
+     "hsa": 0.0,
+     "roth_conversion": 0.295,
+     "any": 0.449
     },
     "rescued": 0,
-    "wall_s": 6.64
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 992,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.71
    },
    "stage_0": true
   },
@@ -3583,28 +4655,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.17
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 697,
+     "reaches_65": true,
+     "median": 8040.6768697331045,
+     "over_1k": 1.0,
+     "max_nominal": 77012.59767280685
+    },
+    "wall_s": 2.67
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.714,
-     "shortfall_severity": 0.09326648712158203,
-     "sustainable_spending": 90506.26122153291,
-     "median_net_to_heirs": 482817.78535374097,
+     "shortfall_severity": 0.09326744079589841,
+     "sustainable_spending": 90521.6569990677,
+     "median_net_to_heirs": 483378.7553768889,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.18399999999999994,
      "inflation_risk": 0.36
     },
     "empty_account_draws": {
-     "taxable": 0.366,
+     "taxable": 0.359,
      "tax_deferred": 0.556,
      "tax_free": 0.09,
-     "hsa": 0.448,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.609
+     "any": 0.607
     },
     "rescued": 2,
-    "wall_s": 4.13
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 714,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.25
    },
    "stage_0": true
   },
@@ -3636,28 +4724,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.29
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 700,
+     "reaches_65": true,
+     "median": 23423.690687214184,
+     "over_1k": 1.0,
+     "max_nominal": 358302.40220952523
+    },
+    "wall_s": 2.42
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.713,
-     "shortfall_severity": 0.12426853179931639,
-     "sustainable_spending": 104447.35121461678,
-     "median_net_to_heirs": 808885.4337144099,
+     "shortfall_severity": 0.12420558929443345,
+     "sustainable_spending": 104453.14565411244,
+     "median_net_to_heirs": 808875.360881655,
      "healthcare_risk": 0.01200000000000001,
-     "early_retirement_risk": 0.236,
+     "early_retirement_risk": 0.23199999999999998,
      "inflation_risk": 0.268
     },
     "empty_account_draws": {
-     "taxable": 0.49,
+     "taxable": 0.485,
      "tax_deferred": 0.587,
      "tax_free": 0.27,
-     "hsa": 0.535,
+     "hsa": 0.0,
      "roth_conversion": 0.003,
-     "any": 0.64
+     "any": 0.638
     },
     "rescued": 0,
-    "wall_s": 3.45
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 713,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.05
    },
    "stage_0": true
   },
@@ -3689,28 +4793,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 2.91
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 688,
+     "reaches_65": true,
+     "median": 54159.132254908516,
+     "over_1k": 1.0,
+     "max_nominal": 1036059.1329758598
+    },
+    "wall_s": 2.73
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.704,
-     "shortfall_severity": 0.1256880760192871,
-     "sustainable_spending": 99442.1917948143,
-     "median_net_to_heirs": 746535.9833483177,
+     "shortfall_severity": 0.12579298019409174,
+     "sustainable_spending": 99466.47864365406,
+     "median_net_to_heirs": 748675.8614481173,
      "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.24,
      "inflation_risk": 0.23199999999999998
     },
     "empty_account_draws": {
-     "taxable": 0.527,
+     "taxable": 0.514,
      "tax_deferred": 0.602,
-     "tax_free": 0.182,
-     "hsa": 0.559,
-     "roth_conversion": 0.038,
-     "any": 0.65
+     "tax_free": 0.181,
+     "hsa": 0.0,
+     "roth_conversion": 0.037,
+     "any": 0.645
     },
-    "rescued": 3,
-    "wall_s": 3.5
+    "rescued": 2,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 704,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.81
    },
    "stage_0": true
   },
@@ -3742,28 +4862,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 5.31
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 992,
+     "reaches_65": true,
+     "median": 27552.507500605385,
+     "over_1k": 1.0,
+     "max_nominal": 703642.5269182655
+    },
+    "wall_s": 4.27
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.994,
-     "shortfall_severity": 0.06712675094604524,
-     "sustainable_spending": 110541.7775326317,
-     "median_net_to_heirs": 2065918.8862116958,
+     "shortfall_severity": 0.06711244583129912,
+     "sustainable_spending": 110559.80057805481,
+     "median_net_to_heirs": 2063054.7442143727,
      "healthcare_risk": 0.0040000000000000036,
      "early_retirement_risk": 0.01200000000000001,
      "inflation_risk": 0.016000000000000014
     },
     "empty_account_draws": {
-     "taxable": 0.219,
-     "tax_deferred": 0.209,
+     "taxable": 0.204,
+     "tax_deferred": 0.212,
      "tax_free": 0.0,
-     "hsa": 0.195,
-     "roth_conversion": 0.15,
-     "any": 0.227
+     "hsa": 0.0,
+     "roth_conversion": 0.139,
+     "any": 0.219
     },
     "rescued": 0,
-    "wall_s": 6.19
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 994,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.88
    },
    "stage_0": true
   },
@@ -3795,28 +4931,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.11
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 642,
+     "reaches_65": true,
+     "median": 38056.3554223719,
+     "over_1k": 1.0,
+     "max_nominal": 349974.143195628
+    },
+    "wall_s": 2.5
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.674,
-     "shortfall_severity": 0.09549617767333973,
-     "sustainable_spending": 107259.71741900024,
-     "median_net_to_heirs": 451046.3066825663,
+     "probability_of_success": 0.673,
+     "shortfall_severity": 0.09515571594238274,
+     "sustainable_spending": 107232.7261590637,
+     "median_net_to_heirs": 450391.52709455695,
      "healthcare_risk": 0.040000000000000036,
-     "early_retirement_risk": 0.17200000000000004,
+     "early_retirement_risk": 0.17600000000000005,
      "inflation_risk": 0.36400000000000005
     },
     "empty_account_draws": {
-     "taxable": 0.32,
-     "tax_deferred": 0.571,
+     "taxable": 0.306,
+     "tax_deferred": 0.573,
      "tax_free": 0.295,
-     "hsa": 0.552,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.613
+     "any": 0.61
     },
-    "rescued": 4,
-    "wall_s": 3.47
+    "rescued": 3,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 673,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.74
    },
    "stage_0": true
   },
@@ -3848,28 +5000,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.91
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 1000,
+     "reaches_65": true,
+     "median": 5310.5359611379845,
+     "over_1k": 0.965,
+     "max_nominal": 151689.20786392302
+    },
+    "wall_s": 3.65
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 1.0,
      "shortfall_severity": 0.0,
-     "sustainable_spending": 70086.1838478422,
-     "median_net_to_heirs": 1571155.1993019572,
+     "sustainable_spending": 70086.79429920291,
+     "median_net_to_heirs": 1571129.0706438436,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.0,
      "inflation_risk": 0.0
     },
     "empty_account_draws": {
-     "taxable": 0.468,
+     "taxable": 0.467,
      "tax_deferred": 0.021,
      "tax_free": 0.0,
-     "hsa": 0.005,
+     "hsa": 0.0,
      "roth_conversion": 0.021,
-     "any": 0.468
+     "any": 0.467
     },
     "rescued": 0,
-    "wall_s": 4.92
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 1000,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.31
    },
    "stage_0": true
   },
@@ -3901,14 +5069,22 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 5.88
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 989,
+     "reaches_65": true,
+     "median": 18620.98794376717,
+     "over_1k": 1.0,
+     "max_nominal": 492842.50409523206
+    },
+    "wall_s": 5.19
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.989,
-     "shortfall_severity": 0.014713287353515611,
-     "sustainable_spending": 67540.26863139219,
-     "median_net_to_heirs": 1245552.3610949982,
+     "shortfall_severity": 0.014712333679199116,
+     "sustainable_spending": 67539.99905789985,
+     "median_net_to_heirs": 1245533.9470317718,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.01200000000000001,
      "inflation_risk": 0.016000000000000014
@@ -3917,12 +5093,20 @@
      "taxable": 0.407,
      "tax_deferred": 0.349,
      "tax_free": 0.0,
-     "hsa": 0.005,
+     "hsa": 0.0,
      "roth_conversion": 0.274,
      "any": 0.409
     },
     "rescued": 0,
-    "wall_s": 5.75
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 989,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.57
    },
    "stage_0": true
   },
@@ -3954,28 +5138,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 5.34
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 994,
+     "reaches_65": true,
+     "median": 2690.5577730547357,
+     "over_1k": 0.9084507042253521,
+     "max_nominal": 50647.61347687833
+    },
+    "wall_s": 4.97
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.996,
-     "shortfall_severity": 0.01915550231933596,
-     "sustainable_spending": 61819.28054950848,
-     "median_net_to_heirs": 1217075.2043458356,
+     "shortfall_severity": 0.019156932830810575,
+     "sustainable_spending": 61819.23061030904,
+     "median_net_to_heirs": 1217070.940623595,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.0040000000000000036,
      "inflation_risk": 0.02400000000000002
     },
     "empty_account_draws": {
-     "taxable": 0.6,
+     "taxable": 0.599,
      "tax_deferred": 0.455,
      "tax_free": 0.0,
      "hsa": 0.0,
      "roth_conversion": 0.353,
-     "any": 0.6
+     "any": 0.599
     },
     "rescued": 0,
-    "wall_s": 5.4
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 996,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.51
    },
    "stage_0": true
   },
@@ -4007,28 +5207,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 5.53
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 981,
+     "reaches_65": true,
+     "median": 6674.307866925043,
+     "over_1k": 1.0,
+     "max_nominal": 103865.40242379365
+    },
+    "wall_s": 5.88
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.987,
-     "shortfall_severity": 0.02538013458251952,
-     "sustainable_spending": 56461.62328360089,
-     "median_net_to_heirs": 862412.0507973195,
+     "shortfall_severity": 0.025389671325683618,
+     "sustainable_spending": 56461.16821329583,
+     "median_net_to_heirs": 862395.228840512,
      "healthcare_risk": 0.0040000000000000036,
      "early_retirement_risk": 0.020000000000000018,
      "inflation_risk": 0.052000000000000046
     },
     "empty_account_draws": {
-     "taxable": 0.38,
+     "taxable": 0.375,
      "tax_deferred": 0.517,
      "tax_free": 0.0,
      "hsa": 0.0,
      "roth_conversion": 0.067,
-     "any": 0.567
+     "any": 0.565
     },
     "rescued": 1,
-    "wall_s": 6.6
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 987,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.41
    },
    "stage_0": true
   },
@@ -4060,28 +5276,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 5.71
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 935,
+     "reaches_65": true,
+     "median": 27847.765152846878,
+     "over_1k": 1.0,
+     "max_nominal": 737514.5650368561
+    },
+    "wall_s": 5.46
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.942,
-     "shortfall_severity": 0.05181598663330099,
-     "sustainable_spending": 61967.112667910966,
-     "median_net_to_heirs": 955186.6776889821,
+     "shortfall_severity": 0.051817417144775585,
+     "sustainable_spending": 61965.96936345702,
+     "median_net_to_heirs": 955257.1240942983,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.09599999999999997,
      "inflation_risk": 0.08799999999999997
     },
     "empty_account_draws": {
-     "taxable": 0.57,
+     "taxable": 0.569,
      "tax_deferred": 0.546,
      "tax_free": 0.0,
-     "hsa": 0.005,
+     "hsa": 0.0,
      "roth_conversion": 0.494,
      "any": 0.589
     },
     "rescued": 0,
-    "wall_s": 6.72
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 942,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.45
    },
    "stage_0": true
   },
@@ -4113,28 +5345,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.6
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 1000,
+     "reaches_65": true,
+     "median": 29149.067628352546,
+     "over_1k": 1.0,
+     "max_nominal": 460173.8105019527
+    },
+    "wall_s": 4.09
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 1.0,
      "shortfall_severity": 0.0,
-     "sustainable_spending": 60091.102237849234,
-     "median_net_to_heirs": 1084663.0744689256,
+     "sustainable_spending": 60090.47986022092,
+     "median_net_to_heirs": 1084895.4885277604,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.0,
      "inflation_risk": 0.0
     },
     "empty_account_draws": {
      "taxable": 0.496,
-     "tax_deferred": 0.458,
+     "tax_deferred": 0.457,
      "tax_free": 0.0,
      "hsa": 0.0,
      "roth_conversion": 0.394,
      "any": 0.496
     },
     "rescued": 0,
-    "wall_s": 4.76
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 1000,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.41
    },
    "stage_0": true
   },
@@ -4166,14 +5414,22 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 5.3
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 946,
+     "reaches_65": true,
+     "median": 12672.569527329633,
+     "over_1k": 0.9989429175475687,
+     "max_nominal": 318534.23570997413
+    },
+    "wall_s": 5.52
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.953,
-     "shortfall_severity": 0.05515098571777325,
-     "sustainable_spending": 59270.44359094429,
-     "median_net_to_heirs": 1041861.2035619372,
+     "shortfall_severity": 0.05514526367187483,
+     "sustainable_spending": 59270.37538089113,
+     "median_net_to_heirs": 1041820.2843071916,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.051999999999999935,
      "inflation_risk": 0.08799999999999997
@@ -4182,12 +5438,20 @@
      "taxable": 0.524,
      "tax_deferred": 0.499,
      "tax_free": 0.0,
-     "hsa": 0.004,
+     "hsa": 0.0,
      "roth_conversion": 0.46,
      "any": 0.578
     },
     "rescued": 1,
-    "wall_s": 7.53
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 953,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.08
    },
    "stage_0": true
   },
@@ -4219,28 +5483,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 5.14
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 998,
+     "reaches_65": true,
+     "median": 22502.752211581854,
+     "over_1k": 1.0,
+     "max_nominal": 503179.9285122322
+    },
+    "wall_s": 4.75
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.998,
-     "shortfall_severity": 0.03403997421264661,
-     "sustainable_spending": 65009.851860176575,
-     "median_net_to_heirs": 1089587.3068895359,
+     "shortfall_severity": 0.03404045104980478,
+     "sustainable_spending": 65009.42497087889,
+     "median_net_to_heirs": 1089567.736708303,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.0040000000000000036,
      "inflation_risk": 0.0040000000000000036
     },
     "empty_account_draws": {
-     "taxable": 0.467,
+     "taxable": 0.465,
      "tax_deferred": 0.396,
      "tax_free": 0.0,
-     "hsa": 0.004,
-     "roth_conversion": 0.335,
-     "any": 0.472
+     "hsa": 0.0,
+     "roth_conversion": 0.334,
+     "any": 0.47
     },
     "rescued": 0,
-    "wall_s": 5.68
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 998,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.38
    },
    "stage_0": true
   },
@@ -4272,28 +5552,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 3.03
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 868,
+     "reaches_65": true,
+     "median": 51740.18030179228,
+     "over_1k": 1.0,
+     "max_nominal": 1547599.2045066324
+    },
+    "wall_s": 2.28
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.889,
-     "shortfall_severity": 0.05424404144287109,
-     "sustainable_spending": 96084.35673023635,
-     "median_net_to_heirs": 1176636.6779424436,
+     "shortfall_severity": 0.05419921875000005,
+     "sustainable_spending": 96081.43684561683,
+     "median_net_to_heirs": 1176324.9030526439,
      "healthcare_risk": 0.020000000000000018,
      "early_retirement_risk": 0.11199999999999999,
      "inflation_risk": 0.21999999999999997
     },
     "empty_account_draws": {
-     "taxable": 0.318,
+     "taxable": 0.307,
      "tax_deferred": 0.513,
      "tax_free": 0.0,
      "hsa": 0.0,
      "roth_conversion": 0.024,
-     "any": 0.544
+     "any": 0.542
     },
     "rescued": 0,
-    "wall_s": 2.08
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 889,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.51
    },
    "stage_0": true
   },
@@ -4325,28 +5621,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.18
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 897,
+     "reaches_65": true,
+     "median": 13908.269903889732,
+     "over_1k": 1.0,
+     "max_nominal": 779005.4924741623
+    },
+    "wall_s": 3.1
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.912,
-     "shortfall_severity": 0.048369407653808455,
-     "sustainable_spending": 97519.01431778468,
-     "median_net_to_heirs": 1381365.3196657028,
+     "shortfall_severity": 0.04838418960571282,
+     "sustainable_spending": 97517.25181261367,
+     "median_net_to_heirs": 1381333.9133303897,
      "healthcare_risk": 0.02400000000000002,
      "early_retirement_risk": 0.08799999999999997,
      "inflation_risk": 0.09599999999999997
     },
     "empty_account_draws": {
-     "taxable": 0.563,
+     "taxable": 0.562,
      "tax_deferred": 0.501,
      "tax_free": 0.0,
-     "hsa": 0.501,
+     "hsa": 0.0,
      "roth_conversion": 0.458,
-     "any": 0.584
+     "any": 0.583
     },
     "rescued": 1,
-    "wall_s": 8.0
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 912,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 7.69
    },
    "stage_0": true
   },
@@ -4378,28 +5690,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 6.5
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 952,
+     "reaches_65": true,
+     "median": 43467.93235477837,
+     "over_1k": 1.0,
+     "max_nominal": 667120.1122014382
+    },
+    "wall_s": 6.33
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.968,
-     "shortfall_severity": 0.03318977355957039,
-     "sustainable_spending": 104323.67672756559,
-     "median_net_to_heirs": 1370510.8871505368,
+     "shortfall_severity": 0.033198833465576144,
+     "sustainable_spending": 104313.59133746702,
+     "median_net_to_heirs": 1370191.228359029,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.051999999999999935,
      "inflation_risk": 0.12
     },
     "empty_account_draws": {
-     "taxable": 0.522,
+     "taxable": 0.528,
      "tax_deferred": 0.539,
      "tax_free": 0.0,
-     "hsa": 0.538,
-     "roth_conversion": 0.479,
-     "any": 0.589
+     "hsa": 0.0,
+     "roth_conversion": 0.477,
+     "any": 0.588
     },
     "rescued": 2,
-    "wall_s": 6.11
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 968,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.94
    },
    "stage_0": true
   },
@@ -4431,20 +5759,28 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 7.16
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 970,
+     "reaches_65": true,
+     "median": 21728.122955597082,
+     "over_1k": 0.9989690721649485,
+     "max_nominal": 399778.7601724709
+    },
+    "wall_s": 6.49
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.974,
-     "shortfall_severity": 0.025548934936523333,
-     "sustainable_spending": 101343.66751268691,
-     "median_net_to_heirs": 1428376.0242694225,
+     "shortfall_severity": 0.025538921356201116,
+     "sustainable_spending": 101341.55367222537,
+     "median_net_to_heirs": 1428483.3712072857,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.04400000000000004,
      "inflation_risk": 0.06399999999999995
     },
     "empty_account_draws": {
-     "taxable": 0.165,
+     "taxable": 0.162,
      "tax_deferred": 0.504,
      "tax_free": 0.0,
      "hsa": 0.0,
@@ -4452,7 +5788,15 @@
      "any": 0.516
     },
     "rescued": 0,
-    "wall_s": 7.41
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 974,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.89
    },
    "stage_0": true
   },
@@ -4484,28 +5828,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.38
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 569,
+     "reaches_65": true,
+     "median": 25370.43675000675,
+     "over_1k": 0.9982425307557118,
+     "max_nominal": 340681.69438017486
+    },
+    "wall_s": 4.31
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.62,
-     "shortfall_severity": 0.0884160995483399,
-     "sustainable_spending": 104608.73190077115,
-     "median_net_to_heirs": 359504.9671630816,
+     "shortfall_severity": 0.0882668495178224,
+     "sustainable_spending": 104620.79177799253,
+     "median_net_to_heirs": 359901.9706975336,
      "healthcare_risk": 0.02400000000000002,
-     "early_retirement_risk": 0.2,
+     "early_retirement_risk": 0.20400000000000001,
      "inflation_risk": 0.30000000000000004
     },
     "empty_account_draws": {
-     "taxable": 0.241,
+     "taxable": 0.238,
      "tax_deferred": 0.598,
      "tax_free": 0.366,
-     "hsa": 0.598,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.609
+     "any": 0.608
     },
     "rescued": 0,
-    "wall_s": 3.96
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 620,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.06
    },
    "stage_0": true
   },
@@ -4537,28 +5897,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 4.04
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 704,
+     "reaches_65": true,
+     "median": 23715.268605688245,
+     "over_1k": 1.0,
+     "max_nominal": 353989.4678598364
+    },
+    "wall_s": 3.92
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.747,
-     "shortfall_severity": 0.07491970062255851,
-     "sustainable_spending": 97182.1991748068,
-     "median_net_to_heirs": 577371.2753064987,
+     "shortfall_severity": 0.07493686676025389,
+     "sustainable_spending": 97210.7838033351,
+     "median_net_to_heirs": 577657.0489170011,
      "healthcare_risk": 0.040000000000000036,
      "early_retirement_risk": 0.20000000000000007,
      "inflation_risk": 0.376
     },
     "empty_account_draws": {
-     "taxable": 0.335,
-     "tax_deferred": 0.567,
+     "taxable": 0.33,
+     "tax_deferred": 0.558,
      "tax_free": 0.237,
-     "hsa": 0.559,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.608
+     "any": 0.599
     },
     "rescued": 1,
-    "wall_s": 3.52
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 747,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.99
    },
    "stage_0": true
   },
@@ -4590,28 +5966,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 6.86
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 966,
+     "reaches_65": true,
+     "median": 43250.409426644634,
+     "over_1k": 0.9989648033126294,
+     "max_nominal": 787294.749253325
+    },
+    "wall_s": 6.72
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.976,
-     "shortfall_severity": 0.03623580932617182,
-     "sustainable_spending": 106192.76617800359,
-     "median_net_to_heirs": 1355189.3790558095,
+     "shortfall_severity": 0.03624629974365219,
+     "sustainable_spending": 106192.3002633584,
+     "median_net_to_heirs": 1355075.10489443,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.040000000000000036,
      "inflation_risk": 0.07599999999999996
     },
     "empty_account_draws": {
-     "taxable": 0.272,
+     "taxable": 0.265,
      "tax_deferred": 0.476,
      "tax_free": 0.0,
-     "hsa": 0.001,
+     "hsa": 0.0,
      "roth_conversion": 0.435,
-     "any": 0.506
+     "any": 0.504
     },
     "rescued": 2,
-    "wall_s": 6.31
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 976,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.47
    },
    "stage_0": true
   },
@@ -4643,14 +6035,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.04
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 771,
+     "reaches_65": true,
+     "median": 10346.240331262552,
+     "over_1k": 0.9987029831387808,
+     "max_nominal": 162073.9354231433
+    },
+    "wall_s": 3.87
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.798,
-     "shortfall_severity": 0.05027866363525398,
-     "sustainable_spending": 103416.65617090836,
-     "median_net_to_heirs": 435144.2958966803,
+     "shortfall_severity": 0.05029153823852542,
+     "sustainable_spending": 103415.3263206642,
+     "median_net_to_heirs": 435055.1719551985,
      "healthcare_risk": 0.07599999999999996,
      "early_retirement_risk": 0.19999999999999996,
      "inflation_risk": 0.348
@@ -4659,12 +6059,20 @@
      "taxable": 0.498,
      "tax_deferred": 0.522,
      "tax_free": 0.007,
-     "hsa": 0.02,
+     "hsa": 0.0,
      "roth_conversion": 0.356,
      "any": 0.566
     },
     "rescued": 3,
-    "wall_s": 2.86
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 798,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.4
    },
    "stage_0": true
   },
@@ -4696,14 +6104,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 6.51
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 921,
+     "reaches_65": true,
+     "median": 50.84016301680749,
+     "over_1k": 0.0,
+     "max_nominal": 1096.839352974285
+    },
+    "wall_s": 6.23
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.934,
      "shortfall_severity": 0.04119348526000985,
      "sustainable_spending": 114764.09558240607,
-     "median_net_to_heirs": 1305941.9458289722,
+     "median_net_to_heirs": 1305941.9092981608,
      "healthcare_risk": 0.01200000000000001,
      "early_retirement_risk": 0.11599999999999999,
      "inflation_risk": 0.128
@@ -4712,12 +6128,20 @@
      "taxable": 0.27,
      "tax_deferred": 0.555,
      "tax_free": 0.0,
-     "hsa": 0.003,
+     "hsa": 0.0,
      "roth_conversion": 0.362,
      "any": 0.564
     },
     "rescued": 0,
-    "wall_s": 6.1
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 934,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.67
    },
    "stage_0": true
   },
@@ -4749,28 +6173,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 5.62
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 918,
+     "reaches_65": true,
+     "median": 10159.606797564491,
+     "over_1k": 0.9978213507625272,
+     "max_nominal": 293125.9595792219
+    },
+    "wall_s": 5.81
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.937,
-     "shortfall_severity": 0.06238842010498046,
+     "shortfall_severity": 0.0623979568481444,
      "sustainable_spending": 114185.58290213901,
-     "median_net_to_heirs": 1709702.405574048,
+     "median_net_to_heirs": 1709680.5503853413,
      "healthcare_risk": 0.03599999999999992,
      "early_retirement_risk": 0.11199999999999999,
      "inflation_risk": 0.09999999999999998
     },
     "empty_account_draws": {
-     "taxable": 0.569,
+     "taxable": 0.57,
      "tax_deferred": 0.507,
      "tax_free": 0.001,
-     "hsa": 0.025,
+     "hsa": 0.0,
      "roth_conversion": 0.461,
-     "any": 0.593
+     "any": 0.594
     },
     "rescued": 0,
-    "wall_s": 6.76
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 937,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.24
    },
    "stage_0": true
   },
@@ -4802,28 +6242,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.51
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 602,
+     "reaches_65": true,
+     "median": 39272.41479769595,
+     "over_1k": 0.9983388704318937,
+     "max_nominal": 791823.4514089926
+    },
+    "wall_s": 3.63
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.626,
-     "shortfall_severity": 0.13514757156372065,
-     "sustainable_spending": 93802.79856933249,
-     "median_net_to_heirs": 496401.09466726397,
+     "shortfall_severity": 0.13527059555053705,
+     "sustainable_spending": 93796.64786771267,
+     "median_net_to_heirs": 495944.04039977654,
      "healthcare_risk": 0.040000000000000036,
      "early_retirement_risk": 0.28,
      "inflation_risk": 0.28
     },
     "empty_account_draws": {
-     "taxable": 0.347,
-     "tax_deferred": 0.605,
+     "taxable": 0.342,
+     "tax_deferred": 0.604,
      "tax_free": 0.243,
-     "hsa": 0.604,
+     "hsa": 0.0,
      "roth_conversion": 0.003,
-     "any": 0.628
+     "any": 0.627
     },
     "rescued": 1,
-    "wall_s": 3.64
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 626,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.41
    },
    "stage_0": true
   },
@@ -4855,28 +6311,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.41
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 590,
+     "reaches_65": true,
+     "median": 67897.95999133564,
+     "over_1k": 1.0,
+     "max_nominal": 927519.1311443228
+    },
+    "wall_s": 3.21
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.636,
-     "shortfall_severity": 0.10710334777832042,
-     "sustainable_spending": 102100.22438327123,
-     "median_net_to_heirs": 444883.66762731667,
-     "healthcare_risk": 0.028000000000000025,
+     "probability_of_success": 0.637,
+     "shortfall_severity": 0.10745429992675802,
+     "sustainable_spending": 102065.10961769914,
+     "median_net_to_heirs": 442706.12917998404,
+     "healthcare_risk": 0.020000000000000018,
      "early_retirement_risk": 0.20800000000000002,
      "inflation_risk": 0.396
     },
     "empty_account_draws": {
-     "taxable": 0.287,
-     "tax_deferred": 0.569,
-     "tax_free": 0.232,
-     "hsa": 0.549,
+     "taxable": 0.282,
+     "tax_deferred": 0.566,
+     "tax_free": 0.231,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.595
+     "any": 0.593
     },
     "rescued": 1,
-    "wall_s": 3.46
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 637,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.43
    },
    "stage_0": true
   },
@@ -4908,14 +6380,22 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.9
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 999,
+     "reaches_65": true,
+     "median": 2873.1006228182036,
+     "over_1k": 0.9419419419419419,
+     "max_nominal": 53753.45643970876
+    },
+    "wall_s": 5.6
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 1.0,
      "shortfall_severity": 0.0,
-     "sustainable_spending": 120519.07337861185,
-     "median_net_to_heirs": 2087050.0541835749,
+     "sustainable_spending": 120519.0827150303,
+     "median_net_to_heirs": 2087029.4942933316,
      "healthcare_risk": 0.0,
      "early_retirement_risk": 0.0,
      "inflation_risk": 0.0
@@ -4924,12 +6404,20 @@
      "taxable": 0.507,
      "tax_deferred": 0.383,
      "tax_free": 0.0,
-     "hsa": 0.383,
-     "roth_conversion": 0.322,
+     "hsa": 0.0,
+     "roth_conversion": 0.32,
      "any": 0.508
     },
     "rescued": 0,
-    "wall_s": 4.69
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 1000,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.17
    },
    "stage_0": true
   },
@@ -4961,14 +6449,22 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 2.17
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 788,
+     "reaches_65": true,
+     "median": 3696.1232665383136,
+     "over_1k": 0.9885786802030457,
+     "max_nominal": 153900.25160424312
+    },
+    "wall_s": 2.32
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.813,
-     "shortfall_severity": 0.10407924652099627,
-     "sustainable_spending": 105898.732047472,
-     "median_net_to_heirs": 1267062.005904561,
+     "shortfall_severity": 0.10404491424560548,
+     "sustainable_spending": 105898.2615134102,
+     "median_net_to_heirs": 1266773.9898579423,
      "healthcare_risk": 0.016000000000000014,
      "early_retirement_risk": 0.19600000000000006,
      "inflation_risk": 0.22000000000000008
@@ -4977,12 +6473,20 @@
      "taxable": 0.439,
      "tax_deferred": 0.549,
      "tax_free": 0.166,
-     "hsa": 0.549,
+     "hsa": 0.0,
      "roth_conversion": 0.01,
      "any": 0.586
     },
     "rescued": 1,
-    "wall_s": 3.11
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 813,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.66
    },
    "stage_0": true
   },
@@ -5014,28 +6518,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 5.95
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 927,
+     "reaches_65": true,
+     "median": 30085.453582039696,
+     "over_1k": 1.0,
+     "max_nominal": 452194.4199708124
+    },
+    "wall_s": 5.88
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.939,
-     "shortfall_severity": 0.04592323303222657,
-     "sustainable_spending": 92676.74288405635,
-     "median_net_to_heirs": 1214624.6384652313,
+     "probability_of_success": 0.938,
+     "shortfall_severity": 0.045046806335449247,
+     "sustainable_spending": 92676.99068770063,
+     "median_net_to_heirs": 1214586.62639532,
      "healthcare_risk": 0.008000000000000007,
      "early_retirement_risk": 0.07999999999999996,
      "inflation_risk": 0.19599999999999995
     },
     "empty_account_draws": {
-     "taxable": 0.355,
+     "taxable": 0.35,
      "tax_deferred": 0.534,
      "tax_free": 0.0,
      "hsa": 0.0,
      "roth_conversion": 0.009,
      "any": 0.561
     },
-    "rescued": 1,
-    "wall_s": 7.36
+    "rescued": 0,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 938,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.33
    },
    "stage_0": true
   },
@@ -5067,28 +6587,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.45
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 838,
+     "reaches_65": true,
+     "median": 56495.45475944536,
+     "over_1k": 1.0,
+     "max_nominal": 922031.8009331898
+    },
+    "wall_s": 3.49
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.87,
-     "shortfall_severity": 0.06810712814331044,
-     "sustainable_spending": 95211.30178458043,
-     "median_net_to_heirs": 1010431.2992762972,
+     "shortfall_severity": 0.06787872314453129,
+     "sustainable_spending": 95205.03416029034,
+     "median_net_to_heirs": 1010672.8520073193,
      "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.136,
      "inflation_risk": 0.31200000000000006
     },
     "empty_account_draws": {
-     "taxable": 0.506,
-     "tax_deferred": 0.542,
+     "taxable": 0.5,
+     "tax_deferred": 0.539,
      "tax_free": 0.002,
-     "hsa": 0.497,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.628
+     "any": 0.625
     },
     "rescued": 2,
-    "wall_s": 3.02
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 870,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 2.86
    },
    "stage_0": true
   },
@@ -5120,28 +6656,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.99
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 326,
+     "reaches_65": true,
+     "median": 36526.227130532614,
+     "over_1k": 1.0,
+     "max_nominal": 488880.16156856564
+    },
+    "wall_s": 3.42
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.379,
-     "shortfall_severity": 0.15986442565917974,
-     "sustainable_spending": 57296.12223049163,
+     "probability_of_success": 0.38,
+     "shortfall_severity": 0.16042041778564461,
+     "sustainable_spending": 57287.70899976349,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.196,
-     "inflation_risk": 0.228
+     "inflation_risk": 0.224
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.608,
-     "tax_free": 0.6,
-     "hsa": 0.6,
+     "tax_deferred": 0.605,
+     "tax_free": 0.598,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.608
+     "any": 0.605
     },
-    "rescued": 3,
-    "wall_s": 4.38
+    "rescued": 4,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 380,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.08
    },
    "stage_0": true
   },
@@ -5173,28 +6725,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.92
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 356,
+     "reaches_65": true,
+     "median": 48481.4764777787,
+     "over_1k": 1.0,
+     "max_nominal": 977130.6358723961
+    },
+    "wall_s": 4.54
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.393,
-     "shortfall_severity": 0.07380104064941417,
-     "sustainable_spending": 58718.13053187656,
+     "probability_of_success": 0.396,
+     "shortfall_severity": 0.0747623443603515,
+     "sustainable_spending": 58705.55048879242,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.08399999999999996,
-     "early_retirement_risk": 0.14399999999999996,
+     "early_retirement_risk": 0.13999999999999996,
      "inflation_risk": 0.27999999999999997
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.598,
+     "tax_deferred": 0.59,
      "tax_free": 0.0,
-     "hsa": 0.59,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.598
+     "any": 0.59
     },
-    "rescued": 0,
-    "wall_s": 4.38
+    "rescued": 2,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 396,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.71
    },
    "stage_0": true
   },
@@ -5226,28 +6794,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.72
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 330,
+     "reaches_65": true,
+     "median": 35361.81863592079,
+     "over_1k": 1.0,
+     "max_nominal": 217726.0758201316
+    },
+    "wall_s": 3.28
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.41,
-     "shortfall_severity": 0.11554384231567388,
-     "sustainable_spending": 77443.899190135,
+     "probability_of_success": 0.409,
+     "shortfall_severity": 0.11539936065673828,
+     "sustainable_spending": 77411.17985143661,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03999999999999998,
      "early_retirement_risk": 0.16799999999999998,
-     "inflation_risk": 0.27999999999999997
+     "inflation_risk": 0.27599999999999997
     },
     "empty_account_draws": {
-     "taxable": 0.078,
-     "tax_deferred": 0.571,
-     "tax_free": 0.531,
-     "hsa": 0.562,
+     "taxable": 0.071,
+     "tax_deferred": 0.568,
+     "tax_free": 0.529,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.574
+     "any": 0.57
     },
     "rescued": 4,
-    "wall_s": 3.68
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 409,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.43
    },
    "stage_0": true
   },
@@ -5279,28 +6863,44 @@
      "any": 0.0
     },
     "rescued": 6,
-    "wall_s": 4.55
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 318,
+     "reaches_65": true,
+     "median": 35828.71413316722,
+     "over_1k": 1.0,
+     "max_nominal": 261856.24904997458
+    },
+    "wall_s": 3.62
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.39,
-     "shortfall_severity": 0.07779598236083951,
-     "sustainable_spending": 74093.45203155615,
+     "shortfall_severity": 0.07810640335082991,
+     "sustainable_spending": 74072.63471370791,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.07200000000000001,
+     "healthcare_risk": 0.07600000000000001,
      "early_retirement_risk": 0.18800000000000003,
      "inflation_risk": 0.28800000000000003
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.597,
-     "tax_free": 0.578,
-     "hsa": 0.463,
+     "tax_deferred": 0.596,
+     "tax_free": 0.581,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.597
+     "any": 0.596
     },
     "rescued": 4,
-    "wall_s": 4.25
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 390,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.62
    },
    "stage_0": true
   },
@@ -5332,13 +6932,21 @@
      "any": 0.0
     },
     "rescued": 6,
-    "wall_s": 3.77
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 364,
+     "reaches_65": true,
+     "median": 33158.33211103885,
+     "over_1k": 1.0,
+     "max_nominal": 477856.67127755773
+    },
+    "wall_s": 3.36
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.39,
-     "shortfall_severity": 0.10027265548706057,
-     "sustainable_spending": 59056.79854874611,
+     "probability_of_success": 0.389,
+     "shortfall_severity": 0.10033893585205082,
+     "sustainable_spending": 59048.14128668976,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.07200000000000001,
      "early_retirement_risk": 0.20800000000000002,
@@ -5346,14 +6954,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.602,
-     "tax_free": 0.492,
-     "hsa": 0.6,
+     "tax_deferred": 0.601,
+     "tax_free": 0.489,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.602
+     "any": 0.601
     },
-    "rescued": 1,
-    "wall_s": 4.53
+    "rescued": 0,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 389,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.51
    },
    "stage_0": true
   },
@@ -5385,28 +7001,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.4
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 317,
+     "reaches_65": true,
+     "median": 63606.86513504461,
+     "over_1k": 1.0,
+     "max_nominal": 514759.75430025713
+    },
+    "wall_s": 3.45
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.378,
-     "shortfall_severity": 0.1345710754394532,
-     "sustainable_spending": 60246.62226493835,
+     "probability_of_success": 0.379,
+     "shortfall_severity": 0.13532924652099618,
+     "sustainable_spending": 60230.40787010193,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.03600000000000003,
-     "early_retirement_risk": 0.22,
-     "inflation_risk": 0.24000000000000002
+     "healthcare_risk": 0.040000000000000036,
+     "early_retirement_risk": 0.22000000000000003,
+     "inflation_risk": 0.24400000000000002
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.61,
-     "tax_free": 0.6,
-     "hsa": 0.588,
+     "tax_deferred": 0.606,
+     "tax_free": 0.598,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.61
+     "any": 0.606
     },
     "rescued": 1,
-    "wall_s": 3.58
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 379,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.44
    },
    "stage_0": true
   },
@@ -5438,28 +7070,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.25
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 310,
+     "reaches_65": true,
+     "median": 30368.872773493713,
+     "over_1k": 1.0,
+     "max_nominal": 221394.102098675
+    },
+    "wall_s": 3.11
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.387,
-     "shortfall_severity": 0.08131885528564461,
-     "sustainable_spending": 74609.69374751854,
+     "shortfall_severity": 0.08139991760253901,
+     "sustainable_spending": 74590.44156271554,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.07200000000000001,
-     "early_retirement_risk": 0.18400000000000002,
+     "early_retirement_risk": 0.18800000000000003,
      "inflation_risk": 0.28800000000000003
     },
     "empty_account_draws": {
      "taxable": 0.0,
      "tax_deferred": 0.598,
      "tax_free": 0.585,
-     "hsa": 0.484,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.598
     },
     "rescued": 0,
-    "wall_s": 5.45
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 387,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.85
    },
    "stage_0": true
   },
@@ -5491,28 +7139,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 4.33
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 306,
+     "reaches_65": true,
+     "median": 63361.41664219205,
+     "over_1k": 1.0,
+     "max_nominal": 1880170.4472981864
+    },
+    "wall_s": 3.69
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.359,
-     "shortfall_severity": 0.17218875885009782,
-     "sustainable_spending": 51296.10728870201,
+     "probability_of_success": 0.362,
+     "shortfall_severity": 0.17414522171020513,
+     "sustainable_spending": 51291.037800066944,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03600000000000003,
-     "early_retirement_risk": 0.232,
-     "inflation_risk": 0.232
+     "early_retirement_risk": 0.23600000000000002,
+     "inflation_risk": 0.23600000000000002
     },
     "empty_account_draws": {
-     "taxable": 0.073,
-     "tax_deferred": 0.635,
-     "tax_free": 0.63,
-     "hsa": 0.611,
+     "taxable": 0.071,
+     "tax_deferred": 0.623,
+     "tax_free": 0.622,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.64
+     "any": 0.628
     },
-    "rescued": 1,
-    "wall_s": 4.98
+    "rescued": 3,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 362,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.02
    },
    "stage_0": true
   },
@@ -5544,28 +7208,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.95
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 320,
+     "reaches_65": true,
+     "median": 24008.58613261531,
+     "over_1k": 1.0,
+     "max_nominal": 176972.32202752432
+    },
+    "wall_s": 4.75
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.395,
-     "shortfall_severity": 0.09794521331787119,
-     "sustainable_spending": 77705.04240984822,
+     "probability_of_success": 0.394,
+     "shortfall_severity": 0.09801959991455082,
+     "sustainable_spending": 77689.84441689157,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.06,
+     "healthcare_risk": 0.05600000000000005,
      "early_retirement_risk": 0.18800000000000003,
-     "inflation_risk": 0.28800000000000003
+     "inflation_risk": 0.29200000000000004
     },
     "empty_account_draws": {
-     "taxable": 0.002,
-     "tax_deferred": 0.566,
+     "taxable": 0.0,
+     "tax_deferred": 0.567,
      "tax_free": 0.451,
-     "hsa": 0.388,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.566
+     "any": 0.567
     },
     "rescued": 1,
-    "wall_s": 4.36
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 394,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.33
    },
    "stage_0": true
   },
@@ -5597,13 +7277,21 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.43
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 377,
+     "reaches_65": true,
+     "median": 41313.89382074544,
+     "over_1k": 1.0,
+     "max_nominal": 1127761.2581111381
+    },
+    "wall_s": 4.48
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.405,
-     "shortfall_severity": 0.15425872802734386,
-     "sustainable_spending": 69067.69464013222,
+     "shortfall_severity": 0.15447044372558602,
+     "sustainable_spending": 69060.69274237574,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.02799999999999997,
      "early_retirement_risk": 0.22799999999999998,
@@ -5612,13 +7300,21 @@
     "empty_account_draws": {
      "taxable": 0.0,
      "tax_deferred": 0.609,
-     "tax_free": 0.325,
-     "hsa": 0.564,
+     "tax_free": 0.323,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.609
     },
     "rescued": 0,
-    "wall_s": 4.18
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 405,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.29
    },
    "stage_0": true
   },
@@ -5650,28 +7346,44 @@
      "any": 0.0
     },
     "rescued": 6,
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 391,
+     "reaches_65": true,
+     "median": 58553.09651029606,
+     "over_1k": 1.0,
+     "max_nominal": 1902415.28015309
+    },
     "wall_s": 4.29
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.43,
-     "shortfall_severity": 0.15864467620849626,
-     "sustainable_spending": 70328.24729662285,
+     "shortfall_severity": 0.15869140625000014,
+     "sustainable_spending": 70341.61338159798,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.02400000000000002,
+     "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.224,
-     "inflation_risk": 0.232
+     "inflation_risk": 0.228
     },
     "empty_account_draws": {
      "taxable": 0.085,
-     "tax_deferred": 0.622,
+     "tax_deferred": 0.62,
      "tax_free": 0.431,
-     "hsa": 0.582,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.633
+     "any": 0.632
     },
     "rescued": 0,
-    "wall_s": 3.74
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 430,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.11
    },
    "stage_0": true
   },
@@ -5703,13 +7415,21 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 4.45
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 404,
+     "reaches_65": true,
+     "median": 43230.961157442405,
+     "over_1k": 0.9975247524752475,
+     "max_nominal": 629200.739396136
+    },
+    "wall_s": 4.39
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.464,
-     "shortfall_severity": 0.14753627777099607,
-     "sustainable_spending": 62292.622523463055,
+     "shortfall_severity": 0.14765596389770486,
+     "sustainable_spending": 62306.91833243341,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.035999999999999976,
      "early_retirement_risk": 0.276,
@@ -5717,14 +7437,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.622,
-     "tax_free": 0.408,
-     "hsa": 0.551,
+     "tax_deferred": 0.621,
+     "tax_free": 0.406,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.622
+     "any": 0.621
     },
     "rescued": 5,
-    "wall_s": 3.61
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 464,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.12
    },
    "stage_0": true
   },
@@ -5756,28 +7484,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.84
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 386,
+     "reaches_65": true,
+     "median": 6456.516448895375,
+     "over_1k": 0.9948186528497409,
+     "max_nominal": 137369.96493400817
+    },
+    "wall_s": 3.98
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.409,
-     "shortfall_severity": 0.0721120834350584,
-     "sustainable_spending": 71739.73930282764,
+     "shortfall_severity": 0.0721826553344725,
+     "sustainable_spending": 71736.5642839466,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.055999999999999994,
      "early_retirement_risk": 0.14799999999999996,
-     "inflation_risk": 0.27599999999999997
+     "inflation_risk": 0.27999999999999997
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.577,
+     "tax_deferred": 0.576,
      "tax_free": 0.572,
-     "hsa": 0.539,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.577
+     "any": 0.576
     },
     "rescued": 2,
-    "wall_s": 4.26
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 409,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.18
    },
    "stage_0": true
   },
@@ -5809,28 +7553,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.4
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 370,
+     "reaches_65": true,
+     "median": 61360.26814740193,
+     "over_1k": 1.0,
+     "max_nominal": 740695.2107248991
+    },
+    "wall_s": 3.41
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.431,
-     "shortfall_severity": 0.11570072174072266,
-     "sustainable_spending": 73411.77343252888,
+     "probability_of_success": 0.434,
+     "shortfall_severity": 0.11663103103637673,
+     "sustainable_spending": 73425.61516138571,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.043999999999999984,
+     "healthcare_risk": 0.04400000000000004,
      "early_retirement_risk": 0.264,
-     "inflation_risk": 0.268
+     "inflation_risk": 0.272
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.623,
-     "tax_free": 0.552,
-     "hsa": 0.595,
+     "tax_deferred": 0.612,
+     "tax_free": 0.549,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.623
+     "any": 0.612
     },
-    "rescued": 1,
-    "wall_s": 3.28
+    "rescued": 4,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 434,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.14
    },
    "stage_0": true
   },
@@ -5862,13 +7622,21 @@
      "any": 0.0
     },
     "rescued": 4,
-    "wall_s": 4.22
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 459,
+     "reaches_65": true,
+     "median": 8679.316804364975,
+     "over_1k": 0.9978213507625272,
+     "max_nominal": 109960.86427962435
+    },
+    "wall_s": 4.18
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.475,
-     "shortfall_severity": 0.1391620635986327,
-     "sustainable_spending": 63985.5008118515,
+     "shortfall_severity": 0.13923740386962863,
+     "sustainable_spending": 63978.11258889342,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03600000000000003,
      "early_retirement_risk": 0.188,
@@ -5876,14 +7644,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.576,
+     "tax_deferred": 0.577,
      "tax_free": 0.241,
-     "hsa": 0.391,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.576
+     "any": 0.577
     },
     "rescued": 2,
-    "wall_s": 3.76
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 475,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.48
    },
    "stage_0": true
   },
@@ -5915,28 +7691,44 @@
      "any": 0.0
     },
     "rescued": 4,
-    "wall_s": 3.5
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 446,
+     "reaches_65": true,
+     "median": 2868.6764944798406,
+     "over_1k": 0.9910313901345291,
+     "max_nominal": 24255.032125277477
+    },
+    "wall_s": 3.58
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.486,
-     "shortfall_severity": 0.10626983642578115,
-     "sustainable_spending": 62057.666999678986,
+     "probability_of_success": 0.488,
+     "shortfall_severity": 0.10639858245849601,
+     "sustainable_spending": 62054.43263035469,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.043999999999999984,
-     "early_retirement_risk": 0.192,
-     "inflation_risk": 0.272
+     "healthcare_risk": 0.04799999999999999,
+     "early_retirement_risk": 0.196,
+     "inflation_risk": 0.276
     },
     "empty_account_draws": {
      "taxable": 0.0,
      "tax_deferred": 0.581,
      "tax_free": 0.48,
-     "hsa": 0.581,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.581
     },
-    "rescued": 4,
-    "wall_s": 3.46
+    "rescued": 6,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 488,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.12
    },
    "stage_0": true
   },
@@ -5968,14 +7760,22 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 4.37
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 469,
+     "reaches_65": true,
+     "median": 29348.769014102007,
+     "over_1k": 1.0,
+     "max_nominal": 626294.6038537853
+    },
+    "wall_s": 4.25
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.515,
-     "shortfall_severity": 0.09267425537109368,
-     "sustainable_spending": 85848.73157446574,
-     "median_net_to_heirs": 16840.44033376666,
+     "shortfall_severity": 0.09275817871093739,
+     "sustainable_spending": 85831.79715437412,
+     "median_net_to_heirs": 16348.1956315297,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.16000000000000003,
      "inflation_risk": 0.31200000000000006
@@ -5984,12 +7784,20 @@
      "taxable": 0.002,
      "tax_deferred": 0.57,
      "tax_free": 0.048,
-     "hsa": 0.431,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.57
     },
-    "rescued": 4,
-    "wall_s": 3.61
+    "rescued": 5,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 515,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.79
    },
    "stage_0": true
   },
@@ -6021,14 +7829,22 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.92
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 476,
+     "reaches_65": true,
+     "median": 232.80414352998588,
+     "over_1k": 0.0021008403361344537,
+     "max_nominal": 1876.5155327481618
+    },
+    "wall_s": 4.4
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.521,
-     "shortfall_severity": 0.08821773529052737,
-     "sustainable_spending": 71543.21051128635,
-     "median_net_to_heirs": 31366.594255352422,
+     "shortfall_severity": 0.08821487426757794,
+     "sustainable_spending": 71543.12060442849,
+     "median_net_to_heirs": 31377.314171516337,
      "healthcare_risk": 0.040000000000000036,
      "early_retirement_risk": 0.22800000000000004,
      "inflation_risk": 0.34800000000000003
@@ -6037,12 +7853,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.565,
      "tax_free": 0.211,
-     "hsa": 0.405,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.565
     },
     "rescued": 2,
-    "wall_s": 3.27
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 521,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.97
    },
    "stage_0": true
   },
@@ -6074,13 +7898,21 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.01
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 430,
+     "reaches_65": true,
+     "median": 15630.258012825396,
+     "over_1k": 0.9976744186046511,
+     "max_nominal": 197968.5899440059
+    },
+    "wall_s": 4.29
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.474,
-     "shortfall_severity": 0.08391857147216797,
-     "sustainable_spending": 75763.4453201294,
+     "probability_of_success": 0.475,
+     "shortfall_severity": 0.08387184143066406,
+     "sustainable_spending": 75757.23231124878,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.07200000000000001,
      "early_retirement_risk": 0.21999999999999997,
@@ -6088,14 +7920,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.593,
+     "tax_deferred": 0.582,
      "tax_free": 0.512,
-     "hsa": 0.582,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.593
+     "any": 0.582
     },
     "rescued": 1,
-    "wall_s": 3.53
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 475,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.9
    },
    "stage_0": true
   },
@@ -6127,13 +7967,21 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.95
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 429,
+     "reaches_65": true,
+     "median": 23447.94689693561,
+     "over_1k": 0.9976689976689976,
+     "max_nominal": 231755.10426536764
+    },
+    "wall_s": 4.28
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.476,
-     "shortfall_severity": 0.11890649795532215,
-     "sustainable_spending": 67614.88369510412,
+     "shortfall_severity": 0.11897182464599612,
+     "sustainable_spending": 67597.00007880953,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.04799999999999999,
      "early_retirement_risk": 0.244,
@@ -6141,14 +7989,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.584,
+     "tax_deferred": 0.583,
      "tax_free": 0.257,
-     "hsa": 0.357,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.584
+     "any": 0.583
     },
     "rescued": 3,
-    "wall_s": 3.58
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 476,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.54
    },
    "stage_0": true
   },
@@ -6180,14 +8036,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.67
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 468,
+     "reaches_65": true,
+     "median": 20838.12397787763,
+     "over_1k": 0.9978632478632479,
+     "max_nominal": 181560.6208107806
+    },
+    "wall_s": 4.08
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.501,
-     "shortfall_severity": 0.1066141128540038,
-     "sustainable_spending": 72962.45260603979,
-     "median_net_to_heirs": 3047.578564422687,
+     "shortfall_severity": 0.1066589355468749,
+     "sustainable_spending": 72936.90924037913,
+     "median_net_to_heirs": 3198.4229960464168,
      "healthcare_risk": 0.02799999999999997,
      "early_retirement_risk": 0.184,
      "inflation_risk": 0.28400000000000003
@@ -6196,12 +8060,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.57,
      "tax_free": 0.213,
-     "hsa": 0.394,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.57
     },
     "rescued": 0,
-    "wall_s": 3.5
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 501,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.64
    },
    "stage_0": true
   },
@@ -6233,14 +8105,22 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.26
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 495,
+     "reaches_65": true,
+     "median": 25231.583284512275,
+     "over_1k": 1.0,
+     "max_nominal": 279500.8947125971
+    },
+    "wall_s": 3.78
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.544,
-     "shortfall_severity": 0.09458446502685534,
-     "sustainable_spending": 67281.55078319549,
-     "median_net_to_heirs": 70788.04253344404,
+     "shortfall_severity": 0.0947813987731935,
+     "sustainable_spending": 67278.62117567826,
+     "median_net_to_heirs": 70146.11555781071,
      "healthcare_risk": 0.06799999999999995,
      "early_retirement_risk": 0.17999999999999994,
      "inflation_risk": 0.33999999999999997
@@ -6248,13 +8128,21 @@
     "empty_account_draws": {
      "taxable": 0.0,
      "tax_deferred": 0.556,
-     "tax_free": 0.339,
-     "hsa": 0.486,
+     "tax_free": 0.337,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.556
     },
-    "rescued": 4,
-    "wall_s": 3.65
+    "rescued": 3,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 544,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.35
    },
    "stage_0": true
   },
@@ -6286,13 +8174,21 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.12
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 453,
+     "reaches_65": true,
+     "median": 21528.576041876073,
+     "over_1k": 0.9955849889624724,
+     "max_nominal": 184939.8195189199
+    },
+    "wall_s": 5.04
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.481,
-     "shortfall_severity": 0.12360668182373064,
-     "sustainable_spending": 64533.23669605409,
+     "shortfall_severity": 0.12365436553955088,
+     "sustainable_spending": 64495.188854160406,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.035999999999999976,
      "early_retirement_risk": 0.192,
@@ -6302,12 +8198,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.571,
      "tax_free": 0.233,
-     "hsa": 0.399,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.571
     },
     "rescued": 0,
-    "wall_s": 3.34
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 481,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.05
    },
    "stage_0": true
   },
@@ -6339,14 +8243,22 @@
      "any": 0.0
     },
     "rescued": 5,
-    "wall_s": 3.32
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 485,
+     "reaches_65": true,
+     "median": 13257.175839200809,
+     "over_1k": 0.9917525773195877,
+     "max_nominal": 93671.54631873885
+    },
+    "wall_s": 3.59
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.525,
-     "shortfall_severity": 0.07676029205322271,
-     "sustainable_spending": 84345.28529748916,
-     "median_net_to_heirs": 39282.329391229854,
+     "shortfall_severity": 0.0768213272094725,
+     "sustainable_spending": 84338.53551548613,
+     "median_net_to_heirs": 38960.2339419974,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.16400000000000003,
      "inflation_risk": 0.29600000000000004
@@ -6355,12 +8267,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.546,
      "tax_free": 0.207,
-     "hsa": 0.314,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.546
     },
     "rescued": 1,
-    "wall_s": 2.66
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 525,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 3.92
    },
    "stage_0": true
   },
@@ -6392,28 +8312,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.43
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 375,
+     "reaches_65": true,
+     "median": 2485.4530064160317,
+     "over_1k": 0.984,
+     "max_nominal": 19597.294504567726
+    },
+    "wall_s": 3.87
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.383,
      "shortfall_severity": 0.051678657531738385,
-     "sustainable_spending": 42617.707600952155,
+     "sustainable_spending": 42617.66722090912,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.08400000000000002,
      "early_retirement_risk": 0.19600000000000004,
      "inflation_risk": 0.30000000000000004
     },
     "empty_account_draws": {
-     "taxable": 0.492,
+     "taxable": 0.484,
      "tax_deferred": 0.588,
      "tax_free": 0.584,
      "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.69
+     "any": 0.687
     },
     "rescued": 3,
-    "wall_s": 3.88
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 383,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.01
    },
    "stage_0": true
   },
@@ -6445,13 +8381,21 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 4.13
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 362,
+     "reaches_65": true,
+     "median": 15983.575897234721,
+     "over_1k": 1.0,
+     "max_nominal": 375198.4849626341
+    },
+    "wall_s": 4.17
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.413,
-     "shortfall_severity": 0.11072731018066398,
-     "sustainable_spending": 46294.60454157353,
+     "shortfall_severity": 0.11097431182861328,
+     "sustainable_spending": 46287.59962002278,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03199999999999997,
      "early_retirement_risk": 0.19999999999999998,
@@ -6459,14 +8403,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.566,
-     "tax_free": 0.427,
-     "hsa": 0.465,
+     "tax_deferred": 0.565,
+     "tax_free": 0.426,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.566
+     "any": 0.565
     },
-    "rescued": 0,
-    "wall_s": 4.03
+    "rescued": 2,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 413,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.98
    },
    "stage_0": true
   },
@@ -6498,13 +8450,21 @@
      "any": 0.0
     },
     "rescued": 5,
-    "wall_s": 3.28
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 382,
+     "reaches_65": true,
+     "median": 6743.128759777566,
+     "over_1k": 0.9973821989528796,
+     "max_nominal": 194363.49220561082
+    },
+    "wall_s": 3.37
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.406,
-     "shortfall_severity": 0.09450912475585929,
-     "sustainable_spending": 40103.24984446716,
+     "shortfall_severity": 0.09455251693725567,
+     "sustainable_spending": 40101.35146836853,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.06,
      "early_retirement_risk": 0.24399999999999997,
@@ -6513,13 +8473,21 @@
     "empty_account_draws": {
      "taxable": 0.001,
      "tax_deferred": 0.588,
-     "tax_free": 0.58,
-     "hsa": 0.562,
+     "tax_free": 0.579,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.588
     },
     "rescued": 2,
-    "wall_s": 4.09
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 406,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.92
    },
    "stage_0": true
   },
@@ -6551,13 +8519,21 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 3.54
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 317,
+     "reaches_65": true,
+     "median": 37955.84779467895,
+     "over_1k": 1.0,
+     "max_nominal": 964658.8251810664
+    },
+    "wall_s": 4.27
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.374,
-     "shortfall_severity": 0.12503433227539068,
-     "sustainable_spending": 39478.6759504776,
+     "probability_of_success": 0.377,
+     "shortfall_severity": 0.12598419189453117,
+     "sustainable_spending": 39462.75092449188,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.040000000000000036,
      "early_retirement_risk": 0.22000000000000003,
@@ -6565,14 +8541,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.003,
-     "tax_deferred": 0.618,
-     "tax_free": 0.617,
-     "hsa": 0.603,
+     "tax_deferred": 0.612,
+     "tax_free": 0.609,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.618
+     "any": 0.612
     },
-    "rescued": 0,
-    "wall_s": 4.58
+    "rescued": 3,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 377,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.3
    },
    "stage_0": true
   },
@@ -6604,28 +8588,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.5
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 340,
+     "reaches_65": true,
+     "median": 36932.60309334133,
+     "over_1k": 1.0,
+     "max_nominal": 1009436.865715278
+    },
+    "wall_s": 4.07
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.406,
-     "shortfall_severity": 0.10907220840454088,
-     "sustainable_spending": 42398.04390941525,
+     "probability_of_success": 0.405,
+     "shortfall_severity": 0.10906314849853505,
+     "sustainable_spending": 42398.31713375473,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.043999999999999984,
      "early_retirement_risk": 0.23999999999999996,
      "inflation_risk": 0.27599999999999997
     },
     "empty_account_draws": {
-     "taxable": 0.423,
-     "tax_deferred": 0.591,
-     "tax_free": 0.582,
-     "hsa": 0.564,
+     "taxable": 0.413,
+     "tax_deferred": 0.589,
+     "tax_free": 0.579,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.627
+     "any": 0.623
     },
     "rescued": 2,
-    "wall_s": 4.73
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 405,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.2
    },
    "stage_0": true
   },
@@ -6657,28 +8657,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 3.21
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 301,
+     "reaches_65": true,
+     "median": 34940.95026988786,
+     "over_1k": 1.0,
+     "max_nominal": 355482.2628962997
+    },
+    "wall_s": 4.34
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.365,
-     "shortfall_severity": 0.12344837188720716,
-     "sustainable_spending": 38897.94921420478,
+     "probability_of_success": 0.368,
+     "shortfall_severity": 0.12388563156127927,
+     "sustainable_spending": 38891.329448684686,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.03999999999999998,
-     "early_retirement_risk": 0.216,
-     "inflation_risk": 0.22399999999999998
+     "healthcare_risk": 0.05199999999999999,
+     "early_retirement_risk": 0.228,
+     "inflation_risk": 0.236
     },
     "empty_account_draws": {
      "taxable": 0.015,
-     "tax_deferred": 0.628,
+     "tax_deferred": 0.625,
      "tax_free": 0.611,
-     "hsa": 0.576,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.628
+     "any": 0.625
     },
-    "rescued": 0,
-    "wall_s": 4.25
+    "rescued": 3,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 368,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.96
    },
    "stage_0": true
   },
@@ -6710,28 +8726,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 3.44
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 357,
+     "reaches_65": true,
+     "median": 28810.701386986784,
+     "over_1k": 1.0,
+     "max_nominal": 573853.1187427986
+    },
+    "wall_s": 4.02
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.399,
-     "shortfall_severity": 0.0881595611572265,
-     "sustainable_spending": 28666.368714849472,
+     "probability_of_success": 0.398,
+     "shortfall_severity": 0.0884737968444823,
+     "sustainable_spending": 28664.993823022844,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.08799999999999997,
-     "early_retirement_risk": 0.14799999999999996,
-     "inflation_risk": 0.296
+     "healthcare_risk": 0.07999999999999996,
+     "early_retirement_risk": 0.14399999999999996,
+     "inflation_risk": 0.292
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.588,
+     "tax_deferred": 0.584,
      "tax_free": 0.0,
-     "hsa": 0.443,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.588
+     "any": 0.584
     },
     "rescued": 4,
-    "wall_s": 4.67
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 398,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.29
    },
    "stage_0": true
   },
@@ -6763,13 +8795,21 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 3.5
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 338,
+     "reaches_65": true,
+     "median": 6536.807537044109,
+     "over_1k": 0.9763313609467456,
+     "max_nominal": 75551.33547759768
+    },
+    "wall_s": 4.01
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.391,
-     "shortfall_severity": 0.12277889251708998,
-     "sustainable_spending": 35480.73577451992,
+     "probability_of_success": 0.392,
+     "shortfall_severity": 0.1229634284973144,
+     "sustainable_spending": 35478.76075317574,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.18400000000000002,
@@ -6777,14 +8817,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.596,
+     "tax_deferred": 0.59,
      "tax_free": 0.584,
-     "hsa": 0.59,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.596
+     "any": 0.59
     },
-    "rescued": 3,
-    "wall_s": 5.09
+    "rescued": 4,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 392,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.52
    },
    "stage_0": true
   },
@@ -6816,28 +8864,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 4.61
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 312,
+     "reaches_65": true,
+     "median": 43252.73630904533,
+     "over_1k": 1.0,
+     "max_nominal": 420829.114535423
+    },
+    "wall_s": 4.64
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.402,
-     "shortfall_severity": 0.11539363861083979,
-     "sustainable_spending": 59415.1700424385,
+     "probability_of_success": 0.406,
+     "shortfall_severity": 0.11734008789062483,
+     "sustainable_spending": 59380.906046035765,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.028000000000000025,
-     "early_retirement_risk": 0.15600000000000003,
-     "inflation_risk": 0.28
+     "early_retirement_risk": 0.16000000000000003,
+     "inflation_risk": 0.276
     },
     "empty_account_draws": {
-     "taxable": 0.074,
-     "tax_deferred": 0.586,
-     "tax_free": 0.58,
-     "hsa": 0.557,
+     "taxable": 0.065,
+     "tax_deferred": 0.575,
+     "tax_free": 0.571,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.602
+     "any": 0.59
     },
     "rescued": 3,
-    "wall_s": 4.63
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 406,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.44
    },
    "stage_0": true
   },
@@ -6869,13 +8933,21 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.88
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 343,
+     "reaches_65": true,
+     "median": 12923.507856224149,
+     "over_1k": 1.0,
+     "max_nominal": 253490.59735489165
+    },
+    "wall_s": 5.37
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.415,
-     "shortfall_severity": 0.09598255157470731,
-     "sustainable_spending": 70380.60099453163,
+     "probability_of_success": 0.414,
+     "shortfall_severity": 0.09563875198364272,
+     "sustainable_spending": 70376.01767656708,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.04799999999999999,
      "early_retirement_risk": 0.16399999999999998,
@@ -6885,12 +8957,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.579,
      "tax_free": 0.573,
-     "hsa": 0.547,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.579
     },
-    "rescued": 2,
-    "wall_s": 4.58
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 414,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.54
    },
    "stage_0": true
   },
@@ -6922,28 +9002,44 @@
      "any": 0.0
     },
     "rescued": 5,
-    "wall_s": 4.48
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 312,
+     "reaches_65": true,
+     "median": 32263.858502356044,
+     "over_1k": 0.9935897435897436,
+     "max_nominal": 338067.044739692
+    },
+    "wall_s": 5.31
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.365,
-     "shortfall_severity": 0.1539154052734374,
-     "sustainable_spending": 58306.967885576254,
+     "shortfall_severity": 0.15406799316406242,
+     "sustainable_spending": 58304.722058609965,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.035999999999999976,
      "early_retirement_risk": 0.21999999999999997,
      "inflation_risk": 0.22399999999999998
     },
     "empty_account_draws": {
-     "taxable": 0.16,
-     "tax_deferred": 0.63,
-     "tax_free": 0.614,
-     "hsa": 0.561,
+     "taxable": 0.146,
+     "tax_deferred": 0.628,
+     "tax_free": 0.615,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.648
+     "any": 0.646
     },
     "rescued": 1,
-    "wall_s": 4.74
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 365,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.2
    },
    "stage_0": true
   },
@@ -6975,28 +9071,44 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 4.49
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 304,
+     "reaches_65": true,
+     "median": 67819.98086931433,
+     "over_1k": 1.0,
+     "max_nominal": 2103206.253556429
+    },
+    "wall_s": 5.1
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.354,
-     "shortfall_severity": 0.09959459304809548,
-     "sustainable_spending": 71898.75877794648,
+     "probability_of_success": 0.353,
+     "shortfall_severity": 0.09994220733642567,
+     "sustainable_spending": 71880.24476187897,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.06,
-     "early_retirement_risk": 0.212,
+     "healthcare_risk": 0.055999999999999994,
+     "early_retirement_risk": 0.216,
      "inflation_risk": 0.228
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.637,
-     "tax_free": 0.596,
-     "hsa": 0.632,
+     "tax_deferred": 0.635,
+     "tax_free": 0.594,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.637
+     "any": 0.635
     },
     "rescued": 1,
-    "wall_s": 4.0
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 353,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.86
    },
    "stage_0": true
   },
@@ -7028,28 +9140,44 @@
      "any": 0.0
     },
     "rescued": 0,
-    "wall_s": 4.24
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 322,
+     "reaches_65": true,
+     "median": 37152.86554628019,
+     "over_1k": 0.9968944099378882,
+     "max_nominal": 221844.26529758223
+    },
+    "wall_s": 5.19
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.41,
-     "shortfall_severity": 0.08890056610107418,
-     "sustainable_spending": 62325.36832371712,
+     "probability_of_success": 0.408,
+     "shortfall_severity": 0.08944463729858403,
+     "sustainable_spending": 62301.30102975846,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.05199999999999999,
-     "early_retirement_risk": 0.16399999999999998,
-     "inflation_risk": 0.292
+     "healthcare_risk": 0.04800000000000004,
+     "early_retirement_risk": 0.16000000000000003,
+     "inflation_risk": 0.28800000000000003
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.574,
-     "tax_free": 0.524,
-     "hsa": 0.557,
+     "tax_deferred": 0.563,
+     "tax_free": 0.52,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.574
+     "any": 0.563
     },
-    "rescued": 2,
-    "wall_s": 4.99
+    "rescued": 0,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 408,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.41
    },
    "stage_0": true
   },
@@ -7081,7 +9209,15 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 5.33
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 390,
+     "reaches_65": true,
+     "median": 17992.442779447592,
+     "over_1k": 0.9923076923076923,
+     "max_nominal": 464703.7966023002
+    },
+    "wall_s": 5.63
    },
    "optimized": {
     "metrics": {
@@ -7102,7 +9238,15 @@
      "any": 0.858
     },
     "rescued": 4,
-    "wall_s": 4.95
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 414,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 6.02
    },
    "stage_0": true
   },
@@ -7134,28 +9278,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 5.47
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 382,
+     "reaches_65": true,
+     "median": 23000.989397487057,
+     "over_1k": 0.9921465968586387,
+     "max_nominal": 794305.4129120223
+    },
+    "wall_s": 6.86
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.393,
      "shortfall_severity": 0.09084701538085915,
-     "sustainable_spending": 55879.216232271196,
+     "sustainable_spending": 55879.20990308761,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.09600000000000003,
      "early_retirement_risk": 0.24000000000000002,
      "inflation_risk": 0.256
     },
     "empty_account_draws": {
-     "taxable": 0.556,
+     "taxable": 0.551,
      "tax_deferred": 0.595,
      "tax_free": 0.824,
      "hsa": 0.0,
      "roth_conversion": 0.061,
-     "any": 0.896
+     "any": 0.894
     },
     "rescued": 1,
-    "wall_s": 5.07
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 393,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.43
    },
    "stage_0": true
   },
@@ -7187,7 +9347,15 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 4.65
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 343,
+     "reaches_65": true,
+     "median": 3649.6869500226817,
+     "over_1k": 0.9883381924198251,
+     "max_nominal": 95538.95901568927
+    },
+    "wall_s": 4.9
    },
    "optimized": {
     "metrics": {
@@ -7208,7 +9376,15 @@
      "any": 0.613
     },
     "rescued": 4,
-    "wall_s": 4.18
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 374,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.76
    },
    "stage_0": true
   },
@@ -7240,28 +9416,44 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 5.05
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 313,
+     "reaches_65": true,
+     "median": 64987.97593464893,
+     "over_1k": 1.0,
+     "max_nominal": 1895896.7932964994
+    },
+    "wall_s": 6.25
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.383,
-     "shortfall_severity": 0.13978767395019512,
-     "sustainable_spending": 48576.20395507621,
+     "shortfall_severity": 0.1403856277465821,
+     "sustainable_spending": 48571.300552059176,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.055999999999999994,
-     "early_retirement_risk": 0.208,
-     "inflation_risk": 0.23199999999999998
+     "healthcare_risk": 0.06,
+     "early_retirement_risk": 0.212,
+     "inflation_risk": 0.236
     },
     "empty_account_draws": {
-     "taxable": 0.165,
-     "tax_deferred": 0.591,
-     "tax_free": 0.519,
-     "hsa": 0.576,
+     "taxable": 0.157,
+     "tax_deferred": 0.587,
+     "tax_free": 0.509,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.6
+     "any": 0.595
     },
     "rescued": 3,
-    "wall_s": 5.31
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 383,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.36
    },
    "stage_0": true
   },
@@ -7293,13 +9485,21 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.48
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 287,
+     "reaches_65": true,
+     "median": 61334.25486517863,
+     "over_1k": 1.0,
+     "max_nominal": 824469.1629414249
+    },
+    "wall_s": 6.03
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.327,
-     "shortfall_severity": 0.18199348449707028,
-     "sustainable_spending": 60717.183883399965,
+     "shortfall_severity": 0.1822862625122074,
+     "sustainable_spending": 60709.84081700897,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03999999999999998,
      "early_retirement_risk": 0.212,
@@ -7307,14 +9507,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.073,
-     "tax_deferred": 0.659,
-     "tax_free": 0.545,
-     "hsa": 0.612,
+     "tax_deferred": 0.657,
+     "tax_free": 0.54,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.667
+     "any": 0.665
     },
-    "rescued": 1,
-    "wall_s": 5.56
+    "rescued": 0,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 327,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.28
    },
    "stage_0": true
   },
@@ -7346,13 +9554,21 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 4.9
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 361,
+     "reaches_65": true,
+     "median": 32398.105028451908,
+     "over_1k": 1.0,
+     "max_nominal": 740821.3884613042
+    },
+    "wall_s": 4.93
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.407,
-     "shortfall_severity": 0.123883247375488,
-     "sustainable_spending": 76600.59917907335,
+     "shortfall_severity": 0.12405204772949226,
+     "sustainable_spending": 76580.08736599734,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.028000000000000025,
      "early_retirement_risk": 0.20000000000000004,
@@ -7362,12 +9578,20 @@
      "taxable": 0.0,
      "tax_deferred": 0.569,
      "tax_free": 0.429,
-     "hsa": 0.458,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
      "any": 0.569
     },
     "rescued": 3,
-    "wall_s": 4.69
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 407,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.83
    },
    "stage_0": true
   },
@@ -7399,28 +9623,44 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.62
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 337,
+     "reaches_65": true,
+     "median": 10880.142197570636,
+     "over_1k": 1.0,
+     "max_nominal": 101631.70309105123
+    },
+    "wall_s": 4.75
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.381,
-     "shortfall_severity": 0.10682964324951134,
-     "sustainable_spending": 61700.449847476964,
+     "shortfall_severity": 0.10695838928222642,
+     "sustainable_spending": 61697.749668056495,
      "median_net_to_heirs": 0.0,
-     "healthcare_risk": 0.04400000000000004,
+     "healthcare_risk": 0.040000000000000036,
      "early_retirement_risk": 0.156,
      "inflation_risk": 0.276
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.61,
+     "tax_deferred": 0.611,
      "tax_free": 0.598,
-     "hsa": 0.569,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.61
+     "any": 0.611
     },
-    "rescued": 2,
-    "wall_s": 4.77
+    "rescued": 3,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 381,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.31
    },
    "stage_0": true
   },
@@ -7452,13 +9692,21 @@
      "any": 0.0
     },
     "rescued": 2,
-    "wall_s": 4.44
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 278,
+     "reaches_65": true,
+     "median": 6462.607740134017,
+     "over_1k": 0.9964028776978417,
+     "max_nominal": 87019.91358177843
+    },
+    "wall_s": 4.79
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.324,
-     "shortfall_severity": 0.14835500717163114,
-     "sustainable_spending": 65890.45853343201,
+     "shortfall_severity": 0.14839792251586942,
+     "sustainable_spending": 65888.43766701507,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03999999999999998,
      "early_retirement_risk": 0.212,
@@ -7466,14 +9714,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.0,
-     "tax_deferred": 0.669,
+     "tax_deferred": 0.666,
      "tax_free": 0.661,
-     "hsa": 0.667,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.669
+     "any": 0.666
     },
     "rescued": 0,
-    "wall_s": 4.56
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 324,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.63
    },
    "stage_0": true
   },
@@ -7505,13 +9761,21 @@
      "any": 0.0
     },
     "rescued": 4,
-    "wall_s": 4.12
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 327,
+     "reaches_65": true,
+     "median": 74201.90007859968,
+     "over_1k": 1.0,
+     "max_nominal": 2195084.67362866
+    },
+    "wall_s": 3.98
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.384,
-     "shortfall_severity": 0.16703939437866197,
-     "sustainable_spending": 55832.302129852294,
+     "probability_of_success": 0.383,
+     "shortfall_severity": 0.16719341278076158,
+     "sustainable_spending": 55819.49946831894,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.043999999999999984,
      "early_retirement_risk": 0.208,
@@ -7519,14 +9783,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.015,
-     "tax_deferred": 0.601,
-     "tax_free": 0.594,
-     "hsa": 0.583,
+     "tax_deferred": 0.591,
+     "tax_free": 0.588,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.603
+     "any": 0.593
     },
     "rescued": 3,
-    "wall_s": 5.37
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 383,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 5.66
    },
    "stage_0": true
   },
@@ -7558,13 +9830,21 @@
      "any": 0.0
     },
     "rescued": 1,
-    "wall_s": 4.08
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 329,
+     "reaches_65": true,
+     "median": 54231.54536905929,
+     "over_1k": 1.0,
+     "max_nominal": 1395637.9486769158
+    },
+    "wall_s": 4.59
    },
    "optimized": {
     "metrics": {
-     "probability_of_success": 0.398,
-     "shortfall_severity": 0.12182044982910166,
-     "sustainable_spending": 75483.99095032692,
+     "probability_of_success": 0.399,
+     "shortfall_severity": 0.12231636047363288,
+     "sustainable_spending": 75473.05111587144,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03200000000000003,
      "early_retirement_risk": 0.228,
@@ -7572,14 +9852,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.277,
-     "tax_deferred": 0.588,
-     "tax_free": 0.58,
-     "hsa": 0.576,
+     "tax_deferred": 0.581,
+     "tax_free": 0.577,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.658
+     "any": 0.655
     },
-    "rescued": 2,
-    "wall_s": 4.03
+    "rescued": 1,
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 399,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.46
    },
    "stage_0": true
   },
@@ -7611,13 +9899,21 @@
      "any": 0.0
     },
     "rescued": 3,
-    "wall_s": 5.51
+    "hsa_left": {
+     "rule": "B0",
+     "funded": 304,
+     "reaches_65": true,
+     "median": 32592.672583618412,
+     "over_1k": 1.0,
+     "max_nominal": 337214.7837131674
+    },
+    "wall_s": 5.8
    },
    "optimized": {
     "metrics": {
      "probability_of_success": 0.366,
-     "shortfall_severity": 0.13650178909301747,
-     "sustainable_spending": 67211.33676736831,
+     "shortfall_severity": 0.13667011260986306,
+     "sustainable_spending": 67193.44430841827,
      "median_net_to_heirs": 0.0,
      "healthcare_risk": 0.03600000000000003,
      "early_retirement_risk": 0.2,
@@ -7625,14 +9921,22 @@
     },
     "empty_account_draws": {
      "taxable": 0.002,
-     "tax_deferred": 0.622,
+     "tax_deferred": 0.62,
      "tax_free": 0.573,
-     "hsa": 0.588,
+     "hsa": 0.0,
      "roth_conversion": 0.0,
-     "any": 0.622
+     "any": 0.62
     },
     "rescued": 3,
-    "wall_s": 4.51
+    "hsa_left": {
+     "rule": "V0h",
+     "funded": 366,
+     "reaches_65": true,
+     "median": 0.0,
+     "over_1k": 0.0,
+     "max_nominal": 0.0
+    },
+    "wall_s": 4.71
    },
    "stage_0": true
   }

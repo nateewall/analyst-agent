@@ -34,6 +34,9 @@ import numpy as np
 
 # A person holding at most this many dollars (nominal) is not a holder.
 HOLDER_TOL = 10.0
+# States that do not recognize HSAs: they tax what goes in and what it earns as it earns
+# it, so a withdrawal is not state income there. Owl models neither (MVP1 step 2b).
+HSA_NONCONFORMING_STATES = ("CA", "NJ")
 
 
 @dataclass(frozen=True, eq=False)
@@ -51,6 +54,9 @@ class CaseInputs:
     mu: float  # dividend rate
     nu: float  # heirs' tax rate on tax-deferred money
     n595_i: np.ndarray  # (people,) first plan year past age 59 1/2
+    # (people,) the plan year each person turns 65, by Owl's convention for 59 1/2 (the
+    # year the age is reached counts whole); 0 for someone 65 or older at the start.
+    n65_i: np.ndarray
     rho_i: np.ndarray  # (people, N) RMD factor; for a couple, 0 where Owl writes no RMD
     zeta: np.ndarray  # (N,) household Social Security, today's dollars
     xi: np.ndarray  # (N,) spending profile
@@ -78,6 +84,9 @@ class CaseInputs:
     st_fed_sd: np.ndarray
     st_bonus: np.ndarray
     has_state: bool
+    # (N,) whether the year's state taxes an HSA draw the IRS taxes (`year_taxes`):
+    # False in a year with no state or in a state that does not recognize HSAs.
+    st_hsa_income: np.ndarray
     # Medicare
     med_frac: np.ndarray  # (N,) years of coverage in the household (months / 12)
     med_excess: np.ndarray  # (N,) medical price factor over inflation, (1 + excess)^n
@@ -127,6 +136,9 @@ class Params:
     xnet: float
     nu: float
     n595: int
+    # The plan year the holder turns 65 (`CaseInputs.n65_i`), at or after N when they do
+    # not reach 65 within the plan. Read only by a rule with the HSA switches on.
+    n65: int
     rho: np.ndarray  # (N,)
     zeta: np.ndarray  # (N,)
     xi: np.ndarray  # (N,)
@@ -153,6 +165,7 @@ class Params:
     st_fed_sd: np.ndarray
     st_bonus: np.ndarray
     has_state: bool
+    st_hsa_income: np.ndarray  # (N,)
     med_frac: np.ndarray
     med_excess: np.ndarray
     med_status: np.ndarray
@@ -206,6 +219,13 @@ def state_schedules(plan, N: int):
     return s1, s2
 
 
+def hsa_income(plan, N: int) -> np.ndarray:
+    """Whether each plan year's state taxes an HSA draw the IRS taxes (N,): not in a year
+    with no state, nor in a state that does not recognize HSAs."""
+    states = plan._states_n()[:N]
+    return np.array([bool(st) and st not in HSA_NONCONFORMING_STATES for st in states])
+
+
 def xmax_option(plan) -> float:
     """The case's maxRothConversion in dollars a year, as Owl reads it; inf when unset."""
     from owlplanner import utils
@@ -239,6 +259,13 @@ def social_security(plan) -> np.ndarray:
     view = copy.copy(plan)
     zeta_in, _ = view._ss_streams(view.ssecAges, view.gamma_n)
     return np.asarray(zeta_in, float)
+
+
+def ages_reached(plan, age: int, year0: int) -> np.ndarray:
+    """The plan year in which each person reaches a whole ``age`` (people,), 0 for someone
+    already older at the start. Owl's convention for 59 1/2 (plan.py ``n595``): the year
+    the age is reached counts whole, since a draw that year can wait for the birthday."""
+    return np.maximum(0, age - year0 + np.asarray(plan.yobs, int))
 
 
 def case_inputs(plan) -> CaseInputs:
@@ -324,6 +351,7 @@ def case_inputs(plan) -> CaseInputs:
         mu=float(p.mu),
         nu=float(p.nu),
         n595_i=np.asarray(p.n595, int).copy(),
+        n65_i=ages_reached(p, 65, year0),
         rho_i=rho_i,
         zeta=zeta,
         xi=p.xi_n[:N].copy(),
@@ -350,6 +378,7 @@ def case_inputs(plan) -> CaseInputs:
         st_fed_sd=np.asarray(st_fed_sd, bool),
         st_bonus=np.asarray(st_bonus, bool),
         has_state=has_state,
+        st_hsa_income=hsa_income(p, N),
         med_frac=med_frac,
         med_excess=p._medical_n(ones)[:N],
         med_status=np.array([tx.irmaaStatus(p.horizons, n) for n in range(N)]),
@@ -452,6 +481,7 @@ def params(case: CaseInputs, plan: PlanInputs, need_real: float) -> Params:
     if case.people == 1:
         alpha = case.alpha_i[0].copy()
         n595 = int(case.n595_i[0])
+        n65 = int(case.n65_i[0])
         roth0 = float(case.beta_i[0, 2])
         rho = case.rho_i[0].copy()
         st_re_a, st_re_b = case.st_re_a_i, case.st_re_b_i
@@ -459,6 +489,7 @@ def params(case: CaseInputs, plan: PlanInputs, need_real: float) -> Params:
         nn = np.arange(N)
         alpha = np.stack([case.alpha_i[holder[n], :, :, n] for n in range(N)], axis=-1)
         n595 = int(case.n595_i[holder[0]])
+        n65 = int(case.n65_i[holder[0]])
         roth0 = float(case.beta_i[holder[0], 2])
         rho = case.rho_i[holder, nn]
         if case.has_state:
@@ -473,6 +504,7 @@ def params(case: CaseInputs, plan: PlanInputs, need_real: float) -> Params:
         xnet=plan.xnet,
         nu=case.nu,
         n595=n595,
+        n65=n65,
         rho=rho,
         zeta=case.zeta,
         xi=case.xi,
@@ -499,6 +531,7 @@ def params(case: CaseInputs, plan: PlanInputs, need_real: float) -> Params:
         st_fed_sd=case.st_fed_sd,
         st_bonus=case.st_bonus,
         has_state=case.has_state,
+        st_hsa_income=case.st_hsa_income,
         med_frac=case.med_frac,
         med_excess=case.med_excess,
         med_status=case.med_status,
@@ -552,16 +585,28 @@ def _bracket_tax(income, widths, rates):
     return filled @ rates
 
 
-def year_taxes(P: Params, n, g, gamma_p, fak, cgr, b_tx, w0, w1, x, d, magi_lag2):
+def year_taxes(P: Params, n, g, gamma_p, fak, cgr, b_tx, w0, w1, x, d, magi_lag2, hsa=None):
     """All of year n's taxes and Medicare premiums on every path. Returns (total, magi,
     parts), parts being (federal, capital gains, NIIT, penalty, state, Medicare, Q,
-    taxable Social Security)."""
+    taxable Social Security).
+
+    ``hsa`` (paths,) is the part of the year's HSA draw above its qualified medical costs,
+    drawn after 65 (`rule.V0H`); None when there is none, as in Owl and the study. It is
+    ordinary income, like a pre-tax draw: in federal taxable income, MAGI (so IRMAA two
+    years on, the senior deduction and the NIIT threshold) and the provisional income
+    that sets how much Social Security is taxed. It is state income too, except in a
+    state that does not recognize HSAs (`HSA_NONCONFORMING_STATES`, by year:
+    ``P.st_hsa_income``). It is not net investment income, carries no penalty after 65,
+    and takes no part of a state's retirement-income exemption, which Owl gives to
+    pre-tax draws, conversions and pensions only."""
     a_stock = P.alpha[0, 0, n]
     held = b_tx - w0 + d
     interest = fak * held
     Q = P.mu * held * a_stock + cgr * w0 * a_stock
     ss = P.zeta[n] * g
     non_ss = w1 + x + interest + P.other_inc[n]
+    if hsa is not None:
+        non_ss = non_ss + hsa
     # Social Security taxability: Pub. 915, as Owl's compute_social_security_taxability
     pi = non_ss + Q + 0.5 * ss
     lo, hi = P.ss_lo[n], P.ss_hi[n]
@@ -595,6 +640,8 @@ def year_taxes(P: Params, n, g, gamma_p, fak, cgr, b_tx, w0, w1, x, d, magi_lag2
             st_agi = st_agi - taxable_ss
         if P.st_conv[n] == "excluded":
             st_agi = st_agi - x
+        if hsa is not None and not P.st_hsa_income[n]:
+            st_agi = st_agi - hsa
         gm1 = g - 1.0
         if P.st_fed_sd[n]:
             st_sigma = sigma if P.st_bonus[n] else sigma_nb

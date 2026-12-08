@@ -1,12 +1,13 @@
 """Both plans of every MVP1 record, as the Owl engine simulates them with the replay.
 
 For each record, through the real engines (`owl_engines`, market set ``loop-v0``):
-the optimized plan replayed by its rule (V0) and the base plan by the fixed order (B0),
-with the seven figures of each, success V0 minus B0, how many paths were funded only
+the optimized plan replayed by its rule (V0h) and the base plan by the fixed order (B0),
+with the seven figures of each, success V0h minus B0, how many paths were funded only
 within the solve's precision ("rescued"), the share of paths on which a planned draw
-met an empty account, by kind, and the wall time of each simulation. A record the
-replay does not cover is listed with the note the advisor would get. Writes
-``replay_table.json`` and ``replay_table.md`` next to this file.
+met an empty account, by kind, the HSA money left at the end of the plan, and the wall
+time of each simulation. A record the replay does not cover is listed with the note the
+advisor would get. Writes ``replay_table.json`` and ``replay_table.md`` next to this
+file.
 
     OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.replay_table [--workers 4]
     uv run python -m benchmark.mvp1.replay_table --markdown-only   # rewrite the .md only
@@ -25,12 +26,56 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import numpy as np
+
 from . import records
 from .convert import ConvertRefused, record_to_plan
 
 HERE = Path(__file__).resolve().parent
 MARKET_SET = "loop-v0"
 KINDS = ("taxable", "tax_deferred", "tax_free", "hsa", "roth_conversion", "any")
+
+
+def hsa_left(core, strategy, scenario, bank) -> dict:
+    """The HSA money a plan leaves at the end, on the paths the engine counts as funded:
+    the main replay's funded paths, and the paths rescued within the solve's precision,
+    from the rescue replay (`replay.rule.figures_v`). Today's dollars, through the replay
+    with its yearly flows on the simulation's own paths."""
+    from analyst_agent.engines.owl import market, replay
+    from analyst_agent.engines.owl.replay import rule
+
+    case = core.case_inputs(scenario)
+    plan = core.plan_inputs(strategy)
+    target, tolerance = core.target(), core.success_tolerance()
+    rates = market.paths(scenario, bank, case.N)
+    R = replay.rule_inputs(case, plan, target)
+    variant = replay.variant_for(plan)
+    N = case.N
+    main = rule.replay_v(R, rates, variant, rule.PRIMARY, detail=True)
+    funded = main["success"].copy()
+    nominal = main["bal_n"][:, 3, N].copy()
+    left = nominal / main["gamma"][:, N]
+    failing = np.flatnonzero(~funded)
+    if tolerance > 0 and len(failing):
+        again = rule.replay_v(
+            R, rates[failing], variant, rule.PRIMARY, need_real=target * (1 - tolerance),
+            detail=True,
+        )  # fmt: skip
+        rescued = failing[again["success"]]
+        funded[rescued] = True
+        nominal[rescued] = again["bal_n"][again["success"], 3, N]
+        left[rescued] = nominal[rescued] / again["gamma"][again["success"], N]
+    reaches_65 = int(R.P.n65) < N
+    if not funded.any():
+        return {"rule": variant.name, "funded": 0, "reaches_65": reaches_65}
+    return {
+        "rule": variant.name,
+        "funded": int(funded.sum()),
+        "reaches_65": reaches_65,
+        "median": float(np.median(left[funded])),
+        "over_1k": float((left[funded] > 1000.0).mean()),
+        "max_nominal": float(nominal[funded].max()),
+    }
 
 
 def _one(rid: str) -> dict:
@@ -74,12 +119,12 @@ def _one(rid: str) -> dict:
     core = scenario_simulator.core
     bank = engines.counterfactual.bank(plan, market_set)
     scenario = engines.counterfactual.library().resolve(BASE)
+    strategies = {"base": core.as_it_stands(), "optimized": strategy_from_optimize(solution)}
     paired = {
-        "base": scenario_simulator.simulate_under(core.as_it_stands(), scenario, bank),
-        "optimized": scenario_simulator.simulate_under(
-            strategy_from_optimize(solution), scenario, bank
-        ),
+        key: scenario_simulator.simulate_under(strategy, scenario, bank)
+        for key, strategy in strategies.items()
     }
+    hsa = {key: hsa_left(core, strategy, scenario, bank) for key, strategy in strategies.items()}
     need = solution.need
     return row | {
         "status": "answered",
@@ -91,12 +136,14 @@ def _one(rid: str) -> dict:
             "metrics": base.metrics,
             "empty_account_draws": base.empty_account_draws,
             "rescued": int(paired["base"].per_path["rescued"].sum()),
+            "hsa_left": hsa["base"],
             "wall_s": round(base_s, 2),
         },
         "optimized": {
             "metrics": optimized.metrics,
             "empty_account_draws": optimized.empty_account_draws,
             "rescued": int(paired["optimized"].per_path["rescued"].sum()),
+            "hsa_left": hsa["optimized"],
             "wall_s": round(optimized_s, 2),
         },
         "stage_0": dict(paired["base"].figures) == base.metrics
@@ -120,10 +167,15 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         f"Owl plans pinned to {planning_date}; base assumptions; market set `{MARKET_SET}` "
         "(1,000 paths, seed 1001); written by `benchmark/mvp1/replay_table.py`.",
         "",
-        "- **V0:** the optimized plan, replayed by its own rule (shares with guardrails).",
+        "- **V0h:** the optimized plan, replayed by its own rule (shares with guardrails). "
+        "From the year the HSA holder turns 65 the HSA pays for anything: the plan's own "
+        "share stays within the year's medical costs, the top-up may draw all of it, and "
+        "each year draws at least the HSA's balance over the plan years left, so it is "
+        "empty at the plan's end. The part of a year's draw above its medical costs is "
+        "taxed as ordinary income. Before 65 it pays at most the year's medical costs.",
         "- **B0:** the base plan as it stands, replayed by the fixed order: no Roth "
         "conversion; the RMD, then taxable, pre-tax beyond the RMD, Roth, and the HSA "
-        "(up to the year's medical costs).",
+        "last, capped at the year's medical costs in every year.",
         "- **Plan solved for:** what Owl solved the optimized plan for. `maxBequest` is "
         "the largest estate that funds the need. `maxSpending` is the most the plan can "
         "spend, with no bequest: the need is short, or Owl could not settle the estate "
@@ -139,7 +191,12 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "the largest estate, which holds spending at the need, and the solve's gap, at "
         "least 0.1%, for the most the plan can spend.",
         "- **Empty-account draws:** share of paths on which a planned draw (or Roth "
-        "conversion) met an empty account at least once, V0 only (B0 plans no draw).",
+        "conversion) met an empty account at least once, V0h only (B0 plans no draw). "
+        "From the year the HSA holder turns 65, V0h's HSA is not counted: the rule "
+        "spends it down on purpose.",
+        "- **HSA left:** the HSA money at the end of the plan on the funded paths (rescued "
+        "ones included), today's dollars: the median, and the share of funded paths with "
+        "more than $1,000 left. The heirs pay their tax rate on it.",
         "- **Wall:** seconds for one simulation (seven figures), one worker of four. B0's "
         "includes resolving the need with Owl, which the run's first simulation does.",
         "- **Stage 0:** the counterfactual tools' simulator gives the single run's figures "
@@ -152,6 +209,11 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         return "\n".join(lines + ["No record was answered."]) + "\n"
     v0 = [r["optimized"]["metrics"]["probability_of_success"] for r in answered]
     b0 = [r["base"]["metrics"]["probability_of_success"] for r in answered]
+    hsa = {
+        plan: [r[plan]["hsa_left"] for r in answered if r[plan]["hsa_left"]["funded"]]
+        for plan in ("optimized", "base")
+    }
+    reach = [h for h in hsa["optimized"] if h["reaches_65"]]
     diff = [a - b for a, b in zip(v0, b0, strict=True)]
     walls = [r[p]["wall_s"] for r in answered for p in ("base", "optimized")]
     tolerance = [r["tolerance"] for r in answered]
@@ -165,16 +227,25 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "## Headline",
         "",
         f"- Records: {len(rows)}; answered {len(answered)}; handed off {len(refused)}.",
-        f"- Success, V0: {_stats(v0)}.",
+        f"- Success, V0h: {_stats(v0)}.",
         f"- Success, B0: {_stats(b0)}.",
-        f"- V0 minus B0: {_stats(diff)}; V0 below B0 on {sum(d < 0 for d in diff)} of "
+        f"- V0h minus B0: {_stats(diff)}; V0h below B0 on {sum(d < 0 for d in diff)} of "
         f"{len(answered)} records, equal on {sum(d == 0 for d in diff)}.",
+        "- HSA left at the end, funded paths, today's dollars: V0h median over records "
+        f"{statistics.median(h['median'] for h in hsa['optimized']):,.0f} (most "
+        f"{max(h['median'] for h in hsa['optimized']):,.0f}), more than $1,000 left on "
+        f"{statistics.fmean(h['over_1k'] for h in hsa['optimized']):.1%} of funded paths; "
+        f"B0 median {statistics.median(h['median'] for h in hsa['base']):,.0f}, more "
+        f"than $1,000 left on {statistics.fmean(h['over_1k'] for h in hsa['base']):.1%}. "
+        f"The HSA holder is 65 before the plan ends on {len(reach)} records; on those, V0h "
+        f"leaves at most ${max((h['max_nominal'] for h in reach), default=0.0):,.2f} on "
+        "any funded path.",
         f"- Tolerance: {_stats(tolerance)}; above 0.1% on "
         f"{sum(t > 1e-3 for t in tolerance)} of {len(answered)} records.",
-        f"- Rescued paths, V0: {sum(rescued_v0)} on {sum(n > 0 for n in rescued_v0)} records "
+        f"- Rescued paths, V0h: {sum(rescued_v0)} on {sum(n > 0 for n in rescued_v0)} records "
         f"(at most {max(rescued_v0)}); B0: {sum(rescued_b0)} on "
         f"{sum(n > 0 for n in rescued_b0)} records (at most {max(rescued_b0)}).",
-        "- Empty-account draws, V0, mean share of paths by kind: "
+        "- Empty-account draws, V0h, mean share of paths by kind: "
         + ", ".join(f"{k} {statistics.fmean(v):.3f}" for k, v in shares.items())
         + f"; B0 above zero on {base_any} records.",
         f"- Wall time per simulation: median {statistics.median(walls):.2f} s, "
@@ -184,9 +255,9 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "",
         "## Success, rescues, empty accounts and time",
         "",
-        "| Record | Filing | Plan solved for | Need | Target ($/yr) | Tolerance | Success V0 "
-        "| Success B0 | V0 - B0 | Rescued V0 | Rescued B0 | Empty, any | Empty, conversion "
-        "| Wall V0 (s) | Wall B0 (s) |",
+        "| Record | Filing | Plan solved for | Need | Target ($/yr) | Tolerance | Success V0h "
+        "| Success B0 | V0h - B0 | Rescued V0h | Rescued B0 | Empty, any | Empty, conversion "
+        "| Wall V0h (s) | Wall B0 (s) |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in answered:
@@ -204,13 +275,14 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "",
         "## The other figures",
         "",
-        "Sustainable spending and median heirs in today's dollars; shortfall severity and "
-        "the risks as shares (risks: the drop in success under the healthcare / early "
-        "retirement / inflation stress).",
+        "Sustainable spending, median heirs and the HSA left in today's dollars; shortfall "
+        "severity and the risks as shares (risks: the drop in success under the "
+        "healthcare / early retirement / inflation stress). HSA left: the median on "
+        "funded paths, and the share of funded paths with more than $1,000 left.",
         "",
-        "| Record | Spending V0 | Spending B0 | Heirs V0 | Heirs B0 | Shortfall V0 "
-        "| Shortfall B0 | Risks V0 | Risks B0 |",
-        "|---|---:|---:|---:|---:|---:|---:|---|---|",
+        "| Record | Spending V0h | Spending B0 | Heirs V0h | Heirs B0 | Shortfall V0h "
+        "| Shortfall B0 | Risks V0h | Risks B0 | HSA left V0h | HSA left B0 |",
+        "|---|---:|---:|---:|---:|---:|---:|---|---|---|---|",
     ]
 
     def risks(m: dict) -> str:
@@ -218,13 +290,19 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
             f"{m[k]:.3f}" for k in ("healthcare_risk", "early_retirement_risk", "inflation_risk")
         )
 
+    def left(h: dict) -> str:
+        if not h["funded"]:
+            return "no funded path"
+        return f"${h['median']:,.0f} / {h['over_1k']:.3f}"
+
     for r in answered:
         o, b = r["optimized"]["metrics"], r["base"]["metrics"]
         lines.append(
             f"| {r['record_id']} | ${o['sustainable_spending']:,.0f} "
             f"| ${b['sustainable_spending']:,.0f} | ${o['median_net_to_heirs']:,.0f} "
             f"| ${b['median_net_to_heirs']:,.0f} | {o['shortfall_severity']:.3f} "
-            f"| {b['shortfall_severity']:.3f} | {risks(o)} | {risks(b)} |"
+            f"| {b['shortfall_severity']:.3f} | {risks(o)} | {risks(b)} "
+            f"| {left(r['optimized']['hsa_left'])} | {left(r['base']['hsa_left'])} |"
         )
     if refused:
         lines += ["", "## Handed off", ""]

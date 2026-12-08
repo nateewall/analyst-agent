@@ -2,16 +2,23 @@
 
 Ported from the replay study in ``benchmark/owl_replay/married/rules/`` (rules revision
 2026-12-06b; the study's reports are in ``benchmark/owl_replay/``). The optimized plan
-is replayed by V0, "shares with guardrails"; the base plan, the plan as it stands, by
-B0, the fixed order. Each path costs a few array operations a year, not an Owl solve.
-See `rule` for the two rules and `params` for what is read from Owl.
+is replayed by V0h; the base plan, the plan as it stands, by B0, the fixed order. Each
+path costs a few array operations a year, not an Owl solve. See `rule` for the rules
+and `params` for what is read from Owl.
+
+V0h is the study's V0, "shares with guardrails", with one change since MVP1 step 2b
+(2026-12-08, `RULE_REVISION`): from the year the HSA holder turns 65, the HSA pays for
+anything, the part of a draw above the year's medical costs is taxed as ordinary income,
+and the HSA is spent down to zero by the plan's end. The base plan still draws the HSA
+last, capped at the year's medical costs. V0 and B0 are kept as the study has them
+(`STUDY_REVISION`); the goldens run V0 by name.
 
 Three steps, each a plain function, so a caller can cache the parts:
 
 1. `case_inputs(plan)`: the case under one scenario, from the Owl plan built for it.
 2. `plan_inputs(solved)`: the strategy's decisions, from its solved Owl plan.
 3. `simulate(case, plan, target=..., rates=...)`: the seven figures and the per-path
-   results. With ``plan=None`` it runs B0.
+   results, by V0h; with ``plan=None``, by B0 (`variant_for`).
 
 `replay` does all three from Owl plans. Steps 1 and 2 refuse what the replay does not
 cover (`gate`), raising `OutOfScope` with a note for the advisor. Nothing here reads the
@@ -41,6 +48,7 @@ from .rule import (
     INFLATION_SHOCK,
     PRIMARY,
     V0,
+    V0H,
     Outcome,
     RuleParams,
     Settings,
@@ -49,7 +57,10 @@ from .rule import (
     rule_params,
 )
 
-RULE_REVISION = "2026-12-06b"
+# The study's rules revision, which V0 and B0 follow bit for bit (the goldens).
+STUDY_REVISION = "2026-12-06b"
+# The engine's rules: since MVP1 step 2b, V0h for a strategy, B0 for the plan as it stands.
+RULE_REVISION = "2026-12-08"
 
 __all__ = [
     "B0",
@@ -60,7 +71,9 @@ __all__ = [
     "INFLATION_SHOCK",
     "PRIMARY",
     "RULE_REVISION",
+    "STUDY_REVISION",
     "V0",
+    "V0H",
     "CaseInputs",
     "Outcome",
     "PlanInputs",
@@ -72,6 +85,7 @@ __all__ = [
     "replay",
     "rule_inputs",
     "simulate",
+    "variant_for",
 ]
 
 
@@ -101,6 +115,12 @@ def rule_inputs(case: CaseInputs, plan: PlanInputs | None, target: float) -> Rul
     return rule_params(P, plan, case.xmax)
 
 
+def variant_for(plan: PlanInputs | None) -> Variant:
+    """The engine's rule for a plan: V0h for a strategy Owl solved, B0 for the plan as it
+    stands (``plan=None``)."""
+    return B0 if plan is None else V0H
+
+
 def simulate(
     case: CaseInputs,
     plan: PlanInputs | None,
@@ -113,13 +133,14 @@ def simulate(
 ) -> Outcome:
     """One plan on a set of market paths.
 
-    ``plan`` is the optimized plan's part, replayed by V0, or None for the base plan,
-    replayed by B0. ``target`` is first-year spending in today's dollars. ``rates`` is
+    ``plan`` is the optimized plan's part, replayed by V0h, or None for the base plan,
+    replayed by B0 (`variant_for`; ``variant`` overrides it, as the study's V0 does for
+    the goldens). ``target`` is first-year spending in today's dollars. ``rates`` is
     (paths, years, 4): S&P 500, Baa bonds, T-notes, inflation, as `market.paths` gives.
     ``tolerance`` is the share of the target a path may miss and still count as funded
     (0 reproduces the study; see `rule.figures_v`)."""
     if variant is None:
-        variant = B0 if plan is None else V0
+        variant = variant_for(plan)
     if plan is None and variant.step1 != "none":
         raise ValueError(f"{variant.name} replays a plan's own draws: pass the plan")
     if plan is not None and variant.step1 == "none":

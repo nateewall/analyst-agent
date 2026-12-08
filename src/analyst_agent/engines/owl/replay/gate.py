@@ -11,11 +11,13 @@ wrongly. Three stages:
 - `check_horizon`, on a scenario's build: a scenario that changes how long the plan
   runs.
 
-Owl's defaults (owlplanner 2026.11.19) are accepted, with one exception: a couple left
-at Owl's default surplus split (``spousal_surplus_deposit_fraction`` 0.5) is refused,
-since half of each surplus would go to the spouse who holds no savings. Otherwise only
-a value that changes what Owl solves, or what the replay would have to model, is
-refused.
+Owl's defaults (owlplanner 2026.11.19) are accepted, with one exception: a couple's
+surplus split at Owl's default (``spousal_surplus_deposit_fraction`` 0.5) is refused,
+since half of each surplus would go to the spouse who holds no savings. Since MVP1
+step 2b the Owl case adapter sets a split the case leaves unset to the spouse who holds
+the savings, when exactly one spouse does (`case.py`). So this refusal meets a split set
+in the case, or a couple with no savings on either spouse. Otherwise only a value that
+changes what Owl solves, or what the replay would have to model, is refused.
 """
 
 import numpy as np

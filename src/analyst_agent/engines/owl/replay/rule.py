@@ -1,4 +1,4 @@
-"""The year loop, the two rules, and the seven figures.
+"""The year loop, the rules, and the seven figures.
 
 Ported from the replay study, ``benchmark/owl_replay/married/rules/rules.py`` (rules
 revision 2026-12-06b): `rule_params`, `with_medical_shock`, `order_fill`, `Year`,
@@ -11,19 +11,33 @@ path: start-of-year balances, the price level so far, and the plan's own year-n
 amounts. The year's tax bill is settled within the year, as in Owl's cash-flow row.
 No rule calls Owl or any optimizer, so there is no hindsight.
 
-Two rules:
+Three rules:
 
-- **V0, "shares with guardrails"** (the optimized plan). Each year: convert the plan's
-  share of the pre-tax balance (at most maxRothConversion, never the RMD's room); draw
-  the plan's share of each account (the HSA at most the year's medical costs); draw at
-  least the RMD; cut the pre-tax outflow so ordinary income stays at the plan's level
-  (conversion first, never below the RMD); then top up any shortfall from taxable,
-  pre-tax, HSA and Roth, in that order (Roth last); a surplus goes to taxable.
+- **V0, "shares with guardrails"** (the study's rule for the optimized plan). Each year:
+  convert the plan's share of the pre-tax balance (at most maxRothConversion, never the
+  RMD's room); draw the plan's share of each account (the HSA at most the year's medical
+  costs); draw at least the RMD; cut the pre-tax outflow so ordinary income stays at the
+  plan's level (conversion first, never below the RMD); then top up any shortfall from
+  taxable, pre-tax, HSA and Roth, in that order (Roth last); a surplus goes to taxable.
+- **V0h, V0 with the HSA spent down from 65** (the optimized plan in the engine, since
+  MVP1 step 2b). V0 until the year the HSA holder turns 65 (`Params.n65`). From that
+  year the HSA pays for anything. The plan's own HSA share still stays within the
+  year's medical costs, as Owl planned it; the top-up has no medical cap. Each year
+  also draws at least the HSA's start-of-year balance over the plan years left, so the
+  last year draws all of it and the HSA ends the plan empty. The part of a year's draw
+  up to its medical costs stays tax-free; the rest is ordinary income
+  (`params.year_taxes`). A draw above the year's need goes to taxable, as any surplus
+  does. The income cap reads ordinary income without the HSA's taxable part
+  (`Variant.hsa_in_income_cap`). From that year an empty HSA is not counted as a
+  planned draw from an empty account, since the rule empties it on purpose. A holder
+  who does not reach 65 within the plan keeps the cap in every year and has no floor,
+  so V0h is V0 for them.
 - **B0, the fixed order** (the base plan). No conversion and no planned draw: the RMD,
   then taxable, pre-tax beyond the RMD, Roth and HSA, in that order, each year found by
-  the same top-up. The HSA pays at most the year's medical costs, as in V0 and Owl.
+  the same top-up. The HSA pays at most the year's medical costs in every year, as in
+  V0 and Owl.
 
-Before the holder is 59 1/2, both rules keep Roth draws within Owl's limit
+Before the holder is 59 1/2, every rule keeps Roth draws within Owl's limit
 (`roth_room`): the Roth balance on 1 January plus conversions that have aged five
 years. Roth money above it is not there to draw that year. The study did not have this
 limit; for a holder 59 1/2 or older at the start it does not apply, and the figures are
@@ -70,8 +84,10 @@ PRIMARY = Settings()
 
 @dataclasses.dataclass(frozen=True)
 class Variant:
-    """A rule: where step one starts, which guardrails apply, and the top-up order
-    (account indices: 0 taxable, 1 pre-tax, 2 Roth, 3 HSA)."""
+    """A rule: where step one starts, which guardrails apply, the top-up order
+    (account indices: 0 taxable, 1 pre-tax, 2 Roth, 3 HSA), and what the HSA may pay
+    for once the holder is 65. With the two HSA switches off (the study's V0 and B0) the
+    HSA pays at most the year's medical costs in every year."""
 
     name: str
     label: str
@@ -79,12 +95,28 @@ class Variant:
     income_cap: bool = True
     order: tuple = (0, 1, 3, 2)  # top-up order: taxable, pre-tax, HSA, Roth
     conversions: bool = True
+    # From the plan year the holder turns 65 (`Params.n65`), HSA money may pay for
+    # anything: the top-up may draw all of it. The plan's own share stays within the
+    # year's medical costs (`Year.hsa_room`), as Owl planned it. The part of a year's
+    # draw above its medical costs is ordinary income (`params.year_taxes`).
+    hsa_any_use_after_65: bool = False
+    # From that year, each year draws at least the HSA's start-of-year balance over the
+    # plan years left, N - n, so the last year draws all of it and the HSA ends at zero.
+    # An empty HSA is then not counted against the plan (`replay_v`, ``empty_draws``).
+    hsa_spend_down: bool = False
+    # Whether the income cap reads the HSA's taxable part as ordinary income, and so cuts
+    # conversions and pre-tax draws to make room for it. Only read from 65, and it
+    # matters only in a year whose spend-down floor is above its medical costs. Off in
+    # V0h. On 16 benchmark records both give the same figures (MVP1 step 2b).
+    hsa_in_income_cap: bool = False
 
     def __post_init__(self):
         if self.step1 not in ("shares", "none"):
             raise ValueError(f"Variant.step1 must be 'shares' or 'none', not {self.step1!r}")
         if sorted(self.order) != [0, 1, 2, 3]:
             raise ValueError(f"Variant.order must order the four accounts, not {self.order!r}")
+        if self.hsa_spend_down and not self.hsa_any_use_after_65:
+            raise ValueError("Variant.hsa_spend_down needs hsa_any_use_after_65")
 
 
 V0 = Variant(
@@ -100,7 +132,18 @@ B0 = Variant(
     order=(0, 1, 2, 3),
     conversions=False,
 )
-VARIANTS = {"V0": V0, "B0": B0}
+# The engine's rule for every strategy Owl solved, since MVP1 step 2b (2026-12-08): V0,
+# but from the year the holder turns 65 the HSA pays for anything and is spent down by
+# the plan's end. V0 stays the study's rule, for the goldens.
+V0H = Variant(
+    "V0h",
+    "shares with guardrails, HSA spent down from 65: V0, but from the year the holder "
+    "turns 65 the HSA pays for anything (above the year's medical costs as ordinary "
+    "income) and each year draws at least its balance over the years left",
+    hsa_any_use_after_65=True,
+    hsa_spend_down=True,
+)
+VARIANTS = {"V0": V0, "B0": B0, "V0h": V0H}
 
 
 @dataclasses.dataclass(frozen=True, eq=False)
@@ -172,6 +215,9 @@ class Year:
         # Before 59 1/2, what Roth may still give this year on each path (`roth_room`);
         # None from the year the holder is 59 1/2.
         self.roth_room = None
+        # Whether the HSA draw above the year's medical costs is taxed (`hsa_over`): from
+        # the year the holder turns 65, under a rule with `hsa_any_use_after_65`.
+        self.hsa_taxed = False
 
     @contextlib.contextmanager
     def start_of_year_view(self):
@@ -200,11 +246,20 @@ class Year:
             self._hsa_room = med + self.P.other_med_k * self.g * self.P.med_excess[self.n]
         return self._hsa_room
 
-    def taxes(self, w, x, d):
+    def hsa_over(self, w):
+        """The part of the year's HSA draw above its medical costs: ordinary income. The
+        qualified part, min(draw, `hsa_room`), stays tax-free. The cap reads MAGI from two
+        years back, so it is known at the start of the year."""
+        return np.maximum(0.0, w[:, 3] - self.hsa_room())
+
+    def taxes(self, w, x, d, hsa_taxed=None):
+        """The year's taxes; ``hsa_taxed`` overrides `hsa_taxed` (the income cap's view)."""
         self.evals += 1
+        taxed = self.hsa_taxed if hsa_taxed is None else hsa_taxed
         return year_taxes(
             self.P, self.n, self.g, self.gamma, self.fak, self.cgr,
             self.b[:, 0], w[:, 0], w[:, 1], x, d, self.magi2,
+            hsa=self.hsa_over(w) if taxed else None,
         )  # fmt: skip
 
     def cash(self, w, x, d):
@@ -257,14 +312,16 @@ class Year:
             x = np.where(short, x2, x)
         return E, w, x
 
-    def pretax_to_target(self, w, target, lo_p1, hi_p1):
+    def pretax_to_target(self, w, target, lo_p1, hi_p1, hsa=True):
         """Pre-tax outflow P1 = w1 + x in [lo_p1, hi_p1] at which ordinary income reaches
-        the target, with the other withdrawals as in w."""
+        the target, with the other withdrawals as in w. With ``hsa`` False, ordinary income
+        is read as if the HSA draw were tax-free, as in Owl's plan."""
+        taxed = None if hsa else False
 
         def O_of(p1):
             ww = w.copy()
             ww[:, 1] = p1
-            T, magi, parts = self.taxes(ww, np.zeros_like(p1), 0.0)
+            T, magi, parts = self.taxes(ww, np.zeros_like(p1), 0.0, hsa_taxed=taxed)
             return magi - parts[6]  # O = non-SS ordinary income + taxable SS (magi - Q)
 
         p = lo_p1.copy()
@@ -313,10 +370,18 @@ def rule_variant(Y: Year, s, V: Variant):
     # year's RMD needs. A no-op for the shares (the plan's own fx_n + rho_n <= 1).
     rmd_room = np.maximum(0.0, b[:, 1] - P.rho[n] * b[:, 1])
     x = np.minimum(x, rmd_room)
+    # The plan's HSA share pays at most the year's medical costs, as Owl planned it. From
+    # the year the holder turns 65, under `hsa_any_use_after_65`, the top-up may draw the
+    # rest for anything, and under `hsa_spend_down` the year draws at least an even share
+    # of what is left over the plan's remaining years.
     cap3 = None
     if np.any(b[:, 3] > 0):
-        cap3 = Y.hsa_room()
-        w[:, 3] = np.minimum(w[:, 3], cap3)
+        w[:, 3] = np.minimum(w[:, 3], Y.hsa_room())
+        if V.hsa_any_use_after_65 and n >= P.n65:
+            if V.hsa_spend_down:
+                w[:, 3] = np.maximum(w[:, 3], b[:, 3] / (P.N - n))
+        else:
+            cap3 = Y.hsa_room()
     # 2. RMD floor
     rmd = np.minimum(P.rho[n] * b[:, 1], b[:, 1])
     w[:, 1] = np.minimum(np.maximum(w[:, 1], rmd), b[:, 1] - x)
@@ -325,13 +390,14 @@ def rule_variant(Y: Year, s, V: Variant):
     if V.income_cap:
         target = R.O_plan[n] * s
         with Y.start_of_year_view():
-            P1 = Y.pretax_to_target(w, target, rmd, b[:, 1])
+            P1 = Y.pretax_to_target(w, target, rmd, b[:, 1], hsa=V.hsa_in_income_cap)
         over = np.maximum(0.0, w[:, 1] + x - np.maximum(P1, rmd))
         cut = np.minimum(over, x)
         x = x - cut
         wcut = np.minimum(over - cut, np.maximum(0.0, w[:, 1] - rmd))
         w[:, 1] = w[:, 1] - wcut
     # 4. shortfall top-up in the rule's order, the HSA limited to the room step one left
+    # (all of its balance once it pays for anything)
     rmd2 = P.rho[n] * b[:, 1]
     w_base = w.copy()
     w_base[:, 1] = np.minimum(np.maximum(w_base[:, 1], rmd2), b[:, 1] - x)
@@ -411,7 +477,8 @@ def replay_v(
     need0 = P.need_real if need_real is None else need_real
     evals = 0
     # The plan drew from an empty account: a planned draw (or conversion) above $1 in a
-    # year whose start-of-year balance is at most $1. Only read, never changes a figure.
+    # year whose start-of-year balance is at most $1 (under `hsa_spend_down`, the HSA
+    # only before the holder is 65). Only read, never changes a figure.
     empty_draws = np.zeros((Pn, len(DRAW_KINDS)), bool)
     # For Owl's limit on Roth draws before 59 1/2 (`roth_room`): Roth drawn so far and
     # each year's conversion. Only read before 59 1/2.
@@ -427,6 +494,7 @@ def replay_v(
         tax_n = np.zeros((Pn, N))
         O_n = np.zeros((Pn, N))
         hsa_room_n = np.full((Pn, N), np.nan)
+        hsa_taxed_n = np.zeros((Pn, N))
         med_n = np.zeros((Pn, N))
     for n in range(N):
         g = gamma[:, n]
@@ -436,9 +504,16 @@ def replay_v(
         Y.tol = np.minimum(TOL, S.fill_rel * S.tol * need)
         if n < P.n595:
             Y.roth_room = roth_room(P, n, roth0, roth_drawn, converted)
+        Y.hsa_taxed = V.hsa_any_use_after_65 and n >= P.n65
         if V.step1 == "shares":
             empty = b <= EMPTY
-            empty_draws[:, :4] |= empty & (P.w_plan[:, n] > EMPTY)[None, :]
+            planned = P.w_plan[:, n] > EMPTY
+            if V.hsa_spend_down and n >= P.n65:
+                # The rule spends the HSA down on purpose from 65: an empty HSA then says
+                # nothing about the plan.
+                planned = planned.copy()
+                planned[3] = False
+            empty_draws[:, :4] |= empty & planned[None, :]
             if V.conversions and P.x_plan[n] > EMPTY:
                 empty_draws[:, 4] |= empty[:, 1]
         w, x = rule_variant(Y, scale[:, n], V)
@@ -470,6 +545,8 @@ def replay_v(
             med_n[:, n] = parts[5]
             if np.any(b[:, 3] > 0):
                 hsa_room_n[:, n] = Y.hsa_room()
+            if Y.hsa_taxed:
+                hsa_taxed_n[:, n] = Y.hsa_over(w)
         b = np.stack(
             [
                 (1 + Ret[:, 0, n]) * (b[:, 0] - w[:, 0] + d),
@@ -495,7 +572,7 @@ def replay_v(
     if detail:
         out.update(
             x_n=x_n, w_n=w_n, d_n=d_n, spend_real=spend_real, bal_n=bal_n, tax_n=tax_n,
-            O_n=O_n, hsa_room_n=hsa_room_n, med_n=med_n,
+            O_n=O_n, hsa_room_n=hsa_room_n, hsa_taxed_n=hsa_taxed_n, med_n=med_n,
         )  # fmt: skip
     return out
 

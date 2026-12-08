@@ -30,15 +30,21 @@ How Owl is used, and what that means for the figures:
   Roth conversion. The base plan as it stands is "no conversions in any year".
 - **Simulate** replays each plan on every market path by a fixed rule (`replay`); Owl
   solves nothing per path, so no figure uses hindsight. The optimized plan, or any
-  strategy this engine solved, is replayed by V0, "shares with guardrails": each year
+  strategy this engine solved, is replayed by V0h, "shares with guardrails": each year
   it draws and converts the solved plan's shares of the path's balances, with the RMD
   as a floor, ordinary income held to the plan's level, and any shortfall topped up
-  from taxable, pre-tax, HSA and Roth last. The base plan as it stands is replayed by
-  B0, the fixed order: no conversion, the RMD, then taxable, pre-tax beyond the RMD,
-  Roth, and the HSA last (up to the year's medical costs, as Owl and V0 cap it). The
-  replay needs the solved Owl plan behind a strategy, not only its decisions, so the
-  core keeps every plan it solved for a strategy by the strategy's fingerprint; it
-  can carry nothing else (`CannotRepresent`). The case's inputs (taxes, Social
+  from taxable, pre-tax, HSA and Roth last. Before the HSA holder turns 65 the HSA
+  pays at most the year's medical costs, as Owl caps it. From the year they turn 65
+  (since MVP1 step 2b) it pays for anything: the plan's own share still stays within
+  the year's medical costs, but the top-up may draw all of it, and each year draws at
+  least the HSA's balance over the plan years left, so the HSA is empty at the plan's
+  end. The part of a year's draw above its medical costs is taxed as ordinary income. The base
+  plan as it stands is replayed by B0, the fixed order: no conversion, the RMD, then
+  taxable, pre-tax beyond the RMD, Roth, and the HSA last, capped at the year's
+  medical costs in every year. The replay needs the solved Owl plan behind a
+  strategy, not only its decisions, so the core keeps every plan it solved for a
+  strategy by the strategy's fingerprint; it can carry nothing else
+  (`CannotRepresent`). The case's inputs (taxes, Social
   Security, medical prices, starting balances) come from the scenario simulated, read
   as Owl's solve reads them: balances on 1 January (on each path, taken back from the
   start date at that path's own first-year return, as Owl's Monte Carlo does), Social

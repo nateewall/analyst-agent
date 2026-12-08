@@ -45,6 +45,12 @@ scenario library (the firm's assumptions, never the caller's):
 And it refuses the solver options whose mixed-integer solves take tens of seconds to
 minutes, which every simulated path would repeat.
 
+A couple's case that leaves ``savings_assets.spousal_surplus_deposit_fraction`` unset,
+with savings held by one spouse only, has it set to that spouse (0 or 1), so each
+surplus is deposited with the spouse who holds the money. Owl's own default, 0.5, would
+put half of it with the other spouse, which the replay refuses. A value the case sets is
+kept.
+
 The balances are as of ``basic_info.start_date`` (month and day; Owl ignores the year).
 Missing or null, Owl uses the day of the run and back-projects the balances from it to
 1 January over the part of the year already gone, so the same plan gives different
@@ -63,6 +69,7 @@ from typing import Any
 from ...contracts import PlanDocument
 from ..base import CannotRepresent, OutOfScope
 from . import clock
+from .replay.params import HOLDER_TOL
 
 OWL_SCHEMA = "owl-case-1"
 UNITS = {"1": 1.0, "k": 1_000.0, "M": 1_000_000.0}
@@ -100,6 +107,13 @@ _MIXED_INTEGER_MODES = (
     "withSSTaxability", "withLTCG", "withNIIT", "withSeniorBonus", "withMedicare", "withACA",
 )  # fmt: skip
 DEFAULT_START_DATE = "01-01"
+# Owl's balance keys (config/constants.py ACCOUNT_KEY_MAP). Owl reads them in thousands
+# of dollars whatever solver_options.units says (Plan.setAccountBalances).
+_BALANCE_KEYS = (
+    "taxable_savings_balances", "tax_deferred_savings_balances",
+    "tax_free_savings_balances", "hsa_savings_balances",
+)  # fmt: skip
+_BALANCE_UNIT = 1_000.0
 # Every solve() option Owl 2026.11.19 knows (plan.py, Plan.solve knownOptions).
 _KNOWN_SOLVER_OPTIONS = {
     "absTol", "bequest", "epsilon", "gap", "maxIter", "maxRothConversion",
@@ -207,6 +221,8 @@ class OwlCase:
             raise _refuse("a maxBequest case needs solver_options.netSpending, the spending need")
         if options.get("solver", "HiGHS") not in ("HiGHS", "default"):
             raise _refuse("the prototype solves with HiGHS only")
+        if len(names) == 2:
+            _surplus_to_the_holder(case["savings_assets"])
         timeseries = body.get("timeseries") or {}
         # Owl plans start in the year it reads as today (the pinned planning date, see
         # clock) and run to each person's birth year plus life expectancy.
@@ -262,6 +278,33 @@ class OwlCase:
         if self.timeseries:
             _apply_timeseries(plan, self.timeseries)
         return plan
+
+
+def _surplus_to_the_holder(savings: dict) -> None:
+    """Set a couple's surplus split (Owl's ``spousal_surplus_deposit_fraction``, the share
+    of each surplus deposited with the second spouse) to the spouse who holds the savings,
+    0 or 1, when the case leaves it unset and exactly one spouse holds more than
+    `HOLDER_TOL` dollars, the replay's test (`replay.gate`). Otherwise it is left as it
+    is: a value set is kept, and a split the replay does not cover is refused there."""
+    if savings.get("spousal_surplus_deposit_fraction") is not None:
+        return
+    held = []
+    for i in range(2):
+        total = 0.0
+        for key in _BALANCE_KEYS:
+            values = savings.get(key)
+            if values is None:
+                continue
+            if not isinstance(values, list | tuple):
+                return  # not one balance per spouse; Owl refuses it
+            if i < len(values):
+                value = values[i]
+                if isinstance(value, bool) or not isinstance(value, int | float):
+                    return  # not a balance Owl can read; Owl refuses it
+                total += float(value) * _BALANCE_UNIT
+        held.append(total > HOLDER_TOL)
+    if sum(held) == 1:
+        savings["spousal_surplus_deposit_fraction"] = float(held.index(True))
 
 
 def _check_source(source: object, first_year: int) -> None:

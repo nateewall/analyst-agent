@@ -5,6 +5,7 @@ of the demo client, solved by Owl at the pinned planning date; the replay itself
 array operations a year. About 75 seconds in all, most of it Owl solving the plans.
 """
 
+import copy
 import csv
 import dataclasses
 import sys
@@ -28,11 +29,11 @@ from benchmark.mvp1.convert import record_to_plan  # noqa: E402
 
 from analyst_agent.config import Settings  # noqa: E402
 from analyst_agent.counterfactual import BASE  # noqa: E402
-from analyst_agent.engines import OutOfScope  # noqa: E402
+from analyst_agent.engines import CannotRepresent, OutOfScope  # noqa: E402
 from analyst_agent.engines.owl import REPLAY_CARRY, clock, market, replay  # noqa: E402
 from analyst_agent.engines.owl.case import OwlCase  # noqa: E402
 from analyst_agent.engines.owl.core import OwlCore  # noqa: E402
-from analyst_agent.engines.owl.replay import gate, rule  # noqa: E402
+from analyst_agent.engines.owl.replay import gate, params, rule  # noqa: E402
 from analyst_agent.fixtures import job_loss_at_58_owl  # noqa: E402
 from analyst_agent.placeholders import MARKET_SETS  # noqa: E402
 
@@ -89,8 +90,8 @@ def _rates(name: str, horizon: int) -> np.ndarray:
 
 
 def _main(r, rates, variant=rule.V0, detail=False):
-    """The main replay of a record's optimized plan (V0) or base plan (B0)."""
-    plan = r.plan if variant is rule.V0 else None
+    """The main replay of a record's optimized plan (V0, V0h) or base plan (B0)."""
+    plan = None if variant.step1 == "none" else r.plan
     R = replay.rule_inputs(r.case, plan, r.target)
     return rule.replay_v(R, rates, variant, rule.PRIMARY, detail=detail), R
 
@@ -110,8 +111,10 @@ GOLDEN = {
 
 @pytest.mark.parametrize("rid", sorted(GOLDEN))
 def test_the_seven_figures_are_the_studys(rid):
+    # The study's rule, V0, named: the engine replays a strategy by V0h since MVP1 step 2b.
     r = _record(rid)
-    out = replay.simulate(r.case, r.plan, target=r.target, rates=_rates("loop-v0", r.horizon))
+    rates = _rates("loop-v0", r.horizon)
+    out = replay.simulate(r.case, r.plan, target=r.target, rates=rates, variant=rule.V0)
     failing, *figures = GOLDEN[rid]
     want = dict(zip(FIGURES, figures, strict=True))
     got = out.figures
@@ -125,31 +128,45 @@ def test_the_seven_figures_are_the_studys(rid):
     assert not out.rescued.any()
 
 
-def test_the_engine_replays_through_its_seams():
+# The base plan's seven figures through the engine before MVP1 step 2b
+# (benchmark/mvp1/replay_table.json of MVP1 step 2): B0 has not changed.
+B0_BEFORE = {
+    "BU-1_r0": (0.614, 0.1200556755065918, 73845.65758067991, 219285.67212148142,
+                0.0040000000000000036, 0.20399999999999996, 0.176),
+    "IV-1_r0": (0.732, 0.11854934692382806, 83015.99101383783, 639649.6619322028,
+                0.016000000000000014, 0.20399999999999996, 0.20799999999999996),
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("rid", sorted(B0_BEFORE))
+def test_the_engine_replays_a_strategy_by_v0h_and_the_plan_as_it_stands_by_b0(rid):
     # The single run's simulator is the replay with the solve's precision as its
-    # tolerance. No path of BU-1_r0's main replay is within it, so the level figures of
-    # the optimized plan are the study's; the shares are the study's counters (below).
+    # tolerance: V0h for the optimized plan (since MVP1 step 2b; it was the study's V0,
+    # whose figures this test asserted before), B0 for the plan as it stands, unchanged.
     from analyst_agent.engines.owl import owl_engines
 
-    rid = "BU-1_r0"
     r = _record(rid)
     engines = owl_engines(Settings())
     spec, _ = records.split_id(rid)
     document = record_to_plan(records.record(rid), rid, spec=spec).plan
     solution = engines.optimizer.optimize(document, "s1")
     optimized = engines.simulator.simulate(document, solution, MARKET_SETS["loop-v0"])
-    want = dict(zip(FIGURES, GOLDEN[rid][1:], strict=True))
-    within = {"probability_of_success": 1e-3, "shortfall_severity": 1e-9}
-    for key in FIGURES[:4]:
-        assert optimized.metrics[key] == pytest.approx(want[key], abs=within.get(key, 0.01)), key
-    assert optimized.empty_account_draws["any"] == 0.626
     base = engines.simulator.simulate(document, None, MARKET_SETS["loop-v0"])
+    assert base.metrics == dict(zip(FIGURES, B0_BEFORE[rid], strict=True))
+    assert not any(base.empty_account_draws.values())
     rates = _rates("loop-v0", r.horizon)
-    tolerance = r.tolerance
-    for result, plan in ((optimized, r.plan), (base, None)):
-        out = replay.simulate(r.case, plan, target=r.target, rates=rates, tolerance=tolerance)
+    assert replay.variant_for(r.plan) is rule.V0H and replay.variant_for(None) is rule.B0
+    for result, plan, variant in ((optimized, r.plan, rule.V0H), (base, None, rule.B0)):
+        out = replay.simulate(
+            r.case, plan, target=r.target, rates=rates, tolerance=r.tolerance, variant=variant
+        )
         assert result.metrics == out.figures
         assert result.empty_account_draws == out.empty_account_draws
+    # Both records hold an HSA, so V0h's figures are not V0's.
+    v0 = replay.simulate(
+        r.case, r.plan, target=r.target, rates=rates, tolerance=r.tolerance, variant=rule.V0
+    )
+    assert optimized.metrics["median_net_to_heirs"] != v0.figures["median_net_to_heirs"]
 
 
 def _study_failures_on_100_paths() -> list[tuple[str, int]]:
@@ -197,9 +214,10 @@ def test_the_first_100_paths_of_loop_v0_are_owl_mc_v0():
 # invariants --------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("variant", [rule.V0, rule.B0], ids=["V0", "B0"])
+@pytest.mark.parametrize("name", ["V0", "B0", "V0h"])
 @pytest.mark.parametrize("rid", ["BU-1_r0", "IV-1_r0", "SR-4_r0"])
-def test_a_path_fails_only_with_its_accounts_drawn_down(rid, variant):
+def test_a_path_fails_only_with_its_accounts_drawn_down(rid, name):
+    variant = rule.VARIANTS[name]
     r = _record(rid)
     out, R = _main(r, _rates("owl-mc-v0", r.horizon), variant, detail=True)
     N = R.P.N
@@ -212,13 +230,17 @@ def test_a_path_fails_only_with_its_accounts_drawn_down(rid, variant):
     assert np.array_equal(success, first_fail < 0)
     assert np.array_equal(first, first_fail)
     # In a failing year the top-up has drawn every account it may: taxable, pre-tax
-    # (with the year's conversion) and Roth to zero, the HSA up to the year's medical costs.
+    # (with the year's conversion) and Roth to zero, the HSA up to the year's medical costs
+    # (V0h: all of it, from the year the holder turns 65).
     b, w, x = out["bal_n"][:, :, :N], out["w_n"], out["x_n"]
     left = b - w
     left[:, 1] -= x
     for j in (0, 1, 2):
         assert left[:, j][failing_year].max(initial=0.0) <= 0.01
-    room = np.nan_to_num(out["hsa_room_n"], nan=np.inf) - w[:, 3]
+    capped = np.nan_to_num(out["hsa_room_n"], nan=np.inf)
+    if name == "V0h":
+        capped[:, R.P.n65 :] = np.inf
+    room = capped - w[:, 3]
     assert np.minimum(left[:, 3], room)[failing_year].max(initial=0.0) <= 0.01
     # After the first failing year only HSA money the medical cap kept back is left.
     after = (first_fail[:, None] >= 0) & (np.arange(N + 1)[None, :] > first_fail[:, None])
@@ -274,15 +296,339 @@ def test_the_empty_account_shares_are_the_studys_counters():
     assert out["empty_draws"].any(axis=1).mean() == 0.626
 
 
+@pytest.mark.parametrize("name", ["V0", "V0h"])
 @pytest.mark.parametrize("rid", ["BU-1_r0", "IV-1_r0", "SR-4_r0", "SR-2_r4"])
-def test_the_optimized_plan_funds_at_least_as_many_paths_as_the_base_plan(rid):
+def test_the_optimized_plan_funds_at_least_as_many_paths_as_the_base_plan(rid, name):
     r = _record(rid)
     rates = _rates("loop-v0", r.horizon)
-    v0 = _main(r, rates, rule.V0)[0]["success"].mean()
+    optimized = _main(r, rates, rule.VARIANTS[name])[0]["success"].mean()
     b0 = _main(r, rates, rule.B0)[0]["success"].mean()
-    assert v0 >= b0
+    assert optimized >= b0
     if rid == "BU-1_r0":
         assert b0 == 0.614  # the study code with the fixed order, same paths
+
+
+# the HSA from 65: V0h ------------------------------------------------------------------------
+
+# Records whose HSA holder turns 65 within the plan (plan years 4 and 3).
+HSA_RECORDS = {"single": "IV-4_r0", "couple": "IV-5_r0"}
+
+
+def _v0h(who: str):
+    """A record's optimized plan replayed by V0h on loop-v0, with the yearly flows."""
+    r = _record(HSA_RECORDS[who])
+    rates = _rates("loop-v0", r.horizon)
+    out, R = _main(r, rates, rule.V0H, detail=True)
+    return r, rates, out, R
+
+
+@pytest.mark.parametrize("who", sorted(HSA_RECORDS))
+def test_v0h_spends_the_hsa_down_by_the_plans_end(who):
+    r, rates, out, R = _v0h(who)
+    N, n65 = R.P.N, R.P.n65
+    assert 0 < n65 < N and R.P.b0[3] > 1000.0
+    w3, b3 = out["w_n"][:, 3], out["bal_n"][:, 3]
+    # From the year the holder turns 65, each year draws at least the start-of-year
+    # balance over the years left, and that floor is above the plan's share somewhere.
+    floor = b3[:, n65:N] / (N - np.arange(n65, N))[None, :]
+    assert (w3[:, n65:] >= floor).all()
+    assert (floor > R.fw[3, n65:][None, :] * b3[:, n65:N] + 1.0).any()
+    # So the HSA ends the plan empty on every path, and leaves the heirs nothing.
+    assert b3[:, N].max() <= 1.0
+    v0, _ = _main(r, rates, rule.V0, detail=True)
+    assert v0["bal_n"][:, 3, N].max() > 1000.0  # the study's rule leaves money there
+
+
+@pytest.mark.parametrize("rid", ["IV-4_r5", "IV-5_r0"], ids=["single", "couple"])
+def test_from_65_the_plans_own_hsa_share_stays_within_the_medical_costs(rid):
+    # Owl planned its HSA draws within each year's medical costs. On a path where the HSA
+    # outgrew Owl's mean path, the plan's share of it would take more. From 65 V0h still
+    # caps that share. Only the spend-down floor, and the top-up in a short year, draw
+    # above the year's medical costs.
+    r = _record(rid)
+    out, R = _main(r, _rates("loop-v0", r.horizon), rule.V0H, detail=True)
+    N, n65 = R.P.N, R.P.n65
+    b3 = out["bal_n"][:, 3, n65:N]
+    share = R.fw[3, n65:][None, :] * b3
+    room = out["hsa_room_n"][:, n65:]
+    floor = b3 / (N - np.arange(n65, N))[None, :]
+    # A year that ends with a deposit in taxable had no shortfall, so no top-up: its HSA
+    # draw is the capped share or the floor, whichever is more.
+    surplus = out["d_n"][:, n65:] > 1.0
+    want = np.maximum(np.minimum(share, room), floor)
+    drawn = out["w_n"][:, 3, n65:]
+    np.testing.assert_allclose(drawn[surplus], want[surplus], rtol=1e-12, atol=1e-6)
+    # The cap binds: in such years the uncapped share is above both on some paths.
+    assert (share > np.maximum(room, floor) + 1.0)[surplus].any()
+
+
+@pytest.mark.parametrize(
+    "rid", ["IV-4_r0", "IV-5_r0", "BR-7_r3"], ids=["single", "couple", "hsa-dust"]
+)
+def test_from_65_an_empty_hsa_is_not_counted_against_v0h(rid):
+    # V0h spends the HSA down on purpose from the year the holder turns 65, so a planned
+    # HSA draw that finds it empty then says nothing about the plan. The other accounts,
+    # and the HSA before 65, are counted as in V0. BR-7_r3's plan leaves about $12 in the
+    # HSA after year 9 and draws it in the last year; the floor wears that down to $1.
+    r = _record(rid)
+    rates = _rates("loop-v0", r.horizon)
+    P = replay.rule_inputs(r.case, r.plan, r.target).P
+    N, n65 = P.N, P.n65
+    for variant, hsa_years in ((rule.V0H, n65), (rule.V0, N)):
+        out, _ = _main(r, rates, variant, detail=True)
+        empty = out["bal_n"][:, :, :N] <= rule.EMPTY
+        planned = np.broadcast_to(P.w_plan[None] > rule.EMPTY, empty.shape).copy()
+        planned[:, 3, hsa_years:] = False
+        want = np.zeros_like(out["empty_draws"])
+        want[:, :4] = (empty & planned).any(axis=2)
+        want[:, 4] = (empty[:, 1] & (P.x_plan > rule.EMPTY)[None, :]).any(axis=1)
+        assert np.array_equal(out["empty_draws"], want), variant.name
+    if rid == "BR-7_r3":
+        # Counted from 65, the dust would flag about 9% more of the paths.
+        out, _ = _main(r, rates, rule.V0H, detail=True)
+        empty = out["bal_n"][:, 3, n65:N] <= rule.EMPTY
+        late = (empty & (P.w_plan[3, n65:] > rule.EMPTY)[None, :]).any(axis=1)
+        assert (late & ~out["empty_draws"][:, 3]).mean() > 0.05
+
+
+@pytest.mark.parametrize("who", sorted(HSA_RECORDS))
+def test_v0h_keeps_the_medical_cap_before_65(who):
+    r, rates, out, R = _v0h(who)
+    n65 = R.P.n65
+    # Before the holder turns 65 V0h is V0, path by path.
+    v0, _ = _main(r, rates, rule.V0, detail=True)
+    for key in ("w_n", "x_n", "d_n", "tax_n", "spend_real", "hsa_room_n"):
+        assert np.array_equal(out[key][..., :n65], v0[key][..., :n65], equal_nan=True), key
+    assert np.array_equal(out["bal_n"][..., : n65 + 1], v0["bal_n"][..., : n65 + 1])
+    # Every HSA draw is within the year's medical costs, and none of it is taxed.
+    room = np.nan_to_num(out["hsa_room_n"][:, :n65], nan=0.0)
+    assert (out["w_n"][:, 3, :n65] <= room + 1e-6).all()
+    assert not out["hsa_taxed_n"][:, :n65].any()
+    # (From 65 the floor and the top-up may go above them; the New York client below.)
+
+
+def _bracket(income: float, widths, rates) -> float:
+    tax, bottom = 0.0, 0.0
+    for width, rate in zip(widths, rates, strict=True):
+        tax += rate * min(max(income - bottom, 0.0), width)
+        bottom += width
+    return tax
+
+
+def _hand_taxes(P, rates, out, p: int, n: int, hsa: float, hsa_exempt: bool = False):
+    """Year n's taxes and Medicare premiums on path p, worked by hand from the year's
+    flows, with ``hsa`` dollars of the HSA draw as ordinary income, and the year's
+    ordinary income and MAGI. ``hsa_exempt`` lets it share the state's retirement-income
+    exclusion, which V0h does not."""
+    g = out["gamma"][p, n]
+    w0, w1 = out["w_n"][p, 0, n], out["w_n"][p, 1, n]
+    x, d = out["x_n"][p, n], out["d_n"][p, n]
+    tau = rates[p, n]
+    yield_ = sum(P.alpha[0, 1 + k, n] * max(0.0, tau[1 + k]) for k in range(3))
+    gain_rate = max(0.0, rates[p, n - 1, 0] - P.mu)
+    held = out["bal_n"][p, 0, n] - w0 + d
+    interest = yield_ * held
+    gains = (P.mu * held + gain_rate * w0) * P.alpha[0, 0, n]
+    ss = P.zeta[n] * g
+    ordinary = w1 + x + interest + P.other_inc[n] + hsa
+    # Social Security taxability (IRS Pub. 915)
+    provisional = ordinary + gains + ss / 2
+    lo, hi = P.ss_lo[n], P.ss_hi[n]
+    if provisional < lo:
+        taxable_ss = 0.0
+    elif provisional < hi:
+        taxable_ss = min(ss, provisional - lo) / 2
+    else:
+        taxable_ss = min(0.85 * ss, min(ss, hi - lo) / 2 + 0.85 * (provisional - hi))
+    income = ordinary + taxable_ss
+    magi = income + gains
+    bonus = P.bonus_count[n] * max(
+        0.0, P.senior_bonus - P.senior_phaseout * max(0.0, magi - P.bonus_thr[n])
+    )
+    deduction = P.sigma_unit[n] * g + bonus
+    taxable = max(0.0, income - deduction)
+    federal = _bracket(taxable, P.delta_unit[:, n] * g, P.theta[:, n])
+    # capital gains on top of ordinary income
+    used = taxable + min(income, deduction)
+    at_0 = min(gains, max(0.0, P.cg_unit[n, 0] * g + deduction - used))
+    at_15 = min(gains, max(P.cg_unit[n, 1] * g + deduction - used, at_0)) - at_0
+    capital = 0.15 * at_15 + 0.20 * (gains - at_0 - at_15)
+    niit = P.niit_rate * max(0.0, min(magi - P.niit_thr[n], interest + gains))
+    # the state (New York: Social Security untaxed, conversions share the exclusion)
+    state_income = income + gains - (0.0 if P.st_tax_ss[n] else taxable_ss)
+    assert not P.st_fed_sd[n] and P.st_conv[n] == "exemption"
+    st_deduction = P.st_sigma_a[n] + P.st_sigma_b[n] * (g - 1)
+    cap = P.st_re_a[0, n] + P.st_re_b[0, n] * (g - 1)
+    excluded = min(cap, w1 + x + (hsa if hsa_exempt else 0.0))
+    st_taxable = max(0.0, state_income - st_deduction - excluded)
+    widths = P.st_delta_a[:, n] + P.st_delta_b[:, n] * (g - 1)
+    state = _bracket(st_taxable, widths, P.st_theta[:, n])
+    state = max(0.0, state - (P.st_credit_a[n] + P.st_credit_b[n] * (g - 1)))
+    return federal + capital + niit + state + out["med_n"][p, n], income, magi
+
+
+def _new_york() -> types.SimpleNamespace:
+    """Alex, 58, in New York with a $60,000 HSA. New York taxes income and excludes up to
+    $20,000 a year of pre-tax draws and conversions after 59 1/2. The HSA is large next
+    to the year's medical costs, so from 65 the spend-down floor often draws above them."""
+    return _client(
+        "New York with an HSA",
+        job_loss_at_58_owl(
+            basic_info={"state": "NY"},
+            savings_assets={"hsa_savings_balances": [60.0]},
+            optimization_parameters={"other_medical_expenses": 3.0},
+        ),
+    )
+
+
+def test_the_hsa_above_medical_costs_is_taxed_as_ordinary_income():
+    r = _new_york()
+    R = replay.rule_inputs(r.case, r.plan, r.target)
+    rates = _rates("loop-v0", r.horizon)
+    out = rule.replay_v(R, rates, rule.V0H, rule.PRIMARY, detail=True)
+    P = R.P
+    assert P.has_state and not P.st_tax_ss[0] and P.n65 == 7
+    # A year after 65 where the HSA draw is well above the year's medical costs and the
+    # pre-tax draw and conversion leave room in New York's exclusion.
+    over = np.maximum(0.0, out["w_n"][:, 3] - np.nan_to_num(out["hsa_room_n"], nan=0.0))
+    np.testing.assert_allclose(out["hsa_taxed_n"], over, rtol=0, atol=1e-9)
+    cap = P.st_re_a[0][None, :] + P.st_re_b[0][None, :] * (out["gamma"][:, : P.N] - 1)
+    room = cap - out["w_n"][:, 1] - out["x_n"]
+    years = np.arange(P.N)[None, :]
+    chosen = np.where((years >= max(1, P.n65)) & (room > 1000.0), over, 0.0)
+    p, n = np.unravel_index(np.argmax(chosen), chosen.shape)
+    hsa = float(over[p, n])
+    assert hsa > 1000.0 and n >= P.n595  # no early-withdrawal penalty that year
+    hand, income, _ = _hand_taxes(P, rates, out, p, n, hsa)
+    assert out["tax_n"][p, n] == pytest.approx(hand, abs=0.01)
+    # The taxable part costs tax, and it takes none of New York's exclusion.
+    assert hand - _hand_taxes(P, rates, out, p, n, 0.0)[0] > 0.1 * hsa
+    assert hand - _hand_taxes(P, rates, out, p, n, hsa, hsa_exempt=True)[0] > 0.03 * min(
+        hsa, room[p, n]
+    )
+    # It is in the year's ordinary income (O_n, MAGI less capital gains) ...
+    assert out["O_n"][p, n] == pytest.approx(income, abs=0.01)
+    # ... so in MAGI, which sets the Medicare premiums two years on (IRMAA). Find a year
+    # whose taxable part moves the premiums two years later, and check them by hand.
+    taxed = out["hsa_taxed_n"]
+    for q, m in np.argwhere(taxed[:, : P.N - 2] > 1000.0):
+        gamma = out["gamma"][q : q + 1]
+        g = gamma[:, m + 2]
+        magi = _hand_taxes(P, rates, out, q, m, taxed[q, m])[2]
+        less = _hand_taxes(P, rates, out, q, m, 0.0)[2]
+        premiums = params.medicare(P, m + 2, g, gamma, np.array([magi]))[0]
+        if premiums != params.medicare(P, m + 2, g, gamma, np.array([less]))[0]:
+            break
+    else:
+        pytest.fail("no year where the HSA's taxable part moves the premiums")
+    assert out["med_n"][q, m + 2] == pytest.approx(premiums, abs=0.01)
+
+
+def test_california_and_new_jersey_leave_the_hsas_taxable_part_out_of_state_income():
+    # California and New Jersey do not recognize HSAs. They tax what goes in and what it
+    # earns as it earns it, so a withdrawal is not state income there. Alex lives in New
+    # York and moves to California at 72 (plan year 14): $10,000 of HSA money taxed as
+    # ordinary income adds New York tax before the move and no California tax after it.
+    moved = 14
+    r = _client(
+        "New York then California with an HSA",
+        job_loss_at_58_owl(
+            basic_info={"state": "NY", "moves": [{"year": DAY.year + moved, "state": "CA"}]},
+            savings_assets={"hsa_savings_balances": [60.0]},
+            optimization_parameters={"other_medical_expenses": 3.0},
+        ),
+    )
+    R = replay.rule_inputs(r.case, r.plan, r.target)
+    P, N = R.P, R.P.N
+    assert P.st_hsa_income.tolist() == [True] * moved + [False] * (N - moved)
+    rates = _rates("loop-v0", r.horizon)
+    out = rule.replay_v(R, rates, rule.V0H, rule.PRIMARY, detail=True)
+    tau = rates[:, :N]
+    fak = np.einsum("kn,pnk->pn", P.alpha[0, 1:], np.maximum(0.0, tau[:, :, 1:]))
+    for n, state_taxed in ((moved - 1, True), (moved, False), (N - 1, False)):
+        gain_rate = np.maximum(0.0, tau[:, n - 1, 0] - P.mu)
+        w, x, d = out["w_n"][:, :, n], out["x_n"][:, n], out["d_n"][:, n]
+        args = (P, n, out["gamma"][:, n], out["gamma"], fak[:, n], gain_rate)
+        args += (out["bal_n"][:, 0, n], w[:, 0], w[:, 1], x, d, np.zeros(len(rates)))
+        _, _, without = params.year_taxes(*args)
+        _, _, taxed = params.year_taxes(*args, hsa=np.full(len(rates), 10_000.0))
+        extra = taxed[4] - without[4]  # the state's part
+        assert (extra > 0.0).all() if state_taxed else (np.abs(extra) < 1e-6).all(), n
+        assert (taxed[0] - without[0]).max() > 1000.0  # the IRS taxes it in both states
+
+
+def test_the_holder_turns_65_in_the_year_of_the_birthday():
+    # Owl's convention for 59 1/2 (plan.py n595): the year the age is reached counts whole.
+    # A birthday in December or January makes no difference at 65, unlike at 59 1/2.
+    for born, n65 in (("1961-12-20", 0), ("1962-01-15", 1), ("1962-12-31", 1), ("1970-03-15", 9)):
+        plan = _build(job_loss_at_58_owl(basic_info={"date_of_birth": [born]}))
+        case = replay.case_inputs(plan)
+        assert case.n65_i.tolist() == [n65], born
+    early, late = (
+        replay.case_inputs(_build(job_loss_at_58_owl(basic_info={"date_of_birth": [born]})))
+        for born in ("1968-01-15", "1968-12-15")
+    )
+    assert early.n65_i.tolist() == late.n65_i.tolist() == [7]
+    assert late.n595_i[0] == early.n595_i[0] + 1
+
+
+def test_a_holder_who_never_reaches_65_keeps_the_cap_and_no_floor():
+    # Alex, 58, with a $60,000 HSA and $3,000 a year of other medical costs, in a plan that
+    # ends at 63: V0h is V0 on every path, the HSA capped at the year's medical costs.
+    r = _client(
+        "short life with an HSA",
+        job_loss_at_58_owl(
+            basic_info={"life_expectancy": [63]},
+            savings_assets={"hsa_savings_balances": [60.0]},
+            optimization_parameters={"other_medical_expenses": 3.0},
+        ),
+    )
+    R = replay.rule_inputs(r.case, r.plan, r.target)
+    assert R.P.n65 >= R.P.N
+    rates = _rates("loop-v0", r.horizon)
+    v0h = rule.replay_v(R, rates, rule.V0H, rule.PRIMARY, detail=True)
+    v0 = rule.replay_v(R, rates, rule.V0, rule.PRIMARY, detail=True)
+    for key, value in v0.items():
+        if isinstance(value, np.ndarray):
+            assert np.array_equal(v0h[key], value, equal_nan=True), key
+    w3, room = v0h["w_n"][:, 3], v0h["hsa_room_n"]
+    assert (w3 <= room + 1e-6).all() and (w3 == room).any()  # the cap binds
+    assert (v0h["bal_n"][:, 3, R.P.N] > 1000.0).all()  # no floor: money is left
+    assert not v0h["hsa_taxed_n"].any()
+
+
+def test_the_income_cap_leaves_the_hsas_taxable_part_out():
+    # V0h's income cap reads ordinary income as if the HSA draw were tax-free, as in Owl's
+    # plan, so it never cuts a conversion or a pre-tax draw to make room for HSA money.
+    # Counting it (the switch on) cuts the pre-tax outflow in the first year it matters.
+    assert rule.V0H.hsa_in_income_cap is False
+    r = _new_york()
+    R = replay.rule_inputs(r.case, r.plan, r.target)
+    rates = _rates("loop-v0", r.horizon)
+    out = rule.replay_v(R, rates, rule.V0H, rule.PRIMARY, detail=True)
+    on = dataclasses.replace(rule.V0H, hsa_in_income_cap=True)
+    counted = rule.replay_v(R, rates, on, rule.PRIMARY, detail=True)
+    flows = (out["w_n"] != counted["w_n"]).any(axis=1) | (out["x_n"] != counted["x_n"])
+    paths = np.flatnonzero(flows.any(axis=1))
+    assert len(paths) > 10
+    first = flows[paths].argmax(axis=1)
+    assert (first >= R.P.n65).all()
+    # Up to that year the two are the same path; in it the HSA is taxed and V0h keeps at
+    # least as much pre-tax outflow (conversion and draw) as the switch on does, more by
+    # over $1 on most paths. (On the rest, a short year's top-up draws back what the cap
+    # cut, to within a cent.)
+    for key in ("bal_n", "w_n", "x_n"):
+        a, b = out[key][paths], counted[key][paths]
+        early = np.arange(a.shape[-1])[None, :] < first[:, None]
+        if a.ndim == 3:
+            early = early[:, None, :]
+        assert np.array_equal(np.where(early, a, 0.0), np.where(early, b, 0.0)), key
+    start = out["bal_n"][paths, :, first]
+    assert np.array_equal(start, counted["bal_n"][paths, :, first])
+    assert (out["hsa_taxed_n"][paths, first] > 0.0).all()
+    pretax = out["x_n"] + out["w_n"][:, 1]
+    cut = pretax[paths, first] - (counted["x_n"] + counted["w_n"][:, 1])[paths, first]
+    assert (cut > -0.01).all() and (cut > 1.0).mean() > 0.9
 
 
 # the solve's precision -------------------------------------------------------------------
@@ -298,9 +644,10 @@ def test_a_shortfall_within_the_solves_precision_is_funded():
     loose = replay.simulate(r.case, r.plan, target=r.target, rates=mean, tolerance=tolerance)
     assert loose.success[0] and loose.rescued[0]
     assert loose.shortfall[0] == 0.0
-    # A rescued path's heirs are the rescue replay's estate, at the target less the tolerance.
+    # A rescued path's heirs are the rescue replay's estate, at the target less the tolerance,
+    # by the rule the engine replays a strategy with (V0h).
     R = replay.rule_inputs(r.case, r.plan, r.target)
-    again = rule.replay_v(R, mean, rule.V0, rule.PRIMARY, need_real=r.target * (1 - tolerance))
+    again = rule.replay_v(R, mean, rule.V0H, rule.PRIMARY, need_real=r.target * (1 - tolerance))
     assert again["success"][0]
     assert loose.heirs[0] > 0.0 and loose.heirs[0] == again["bequest_real"][0]
     # On loop-v0, two more paths of 1,000 (the study's replay at target x (1 - gap)).
@@ -647,6 +994,56 @@ def _two(**sections):
     return job_loss_at_58_owl(**case)
 
 
+def _split_unset(document):
+    """A couple's case that leaves the surplus split (spousal_surplus_deposit_fraction)
+    unset."""
+    body = copy.deepcopy(document.body)
+    del body["case"]["savings_assets"]["spousal_surplus_deposit_fraction"]
+    return document.model_copy(update={"body": body})
+
+
+def _on_spouse(holder: int) -> dict:
+    """The demo couple's savings, all on one spouse."""
+    balances = {
+        "taxable_savings_balances": 150.0,
+        "tax_deferred_savings_balances": 900.0,
+        "tax_free_savings_balances": 130.0,
+    }
+    return {key: [value, 0.0][:: 1 if holder == 0 else -1] for key, value in balances.items()}
+
+
+@pytest.mark.parametrize("holder", [0, 1], ids=["first-spouse", "second-spouse"])
+def test_a_couple_left_at_owls_surplus_split_deposits_it_with_the_spouse_who_holds_the_money(
+    holder,
+):
+    # Since MVP1 step 2b the adapter sets the split to the spouse who holds the savings,
+    # so Owl's own default (half to each) no longer hands the plan off.
+    case = OwlCase.from_document(_split_unset(_two(savings_assets=_on_spouse(holder))))
+    assert case.case["savings_assets"]["spousal_surplus_deposit_fraction"] == holder
+    built = case.build(market.owl_library().resolve(BASE).assumptions)
+    assert float(built.eta) == holder
+    assert replay.case_inputs(built).b0.sum() > 1e6
+    # Both plans simulate, the strategy with the money on the same spouse.
+    core = OwlCore(case, "replay-test")
+    scenario = market.replay_library().resolve(BASE)
+    bank = market.bank_for(MARKET_SETS["owl-mc-v0"], core.horizon())
+    recommended = core.strategy(core.optimum(), "Recommended", "recommended", BASE)
+    assert core.plan_inputs(recommended).holder.tolist() == [holder] * core.horizon()
+    for strategy in (core.as_it_stands(), recommended):
+        outcome = core.simulate(strategy, scenario, bank, REPLAY_CARRY)
+        assert 0.0 < outcome.figures["probability_of_success"] <= 1.0
+
+
+@pytest.mark.parametrize("balance", [150.0, {"Alex": 150.0}], ids=["number", "table"])
+def test_a_couple_whose_balances_owl_cannot_read_is_refused_as_unusable(balance):
+    # The split default reads the balances only when they are a list, one per spouse.
+    # Anything else is left to Owl, which refuses it: the harness and the CLI hand the
+    # plan off on CannotRepresent, where any other error would end the run.
+    document = _split_unset(_two(savings_assets={"taxable_savings_balances": balance}))
+    with pytest.raises(CannotRepresent, match="Owl could not build it"):
+        _build(document)
+
+
 @pytest.mark.parametrize(
     ("document", "feature"),
     [
@@ -717,6 +1114,16 @@ def _two(**sections):
             _two(savings_assets={"spousal_surplus_deposit_fraction": 0.5}),
             "a couple's surplus deposited partly or wholly with the spouse who holds no savings",
         ),
+        # An explicit split is kept: here all of each surplus to the spouse with nothing.
+        (
+            _two(savings_assets={**_on_spouse(1), "spousal_surplus_deposit_fraction": 0.0}),
+            "a couple's surplus deposited partly or wholly with the spouse who holds no savings",
+        ),
+        # The adapter sets no split for savings on both spouses; the gate refuses them.
+        (
+            _split_unset(_two(savings_assets={"taxable_savings_balances": [150.0, 80.0]})),
+            "a couple with savings held by both spouses",
+        ),
         (
             _two(savings_assets={"beneficiary_fractions": [1, 0.5, 1, 1]}),
             "a spouse inheriting less than all of an account (beneficiary fractions)",
@@ -744,6 +1151,8 @@ def _two(**sections):
         "couple-death",
         "couple-eta-optimized",
         "couple-eta-half",
+        "couple-eta-explicit-on-the-other-spouse",
+        "couple-both-hold-split-unset",
         "couple-beneficiary-fraction",
     ],
 )

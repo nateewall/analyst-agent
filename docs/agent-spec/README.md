@@ -279,17 +279,43 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
   no figure uses hindsight. A rule decides each year from what is known at its start:
   the path's balances, its price level so far, and the plan's own amounts for that year.
   The year's taxes are settled within the year.
-  - The optimized plan is replayed by **V0, shares with guardrails**. Each year it
+  - The optimized plan is replayed by **V0h, shares with guardrails**. Each year it
     converts the plan's share of the pre-tax balance (at most `maxRothConversion`) and
     draws the plan's share of each account. It takes at least the RMD and keeps
     ordinary income at the plan's level. It tops up any shortfall from taxable,
-    pre-tax, the HSA and Roth, in that order. A surplus goes to taxable.
+    pre-tax, the HSA and Roth, in that order. A surplus goes to taxable. V0h is the
+    study's V0 with one change, since MVP1 step 2b (2026-12-08), for the HSA:
+    - Before the HSA's holder turns 65, the HSA pays at most the year's medical costs
+      (Medicare premiums and other medical costs), as Owl caps it.
+    - From the year the holder turns 65 (the year of the birthday counts whole, as Owl
+      counts 59 1/2), the HSA pays for anything. The plan's own HSA share still stays
+      within the year's medical costs, as Owl planned it. The top-up may draw all of
+      the HSA.
+    - From that year each year draws at least the HSA's start-of-year balance over the
+      plan years left, so the HSA is empty at the plan's end, the estimated end of life.
+      A draw above the year's need is deposited in taxable.
+    - The part of a year's HSA draw up to its medical costs stays tax-free. The rest is
+      ordinary income: federal taxable income, MAGI (so IRMAA two years on), the income
+      that sets how much Social Security is taxed, and state taxable income. It is not
+      net investment income, carries no penalty after 65, and takes no part of a
+      state's retirement-income exclusion, which Owl gives to pre-tax draws,
+      conversions and pensions only.
+    - California and New Jersey do not recognize HSAs, so there the part is not state
+      income. Their tax on HSA contributions and earnings is not modeled, as in Owl.
+    - From that year an empty HSA is not counted in the empty-account shares below:
+      the rule empties it on purpose.
+    - The income cap reads ordinary income without the HSA's taxable part, so it does
+      not cut conversions or pre-tax draws to make room for it. This matters only in a
+      year whose spend-down floor is above its medical costs. On 16 benchmark records
+      counting it gives the same figures.
+    - A holder who does not reach 65 within the plan keeps the cap in every year and
+      has no floor.
   - The base plan as it stands is replayed by **B0, the fixed order**: no Roth
     conversion; the RMD, then taxable, pre-tax beyond the RMD, Roth, and the HSA last.
-    Like Owl and V0, B0 draws the HSA only up to the year's medical costs (Medicare
-    premiums and other medical costs). HSA money above that stays in the account, even
-    on a path that fails.
-  - Before the holder is 59 1/2, V0 and B0 both keep Roth draws within Owl's limit:
+    The base plan still draws the HSA last, capped at the year's medical costs in every
+    year, as Owl caps it. HSA money above that stays in the account, even on a path
+    that fails. On a funded path the heirs pay their tax rate on it.
+  - Before the holder is 59 1/2, V0h and B0 both keep Roth draws within Owl's limit:
     Roth draws to date stay within the Roth balance on 1 January of the plan's first
     year, plus conversions at least five years old, so earnings never come out before
     59 1/2. Roth money above that limit is not drawn that year.
@@ -323,9 +349,15 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
     the figure is below it, so the figure is never the top of the search.
   - Median net to heirs: the after-tax estate left by following the plan at the
     need, in today's dollars, with no re-planning. It is 0 on a failing path, whose
-    accounts are empty by then (except HSA money above the medical cap).
+    accounts are empty by then (except, in the base plan or before the holder is 65,
+    HSA money above the medical cap). The optimized plan leaves no HSA money when the
+    holder reaches 65 within the plan; the base plan's HSA money is taxed at the heirs'
+    rate.
   - Healthcare risk: medical prices two points a year faster. In Owl's model that moves
     Medicare premiums and the HSA cap only; the health part of the need does not grow.
+    From 65 the cap holds only the optimized plan's own HSA share; the top-up and the
+    spend-down floor may go above it. There the stress also moves the HSA's tax-free
+    part.
   - Early retirement and inflation risks: stock returns five points lower in each of
     the first ten years; inflation two points higher every year. Each risk is the drop
     in success on the first quarter of the paths (at least 10).
@@ -336,15 +368,16 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
     tax-deferred, tax-free, HSA, Roth conversion, and any. The run logs those shares on
     each simulation's `engine_run` record (`empty_account_draws`). They are large: for
     the optimized plans of the 144 benchmark records, 59% of paths on average, and
-    45-51% on the four plans that succeed on every path, because a share rule on a path
+    44-51% on the four plans that succeed on every path, because a share rule on a path
     worse than the plan's mean empties an account before the plan does. The base plan's
-    shares are zero, since it plans no draw.
+    shares are zero, since it plans no draw. From the year the HSA's holder turns 65
+    the optimized plan's HSA is not counted, since V0h spends it down on purpose.
   - The stress metrics run on the first quarter of the paths.
   - After 59 1/2 the replay may draw converted money within five years of its
     conversion, which the IRS allows. Owl's plan does not: it keeps recent conversions
     in Roth at every age.
   - A simulation takes a few seconds on 1,000 paths: a median of 3.9 s and at most
-    8.9 s over both plans of the 144 benchmark records, four at a time on four cores
+    7.7 s over both plans of the 144 benchmark records, four at a time on four cores
     (`benchmark/mvp1/replay_table.md`).
   - Plans start in the year Owl treats as today, which the adapter pins to the
     planning date (`ANALYST_AGENT_PLANNING_DATE`, 2026-12-06 by default, recorded on
@@ -373,7 +406,10 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
   leave (Owl's `bequest` option above 0), savings held by both spouses, a spouse who
   dies before the plan ends, a beneficiary fraction below 1, and a couple's surplus
   that the optimizer splits, or that is deposited partly or wholly with the spouse who
-  holds no savings. Owl's default split, half to each spouse, is refused. The base plan
+  holds no savings. Owl's default split, half to each spouse, is refused when the case
+  sets it, or when neither spouse holds savings. Since MVP1 step 2b a case that leaves
+  the split unset, with savings on one spouse only, has it set to that spouse, so the
+  whole surplus goes to them. The base plan
   is simulated first, so a case the replay does not cover is handed off before any
   solve. After the solve, when the optimized plan is simulated, it also refuses a plan
   that keeps or moves savings across spouses. A scenario that
@@ -591,6 +627,8 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-08 | On Owl, no market path is an Owl solve. The optimized plan is replayed by V0 and the base plan by the fixed order (B0), on `loop-v0`'s 1,000 paths |
 | 2026-12-08 | A plan the replay does not cover is handed to the advisor with a note. Nothing is routed to a per-path Owl solve |
 | 2026-12-08 | A shortfall within the solve's precision counts as funded, for the need and on every path |
+| 2026-12-08 | In the optimized plan (V0h), HSA money may pay for anything once the holder is 65, the part above the year's medical costs taxed as ordinary income, and the HSA is spent down by the plan's end. The plan's own HSA share stays within the year's medical costs; the top-up and the spend-down floor may go above them. The base plan still draws the HSA last, capped at medical costs |
+| 2026-12-08 | A couple's case that leaves the surplus split unset deposits each surplus with the spouse who holds the savings |
 
 ### Still open
 

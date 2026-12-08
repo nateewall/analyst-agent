@@ -530,7 +530,7 @@ def test_a_card_runs_on_owl_and_labels_its_forms(engines, plan, solution):
 def test_the_simulator_names_the_replay_in_its_version(plan):
     engines = owl_engines()
     owl = engines.optimizer.version
-    assert owl.endswith(f"+adapter{ADAPTER_VERSION}") and ADAPTER_VERSION == "5"
+    assert owl.endswith(f"+adapter{ADAPTER_VERSION}") and ADAPTER_VERSION == "6"
     assert engines.simulator.version == f"{owl}+{REPLAY_VERSION}"
     assert replay.RULE_REVISION.replace("-", "") in REPLAY_VERSION
     # Each scenario engine carries its own seam's version, whichever seam built the core.
