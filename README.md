@@ -22,9 +22,10 @@ claims, and the model only words them.
 
 This is a scaffold. It runs end to end over a **stub engine**, **three stand-in
 weakness rules** and scripted wording, so nothing needs a key or a network. For
-prototyping, the optimizer and the simulator are **Owl**, an open-source retirement
-planner ([mdlacasse/Owl](https://github.com/mdlacasse/Owl), package `owlplanner`),
-selected with `ANALYST_AGENT_ENGINES=owl`: see [Owl as the engine](#owl-as-the-engine).
+prototyping, the optimizer is **Owl**, an open-source retirement planner
+([mdlacasse/Owl](https://github.com/mdlacasse/Owl), package `owlplanner`), and the
+simulator replays Owl's plans on every market path; both are selected with
+`ANALYST_AGENT_ENGINES=owl`: see [Owl as the engine](#owl-as-the-engine).
 The LLM gateway, the engine package and contracts, and the weakness signatures and
 rules are supplied in the internal environment, and each plugs in from the environment
 with no edit to the code: see [Plugging in the supplied components](#plugging-in-the-supplied-components).
@@ -79,7 +80,7 @@ it. A plan the engine cannot represent is handed to the advisor.
 | `src/analyst_agent/analyst.py` | `Analyst.run(plan)`: the entry point |
 | `src/analyst_agent/harness/` | The run as a LangGraph graph (`run.py`), its state and dependencies |
 | `src/analyst_agent/engines/` | The engine contract (`base.py`) and the closed-form stub |
-| `src/analyst_agent/engines/owl/` | Owl as the prototype optimizer and simulator: the case schema (`case.py`), the market model and scenario library (`market.py`), and one core serving the run and the counterfactual tools (`core.py`) |
+| `src/analyst_agent/engines/owl/` | Owl as the prototype optimizer, and the replay as its simulator: the case schema (`case.py`), the market model and scenario library (`market.py`), one core serving the run and the counterfactual tools (`core.py`), and the replay's rules and coverage checks (`replay/`) |
 | `src/analyst_agent/counterfactual/` | Core tier of the counterfactual tools: scenario library, strategy forms, shock bank, run records, the workbench, the counterfactual card and the regret matrix. Toy engines for the tests, and a Gurobi adapter |
 | `src/analyst_agent/weaknesses/` | The weakness library contract (`base.py`), three stand-in rules, and the comparison (`compare.py`) |
 | `src/analyst_agent/explain/` | The claims built from the comparison, the output guard, and the code-written reply |
@@ -92,7 +93,7 @@ it. A plan the engine cannot represent is handed to the advisor.
 | `src/analyst_agent/fixtures.py` | The job-loss-at-58 demo plan, in the stub's schema and as an Owl case |
 | `src/analyst_agent/graph.py`, `langgraph.json` | The graph LangGraph Studio loads |
 | `tests/contract/` | Conformance suites for the engines (and their counterfactual base), and the weakness library |
-| `tests/counterfactual/`, `tests/test_owl.py` | The counterfactual tools; Owl, skipped unless `owlplanner` is installed |
+| `tests/counterfactual/`, `tests/test_owl.py`, `tests/test_replay.py` | The counterfactual tools; Owl and the replay, skipped unless `owlplanner` is installed |
 | `tests/live/` | Live smoke test against the configured model; skipped unless `ANALYST_AGENT_LIVE=1` |
 | `benchmark/` | The `retirement-scenario-synth` skill and the 77 synthetic benchmark range specs it produces for the mccheck checker; `ranges/retirees.py` lists the 18 the prototype draws from |
 
@@ -109,7 +110,7 @@ factory is called with the `Settings` and returns the component.
 | Model | `ANALYST_AGENT_MODEL`, `ANALYST_AGENT_EFFORT` | `claude-haiku-5-5`, `medium` | | |
 | Engines | `ANALYST_AGENT_ENGINES` | `stub`; or `owl` | `Engines` | `engines/base.py` |
 | Weakness library | `ANALYST_AGENT_WEAKNESSES` | `stub` | `WeaknessLibrary` | `weaknesses/base.py` |
-| Market set | `ANALYST_AGENT_MARKET_SET` | `loop-v0`; `owl-mc-v0` on Owl | | `placeholders.py` |
+| Market set | `ANALYST_AGENT_MARKET_SET` | `loop-v0` | | `placeholders.py` |
 | Log | `ANALYST_AGENT_LOG` | `memory` | A `LogSink` (or use `jsonl`) | `logs.py` |
 | Planning date | `ANALYST_AGENT_PLANNING_DATE` | `2026-12-06`; `today` for the real date | | `engines/owl/clock.py` |
 | Spend cap | `ANALYST_AGENT_SPEND_CAP_USD`, `ANALYST_AGENT_SPEND_LEDGER` | `25`, `~/.analyst-agent/llm-spend.jsonl`; `off` | | `agent/spend.py` |
@@ -174,21 +175,22 @@ uv sync --group owl
 ANALYST_AGENT_ENGINES=owl uv run analyst-agent demo
 ```
 
-The market set then defaults to `owl-mc-v0` (100 paths). `uv sync` installs exactly the
-groups it names, so install Owl and Gurobi together with
+The run simulates on `loop-v0` (1,000 paths), as on the stub. `uv sync` installs exactly
+the groups it names, so install Owl and Gurobi together with
 `uv sync --group owl --group gurobi`.
 
 The demo client becomes an Owl case, treated as retired since the job loss at 58 (the
 stub version retires at 62). Owl optimizes the Roth conversions and withdrawals year by
-year and simulates 100 market paths. A run takes about 64 seconds on four cores, since
-every path is an Owl solve: a loop of about 15 linear programs. Two changes to each
-solve plus a process pool, not yet in the code, would bring it to about 12 seconds
-before the LLM wording, and caching the base plan's simulation to about 6 seconds
-(estimate). Success and risk figures stay the same on the demo and the rest move by
-0.2% or less, though on borderline cases a success verdict or median net to heirs can
-move more. A third change, Owl's damping weight, would bring a run to about 7 seconds
-but moves figures more; see
-[Owl coverage and speed](docs/owl-coverage/README.md). A plan for Owl is a
+year, once. The simulator then replays each plan on the 1,000 paths without Owl
+(`engines/owl/replay/`, from the replay study in `benchmark/owl_replay/`): the
+optimized plan by its own rule, drawing and converting the solved plan's share of each
+balance, with any shortfall topped up from taxable, pre-tax, the HSA and Roth last; the
+base plan as it stands by a fixed order, with no Roth conversion. Each simulation takes a
+few seconds: a median of 3.9 s over both plans of the 144 benchmark records
+(`benchmark/mvp1/replay_table.md`).
+A plan the replay does not cover, such as one with a pension or savings held by both
+spouses, is handed to the advisor as `out_of_scope`, with a note that names what is not
+covered (`PlanResponse.note`). A plan for Owl is a
 `PlanDocument` with `schema_version` `owl-case-1` and a body of `{"case": {...}}` in
 Owl's case schema (see `fixtures.job_loss_at_58_owl`); the adapter refuses any key Owl
 would silently ignore, and any assumption the scenario library owns.
@@ -207,11 +209,11 @@ retirees Owl can model with no data gap:
 uv run python -m benchmark.ranges.retirees
 ```
 
-What Owl's figures mean, and their limits, are in the agent spec under
+What the figures mean, and their limits, are in the agent spec under
 [Owl, the prototype engine](docs/agent-spec/README.md#owl-the-prototype-engine). In
-short: Owl re-plans each simulated path knowing the whole path, so its success rates
-are optimistic next to a fixed schedule; its plans start in the planning date's year
-(above); and it is GPL-3.0, so check its licence before using it in the internal environment.
+short: the replay follows each plan's rule along a path with no hindsight, so a plan is
+judged as it would be followed; Owl's plans start in the planning date's year (above);
+and Owl is GPL-3.0, so check its licence before using it in the internal environment.
 It is an optional dependency group, imported only when selected.
 
 The counterfactual tools run on Owl too:

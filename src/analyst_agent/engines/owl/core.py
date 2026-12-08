@@ -1,4 +1,4 @@
-"""One Owl case: deterministic solves, strategies, and the path runner.
+"""One Owl case: deterministic solves, strategies, and the replay of each plan.
 
 Both engine seams use this, so the single run's figures and the counterfactual
 tools' base column come from the same code on the same draws.
@@ -20,8 +20,7 @@ How Owl is used, and what that means for the figures:
   one: another strategy's conversions can lead the loop to a better point than
   settling found (about 0.7% on a couple's case), which is why Owl's scenario
   optimizer is not ``exact``. A loop that stopped because an iteration could not be
-  solved is a failed solve (`NotSettled`), not an optimum. On a simulated path, each
-  path is solved once and Owl's best iterate is used either way.
+  solved is a failed solve (`NotSettled`), not an optimum.
 - **Spending** is first-year spending in today's dollars (Owl's ``g_n[0]``), the amount
   ``netSpending`` sets. Owl's ``basis`` is a different, profile-neutral figure: the
   two differ by about 8% on Owl's default "smile" spending profile.
@@ -29,12 +28,28 @@ How Owl is used, and what that means for the figures:
   person and account, in nominal dollars, year 0 being the current calendar year.
   Owl can pin Roth conversions but not withdrawals, so a committed decision is a
   Roth conversion. The base plan as it stands is "no conversions in any year".
-- **Simulate.** Owl cannot replay a fixed strategy on a new market path: every one of
-  its multi-path tools re-optimizes each path. So each path is an Owl solve on that
-  path's rates, with the strategy's committed conversions pinned and Social Security
-  claiming ages held at the plan's values; everything else is re-planned knowing the
-  whole path. That is commit and recourse with hindsight, and it is optimistic next
-  to a fixed schedule. The simulator's form is recorded on every figure.
+- **Simulate** replays each plan on every market path by a fixed rule (`replay`); Owl
+  solves nothing per path, so no figure uses hindsight. The optimized plan, or any
+  strategy this engine solved, is replayed by V0, "shares with guardrails": each year
+  it draws and converts the solved plan's shares of the path's balances, with the RMD
+  as a floor, ordinary income held to the plan's level, and any shortfall topped up
+  from taxable, pre-tax, HSA and Roth last. The base plan as it stands is replayed by
+  B0, the fixed order: no conversion, the RMD, then taxable, pre-tax beyond the RMD,
+  Roth, and the HSA last (up to the year's medical costs, as Owl and V0 cap it). The
+  replay needs the solved Owl plan behind a strategy, not only its decisions, so the
+  core keeps every plan it solved for a strategy by the strategy's fingerprint; it
+  can carry nothing else (`CannotRepresent`). The case's inputs (taxes, Social
+  Security, medical prices, starting balances) come from the scenario simulated, read
+  as Owl's solve reads them: balances on 1 January (on each path, taken back from the
+  start date at that path's own first-year return, as Owl's Monte Carlo does), Social
+  Security after the earnings test. The decisions come from the strategy's own solve.
+  Before the holder is 59 1/2, both rules keep Roth draws within Owl's limit. A case the
+  replay does not cover is refused (`replay.gate`, `OutOfScope` with a note for the
+  advisor) at the first simulation, before that simulation solves anything. A run
+  simulates the base plan first, so it hands such a case off before any solve; the
+  counterfactual tools solve first and stop at their first simulation.
+  The simulator's form is the rule form (`StrategyForm.RULE`), recorded on every
+  figure.
 - **The need** (`OwlCore.need`). A maxBequest case states a spending need
   (``netSpending``), and the recommended plan is the largest estate that funds it
   under the base assumptions. When Owl cannot settle that plan (no plan is feasible,
@@ -47,21 +62,26 @@ How Owl is used, and what that means for the figures:
   settle. The counterfactual tools then solve for the
   most the plan can spend in every scenario too (`OwlCore.optimum_objective`), so
   every column solves what the optimizer solved.
-- **Success.** A path succeeds when Owl can still fund the spending need on it: the
-  resolved need (above) for a maxBequest case, or for a maxSpending case the base
-  plan's maximum first-year spending under the base assumptions. Owl never leaves a
-  planned withdrawal unfunded (it re-plans instead), so the unfunded rate is always
-  zero.
+- **Success.** A path succeeds when the replay funds the spending need in every year:
+  the resolved need (above) for a maxBequest case, or for a maxSpending case the base
+  plan's maximum first-year spending under the base assumptions. A shortfall within
+  the solve's precision on spending counts as funded (`OwlCore.success_tolerance`): a
+  path the replay fails at the need is replayed again at the need less that share,
+  and is funded ("rescued") if that replay funds every year. The share is 0.1% when
+  the need's plan is the largest estate, since that solve holds spending at the need
+  and its gap is on the estate; it is the solve's gap, at least 0.1%, when the plan
+  was solved for the most it can spend. The three stresses use the same test. The
+  unfunded rate is not yet defined for the replay and is reported as zero; the share of
+  paths on which a planned draw met an empty account is reported beside it
+  (`PathOutcomes.empty_account_draws`).
 - **Pins.** A strategy pinned whole (the plan as it stands, or a schedule) holds no
   conversion in years beyond the plan it was built for, such as the extra years of a
   longer-life scenario. A person ``noRothConversions`` excludes is never pinned: Owl
-  holds their conversions at zero itself, and refuses a pin on them.
+  holds their conversions at zero itself, and refuses a pin on them. Pins serve the
+  optimizer's solves only; the replay pins nothing.
 """
 
-import copy
-import os
-from collections.abc import Callable, Sequence
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -78,7 +98,7 @@ from ...counterfactual import (
 )
 from ...placeholders import METRICS
 from ..base import CannotRepresent
-from . import clock, market
+from . import clock, market, replay
 from .case import OwlCase
 
 ACCOUNTS = ("taxable", "tax_deferred", "tax_free", "hsa")
@@ -96,15 +116,6 @@ OWL_GAP = 1e-4
 # error bar (oscillationRel): a cycle, stagnation or the iteration cap. These two have
 # no error bar: an iteration could not be solved, or the loop never ran.
 UNSETTLED = ("unsolvable iterate", "undefined", "")
-# Stress tests for the three stress metrics, on the first paths of the bank.
-EARLY_SHOCK = -0.05  # S&P 500, each of the first ten years
-EARLY_YEARS = 10
-INFLATION_SHOCK = 0.02  # every year
-HEALTHCARE_SHOCK = 0.02  # medical prices above inflation
-
-
-def _workers() -> int:
-    return max(1, min(8, os.cpu_count() or 1))
 
 
 class NotSettled(SolveFailed):
@@ -167,8 +178,16 @@ class OwlCore:
         self.case = case
         self.version = version
         self._target: float | None = None
+        self._target_gap: float | None = None
         self._need: Need | None = None
+        self._optimum: Solved | None = None
         self._horizon: int | None = None
+        # Every plan solved for a strategy, by the strategy's fingerprint: the replay
+        # reads the solved plan, not only the decisions.
+        self._solved: dict[str, Solved] = {}
+        # The replay's inputs: the case under each scenario, the plan of each strategy.
+        self._cases: dict[tuple, replay.CaseInputs] = {}
+        self._plans: dict[str, replay.PlanInputs] = {}
 
     # building and solving ----------------------------------------------------
 
@@ -220,8 +239,9 @@ class OwlCore:
         objective moves by at most max(absTol, relTol x objective), relTol defaulting to
         max(5e-5, gap / 300). ``owl_objective`` is that objective in dollars (for
         maxSpending, lifetime spending: `_owl_objective`). Never tighter than 0.1%, and
-        widened by the oscillation Owl measured. A share of Owl's objective is the same
-        share of first-year spending, since the spending profile fixes their ratio."""
+        widened by the oscillation Owl measured. For maxSpending, a share of Owl's
+        objective is the same share of first-year spending, since the spending profile
+        fixes their ratio. For maxBequest it is a share of the estate, not of spending."""
         solver_gap = float(options.get("gap", OWL_GAP))
         relative = float(options.get("relTol", max(OWL_REL_TOL, solver_gap / 300)))
         absolute = float(options.get("absTol", LOOP_ABS_TOLERANCE))
@@ -251,7 +271,7 @@ class OwlCore:
         first = self.solve(build(), pins=pins, objective=objective, **options)
         if whole:
             return first
-        own = self.strategy(first, "settled", "scenario_optimum", BASE)
+        own = self.strategy(first, "settled", "scenario_optimum", BASE, register=False)
         try:
             second = self.solve(
                 build(),
@@ -279,7 +299,17 @@ class OwlCore:
 
     # strategies --------------------------------------------------------------
 
-    def strategy(self, solved: Solved, label: str, source: str, built_under: str) -> Strategy:
+    def strategy(
+        self,
+        solved: Solved,
+        label: str,
+        source: str,
+        built_under: str,
+        *,
+        register: bool = True,
+    ) -> Strategy:
+        """The strategy of a solved plan. Unless ``register`` is False, the solved plan is
+        kept under the strategy's fingerprint, so the replay can carry the strategy."""
         plan = solved.plan
         n = int(plan.N_n)
         decisions: dict[str, tuple[float, ...]] = {}
@@ -289,7 +319,10 @@ class OwlCore:
                 decisions[f"withdrawal:{account}:{name}"] = tuple(
                     float(v) for v in plan.w_ijn[i, j, :n]
                 )
-        return Strategy(label, source, decisions, built_under, first_year=int(plan.year_n[0]))
+        strategy = Strategy(label, source, decisions, built_under, first_year=int(plan.year_n[0]))
+        if register:
+            self._solved.setdefault(strategy.fingerprint, solved)
+        return strategy
 
     def as_it_stands(self) -> Strategy:
         """The base plan as it stands: no Roth conversion in any year."""
@@ -302,13 +335,22 @@ class OwlCore:
     def build_base(self):
         return self.case.build(market.owl_library().resolve(BASE).assumptions)
 
-    def pins(self, strategy: Strategy, carry: Carry) -> Callable[[object], None]:
-        """Pin the strategy's committed Roth conversions. A strategy of the plan as it
-        stands is a standing rule, so it is pinned in every year."""
+    def check_first_year(self, strategy: Strategy) -> None:
+        """A strategy dated to another year than the planning year is refused."""
         if strategy.first_year is not None and strategy.first_year != self.first_year():
             raise CannotRepresent(
                 f"strategy {strategy.label!r} starts in {strategy.first_year}; Owl plans start "
                 f"in the planning year, {self.first_year()}. Re-run the plan."
+            )
+
+    def pins(self, strategy: Strategy, carry: Carry) -> Callable[[object], None]:
+        """Pin the strategy's committed Roth conversions. A strategy of the plan as it
+        stands is a standing rule, so it is pinned in every year."""
+        self.check_first_year(strategy)
+        if carry.form is StrategyForm.RULE:
+            raise CannotRepresent(
+                "Owl's optimizer pins a strategy's Roth conversions; it cannot carry a "
+                "strategy as a rule (the replay simulator does)"
             )
         whole = self.pinned_whole(strategy, carry)
         committed = None if whole else carry.committed_years
@@ -416,142 +458,128 @@ class OwlCore:
             return "maxSpending", self._spending_options()
         return None, {}
 
+    def optimum(self) -> Solved:
+        """The recommended plan under the base assumptions, solved once: the need's plan
+        for a maxBequest case (see "The need"), otherwise the settled optimum of the
+        case's own objective. Its strategy is registered for the replay."""
+        if self.case.objective == "maxBequest":
+            solved = self.need().optimum
+        else:
+            if self._optimum is None:
+                self._optimum = self.settle(self.build_base)
+            solved = self._optimum
+        self.strategy(solved, "Recommended", "recommended", BASE)
+        return solved
+
     def target(self) -> float:
         """The spending need a path must fund, in today's dollars per year."""
         if self._target is None:
             if self.case.objective == "maxBequest":
-                self._target = self.need().judged_at
+                need = self.need()
+                # The estate solve holds spending at the need, so its gap is on the
+                # estate, not on spending: the loop's precision on spending is the floor.
+                # A plan solved for the most it can spend has its gap on spending.
+                gap = need.optimum.gap if need.objective == "maxSpending" else LOOP_TOLERANCE
+                self._target, self._target_gap = need.judged_at, gap
             else:
                 base = self.build_base()
                 solved = self.solve(
                     base, pins=self.pins(self.as_it_stands(), Carry(StrategyForm.SCHEDULE))
                 )
-                self._target = solved.objective_value
+                self._target, self._target_gap = solved.objective_value, solved.gap
         return self._target
 
-    # paths -------------------------------------------------------------------
+    def success_tolerance(self) -> float:
+        """The share of the target a path may miss in a year and still count as funded:
+        the precision on spending of the solve the target came from, at least 0.1%. For
+        a maxBequest case whose need's plan is the largest estate, 0.1%: that solve
+        holds spending at the need, and its gap is on the estate. For one solved for
+        the most it can spend, that solve's gap; for a maxSpending case, the gap of the
+        target's own solve."""
+        self.target()
+        assert self._target_gap is not None
+        return max(LOOP_TOLERANCE, self._target_gap)
 
     def _spending_options(self) -> dict:
-        floor = self.case.options.get("bequest") if self.case.objective == "maxSpending" else 0
-        return {"bequest": floor or 0, "netSpending": None, "withSSAges": None}
+        """A maxBequest case solved for the most it can spend: no bequest, no need."""
+        return {"bequest": 0, "netSpending": None, "withSSAges": None}
 
-    def _bequest_options(self) -> dict:
-        return {"netSpending": self.target() / self.case.unit, "bequest": None, "withSSAges": None}
+    # the replay --------------------------------------------------------------
 
-    def _on_path(self, template, rates: np.ndarray, objective: str, options: dict) -> float | None:
-        """One Owl solve on one path's rates. None when Owl finds no feasible plan."""
-        from owlplanner import rates as owl_rates
+    def case_inputs(self, scenario: ResolvedScenario) -> replay.CaseInputs:
+        """The case under a scenario, as the replay reads it, from Owl's build of that
+        scenario (no solve). Refuses what the replay does not cover (`replay.gate`),
+        including a scenario that changes how long the plan runs."""
+        key = tuple(sorted(scenario.assumptions.items()))
+        case = self._cases.get(key)
+        if case is None:
+            case = replay.case_inputs(self.build(scenario), horizon=self.horizon())
+            self._cases[key] = case
+        return case
 
-        plan = copy.deepcopy(template)
-        tau = np.ascontiguousarray(rates[: int(plan.N_n)].T)
-        plan.tau_kn = tau
-        plan.gamma_n = owl_rates.gen_gamma_n(tau)
-        plan._adjustedParameters = False
-        plan.caseStatus = "modified"
-        plan.objective = objective
-        _owl_solve(plan, objective, self._options(**options))
-        if plan.caseStatus != "solved":
+    def solved_for(self, strategy: Strategy) -> Solved:
+        """The solved plan behind a strategy this engine built. A core that was rebuilt
+        has lost its earlier solves; the base optimum is solved again, and the strategy
+        is carried if it is that one."""
+        solved = self._solved.get(strategy.fingerprint)
+        if solved is None:
+            self.optimum()
+            solved = self._solved.get(strategy.fingerprint)
+        if solved is None:
+            raise CannotRepresent("the replay can carry only a strategy this engine solved")
+        return solved
+
+    def plan_inputs(self, strategy: Strategy) -> replay.PlanInputs | None:
+        """The strategy's decisions as the replay reads them; None for the plan as it
+        stands, which the replay runs by the fixed order and which plans no draw."""
+        if strategy.source == "current":
+            if any(round(float(v), 2) for values in strategy.decisions.values() for v in values):
+                raise CannotRepresent(
+                    f"strategy {strategy.label!r} is the plan as it stands with Roth "
+                    "conversions; the replay runs the plan as it stands with none"
+                )
             return None
-        return self.objective_value(plan, objective)
-
-    def _many(self, template, path_rates: Sequence[np.ndarray], objective: str, options: dict):
-        with ThreadPoolExecutor(max_workers=_workers()) as pool:
-            return list(
-                pool.map(lambda r: self._on_path(template, r, objective, options), path_rates)
-            )
+        key = strategy.fingerprint
+        plan = self._plans.get(key)
+        if plan is None:
+            plan = replay.plan_inputs(self.solved_for(strategy).plan)
+            self._plans[key] = plan
+        return plan
 
     def simulate(
         self, strategy: Strategy, scenario: ResolvedScenario, bank: ShockBank, carry: Carry
     ) -> PathOutcomes:
+        """The strategy replayed on every path of the bank under the scenario (see
+        "Simulate"). ``carry`` must be the rule form: the replay carries a strategy as
+        its rule, not as a schedule or a commitment."""
+        if carry.form is not StrategyForm.RULE:
+            raise ValueError(f"the replay carries a strategy as a rule, not as {carry.key}")
+        self.check_first_year(strategy)
+        # The coverage checks come before any solve, so a plan the replay does not cover
+        # is handed off at once.
+        case = self.case_inputs(scenario)
         target = self.target()
-        pin = self.pins(strategy, carry)
-        template = self.build(scenario)
-        pin(template)
-        years = int(template.N_n)
-        rates = market.paths(scenario, bank, years)
-        n_paths = rates.shape[0]
-
-        spending = np.array(
-            [
-                g or 0.0
-                for g in self._many(template, list(rates), "maxSpending", self._spending_options())
-            ]
-        )
-        success = spending >= target * (1 - 1e-6)
-        heirs = np.zeros(n_paths)
-        funded = np.flatnonzero(success)
-        bequests = self._many(
-            template, [rates[k] for k in funded], "maxBequest", self._bequest_options()
-        )
-        heirs[funded] = [b or 0.0 for b in bequests]
-        shortfall = np.where(success, 0.0, np.clip((target - spending) / target, 0.0, 1.0))
-
-        stress = self._stress(strategy, carry, scenario, rates, success, template)
-        failing = ~success
-        figures = {
-            "probability_of_success": float(success.mean()),
-            "shortfall_severity": float(np.median(shortfall[failing])) if failing.any() else 0.0,
-            # Spending the plan can fund on nine paths in ten.
-            "sustainable_spending": float(np.quantile(spending, 0.10)),
-            "median_net_to_heirs": float(np.median(heirs)),
-            **stress,
-        }
-        missing = set(METRICS) - set(figures)
+        tolerance = self.success_tolerance()
+        plan = self.plan_inputs(strategy)
+        rates = market.paths(scenario, bank, case.N)
+        outcome = replay.simulate(case, plan, target=target, rates=rates, tolerance=tolerance)
+        missing = set(METRICS) - set(outcome.figures)
         assert not missing, missing
         return PathOutcomes(
             scenario_id=scenario.scenario_id,
             strategy_fingerprint=strategy.fingerprint,
             bank=bank.fingerprint,
             draw_mode=scenario.draw_mode,
+            # Per-path sustainable spending is left out: funded paths stop at the target
+            # (replay.rule.spending_v), so it cannot be paired path by path.
             per_path={
-                "success": success,
-                "spending": spending,
-                "shortfall": shortfall,
-                "net_to_heirs": heirs,
+                "success": outcome.success,
+                "rescued": outcome.rescued,
+                "shortfall": outcome.shortfall,
+                "net_to_heirs": outcome.heirs,
             },
-            per_path_better={"spending": "higher", "shortfall": "lower", "net_to_heirs": "higher"},
-            figures=figures,
+            per_path_better={"shortfall": "lower", "net_to_heirs": "higher"},
+            figures=dict(outcome.figures),
             unfunded_rate=0.0,
+            empty_account_draws=dict(outcome.empty_account_draws),
         )
-
-    def _stress(
-        self,
-        strategy: Strategy,
-        carry: Carry,
-        scenario: ResolvedScenario,
-        rates: np.ndarray,
-        success: np.ndarray,
-        template,
-    ) -> dict[str, float]:
-        """Drop in the success rate under each stress, on the first quarter of the paths.
-
-        The unstressed rate on those paths comes from the main run, so only the
-        stressed paths are solved.
-        """
-        k = min(len(rates), max(10, len(rates) // 4))
-        subset = rates[:k]
-        target = self.target()
-        options = self._spending_options()
-        pin = self.pins(strategy, carry)
-
-        def rate(paths: Sequence[np.ndarray], plan) -> float:
-            values = self._many(plan, list(paths), "maxSpending", options)
-            return float(np.mean([(g or 0.0) >= target * (1 - 1e-6) for g in values]))
-
-        early = subset.copy()
-        early[:, :EARLY_YEARS, 0] += EARLY_SHOCK
-        inflation = subset.copy()
-        inflation[:, :, 3] += INFLATION_SHOCK
-        stressed = dict(scenario.assumptions)
-        stressed["medical_inflation_excess"] = (
-            scenario.assumptions["medical_inflation_excess"] + HEALTHCARE_SHOCK
-        )
-        healthcare_plan = self.case.build(stressed)
-        pin(healthcare_plan)
-
-        base_rate = float(success[:k].mean())
-        return {
-            "healthcare_risk": base_rate - rate(subset, healthcare_plan),
-            "early_retirement_risk": base_rate - rate(early, template),
-            "inflation_risk": base_rate - rate(inflation, template),
-        }

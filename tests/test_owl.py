@@ -1,8 +1,10 @@
-"""Owl as the prototype optimizer and simulator. Skipped unless owlplanner is installed:
+"""Owl as the prototype optimizer, with the replay as its simulator. Skipped unless
+owlplanner is installed:
 
     uv sync --group owl && uv run pytest tests/test_owl.py
 
-Tiny market sets keep it to about a minute: every simulated path is an Owl solve.
+Owl solves each plan once; the replay runs it on the paths, so small market sets keep
+this to about a minute. tests/test_replay.py checks the replay's own figures.
 """
 
 import dataclasses
@@ -30,13 +32,22 @@ from analyst_agent.counterfactual import (  # noqa: E402
     workbench_for,
 )
 from analyst_agent.engines import CannotRepresent, OutOfScope  # noqa: E402
-from analyst_agent.engines.owl import clock, owl_engines  # noqa: E402
+from analyst_agent.engines.owl import (  # noqa: E402
+    ADAPTER_VERSION,
+    REPLAY_VERSION,
+    clock,
+    market,
+    owl_engines,
+    replay,
+)
 from analyst_agent.engines.owl.case import OwlCase  # noqa: E402
 from analyst_agent.fixtures import job_loss_at_58, job_loss_at_58_owl  # noqa: E402
 from analyst_agent.logs import MemoryLog  # noqa: E402
-from analyst_agent.placeholders import METRICS, MarketSet  # noqa: E402
+from analyst_agent.placeholders import MARKET_SETS, METRICS, MarketSet  # noqa: E402
 
 TINY = MarketSet("owl-test", 6, 1001, "run")
+# The first 100 paths of loop-v0: enough for a figure's sign to be steady.
+SMALL = MARKET_SETS["owl-mc-v0"]
 DEFAULT_DAY = date(2026, 12, 6)
 
 
@@ -253,7 +264,9 @@ def test_a_strategy_pinned_whole_holds_no_conversion_in_a_longer_life(plan):
     from analyst_agent.engines.owl.core import OwlCore
 
     core = OwlCore(OwlCase.from_document(plan), "test")
-    longer = core.build(owl_engines().counterfactual.library().resolve("longer_life"))
+    # The full library: the counterfactual tools are not offered longer_life (the replay
+    # refuses it), but the optimizer's pins still hold for a longer plan.
+    longer = core.build(market.owl_library().resolve("longer_life"))
     core.pins(core.as_it_stands(), Carry(StrategyForm.SCHEDULE))(longer)
     years = int(longer.horizons[0])
     assert years == core.horizon() + 3
@@ -287,13 +300,13 @@ def test_owls_absolute_tolerance_is_on_lifetime_spending_for_max_spending():
 
 
 def test_a_schedule_never_beats_a_settled_optimum(engines, plan, solution):
-    # Owl's loop can settle at points about 0.4% apart under longer_life. The optimum is
-    # the better of two solves, so the recommendation pinned as a schedule does not beat
-    # it on this case.
+    # Owl's loop can settle at points apart (about 0.4% under longer_life, which the
+    # counterfactual tools no longer offer). The optimum is the better of two solves, so
+    # the recommendation pinned as a schedule does not beat it on this case.
     bench = workbench_for(engines, plan, TINY)
     report = regret_matrix(
         bench,
-        (BASE, "longer_life"),
+        (BASE, "higher_inflation"),
         recommended=strategy_from_optimize(solution),
         carry=Carry(StrategyForm.SCHEDULE),
     )
@@ -329,15 +342,34 @@ def _couple() -> PlanDocument:
     )
 
 
+class _FlatSimulator:
+    """Stands in for the replay where only the optimizer layer is under test."""
+
+    version, carry = "flat", Carry(StrategyForm.RULE)
+
+    def simulate_under(self, strategy, scenario, bank):
+        from analyst_agent.counterfactual import PathOutcomes
+
+        return PathOutcomes(
+            scenario.scenario_id, strategy.fingerprint, bank.fingerprint, scenario.draw_mode,
+            {}, dict.fromkeys(METRICS, 0.0), 0.0,
+        )  # fmt: skip
+
+
 def test_a_strategy_that_beats_owls_optimum_is_flagged_and_becomes_the_reference():
     # On a couple, the base recommendation pinned as a schedule leads Owl's loop to a
     # point about 0.7% above its own optimum under lower_returns. Owl is not exact, so
-    # that is zero regret and a flag, not RegretInvariantError.
+    # that is zero regret and a flag, not RegretInvariantError. The replay does not
+    # cover this couple (savings on both spouses), so its simulated layer is a stand-in.
     plan = _couple()
     engines = owl_engines()
     solution = engines.optimizer.optimize(plan, "s1")
+    bench = workbench_for(engines, plan, TINY)
+    with pytest.raises(OutOfScope, match="savings held by both spouses"):
+        simulate_under(bench, strategy_from_optimize(solution), BASE)
+    bench.simulator = _FlatSimulator()
     report = regret_matrix(
-        workbench_for(engines, plan, TINY),
+        bench,
         (BASE, "lower_returns"),
         recommended=strategy_from_optimize(solution),
         carry=Carry(StrategyForm.SCHEDULE),
@@ -345,6 +377,48 @@ def test_a_strategy_that_beats_owls_optimum_is_flagged_and_becomes_the_reference
     layer = report.optimizer
     assert (layer.values >= 0).all()
     assert any("'lower_returns'" in flag and "not exact" in flag for flag in layer.flags)
+
+
+def test_a_couple_the_replay_does_not_cover_is_handed_off_with_a_note(monkeypatch):
+    from analyst_agent import placeholders
+
+    monkeypatch.setitem(placeholders.MARKET_SETS, TINY.name, TINY)
+    settings = dataclasses.replace(Settings(), engines="owl", market_set=TINY.name)
+    deps = build_deps(settings, log=MemoryLog())
+    response = Analyst(deps).run(_couple())
+    note = (
+        "The fast simulator does not yet cover a couple with savings held by both spouses, "
+        "so this plan needs an advisor's review."
+    )
+    assert (response.status, response.reason_code, response.note) == (
+        "handed_to_advisor",
+        "out_of_scope",
+        note,
+    )
+    # Handed off at step 1, before any solve: no engine run was recorded.
+    assert response.run_ids == ()
+    assert deps.log.of("final_output")[0].body["detail"] == note
+
+
+def test_the_command_line_prints_the_note_of_a_plan_handed_off(monkeypatch, tmp_path, capsys):
+    from analyst_agent import cli
+
+    path = tmp_path / "couple.json"
+    path.write_text(_couple().model_dump_json(), "utf-8")
+    for name, value in {
+        "ANALYST_AGENT_ENGINES": "owl",
+        "ANALYST_AGENT_MARKET_SET": SMALL.name,
+        "ANALYST_AGENT_POLICY": "scripted",
+        "ANALYST_AGENT_LOG": "memory",
+    }.items():
+        monkeypatch.setenv(name, value)
+    assert cli.main(["run", str(path)]) == 1
+    out = capsys.readouterr().out
+    assert "status       handed_to_advisor\nreason       out_of_scope\n" in out
+    assert (
+        "note         The fast simulator does not yet cover a couple with savings held by "
+        "both spouses, so this plan needs an advisor's review.\n"
+    ) in out
 
 
 def test_a_loop_that_did_not_settle_is_not_an_optimum(monkeypatch, plan):
@@ -381,7 +455,15 @@ def test_the_simulator_returns_every_metric(engines, plan, solution):
     result = engines.simulator.simulate(plan, solution, TINY)
     assert set(METRICS) <= set(result.metrics)
     assert 0 <= result.metrics["probability_of_success"] <= 1
-    assert result.unfunded_rate == 0.0  # Owl re-plans a path rather than leave a gap
+    # Not yet defined for the replay; the empty-account shares are reported instead.
+    assert result.unfunded_rate == 0.0
+    kinds = {"taxable", "tax_deferred", "tax_free", "hsa", "roth_conversion", "any"}
+    assert set(result.empty_account_draws) == kinds
+    assert all(0 <= share <= 1 for share in result.empty_account_draws.values())
+    # The base plan plans no draw, so no planned draw meets an empty account.
+    base = engines.simulator.simulate(plan, None, TINY)
+    assert set(base.empty_account_draws) == kinds
+    assert not any(base.empty_account_draws.values())
 
 
 def test_a_full_run_on_owl_is_answered(monkeypatch):
@@ -392,11 +474,17 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
     deps = build_deps(settings, log=MemoryLog())
     response = Analyst(deps).run(job_loss_at_58_owl())
     assert response.status == "answered", response
+    assert response.note is None
     assert response.text.startswith("The optimized plan's probability of success is")
     assert Analyst(deps).manifest.engine.startswith("owl-")
     assert Analyst(deps).manifest.planning_date == "2026-12-06"
     snapshot = deps.log.of("input_snapshot")[0]
     assert snapshot.manifest.planning_date == "2026-12-06"
+    # The empty-account shares go on each simulation's engine_run record.
+    runs = [r.body for r in deps.log.of("engine_run") if r.body["run_kind"] == "simulate"]
+    assert [r["subject"] for r in runs] == ["base", "optimized"]
+    assert not any(runs[0]["empty_account_draws"].values())
+    assert set(runs[1]["empty_account_draws"]) >= {"tax_deferred", "roth_conversion", "any"}
 
 
 def test_a_strategy_from_another_year_is_refused(engines, plan, solution):
@@ -425,14 +513,165 @@ def test_the_optimum_evaluated_with_its_own_strategy_has_no_regret(engines, plan
 
 
 def test_a_card_runs_on_owl_and_labels_its_forms(engines, plan, solution):
-    bench = workbench_for(engines, plan, TINY)
+    bench = workbench_for(engines, plan, SMALL)
     card = counterfactual_card(bench, "lower_returns", recommended=strategy_from_optimize(solution))
     assert card.hypothetical and card.regret >= 0
     assert card.optimizer.damage > 0  # lower returns cost bequest
-    assert card.simulated_carry == "commit_and_recourse:1"
-    # Six paths are too few for a median; the 10th percentile of spending is steadier.
-    spending = next(r for r in card.simulated if r.name == "sustainable_spending")
-    assert spending.damage > 0
+    assert card.optimizer_carry == "commit_and_recourse:1"
+    assert card.simulated_carry == "rule"  # the replay carries the plan's rule
+    # Lower returns cost spending and success on the same 100 paths.
+    for name in ("sustainable_spending", "probability_of_success"):
+        assert next(r for r in card.simulated if r.name == name).damage > 0
+
+
+# the replay in the engine ------------------------------------------------------------
+
+
+def test_the_simulator_names_the_replay_in_its_version(plan):
+    engines = owl_engines()
+    owl = engines.optimizer.version
+    assert owl.endswith(f"+adapter{ADAPTER_VERSION}") and ADAPTER_VERSION == "5"
+    assert engines.simulator.version == f"{owl}+{REPLAY_VERSION}"
+    assert replay.RULE_REVISION.replace("-", "") in REPLAY_VERSION
+    # Each scenario engine carries its own seam's version, whichever seam built the core.
+    engines.simulator.simulate(plan, None, TINY)
+    optimizer, simulator = engines.counterfactual.for_plan(plan)
+    assert (optimizer.version, simulator.version) == (owl, engines.simulator.version)
+
+
+def test_the_replay_carries_only_a_strategy_this_engine_solved(engines, plan, solution):
+    decisions = dict(solution.decisions)
+    decisions["roth_conversion:Alex"] = tuple(0.5 * v for v in decisions["roth_conversion:Alex"])
+    other = solution.model_copy(update={"decisions": decisions})
+    with pytest.raises(CannotRepresent, match="only a strategy this engine solved"):
+        engines.simulator.simulate(plan, other, TINY)
+
+
+def test_a_rebuilt_core_recovers_the_base_optimum_and_nothing_else(plan):
+    engines = owl_engines()
+    solution = engines.optimizer.optimize(plan, "s1")
+    first = engines.simulator.simulate(plan, solution, TINY)
+    bench = workbench_for(engines, plan, TINY)
+    adapted = resolve_under(bench, "lower_returns")[0].strategy
+    engines.simulator._cores._cores.clear()  # as if the core dropped out of the cache
+    assert engines.simulator.simulate(plan, solution, TINY) == first
+    _, simulator = engines.counterfactual.for_plan(plan)
+    with pytest.raises(CannotRepresent, match="only a strategy this engine solved"):
+        simulator.simulate_under(adapted, bench.library.resolve("lower_returns"), bench.bank)
+
+
+def test_the_plan_as_it_stands_converts_nothing_in_the_replay(engines, plan):
+    _, simulator = engines.counterfactual.for_plan(plan)
+    stands = simulator.core.as_it_stands()
+    bank = engines.counterfactual.bank(plan, TINY)
+    base = engines.counterfactual.library().resolve(BASE)
+    converting = dataclasses.replace(
+        stands, decisions={name: (1000.0,) * len(v) for name, v in stands.decisions.items()}
+    )
+    with pytest.raises(CannotRepresent, match="as it stands with Roth conversions"):
+        simulator.simulate_under(converting, base, bank)
+    with pytest.raises(ValueError, match="as a rule"):
+        simulator.core.simulate(stands, base, bank, Carry(StrategyForm.SCHEDULE))
+
+
+def test_owls_optimizer_does_not_carry_a_strategy_as_a_rule(engines, plan, solution):
+    bench = workbench_for(engines, plan, TINY)
+    with pytest.raises(CannotRepresent, match="rule"):
+        evaluate_fixed(bench, strategy_from_optimize(solution), BASE, Carry(StrategyForm.RULE))
+
+
+def test_the_counterfactual_tools_are_not_offered_a_longer_life(engines, plan, solution):
+    assert "longer_life" not in engines.counterfactual.library().ids()
+    assert "longer_life" in market.owl_library().ids()
+    # If one arrives anyway, the replay refuses it.
+    _, simulator = engines.counterfactual.for_plan(plan)
+    longer = market.owl_library().resolve("longer_life")
+    bank = engines.counterfactual.bank(plan, TINY)
+    with pytest.raises(OutOfScope, match="changes how long the plan runs"):
+        simulator.simulate_under(strategy_from_optimize(solution), longer, bank)
+
+
+def test_a_strategy_is_replayed_in_the_case_of_the_scenario_simulated(engines, plan):
+    # The social_security_cut optimum, simulated under the base assumptions, draws the
+    # base plan's Social Security: the case comes from the scenario simulated, the
+    # decisions from the strategy's own solve.
+    bench = workbench_for(engines, plan, SMALL)
+    core = bench.simulator.core
+    strategy = resolve_under(bench, "social_security_cut")[0].strategy
+    base, cut = bench.library.resolve(BASE), bench.library.resolve("social_security_cut")
+    base_case, cut_case = core.case_inputs(base), core.case_inputs(cut)
+    assert cut_case.zeta.sum() < base_case.zeta.sum()
+    under_base, _ = simulate_under(bench, strategy, BASE)
+    under_cut, _ = simulate_under(bench, strategy, "social_security_cut")
+    expected = replay.simulate(
+        base_case,
+        core.plan_inputs(strategy),
+        target=core.target(),
+        rates=market.paths(base, bench.bank, base_case.N),
+        tolerance=core.success_tolerance(),
+    )
+    assert dict(under_base.figures) == expected.figures
+    success = "probability_of_success"
+    assert under_base.figures[success] > under_cut.figures[success]
+
+
+def test_a_strategy_solved_under_higher_inflation_funds_its_own_mean_path(engines, plan):
+    bench = workbench_for(engines, plan, TINY)
+    core = bench.simulator.core
+    strategy = resolve_under(bench, "higher_inflation")[0].strategy
+    case = core.case_inputs(bench.library.resolve("higher_inflation"))
+    assert case.tau[0, 3] == pytest.approx(0.038)
+    out = replay.simulate(
+        case, core.plan_inputs(strategy), target=core.target(), rates=case.tau[None]
+    )
+    assert out.success[0] and not out.rescued[0]
+
+
+def test_a_max_spending_case_is_solved_once_and_replayed():
+    plan = job_loss_at_58_owl(optimization_parameters={"objective": "maxSpending"})
+    engines = owl_engines()
+    solution = engines.optimizer.optimize(plan, "s1")
+    core = engines.optimizer._cores.get(plan)
+    assert core.optimum() is core.optimum()
+    assert engines.optimizer.optimize(plan, "s1") == solution
+    result = engines.simulator.simulate(plan, solution, TINY)
+    assert 0 <= result.metrics["probability_of_success"] <= 1
+
+
+def test_the_largest_estate_is_judged_within_the_loops_precision_on_spending():
+    # Near the most the demo can fund, the largest estate is a few thousand dollars, so
+    # its solve's gap (Owl's $100 stopping rule on the estate) is a few percent of the
+    # estate. That solve holds spending at the need, so a path may still miss the need
+    # by only 0.1%.
+    from analyst_agent.engines.owl.core import OwlCore
+
+    demo = OwlCore(OwlCase.from_document(job_loss_at_58_owl()), "test")
+    most = demo.solve(
+        demo.build_base(), objective="maxSpending", **demo._spending_options()
+    ).objective_value
+    near = job_loss_at_58_owl(solver_options={"netSpending": 0.999 * most / demo.case.unit})
+    core = OwlCore(OwlCase.from_document(near), "test")
+    need = core.need()
+    assert need.objective == "maxBequest" and not need.short
+    assert need.optimum.objective_value < 10_000
+    assert need.optimum.gap > 0.01
+    assert core.success_tolerance() == 1e-3
+    # A need whose plan is the most the plan can spend keeps that solve's gap, which is
+    # on spending.
+    core._need = dataclasses.replace(
+        need, objective="maxSpending", optimum=dataclasses.replace(need.optimum, gap=0.004)
+    )
+    core._target = None
+    assert core.success_tolerance() == 0.004
+
+
+def test_a_max_spending_case_is_judged_within_its_target_solves_gap(monkeypatch):
+    from analyst_agent.engines.owl.core import OwlCore
+
+    plan = job_loss_at_58_owl(optimization_parameters={"objective": "maxSpending"})
+    core = OwlCore(OwlCase.from_document(plan), "test")
+    monkeypatch.setattr(OwlCore, "loop_gap", staticmethod(lambda *args, **kwargs: 0.004))
+    assert core.success_tolerance() == 0.004
 
 
 # the planning date -------------------------------------------------------------------

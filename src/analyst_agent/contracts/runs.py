@@ -67,6 +67,9 @@ class SimulateResult(Frozen):
 
     ``metrics`` holds at least every metric in `placeholders.METRICS`, keyed by name.
     ``strategy_id`` is None when the base plan was simulated as it stands.
+    ``empty_account_draws`` is the share of paths on which a planned draw met an empty
+    account, by kind of draw and "any", from a simulator that plans draws and tracks
+    it (the Owl replay); it is logged, not reported. Empty otherwise.
     """
 
     plan_id: str
@@ -74,6 +77,7 @@ class SimulateResult(Frozen):
     metrics: dict[str, float]
     # How often a planned withdrawal or conversion could not be funded as planned.
     unfunded_rate: float = 0.0
+    empty_account_draws: dict[str, float] = Field(default_factory=dict)
 
 
 class RunRecord(Frozen):

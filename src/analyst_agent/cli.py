@@ -31,6 +31,8 @@ def _print(response: PlanResponse, args: argparse.Namespace, log: MemoryLog) -> 
     print(f"status       {response.status}")
     if response.reason_code:
         print(f"reason       {response.reason_code}")
+    if response.note:
+        print(f"note         {response.note}")
     comparison = response.comparison
     if comparison is not None:
         primary = comparison.metric(comparison.primary_metric)

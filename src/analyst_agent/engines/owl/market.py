@@ -28,7 +28,8 @@ SERIES = ("S&P 500", "Bonds Baa", "T-Notes", "Inflation")
 MEAN_KEYS = ("return_sp500", "return_bonds_baa", "return_tnotes", "inflation")
 LIBRARY_VERSION = "owl-placeholder-0"
 CMA = "capital market assumptions"
-# The bank is longer than the plan, so a longer-life scenario still has draws.
+# The bank is longer than the plan, so a scenario with a longer plan would still have
+# draws (the replay refuses one today: replay_library).
 EXTRA_YEARS = 10
 # Assumptions that cannot go below a value, so a sensitivity steps forward from it.
 LOWER_BOUNDS = {"ss_benefit_cut": 0.0, "medical_inflation_excess": 0.0}
@@ -120,6 +121,29 @@ def owl_library() -> ScenarioLibrary:
                 draw_mode="resampled",
             ),
         ),
+    )
+
+
+# Assumptions that change how many years the plan runs. The replay has no decision for
+# a year the plan did not solve, so it refuses a scenario that moves one.
+HORIZON_ASSUMPTIONS = ("life_expectancy_shift",)
+
+
+def replay_library() -> ScenarioLibrary:
+    """Scenario library v0 as the counterfactual tools use it with the replay: every
+    scenario except those that change how long the plan runs (longer_life). The
+    assumptions are all kept, so the optimizer's sensitivities still cover them."""
+    full = owl_library()
+    return ScenarioLibrary(
+        version=full.version,
+        assumptions=full.assumptions,
+        scenarios=tuple(
+            scenario
+            for scenario in full.scenarios
+            if not any(change.assumption in HORIZON_ASSUMPTIONS for change in scenario.changes)
+        ),
+        base_draw_mode=full.base_draw_mode,
+        base_probability=full.base_probability,
     )
 
 

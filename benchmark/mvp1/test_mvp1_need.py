@@ -19,7 +19,7 @@ from analyst_agent.bootstrap import build_deps  # noqa: E402
 from analyst_agent.config import Settings  # noqa: E402
 from analyst_agent.counterfactual import BASE, Carry, StrategyForm  # noqa: E402
 from analyst_agent.counterfactual.strategies import strategy_from_optimize  # noqa: E402
-from analyst_agent.engines.owl import owl_engines  # noqa: E402
+from analyst_agent.engines.owl import REPLAY_VERSION, owl_engines  # noqa: E402
 from analyst_agent.logs import MemoryLog  # noqa: E402
 from analyst_agent.placeholders import MarketSet  # noqa: E402
 from benchmark.mvp1 import records  # noqa: E402
@@ -83,7 +83,7 @@ def test_a_record_short_of_its_need_is_judged_at_what_it_can_fund(engines, rid):
     assert need.fundable / need.stated == pytest.approx(probe["share_of_need"], abs=0.002)
     assert "cannot fund the stated need" in need.note and "infeasible" in need.note
     # The simulator judges both plans at the same level.
-    assert engines.optimizer._cores.get(plan, engines.optimizer.version).target() == need.judged_at
+    assert engines.optimizer._cores.get(plan).target() == need.judged_at
 
 
 def test_a_need_owl_could_not_settle_at_but_can_fund_is_still_the_level_judged(engines):
@@ -101,7 +101,7 @@ def test_a_shortfall_within_the_solves_precision_counts_as_funded(engines):
     plan = _plan("SR-2_r4")
     result = engines.optimizer.optimize(plan, "s1")
     need = result.need
-    solved = engines.optimizer._cores.get(plan, engines.optimizer.version).need().optimum
+    solved = engines.optimizer._cores.get(plan).need().optimum
     assert result.objective == "maxSpending" and not need.short
     assert need.judged_at == need.stated
     # Short by about 0.07%, inside the solve's precision (at least 0.1%).
@@ -139,3 +139,7 @@ def test_the_need_reaches_the_run_log(monkeypatch):
     body = optimize[0].body
     assert body["objective"] == "maxSpending" and body["need"]["short"] is True
     assert body["need"]["judged_at"] == pytest.approx(body["objective_value"])
+    # Both plans are replayed (the fallback plan by its rule, the base by the fixed order).
+    simulate = [r.body for r in deps.log.of("engine_run") if r.body["run_kind"] == "simulate"]
+    assert [r["subject"] for r in simulate] == ["base", "optimized"]
+    assert all(r["engine_version"].endswith(REPLAY_VERSION) for r in simulate)

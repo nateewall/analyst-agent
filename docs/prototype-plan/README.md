@@ -8,8 +8,8 @@ measured change at a time. The run is specified in
 One run takes a base plan, finds its weaknesses, optimizes it, simulates the result,
 compares the optimized plan with the base plan, and explains how the plan improved:
 how much each weakness changed, and which weaknesses remain. It starts on a
-Haiku-level model (`claude-haiku-5-5`), with Owl as the optimizer and the simulator,
-on plans for people already in retirement.
+Haiku-level model (`claude-haiku-5-5`), with Owl as the engine (Owl optimizes; since MVP1 step 2 the
+replay simulates its plans), on plans for people already in retirement.
 
 **Jump to:** [To-dos in the new environment](#to-dos-in-the-new-environment) ·
 [Inputs needed](#inputs-needed) · [Stages](#stages)
@@ -25,9 +25,9 @@ flowchart LR
 ```
 
 The LLM gateway and the weakness signatures and rules are supplied in the internal
-environment, so they are plugged in first. For prototyping, the optimizer and the
-simulator are Owl, an open-source retirement planner the scaffold already wraps
-(`ANALYST_AGENT_ENGINES=owl`). The supplied engine package replaces it later through
+environment, so they are plugged in first. For prototyping, the engine is Owl, an
+open-source retirement planner the scaffold already wraps (`ANALYST_AGENT_ENGINES=owl`):
+Owl optimizes, and since MVP1 step 2 the replay simulates its plans. The supplied engine package replaces it later through
 the same plug-in. If the weakness library is not ready, its stand-in runs in its
 place, and only the wording can be scored.
 
@@ -104,16 +104,18 @@ Work top to bottom. Each block ends with the check that says it is done.
 - [ ] Set `ANALYST_AGENT_MODEL` to the gateway's ID for the Haiku-level model,
       `ANALYST_AGENT_SERVING` to a label for the gateway, and a spend limit on the
       key ($25 proposed; see [Cost of live runs](#cost-of-live-runs)).
-- [ ] **Engines: Owl.** `uv sync --group owl`, then set `ANALYST_AGENT_ENGINES=owl`
-      (the market set then defaults to `owl-mc-v0`: 100 paths; every path is an Owl solve,
-      about 64 s a run on four cores today; about 12 s with the safe speed changes in
-      [Owl coverage and speed](../owl-coverage/README.md#speed-options), or about 7 s
-      with the damping change as well; none of them is in the code yet). Before going further:
+- [ ] **Engines: Owl.** `uv sync --group owl`, then set `ANALYST_AGENT_ENGINES=owl`.
+      Since MVP1 step 2 (2026-12-08) Owl optimizes and the replay simulates: the
+      market set defaults to `loop-v0` (1,000 paths) and a simulation takes a few
+      seconds. (Before step 2 every path was an Owl solve on `owl-mc-v0`, 100 paths,
+      about 64 s a run on four cores; see
+      [Owl coverage and speed](../owl-coverage/README.md#speed-options).) Before going further:
     - check that Owl's licence (GPL-3.0) allows this use; it is an optional group
       and is imported only when selected;
-    - read "Owl, the prototype engine" in the agent spec: Owl re-plans each simulated
-      path with hindsight, so its success rates are optimistic next to a fixed
-      schedule. Its plans start in the year it treats as today, so that date is pinned
+    - read "Owl, the prototype engine" in the agent spec. Before step 2 Owl re-planned
+      each simulated path with hindsight, so its success rates were optimistic next to
+      a fixed schedule; the replay follows a fixed rule instead. Owl's plans start in
+      the year it treats as today, so that date is pinned
       (`ANALYST_AGENT_PLANNING_DATE`, 2026-12-06 by default) and recorded on each log.
 - [ ] **A contract plan.** Write one retired client as an Owl case: a `PlanDocument` JSON file
       with `schema_version` `owl-case-1` and a body of `{"case": {...}}` in Owl's
@@ -204,7 +206,9 @@ Work top to bottom. Each block ends with the check that says it is done.
       pinned to 2026-12-06, so the records line up; a later planning year would need
       the household aged and the balances restated.
 - [ ] Compute the engine side once per plan. Every Owl run is deterministic for a
-      given plan, market set and planning date. It takes about 64 s for a single
+      given plan, market set and planning date. (Since step 2 a run's two simulations
+      take a few seconds each; the times below are for the per-path Owl simulator.)
+      It took about 64 s for a single
       retiree and about 100 s for a retired couple, so 250 plans with 5 repeats would
       take roughly 22-35 hours on four cores if repeated in full (roughly 4-6.6 hours
       with the safe speed changes, 2.4-5 hours with the damping change as well;
@@ -357,7 +361,7 @@ more than twenty tuning steps.
 | A label-only check of the wording | The guard checks that each weakness is named with its figures, not that its status word is right | The expert read in stage 4; the judge stage of the guard later |
 | Weakness rules and labels from the same source | Detection scores cannot catch a rule error the label shares | The expert read, and the library owner's own tests |
 | A silent model fallback in the gateway | Scores would mix two models under one manifest | Confirm in stage 0 that the gateway reports the model that served each call |
-| Owl flatters the plans | Each simulated path is re-planned with hindsight, so success is higher than a fixed schedule would reach | The figures carry their strategy form; the weakness rules and the panel are told; the supplied simulator replaces Owl before any figure is pitched |
+| Owl flatters the plans | Each simulated path is re-planned with hindsight, so success is higher than a fixed schedule would reach | Since MVP1 step 2 the replay simulates instead of Owl: no hindsight, but its own rule (V0) and the fixed order (B0); the supplied simulator replaces it before any figure is pitched |
 | The calendar year changes the figures | Owl plans start in the year it treats as today | The planning date is pinned (2026-12-06 by default) and recorded on every log record's manifest |
 | Retirees only | Four of the eleven weaknesses need wages and are never exercised; scores say nothing about people still working | Report weakness detection only for the weaknesses the set contains; widen the scope after the prototype |
 
@@ -373,6 +377,7 @@ more than twenty tuning steps.
 | 2026-12-01 | The LLM gateway, the engine package and contracts, and the weakness signatures and rules are supplied in the internal environment |
 | 2026-12-05 | For prototyping, Owl is the optimizer and the simulator. The engine package replaces it later through the same plug-in. |
 | 2026-12-05 | The prototype covers people already in retirement only. A plan with wages or contributions is handed to the advisor as `out_of_scope`. |
+| 2026-12-08 | MVP1 step 2: Owl stays the optimizer; the replay is the simulator, on `loop-v0` (1,000 paths) by default. A plan the replay does not cover goes to the advisor as `out_of_scope` with a note. |
 
 Still open:
 

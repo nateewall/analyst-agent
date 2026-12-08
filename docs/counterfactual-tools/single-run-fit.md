@@ -60,8 +60,9 @@ This is not built. When it is, the harness step and the explanation need:
    Each scenario is handled on its own: a scenario the engine cannot evaluate is
    reported as such ("the engine could not evaluate the plan under X"), and the rest
    of the answer stands. `RegretInvariantError` and `NotPaired` stay bugs.
-2. **A time budget** per step from the settings. On Owl a card takes about 1.5 minutes
-   on 100 paths.
+2. **A time budget** per step from the settings. On Owl a card takes about 15 s on
+   1,000 paths since MVP1 step 2 (the demo, measured 2026-12-08); before step 2 it took
+   about 1.5 minutes on 100 paths.
 3. **Contracts the response can carry.** The card and the matrix hold numpy arrays,
    which the pydantic response and run state cannot. Define pydantic summaries in
    `contracts/` and convert at the boundary.
@@ -82,6 +83,21 @@ This is not built. When it is, the harness step and the explanation need:
 | The supplied engine package | Nothing yet | Its factory sets `Engines.counterfactual`, then the stage-0 contract test must pass |
 
 ## Owl as the engine: what its figures mean
+
+**Since MVP1 step 2 (2026-12-08), the simulated figures come from the replay, not from
+Owl.** Each strategy is replayed by a fixed rule on every path: the scenario's optimum
+and the recommended strategy by V0, the plan as it stands by the fixed order (B0).
+They carry the `rule` form. Nothing is re-planned along a path, so recovered is no
+longer limited to this year's Roth conversion. The unfunded rate is still reported as
+zero until it is defined for the replay. Scenarios that change how long the plan runs
+are not offered. The replay reads a case as Owl's solve does (balances on 1 January,
+Social Security after the earnings test, Owl's limit on Roth draws before 59½). A case
+it does not cover is refused at the first simulation. A run simulates the base plan
+first, so it hands such a case off before any solve; the counterfactual tools optimize
+and resolve the scenarios first, then stop at their first simulation. The bullets below
+describe the
+per-path Owl simulator before step 2; the optimizer row still comes from Owl as
+described.
 
 - **Each simulated path is a full Owl re-optimization.** Owl cannot replay a fixed
   strategy on a new path. The committed Roth conversions are pinned, and Social

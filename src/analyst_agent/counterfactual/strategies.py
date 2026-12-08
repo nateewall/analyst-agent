@@ -22,7 +22,8 @@ class StrategyForm(StrEnum):
     SCHEDULE = "schedule"
     # Decisions for the first N years are held; the rest are re-optimized.
     COMMIT_AND_RECOURSE = "commit_and_recourse"
-    # A rule of state ("convert to the top of the 22% bracket"). Not in the core tier.
+    # A rule of state ("convert to the top of the 22% bracket", or "draw the plan's share
+    # of each balance"), applied to each path's own balances.
     RULE = "rule"
 
 
@@ -70,14 +71,12 @@ class Carry:
         object.__setattr__(self, "form", StrategyForm(self.form))
         if not isinstance(self.committed_years, int) or isinstance(self.committed_years, bool):
             raise TypeError("committed_years must be an int")
-        if self.form is StrategyForm.RULE:
-            raise NotImplementedError("the rule form is outside the core tier")
         if self.form is StrategyForm.COMMIT_AND_RECOURSE and self.committed_years < 1:
             raise ValueError("commit and recourse needs at least one committed year")
 
     @property
     def key(self) -> str:
-        if self.form is StrategyForm.SCHEDULE:
+        if self.form in (StrategyForm.SCHEDULE, StrategyForm.RULE):
             return self.form.value
         return f"{self.form.value}:{self.committed_years}"
 

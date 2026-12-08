@@ -10,8 +10,10 @@ playbook, exported from the working document.
   which has no agent tools, no `edit_model` and none of the skills named below.
   [single-run-fit.md](single-run-fit.md) says how the core tier fits it, and which
   parts of "Fit with the analyst agent" below do not apply.
-- For prototyping, the optimizer and the simulator are Owl (`ANALYST_AGENT_ENGINES=owl`),
-  not the Gurobi model and numpy simulator this document describes. See
+- For prototyping, the optimizer is Owl (`ANALYST_AGENT_ENGINES=owl`), not the Gurobi
+  model this document describes. Since MVP1 step 2 the simulator is the replay, a numpy
+  rule simulator ported from the replay study, not the simulator this document
+  describes. See
   [single-run-fit.md](single-run-fit.md#owl-as-the-engine-what-its-figures-mean).
 - The other parts this document refers to are not in this repository.
 

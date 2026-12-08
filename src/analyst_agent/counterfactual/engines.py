@@ -145,6 +145,9 @@ class PathOutcomes:
     unfunded_rate: float
     # Which direction is better for each per-path measure that is not boolean.
     per_path_better: Mapping[str, Literal["higher", "lower"]] = field(default_factory=dict)
+    # Share of paths on which a planned draw met an empty account, by kind of draw and
+    # "any", for a simulator that plans draws and tracks this. Empty otherwise.
+    empty_account_draws: Mapping[str, float] = field(default_factory=dict)
 
 
 class SimulatorEngine(Protocol):

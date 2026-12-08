@@ -26,8 +26,9 @@ MARKET_SETS: dict[str, MarketSet] = {
     "loop-v0": MarketSet("loop-v0", 1_000, 1001, "run"),
     # Evaluation only. Hidden from the agent.
     "heldout-v0": MarketSet("heldout-v0", 1_000, 2002, "evaluation"),
-    # For Owl: every path is a full re-optimization (about 0.05 s for one person, 0.3 s
-    # for a couple), so the prototype runs on fewer paths. Same seed as loop-v0.
+    # The first 100 paths of loop-v0 (same seed). Owl ran on it while each path was an
+    # Owl solve; since MVP1 step 2 Owl replays its plans on loop-v0. Kept for quick runs
+    # and for the replay study's 100-path tables.
     "owl-mc-v0": MarketSet("owl-mc-v0", 100, 1001, "run"),
 }
 

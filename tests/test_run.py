@@ -97,7 +97,13 @@ def test_a_plan_the_engine_cannot_represent_is_handed_to_the_advisor(deps, analy
     response = analyst.run(job_loss_at_58().model_copy(update={"body": body}))
     assert (response.status, response.reason_code) == ("handed_to_advisor", "cannot_represent")
     assert response.text is None
-    assert "savings" in deps.log.of("final_output")[0].body["detail"]
+    # The engine's reason reaches the advisor on the response, and the log.
+    assert "savings" in response.note
+    assert response.note == deps.log.of("final_output")[0].body["detail"]
+
+
+def test_an_answered_run_carries_no_note(analyst, plan):
+    assert analyst.run(plan).note is None
 
 
 def test_the_same_plan_gives_the_same_answer(plan):

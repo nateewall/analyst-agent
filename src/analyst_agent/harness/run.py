@@ -85,6 +85,9 @@ class Harness:
                 seed=record.seed,
                 metrics=record.simulate.metrics if record.simulate else None,
                 unfunded_rate=record.simulate.unfunded_rate if record.simulate else None,
+                empty_account_draws=(
+                    record.simulate.empty_account_draws if record.simulate else None
+                ),
                 objective_value=record.optimize.objective_value if record.optimize else None,
                 objective=record.optimize.objective if record.optimize else None,
                 need=(
@@ -280,6 +283,7 @@ class Harness:
                 request_id=envelope.request_id,
                 status="handed_to_advisor",
                 reason_code=state.handoff,
+                note=state.handoff_detail,
                 plan_id=envelope.plan.plan_id,
                 run_ids=tuple(state.runs),
             )

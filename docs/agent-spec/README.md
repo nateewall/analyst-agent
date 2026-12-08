@@ -58,7 +58,7 @@ the code.
 | Component | Supplied as | Stand-in in the scaffold | Plugs in at |
 | --- | --- | --- | --- |
 | LLM gateway | The internal gateway and its contract | Anthropic API, or a draft HTTPS adapter | `ANALYST_AGENT_LLM_PROVIDER`: a factory returning a LangChain `BaseChatModel` |
-| Optimizer and simulator | A Python package and its contracts | For prototyping, Owl (`ANALYST_AGENT_ENGINES=owl`, see [Engines](#engines)). For tests, a closed-form toy (`engines/stub.py`). | `ANALYST_AGENT_ENGINES`: a factory returning `Engines` |
+| Optimizer and simulator | A Python package and its contracts | For prototyping, Owl as the optimizer and the replay of its plans as the simulator (`ANALYST_AGENT_ENGINES=owl`, see [Engines](#engines)). For tests, a closed-form toy (`engines/stub.py`). | `ANALYST_AGENT_ENGINES`: a factory returning `Engines` |
 | Plan schema | With the engine contracts | `PlanDocument` with an opaque `body`: an Owl case (`owl-case-1`) for Owl, a small demo schema for the stub | The plan file a caller sends |
 | Weakness signatures and rules | A library of rules | Three stand-in rules (`weaknesses/stub.py`) | `ANALYST_AGENT_WEAKNESSES`: a factory returning `WeaknessLibrary` |
 
@@ -163,6 +163,7 @@ assumption.
 | `request_id` | Entry point | Joins the response to its log records |
 | `status` | Code | Answered, handed to advisor, or refused |
 | `reason_code` | Code | Why it was handed off or refused |
+| `note` | Engine, on a hand-off | What the engine could not do, for the advisor: for example "The fast simulator does not yet cover pension income, so this plan needs an advisor's review." |
 | `comparison` | Code | Every metric and weakness, base against optimized |
 | `claims` | Code | The explanation packet: the locked, tagged claims |
 | `text` | Agent, after the guard passes it | The explanation, or the code-written reply |
@@ -177,6 +178,7 @@ assumption.
 | Client-facing wording is asked for | Refused: `render_not_entitled` |
 | The engine cannot represent the plan | Handed to the advisor: `cannot_represent` |
 | The client is still working (wages or contributions in a plan year) | Handed to the advisor: `out_of_scope` |
+| The simulator does not cover the plan (on Owl: for example a pension, or savings held by both spouses) | Handed to the advisor: `out_of_scope`, with a note naming what is not covered |
 | The model declines to word the claims | The code-written reply |
 | The model's wording fails the guard | The code-written reply |
 | A supplied component breaks its contract | The run fails with an error. This is a bug, not an answer. |
@@ -214,7 +216,8 @@ factory. Every implementation must:
 
 `tests/contract/test_engine_contract.py` checks these against whichever engines are
 configured, with no figures named, so it passes unchanged on the stub, Owl and the
-supplied engines. The engine contract is version 0.3.0.
+supplied engines. The engine contract is version 0.3.0. A simulator may also report
+`SimulateResult.empty_account_draws` (see Owl below); it is optional and logged only.
 
 An engine package that supports scenarios also sets `Engines.counterfactual`, so one
 plug-in serves the counterfactual tools too. Its base scenario must reproduce
@@ -223,11 +226,12 @@ checks that.
 
 ### Owl, the prototype engine
 
-For prototyping, the optimizer and the simulator are Owl
+For prototyping, the optimizer is Owl
 ([mdlacasse/Owl](https://github.com/mdlacasse/Owl), package `owlplanner` 2026.11.19), a
 US retirement planner that optimizes withdrawals, Roth conversions and spending with
-linear programming. `ANALYST_AGENT_ENGINES=owl` selects it; `uv sync --group owl`
-installs it. The adapter is `src/analyst_agent/engines/owl/`.
+linear programming, and the simulator replays Owl's plans on the market paths without
+Owl (`src/analyst_agent/engines/owl/replay/`). `ANALYST_AGENT_ENGINES=owl` selects
+both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engines/owl/`.
 
 - **The plan** is an Owl case (`schema_version` `owl-case-1`), plus other income by
   year. Every key is checked against Owl's schema, because Owl silently defaults a
@@ -269,26 +273,79 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
   the counterfactual tools report its regret as zero and flag it, instead of stopping
   as they do for an exact optimizer. Regret is always measured from the optimizer's
   own optimum, so the card and the matrix agree.
-- **Simulate** runs every path of the market set as its own Owl solve. Owl cannot
-  replay a fixed strategy, so each path pins the committed Roth conversions, holds the
-  claiming ages, and re-plans everything else knowing that path. The base plan as it
-  stands is "no Roth conversions in any year"; the optimized plan commits its first
-  year. A path succeeds when Owl can still fund the spending need on it: the need as
-  resolved above for a maximum-bequest case, otherwise the base plan's maximum
-  first-year spending under the base assumptions. This is optimistic next to a fixed
-  schedule.
+- **Simulate.** Owl solves each plan once. Since MVP1 step 2 the simulator replays it
+  on every path of the market set by a fixed rule, ported from the replay study
+  (`benchmark/owl_replay/`, rules revision 2026-12-06b). Nothing is solved per path, so
+  no figure uses hindsight. A rule decides each year from what is known at its start:
+  the path's balances, its price level so far, and the plan's own amounts for that year.
+  The year's taxes are settled within the year.
+  - The optimized plan is replayed by **V0, shares with guardrails**. Each year it
+    converts the plan's share of the pre-tax balance (at most `maxRothConversion`) and
+    draws the plan's share of each account. It takes at least the RMD and keeps
+    ordinary income at the plan's level. It tops up any shortfall from taxable,
+    pre-tax, the HSA and Roth, in that order. A surplus goes to taxable.
+  - The base plan as it stands is replayed by **B0, the fixed order**: no Roth
+    conversion; the RMD, then taxable, pre-tax beyond the RMD, Roth, and the HSA last.
+    Like Owl and V0, B0 draws the HSA only up to the year's medical costs (Medicare
+    premiums and other medical costs). HSA money above that stays in the account, even
+    on a path that fails.
+  - Before the holder is 59 1/2, V0 and B0 both keep Roth draws within Owl's limit:
+    Roth draws to date stay within the Roth balance on 1 January of the plan's first
+    year, plus conversions at least five years old, so earnings never come out before
+    59 1/2. Roth money above that limit is not drawn that year.
+  - The case's inputs (tax tables, Social Security, medical prices, starting balances)
+    come from the scenario simulated, read as Owl's solve reads them. Balances entered
+    at a later start date are taken back to 1 January at each path's own first-year
+    return, as Owl does on each path of its own Monte Carlo, so every path holds the
+    balances entered on the start date and only the rest of that year is at risk. Social Security is after the SSA earnings test on wages from the years
+    before the plan. A strategy's decisions come from its own Owl solve. So the
+    simulator carries only a strategy the engine solved: the recommendation, or a
+    scenario's optimum. Any other strategy is `cannot_represent`. The strategy form
+    on every simulated figure is `rule`.
+  - A path succeeds when the plan funds the need in every year: the need as resolved
+    above for a maximum-bequest case, otherwise the base plan's maximum first-year
+    spending under the base assumptions. A shortfall within the solve's precision on
+    spending counts as funded: a path that fails is replayed at the need less that
+    share, and is funded if that replay funds every year. The share is 0.1% when the
+    plan is the largest estate, since that solve holds spending at the need and its gap
+    is on the estate. It is the solve's gap, at least 0.1%, when the plan was solved for
+    the most it can spend. The three stresses use the same test.
+- **What the figures mean under the replay.**
+  - Probability of success: the share of paths funded, as above.
+  - Shortfall severity: on failing paths, the median flat cut the plan needs to be
+    funded, (need - sustainable spending) / need. It is not the share of lifetime
+    spending left unfunded.
+  - Sustainable spending: the 10th percentile over paths of the most the plan's rule
+    can fund in every year, as a flat need in today's dollars, found by bisection.
+    Funded paths are set to the need unless the 10th percentile reads them, so the
+    per-path values are capped and are not paired across strategies. When it reads
+    them, they are searched above the need, and the top of the search doubles until
+    the figure is below it, so the figure is never the top of the search.
+  - Median net to heirs: the after-tax estate left by following the plan at the
+    need, in today's dollars, with no re-planning. It is 0 on a failing path, whose
+    accounts are empty by then (except HSA money above the medical cap).
+  - Healthcare risk: medical prices two points a year faster. In Owl's model that moves
+    Medicare premiums and the HSA cap only; the health part of the need does not grow.
+  - Early retirement and inflation risks: stock returns five points lower in each of
+    the first ten years; inflation two points higher every year. Each risk is the drop
+    in success on the first quarter of the paths (at least 10).
 - **Figures and limits.**
-  - The unfunded rate is always zero: Owl re-plans rather than leave a gap.
+  - The unfunded rate is not yet defined for the replay; the owner is choosing a
+    definition, and it is reported as zero meanwhile. The replay counts how often a
+    planned draw met an empty account (a balance of $1 or less), by kind: taxable,
+    tax-deferred, tax-free, HSA, Roth conversion, and any. The run logs those shares on
+    each simulation's `engine_run` record (`empty_account_draws`). They are large: for
+    the optimized plans of the 144 benchmark records, 59% of paths on average, and
+    45-51% on the four plans that succeed on every path, because a share rule on a path
+    worse than the plan's mean empties an account before the plan does. The base plan's
+    shares are zero, since it plans no draw.
   - The stress metrics run on the first quarter of the paths.
-  - Each simulated path is a complete Owl solve: a loop of about 15 linear programs,
-    about 0.36 s on one core. A run on `owl-mc-v0` (100 paths, about 235 solves per
-    plan) takes about 64 s on four cores. [Owl coverage and
-    speed](../owl-coverage/README.md#what-one-simulated-path-does-and-why-it-is-slow)
-    explains where the time goes. Two changes to each solve plus a process pool, not
-    yet in the code, would bring a run to about 12 s with nearly the same figures
-    (within about 0.2% on the demo; borderline verdicts and heirs can move more). A
-    third, Owl's damping weight, would bring it to about 7 s but moves borderline
-    verdicts and heirs figures further.
+  - After 59 1/2 the replay may draw converted money within five years of its
+    conversion, which the IRS allows. Owl's plan does not: it keeps recent conversions
+    in Roth at every age.
+  - A simulation takes a few seconds on 1,000 paths: a median of 3.9 s and at most
+    8.9 s over both plans of the 144 benchmark records, four at a time on four cores
+    (`benchmark/mvp1/replay_table.md`).
   - Plans start in the year Owl treats as today, which the adapter pins to the
     planning date (`ANALYST_AGENT_PLANNING_DATE`, 2026-12-06 by default, recorded on
     every log record's manifest). With `today` instead, figures change on 1 January
@@ -296,20 +353,40 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
     `basic_info.start_date` (a missing, null or blank one is 1 January). "today", Owl's
     own default, is refused because the figures would change from day to day, and so
     is 29 February.
-  - Solver options that start a search or a mixed-integer solve on every path are
-    refused: a claiming-age search, taxable-first ordering, local search, a breakpoint
-    preset, or any mode set to "optimize". Owl's default values for those options (for
-    example `withSSAges = "fixed"`, which Owl's own export writes) are accepted.
+  - Solver options that start a search or a mixed-integer solve are refused: a
+    claiming-age search, taxable-first ordering, local search, a breakpoint preset, or
+    any mode set to "optimize". Owl's default values for those options (for example
+    `withSSAges = "fixed"`, which Owl's own export writes) are accepted.
   - Options that change what Owl maximizes are refused: `spendingSlack` (first-year
     spending would no longer be a fixed share of the spending Owl maximizes), and
     `partialBequestWeight` or `epsilon` above Owl's own small defaults.
+- **What the replay covers.** One person, or a couple with all the savings on one
+  spouse and both living to the plan's end. Anything else is handed to the advisor as
+  `out_of_scope`, with a note that names it ("The fast simulator does not yet cover
+  pension income, so this plan needs an advisor's review."). The replay refuses
+  pensions, annuities, net investment income entered by year, qualified charitable
+  distributions, big-ticket items, negative other income, a cost basis for the taxable
+  account, ACA premiums, a Part D base premium, Medicare surcharges from income before
+  the plan, an Owl mode other than its default (`withMedicare`, `withSSTaxability` and
+  the other `with*` options), a minimum taxable balance, `noLateSurplus`, `oppCostX`, a
+  state tax exemption for pensions, a maximum-spending plan with a bequest it must
+  leave (Owl's `bequest` option above 0), savings held by both spouses, a spouse who
+  dies before the plan ends, a beneficiary fraction below 1, and a couple's surplus
+  that the optimizer splits, or that is deposited partly or wholly with the spouse who
+  holds no savings. Owl's default split, half to each spouse, is refused. The base plan
+  is simulated first, so a case the replay does not cover is handed off before any
+  solve. After the solve, when the optimized plan is simulated, it also refuses a plan
+  that keeps or moves savings across spouses. A scenario that
+  changes how long the plan runs is refused too, and the counterfactual tools are not
+  offered `longer_life`.
 - **Licence.** Owl is GPL-3.0. It is an optional dependency group, imported only when
   selected. Check the licence before shipping anything that imports it.
 
 **Unfunded withdrawals.** A strategy can ask an account for more than it holds on some
 simulated paths. The simulator then delivers the planned withdrawals and conversions
 by proportional logic, and reports how often that happened. That rate is a must-say
-claim whenever it is above zero.
+claim whenever it is above zero. On Owl, the replay tops up from the other accounts in
+a fixed order instead, and the rate is pending (see Owl above).
 
 ## Weakness library
 
@@ -408,12 +485,12 @@ records and nothing else.
 | --- | --- | --- |
 | `request` | Entry point | Plan ID, schema version, render, market set, or the refusal code |
 | `input_snapshot` | Evaluate | Plan hash, schema version, market set |
-| `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
+| `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, the empty-account shares by kind of draw (`empty_account_draws`, when the simulator reports them), objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
 | `weakness_evaluation` | Evaluate, Compare | Run ID, subject, library version, input hash, every measure |
 | `comparison` | Compare | Every metric change and weakness change |
 | `render` | Explain | Packet ID, model that served the call, declined or not, input and output tokens, seconds |
 | `guard_decision` | Guard | Each failed check, policy version, whether the code-written reply was used |
-| `final_output` | Respond | Status, reason, hand-off detail, the text sent |
+| `final_output` | Respond | Status, reason, hand-off detail (the response's `note`), the text sent |
 | `counterfactual_run` | Counterfactual tools, when run | One record per engine run the tools compute (a run reused from the cache writes none): scenario and library version, resolved-values hash, strategy and its form, solver status and gap, headline figures |
 | `held_out_evaluation`, `evaluation_record`, `expert_review` | Offline | Named only, for scoring and the expert panel |
 
@@ -460,7 +537,7 @@ with the engine contracts. They live in `src/analyst_agent/placeholders.py`.
 | --- | --- | --- |
 | Run set | `loop-v0`: 1,000 paths, annual steps, seed 1001 | Both simulations in every run |
 | Held-out set | `heldout-v0`: 1,000 paths, annual steps, seed 2002 | Evaluation only. Hidden from the agent. |
-| Owl run set | `owl-mc-v0`: 100 paths, annual steps, seed 1001 | Both simulations in every run on Owl, where each path is a full solve |
+| Short run set | `owl-mc-v0`: the first 100 paths of `loop-v0` | Quick checks. Owl ran on it while each path was an Owl solve; with the replay, Owl runs on `loop-v0` |
 
 ### Metrics
 
@@ -511,6 +588,9 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-05 | For prototyping, Owl is the optimizer and the simulator |
 | 2026-12-05 | The prototype covers people already in retirement only |
 | 2026-12-05 | The counterfactual core tier joins the repository at the engine layer, sharing the run's engines, market sets, metrics and log. It is not part of the run. |
+| 2026-12-08 | On Owl, no market path is an Owl solve. The optimized plan is replayed by V0 and the base plan by the fixed order (B0), on `loop-v0`'s 1,000 paths |
+| 2026-12-08 | A plan the replay does not cover is handed to the advisor with a note. Nothing is routed to a per-path Owl solve |
+| 2026-12-08 | A shortfall within the solve's precision counts as funded, for the need and on every path |
 
 ### Still open
 
@@ -524,5 +604,6 @@ the level metrics only, because the stresses overlap library scenarios.
 - The judge stage of the guard, which would check status words and meaning.
 - When people still working come into scope.
 - Whether Owl's licence (GPL-3.0) allows the way the prototype uses it, and how far
-  Owl's figures (commit and recourse with hindsight) can stand in for the product
-  simulator's.
+  the replay's figures can stand in for the product simulator's.
+- The unfunded rate for the replay: which empty-account event, if any, counts as a
+  draw that could not be funded as planned.

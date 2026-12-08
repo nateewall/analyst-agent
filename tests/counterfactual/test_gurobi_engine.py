@@ -106,3 +106,11 @@ def test_an_optimum_evaluated_in_its_own_scenario_has_no_regret():
         optimum = engine.resolve_under(scenario)
         own = engine.evaluate_fixed(optimum.strategy, scenario, Carry(StrategyForm.SCHEDULE))
         assert own.objective_value == pytest.approx(optimum.objective_value)
+
+
+def test_a_strategy_carried_as_a_rule_is_refused():
+    # Only a simulator carries a strategy as a rule; this optimizer fixes decisions by year.
+    engine = GurobiOptimizer(ConversionBuilder())
+    scenario = toy_library().resolve("base")
+    with pytest.raises(ValueError, match="cannot carry a rule"):
+        engine.evaluate_fixed(conversion(100_000.0, "x"), scenario, Carry(StrategyForm.RULE))

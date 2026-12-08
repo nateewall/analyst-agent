@@ -34,7 +34,9 @@ $500,000 pre-tax balance to convert, against three later tax rates. The recommen
 strategy has the lowest maximum regret ($9,000), and the card for the 30% scenario shows
 $24,500 of damage, of which re-planning recovers $9,000.
 
-On Owl, for a retired client's Owl case (about 1.5 minutes per card on 100 paths):
+On Owl, for a retired client's Owl case. Since MVP1 step 2 a card takes about 15 s on
+`loop-v0`'s 1,000 paths, and the command below, with its matrix, about 33 s (the demo,
+measured 2026-12-08). Before step 2 a card took about 1.5 minutes on 100 paths.
 
 ```bash
 uv sync --group owl
@@ -49,7 +51,7 @@ ANALYST_AGENT_ENGINES=owl uv run analyst-agent counterfactual --scenario social_
 | Playbook ID | Tool | Module | State |
 | --- | --- | --- | --- |
 | F1 | Scenario library | `scenarios.py` | Built. Runs are keyed on the resolved values, not the version string. The toy and Owl libraries hold placeholder values. |
-| F2 | Strategy forms | `strategies.py` | Schedule, and commit and recourse. The rule form raises `NotImplementedError`. `strategy_from_optimize` carries the run's strategy in. |
+| F2 | Strategy forms | `strategies.py` | Schedule, commit and recourse, and (since MVP1 step 2) rule, which the Owl engine's replay simulator carries; the optimizers refuse it. `strategy_from_optimize` carries the run's strategy in. |
 | F3 | Shock bank | `shocks.py` | Built, in both draw modes, from the run's market sets. Its fingerprint covers the drawn values. |
 | F4 | Run record and cache | `records.py` | Built. Records go to the run's log with the version manifest. |
 | G1 | `resolve_under` | `workbench.py` | Built on the toy, Owl and Gurobi engines |
@@ -77,8 +79,8 @@ sensitivities, stress paths, attribution, the hedged solve and the rest) are not
   gap.
 - Every row carries the strategy form it was computed under. The optimizer row uses
   the form passed in (default commit and recourse, one year). Simulated rows use the
-  simulator's own form: `schedule` for the toy, `commit_and_recourse:1` (with
-  hindsight) for Owl.
+  simulator's own form: `schedule` for the toy, `rule` for Owl (the replay, since MVP1
+  step 2; before it, `commit_and_recourse:1` with hindsight).
 - A strategy that beats a scenario's optimum by more than the gap stops the card and
   the matrix (`RegretInvariantError`) when the optimizer is exact (the toy, Gurobi):
   an engine is then wrong. Owl's optimizer is not exact (`exact = False`), so there

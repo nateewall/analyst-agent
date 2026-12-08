@@ -50,6 +50,10 @@ class PlanResponse(Frozen):
     request_id: str
     status: Status
     reason_code: str | None = None
+    # On a hand-off, what the engine said, for the advisor: for example "The fast
+    # simulator does not yet cover pension income, so this plan needs an advisor's
+    # review." None otherwise.
+    note: str | None = None
     plan_id: str | None = None
     comparison: Comparison | None = None
     claims: ExplanationPacket | None = None

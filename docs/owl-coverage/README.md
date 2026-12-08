@@ -2,6 +2,18 @@
 
 As of 2026-12-06, for `owlplanner` 2026.11.19 with `highspy` 1.16.1 and adapter version 2.
 
+**Since MVP1 step 2 (2026-12-08), the Owl engine no longer simulates with Owl.** Owl
+still optimizes; the simulator is the replay (`engines/owl/replay/`), which plays the
+optimized plan forward by a fixed rule (V0) and the base plan by the fixed order (B0).
+A simulation takes a few seconds on 1,000 paths. Where this page describes simulated
+paths, run times or the unfunded rate, it describes the per-path Owl simulator that
+step 2 replaced. The replay's figures for every MVP1 record are in
+[benchmark/mvp1/replay_table.md](../../benchmark/mvp1/replay_table.md). The replay reads
+a case as Owl's solve does: balances on 1 January, Social Security after the earnings
+test, and Owl's limit on Roth draws before 59½. What it refuses is listed in the agent
+spec, under
+[Owl, the prototype engine](../agent-spec/README.md#owl-the-prototype-engine).
+
 This page answers three questions about Owl, the prototype engine:
 
 - Which capabilities from the original project plan can Owl support?
@@ -195,9 +207,10 @@ success). The rest wait for the supplied weakness library.
 - Contribution, catch-up and HSA limits.
 - Head of household filing.
 - Replaying a fixed strategy. Owl has no way to pin withdrawals, so every simulated
-  path re-plans them.
+  path re-plans them. (Since step 2 the replay does this outside Owl.)
 - Unfunded amounts. Owl re-plans rather than leave a gap, so the unfunded rate is
-  always zero.
+  always zero. (The replay can leave a gap; its unfunded rate is not defined yet, so
+  the engine still reports zero.)
 - A bracket-target conversion rule.
 - A proven optimum. Its loop can settle at different points: about 0.4-0.7% apart for
   an optimized plan, and up to 9.1% apart for heirs on one simulated path, depending on
@@ -225,6 +238,9 @@ Owl holds is an adapter change, likely cheap but not measured.
 The coverage table has the detail and the citations.
 
 ## What one simulated path does (and why it is slow)
+
+This section describes the per-path Owl simulator, which MVP1 step 2 replaced with the
+replay.
 
 One path is one complete Owl solve of the whole plan (35 years for the demo). The path
 supplies that path's yearly returns and inflation, and the committed Roth conversions
@@ -527,6 +543,10 @@ only +0.9% (SS taxability) and +3.4% (ACA). An optimum 14% or 30% above what the
 simulated figures support would mislead.
 
 ## Speed options
+
+These options were for the per-path Owl simulator. MVP1 step 2 took the last one, a
+replay simulator, with its own rules (V0 and B0) rather than the fixed schedule
+measured here.
 
 **Safe to adopt now**, in order of value, all measured on the demo unless marked:
 

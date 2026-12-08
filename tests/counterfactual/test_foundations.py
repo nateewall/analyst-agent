@@ -16,9 +16,16 @@ from analyst_agent.counterfactual import (
     ShockBank,
     Strategy,
     StrategyForm,
+    evaluate_fixed,
     plan_version,
 )
-from analyst_agent.counterfactual.toy import conversion, toy_bank, toy_library
+from analyst_agent.counterfactual.toy import (
+    ToyOptimizer,
+    conversion,
+    toy_bank,
+    toy_library,
+    toy_workbench,
+)
 
 # F1 --------------------------------------------------------------------------
 
@@ -80,8 +87,19 @@ def test_carry_key_names_the_form():
     assert Carry().key == "commit_and_recourse:1"
     assert Carry(StrategyForm.COMMIT_AND_RECOURSE, 3).key == "commit_and_recourse:3"
     assert Carry(StrategyForm.SCHEDULE).key == "schedule"
-    with pytest.raises(NotImplementedError):
-        Carry(StrategyForm.RULE)
+    assert Carry(StrategyForm.RULE).key == Carry("rule").key == "rule"
+
+
+def test_the_toy_optimizer_refuses_a_strategy_carried_as_a_rule():
+    # Only a simulator carries a strategy as a rule (the Owl engine's replay). An
+    # optimizer fixes decisions, so it refuses the form rather than label a run with it.
+    strategy, rule = conversion(100_000.0, "x"), Carry(StrategyForm.RULE)
+    with pytest.raises(ValueError, match="cannot carry a rule"):
+        ToyOptimizer().evaluate_fixed(strategy, toy_library().resolve("base"), rule)
+    bench = toy_workbench(10)
+    with pytest.raises(ValueError, match="cannot carry a rule"):
+        evaluate_fixed(bench, strategy, "base", rule)
+    assert not bench.store.records  # no run is recorded under the rule form
 
 
 def test_equal_decisions_share_a_fingerprint():

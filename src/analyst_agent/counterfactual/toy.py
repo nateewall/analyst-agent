@@ -16,7 +16,7 @@ from .engines import FixedEvaluation, PathOutcomes, Sensitivity, SolveResult
 from .records import RunStore
 from .scenarios import Assumption, Change, ResolvedScenario, Scenario, ScenarioLibrary
 from .shocks import MarketSetSpec, ShockBank
-from .strategies import SIMULATOR_DEFAULT, Carry, Strategy
+from .strategies import SIMULATOR_DEFAULT, Carry, Strategy, StrategyForm
 from .workbench import Workbench
 
 BALANCE = 500_000.0
@@ -73,6 +73,8 @@ class ToyOptimizer:
     def evaluate_fixed(
         self, strategy: Strategy, scenario: ResolvedScenario, carry: Carry
     ) -> FixedEvaluation:
+        if carry.form is StrategyForm.RULE:
+            raise ValueError("the toy optimizer fixes a conversion amount; it cannot carry a rule")
         # One decision in one year, so the schedule and commit forms coincide here.
         planned = strategy.decisions["conversion"][0]
         funded = min(planned, self.balance)

@@ -11,7 +11,7 @@ from analyst_agent.contracts import PlanDocument
 from analyst_agent.fixtures import job_loss_at_58, job_loss_at_58_owl
 from analyst_agent.placeholders import MarketSet
 
-# The contract does not depend on the number of paths, and Owl solves every path.
+# The contract does not depend on the number of paths, so a few keep it quick.
 CONTRACT_MARKET = MarketSet("contract-v0", 8, 1001, "run")
 
 

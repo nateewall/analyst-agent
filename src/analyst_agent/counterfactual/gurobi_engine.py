@@ -169,6 +169,8 @@ class GurobiOptimizer:
     def evaluate_fixed(
         self, strategy: Strategy, scenario: ResolvedScenario, carry: Carry
     ) -> FixedEvaluation:
+        if carry.form is StrategyForm.RULE:
+            raise ValueError("this engine fixes decisions by year; it cannot carry a rule")
         model = self.builder.build(scenario.assumptions)
         for name, variables in self.builder.decision_vars(model).items():
             if name not in strategy.decisions:

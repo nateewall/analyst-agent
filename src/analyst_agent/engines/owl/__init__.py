@@ -11,10 +11,14 @@ One `owl_engines` factory serves both seams: the single run's `Optimizer` and
 (`Engines.counterfactual`). Both run on `core.OwlCore`, so the counterfactual base
 column reproduces the single run's figures exactly on the same market set.
 
+Owl optimizes; it does not simulate. The simulator is the replay (`replay/`): the
+optimized plan's own rule, V0, and the fixed order for the base plan, B0, played
+forward on every market path with no Owl solve and no hindsight. A plan the replay
+does not cover is handed to the advisor with a note (`replay.gate`).
+
 Plans are Owl cases (`case.OWL_SCHEMA`); see `case.py` for the body, `market.py` for
-the assumptions and scenario library, and `core.py` for how Owl's figures are made
-and what they mean. Read core.py before quoting a figure: every simulated path is an
-Owl re-optimization with the committed Roth conversions pinned, not a replay.
+the assumptions and scenario library, `core.py` for how Owl's figures are made and
+what they mean, and `replay/` for the two rules. Read core.py before quoting a figure.
 """
 
 import threading
@@ -51,8 +55,13 @@ OWL_VERSION_PIN = "2026.11.19"
 # The adapter's own version: it decides how Owl's output becomes figures, so a change
 # here changes the figures as much as a new Owl release. Bump it with any such change.
 # 3: Owl's today is pinned to the planning date (clock.py). 4: a plan that cannot fund
-# its stated need is judged at the most it can fund (core.OwlCore.need).
-ADAPTER_VERSION = "4"
+# its stated need is judged at the most it can fund (core.OwlCore.need). 5: the
+# simulator is the replay: V0 for the optimized plan, the fixed order B0 for the base
+# plan (replay/).
+ADAPTER_VERSION = "5"
+# The replay's own version, on the simulator's: the rules revision (replay.RULE_REVISION),
+# with the base plan's fixed order and the rescue of a path within the solve's precision.
+REPLAY_VERSION = "replay1-v0r20261206b"
 
 __all__ = ["OWL_SCHEMA", "OwlCore", "OwlCase", "owl_engines", "owl_library"]
 
@@ -66,20 +75,22 @@ def _owl_version() -> str:
 
 
 class _Cores:
-    """One OwlCore per plan content, kept for a few plans so the spending need and the
-    validated case are not rebuilt on every call."""
+    """One OwlCore per plan content, kept for a few plans so the spending need, the
+    validated case and the solved plans the replay reads are not rebuilt on every call.
+    A core that drops out is rebuilt; it recovers the base optimum (core.solved_for)."""
 
-    def __init__(self, size: int = 8) -> None:
+    def __init__(self, version: str, size: int = 8) -> None:
         self._cores: OrderedDict[str, OwlCore] = OrderedDict()
         self._lock = threading.Lock()
         self._size = size
+        self.version = version  # the optimizer's, which the core's solves come from
 
-    def get(self, plan: PlanDocument, version: str) -> OwlCore:
+    def get(self, plan: PlanDocument) -> OwlCore:
         key = plan_version(plan)
         with self._lock:
             core = self._cores.get(key)
             if core is None:
-                core = OwlCore(OwlCase.from_document(plan), version)
+                core = OwlCore(OwlCase.from_document(plan), self.version)
                 self._cores[key] = core
                 if len(self._cores) > self._size:
                     self._cores.popitem(last=False)
@@ -95,14 +106,14 @@ class OwlOptimizer:
         self._cores, self.version = cores, version
 
     def optimize(self, plan: PlanDocument, strategy_id: str) -> OptimizeResult:
-        core = self._cores.get(plan, self.version)
+        core = self._cores.get(plan)
         need = None
         try:
             if core.case.objective == "maxBequest":
                 need = core.need()
                 solved, objective = need.optimum, need.objective
             else:
-                solved, objective = core.settle(core.build_base), core.case.objective
+                solved, objective = core.optimum(), core.case.objective
         except SolveFailed as error:
             raise CannotRepresent(f"Owl could not solve the plan: {error}") from None
         strategy = core.strategy(solved, "Recommended", "recommended", BASE)
@@ -147,15 +158,17 @@ class OwlSimulator:
     def simulate(
         self, plan: PlanDocument, solution: OptimizeResult | None, market_set: MarketSet
     ) -> SimulateResult:
-        core = self._cores.get(plan, self.version)
+        """The base plan (``solution=None``) replayed by the fixed order, or the
+        optimizer's strategy replayed by its own rule, on the market set's paths."""
+        core = self._cores.get(plan)
         if solution is None:
             strategy = core.as_it_stands()
         else:
             strategy = strategy_from_optimize(solution)
         bank = market.bank_for(market_set, core.horizon())
-        scenario = market.owl_library().resolve(BASE)
+        scenario = market.replay_library().resolve(BASE)
         try:
-            outcomes = core.simulate(strategy, scenario, bank, OWL_SIMULATOR_CARRY)
+            outcomes = core.simulate(strategy, scenario, bank, REPLAY_CARRY)
         except SolveFailed as error:
             raise CannotRepresent(str(error)) from None
         return SimulateResult(
@@ -163,13 +176,15 @@ class OwlSimulator:
             strategy_id=solution.strategy_id if solution else None,
             metrics=dict(outcomes.figures),
             unfunded_rate=outcomes.unfunded_rate,
+            empty_account_draws=dict(outcomes.empty_account_draws),
         )
 
 
 # the counterfactual tools -------------------------------------------------------
 
-# Each path pins the first year's Roth conversions and re-plans the rest with hindsight.
-OWL_SIMULATOR_CARRY = Carry(StrategyForm.COMMIT_AND_RECOURSE, 1)
+# The replay carries a strategy as its rule on every path: the solved plan's shares of
+# each balance (V0), or the fixed order (B0). Nothing is re-planned along a path.
+REPLAY_CARRY = Carry(StrategyForm.RULE)
 
 
 class OwlScenarioOptimizer:
@@ -180,9 +195,9 @@ class OwlScenarioOptimizer:
     # strategy's conversions can lead it to one up to about 1% higher on a couple's case.
     exact = False
 
-    def __init__(self, core: OwlCore) -> None:
+    def __init__(self, core: OwlCore, version: str) -> None:
         self.core = core
-        self.version = core.version
+        self.version = version
 
     def resolve_under(self, scenario: ResolvedScenario) -> SolveResult:
         objective, options = self.core.optimum_objective()
@@ -260,31 +275,37 @@ class OwlScenarioOptimizer:
 
 
 class OwlScenarioSimulator:
-    """M1 on Owl, for one plan."""
+    """M1 on Owl, for one plan: the replay, as the single run's simulator."""
 
-    carry = OWL_SIMULATOR_CARRY
+    carry = REPLAY_CARRY
 
-    def __init__(self, core: OwlCore) -> None:
+    def __init__(self, core: OwlCore, version: str) -> None:
         self.core = core
-        self.version = core.version
+        self.version = version
 
     def simulate_under(self, strategy: Strategy, scenario: ResolvedScenario, bank):
         return self.core.simulate(strategy, scenario, bank, self.carry)
 
 
 class OwlCounterfactualEngines:
-    def __init__(self, cores: _Cores, version: str) -> None:
-        self._cores, self.version = cores, version
+    def __init__(self, cores: _Cores, optimizer_version: str, simulator_version: str) -> None:
+        self._cores = cores
+        self.optimizer_version, self.simulator_version = optimizer_version, simulator_version
+        self.version = f"{optimizer_version}+{simulator_version}"
 
     def library(self):
-        return market.owl_library()
+        """Scenario library v0 without the scenarios the replay refuses (longer_life)."""
+        return market.replay_library()
 
     def for_plan(self, plan: PlanDocument):
-        core = self._cores.get(plan, self.version)
-        return OwlScenarioOptimizer(core), OwlScenarioSimulator(core)
+        core = self._cores.get(plan)
+        return (
+            OwlScenarioOptimizer(core, self.optimizer_version),
+            OwlScenarioSimulator(core, self.simulator_version),
+        )
 
     def bank(self, plan: PlanDocument, market_set: MarketSet):
-        core = self._cores.get(plan, self.version)
+        core = self._cores.get(plan)
         return market.bank_for(market_set, core.horizon())
 
 
@@ -302,21 +323,24 @@ def owl_engines(settings: object | None = None) -> Engines:
         raise ImportError(
             "ANALYST_AGENT_ENGINES=owl needs owlplanner: uv sync --group owl"
         ) from error
+    simulator_version = f"{version}+{REPLAY_VERSION}"
     day = (settings if isinstance(settings, Settings) else Settings()).planning_day
     clock.pin(day)
-    cores = _Cores()
+    cores = _Cores(version)
     return Engines(
         optimizer=OwlOptimizer(cores, version),
-        simulator=OwlSimulator(cores, version),
+        simulator=OwlSimulator(cores, simulator_version),
         contract_version=ENGINE_CONTRACT_VERSION,
-        counterfactual=OwlCounterfactualEngines(cores, version),
+        counterfactual=OwlCounterfactualEngines(cores, version, simulator_version),
         planning_date=day.isoformat() if day else None,
     )
 
 
 __all__ += [
+    "ADAPTER_VERSION",
     "OPTIMIZER_DEFAULT",
-    "OWL_SIMULATOR_CARRY",
+    "REPLAY_CARRY",
+    "REPLAY_VERSION",
     "OwlCounterfactualEngines",
     "OWL_VERSION_PIN",
 ]
