@@ -4,6 +4,8 @@ Scope for a fast replay simulator: proportional decision rules on every path, wi
 
 Every number is either measured, with its output file cited, or labelled "estimate". All file paths are relative to the scratchpad, `/tmp/claude-0/-home-user-analyst-agent/a2454e89-90a8-512c-b67b-5bbaf705b71c/scratchpad/`. Times are engine time on the shared 4-core machine, with imports excluded. Each timing ran alone under the CPU lock.
 
+`file:line` citations into `src/` are to the code at commit 7220b7c, before the MVP1 changes; the code has moved since.
+
 Abbreviations used below:
 - **"safe set"**: the speed patch from `docs/owl-coverage/README.md`. It adds a warm start within each solve, `relTol` 1e-3 and a 4-process pool, and keeps damping at 0.3. The README measures a whole Owl run at 11.8 s with it, against 63.5-65 s today.
 - **"today's Owl"**: Owl as committed, on the adapter's 4-thread pool.
@@ -524,7 +526,7 @@ Changes this requires:
 Add a sentence to `claims.py` naming the form. Today it discloses only the path count, at lines 235-247.
 
 **Records, cache key and version:**
-- `ADAPTER_VERSION` becomes "4" ("3" went to the planning-date pin; `engines/owl/__init__.py`). Alternatively, give the simulator its own version suffix, for example `owl-2026.11.19+adapter3+r7c1`, so the optimizer's cache survives. `Engines.version` joins both.
+- Bump `ADAPTER_VERSION` to the next number ("3" went to the planning-date pin and "4" to the spending-need fallback; `engines/owl/__init__.py`). Alternatively, give the simulator its own version suffix, for example `owl-2026.11.19+adapter3+r7c1`, so the optimizer's cache survives. `Engines.version` joins both.
 - The counterfactual run key (`workbench.py:176-185`) already includes `carry.key`. With the rule id and check spec in the key, nothing else changes.
 - The tail check gets its own `RunKind`, `"tail_resolve"` (`records.py:22`), keyed by scenario id, values hash, strategy fingerprint, bank fingerprint and tail spec (fraction, ranking, rule id). Turning tails on or off then never invalidates a cached replay.
 - The single-run harness record (`harness/run.py:92-115`) has no form field. Put the form in the version string.

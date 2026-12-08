@@ -20,7 +20,13 @@ Owl re-optimization with the committed Roth conversions pinned, not a replay.
 import threading
 from collections import OrderedDict
 
-from ...contracts import OptimizeResult, PlanDocument, SimulateResult, YearCashflow
+from ...contracts import (
+    OptimizeResult,
+    PlanDocument,
+    SimulateResult,
+    SpendingNeed,
+    YearCashflow,
+)
 from ...counterfactual import (
     BASE,
     OPTIMIZER_DEFAULT,
@@ -44,7 +50,9 @@ from .core import NotSettled, OwlCore
 OWL_VERSION_PIN = "2026.11.19"
 # The adapter's own version: it decides how Owl's output becomes figures, so a change
 # here changes the figures as much as a new Owl release. Bump it with any such change.
-ADAPTER_VERSION = "3"  # 3: Owl's today is pinned to the planning date (clock.py)
+# 3: Owl's today is pinned to the planning date (clock.py). 4: a plan that cannot fund
+# its stated need is judged at the most it can fund (core.OwlCore.need).
+ADAPTER_VERSION = "4"
 
 __all__ = ["OWL_SCHEMA", "OwlCore", "OwlCase", "owl_engines", "owl_library"]
 
@@ -88,9 +96,13 @@ class OwlOptimizer:
 
     def optimize(self, plan: PlanDocument, strategy_id: str) -> OptimizeResult:
         core = self._cores.get(plan, self.version)
-        scenario = market.owl_library().resolve(BASE)
+        need = None
         try:
-            solved = core.settle(lambda: core.build(scenario))
+            if core.case.objective == "maxBequest":
+                need = core.need()
+                solved, objective = need.optimum, need.objective
+            else:
+                solved, objective = core.settle(core.build_base), core.case.objective
         except SolveFailed as error:
             raise CannotRepresent(f"Owl could not solve the plan: {error}") from None
         strategy = core.strategy(solved, "Recommended", "recommended", BASE)
@@ -112,10 +124,19 @@ class OwlOptimizer:
             strategy_id=strategy_id,
             plan_id=plan.plan_id,
             yearly=yearly,
-            objective=core.case.objective,
+            objective=objective,
             objective_value=solved.objective_value,
             decisions=dict(strategy.decisions),
             first_year=strategy.first_year,
+            need=None
+            if need is None
+            else SpendingNeed(
+                stated=need.stated,
+                judged_at=need.judged_at,
+                short=need.short,
+                fundable=need.fundable,
+                note=need.note,
+            ),
         )
 
 
@@ -164,7 +185,8 @@ class OwlScenarioOptimizer:
         self.version = core.version
 
     def resolve_under(self, scenario: ResolvedScenario) -> SolveResult:
-        solved = self.core.settle(lambda: self.core.build(scenario))
+        objective, options = self.core.optimum_objective()
+        solved = self.core.settle(lambda: self.core.build(scenario), objective=objective, **options)
         base = scenario.scenario_id == BASE
         strategy = self.core.strategy(
             solved,
@@ -181,8 +203,17 @@ class OwlScenarioOptimizer:
     ) -> FixedEvaluation:
         pins = self.core.pins(strategy, carry)
         whole = self.core.pinned_whole(strategy, carry)
+        # Outside the try: a plan whose need cannot be resolved is not evidence that the
+        # strategy is infeasible.
+        objective, options = self.core.optimum_objective()
         try:
-            solved = self.core.settle(lambda: self.core.build(scenario), pins=pins, whole=whole)
+            solved = self.core.settle(
+                lambda: self.core.build(scenario),
+                pins=pins,
+                whole=whole,
+                objective=objective,
+                **options,
+            )
         except NotSettled:
             raise  # not evidence that the strategy is infeasible
         except SolveFailed:
@@ -192,6 +223,7 @@ class OwlScenarioOptimizer:
     def sensitivities(self, scenario: ResolvedScenario) -> tuple[Sensitivity, ...]:
         """Central differences by re-solving: Owl's duals price no return, inflation or
         tax assumption, because those are coefficients of its model."""
+        objective, options = self.core.optimum_objective()
         library = market.owl_library()
         rows = []
         for name in scenario.assumptions:
@@ -210,7 +242,9 @@ class OwlScenarioOptimizer:
             for point in points:
                 moved = dict(scenario.assumptions)
                 moved[name] = point
-                solved = self.core.settle(lambda moved=moved: self.core.case.build(moved))
+                solved = self.core.settle(
+                    lambda moved=moved: self.core.case.build(moved), objective=objective, **options
+                )
                 values.append(solved.objective_value)
             rows.append(
                 Sensitivity(

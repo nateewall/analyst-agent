@@ -4,7 +4,15 @@ from .claims import Claim, ClaimKind, ExplanationPacket, Tag
 from .common import Frozen
 from .envelopes import Manifest, PlanRequest, PlanResponse, Render, RunEnvelope, Status
 from .plans import PlanDocument
-from .runs import Figure, OptimizeResult, RunRecord, SimulateResult, Subject, YearCashflow
+from .runs import (
+    Figure,
+    OptimizeResult,
+    RunRecord,
+    SimulateResult,
+    SpendingNeed,
+    Subject,
+    YearCashflow,
+)
 from .weaknesses import (
     Better,
     Comparison,
@@ -26,6 +34,7 @@ __all__ = [
     "Manifest",
     "MetricChange",
     "OptimizeResult",
+    "SpendingNeed",
     "PlanDocument",
     "PlanRequest",
     "PlanResponse",

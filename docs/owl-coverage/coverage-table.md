@@ -4,6 +4,9 @@ As of 2026-12-06. Every capability the original project plan asks for, what Owl 
 with it, what the prototype does, and the cost in time on Owl. The summary, the
 contribution gap and the speed analysis are in [README.md](README.md).
 
+`file:line` citations into `src/` are to the code at commit 7220b7c, before the MVP1
+changes; the code has moved since.
+
 **Columns.**
 
 - **Weight:** how much the plan leans on the capability (central, supporting, minor).

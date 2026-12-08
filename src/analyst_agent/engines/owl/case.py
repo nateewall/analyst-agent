@@ -6,8 +6,15 @@ The plan body for Owl (``PlanDocument.schema_version == "owl-case-1"``) is:
       "case": { ... },        # an Owl case in Owl's own TOML/dict schema
       "timeseries": {         # optional: other income and one-off items by person and year
         "<name>": {"years": [2026, 2027], "other inc": [12000, 12000], ...}
-      }
+      },
+      "source": { ... }       # optional: where the plan came from, which Owl does not read
     }
+
+``source`` records where the plan came from, such as the benchmark record it was
+converted from (benchmark/mvp1/convert.py). The adapter reads one key of it: when
+``as_of_year`` is given, the plan's money is as of that year, and the plan is refused
+unless Owl's plans start in that year (the planning date's), since its ages and
+balances would otherwise be a year or more out.
 
 The prototype covers people in retirement only. A case with wages, months worked or a
 contribution to any account in a plan year is out of scope (`OutOfScope`), and the run
@@ -170,10 +177,11 @@ class OwlCase:
                 f"the Owl engine reads plans in schema {OWL_SCHEMA!r}, not {plan.schema_version!r}"
             )
         body = plan.body
-        unknown = set(body) - {"case", "timeseries"}
+        unknown = set(body) - {"case", "timeseries", "source"}
         if unknown or "case" not in body:
             raise _refuse(
-                f"the body holds 'case' and optionally 'timeseries', not {sorted(unknown)}"
+                "the body holds 'case' and optionally 'timeseries' and 'source', not "
+                f"{sorted(unknown)}"
             )
         case = copy.deepcopy(dict(body["case"]))
         _check_sections(case)
@@ -213,6 +221,7 @@ class OwlCase:
         except ValueError:
             raise _refuse("basic_info.date_of_birth must be YYYY-MM-DD dates") from None
         _check_timeseries(timeseries, names, first_year, last_years)
+        _check_source(body.get("source"), first_year)
         return cls(plan.plan_id, case, timeseries, names, objective, options, unit)
 
     def build(self, assumptions: Mapping[str, float]):
@@ -253,6 +262,24 @@ class OwlCase:
         if self.timeseries:
             _apply_timeseries(plan, self.timeseries)
         return plan
+
+
+def _check_source(source: object, first_year: int) -> None:
+    if source is None:
+        return
+    if not isinstance(source, Mapping):
+        raise _refuse("the body's 'source' must be a mapping")
+    as_of = source.get("as_of_year")
+    if as_of is None:
+        return
+    if isinstance(as_of, bool) or not isinstance(as_of, int):
+        raise _refuse(f"source.as_of_year must be a year, not {as_of!r}")
+    if as_of != first_year:
+        raise _refuse(
+            f"the plan's money is as of {as_of}, but Owl plans start in the planning year, "
+            f"{first_year}: age the household and restate the balances, or set the planning "
+            f"date in {as_of}"
+        )
 
 
 def _check_sections(case: dict) -> None:

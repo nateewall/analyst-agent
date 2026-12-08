@@ -252,8 +252,16 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
   rule (0.1% of the objective, Owl's $100 absolute tolerance on its own objective, or
   looser `relTol` and `gap` the case sets, widened when the loop oscillates). When two
   solves are compared, each one's gap is taken on its own objective and the two add.
-  A loop that stops because an iteration cannot be solved is not an optimum, and the
-  plan is handed to the advisor (`cannot_represent`).
+  A loop that stops because an iteration cannot be solved is not an optimum.
+- **The spending need.** A maximum-bequest case states a need (`netSpending`). When
+  Owl cannot settle the largest estate that funds it (no plan is feasible, or the
+  loop does not settle), the plan is solved for the most it can spend instead. If
+  that is below the need, the plan is short: the spending plan is recommended, and
+  both the base plan and the recommended one are judged at what the plan can fund.
+  Otherwise the need is still the level judged. The optimizer's result carries the
+  stated need, the level judged, and the most the plan can fund (`SpendingNeed`), and
+  the run log records them. Only when Owl can do neither is the plan handed to the
+  advisor (`cannot_represent`).
 - **Owl's optimum is not proven.** Another strategy's conversions can lead Owl's loop
   to a better point than its own optimum: about 0.7% better on a couple's case. Owl's
   optimizer therefore declares itself not exact. Where a strategy beats the optimum,
@@ -264,8 +272,8 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
   replay a fixed strategy, so each path pins the committed Roth conversions, holds the
   claiming ages, and re-plans everything else knowing that path. The base plan as it
   stands is "no Roth conversions in any year"; the optimized plan commits its first
-  year. A path succeeds when Owl can still fund the spending need on it: the case's
-  `netSpending` for a maximum-bequest case, otherwise the base plan's maximum
+  year. A path succeeds when Owl can still fund the spending need on it: the need as
+  resolved above for a maximum-bequest case, otherwise the base plan's maximum
   first-year spending under the base assumptions. This is optimistic next to a fixed
   schedule.
 - **Figures and limits.**
@@ -399,7 +407,7 @@ records and nothing else.
 | --- | --- | --- |
 | `request` | Entry point | Plan ID, schema version, render, market set, or the refusal code |
 | `input_snapshot` | Evaluate | Plan hash, schema version, market set |
-| `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, objective value |
+| `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
 | `weakness_evaluation` | Evaluate, Compare | Run ID, subject, library version, input hash, every measure |
 | `comparison` | Compare | Every metric change and weakness change |
 | `render` | Explain | Packet ID, model that served the call, declined or not, input and output tokens, seconds |

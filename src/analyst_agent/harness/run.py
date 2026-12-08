@@ -86,6 +86,12 @@ class Harness:
                 metrics=record.simulate.metrics if record.simulate else None,
                 unfunded_rate=record.simulate.unfunded_rate if record.simulate else None,
                 objective_value=record.optimize.objective_value if record.optimize else None,
+                objective=record.optimize.objective if record.optimize else None,
+                need=(
+                    record.optimize.need.model_dump(mode="json")
+                    if record.optimize and record.optimize.need
+                    else None
+                ),
             )
         return record, {**state.runs, record.run_id: record}
 

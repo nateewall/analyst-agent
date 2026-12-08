@@ -35,8 +35,19 @@ How Owl is used, and what that means for the figures:
   claiming ages held at the plan's values; everything else is re-planned knowing the
   whole path. That is commit and recourse with hindsight, and it is optimistic next
   to a fixed schedule. The simulator's form is recorded on every figure.
+- **The need** (`OwlCore.need`). A maxBequest case states a spending need
+  (``netSpending``), and the recommended plan is the largest estate that funds it
+  under the base assumptions. When Owl cannot settle that plan (no plan is feasible,
+  or the loop does not settle), the plan is solved for the most it can spend instead
+  (maxSpending, no bequest). If that is below the need, the plan is short: the
+  spending plan is recommended, and every path, for the base plan and the recommended
+  one alike, is judged at what the plan can fund. If it is not below the need, the
+  need is fundable and is still the level judged; the spending plan is recommended,
+  since the estate plan did not settle. The counterfactual tools then solve for the
+  most the plan can spend in every scenario too (`OwlCore.optimum_objective`), so
+  every column solves what the optimizer solved.
 - **Success.** A path succeeds when Owl can still fund the spending need on it: the
-  case's ``netSpending`` for a maxBequest case, or for a maxSpending case the base
+  resolved need (above) for a maxBequest case, or for a maxSpending case the base
   plan's maximum first-year spending under the base assumptions. Owl never leaves a
   planned withdrawal unfunded (it re-plans instead), so the unfunded rate is always
   zero.
@@ -109,6 +120,22 @@ class Solved:
     gap: float  # relative: the loop's precision on this objective
 
 
+@dataclass(frozen=True)
+class Need:
+    """A maxBequest case's spending need, resolved under the base assumptions."""
+
+    stated: float  # the case's netSpending, today's dollars a year
+    judged_at: float  # what every path must fund: stated, or fundable when short
+    fundable: float | None  # the most the plan can fund, when it was solved for
+    objective: str  # what the recommended plan was solved for
+    note: str | None
+    optimum: Solved  # the recommended plan, settled under the base assumptions
+
+    @property
+    def short(self) -> bool:
+        return self.judged_at < self.stated
+
+
 def _owl_objective(plan, objective: str, options: dict) -> float:
     """Owl's own objective for maxSpending, in dollars: lifetime real spending,
     discounted by ``timePreference``, over the profile's first-year factor (Owl's
@@ -139,6 +166,7 @@ class OwlCore:
         self.case = case
         self.version = version
         self._target: float | None = None
+        self._need: Need | None = None
         self._horizon: int | None = None
 
     # building and solving ----------------------------------------------------
@@ -210,18 +238,26 @@ class OwlCore:
         *,
         pins: Callable[[object], None] | None = None,
         whole: bool = False,
+        objective: str | None = None,
+        **options,
     ) -> Solved:
         """Solve, then solve again with the first solve's Roth conversions pinned in every
         year, and keep the better. Owl's loop can settle at different points depending on
         where it starts; the second solve starts elsewhere, and the spread between the
         two is added to the gap. A solve already pinned in every year (``whole``) has
-        nothing left to re-plan, so it is solved once."""
-        first = self.solve(build(), pins=pins)
+        nothing left to re-plan, so it is solved once. ``objective`` and ``options``
+        override the case's for both solves."""
+        first = self.solve(build(), pins=pins, objective=objective, **options)
         if whole:
             return first
         own = self.strategy(first, "settled", "scenario_optimum", BASE)
         try:
-            second = self.solve(build(), pins=self.pins(own, Carry(StrategyForm.SCHEDULE)))
+            second = self.solve(
+                build(),
+                pins=self.pins(own, Carry(StrategyForm.SCHEDULE)),
+                objective=objective,
+                **options,
+            )
         except SolveFailed:
             return first
         if second.objective_value > first.objective_value:
@@ -317,11 +353,62 @@ class OwlCore:
 
     # the spending need -------------------------------------------------------
 
+    def need(self) -> Need:
+        """A maxBequest case's spending need, resolved once under the base assumptions
+        (see "The need" above). Raises `SolveFailed` when Owl can neither fund the need
+        nor find the most the plan can fund, `NotSettled` if the second solve did not
+        settle."""
+        if self.case.objective != "maxBequest":
+            raise ValueError("only a maxBequest case states a spending need")
+        if self._need is None:
+            self._need = self._resolve_need()
+        return self._need
+
+    def _resolve_need(self) -> Need:
+        stated = float(self.case.options["netSpending"]) * self.case.unit
+        try:
+            estate = self.settle(self.build_base)
+        except SolveFailed as error:
+            at_need = str(error)
+        else:
+            return Need(stated, stated, None, "maxBequest", None, estate)
+        try:
+            spending = self.settle(
+                self.build_base, objective="maxSpending", **self._spending_options()
+            )
+        except SolveFailed as error:
+            # Keep the second failure's kind: a loop that did not settle is not proof
+            # that the plan is infeasible, and callers tell the two apart.
+            raise type(error)(
+                f"Owl cannot fund the stated need ({at_need}) or find the most the plan "
+                f"can fund ({error})"
+            ) from None
+        fundable = spending.objective_value
+        if fundable < stated:
+            note = (
+                f"the plan cannot fund the stated need under the base assumptions "
+                f"({at_need}); it is judged at the most it can fund"
+            )
+            return Need(stated, fundable, fundable, "maxSpending", note, spending)
+        note = (
+            f"Owl could not settle the largest estate at the stated need ({at_need}); the "
+            f"plan that spends the most funds the need, so it is recommended"
+        )
+        return Need(stated, stated, fundable, "maxSpending", note, spending)
+
+    def optimum_objective(self) -> tuple[str | None, dict]:
+        """The objective and options every optimum of this plan is solved with, in any
+        scenario: the plan's own (None, no options), or the most it can spend when its
+        need fell back to that under the base assumptions (see "The need")."""
+        if self.case.objective == "maxBequest" and self.need().objective == "maxSpending":
+            return "maxSpending", self._spending_options()
+        return None, {}
+
     def target(self) -> float:
         """The spending need a path must fund, in today's dollars per year."""
         if self._target is None:
             if self.case.objective == "maxBequest":
-                self._target = float(self.case.options["netSpending"]) * self.case.unit
+                self._target = self.need().judged_at
             else:
                 base = self.build_base()
                 solved = self.solve(

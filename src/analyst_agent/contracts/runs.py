@@ -17,6 +17,24 @@ class YearCashflow(Frozen):
     withdrawal: float
 
 
+class SpendingNeed(Frozen):
+    """The spending need a plan's figures are judged at, when the plan states one.
+
+    ``stated`` is the plan's need, in today's dollars a year. ``judged_at`` is what
+    every simulated path must fund, for the base plan and the optimized one alike: the
+    stated need, or, when the engine finds the plan cannot fund it under its base
+    assumptions (``short``), the most it can (``fundable``). ``fundable`` is None when
+    the engine did not need to solve for it. ``note`` says how the need was resolved
+    when it was not simply funded.
+    """
+
+    stated: float
+    judged_at: float
+    short: bool
+    fundable: float | None = None
+    note: str | None = None
+
+
 class OptimizeResult(Frozen):
     """The optimizer's recommendation: a strategy of yearly cashflows.
 
@@ -25,6 +43,10 @@ class OptimizeResult(Frozen):
     ``roth_conversion:Ann``) has one value per plan year, year 0 being the plan's first
     year, in nominal dollars. The counterfactual tools carry a strategy into a scenario
     through ``decisions`` (`counterfactual.strategy_from_optimize`).
+
+    ``objective`` is what the strategy was solved for, which can differ from the plan's
+    own objective: a plan that cannot fund its stated need is solved for the most it
+    can spend (``need``).
     """
 
     strategy_id: str
@@ -36,6 +58,8 @@ class OptimizeResult(Frozen):
     decisions: dict[str, tuple[float, ...]] = Field(default_factory=dict)
     # Calendar year of decisions[...][0], when the engine dates its plans.
     first_year: int | None = None
+    # The spending need the figures are judged at, when the plan states one.
+    need: SpendingNeed | None = None
 
 
 class SimulateResult(Frozen):
