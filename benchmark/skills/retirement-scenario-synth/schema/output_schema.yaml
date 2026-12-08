@@ -1,7 +1,7 @@
 # Output schema for retirement-scenario-synth, record_version 0.1.0
 # Describes the three fenced YAML blocks the skill must output, in order:
 #   1. assumptions    (list of strings)
-#   2. record_params  (a sampling range for every field of the 29-field benchmark record)
+#   2. record_params  (a sampling range for every field of the 30-field benchmark record)
 #   3. label          (answer key for the mccheck Monte Carlo checker)
 #
 # scripts/check_output.py enforces this contract. Field meanings and expansion rules
@@ -17,13 +17,13 @@ output_blocks:
     type: mapping
     required: true
     top_level_keys:
-      permutation:    {type: string, pattern: "^(IV|CU|BU|TC|CC|SR|RM|RP|IN|EA|BR)-[1-8]$"}
+      permutation:    {type: string, pattern: "^(IV|CU|BU|TC|CC|SR|RM|RP|IN|EA|BR|GI)-[1-8]$"}
       claim:          {type: string, note: "test id matching the code"}
       persona:        {type: string}
       as_of:          {type: string, fixed: "2026-01"}
       record_version: {type: string, fixed: "0.1.0"}
       helpers:        {type: mapping, optional: true, note: "draw-only values; names start with _"}
-      fields:         {type: mapping, note: "all 29 record fields, in record order, each a range leaf"}
+      fields:         {type: mapping, note: "all 30 record fields, in record order, each a range leaf"}
       constraints:    {type: list_of_expressions, note: "the sampler redraws when any is false"}
 
   - name: label
@@ -37,7 +37,7 @@ output_blocks:
         item_fields:
           id:       {type: enum, values: [income_valley, catch_up_gap, bracket_usage, capacity_room,
                                           capacity_overflow, shortfall_risk, rmd_pressure, roth_phaseout,
-                                          inherited_10yr, early_access, ss_bridge, tax_torpedo,
+                                          inherited_10yr, early_access, ss_bridge, income_floor_gap, tax_torpedo,
                                           irmaa_cross, hsa_gap, niit, earnings_test]}
           role:     {type: enum, values: [primary, secondary]}
           expected: {type: enum, values: [present, absent]}
@@ -82,6 +82,7 @@ record_fields:
   - {name: balance_roth,                 type: money}
   - {name: contribution_roth,            type: money_per_year}
   - {name: backdoor_roth_available,      type: boolean}
+  - {name: annuity_ok,                   type: boolean}
   - {name: profit_share_percent,         type: share}
   - {name: match_percent,                type: share}
   - {name: balance_hsa,                  type: money}

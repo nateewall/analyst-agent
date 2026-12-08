@@ -33,6 +33,7 @@ fields:
   balance_roth: {uniform: [900000, 1500000]}
   contribution_roth: {fixed: 0}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {fixed: 0}
   match_percent: {fixed: 0}
   balance_hsa: {uniform: [0, 15000]}
@@ -61,7 +62,7 @@ scenarios:
   strength: clear
   note: household flip; thresholds rescaled, confirm with checker
 opportunities:
-- {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [12000, 30000]}
+- {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [14000, 32000]}
 interactions: []
 difficulty: 2
 traps: []

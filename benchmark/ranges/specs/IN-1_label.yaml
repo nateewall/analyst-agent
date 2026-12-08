@@ -3,7 +3,7 @@ record_version: 0.1.0
 scenarios:
 - {id: inherited_10yr, role: primary, expected: present, strength: clear}
 - {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 84% of light-checker draws}
-- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 92% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 90% of light-checker draws}
 opportunities:
 - {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [70000, 140000]}
 interactions: []

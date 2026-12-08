@@ -32,6 +32,7 @@ fields:
   balance_roth: {uniform: [0.0, 60000.0]}
   contribution_roth: {fixed: 0}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {fixed: 0}
   match_percent: {fixed: 0}
   balance_hsa: {uniform: [0.0, 18000.0]}
@@ -59,7 +60,7 @@ scenarios:
   expected: present
   strength: clear
   note: household flip; thresholds rescaled, confirm with checker
-- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 80% of light-checker draws}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 74% of light-checker draws}
 opportunities:
 - {scenario: ss_bridge, action: delay_claim, years: [claim_year, birth_year + 70], note: 'delay to 70 and bridge from taxable, then pre-tax'}
 interactions: []

@@ -37,6 +37,7 @@ fields:
   balance_roth: {uniform: [0, 100000]}
   contribution_roth: {expr: catch_up_amount(age(2026)) - _gap if roth_catch_up_required(p1) else 0}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {uniform: [0.0, 0.03]}
   match_percent: {uniform: [0.03, 0.06]}
   balance_hsa: {uniform: [0, 30000]}
@@ -62,7 +63,7 @@ scenarios:
   expected: present
   strength: clear
   note: state flip; size range changes
-- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 82% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 74% of light-checker draws}
 opportunities:
 - scenario: catch_up_gap
   action: raise_deferral

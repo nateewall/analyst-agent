@@ -120,6 +120,17 @@ FIELDS_READ = {
         "expenses",
         "health_expenses",
     ],
+    "income_floor_gap": [
+        "ss_income",
+        "ss_age",
+        "expenses",
+        "health_expenses",
+        "balance_pre",
+        "balance_taxable",
+        "balance_roth",
+        "planning_year",
+        "annuity_ok",
+    ],
     "ss_bridge": [
         "ss_age",
         "ss_income",
@@ -310,6 +321,56 @@ def ss_bridge(c: Ctx):
     return (
         ok,
         f"fix {fix.objective - c.res.objective:+.0f}, success {c.success:.2f}->{fix_success:.2f}",
+    )
+
+
+FLOOR_LINE = 0.50  # guaranteed income under half of spending
+FLOOR_TARGET = 0.60  # the fix tops guaranteed income up to this share
+MAX_PREMIUM_SHARE = 0.25  # of investable assets at purchase
+
+
+def floor_fix(c: Ctx):
+    """Delay Social Security to 70 if claiming earlier, then (if annuities are allowed) buy an
+    inflation-adjusted annuity that lifts guaranteed income to 60% of spending, with at most a
+    quarter of investable assets. Returns the fix projection, or None if there is nothing to do."""
+    from . import annuity as A
+
+    rec = c.rec
+    spend = rec["expenses"] + rec["health_expenses"]
+    claim = max(rec["ss_age"], 70.0)
+    ss70 = (
+        rec["ss_income"]
+        * R.claim_factor(claim, rec["birth_year"])
+        / R.claim_factor(rec["ss_age"], rec["birth_year"])
+    )
+    year = c.screen.first_retired_year()
+    income = 0.0
+    if rec.get("annuity_ok", True):
+        start = c.row(year)["start"]
+        investable = start["pre"] + start["taxable"] + start["roth"]
+        a1 = year - rec["birth_year"]
+        a2 = year - rec["spouse_birth_year"] if rec.get("spouse_birth_year") else None
+        cap = MAX_PREMIUM_SHARE * investable * A.payout_rate(a1, a2)
+        income = max(0.0, min(FLOOR_TARGET * spend - ss70, cap))
+    if claim == rec["ss_age"] and income <= 0:
+        return None
+    return project(rec, Options(claim_age=claim, annuity_income=income, annuity_year=year))
+
+
+def income_floor_gap(c: Ctx):
+    rec = c.rec
+    coverage = rec["ss_income"] / (rec["expenses"] + rec["health_expenses"])
+    if coverage >= FLOOR_LINE:
+        return False, f"coverage {coverage:.0%}"
+    if c.success >= 0.85:
+        return False, f"coverage {coverage:.0%}, success {c.success:.2f} on target"
+    fix = floor_fix(c)
+    if fix is None:
+        return False, "no fix available"
+    after = success_probability(fix)
+    return after >= c.success + 0.05, (
+        f"coverage {coverage:.0%}, success {c.success:.2f}->{after:.2f}, "
+        f"premium {fix.annuity_premium:,.0f}"
     )
 
 

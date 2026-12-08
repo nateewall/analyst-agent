@@ -33,6 +33,7 @@ fields:
   balance_roth: {uniform: [0, 100000]}
   contribution_roth: {fixed: 0}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {fixed: 0}
   match_percent: {fixed: 0}
   balance_hsa: {uniform: [0, 30000]}
@@ -60,7 +61,7 @@ scenarios:
 - {id: ss_bridge, role: primary, expected: present, strength: clear}
 - {id: income_valley, role: primary, expected: present, strength: clear}
 - {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
-- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 76% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 80% of light-checker draws}
 opportunities:
 - {scenario: ss_bridge, action: delay_claim, years: [claim_year, birth_year + 70], note: delay to 70}
 - scenario: income_valley
