@@ -35,6 +35,7 @@ fields:
   balance_roth: {uniform: [0, 150000]}
   contribution_roth: {expr: required_roth_catch_up(2026)}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {uniform: [0.0, 0.03]}
   match_percent: {uniform: [0.03, 0.06]}
   balance_hsa: {uniform: [0, 40000]}
@@ -59,7 +60,7 @@ scenarios:
   expected: present
   strength: clear
   note: state flip; size range changes
-- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 74% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 82% of light-checker draws}
 opportunities:
 - {scenario: early_access, action: sepp_72t, years: [taxable_exhausted_year, age_59_5_year], size_per_year: [40000, 110000]}
 interactions: []

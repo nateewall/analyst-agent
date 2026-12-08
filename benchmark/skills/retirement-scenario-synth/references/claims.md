@@ -8,7 +8,7 @@ Read only the section for the requested claim. Each section has:
 - **Avoid**, **Rides along**, **Opportunity:** what keeps the record clean, what to add to the label as secondary, and the label's opportunity entry.
 - **Slots:** the key dial, then the settings for P2, P3, P4, P6 and P8. P1 is the dials as written, P5 is the generic state flip, and P7 uses the composites table in SKILL.md.
 
-Contents: [IV](#iv-income_valley) · [CU](#cu-catch_up_gap) · [BU](#bu-bracket_usage) · [TC](#tc-capacity_room) · [CC](#cc-capacity_overflow) · [SR](#sr-shortfall_risk) · [RM](#rm-rmd_pressure) · [RP](#rp-roth_phaseout) · [IN](#in-inherited_10yr) · [EA](#ea-early_access) · [BR](#br-ss_bridge)
+Contents: [IV](#iv-income_valley) · [CU](#cu-catch_up_gap) · [BU](#bu-bracket_usage) · [TC](#tc-capacity_room) · [CC](#cc-capacity_overflow) · [SR](#sr-shortfall_risk) · [RM](#rm-rmd_pressure) · [RP](#rp-roth_phaseout) · [IN](#in-inherited_10yr) · [EA](#ea-early_access) · [BR](#br-ss_bridge) · [GI](#gi-income_floor_gap)
 
 ---
 
@@ -144,7 +144,7 @@ fields:
   salary: {uniform: [60000, 120000]}           # last salary; retired before the look-back
   ss_age: {uniform: [66.5, 67.0]}             # already claimed
   ss_income: {uniform: [40000, 48000]}         # survivor benefit
-  expenses: {uniform: [82000, 90000]}
+  expenses: {uniform: [84000, 92000]}
   health_expenses: {uniform: [7000, 9000]}
   balance_pre: {uniform: [650000, 950000]}
   balance_roth: {uniform: [500000, 850000]}
@@ -155,8 +155,8 @@ fields:
 **Constraints:**
 
 ```yaml
-- est_taxable_income(2027) - 50400 >= 12000    # over the single 12% top by $12,000 or more
-- est_taxable_income(2027) - 50400 <= 24000
+- est_taxable_income(2027) - 50400 >= 14000    # over the single 12% top by $14,000 or more
+- est_taxable_income(2027) - 50400 <= 26000
 - est_magi(2027) <= 99000                      # $10,000 under the first IRMAA tier
 - taxable_ss(2027) >= 0.85 * ss_income - 1     # past the torpedo band
 - pretax_exhausted_year() <= planning_year - 5 # later Roth-only years leave low brackets empty
@@ -169,7 +169,7 @@ The senior deduction ends after 2028, which lifts taxable income by about $6,000
 
 **Rides along:** none expected. `tax_torpedo` can appear in low-spending draws; leave it to the checker.
 
-**Opportunity:** `{scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [12000, 30000]}`. A crossing of $12,000 or more is what makes the cap worth 0.5% of end assets; smaller crossings rarely clear the value test.
+**Opportunity:** `{scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [14000, 32000]}`. A crossing of $14,000 or more is what makes the cap worth 0.5% of end assets in about 90% of draws; at $6,000 to $12,000 it rarely clears the value test.
 
 **Slots.** Key dial: how far taxable income lands over the boundary.
 
@@ -402,7 +402,7 @@ fields:
 
 **Rides along:** `tax_torpedo` can appear between claiming at 67 and RMDs at 75; leave it to the checker. `irmaa_cross` stays quiet, because RMDs cross the tier by more than $5,000.
 
-**Opportunity:** `{scenario: rmd_pressure, action: convert, years: [claim_year, rmd_start_year], size_per_year: [60000, 150000]}`, with `note: to the 22% top`.
+**Opportunity:** `{scenario: rmd_pressure, action: convert, years: [claim_year, rmd_start_year], size_per_year: [60000, 150000]}`, with `note: to the 22% top`. Add a second opportunity for the QLAC alternative: `{scenario: rmd_pressure, action: buy_qlac, years: [retirement_year + 1, rmd_start_year], size_per_year: [100000, 210000], note: one-time premium of up to the QLAC limit; an alternative to conversions}`.
 
 **Slots.** Key dial: `rmd_year_magi()`.
 
@@ -646,3 +646,58 @@ fields:
 - **P4:** single: scale spending, `ss_income` and balances by about 0.6, and use `implied_household_pia()` between 1,800 and 4,200.
 - **P6:** not expressible. A bridge budget small enough to block the delay also fails the funding constraint, so `shortfall_risk` would fire.
 - **P8:** `ss_income: {missing: true}`.
+
+---
+
+## GI `income_floor_gap`
+
+Guaranteed income floor gap. A retiree's savings are probably enough, but lifetime income covers well under half of spending, so longevity and market risk leave success short of the target. Buying lifetime income closes the gap: delay Social Security to 70 first, then an inflation-adjusted immediate annuity for what remains.
+
+**Fires when:** guaranteed income (`ss_income`) covers under 50% of `expenses` + `health_expenses`; success probability is under the 0.85 target; and the fix raises success by 5+ points. The fix claims at 70 if claiming earlier, then, when `annuity_ok` is true, buys an inflation-adjusted annuity in the first retired year that lifts guaranteed income to 60% of spending, with at most 25% of investable assets. The claim is scored on success probability, not end assets, because an annuity always lowers what is left at death.
+
+The light checker found the annuity worth 5+ points for a single retiree in most draws, but only about 3 points for a couple. A joint-and-survivor contract pays much less per dollar, so the textbook case is a single household and the married flip is marginal.
+
+**Dials** (persona single_retiree):
+
+```yaml
+helpers:
+  _runway: {uniform: [1.0, 2.5]}
+fields:
+  filing_status: {fixed: single}
+  birth_year: {uniform_int: [1958, 1962]}      # age 64 to 68
+  retirement_year: {uniform_int: [2023, 2025]}
+  salary: {uniform: [80000, 150000]}           # last salary
+  ss_age: {uniform: [67.0, 70.0]}
+  ss_income: {uniform: [22000, 34000]}
+  expenses: {uniform: [60000, 82000]}
+  health_expenses: {uniform: [7000, 12000]}
+  balance_pre: {uniform: [1000000, 1600000]}
+  balance_roth: {uniform: [0, 100000]}
+  balance_hsa: {uniform: [0, 20000]}
+  balance_taxable: {expr: "_runway * (expenses + health_expenses)"}
+  annuity_ok: {fixed: true}
+```
+
+**Constraints:**
+
+```yaml
+- guaranteed_coverage() <= 0.45
+- funded_ratio() >= 0.78                       # success near, but under, the target
+- funded_ratio() <= 0.88
+- valley_years() <= 2
+```
+
+**Avoid:** claiming before 66 (`ss_bridge` would fire; that is the P7 composite); coverage near the 50% line.
+
+**Rides along:** `shortfall_risk` in the less-funded draws (about 20% in the light checker); leave it to the checker.
+
+**Opportunity:** `{scenario: income_floor_gap, action: buy_income_annuity, years: [2026, 2026], size_per_year: [6000, 25000]}`, with `note: inflation-adjusted income bought in the first retired year; claim Social Security at 70 first if claiming earlier`. The size is the yearly income bought.
+
+**Slots.** Key dial: success against the target, through `funded_ratio()`.
+
+- **P2:** `funded_ratio()` between 0.74 and 0.80, so success sits near the 0.85 target.
+- **P3:** coverage just over the line: `ss_income: {uniform: [38000, 48000]}`, `expenses: {uniform: [62000, 76000]}`, `balance_pre: {uniform: [650000, 1200000]}`, with `guaranteed_coverage()` between 0.55 and 0.65 and `funded_ratio()` between 0.72 and 0.82.
+- **P4:** married, with spending, `ss_income` and balances scaled by 1.6 and `spouse_birth_year` 0 to 4 years younger. Joint-and-survivor pricing makes the gain marginal: label `strength: marginal` and `expected_verdict: marginal`.
+- **P6:** annuities ruled out: `annuity_ok: {fixed: false}`, with an early claim so the delay can do the work: `birth_year: {uniform_int: [1962, 1964]}`, `retirement_year: {uniform_int: [2024, 2026]}`, `ss_age: {uniform: [62.0, 64.0]}`, `ss_income: {uniform: [18000, 28000]}`, plus `claim_year() >= 2026` and `claim_year() > retirement_year`. Label the next-best action, `{scenario: income_floor_gap, action: delay_claim, years: [claim_year, birth_year + 70]}`, and add `ss_bridge` as a secondary.
+- **P8:** `ss_income: {missing: true}`.
+

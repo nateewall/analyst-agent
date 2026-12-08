@@ -32,6 +32,7 @@ fields:
   balance_roth: {uniform: [20000, 200000]}
   contribution_roth: {uniform: [5000, 12000]}
   backdoor_roth_available: {fixed: true}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {uniform: [0.0, 0.03]}
   match_percent: {uniform: [0.03, 0.06]}
   balance_hsa: {uniform: [0, 20000]}
@@ -53,7 +54,7 @@ plan_id_pattern: RP-3-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: roth_phaseout, role: primary, expected: absent}
-- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 78% of light-checker draws}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 86% of light-checker draws}
 - {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 90% of light-checker draws}
 opportunities: []
 interactions: []

@@ -1,0 +1,18 @@
+plan_id_pattern: GI-7-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: income_floor_gap, role: primary, expected: present, strength: clear}
+- {id: ss_bridge, role: primary, expected: present, strength: clear}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 88% of light-checker draws}
+opportunities:
+- {scenario: ss_bridge, action: delay_claim, years: [claim_year, birth_year + 70], note: delay to 70 first}
+- scenario: income_floor_gap
+  action: buy_income_annuity
+  years: [2026, 2026]
+  size_per_year: [4000, 20000]
+  note: only the gap left after the delay
+interactions:
+- {a: income_floor_gap, b: ss_bridge, type: sequencing}
+difficulty: 2
+traps: []
+expected_verdict: accepted

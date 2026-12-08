@@ -364,6 +364,15 @@ class Screen:
             )
         return self.est_magi(2026)
 
+    def guaranteed_coverage(self):
+        return self.f("ss_income") / (self.f("expenses") + self.f("health_expenses"))
+
+    def annuity_payout_rate(self, y):
+        from . import annuity as A
+
+        sp = self.spouse_age(y) if self.married() else None
+        return A.payout_rate(self.age(y), sp)
+
     def penalty_free_years(self):
         s = self._row(self.first_retired_year())["start"]
         h = self.f("health_expenses")

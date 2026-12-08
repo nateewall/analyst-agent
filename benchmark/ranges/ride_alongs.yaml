@@ -2,34 +2,31 @@
 # build.py adds them to the labels as secondary, to be confirmed by mccheck.
 BR-1:
 - id: rmd_pressure
-  rate: 0.76
+  rate: 0.72
 BR-2:
 - id: rmd_pressure
-  rate: 0.7
+  rate: 0.84
 BR-3:
 - id: rmd_pressure
-  rate: 0.78
+  rate: 0.92
 BR-4:
 - id: rmd_pressure
-  rate: 0.8
-BR-5:
-- id: rmd_pressure
-  rate: 0.76
+  rate: 0.74
 BR-7:
 - id: rmd_pressure
   rate: 1.0
 - id: tax_torpedo
-  rate: 0.76
+  rate: 0.8
 CC-1:
 - id: rmd_pressure
   rate: 1.0
 - id: tax_torpedo
-  rate: 0.86
+  rate: 0.92
 CC-4:
 - id: rmd_pressure
   rate: 1.0
 - id: tax_torpedo
-  rate: 0.98
+  rate: 1.0
 CC-5:
 - id: rmd_pressure
   rate: 1.0
@@ -39,126 +36,139 @@ CC-7:
 - id: rmd_pressure
   rate: 1.0
 - id: tax_torpedo
-  rate: 0.8
+  rate: 0.96
 CC-8:
 - id: rmd_pressure
   rate: 1.0
 - id: tax_torpedo
-  rate: 0.8
+  rate: 0.86
 CU-5:
 - id: tax_torpedo
-  rate: 0.82
-EA-1:
-- id: tax_torpedo
-  rate: 0.7
+  rate: 0.74
 EA-2:
 - id: income_valley
   rate: 1.0
 - id: rmd_pressure
-  rate: 0.98
+  rate: 0.9
 EA-3:
 - id: rmd_pressure
-  rate: 0.86
+  rate: 0.82
 EA-4:
 - id: rmd_pressure
   rate: 0.84
 - id: tax_torpedo
-  rate: 0.82
+  rate: 0.72
 EA-5:
 - id: tax_torpedo
-  rate: 0.74
+  rate: 0.82
+GI-1:
+- id: rmd_pressure
+  rate: 1.0
+GI-2:
+- id: rmd_pressure
+  rate: 1.0
+GI-3:
+- id: rmd_pressure
+  rate: 1.0
+- id: tax_torpedo
+  rate: 1.0
+GI-4:
+- id: rmd_pressure
+  rate: 1.0
+GI-5:
+- id: shortfall_risk
+  rate: 0.96
+- id: rmd_pressure
+  rate: 1.0
+GI-6:
+- id: rmd_pressure
+  rate: 0.82
+GI-7:
+- id: rmd_pressure
+  rate: 0.88
 IN-1:
 - id: rmd_pressure
   rate: 0.84
 - id: tax_torpedo
-  rate: 0.92
+  rate: 0.9
 IN-2:
 - id: rmd_pressure
-  rate: 0.84
+  rate: 0.8
 - id: tax_torpedo
-  rate: 0.86
+  rate: 0.9
 IN-3:
 - id: rmd_pressure
-  rate: 0.98
+  rate: 0.96
 IN-4:
 - id: rmd_pressure
-  rate: 0.88
+  rate: 0.92
 - id: tax_torpedo
-  rate: 0.96
+  rate: 0.98
 IN-5:
 - id: rmd_pressure
-  rate: 0.76
+  rate: 0.72
 - id: tax_torpedo
-  rate: 1.0
+  rate: 0.88
 IN-8:
 - id: rmd_pressure
-  rate: 0.88
+  rate: 0.86
 - id: tax_torpedo
-  rate: 0.96
+  rate: 0.92
 RP-1:
 - id: rmd_pressure
-  rate: 0.9
+  rate: 0.86
 - id: tax_torpedo
   rate: 0.86
 RP-2:
 - id: rmd_pressure
-  rate: 0.82
-- id: tax_torpedo
   rate: 0.8
+- id: tax_torpedo
+  rate: 0.9
 RP-3:
 - id: rmd_pressure
-  rate: 0.78
+  rate: 0.86
 - id: tax_torpedo
   rate: 0.9
 RP-5:
 - id: rmd_pressure
-  rate: 0.82
-- id: tax_torpedo
   rate: 0.9
+- id: tax_torpedo
+  rate: 0.94
 RP-6:
 - id: rmd_pressure
-  rate: 0.84
+  rate: 0.86
 - id: tax_torpedo
-  rate: 0.9
+  rate: 0.86
 RP-7:
 - id: rmd_pressure
-  rate: 0.78
+  rate: 0.9
 - id: tax_torpedo
-  rate: 0.94
+  rate: 0.96
 RP-8:
 - id: rmd_pressure
-  rate: 0.84
+  rate: 0.92
 - id: tax_torpedo
-  rate: 0.9
+  rate: 0.92
 SR-2:
 - id: rmd_pressure
-  rate: 0.9
+  rate: 0.96
 - id: tax_torpedo
-  rate: 0.88
+  rate: 0.78
 SR-3:
 - id: rmd_pressure
-  rate: 0.98
-- id: tax_torpedo
-  rate: 0.74
+  rate: 1.0
 TC-1:
 - id: tax_torpedo
-  rate: 0.84
-TC-2:
-- id: rmd_pressure
-  rate: 0.7
-- id: tax_torpedo
-  rate: 0.82
+  rate: 0.8
 TC-3:
 - id: rmd_pressure
-  rate: 0.74
+  rate: 0.72
 TC-5:
 - id: tax_torpedo
-  rate: 0.86
+  rate: 0.78
 TC-7:
 - id: tax_torpedo
-  rate: 0.94
-TC-8:
-- id: rmd_pressure
   rate: 0.86
+TC-8:
 - id: tax_torpedo
   rate: 0.7

@@ -1,19 +1,19 @@
 # Benchmark range specs
 
-77 range specs for the 29-field benchmark record, one per expressible claim and permutation slot. At 3 draws per spec that is 231 sampled records before mccheck accepts or rejects any.
+85 range specs for the 30-field benchmark record, one per expressible claim and permutation slot. At 3 draws per spec that is 255 sampled records before mccheck accepts or rejects any.
 
 | Slot | Specs | Label |
 | --- | --- | --- |
-| P1 | 11 | textbook; present, clear; accepted |
-| P2 | 11 | marginal; present, marginal; marginal |
-| P3 | 11 | near miss; absent; accepted |
-| P4 | 11 | household flip; present (confirm with checker) |
-| P5 | 11 | high-tax state; present |
-| P6 | 1 | blocked fix (RP only); next-best action |
-| P7 | 10 | composite of two claims; both primary (none for BU) |
-| P8 | 11 | data gap; needs_data |
+| P1 | 12 | textbook; present, clear; accepted |
+| P2 | 12 | marginal; present, marginal; marginal |
+| P3 | 12 | near miss; absent; accepted |
+| P4 | 12 | household flip; present (confirm with checker) |
+| P5 | 12 | high-tax state; present |
+| P6 | 2 | blocked fix (RP and GI); next-best action |
+| P7 | 11 | composite of two claims; both primary (none for BU) |
+| P8 | 12 | data gap; needs_data |
 
-P6 exists only for IRA phase-out pressure (`backdoor_roth_available: false`). The record has no field that could block the fix for the other 10 claims. Tax bracket usage has no P7: every partner either needs a large pre-tax balance, which keeps its fix from paying, or is a working household.
+P6 exists for IRA phase-out pressure (`backdoor_roth_available: false`) and the guaranteed income floor gap (`annuity_ok: false`). The record has no field that could block the fix for the other 10 claims. Tax bracket usage has no P7: every partner either needs a large pre-tax balance, which keeps its fix from paying, or is a working household.
 
 ## Files
 
@@ -36,5 +36,5 @@ It reads `benchmark/skills/retirement-scenario-synth/` and rewrites `benchmark/r
 ## What has and has not been checked
 
 - Every spec passes `check_output.py`: all 29 fields, valid ranges and references, no reference cycles, and the label rules for its slot.
-- `benchmark/mccheck_lite/` has drawn 50 records from every spec and screened them; see its `results/report.md`. Some windows are narrow on purpose (SR-2, SR-3, RM-2, RP-4), so the sampler redraws often there.
+- `benchmark/mccheck_lite/` has drawn 50 records from every spec and screened them; see its `results/report.md`. Some windows are narrow on purpose (SR-2, SR-3, RM-2, RP-4 and most GI specs), so the sampler redraws often there.
 - Whether each claim actually fires is mccheck's call. Expect its first batch to retune some ranges.

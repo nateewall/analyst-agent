@@ -36,6 +36,7 @@ fields:
   balance_roth: {uniform: [0, 100000]}
   contribution_roth: {expr: required_roth_catch_up(2026)}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {uniform: [0.0, 0.03]}
   match_percent: {uniform: [0.03, 0.06]}
   balance_hsa: {uniform: [0, 30000]}
@@ -57,8 +58,8 @@ plan_id_pattern: IN-8-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: inherited_10yr, role: primary, expected: present, strength: clear}
-- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 88% of light-checker draws}
-- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 96% of light-checker draws}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 86% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 92% of light-checker draws}
 opportunities: []
 interactions: []
 difficulty: 3

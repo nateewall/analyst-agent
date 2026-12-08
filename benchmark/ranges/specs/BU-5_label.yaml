@@ -7,7 +7,7 @@ scenarios:
   strength: clear
   note: state flip; size range changes
 opportunities:
-- {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [12000, 30000]}
+- {scenario: bracket_usage, action: cap_pretax_at_boundary, years: [taxable_exhausted_year, pretax_exhausted_year], size_per_year: [14000, 32000]}
 interactions: []
 difficulty: 1
 traps: []

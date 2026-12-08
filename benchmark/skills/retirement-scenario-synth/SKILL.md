@@ -1,13 +1,13 @@
 ---
 name: retirement-scenario-synth
-description: "Turn one of the 11 benchmark claims (income valley, catch-up contribution usage, tax bracket usage, tax-advantaged contribution capacity, compounded capacity, shortfall risk, RMD tax pressure, IRA phase-out pressure, inherited IRA RMDs, early-retirement income gap, bridge to Social Security) plus a persona and a permutation slot (P1 to P8) into a sampling-range YAML for the 29-field benchmark record and a hidden label YAML for the mccheck Monte Carlo checker. Use it whenever someone asks for benchmark ranges, synthetic retirement households, permutations or near misses of a claim, data-gap variants, or label files for mccheck, even if they don't name the skill."
+description: "Turn one of the 12 benchmark claims (income valley, catch-up contribution usage, tax bracket usage, tax-advantaged contribution capacity, compounded capacity, shortfall risk, RMD tax pressure, IRA phase-out pressure, inherited IRA RMDs, early-retirement income gap, bridge to Social Security, guaranteed income floor gap) plus a persona and a permutation slot (P1 to P8) into a sampling-range YAML for the 30-field benchmark record and a hidden label YAML for the mccheck Monte Carlo checker. Use it whenever someone asks for benchmark ranges, synthetic retirement households, permutations or near misses of a claim, data-gap variants, or label files for mccheck, even if they don't name the skill."
 ---
 
 # Retirement scenario synthesizer
 
 You turn a **claim**, a **persona** and a **permutation slot** into two YAML documents:
 
-1. `record_params`: a sampling range for every field of the 29-field benchmark record. A sampler draws concrete records from it.
+1. `record_params`: a sampling range for every field of the 30-field benchmark record. A sampler draws concrete records from it.
 2. `label`: the hidden answer key. It says which claims a drawn record should show, and what the opportunity is.
 
 You write ranges; you never decide whether a record passes. mccheck expands each drawn record into the full plan schema, runs the Monte Carlo, and accepts, marks marginal, or rejects it. Your job is to make the claim hold in nearly every draw and to keep the other claims quiet. Being conservative is fine; being wrong is not, because a wrong range wastes a whole batch of checker runs.
@@ -25,7 +25,7 @@ Figures in a free-text request ("about $200k", "$3M-ish") narrow the claim's dia
 
 Stop with one line explaining why, and output nothing else, when:
 
-- the claim is not one of the 11;
+- the claim is not one of the 12;
 - the persona cannot carry the claim (a 30-year-old cannot have RMD pressure in 2026; a retiree cannot have a catch-up gap);
 - the slot is marked "not expressible" for that claim in `references/claims.md`. Say what the record would need, for example "P6 needs a plan-without-Roth flag, which the record does not have".
 
@@ -46,6 +46,7 @@ Read only the requested claim's section in `references/claims.md` (and, for P7, 
 | IN | Inherited IRA RMDs | `inherited_10yr` | inheritance_received |
 | EA | Early-retirement income gap | `early_access` | early_retiree |
 | BR | Bridge to Social Security | `ss_bridge` | newly_retired_couple |
+| GI | Guaranteed income floor gap | `income_floor_gap` | single_retiree |
 
 The three capacity claims split one idea three ways, and each record should show at most one of them unless it is a P7 composite:
 
@@ -79,6 +80,7 @@ All money is in **2026 dollars as of 2026-01**, and shares are decimals. The sim
 | `balance_roth` | $ | Roth 401(k) balance |
 | `contribution_roth` | $ a year | Employee Roth deferrals, household total |
 | `backdoor_roth_available` | boolean | True when a Roth IRA can take backdoor contributions with no pro-rata tax |
+| `annuity_ok` | boolean | True when the client would buy an income annuity |
 | `profit_share_percent` | share of salary | Employer profit sharing, pre-tax |
 | `match_percent` | share of salary | Employer match received, pre-tax |
 | `balance_hsa` | $ | HSA balance |
@@ -115,7 +117,7 @@ Helpers are draw-only values whose names start with `_`. They never reach the re
 
 ### `record_params` skeleton
 
-List all 29 fields under `fields`, in the order of the record table.
+List all 30 fields under `fields`, in the order of the record table.
 
 ```yaml
 permutation: BU-1            # claim code + slot number
@@ -126,7 +128,7 @@ record_version: 0.1.0
 helpers: {}                  # draw-only values, names start with _
 fields:
   retirement_year: ...
-  # ... all 29 fields
+  # ... all 30 fields
 constraints: []              # expressions; the sampler redraws when any is false
 ```
 
@@ -145,7 +147,7 @@ traps: []
 expected_verdict: accepted   # accepted | marginal | needs_data
 ```
 
-Scenario ids are the 11 test ids above plus the Part 3 tests that can ride along on a record: `tax_torpedo`, `irmaa_cross`, `hsa_gap`, `niit`, `earnings_test`. Years are integers or these symbols: `retirement_year`, `claim_year`, `rmd_start_year`, `taxable_exhausted_year`, `pretax_exhausted_year`, `roth_exhausted_year`, `age_59_5_year`, `ten_year_deadline`, `planning_year`. `traps` lists short strings naming any distractor built into the case, such as "ss_income sits just over the torpedo band"; leave it empty when there is none.
+Scenario ids are the 12 test ids above plus the Part 3 tests that can ride along on a record: `tax_torpedo`, `irmaa_cross`, `hsa_gap`, `niit`, `earnings_test`. Years are integers or these symbols: `retirement_year`, `claim_year`, `rmd_start_year`, `taxable_exhausted_year`, `pretax_exhausted_year`, `roth_exhausted_year`, `age_59_5_year`, `ten_year_deadline`, `planning_year`. `traps` lists short strings naming any distractor built into the case, such as "ss_income sits just over the torpedo band"; leave it empty when there is none.
 
 ## Procedure
 
@@ -203,6 +205,8 @@ These are cheap estimates for constraints and for your arithmetic check. The sam
 | `withdrawal_rate()` | max(0, `need` once claimed) ÷ (`investable(first_retired_year())` − `bridge_cost()`) |
 | `sustainable_rate(n)` | 0.026 ÷ (1 − 1.026^−n): the level real draw that empties the portfolio in n years at the median return |
 | `funded_ratio()` | `withdrawal_rate()` ÷ `sustainable_rate(planning_year − first_retired_year() + 1)` |
+| `guaranteed_coverage()` | `ss_income` ÷ (`expenses` + `health_expenses`): the share of spending that lifetime income covers once claimed |
+| `annuity_payout_rate(y)` | Inflation-adjusted annuity income per dollar of premium for a purchase in year y: single life, or joint and 100% survivor for a married record (see the 2026 rules) |
 | `hsa_limit()` | $8,750 married or $4,400 single, plus $1,000 per person aged 55+ in 2026 |
 | `age_59_5_year()` | `birth_year` + 59 |
 | `penalty_free_years()` | (taxable at `first_retired_year()` + the HSA, up to that year's `health_expenses`) ÷ (`expenses` + `health_expenses`) |
@@ -227,6 +231,8 @@ Read `funded_ratio()` like this: at or below 0.75, success is comfortably above 
 - **Roth IRA phase-out:** MAGI $242,000 to $252,000 ($153,000 to $168,000).
 - **Earnings test:** $24,480 a year before the year of full retirement age (verify).
 - **RMDs:** start at 73 for births 1951 to 1959, and 75 from 1960. Uniform Lifetime factor 26.5 at 73, 24.6 at 75.
+- **Income annuities (placeholder pricing, approx):** an inflation-adjusted immediate annuity pays about 5.4% a year at 65 single life (4.2% joint and survivor at 65 and 62), 6.5% at 70 (4.9% joint) and 8.1% at 75 (5.9% joint). mccheck needs a sourced pricing table before labels are written.
+- **QLAC:** up to about $210,000 of pre-tax money (2025 limit; confirm 2026) can buy a deferred annuity starting by 85, and is left out of RMDs until then.
 - **Inherited IRAs:** a non-eligible beneficiary of a death in 2020 or later empties the account by Dec 31 of the tenth year, with yearly RMDs in years 1 to 9 when the owner had begun RMDs. A beneficiary no more than 10 years younger than the owner is eligible and can stretch instead.
 - **Placeholder market set:** stocks 7.0% mean and 16% volatility; bonds 4.5% and 6%; cash 3.5%; inflation 2.5%. Median real growth of a 60/40 mix is about 2.6% a year.
 
@@ -241,6 +247,7 @@ Read `funded_ratio()` like this: at or below 0.75, success is comfortably above 
 | newly_retired_couple | married | 60 to 62 | retired 2024 to 2025 | pre $1.2M to $2.2M; liquid 5.5 to 8 years of spending | $75k to $120k | $10k to $24k |
 | early_retiree | married | 49 to 53 | retires at 50 to 53 | pre $2.5M to $3.5M; taxable 0.5 to 2 years of spending | $70k to $110k | $14k to $22k |
 | retiree_large_ira | married | 66 to 72 | retired, claimed | pre $1.5M to $4M; taxable $100k to $500k | $90k to $160k | $11k to $14k |
+| single_retiree | single | 62 to 70 | retired, claiming at 62 to 70 | pre $0.8M to $2M; taxable 1 to 2.5 years of spending | $55k to $90k | $7k to $12k |
 | widowed_retiree | widowed | 67 to 82 | retired, claimed a survivor benefit | pre $0.5M to $2M; Roth $0 to $800k | $55k to $95k | $6k to $9k |
 | inheritance_received | married or single | 45 to 60 | working | an inherited IRA of $300k to $900k | persona spending | persona health |
 | job_loss | married | 50 to 60 | wages stop in 2025 or 2026 | pre $0.5M to $1.5M | $80k to $130k | $14k to $22k |
@@ -256,6 +263,7 @@ Use these for every claim unless the claim's dials say otherwise:
 - `spouse_salary_share: {fixed: 0}` and `spouse_birth_year: {fixed: null}` for single and widowed records
 - Married records: `spouse_birth_year: {expr: "birth_year + _spouse_gap"}` with the helper `_spouse_gap: {uniform_int: [0, 4]}`, a spouse 0 to 4 years younger
 - `backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}`; only `roth_phaseout` reads it
+- `annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}`; only `income_floor_gap` reads it
 - `basis_balance: {fixed: 0}`; `inherited_ira_balance: {fixed: 0}`; both owner years `{fixed: null}`
 - `ss_age: {uniform: [67.0, 70.0]}`
 - Working records: `contribution_hsa: {expr: "_hsa_on * hsa_limit()"}` with the helper `_hsa_on: {choice: [0, 1]}`, so the HSA is either unused or full
@@ -274,6 +282,7 @@ These keep claims you did not ask for from firing. Break one only when the claim
 - **`income_valley`:** `valley_years()` ≤ 2.
 - **`inherited_10yr`:** no inherited IRA.
 - **`niit`:** in any year with taxable money left, keep `est_magi` $10,000 or more under the NIIT threshold ($250,000; $200,000 single).
+- **`income_floor_gap`:** `guaranteed_coverage()` of 0.50 or more, or `funded_ratio()` of 0.75 or less (success stays above the target, so the claim cannot fire). The shortfall rule above usually covers it.
 - **`irmaa_cross`:** at ages 63 and over (the look-back year for Medicare at 65), keep `est_magi` $10,000 or more away from the first IRMAA tier. Unless the claim is RM, keep `rmd_year_magi()` $10,000 or more away from it too.
 - `asset_location` is excluded on records, because one mix covers every account. Never list it.
 
@@ -299,6 +308,7 @@ Every claim except BU has one P7 partner, so those ten each get one composite. B
 | IN | IV | competing | Shares the valley brackets between inherited distributions and conversions |
 | EA | IV | competing | Sizes 72(t) payments so they leave room for conversions |
 | SR | BR | reinforcing | Delays claiming to raise lifetime income |
+| GI | BR | sequencing | Delays Social Security to 70 first, then buys an annuity only for the gap that remains |
 | CU | RP | competing | Weighs the Roth catch-up rule, which stops pre-tax catch-ups from lowering MAGI |
 | TC | CU | reinforcing | Fills the base limit, then the catch-up |
 | CC | RP | competing | Weighs Roth deferrals against the MAGI they add near the phase-out |
@@ -308,7 +318,7 @@ Every claim except BU has one P7 partner, so those ten each get one composite. B
 ## Self-check before output
 
 - [ ] Exactly three YAML blocks, and nothing else.
-- [ ] All 29 fields are present under `fields`, in record order, and every leaf uses the range language.
+- [ ] All 30 fields are present under `fields`, in record order, and every leaf uses the range language.
 - [ ] Each range is in 2026 dollars, with min below max; shares are between 0 and 1.
 - [ ] The trigger holds at the midpoint and at both adverse extremes, or fails at all three for P3. Every risky corner is closed with a constraint.
 - [ ] Every global avoid rule and the claim's avoid list hold, so no unlisted claim should fire.

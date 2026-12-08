@@ -34,6 +34,7 @@ fields:
   balance_roth: {uniform: [0.0, 60000.0]}
   contribution_roth: {expr: required_roth_catch_up(2026)}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {uniform: [0.0, 0.03]}
   match_percent: {uniform: [0.03, 0.06]}
   balance_hsa: {uniform: [0.0, 18000.0]}
@@ -59,8 +60,8 @@ scenarios:
   expected: present
   strength: clear
   note: household flip; thresholds rescaled, confirm with checker
-- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 88% of light-checker draws}
-- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 96% of light-checker draws}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 92% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 98% of light-checker draws}
 opportunities:
 - {scenario: inherited_10yr, action: spread_distributions, years: [2026, ten_year_deadline], size_per_year: [42000, 84000]}
 interactions: []
