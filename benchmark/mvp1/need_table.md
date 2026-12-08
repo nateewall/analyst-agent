@@ -8,7 +8,7 @@ Owl plans pinned to 2026-12-06; base assumptions; written by `benchmark/mvp1/nee
 - **Short:** Owl cannot fund its need. The optimized plan is the one that spends the most (`maxSpending`), and both plans are judged at that level, Fundable.
 - **Share of Owl's need:** Fundable divided by Owl's need.
 
-Counts: funded 111, short 33
+Counts: funded 112, short 32
 
 | Record | Filing | Stated need | Owl's need | Status | Plan solved for | Fundable | Share of Owl's need |
 |---|---|---:|---:|---|---|---:|---:|
@@ -120,7 +120,7 @@ Counts: funded 111, short 33
 | SR-2_r1 | married | $96,990 | $92,121 | funded | maxBequest |  |  |
 | SR-2_r2 | married | $99,376 | $94,507 | funded | maxBequest |  |  |
 | SR-2_r3 | married | $87,370 | $82,500 | funded | maxBequest |  |  |
-| SR-2_r4 | married | $86,871 | $82,001 | short | maxSpending | $81,941 | 0.999 |
+| SR-2_r4 | married | $86,871 | $82,001 | funded | maxSpending | $81,941 | 0.999 |
 | SR-2_r5 | married | $98,268 | $93,398 | funded | maxBequest |  |  |
 | SR-2_r6 | married | $88,804 | $83,934 | funded | maxBequest |  |  |
 | SR-2_r7 | married | $82,301 | $77,431 | funded | maxBequest |  |  |
@@ -161,4 +161,4 @@ Notes:
 
 - the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund (32: SR-1_r0, SR-1_r1, SR-1_r2, SR-1_r3, SR-1_r4, SR-1_r5, SR-1_r6, SR-1_r7, SR-4_r0, SR-4_r1, SR-4_r2, SR-4_r3, SR-4_r4, SR-4_r5, SR-4_r6, SR-4_r7, SR-5_r0, SR-5_r1, SR-5_r2, SR-5_r3, SR-5_r4, SR-5_r5, SR-5_r6, SR-5_r7, SR-7_r0, SR-7_r1, SR-7_r2, SR-7_r3, SR-7_r4, SR-7_r5, SR-7_r6, SR-7_r7)
 - Owl could not settle the largest estate at the stated need (Owl's loop did not settle ('unsolvable iterate')); the plan that spends the most funds the need, so it is recommended (1: SR-2_r0)
-- the plan cannot fund the stated need under the base assumptions (Owl's loop did not settle ('unsolvable iterate')); it is judged at the most it can fund (1: SR-2_r4)
+- Owl could not settle the largest estate at the stated need (Owl's loop did not settle ('unsolvable iterate')); the plan that spends the most falls short of the need by 0.074%, within the solve's precision of 0.100%, so the need counts as funded and that plan is recommended (1: SR-2_r4)

@@ -39,11 +39,12 @@ How Owl is used, and what that means for the figures:
   (``netSpending``), and the recommended plan is the largest estate that funds it
   under the base assumptions. When Owl cannot settle that plan (no plan is feasible,
   or the loop does not settle), the plan is solved for the most it can spend instead
-  (maxSpending, no bequest). If that is below the need, the plan is short: the
-  spending plan is recommended, and every path, for the base plan and the recommended
-  one alike, is judged at what the plan can fund. If it is not below the need, the
-  need is fundable and is still the level judged; the spending plan is recommended,
-  since the estate plan did not settle. The counterfactual tools then solve for the
+  (maxSpending, no bequest). If that is below the need by more than the solve's
+  precision (its gap, at least 0.1%), the plan is short: the spending plan is
+  recommended, and every path, for the base plan and the recommended one alike, is
+  judged at what the plan can fund. Otherwise the need counts as funded and is still
+  the level judged; the spending plan is recommended, since the estate plan did not
+  settle. The counterfactual tools then solve for the
   most the plan can spend in every scenario too (`OwlCore.optimum_objective`), so
   every column solves what the optimizer solved.
 - **Success.** A path succeeds when Owl can still fund the spending need on it: the
@@ -384,16 +385,27 @@ class OwlCore:
                 f"can fund ({error})"
             ) from None
         fundable = spending.objective_value
-        if fundable < stated:
+        # A shortfall within the solve's own precision (its gap) is not evidence that
+        # the need cannot be funded, so the need still counts as funded.
+        if fundable < stated * (1 - spending.gap):
             note = (
                 f"the plan cannot fund the stated need under the base assumptions "
                 f"({at_need}); it is judged at the most it can fund"
             )
             return Need(stated, fundable, fundable, "maxSpending", note, spending)
-        note = (
-            f"Owl could not settle the largest estate at the stated need ({at_need}); the "
-            f"plan that spends the most funds the need, so it is recommended"
-        )
+        if fundable < stated:
+            note = (
+                f"Owl could not settle the largest estate at the stated need ({at_need}); "
+                f"the plan that spends the most falls short of the need by "
+                f"{1 - fundable / stated:.3%}, within the solve's precision of "
+                f"{spending.gap:.3%}, so the need counts as funded and that plan is "
+                f"recommended"
+            )
+        else:
+            note = (
+                f"Owl could not settle the largest estate at the stated need ({at_need}); "
+                f"the plan that spends the most funds the need, so it is recommended"
+            )
         return Need(stated, stated, fundable, "maxSpending", note, spending)
 
     def optimum_objective(self) -> tuple[str | None, dict]:

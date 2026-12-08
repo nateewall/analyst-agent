@@ -256,9 +256,10 @@ installs it. The adapter is `src/analyst_agent/engines/owl/`.
 - **The spending need.** A maximum-bequest case states a need (`netSpending`). When
   Owl cannot settle the largest estate that funds it (no plan is feasible, or the
   loop does not settle), the plan is solved for the most it can spend instead. If
-  that is below the need, the plan is short: the spending plan is recommended, and
-  both the base plan and the recommended one are judged at what the plan can fund.
-  Otherwise the need is still the level judged. The optimizer's result carries the
+  that is below the need by more than the solve's precision (at least 0.1%), the plan
+  is short: the spending plan is recommended, and both the base plan and the
+  recommended one are judged at what the plan can fund. Otherwise the need counts as
+  funded and is still the level judged. The optimizer's result carries the
   stated need, the level judged, and the most the plan can fund (`SpendingNeed`), and
   the run log records them. Only when Owl can do neither is the plan handed to the
   advisor (`cannot_represent`).

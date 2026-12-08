@@ -97,6 +97,18 @@ def test_a_need_owl_could_not_settle_at_but_can_fund_is_still_the_level_judged(e
     )
 
 
+def test_a_shortfall_within_the_solves_precision_counts_as_funded(engines):
+    plan = _plan("SR-2_r4")
+    result = engines.optimizer.optimize(plan, "s1")
+    need = result.need
+    solved = engines.optimizer._cores.get(plan, engines.optimizer.version).need().optimum
+    assert result.objective == "maxSpending" and not need.short
+    assert need.judged_at == need.stated
+    # Short by about 0.07%, inside the solve's precision (at least 0.1%).
+    assert need.stated * (1 - solved.gap) <= need.fundable < need.stated
+    assert "within the solve's precision" in need.note
+
+
 @pytest.mark.parametrize("rid", ["SR-4_r0", "SR-2_r0"])
 def test_the_counterfactual_tools_solve_a_fallback_plan_for_the_same_objective(engines, rid):
     """A plan judged with the maxSpending plan must be re-solved and re-scored the same way
