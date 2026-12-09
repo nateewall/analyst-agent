@@ -22,6 +22,7 @@ from pathlib import Path
 
 from . import records
 from .convert import ConvertRefused, record_to_plan
+from .replay_table import _versions_line, engine_versions
 
 HERE = Path(__file__).resolve().parent
 
@@ -59,7 +60,7 @@ def _one(rid: str) -> dict:
     }
 
 
-def _markdown(rows: list[dict], planning_date: str) -> str:
+def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None) -> str:
     def money(v):
         return "" if v is None else f"${v:,.0f}"
 
@@ -69,8 +70,9 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
     lines = [
         "# The spending need of each MVP1 record",
         "",
-        f"Owl plans pinned to {planning_date}; base assumptions; written by "
-        "`benchmark/mvp1/need_table.py`.",
+        f"Owl plans pinned to {planning_date}; base assumptions, under which the 2025 tax "
+        "law has no end date (Owl's senior bonus deduction still ends after 2028); written "
+        "by `benchmark/mvp1/need_table.py`." + _versions_line(versions),
         "",
         "- **Stated need:** the record's expenses plus health, a year, in 2026 dollars.",
         "- **Owl's need:** the stated need less Medicare's base premiums (Owl adds them).",
@@ -120,7 +122,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.markdown_only:
         saved = json.loads((HERE / "need_table.json").read_text())
-        (HERE / "need_table.md").write_text(_markdown(saved["rows"], saved["planning_date"]))
+        (HERE / "need_table.md").write_text(
+            _markdown(saved["rows"], saved["planning_date"], saved.get("versions"))
+        )
         return 0
     from analyst_agent.config import Settings
 
@@ -128,11 +132,14 @@ def main(argv: list[str] | None = None) -> int:
     with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(_one, ids))
     planning_date = Settings().planning_date
+    versions = engine_versions()
     (HERE / "need_table.json").write_text(
-        json.dumps({"planning_date": planning_date, "rows": rows}, indent=1) + "\n"
+        json.dumps({"planning_date": planning_date, "versions": versions, "rows": rows}, indent=1)
+        + "\n"
     )
-    (HERE / "need_table.md").write_text(_markdown(rows, planning_date))
-    print(_markdown(rows, planning_date).split("\n\n| Record")[0])
+    text = _markdown(rows, planning_date, versions)
+    (HERE / "need_table.md").write_text(text)
+    print(text.split("\n\n| Record")[0])
     return 0
 
 

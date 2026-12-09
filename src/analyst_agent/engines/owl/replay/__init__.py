@@ -2,23 +2,27 @@
 
 Ported from the replay study in ``benchmark/owl_replay/married/rules/`` (rules revision
 2026-12-06b; the study's reports are in ``benchmark/owl_replay/``). The optimized plan
-is replayed by V0h; the base plan, the plan as it stands, by B0, the fixed order. Each
+is replayed by V0h; the base plan, the plan as it stands, by B0h, the fixed order. Each
 path costs a few array operations a year, not an Owl solve. See `rule` for the rules
 and `params` for what is read from Owl.
 
-V0h is the study's V0, "shares with guardrails", with one change since MVP1 step 2b
-(2026-12-08, `RULE_REVISION`): from the year the HSA holder turns 65, the HSA pays for
-anything, the part of a draw above the year's medical costs is taxed as ordinary income,
-and the HSA is spent down to zero by the plan's end. The base plan still draws the HSA
-last, capped at the year's medical costs. V0 and B0 are kept as the study has them
-(`STUDY_REVISION`); the goldens run V0 by name.
+V0h is the study's V0, "shares with guardrails", and B0h the study's B0, with the HSA
+from the year its holder turns 65 changed in both (`RULE_REVISION`). In both the HSA
+then pays for anything, and the part of a draw above the year's medical costs is
+taxed as ordinary income (V0h since MVP1 step 2b, B0h since 2026-12-09). V0h also
+spends the HSA down by the plan's end, and since 2026-12-09 spends only the balance
+beyond what later years' medical costs will use (`rule.hsa_reserve`). B0h draws the
+HSA last, as B0 does, with no floor. V0 and B0 are kept as the study has them
+(`STUDY_REVISION`); the goldens run them by name.
 
 Three steps, each a plain function, so a caller can cache the parts:
 
 1. `case_inputs(plan)`: the case under one scenario, from the Owl plan built for it.
-2. `plan_inputs(solved)`: the strategy's decisions, from its solved Owl plan.
+2. `plan_inputs(solved)`: the strategy's decisions, from its solved Owl plan, with the
+   income cap's target: the ordinary income of its flows under the exact formulas
+   (since 2026-12-09; it was Owl's charged value).
 3. `simulate(case, plan, target=..., rates=...)`: the seven figures and the per-path
-   results, by V0h; with ``plan=None``, by B0 (`variant_for`).
+   results, by V0h; with ``plan=None``, by B0h (`variant_for`).
 
 `replay` does all three from Owl plans. Steps 1 and 2 refuse what the replay does not
 cover (`gate`), raising `OutOfScope` with a note for the advisor. Nothing here reads the
@@ -46,6 +50,7 @@ from . import params as _params
 from .params import CaseInputs, PlanInputs, base_plan_inputs
 from .rule import (
     B0,
+    B0H,
     DRAW_KINDS,
     EARLY_SHOCK,
     EARLY_YEARS,
@@ -65,11 +70,15 @@ from .rule import (
 
 # The study's rules revision, which V0 and B0 follow bit for bit (the goldens).
 STUDY_REVISION = "2026-12-06b"
-# The engine's rules: since MVP1 step 2b, V0h for a strategy, B0 for the plan as it stands.
-RULE_REVISION = "2026-12-08"
+# The engine's rules: V0h for a strategy (since MVP1 step 2b), B0h for the plan as it
+# stands. 2026-12-09: V0h's HSA floor spends only the balance beyond what later years'
+# medical costs will use, and the base plan's rule is B0h, B0 with the HSA for any use
+# from 65 (it was B0).
+RULE_REVISION = "2026-12-09"
 
 __all__ = [
     "B0",
+    "B0H",
     "DRAW_KINDS",
     "EARLY_SHOCK",
     "EARLY_YEARS",
@@ -107,10 +116,12 @@ def case_inputs(plan, horizon: int | None = None) -> CaseInputs:
     return _params.case_inputs(plan)
 
 
-def plan_inputs(solved) -> PlanInputs:
-    """The plan part from the strategy's solved Owl plan, after the holder checks."""
+def plan_inputs(solved, *, income_target: str = "exact") -> PlanInputs:
+    """The plan part from the strategy's solved Owl plan, after the holder checks. The
+    income cap's target is the exact ordinary income of the plan's own flows; ``"owl"``,
+    Owl's charged value, is for the replay study's goldens only (`params.plan_inputs`)."""
     holder = gate.check_solved(solved)
-    return _params.plan_inputs(solved, holder)
+    return _params.plan_inputs(solved, holder, income_target)
 
 
 def rule_inputs(case: CaseInputs, plan: PlanInputs | None, target: float) -> RuleParams:
@@ -124,9 +135,9 @@ def rule_inputs(case: CaseInputs, plan: PlanInputs | None, target: float) -> Rul
 
 
 def variant_for(plan: PlanInputs | None) -> Variant:
-    """The engine's rule for a plan: V0h for a strategy Owl solved, B0 for the plan as it
-    stands (``plan=None``)."""
-    return B0 if plan is None else V0H
+    """The engine's rule for a plan: V0h for a strategy Owl solved, B0h for the plan as
+    it stands (``plan=None``)."""
+    return B0H if plan is None else V0H
 
 
 def simulate(
@@ -142,8 +153,8 @@ def simulate(
     """One plan on a set of market paths.
 
     ``plan`` is the optimized plan's part, replayed by V0h, or None for the base plan,
-    replayed by B0 (`variant_for`; ``variant`` overrides it, as the study's V0 does for
-    the goldens). ``target`` is first-year spending in today's dollars. ``rates`` is
+    replayed by B0h (`variant_for`; ``variant`` overrides it, as the study's V0 and B0
+    do for the goldens). ``target`` is first-year spending in today's dollars. ``rates`` is
     (paths, years, 4): S&P 500, Baa bonds, T-notes, inflation, as `market.paths` gives.
     ``tolerance`` is the share of the target a path may miss and still count as funded
     (0 reproduces the study; see `rule.figures_v`)."""
@@ -342,7 +353,7 @@ def replay(
     variant: Variant | None = None,
 ) -> Outcome:
     """`simulate` from Owl plans: ``case_plan`` built under the scenario simulated, and
-    ``solved`` the strategy's solved plan (None for the base plan, B0). ``horizon`` is
+    ``solved`` the strategy's solved plan (None for the base plan, B0h). ``horizon`` is
     the base plan's years, to refuse a scenario that changes them."""
     case = case_inputs(case_plan, horizon)
     plan = None if solved is None else plan_inputs(solved)

@@ -2,8 +2,8 @@
 reports them (`SimulateResult.yearly`), checked for their own arithmetic and against Owl.
 
 Skipped unless owlplanner is installed. Plans are MVP1 benchmark records and the demo
-client, solved by Owl at the pinned planning date; the replay on one path costs
-nothing. About a minute, most of it Owl solving the plans.
+client, solved by Owl at the pinned planning date under the engine's own settings; the
+replay on one path costs nothing. About a minute, most of it Owl solving the plans.
 """
 
 import dataclasses
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from benchmark.mvp1 import records, tax_check  # noqa: E402
+from benchmark.mvp1 import records, study, tax_check  # noqa: E402
 from benchmark.mvp1.convert import record_to_plan  # noqa: E402
 
 from analyst_agent.config import Settings  # noqa: E402
@@ -35,20 +35,22 @@ from analyst_agent.fixtures import job_loss_at_58_owl  # noqa: E402
 from analyst_agent.placeholders import MarketSet  # noqa: E402
 
 DAY = date(2026, 12, 6)
-# A widowed client (single filer) with IRMAA years in Owl's plan, a couple, a couple in
-# New York (state tax), and a couple whose case asks for the most it can spend.
-RECORDS = {"single": "BU-1_r3", "couple": "IV-1_r0", "state": "IV-5_r0", "spending": "SR-2_r0"}
+# A single filer with IRMAA years in Owl's plan and in both of the engine's, a couple, a
+# couple in New York (state tax), and a couple who ask to spend more than they can fund
+# (the engine judges them at what Owl can fund).
+RECORDS = {"single": "IV-4_r0", "couple": "IV-1_r0", "state": "IV-5_r0", "spending": "SR-1_r0"}
 # For the checks against Owl: IV-2_r0's loop stopped at its iteration cap, its taxable
-# Social Security $20,685 off in a year; IV-1_r3's plan pays NIIT; SR-4_r5's loop
-# cycled with the deduction it charged $189 off what its plan implies, so its check
-# needs Owl's deduction held fixed.
-OWL_CHECK = ("IV-2_r0", "IV-1_r3", "IV-5_r0", "BU-1_r3", "SR-4_r5")
-# Federal ordinary rates: the 2025 law's, then, from obbba_expiration_year (2032 in the
-# base assumptions), the rates before 2018. A single filer's bracket tops in today's
-# dollars under each (the last bracket is open).
+# Social Security $10,937 off in a year; IV-1_r3's plan pays NIIT; IV-4_r0's pays IRMAA;
+# BU-4_r0's loop stopped with the deduction it charged $9.88 off what its plan implies,
+# so its check needs Owl's deduction held fixed.
+OWL_CHECK = ("IV-2_r0", "IV-1_r3", "IV-5_r0", "IV-4_r0", "BU-4_r0")
+# Federal ordinary rates: the 2025 law's and, in the scenario where its lower rates end
+# (from obbba_expiration_year: 2032), the rates before 2018. A single filer's bracket
+# tops in today's dollars under each (the last bracket is open).
 OBBBA = (0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37)
 PRE_TCJA = (0.10, 0.15, 0.25, 0.28, 0.33, 0.35, 0.396)
 SWITCH = 2032
+TAX_RISE = "tax_cuts_expire"
 SINGLE_TOPS = {
     OBBBA: (12_400.0, 50_400.0, 105_700.0, 201_775.0, 256_225.0, 640_600.0, None),
     PRE_TCJA: (12_600.0, 51_270.0, 124_160.0, 258_920.0, 562_960.0, 565_260.0, None),
@@ -62,20 +64,24 @@ def _planning_date():
         yield
 
 
-_ENGINES: list = []
-_RECORDS: dict[str, types.SimpleNamespace] = {}
+# By the settings in force (`study.settings_key`), so a test that ever ran under the
+# replay study's would not read plans solved under the engine's.
+_ENGINES: dict[tuple, object] = {}
+_RECORDS: dict[tuple, types.SimpleNamespace] = {}
 
 
 def _engines():
-    if not _ENGINES:
-        _ENGINES.append(owl_engines(Settings()))
-    return _ENGINES[0]
+    key = study.settings_key()
+    if key not in _ENGINES:
+        _ENGINES[key] = owl_engines(Settings())
+    return _ENGINES[key]
 
 
 def _record(rid: str) -> types.SimpleNamespace:
     """A record's two plans through the real engines: the yearly rows the engine reports
     and, to check them against, the replay's own detail on the same mean path."""
-    if rid not in _RECORDS:
+    key = (rid, *study.settings_key())
+    if key not in _RECORDS:
         engines = _engines()
         spec, _ = records.split_id(rid)
         document = record_to_plan(records.record(rid), rid, spec=spec).plan
@@ -103,8 +109,8 @@ def _record(rid: str) -> types.SimpleNamespace:
             r.out[subject] = rule.replay_v(
                 R, R.tau_exp[None], replay.variant_for(plan), rule.PRIMARY, detail=True
             )
-        _RECORDS[rid] = r
-    return _RECORDS[rid]
+        _RECORDS[key] = r
+    return _RECORDS[key]
 
 
 def _bracket_tax(income: float, rates, tops) -> float:
@@ -212,6 +218,16 @@ def test_each_year_adds_up(rid, subject):
         assert y.pretax_withdrawal >= y.rmd - 0.01
         assert min(y.taxable_withdrawal, y.roth_withdrawal, y.hsa_withdrawal) >= 0
         assert 0 <= y.hsa_taxable <= y.hsa_withdrawal + 0.01
+    if rid == RECORDS["single"]:
+        # The single filer was picked for IRMAA years in both of the engine's plans (3 in
+        # the optimized plan's, 18 in the base plan's), so the check above is not empty:
+        # each surcharge is the premiums above tier 0's, as the replay charged them.
+        irmaa = [(n, y) for n, y in enumerate(rows) if y.irmaa_tier > 0]
+        assert len(irmaa) >= 3
+        for n, y in irmaa:
+            base = out["taxes_n"]["medicare_base"][0, n] / gamma[n]
+            assert y.irmaa_surcharge == pytest.approx(y.medicare_premiums - base, abs=0.02)
+            assert y.irmaa_surcharge > 1.0
 
 
 @pytest.mark.parametrize(("rid", "subject"), SUBJECTS)
@@ -303,33 +319,41 @@ def test_the_next_dollar_and_the_conversion_that_fills_the_bracket(rid, subject)
 
 
 def test_social_security_phase_in_shows_in_the_next_dollar():
-    # BU-1_r3's optimized plan in 2038 is in the 25% bracket (the rates before 2018), with
-    # $72,880 of taxable income still to fill it. But each dollar converted also makes
-    # $0.85 of Social Security taxable: the next dollar costs 46.25%, and $63,537 of
+    # BU-1_r3 (a widow, single filer) in 2044: the optimized plan is in the 12% bracket
+    # with $146.29 of taxable income still to fill it. But each dollar converted also
+    # makes $0.85 of Social Security taxable: the next dollar costs 22.2%, and $79.08 of
     # conversion fills the bracket.
-    r = _record(RECORDS["single"])
-    y = next(y for y in r.rows["optimized"] if y.year == 2038)
-    assert y.marginal_rate == 0.25
-    assert y.effective_marginal_rate == pytest.approx(0.25 * 1.85, abs=1e-6)
-    assert y.bracket_room == pytest.approx(72_880.35, abs=1.0)
-    assert y.conversion_room == pytest.approx(63_536.80, abs=1.0)
-    # The base plan in 2052 has no taxable income: the next dollar costs nothing, and
-    # $8,497 of conversion uses the deduction left and fills the 10% bracket's $12,600.
-    y = next(y for y in r.rows["base"] if y.year == 2052)
-    assert y.taxable_income == 0 and y.bracket_room == 12_600.0
+    r = _record("BU-1_r3")
+    assert int(r.solved.N_i) == 1
+    y = next(y for y in r.rows["optimized"] if y.year == 2044)
+    assert y.marginal_rate == 0.12
+    assert y.effective_marginal_rate == pytest.approx(0.12 * 1.85, abs=1e-6)
+    assert y.bracket_room == pytest.approx(146.29, abs=0.05)
+    assert y.conversion_room == pytest.approx(79.08, abs=0.05)
+    assert y.conversion_room * 1.85 == pytest.approx(y.bracket_room, abs=0.05)
+    # The base plan in 2044 has no taxable income, $13,582 of its $18,150 deduction
+    # unused: the next dollar costs nothing, and $14,044 of conversion (with the Social
+    # Security it makes taxable) uses the deduction left and fills the 10% bracket's $12,400.
+    y = next(y for y in r.rows["base"] if y.year == 2044)
+    assert y.taxable_income == 0 and y.bracket_room == 12_400.0
+    assert y.deduction_available == 18_150.0
+    assert y.deduction_available - y.deduction == pytest.approx(13_582.13, abs=1.0)
     assert y.effective_marginal_rate == 0.0
-    assert y.conversion_room == pytest.approx(8_497.30, abs=1.0)
+    assert y.conversion_room == pytest.approx(14_044.39, abs=1.0)
 
 
 def test_hsa_taxable_penalty_and_other_income_are_recorded_where_they_arise():
-    # No benchmark plan's mean path taxes an HSA draw, pays the early-withdrawal penalty or
-    # has other income, so the rows are checked on IV-5_r0's optimized plan changed to
-    # have all three: no medical costs (from 65, V0h's spend-down floor is then all
+    # No optimized plan's mean path taxes an HSA draw (only some base plans', from 65 once
+    # the other accounts are empty), and none pays the early-withdrawal penalty or has
+    # other income, so the rows are checked on IV-5_r0's optimized plan changed to have
+    # all three: no medical costs (from 65, V0h's spend-down floor is then all
     # taxable), $4,000 a year of other income (fixed in nominal dollars) and the holder
-    # under 59 1/2 in the first three plan years.
+    # under 59 1/2 in the first nine plan years (the plan first draws pre-tax money in the
+    # seventh, 2032).
     r = _record(RECORDS["state"])
     R = r.R["optimized"]
     P = R.P
+    early = 9
     changed = dataclasses.replace(
         R,
         P=dataclasses.replace(
@@ -337,7 +361,7 @@ def test_hsa_taxable_penalty_and_other_income_are_recorded_where_they_arise():
             other_med_k=0.0,
             med_frac=np.zeros_like(P.med_frac),
             other_inc=np.full(P.N, 4_000.0),
-            n595=3,
+            n595=early,
         ),
     )
     rows = [TaxYear(**row) for row in replay.yearly_rows(r.case, changed, rule.V0H)]
@@ -352,7 +376,7 @@ def test_hsa_taxable_penalty_and_other_income_are_recorded_where_they_arise():
         # With no medical costs, all of the HSA draw is taxed from 65, none before.
         assert y.hsa_taxable == pytest.approx(y.hsa_withdrawal if n >= P.n65 else 0.0, abs=0.01)
         # The penalty is 10% of the pre-tax draw before 59 1/2, and a part of the bill.
-        assert y.penalty == pytest.approx(0.1 * y.pretax_withdrawal if n < 3 else 0.0, abs=0.01)
+        assert y.penalty == pytest.approx(0.1 * y.pretax_withdrawal if n < early else 0.0, abs=0.01)
         parts = y.federal_tax + y.capital_gains_tax + y.niit + y.penalty + y.state_tax
         assert y.total_tax == pytest.approx(parts, abs=0.03)
         ordinary = (
@@ -370,26 +394,57 @@ def test_hsa_taxable_penalty_and_other_income_are_recorded_where_they_arise():
 def test_the_base_plan_converts_nothing_and_v0h_spends_the_hsa_down(rid):
     r = _record(rid)
     base, optimized = r.rows["base"], r.rows["optimized"]
-    assert not any(y.roth_conversion or y.hsa_taxable for y in base)
+    assert not any(y.roth_conversion for y in base)
+    # B0h draws the HSA beyond the year's medical costs only from 65, and only once the
+    # other accounts are empty.
+    for n, y in enumerate(base):
+        if y.hsa_taxable > 0:
+            assert n >= r.R["base"].P.n65, y.year
+            assert (y.taxable_balance, y.tax_deferred_balance, y.roth_balance) == (0, 0, 0)
     assert any(y.roth_conversion > 0 for y in optimized)
     if r.case.b0[3] > 0 and r.R["optimized"].P.n65 < len(optimized):
         assert optimized[-1].hsa_balance == 0.0
 
 
+def _check_brackets(r, rows, switch: int | None) -> None:
+    """Each row's brackets: the 2025 law's, or from ``switch`` the rates before 2018."""
+    for y in rows:
+        rates = PRE_TCJA if switch is not None and y.year >= switch else OBBBA
+        assert y.bracket_rates == rates, y.year
+        # The tops are today's dollars: for a single filer they change only with the
+        # law. A couple's are wider until the first death.
+        if int(r.solved.N_i) == 1:
+            assert y.bracket_tops == SINGLE_TOPS[rates], y.year
+        elif all(a is not None for a in y.ages):
+            assert y.bracket_tops[0] > 2 * SINGLE_TOPS[rates][0] - 1, y.year
+
+
 @pytest.mark.parametrize("rid", sorted(RECORDS.values()))
-def test_the_2032_switch_shows_in_the_brackets(rid):
+def test_the_2025_law_holds_through_the_plans_last_year(rid):
     r = _record(rid)
-    assert market.owl_library().resolve(BASE).assumptions["obbba_expiration_year"] == SWITCH
+    base = market.owl_library().resolve(BASE).assumptions["obbba_expiration_year"]
+    assert base == market.OBBBA_NEVER_EXPIRES
     for subject in ("base", "optimized"):
-        for y in r.rows[subject]:
-            rates = OBBBA if y.year < SWITCH else PRE_TCJA
-            assert y.bracket_rates == rates, y.year
-            # The tops are today's dollars: for a single filer they change only with
-            # the law. A couple's are wider until the first death.
-            if int(r.solved.N_i) == 1:
-                assert y.bracket_tops == SINGLE_TOPS[rates], y.year
-            elif all(a is not None for a in y.ages):
-                assert y.bracket_tops[0] > 2 * SINGLE_TOPS[rates][0] - 1, y.year
+        assert r.rows[subject][-1].year < base
+        _check_brackets(r, r.rows[subject], None)
+
+
+@pytest.mark.parametrize("rid", sorted(RECORDS.values()))
+def test_where_the_tax_cuts_expire_the_brackets_switch_in_2032(rid):
+    # The same plans replayed in the scenario where the 2025 law's lower rates end.
+    r = _record(rid)
+    scenario = market.replay_library().resolve(TAX_RISE)
+    assert scenario.assumptions["obbba_expiration_year"] == SWITCH
+    case = r.core.case_inputs(scenario)
+    for subject in ("base", "optimized"):
+        R = replay.rule_inputs(case, r.plans[subject], r.target)
+        variant = replay.variant_for(r.plans[subject])
+        rows = [TaxYear(**row) for row in replay.yearly_rows(case, R, variant)]
+        assert rows[0].year < SWITCH <= rows[-1].year
+        _check_brackets(r, rows, SWITCH)
+        # Before 2032 the years are the base's.
+        before = [y for y in rows if y.year < SWITCH]
+        assert before == list(r.rows[subject][: len(before)])
 
 
 @pytest.mark.parametrize(("rid", "subject"), SUBJECTS)
@@ -434,8 +489,8 @@ def test_ages_are_owls_and_end_with_each_life(rid):
 def test_the_formulas_are_owls_on_owls_own_flows(rid):
     # The replay's tax formulas on Owl's solved flows, with the values Owl's last linear
     # program charged pinned (taxable Social Security, the deduction, MAGI two years
-    # back): Owl's taxes to the cent, NIIT to its solver's tolerance, and capital gains
-    # as Owl's own exact stacking implies them.
+    # back): Owl's taxes to the cent, NIIT as Owl's own formula gives it on the final
+    # plan, and capital gains as Owl's own exact stacking implies them.
     from owlplanner import tax_federal
 
     r = _record(rid)
@@ -445,23 +500,29 @@ def test_the_formulas_are_owls_on_owls_own_flows(rid):
     P = r.R["optimized"].P
     pinned = tax_check.on_owl_flows(P, p, pinned=True)
     owl = tax_check.owl_reported(p)
-    for key, tolerance in (
-        ("federal", 0.01),
-        ("penalty", 0.01),
-        ("state", 0.01),
-        ("medicare", 0.01),
-        ("niit", 0.15),  # Owl's NIIT is a variable of its program, solved to its tolerance
-    ):
-        np.testing.assert_allclose(
-            pinned[key] / g, owl[key] / g, rtol=0, atol=tolerance, err_msg=key
-        )
+    for key in ("federal", "penalty", "state", "medicare"):
+        np.testing.assert_allclose(pinned[key] / g, owl[key] / g, rtol=0, atol=0.01, err_msg=key)
+    # Owl charges NIIT from its loop's previous plan and reports how far that is from its
+    # own formula on the final plan (its fixed-point residual: $1.89 in a year of
+    # IV-1_r3's). The replay's NIIT is that formula's.
+    own = tax_federal.computeNIIT(p.N_i, p.MAGI_n, p.I_n, p.Q_n, p.n_d, N)
+    np.testing.assert_allclose(pinned["niit"] / g, own / g, rtol=0, atol=0.01)
+    residual = p.fixedPointResidual["NIIT"]["max_abs"]
+    assert np.max(np.abs(owl["niit"] - own) / g) == pytest.approx(residual, abs=1e-9)
     implied = np.asarray(p._ltcg_tax_implied(), float)[:N]
     np.testing.assert_allclose(pinned["capital_gains"] / g, implied / g, rtol=0, atol=0.01)
     if rid == "IV-1_r3":
-        assert (owl["niit"] / g > 1).any()
-    if rid == "SR-4_r5":
-        # Owl's deduction did not settle, so the check rests on holding it fixed.
-        assert p.fixedPointResidual["deduction"]["max_abs"] > 100
+        assert (owl["niit"] / g > 1).any() and residual > 1
+    if rid == "IV-4_r0":
+        # Owl's Medicare is above the premiums at tier 0: its plan pays IRMAA.
+        base = params.on_owl_flows(P, p, pinned=True)["medicare_base"]
+        assert ((owl["medicare"] - base) / g > 1).any()
+    if rid == "BU-4_r0":
+        # Owl's deduction did not settle, so the check rests on holding it fixed: at
+        # 22%, $9.88 of deduction is $2.17 of tax.
+        assert p.fixedPointResidual["deduction"]["max_abs"] > 5
+        implied = params.on_owl_flows(P, p)["sigma"]
+        assert np.max(np.abs(params.owl_charged(p)["sigma"] - implied) / g) > 5
     # With nothing pinned, taxable Social Security is Pub. 915 on Owl's flows: Owl's own
     # function on its final plan's income.
     exact = tax_check.on_owl_flows(P, p, pinned=False)

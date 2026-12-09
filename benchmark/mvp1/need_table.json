@@ -1,5 +1,9 @@
 {
  "planning_date": "2026-12-06",
+ "versions": {
+  "engine": "owl-2026.11.19+adapter7+replay3-v0hb0hr20261209",
+  "library": "owl-placeholder-1"
+ },
  "rows": [
   {
    "record_id": "BR-7_r0",
@@ -13,7 +17,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.99
+   "wall_s": 0.74
   },
   {
    "record_id": "BR-7_r1",
@@ -27,7 +31,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 2.11
+   "wall_s": 0.61
   },
   {
    "record_id": "BR-7_r2",
@@ -41,7 +45,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.48
+   "wall_s": 1.38
   },
   {
    "record_id": "BR-7_r3",
@@ -55,7 +59,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.24
+   "wall_s": 1.12
   },
   {
    "record_id": "BR-7_r4",
@@ -69,7 +73,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.37
+   "wall_s": 0.6
   },
   {
    "record_id": "BR-7_r5",
@@ -83,7 +87,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.05
+   "wall_s": 1.14
   },
   {
    "record_id": "BR-7_r6",
@@ -97,7 +101,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 2.19
+   "wall_s": 1.86
   },
   {
    "record_id": "BR-7_r7",
@@ -111,7 +115,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.27
+   "wall_s": 0.33
   },
   {
    "record_id": "BU-1_r0",
@@ -125,7 +129,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.23
+   "wall_s": 0.25
   },
   {
    "record_id": "BU-1_r1",
@@ -139,7 +143,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.37
+   "wall_s": 0.31
   },
   {
    "record_id": "BU-1_r2",
@@ -153,7 +157,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.27
+   "wall_s": 0.2
   },
   {
    "record_id": "BU-1_r3",
@@ -167,7 +171,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.26
+   "wall_s": 0.31
   },
   {
    "record_id": "BU-1_r4",
@@ -181,7 +185,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.31
+   "wall_s": 0.26
   },
   {
    "record_id": "BU-1_r5",
@@ -195,7 +199,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.25
+   "wall_s": 0.16
   },
   {
    "record_id": "BU-1_r6",
@@ -209,7 +213,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.4
+   "wall_s": 0.29
   },
   {
    "record_id": "BU-1_r7",
@@ -223,7 +227,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.33
+   "wall_s": 0.28
   },
   {
    "record_id": "BU-2_r0",
@@ -237,7 +241,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.37
+   "wall_s": 0.38
   },
   {
    "record_id": "BU-2_r1",
@@ -251,7 +255,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.52
+   "wall_s": 0.59
   },
   {
    "record_id": "BU-2_r2",
@@ -265,7 +269,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.55
+   "wall_s": 0.37
   },
   {
    "record_id": "BU-2_r3",
@@ -279,7 +283,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.72
+   "wall_s": 0.35
   },
   {
    "record_id": "BU-2_r4",
@@ -293,7 +297,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.22
+   "wall_s": 0.29
   },
   {
    "record_id": "BU-2_r5",
@@ -307,7 +311,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.73
+   "wall_s": 0.31
   },
   {
    "record_id": "BU-2_r6",
@@ -321,7 +325,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.39
+   "wall_s": 0.34
   },
   {
    "record_id": "BU-2_r7",
@@ -335,7 +339,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.38
+   "wall_s": 0.33
   },
   {
    "record_id": "BU-3_r0",
@@ -349,7 +353,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.67
+   "wall_s": 0.44
   },
   {
    "record_id": "BU-3_r1",
@@ -377,7 +381,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.5
+   "wall_s": 0.6
   },
   {
    "record_id": "BU-3_r3",
@@ -391,7 +395,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.3
+   "wall_s": 0.69
   },
   {
    "record_id": "BU-3_r4",
@@ -405,7 +409,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.61
+   "wall_s": 0.48
   },
   {
    "record_id": "BU-3_r5",
@@ -419,7 +423,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.47
+   "wall_s": 0.37
   },
   {
    "record_id": "BU-3_r6",
@@ -433,7 +437,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.54
+   "wall_s": 0.42
   },
   {
    "record_id": "BU-3_r7",
@@ -447,7 +451,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.67
+   "wall_s": 0.52
   },
   {
    "record_id": "BU-4_r0",
@@ -461,7 +465,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.35
+   "wall_s": 0.11
   },
   {
    "record_id": "BU-4_r1",
@@ -475,7 +479,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.8
+   "wall_s": 0.62
   },
   {
    "record_id": "BU-4_r2",
@@ -489,7 +493,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.33
+   "wall_s": 0.37
   },
   {
    "record_id": "BU-4_r3",
@@ -503,7 +507,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.89
+   "wall_s": 0.72
   },
   {
    "record_id": "BU-4_r4",
@@ -517,7 +521,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.26
+   "wall_s": 0.37
   },
   {
    "record_id": "BU-4_r5",
@@ -531,7 +535,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.29
+   "wall_s": 0.48
   },
   {
    "record_id": "BU-4_r6",
@@ -545,7 +549,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.28
+   "wall_s": 0.11
   },
   {
    "record_id": "BU-4_r7",
@@ -559,7 +563,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.57
+   "wall_s": 0.61
   },
   {
    "record_id": "BU-5_r0",
@@ -573,7 +577,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.53
+   "wall_s": 0.31
   },
   {
    "record_id": "BU-5_r1",
@@ -587,7 +591,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.34
+   "wall_s": 0.4
   },
   {
    "record_id": "BU-5_r2",
@@ -601,7 +605,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.42
+   "wall_s": 0.41
   },
   {
    "record_id": "BU-5_r3",
@@ -615,7 +619,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.31
+   "wall_s": 0.28
   },
   {
    "record_id": "BU-5_r4",
@@ -629,7 +633,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.26
+   "wall_s": 0.24
   },
   {
    "record_id": "BU-5_r5",
@@ -643,7 +647,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.35
+   "wall_s": 0.37
   },
   {
    "record_id": "BU-5_r6",
@@ -657,7 +661,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.3
+   "wall_s": 0.57
   },
   {
    "record_id": "BU-5_r7",
@@ -671,7 +675,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.38
+   "wall_s": 0.62
   },
   {
    "record_id": "IV-1_r0",
@@ -685,7 +689,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.5
+   "wall_s": 0.5
   },
   {
    "record_id": "IV-1_r1",
@@ -699,7 +703,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.24
+   "wall_s": 1.59
   },
   {
    "record_id": "IV-1_r2",
@@ -713,7 +717,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.62
+   "wall_s": 1.75
   },
   {
    "record_id": "IV-1_r3",
@@ -727,7 +731,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.68
+   "wall_s": 0.67
   },
   {
    "record_id": "IV-1_r4",
@@ -741,7 +745,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.87
+   "wall_s": 0.89
   },
   {
    "record_id": "IV-1_r5",
@@ -755,7 +759,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.48
+   "wall_s": 1.15
   },
   {
    "record_id": "IV-1_r6",
@@ -769,7 +773,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 2.0
+   "wall_s": 1.12
   },
   {
    "record_id": "IV-1_r7",
@@ -783,7 +787,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.15
+   "wall_s": 1.3
   },
   {
    "record_id": "IV-2_r0",
@@ -797,7 +801,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.28
+   "wall_s": 1.41
   },
   {
    "record_id": "IV-2_r1",
@@ -811,7 +815,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.43
+   "wall_s": 0.29
   },
   {
    "record_id": "IV-2_r2",
@@ -825,7 +829,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.26
+   "wall_s": 0.19
   },
   {
    "record_id": "IV-2_r3",
@@ -839,7 +843,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.67
+   "wall_s": 1.22
   },
   {
    "record_id": "IV-2_r4",
@@ -853,7 +857,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.61
+   "wall_s": 1.42
   },
   {
    "record_id": "IV-2_r5",
@@ -867,7 +871,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.19
+   "wall_s": 0.53
   },
   {
    "record_id": "IV-2_r6",
@@ -881,7 +885,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.45
+   "wall_s": 0.76
   },
   {
    "record_id": "IV-2_r7",
@@ -909,7 +913,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.59
+   "wall_s": 0.61
   },
   {
    "record_id": "IV-3_r1",
@@ -923,7 +927,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.31
+   "wall_s": 0.19
   },
   {
    "record_id": "IV-3_r2",
@@ -937,7 +941,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.24
+   "wall_s": 0.18
   },
   {
    "record_id": "IV-3_r3",
@@ -951,7 +955,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.64
+   "wall_s": 0.46
   },
   {
    "record_id": "IV-3_r4",
@@ -965,7 +969,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.16
+   "wall_s": 0.18
   },
   {
    "record_id": "IV-3_r5",
@@ -979,7 +983,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.59
+   "wall_s": 0.76
   },
   {
    "record_id": "IV-3_r6",
@@ -993,7 +997,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.18
+   "wall_s": 0.37
   },
   {
    "record_id": "IV-3_r7",
@@ -1021,7 +1025,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.49
+   "wall_s": 0.54
   },
   {
    "record_id": "IV-4_r1",
@@ -1035,7 +1039,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.52
+   "wall_s": 0.6
   },
   {
    "record_id": "IV-4_r2",
@@ -1049,7 +1053,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.49
+   "wall_s": 0.34
   },
   {
    "record_id": "IV-4_r3",
@@ -1063,7 +1067,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.67
+   "wall_s": 0.53
   },
   {
    "record_id": "IV-4_r4",
@@ -1077,7 +1081,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.46
+   "wall_s": 0.74
   },
   {
    "record_id": "IV-4_r5",
@@ -1091,7 +1095,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.8
+   "wall_s": 0.72
   },
   {
    "record_id": "IV-4_r6",
@@ -1105,7 +1109,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.39
+   "wall_s": 0.49
   },
   {
    "record_id": "IV-4_r7",
@@ -1119,7 +1123,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.57
+   "wall_s": 0.64
   },
   {
    "record_id": "IV-5_r0",
@@ -1133,7 +1137,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.34
+   "wall_s": 0.3
   },
   {
    "record_id": "IV-5_r1",
@@ -1147,7 +1151,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.38
+   "wall_s": 0.69
   },
   {
    "record_id": "IV-5_r2",
@@ -1161,7 +1165,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.94
+   "wall_s": 1.39
   },
   {
    "record_id": "IV-5_r3",
@@ -1189,7 +1193,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.51
+   "wall_s": 0.75
   },
   {
    "record_id": "IV-5_r5",
@@ -1203,7 +1207,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.36
+   "wall_s": 1.55
   },
   {
    "record_id": "IV-5_r6",
@@ -1217,7 +1221,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.33
+   "wall_s": 1.28
   },
   {
    "record_id": "IV-5_r7",
@@ -1231,7 +1235,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.53
+   "wall_s": 2.15
   },
   {
    "record_id": "IV-7_r0",
@@ -1245,7 +1249,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.65
+   "wall_s": 1.31
   },
   {
    "record_id": "IV-7_r1",
@@ -1259,7 +1263,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.97
+   "wall_s": 1.33
   },
   {
    "record_id": "IV-7_r2",
@@ -1273,7 +1277,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.79
+   "wall_s": 0.47
   },
   {
    "record_id": "IV-7_r3",
@@ -1287,7 +1291,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.65
+   "wall_s": 0.62
   },
   {
    "record_id": "IV-7_r4",
@@ -1301,7 +1305,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.51
+   "wall_s": 1.17
   },
   {
    "record_id": "IV-7_r5",
@@ -1329,7 +1333,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.44
+   "wall_s": 1.17
   },
   {
    "record_id": "IV-7_r7",
@@ -1343,7 +1347,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.78
+   "wall_s": 0.88
   },
   {
    "record_id": "SR-1_r0",
@@ -1353,11 +1357,11 @@
    "need_owl": 148828.60703185492,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 78486.76,
-   "fundable": 78486.76,
-   "share": 0.5273633986240293,
+   "judged_at": 79255.81,
+   "fundable": 79255.81,
+   "share": 0.5325307519675971,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.52
+   "wall_s": 0.57
   },
   {
    "record_id": "SR-1_r1",
@@ -1367,11 +1371,11 @@
    "need_owl": 130035.59308201217,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 67267.37,
-   "fundable": 67267.37,
-   "share": 0.5172996750205153,
+   "judged_at": 68437.75,
+   "fundable": 68437.75,
+   "share": 0.5263001338410477,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.43
+   "wall_s": 1.53
   },
   {
    "record_id": "SR-1_r2",
@@ -1381,11 +1385,11 @@
    "need_owl": 118843.2598757406,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 97662.15,
-   "fundable": 97662.15,
-   "share": 0.8217727282136151,
+   "judged_at": 98280.25,
+   "fundable": 98280.25,
+   "share": 0.8269736962786111,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.2
+   "wall_s": 1.1
   },
   {
    "record_id": "SR-1_r3",
@@ -1395,9 +1399,9 @@
    "need_owl": 145923.5424851467,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 86621.19,
-   "fundable": 86621.19,
-   "share": 0.5936066847938766,
+   "judged_at": 87519.36,
+   "fundable": 87519.36,
+   "share": 0.5997617574277357,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
    "wall_s": 0.85
   },
@@ -1409,11 +1413,11 @@
    "need_owl": 127910.12643056893,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 70754.46,
-   "fundable": 70754.46,
-   "share": 0.5531576131822433,
+   "judged_at": 71872.73,
+   "fundable": 71872.73,
+   "share": 0.5619002361079685,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.91
+   "wall_s": 1.2
   },
   {
    "record_id": "SR-1_r5",
@@ -1423,11 +1427,11 @@
    "need_owl": 101213.04897704859,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 80047.2,
-   "fundable": 80047.2,
-   "share": 0.7908782591857301,
+   "judged_at": 80850.11,
+   "fundable": 80850.11,
+   "share": 0.7988111295807322,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.65
+   "wall_s": 0.56
   },
   {
    "record_id": "SR-1_r6",
@@ -1437,11 +1441,11 @@
    "need_owl": 121986.45921152501,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 88000.78,
-   "fundable": 88000.78,
-   "share": 0.7213979381104914,
+   "judged_at": 88938.47,
+   "fundable": 88938.47,
+   "share": 0.7290847748929248,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.67
+   "wall_s": 0.93
   },
   {
    "record_id": "SR-1_r7",
@@ -1451,11 +1455,11 @@
    "need_owl": 144026.89904748223,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 71352.27,
-   "fundable": 71352.27,
-   "share": 0.4954093332246223,
+   "judged_at": 72434.14,
+   "fundable": 72434.14,
+   "share": 0.5029209161824696,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.77
+   "wall_s": 1.36
   },
   {
    "record_id": "SR-2_r0",
@@ -1464,12 +1468,12 @@
    "need_record": 100011.39,
    "need_owl": 95141.7947588173,
    "status": "funded",
-   "objective": "maxSpending",
+   "objective": "maxBequest",
    "judged_at": 95141.795,
-   "fundable": 95607.59,
-   "share": 1.0048957978982844,
-   "note": "Owl could not settle the largest estate at the stated need (Owl's loop did not settle ('unsolvable iterate')); the plan that spends the most funds the need, so it is recommended",
-   "wall_s": 1.96
+   "fundable": null,
+   "share": null,
+   "note": null,
+   "wall_s": 1.18
   },
   {
    "record_id": "SR-2_r1",
@@ -1483,7 +1487,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 2.69
+   "wall_s": 0.6
   },
   {
    "record_id": "SR-2_r2",
@@ -1497,7 +1501,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.75
+   "wall_s": 0.46
   },
   {
    "record_id": "SR-2_r3",
@@ -1511,7 +1515,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.83
+   "wall_s": 0.69
   },
   {
    "record_id": "SR-2_r4",
@@ -1520,12 +1524,12 @@
    "need_record": 86870.8,
    "need_owl": 82001.19699314979,
    "status": "funded",
-   "objective": "maxSpending",
+   "objective": "maxBequest",
    "judged_at": 82001.197,
-   "fundable": 81940.52,
-   "share": 0.9992600473868692,
-   "note": "Owl could not settle the largest estate at the stated need (Owl's loop did not settle ('unsolvable iterate')); the plan that spends the most falls short of the need by 0.074%, within the solve's precision of 0.100%, so the need counts as funded and that plan is recommended",
-   "wall_s": 1.28
+   "fundable": null,
+   "share": null,
+   "note": null,
+   "wall_s": 1.18
   },
   {
    "record_id": "SR-2_r5",
@@ -1539,7 +1543,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.78
+   "wall_s": 1.06
   },
   {
    "record_id": "SR-2_r6",
@@ -1553,7 +1557,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.71
+   "wall_s": 0.26
   },
   {
    "record_id": "SR-2_r7",
@@ -1567,7 +1571,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.72
+   "wall_s": 0.7
   },
   {
    "record_id": "SR-3_r0",
@@ -1581,7 +1585,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.96
+   "wall_s": 0.84
   },
   {
    "record_id": "SR-3_r1",
@@ -1595,7 +1599,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.51
+   "wall_s": 0.54
   },
   {
    "record_id": "SR-3_r2",
@@ -1609,7 +1613,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 0.58
+   "wall_s": 1.02
   },
   {
    "record_id": "SR-3_r3",
@@ -1623,7 +1627,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.08
+   "wall_s": 0.28
   },
   {
    "record_id": "SR-3_r4",
@@ -1637,7 +1641,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.41
+   "wall_s": 0.42
   },
   {
    "record_id": "SR-3_r5",
@@ -1651,7 +1655,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.42
+   "wall_s": 0.9
   },
   {
    "record_id": "SR-3_r6",
@@ -1665,7 +1669,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.92
+   "wall_s": 0.21
   },
   {
    "record_id": "SR-3_r7",
@@ -1679,7 +1683,7 @@
    "fundable": null,
    "share": null,
    "note": null,
-   "wall_s": 1.12
+   "wall_s": 0.9
   },
   {
    "record_id": "SR-4_r0",
@@ -1689,9 +1693,9 @@
    "need_owl": 77194.33533838743,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 47046.16,
-   "fundable": 47046.16,
-   "share": 0.6094509396317749,
+   "judged_at": 47619.22,
+   "fundable": 47619.22,
+   "share": 0.6168745413766439,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
    "wall_s": 0.58
   },
@@ -1703,11 +1707,11 @@
    "need_owl": 73507.17285446946,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 57205.55,
-   "fundable": 57205.55,
-   "share": 0.7782308537426682,
+   "judged_at": 57500.73,
+   "fundable": 57500.73,
+   "share": 0.7822465162685552,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.96
+   "wall_s": 0.91
   },
   {
    "record_id": "SR-4_r2",
@@ -1717,11 +1721,11 @@
    "need_owl": 81281.3833685339,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 47850.76,
-   "fundable": 47850.76,
-   "share": 0.5887050420881741,
+   "judged_at": 48346.69,
+   "fundable": 48346.69,
+   "share": 0.594806439255592,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.45
+   "wall_s": 0.5
   },
   {
    "record_id": "SR-4_r3",
@@ -1731,11 +1735,11 @@
    "need_owl": 87694.32325599718,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 49787.12,
-   "fundable": 49787.12,
-   "share": 0.567734812206715,
+   "judged_at": 50227.69,
+   "fundable": 50227.69,
+   "share": 0.5727587406085568,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.56
+   "wall_s": 0.58
   },
   {
    "record_id": "SR-4_r4",
@@ -1745,11 +1749,11 @@
    "need_owl": 74211.3251439646,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 52090.27,
-   "fundable": 52090.27,
-   "share": 0.701918069782476,
+   "judged_at": 52466.82,
+   "fundable": 52466.82,
+   "share": 0.7069920931879332,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.42
+   "wall_s": 0.82
   },
   {
    "record_id": "SR-4_r5",
@@ -1759,11 +1763,11 @@
    "need_owl": 59366.70112544729,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 50482.38,
-   "fundable": 50482.38,
-   "share": 0.8503484133302269,
+   "judged_at": 50892.42,
+   "fundable": 50892.42,
+   "share": 0.8572553155682341,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.61
+   "wall_s": 0.38
   },
   {
    "record_id": "SR-4_r6",
@@ -1773,11 +1777,11 @@
    "need_owl": 87568.06952586227,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 33842.22,
-   "fundable": 33842.22,
-   "share": 0.3864675788789224,
+   "judged_at": 34339.02,
+   "fundable": 34339.02,
+   "share": 0.39214087966081695,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.89
+   "wall_s": 0.45
   },
   {
    "record_id": "SR-4_r7",
@@ -1787,11 +1791,11 @@
    "need_owl": 73582.4022000988,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 44923.21,
-   "fundable": 44923.21,
-   "share": 0.6105156773762291,
+   "judged_at": 45377.55,
+   "fundable": 45377.55,
+   "share": 0.6166902515631387,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.43
+   "wall_s": 0.49
   },
   {
    "record_id": "SR-5_r0",
@@ -1801,11 +1805,11 @@
    "need_owl": 144423.24616498503,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 74913.27,
-   "fundable": 74913.27,
-   "share": 0.5187064553306051,
+   "judged_at": 75502.83,
+   "fundable": 75502.83,
+   "share": 0.5227886236541173,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.15
+   "wall_s": 1.0
   },
   {
    "record_id": "SR-5_r1",
@@ -1815,11 +1819,11 @@
    "need_owl": 135176.1746443546,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 84463.22,
-   "fundable": 84463.22,
-   "share": 0.6248380678029987,
+   "judged_at": 85287.85,
+   "fundable": 85287.85,
+   "share": 0.6309384771391853,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.14
+   "wall_s": 1.45
   },
   {
    "record_id": "SR-5_r2",
@@ -1829,11 +1833,11 @@
    "need_owl": 116566.11438431333,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 81485.13,
-   "fundable": 81485.13,
-   "share": 0.6990464655963397,
+   "judged_at": 82385.89,
+   "fundable": 82385.89,
+   "share": 0.7067739257396879,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.41
+   "wall_s": 1.39
   },
   {
    "record_id": "SR-5_r3",
@@ -1843,11 +1847,11 @@
    "need_owl": 106854.32644906262,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 85221.04,
-   "fundable": 85221.04,
-   "share": 0.7975441256351192,
+   "judged_at": 85923.21,
+   "fundable": 85923.21,
+   "share": 0.8041154084861291,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.11
+   "wall_s": 1.61
   },
   {
    "record_id": "SR-5_r4",
@@ -1857,11 +1861,11 @@
    "need_owl": 119694.9154546968,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 74553.58,
-   "fundable": 74553.58,
-   "share": 0.6228633856333831,
+   "judged_at": 75424.32,
+   "fundable": 75424.32,
+   "share": 0.6301380472177954,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.09
+   "wall_s": 1.36
   },
   {
    "record_id": "SR-5_r5",
@@ -1871,11 +1875,11 @@
    "need_owl": 104553.64223600327,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 75602.97,
-   "fundable": 75602.97,
-   "share": 0.7231022138855766,
+   "judged_at": 76716.65,
+   "fundable": 76716.65,
+   "share": 0.7337539709998816,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.75
+   "wall_s": 1.37
   },
   {
    "record_id": "SR-5_r6",
@@ -1885,11 +1889,11 @@
    "need_owl": 145412.38779409564,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 66366.3,
-   "fundable": 66366.3,
-   "share": 0.45640059222464596,
+   "judged_at": 67475.52,
+   "fundable": 67475.52,
+   "share": 0.46402869059546703,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 2.53
+   "wall_s": 1.86
   },
   {
    "record_id": "SR-5_r7",
@@ -1899,11 +1903,11 @@
    "need_owl": 112111.64688755017,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 78521.61,
-   "fundable": 78521.61,
-   "share": 0.7003876234197147,
+   "judged_at": 79298.03,
+   "fundable": 79298.03,
+   "share": 0.707313041257881,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.0
+   "wall_s": 1.32
   },
   {
    "record_id": "SR-7_r0",
@@ -1913,11 +1917,11 @@
    "need_owl": 101287.6050543503,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 64109.61,
-   "fundable": 64109.61,
-   "share": 0.6329462524066988,
+   "judged_at": 65236.21,
+   "fundable": 65236.21,
+   "share": 0.6440690349031355,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 2.29
+   "wall_s": 1.25
   },
   {
    "record_id": "SR-7_r1",
@@ -1927,11 +1931,11 @@
    "need_owl": 149847.63082448157,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 87896.84,
-   "fundable": 87896.84,
-   "share": 0.5865747720763099,
+   "judged_at": 88744.81,
+   "fundable": 88744.81,
+   "share": 0.5922336536638341,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.62
+   "wall_s": 1.31
   },
   {
    "record_id": "SR-7_r2",
@@ -1941,11 +1945,11 @@
    "need_owl": 146557.44627834728,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 97454.44,
-   "fundable": 97454.44,
-   "share": 0.6649572755245748,
+   "judged_at": 98281.16,
+   "fundable": 98281.16,
+   "share": 0.6705982035194582,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.22
+   "wall_s": 1.28
   },
   {
    "record_id": "SR-7_r3",
@@ -1955,11 +1959,11 @@
    "need_owl": 130856.22718819865,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 76111.38,
-   "fundable": 76111.38,
-   "share": 0.581641254259914,
+   "judged_at": 76969.62,
+   "fundable": 76969.62,
+   "share": 0.5881999027833807,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.11
+   "wall_s": 1.07
   },
   {
    "record_id": "SR-7_r4",
@@ -1969,11 +1973,11 @@
    "need_owl": 147854.80151955484,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 87926.64,
-   "fundable": 87926.64,
-   "share": 0.5946823424781293,
+   "judged_at": 88211.91,
+   "fundable": 88211.91,
+   "share": 0.596611735342894,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.9
+   "wall_s": 1.48
   },
   {
    "record_id": "SR-7_r5",
@@ -1983,11 +1987,11 @@
    "need_owl": 104521.92777693305,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 78506.22,
-   "fundable": 78506.22,
-   "share": 0.7510980853701819,
+   "judged_at": 79483.53,
+   "fundable": 79483.53,
+   "share": 0.7604483721348883,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 0.73
+   "wall_s": 0.7
   },
   {
    "record_id": "SR-7_r6",
@@ -1997,11 +2001,11 @@
    "need_owl": 125831.52972083668,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 95673.46,
-   "fundable": 95673.46,
-   "share": 0.7603297837990208,
+   "judged_at": 96789.27,
+   "fundable": 96789.27,
+   "share": 0.7691972751185653,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 1.12
+   "wall_s": 1.69
   },
   {
    "record_id": "SR-7_r7",
@@ -2011,11 +2015,11 @@
    "need_owl": 126242.3117976916,
    "status": "short",
    "objective": "maxSpending",
-   "judged_at": 87917.54,
-   "fundable": 87917.54,
-   "share": 0.6964189629226688,
+   "judged_at": 88536.54,
+   "fundable": 88536.54,
+   "share": 0.7013222318044998,
    "note": "the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund",
-   "wall_s": 2.0
+   "wall_s": 1.41
   }
  ]
 }

@@ -15,8 +15,9 @@ The study built one `Params` from one solved plan. Here it comes from two parts:
   them: the starting balances on 1 January (`jan1_balances`) and the Social Security
   streams after the earnings test (`social_security`).
 - `PlanInputs`, from the strategy's own solved plan: its Roth conversions, withdrawals,
-  start-of-year balances, ordinary income, expected rates and price path, and who holds
-  the money in each year. The fixed-order base plan has none of these
+  start-of-year balances, expected rates and price path, who holds the money in each
+  year, and the income cap's target, the ordinary income of its flows under the exact
+  formulas (`plan_inputs`, `on_owl_flows`). The fixed-order base plan has none of these
   (`base_plan_inputs`).
 
 Owl's own tables come from its functions evaluated at a price level of 1 (and 2 for a
@@ -28,6 +29,7 @@ unless named real. The planning year is the plan's own first year, never the clo
 """
 
 import copy
+import dataclasses
 from dataclasses import dataclass
 
 import numpy as np
@@ -37,6 +39,32 @@ HOLDER_TOL = 10.0
 # States that do not recognize HSAs: they tax what goes in and what it earns as it earns
 # it, so a withdrawal is not state income there. Owl models neither (MVP1 step 2b).
 HSA_NONCONFORMING_STATES = ("CA", "NJ")
+# What `year_taxes` returns, in its order, and what its ``detail`` records.
+TAX_PARTS = (
+    "federal",  # ordinary brackets
+    "capital_gains",
+    "niit",
+    "penalty",  # 10% on pre-tax draws before 59 1/2
+    "state",
+    "medicare",  # the Part B premium with any Part B and D IRMAA surcharge
+    "gains",  # dividends and capital gains (Owl's Q_n)
+    "taxable_ss",
+)
+TAX_RECORDED = (
+    "interest",  # ordinary investment income
+    "ordinary",  # ordinary income before the deduction, taxable Social Security included
+    "sigma",  # the federal deduction available: standard and senior
+    "deduction",  # the part of it used
+    "taxable",  # taxable income
+    "magi",
+    "irmaa_tier",  # 0 for none
+    "medicare_base",  # the premiums at tier 0
+)
+TAX_DETAIL = TAX_PARTS + TAX_RECORDED
+# The income cap's target for a plan Owl solved (`plan_inputs`). "exact", the engine's
+# since 2026-12-09: the ordinary income of the plan's own flows under the exact formulas.
+# "owl": what Owl's last linear program charged, kept only for the replay study's goldens.
+INCOME_TARGETS = ("exact", "owl")
 
 
 @dataclass(frozen=True, eq=False)
@@ -125,7 +153,9 @@ class PlanInputs:
     b_plan: np.ndarray  # (4, N+1) start-of-year balances
     d_plan: np.ndarray  # (N,) deposits to taxable
     xnet: float  # share of a conversion that reaches the Roth account
-    O_plan: np.ndarray  # (N,) ordinary income before the deduction (Owl's G_n + e_n)
+    # (N,) the income cap's target: ordinary income before the deduction, taxable Social
+    # Security included (`plan_inputs`; 0 for the base plan, which has no cap)
+    O_plan: np.ndarray
     tau_exp: np.ndarray  # (N, 4) the rates the plan was solved at
     gamma_plan: np.ndarray  # (N+1,) the plan's price path
 
@@ -424,9 +454,27 @@ def holders(plan) -> tuple[np.ndarray, np.ndarray]:
     return holder, held
 
 
-def plan_inputs(plan, holder: np.ndarray) -> PlanInputs:
+def plan_inputs(plan, holder: np.ndarray, income_target: str = "exact") -> PlanInputs:
     """The plan part, from the strategy's solved Owl plan. One person: their own rows. A
-    couple: household sums (only the holder has money; `gate.check_solved`)."""
+    couple: household sums (only the holder has money; `gate.check_solved`).
+
+    The income cap's target, ``O_plan``, is the plan's ordinary income in each year, by
+    ``income_target`` (`INCOME_TARGETS`):
+
+    - "exact" (the engine's, since 2026-12-09): what Owl's own planned flows give under
+      the exact formulas (`on_owl_flows`): its pre-tax draws and conversions, the
+      interest its taxable account earns at the plan's rates, other income, and taxable
+      Social Security by IRS Pub. 915 on those same flows. Nothing is carried from Owl's
+      self-consistent loop. It is worked in the case the plan was solved in, read from
+      the solved plan itself, so a plan keeps its own target in any scenario simulated.
+    - "owl": what Owl's last linear program charged (G_n + e_n). Its taxable Social
+      Security is the share Owl fixed from the iteration before (Psi_n), so where Owl's
+      loop stopped before that share settled the cap cut conversions Owl planned (MVP1
+      step 3: up to $18,004 in a year, IV-2_r0, whose loop reached its iteration cap).
+      Kept only so the tests that compare with the replay study run under its settings.
+    """
+    if income_target not in INCOME_TARGETS:
+        raise ValueError(f"income_target must be one of {INCOME_TARGETS}, not {income_target!r}")
     p = plan
     N = int(p.N_n)
     if int(p.N_i) == 1:
@@ -439,7 +487,7 @@ def plan_inputs(plan, holder: np.ndarray) -> PlanInputs:
         w = p.w_ijn[:, :, :N].sum(0)
         b = p.b_ijn.sum(0).astype(float)
         d = p.d_in[:, :N].sum(0).astype(float)
-    return PlanInputs(
+    inputs = PlanInputs(
         N=N,
         holder=np.asarray(holder, int).copy(),
         x_plan=x,
@@ -451,6 +499,88 @@ def plan_inputs(plan, holder: np.ndarray) -> PlanInputs:
         tau_exp=p.tau_kn[:, :N].T.astype(float).copy(),
         gamma_plan=p.gamma_n.copy(),
     )
+    if income_target == "owl":
+        return inputs
+    P = params(case_inputs(p), inputs, 0.0)
+    return dataclasses.replace(inputs, O_plan=on_owl_flows(P, p)["ordinary"])
+
+
+def owl_flows(plan) -> dict[str, np.ndarray]:
+    """Owl's solved flows, nominal, (N,) each, summed over the household (the replay
+    covers a couple whose money is on one spouse): the taxable account's start-of-year
+    balance ``b_tx``, withdrawals from taxable ``w0`` and pre-tax ``w1``, Roth conversions
+    ``x`` and deposits to taxable ``d``."""
+    N = int(plan.N_n)
+    return {
+        "b_tx": np.asarray(plan.b_ijn[:, 0, :N], float).sum(axis=0),
+        "w0": np.asarray(plan.w_ijn[:, 0, :N], float).sum(axis=0),
+        "w1": np.asarray(plan.w_ijn[:, 1, :N], float).sum(axis=0),
+        "x": np.asarray(plan.x_in[:, :N], float).sum(axis=0),
+        "d": np.asarray(plan.d_in[:, :N], float).sum(axis=0),
+    }
+
+
+def owl_charged(plan) -> dict[str, np.ndarray]:
+    """What Owl's last linear program charged in each year, nominal, (N,) each, where its
+    loop fixes a value from the iteration before: taxable Social Security (Psi_n times the
+    household's benefit), the federal deduction (sigmaBar_n) and MAGI (MAGI_n, which sets
+    Medicare two years on)."""
+    N = int(plan.N_n)
+    ss = np.asarray(plan.zetaBar_in, float).sum(axis=0)[:N]
+    return {
+        "taxable_ss": np.asarray(plan.Psi_n, float)[:N] * ss,
+        "sigma": np.asarray(plan.sigmaBar_n, float)[:N].copy(),
+        "magi": np.asarray(plan.MAGI_n, float)[:N].copy(),
+    }
+
+
+def on_owl_flows(P: Params, plan, *, pinned: bool = False) -> dict[str, np.ndarray]:
+    """`year_taxes` year by year on Owl's solved flows (`owl_flows`), at the plan's own
+    rates and price path: each part and what it was worked from (`TAX_DETAIL`), nominal,
+    (N,) each. ``P`` is the replay's `Params` for the plan in the case it was solved in.
+    The taxable account's yield and the capital-gain rate are read at the plan's rates,
+    as the replay's start-of-year view reads them (year 0's capital-gain rate is the
+    plan's last year's). Owl's HSA draws stay within each year's medical costs, so none
+    of them is income.
+
+    Not pinned (the default): the exact formulas on these flows, as the replay taxes its
+    own. Taxable Social Security is Pub. 915 on the flows' own income, the deduction and
+    the senior bonus's phase-out are on their own MAGI, and Medicare is on that MAGI two
+    years back. ``ordinary`` is then the exact ordinary income of Owl's plan, the income
+    cap's target (`plan_inputs`). ``pinned``: with Owl's charged taxable Social Security,
+    deduction and MAGI two years back instead (`owl_charged`), for the check against
+    Owl's own figures (``benchmark/mvp1/tax_check.py``). Either way the first two years'
+    Medicare reads Owl's MAGI from before the plan (prevMAGI)."""
+    N = int(plan.N_n)
+    flows = owl_flows(plan)
+    charged = owl_charged(plan) if pinned else None
+    tau = np.asarray(plan.tau_kn[:, :N], float).T
+    gamma = np.asarray(plan.gamma_n, float)[None, :]
+    stock_prev = np.roll(tau[:, 0], 1)
+    out = {key: np.zeros(N) for key in TAX_DETAIL}
+    for n in range(N):
+        fak = np.array([float(P.alpha[0, 1:, n] @ np.maximum(0.0, tau[n, 1:]))])
+        cgr = np.array([max(0.0, float(stock_prev[n]) - P.mu)])
+        if n < 2:
+            lag = float(plan.prevMAGI[n])
+        else:
+            lag = float(charged["magi"][n - 2]) if pinned else float(out["magi"][n - 2])
+        pins = {}
+        if pinned:
+            pins = {
+                "pin_taxable_ss": np.array([charged["taxable_ss"][n]]),
+                "pin_sigma": np.array([charged["sigma"][n]]),
+            }
+        year = [np.array([flows[key][n]]) for key in ("b_tx", "w0", "w1", "x", "d")]
+        detail: dict = {}
+        _, _, parts = year_taxes(
+            P, n, gamma[:, n], gamma, fak, cgr, *year, np.array([lag]), detail=detail, **pins
+        )
+        for key, value in zip(TAX_PARTS, parts, strict=True):
+            out[key][n] = float(np.asarray(value).reshape(-1)[0])
+        for key in TAX_RECORDED:
+            out[key][n] = float(np.asarray(detail[key]).reshape(-1)[0])
+    return out
 
 
 def case_holder(case: CaseInputs) -> int:
@@ -637,7 +767,7 @@ def year_taxes(
     - ``pin_taxable_ss`` and ``pin_sigma`` (paths,) replace the year's taxable Social
       Security and its federal deduction (standard deduction and senior bonus) by given
       values: what Owl's last linear program charged (its Psi_n x Social Security and
-      sigmaBar_n), for the check against Owl (``benchmark/mvp1/tax_check.py``).
+      sigmaBar_n), for the check against Owl (`on_owl_flows` with ``pinned``).
     - ``detail``, a dict, receives what the taxes were worked from, nominal, by path:
       ``interest`` (ordinary investment income), ``ordinary`` (ordinary income before the
       deduction, taxable Social Security included), ``sigma`` (the deduction available),

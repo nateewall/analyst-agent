@@ -1,8 +1,8 @@
 """Both plans of every MVP1 record, as the Owl engine simulates them with the replay.
 
 For each record, through the real engines (`owl_engines`, market set ``loop-v0``):
-the optimized plan replayed by its rule (V0h) and the base plan by the fixed order (B0),
-with the seven figures of each, success V0h minus B0, how many paths were funded only
+the optimized plan replayed by its rule (V0h) and the base plan by the fixed order (B0h),
+with the seven figures of each, success V0h minus B0h, how many paths were funded only
 within the solve's precision ("rescued"), the share of paths on which a planned draw
 met an empty account, by kind, the HSA money left at the end of the plan, and the wall
 time of each simulation. A record the replay does not cover is listed with the note the
@@ -37,20 +37,27 @@ KINDS = ("taxable", "tax_deferred", "tax_free", "hsa", "roth_conversion", "any")
 
 
 def hsa_left(core, strategy, scenario, bank) -> dict:
-    """The HSA money a plan leaves at the end, on the paths the engine counts as funded:
-    the main replay's funded paths, and the paths rescued within the solve's precision,
-    from the rescue replay (`replay.rule.figures_v`). Today's dollars, through the replay
-    with its yearly flows on the simulation's own paths."""
+    """The HSA money a plan leaves at the end, on the paths the engine counts as funded
+    (`hsa_left_on`), for a strategy of ``core`` replayed by the engine's rule for it."""
     from analyst_agent.engines.owl import market, replay
-    from analyst_agent.engines.owl.replay import rule
 
     case = core.case_inputs(scenario)
     plan = core.plan_inputs(strategy)
     target, tolerance = core.target(), core.success_tolerance()
     rates = market.paths(scenario, bank, case.N)
     R = replay.rule_inputs(case, plan, target)
-    variant = replay.variant_for(plan)
-    N = case.N
+    return hsa_left_on(R, rates, replay.variant_for(plan), target, tolerance)
+
+
+def hsa_left_on(R, rates, variant, target: float, tolerance: float) -> dict:
+    """The HSA money a plan leaves at the end, on the paths the engine counts as funded:
+    the main replay's funded paths, and the paths rescued within the solve's precision,
+    from the rescue replay (`replay.rule.figures_v`). Today's dollars, through the replay
+    with its yearly flows on the simulation's own paths. ``R`` is the plan's rule inputs
+    (`replay.rule_inputs`), ``rates`` the paths and ``variant`` the rule."""
+    from analyst_agent.engines.owl.replay import rule
+
+    N = R.P.N
     main = rule.replay_v(R, rates, variant, rule.PRIMARY, detail=True)
     funded = main["success"].copy()
     nominal = main["bal_n"][:, 3, N].copy()
@@ -151,6 +158,26 @@ def _one(rid: str) -> dict:
     }
 
 
+def _versions_line(versions: dict | None) -> str:
+    """The engine and scenario library a table was made with, for its header."""
+    if not versions:
+        return ""
+    return f" Engine `{versions['engine']}`, scenario library `{versions['library']}`."
+
+
+def engine_versions() -> dict:
+    """The engine's version (Owl, the adapter and the replay) and the version of the
+    scenario library in use (`market.owl_library`, which `benchmark.mvp1.study` may have
+    replaced), as the tables record them."""
+    from analyst_agent.config import Settings
+    from analyst_agent.engines.owl import market, owl_engines
+
+    return {
+        "engine": owl_engines(Settings()).simulator.version,
+        "library": market.owl_library().version,
+    }
+
+
 def _stats(values: list[float]) -> str:
     return (
         f"mean {statistics.fmean(values):.3f}, median {statistics.median(values):.3f}, "
@@ -158,24 +185,40 @@ def _stats(values: list[float]) -> str:
     )
 
 
-def _markdown(rows: list[dict], planning_date: str) -> str:
+def tolerance_stats(values: list[float]) -> str:
+    """The success tolerances over the records, in percent to three places, so one just
+    above 0.1% does not print as 0.1%."""
+    return (
+        f"mean {statistics.fmean(values):.3%}, median {statistics.median(values):.3%}, "
+        f"range {min(values):.3%} to {max(values):.3%}"
+    )
+
+
+def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None) -> str:
     answered = [r for r in rows if r["status"] == "answered"]
     refused = [r for r in rows if r["status"] != "answered"]
     lines = [
         "# Both plans of each MVP1 record, replayed",
         "",
-        f"Owl plans pinned to {planning_date}; base assumptions; market set `{MARKET_SET}` "
-        "(1,000 paths, seed 1001); written by `benchmark/mvp1/replay_table.py`.",
+        f"Owl plans pinned to {planning_date}; base assumptions, under which the 2025 tax "
+        f"law has no end date; market set `{MARKET_SET}` (1,000 paths, seed 1001); written "
+        "by `benchmark/mvp1/replay_table.py`." + _versions_line(versions),
         "",
-        "- **V0h:** the optimized plan, replayed by its own rule (shares with guardrails). "
+        "- **V0h:** the optimized plan, replayed by its own rule (shares with guardrails): "
+        "Owl's planned shares, the RMD floor, and an income cap that holds each year's "
+        "ordinary income to the exact ordinary income of the plan's own flows (taxable "
+        "Social Security by IRS Publication 915 on them), cutting conversions first. "
         "From the year the HSA holder turns 65 the HSA pays for anything: the plan's own "
         "share stays within the year's medical costs, the top-up may draw all of it, and "
-        "each year draws at least the HSA's balance over the plan years left, so it is "
-        "empty at the plan's end. The part of a year's draw above its medical costs is "
-        "taxed as ordinary income. Before 65 it pays at most the year's medical costs.",
-        "- **B0:** the base plan as it stands, replayed by the fixed order: no Roth "
+        "each year draws at least the HSA's balance beyond what the later years' medical "
+        "costs will use, over the plan years left, so it is empty at the plan's end. The "
+        "part of a year's draw above its medical costs is taxed as ordinary income. "
+        "Before 65 it pays at most the year's medical costs.",
+        "- **B0h:** the base plan as it stands, replayed by the fixed order: no Roth "
         "conversion; the RMD, then taxable, pre-tax beyond the RMD, Roth, and the HSA "
-        "last, capped at the year's medical costs in every year.",
+        "last. Before the HSA holder turns 65 the HSA pays at most the year's medical "
+        "costs; from that year it pays for anything, the part above the year's medical "
+        "costs taxed as ordinary income, with no spend-down.",
         "- **Plan solved for:** what Owl solved the optimized plan for. `maxBequest` is "
         "the largest estate that funds the need. `maxSpending` is the most the plan can "
         "spend, with no bequest: the need is short, or Owl could not settle the estate "
@@ -191,13 +234,13 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "the largest estate, which holds spending at the need, and the solve's gap, at "
         "least 0.1%, for the most the plan can spend.",
         "- **Empty-account draws:** share of paths on which a planned draw (or Roth "
-        "conversion) met an empty account at least once, V0h only (B0 plans no draw). "
+        "conversion) met an empty account at least once, V0h only (B0h plans no draw). "
         "From the year the HSA holder turns 65, V0h's HSA is not counted: the rule "
         "spends it down on purpose.",
         "- **HSA left:** the HSA money at the end of the plan on the funded paths (rescued "
         "ones included), today's dollars: the median, and the share of funded paths with "
         "more than $1,000 left. The heirs pay their tax rate on it.",
-        "- **Wall:** seconds for one simulation (seven figures), one worker of four. B0's "
+        "- **Wall:** seconds for one simulation (seven figures), one worker of four. B0h's "
         "includes resolving the need with Owl, which the run's first simulation does.",
         "- **Stage 0:** the counterfactual tools' simulator gives the single run's figures "
         "on the same draws.",
@@ -228,26 +271,26 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "",
         f"- Records: {len(rows)}; answered {len(answered)}; handed off {len(refused)}.",
         f"- Success, V0h: {_stats(v0)}.",
-        f"- Success, B0: {_stats(b0)}.",
-        f"- V0h minus B0: {_stats(diff)}; V0h below B0 on {sum(d < 0 for d in diff)} of "
+        f"- Success, B0h: {_stats(b0)}.",
+        f"- V0h minus B0h: {_stats(diff)}; V0h below B0h on {sum(d < 0 for d in diff)} of "
         f"{len(answered)} records, equal on {sum(d == 0 for d in diff)}.",
         "- HSA left at the end, funded paths, today's dollars: V0h median over records "
         f"{statistics.median(h['median'] for h in hsa['optimized']):,.0f} (most "
         f"{max(h['median'] for h in hsa['optimized']):,.0f}), more than $1,000 left on "
         f"{statistics.fmean(h['over_1k'] for h in hsa['optimized']):.1%} of funded paths; "
-        f"B0 median {statistics.median(h['median'] for h in hsa['base']):,.0f}, more "
+        f"B0h median {statistics.median(h['median'] for h in hsa['base']):,.0f}, more "
         f"than $1,000 left on {statistics.fmean(h['over_1k'] for h in hsa['base']):.1%}. "
         f"The HSA holder is 65 before the plan ends on {len(reach)} records; on those, V0h "
         f"leaves at most ${max((h['max_nominal'] for h in reach), default=0.0):,.2f} on "
         "any funded path.",
-        f"- Tolerance: {_stats(tolerance)}; above 0.1% on "
+        f"- Tolerance: {tolerance_stats(tolerance)}; above 0.1% on "
         f"{sum(t > 1e-3 for t in tolerance)} of {len(answered)} records.",
         f"- Rescued paths, V0h: {sum(rescued_v0)} on {sum(n > 0 for n in rescued_v0)} records "
-        f"(at most {max(rescued_v0)}); B0: {sum(rescued_b0)} on "
+        f"(at most {max(rescued_v0)}); B0h: {sum(rescued_b0)} on "
         f"{sum(n > 0 for n in rescued_b0)} records (at most {max(rescued_b0)}).",
         "- Empty-account draws, V0h, mean share of paths by kind: "
         + ", ".join(f"{k} {statistics.fmean(v):.3f}" for k, v in shares.items())
-        + f"; B0 above zero on {base_any} records.",
+        + f"; B0h above zero on {base_any} records.",
         f"- Wall time per simulation: median {statistics.median(walls):.2f} s, "
         f"max {max(walls):.2f} s.",
         f"- Counterfactual simulator equals the single run (stage 0) on "
@@ -256,8 +299,8 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "## Success, rescues, empty accounts and time",
         "",
         "| Record | Filing | Plan solved for | Need | Target ($/yr) | Tolerance | Success V0h "
-        "| Success B0 | V0h - B0 | Rescued V0h | Rescued B0 | Empty, any | Empty, conversion "
-        "| Wall V0h (s) | Wall B0 (s) |",
+        "| Success B0h | V0h - B0h | Rescued V0h | Rescued B0h | Empty, any | Empty, conversion "
+        "| Wall V0h (s) | Wall B0h (s) |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in answered:
@@ -280,8 +323,8 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "healthcare / early retirement / inflation stress). HSA left: the median on "
         "funded paths, and the share of funded paths with more than $1,000 left.",
         "",
-        "| Record | Spending V0h | Spending B0 | Heirs V0h | Heirs B0 | Shortfall V0h "
-        "| Shortfall B0 | Risks V0h | Risks B0 | HSA left V0h | HSA left B0 |",
+        "| Record | Spending V0h | Spending B0h | Heirs V0h | Heirs B0h | Shortfall V0h "
+        "| Shortfall B0h | Risks V0h | Risks B0h | HSA left V0h | HSA left B0h |",
         "|---|---:|---:|---:|---:|---:|---:|---|---|---|---|",
     ]
 
@@ -323,7 +366,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.markdown_only:
         saved = json.loads((HERE / "replay_table.json").read_text())
-        (HERE / "replay_table.md").write_text(_markdown(saved["rows"], saved["planning_date"]))
+        (HERE / "replay_table.md").write_text(
+            _markdown(saved["rows"], saved["planning_date"], saved.get("versions"))
+        )
         return 0
     from analyst_agent.config import Settings
 
@@ -332,10 +377,12 @@ def main(argv: list[str] | None = None) -> int:
     with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(_one, ids))
     planning_date = Settings().planning_date
+    versions = engine_versions()
     (HERE / "replay_table.json").write_text(
         json.dumps(
             {
                 "planning_date": planning_date,
+                "versions": versions,
                 "market_set": MARKET_SET,
                 "workers": args.workers,
                 "total_s": round(time.monotonic() - started, 1),
@@ -345,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         + "\n"
     )
-    text = _markdown(rows, planning_date)
+    text = _markdown(rows, planning_date, versions)
     (HERE / "replay_table.md").write_text(text)
     print(text.split("\n## Success")[0])
     return 0

@@ -1,6 +1,6 @@
 # The spending need of each MVP1 record
 
-Owl plans pinned to 2026-12-06; base assumptions; written by `benchmark/mvp1/need_table.py`.
+Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law has no end date (Owl's senior bonus deduction still ends after 2028); written by `benchmark/mvp1/need_table.py`. Engine `owl-2026.11.19+adapter7+replay3-v0hb0hr20261209`, scenario library `owl-placeholder-1`.
 
 - **Stated need:** the record's expenses plus health, a year, in 2026 dollars.
 - **Owl's need:** the stated need less Medicare's base premiums (Owl adds them).
@@ -108,19 +108,19 @@ Counts: funded 112, short 32
 | IV-7_r5 | married | $122,344 | $117,474 | funded | maxBequest |  |  |
 | IV-7_r6 | married | $94,470 | $89,600 | funded | maxBequest |  |  |
 | IV-7_r7 | married | $103,549 | $98,680 | funded | maxBequest |  |  |
-| SR-1_r0 | married | $153,698 | $148,829 | short | maxSpending | $78,487 | 0.527 |
-| SR-1_r1 | married | $134,905 | $130,036 | short | maxSpending | $67,267 | 0.517 |
-| SR-1_r2 | married | $123,713 | $118,843 | short | maxSpending | $97,662 | 0.822 |
-| SR-1_r3 | married | $150,793 | $145,924 | short | maxSpending | $86,621 | 0.594 |
-| SR-1_r4 | married | $132,780 | $127,910 | short | maxSpending | $70,754 | 0.553 |
-| SR-1_r5 | married | $106,083 | $101,213 | short | maxSpending | $80,047 | 0.791 |
-| SR-1_r6 | married | $126,856 | $121,986 | short | maxSpending | $88,001 | 0.721 |
-| SR-1_r7 | married | $148,896 | $144,027 | short | maxSpending | $71,352 | 0.495 |
-| SR-2_r0 | married | $100,011 | $95,142 | funded | maxSpending | $95,608 | 1.005 |
+| SR-1_r0 | married | $153,698 | $148,829 | short | maxSpending | $79,256 | 0.533 |
+| SR-1_r1 | married | $134,905 | $130,036 | short | maxSpending | $68,438 | 0.526 |
+| SR-1_r2 | married | $123,713 | $118,843 | short | maxSpending | $98,280 | 0.827 |
+| SR-1_r3 | married | $150,793 | $145,924 | short | maxSpending | $87,519 | 0.600 |
+| SR-1_r4 | married | $132,780 | $127,910 | short | maxSpending | $71,873 | 0.562 |
+| SR-1_r5 | married | $106,083 | $101,213 | short | maxSpending | $80,850 | 0.799 |
+| SR-1_r6 | married | $126,856 | $121,986 | short | maxSpending | $88,938 | 0.729 |
+| SR-1_r7 | married | $148,896 | $144,027 | short | maxSpending | $72,434 | 0.503 |
+| SR-2_r0 | married | $100,011 | $95,142 | funded | maxBequest |  |  |
 | SR-2_r1 | married | $96,990 | $92,121 | funded | maxBequest |  |  |
 | SR-2_r2 | married | $99,376 | $94,507 | funded | maxBequest |  |  |
 | SR-2_r3 | married | $87,370 | $82,500 | funded | maxBequest |  |  |
-| SR-2_r4 | married | $86,871 | $82,001 | funded | maxSpending | $81,941 | 0.999 |
+| SR-2_r4 | married | $86,871 | $82,001 | funded | maxBequest |  |  |
 | SR-2_r5 | married | $98,268 | $93,398 | funded | maxBequest |  |  |
 | SR-2_r6 | married | $88,804 | $83,934 | funded | maxBequest |  |  |
 | SR-2_r7 | married | $82,301 | $77,431 | funded | maxBequest |  |  |
@@ -132,33 +132,31 @@ Counts: funded 112, short 32
 | SR-3_r5 | married | $85,497 | $80,628 | funded | maxBequest |  |  |
 | SR-3_r6 | married | $88,773 | $83,903 | funded | maxBequest |  |  |
 | SR-3_r7 | married | $103,307 | $98,438 | funded | maxBequest |  |  |
-| SR-4_r0 | single | $79,629 | $77,194 | short | maxSpending | $47,046 | 0.609 |
-| SR-4_r1 | single | $75,942 | $73,507 | short | maxSpending | $57,206 | 0.778 |
-| SR-4_r2 | single | $83,716 | $81,281 | short | maxSpending | $47,851 | 0.589 |
-| SR-4_r3 | single | $90,129 | $87,694 | short | maxSpending | $49,787 | 0.568 |
-| SR-4_r4 | single | $76,646 | $74,211 | short | maxSpending | $52,090 | 0.702 |
-| SR-4_r5 | single | $61,802 | $59,367 | short | maxSpending | $50,482 | 0.850 |
-| SR-4_r6 | single | $90,003 | $87,568 | short | maxSpending | $33,842 | 0.386 |
-| SR-4_r7 | single | $76,017 | $73,582 | short | maxSpending | $44,923 | 0.611 |
-| SR-5_r0 | married | $149,293 | $144,423 | short | maxSpending | $74,913 | 0.519 |
-| SR-5_r1 | married | $140,046 | $135,176 | short | maxSpending | $84,463 | 0.625 |
-| SR-5_r2 | married | $121,436 | $116,566 | short | maxSpending | $81,485 | 0.699 |
-| SR-5_r3 | married | $111,724 | $106,854 | short | maxSpending | $85,221 | 0.798 |
-| SR-5_r4 | married | $124,565 | $119,695 | short | maxSpending | $74,554 | 0.623 |
-| SR-5_r5 | married | $109,423 | $104,554 | short | maxSpending | $75,603 | 0.723 |
-| SR-5_r6 | married | $150,282 | $145,412 | short | maxSpending | $66,366 | 0.456 |
-| SR-5_r7 | married | $116,981 | $112,112 | short | maxSpending | $78,522 | 0.700 |
-| SR-7_r0 | married | $106,157 | $101,288 | short | maxSpending | $64,110 | 0.633 |
-| SR-7_r1 | married | $154,717 | $149,848 | short | maxSpending | $87,897 | 0.587 |
-| SR-7_r2 | married | $151,427 | $146,557 | short | maxSpending | $97,454 | 0.665 |
-| SR-7_r3 | married | $135,726 | $130,856 | short | maxSpending | $76,111 | 0.582 |
-| SR-7_r4 | married | $152,724 | $147,855 | short | maxSpending | $87,927 | 0.595 |
-| SR-7_r5 | married | $109,392 | $104,522 | short | maxSpending | $78,506 | 0.751 |
-| SR-7_r6 | married | $130,701 | $125,832 | short | maxSpending | $95,673 | 0.760 |
-| SR-7_r7 | married | $131,112 | $126,242 | short | maxSpending | $87,918 | 0.696 |
+| SR-4_r0 | single | $79,629 | $77,194 | short | maxSpending | $47,619 | 0.617 |
+| SR-4_r1 | single | $75,942 | $73,507 | short | maxSpending | $57,501 | 0.782 |
+| SR-4_r2 | single | $83,716 | $81,281 | short | maxSpending | $48,347 | 0.595 |
+| SR-4_r3 | single | $90,129 | $87,694 | short | maxSpending | $50,228 | 0.573 |
+| SR-4_r4 | single | $76,646 | $74,211 | short | maxSpending | $52,467 | 0.707 |
+| SR-4_r5 | single | $61,802 | $59,367 | short | maxSpending | $50,892 | 0.857 |
+| SR-4_r6 | single | $90,003 | $87,568 | short | maxSpending | $34,339 | 0.392 |
+| SR-4_r7 | single | $76,017 | $73,582 | short | maxSpending | $45,378 | 0.617 |
+| SR-5_r0 | married | $149,293 | $144,423 | short | maxSpending | $75,503 | 0.523 |
+| SR-5_r1 | married | $140,046 | $135,176 | short | maxSpending | $85,288 | 0.631 |
+| SR-5_r2 | married | $121,436 | $116,566 | short | maxSpending | $82,386 | 0.707 |
+| SR-5_r3 | married | $111,724 | $106,854 | short | maxSpending | $85,923 | 0.804 |
+| SR-5_r4 | married | $124,565 | $119,695 | short | maxSpending | $75,424 | 0.630 |
+| SR-5_r5 | married | $109,423 | $104,554 | short | maxSpending | $76,717 | 0.734 |
+| SR-5_r6 | married | $150,282 | $145,412 | short | maxSpending | $67,476 | 0.464 |
+| SR-5_r7 | married | $116,981 | $112,112 | short | maxSpending | $79,298 | 0.707 |
+| SR-7_r0 | married | $106,157 | $101,288 | short | maxSpending | $65,236 | 0.644 |
+| SR-7_r1 | married | $154,717 | $149,848 | short | maxSpending | $88,745 | 0.592 |
+| SR-7_r2 | married | $151,427 | $146,557 | short | maxSpending | $98,281 | 0.671 |
+| SR-7_r3 | married | $135,726 | $130,856 | short | maxSpending | $76,970 | 0.588 |
+| SR-7_r4 | married | $152,724 | $147,855 | short | maxSpending | $88,212 | 0.597 |
+| SR-7_r5 | married | $109,392 | $104,522 | short | maxSpending | $79,484 | 0.760 |
+| SR-7_r6 | married | $130,701 | $125,832 | short | maxSpending | $96,789 | 0.769 |
+| SR-7_r7 | married | $131,112 | $126,242 | short | maxSpending | $88,537 | 0.701 |
 
 Notes:
 
 - the plan cannot fund the stated need under the base assumptions (Owl status 'infeasible': No plan satisfies all the constraints. An input has to give: most often a bequest or a spending floor set higher than the assets can support.); it is judged at the most it can fund (32: SR-1_r0, SR-1_r1, SR-1_r2, SR-1_r3, SR-1_r4, SR-1_r5, SR-1_r6, SR-1_r7, SR-4_r0, SR-4_r1, SR-4_r2, SR-4_r3, SR-4_r4, SR-4_r5, SR-4_r6, SR-4_r7, SR-5_r0, SR-5_r1, SR-5_r2, SR-5_r3, SR-5_r4, SR-5_r5, SR-5_r6, SR-5_r7, SR-7_r0, SR-7_r1, SR-7_r2, SR-7_r3, SR-7_r4, SR-7_r5, SR-7_r6, SR-7_r7)
-- Owl could not settle the largest estate at the stated need (Owl's loop did not settle ('unsolvable iterate')); the plan that spends the most funds the need, so it is recommended (1: SR-2_r0)
-- Owl could not settle the largest estate at the stated need (Owl's loop did not settle ('unsolvable iterate')); the plan that spends the most falls short of the need by 0.074%, within the solve's precision of 0.100%, so the need counts as funded and that plan is recommended (1: SR-2_r4)

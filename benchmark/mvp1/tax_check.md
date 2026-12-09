@@ -1,192 +1,201 @@
 # Yearly taxes on the mean path, checked against Owl
 
-Owl plans pinned to 2026-12-06; base assumptions; written by `benchmark/mvp1/tax_check.py`. Each record's optimized plan, as Owl solved it, and its years as the engine reports them (`SimulateResult.yearly`). All amounts are in today's dollars; a difference is ours less Owl's.
+Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law has no end date (Owl's senior bonus deduction still ends after 2028); written by `benchmark/mvp1/tax_check.py`. Engine `owl-2026.11.19+adapter7+replay3-v0hb0hr20261209`, scenario library `owl-placeholder-1`. Each record's optimized plan, as Owl solved it, and its years as the engine reports them (`SimulateResult.yearly`). All amounts are in today's dollars; a difference is ours less Owl's.
 
 - **Owl's reported taxes** are what its last linear program charged. Owl solves inside a self-consistent loop: taxable Social Security, the deduction's senior phase-out, NIIT, Medicare premiums and the capital-gains brackets are fixed in each solve from the previous one. **Owl's loop** says how it stopped: converged; a cycle between plans; or the iteration cap. When it stops before settling, the values it charged can differ from what its own plan implies.
-- **Pinned formula check:** our tax formulas on Owl's own flows (its draws, conversions and deposits, at its rates), with the values Owl charged pinned: its taxable Social Security, its deduction and its MAGI two years back for Medicare. Taxable Social Security is pinned, so it is not shown. Not pinned: the room in the capital-gains brackets, which Owl carries from its previous solve, so a capital-gains difference here is Owl's loop (see the line on the tax Owl's own plan implies); any other difference is in the formulas.
+- **Pinned formula check:** our tax formulas on Owl's own flows (its draws, conversions and deposits, at its rates), with the values Owl charged pinned: its taxable Social Security, its deduction and its MAGI two years back for Medicare. Taxable Social Security is pinned, so it is not shown. Not pinned: the room in the capital-gains brackets and NIIT, which Owl carries from its previous solve, so a capital-gains or NIIT difference here is Owl's loop (see the line on the tax Owl's own plan implies; Owl reports its own NIIT residual); any other difference is in the formulas.
 - **Exact formulas on Owl's flows:** the same, with nothing pinned: taxable Social Security by IRS Publication 915, the senior deduction's phase-out and Medicare on these flows' own income. A difference is Owl's loop error.
 - **V0 / V0h on the mean path:** the plan replayed on its mean path, the single market path on which every year earns the average rates the plan was solved at (6% stocks, 4% Baa bonds, 3.3% Treasury notes, 2.8% inflation), at the spending the engine judges every path at (the target). V0 is the study's rule; V0h is the engine's, and its rows are the engine's yearly rows. Here the replay makes its own draws, so differences add the rule's choices (its income cap, the HSA from 65) to the formulas and Owl's loop error.
 - **Max in a year:** the largest difference in any one year, and the record and year; **over $50:** how many records have a year that differs by more than $50. **Lifetime:** the sum over the plan's years.
 - **Conversions:** the replay's Roth conversions against Owl's plan. **Heirs:** the estate after the last year (the heirs pay their rate on tax-deferred and HSA money) against Owl's bequest.
-- **Income cap:** the rule holds each year's ordinary income to the plan's, cutting a conversion first. Its effect is the replay against the same rule without the cap, on the mean path: conversions cut, and the estate's change. The cap targets Owl's planned ordinary income, which carries Owl's taxable Social Security; this report only measures it.
-- **Funded:** whether the mean path funds the target in every year, within the replay's own precision (the 1,000-path figures also count a path short by less than the solve's precision as funded). For a plan solved for the most it can spend, the target is the most the plan as it stands can spend, from its own solve, and Owl's own first-year spending in the optimized plan can differ from it (the headline names where), so its draws and taxes differ for that reason too. **Without the floor:** V0h with its HSA spend-down floor turned off (the HSA still pays for anything from 65). **B0:** the base plan's own rows, the engine's yearly rows for the plan as it stands.
+- **Income cap:** the rule holds each year's ordinary income to the plan's, cutting a conversion first. Its effect is the replay against the same rule without the cap, on the mean path: conversions cut, and the estate's change. The cap's target is the ordinary income of the plan's own flows by the exact formulas (taxable Social Security by Publication 915 on them). **Owl's charged target** is the one the engine used before 2026-12-09: what Owl's last linear program charged, whose taxable Social Security is the share Owl fixed from its loop's previous iteration. Both are shown on the same Owl solve.
+- **Funded:** whether the mean path funds the target in every year, within the replay's own precision (the 1,000-path figures also count a path short by less than the solve's precision as funded). For a plan solved for the most it can spend, the target is the most the plan as it stands can spend, from its own solve, and Owl's own first-year spending in the optimized plan can differ from it (the headline names where), so its draws and taxes differ for that reason too.
+- **HSA floor:** V0h's floor on each year's HSA draw from the year the HSA holder turns 65. **Beyond medical** (the engine's, since 2026-12-09): the balance beyond what the later plan years' medical costs will use, over the years left. **Even** (MVP1 step 2b's): the whole balance over the years left. **None:** no floor (the HSA still pays for anything from 65). The last year is the plan's last; Owl's planned HSA draw is in its plan at its own spending.
+- **B0h / B0:** the base plan's rows by the engine's rule, B0h (from 65 the HSA, still drawn last, pays for anything, the part above the year's medical costs taxed as ordinary income), and by the study's B0 (the HSA within the year's medical costs in every year). B0h's are the engine's yearly rows for the plan as it stands.
 
 ## Headline
 
 - Records: 144; checked 144; handed off 0.
-- Owl's loop: converged 99, cycle 34, max iterations 11.
-- Pinned formula check (Owl's flows, Owl's charged values), max in a year: federal $0.00, 0 over $50; capital gains $373 (IV-2_r0 2034), 5 over $50; NIIT $0.12 (IV-1_r3 2057), 0 over $50; penalty $0.00, 0 over $50; state $0.00, 0 over $50; Medicare $0.00, 0 over $50; total $373 (IV-2_r0 2034), 5 over $50.
-- Exact formulas on Owl's flows (Owl's loop error), max in a year: federal $5,171 (IV-2_r0 2034), 88 over $50; capital gains $373 (IV-2_r0 2034), 6 over $50; NIIT $0.12 (IV-1_r3 2057), 0 over $50; penalty $0.00, 0 over $50; state $46 (IV-5_r3 2053), 0 over $50; Medicare $0.00, 0 over $50; taxable SS $20,685 (IV-2_r0 2034), 139 over $50; total $5,544 (IV-2_r0 2034), 88 over $50.
-- V0 on the mean path, max in a year: federal $3,005 (IV-2_r3 2050), 81 over $50; capital gains $374 (IV-2_r0 2034), 5 over $50; NIIT $1.86 (IV-2_r4 2053), 0 over $50; penalty $0.00, 0 over $50; state $45 (IV-5_r3 2053), 0 over $50; Medicare $0.00, 0 over $50; taxable SS $19,590 (IV-2_r6 2038), 139 over $50; total $3,005 (IV-2_r3 2050), 81 over $50.
-- V0h on the mean path (the engine's rows), max in a year: federal $3,932 (IV-7_r7 2060), 119 over $50; capital gains $404 (IV-2_r0 2034), 10 over $50; NIIT $38 (IV-7_r3 2056), 0 over $50; penalty $0.00, 0 over $50; state $824 (SR-5_r0 2057), 14 over $50; Medicare $0.00, 0 over $50; taxable SS $19,589 (IV-2_r6 2038), 139 over $50; total $3,934 (IV-7_r7 2060), 120 over $50.
-- Pinned formula check (Owl's flows, Owl's charged values), total over the plan: largest IV-2_r0 $373, IV-1_r0 $331, SR-4_r5 $258.
-- Exact formulas on Owl's flows (Owl's loop error), total over the plan: largest IV-2_r6 $4,949, IV-2_r0 $2,892, IV-2_r4 $1,705.
-- V0 on the mean path, total over the plan: largest IV-2_r6 $5,001, SR-2_r0 -$1,675, SR-7_r7 $1,665.
-- V0h on the mean path (the engine's rows), total over the plan: largest IV-2_r6 $5,011, IV-7_r3 $4,093, BR-7_r6 $3,756.
+- Owl's loop: converged 100, cycle 38, max iterations 6.
+- Pinned formula check (Owl's flows, Owl's charged values), max in a year: federal $0.00, 0 over $50; capital gains $360 (IV-2_r0 2033), 4 over $50; NIIT $18 (IV-3_r6 2056), 0 over $50; penalty $0.00, 0 over $50; state $0.00, 0 over $50; Medicare $0.00, 0 over $50; total $360 (IV-2_r0 2033), 4 over $50.
+- Exact formulas on Owl's flows (Owl's loop error), max in a year: federal $2,480 (SR-7_r6 2027), 82 over $50; capital gains $413 (IV-2_r4 2034), 4 over $50; NIIT $18 (IV-3_r6 2056), 0 over $50; penalty $0.00, 0 over $50; state $399 (SR-5_r4 2030), 4 over $50; Medicare $0.00, 0 over $50; taxable SS $24,913 (SR-7_r6 2027), 137 over $50; total $2,734 (IV-2_r0 2033), 82 over $50.
+- V0 on the mean path, max in a year: federal $2,480 (SR-7_r6 2027), 82 over $50; capital gains $417 (IV-2_r4 2034), 4 over $50; NIIT $18 (IV-3_r6 2056), 0 over $50; penalty $0.00, 0 over $50; state $557 (SR-5_r4 2030), 5 over $50; Medicare $0.00, 0 over $50; taxable SS $24,856 (SR-7_r6 2027), 137 over $50; total $2,734 (IV-2_r0 2033), 83 over $50.
+- V0h on the mean path (the engine's rows), max in a year: federal $2,480 (SR-7_r6 2027), 82 over $50; capital gains $417 (IV-2_r4 2034), 4 over $50; NIIT $18 (IV-3_r6 2056), 0 over $50; penalty $0.00, 0 over $50; state $557 (SR-5_r4 2030), 5 over $50; Medicare $0.00, 0 over $50; taxable SS $24,856 (SR-7_r6 2027), 137 over $50; total $2,734 (IV-2_r0 2033), 83 over $50.
+- Pinned formula check (Owl's flows, Owl's charged values), total over the plan: largest IV-2_r0 $360, IV-2_r4 $319, SR-4_r4 $220.
+- Exact formulas on Owl's flows (Owl's loop error), total over the plan: largest SR-7_r6 $9,259, SR-4_r4 $2,270, SR-5_r4 $1,163.
+- V0 on the mean path, total over the plan: largest SR-7_r6 $8,935, SR-4_r4 $2,114, SR-1_r1 $1,106.
+- V0h on the mean path (the engine's rows), total over the plan: largest SR-7_r6 $8,935, SR-4_r4 $2,114, SR-1_r1 $1,106.
 - Pinned capital gains against the tax Owl's own plan implies (its exact stacking on the same charged values), max in a year: $0.00; so a difference from Owl's charge is its loop's.
-- Owl's loop error on the 99 records whose loop converged: taxable Social Security up to $1,292 in a year, federal tax up to $220.
-- Owl's loop error on the 45 records whose loop did not converge: taxable Social Security up to $20,685 in a year, federal tax up to $5,171.
-- Owl's own first-year spending differs from the target by more than $1 on 2 records: SR-2_r0 $466 above, SR-2_r4 $61 below.
-- V0 conversions differ from Owl's over the plan by more than $100 on 13 records; the largest in a year: IV-2_r0 -$17,915 in 2034, IV-2_r4 -$16,083 in 2036, IV-1_r0 -$7,882 in 2033.
-- V0 income cap: cuts conversions on the mean path on 27 records, $46,395 in all; largest IV-2_r0 $17,915 (most in a year $17,915 in 2034; heirs -$414), IV-2_r4 $16,083 (most in a year $16,083 in 2036; heirs -$1,338), IV-1_r0 $7,836 (most in a year $7,882 in 2033; heirs -$1,570), IV-3_r5 $2,554 (most in a year $2,553 in 2039; heirs -$69).
-- V0 heirs less Owl's bequest: median $98, range -$5,772 to $15,530.
-- V0 mean path not funded on 6 records (6 short in the plan's last year only): SR-1_r1 (maxSpending, from 2058, 1 year, lowest 98.6% of the need), SR-1_r2 (maxSpending, from 2055, 1 year, lowest 99.9% of the need), SR-2_r4 (maxSpending, from 2059, 1 year, lowest 96.5% of the need), SR-4_r6 (maxSpending, from 2058, 1 year, lowest 98.1% of the need), SR-7_r0 (maxSpending, from 2059, 1 year, lowest 98.1% of the need), SR-7_r7 (maxSpending, from 2060, 1 year, lowest 98.0% of the need).
-- V0 at Owl's own first-year spending: mean path not funded on 6 records: SR-1_r1 (from 2058, lowest 98.6%), SR-1_r2 (from 2055, lowest 99.9%), SR-2_r0 (from 2056, lowest 99.4%), SR-4_r6 (from 2058, lowest 98.1%), SR-7_r0 (from 2059, lowest 98.1%), SR-7_r7 (from 2060, lowest 98.0%).
-- V0h conversions differ from Owl's over the plan by more than $100 on 29 records; the largest in a year: IV-2_r0 -$18,004 in 2034, IV-2_r4 -$16,202 in 2036, IV-1_r0 -$7,885 in 2033.
-- V0h income cap: cuts conversions on the mean path on 87 records, $85,090 in all; largest IV-2_r0 $18,224 (most in a year $18,004 in 2034; heirs -$25), IV-2_r4 $16,413 (most in a year $16,202 in 2036; heirs -$2,282), IV-1_r0 $7,847 (most in a year $7,885 in 2033; heirs -$1,476), IV-3_r2 $7,071 (most in a year $772 in 2054; heirs -$610).
-- V0h heirs less Owl's bequest: median -$351, range -$8,982 to $14,812.
-- V0h mean path not funded on 29 records (29 short in the plan's last year only): SR-1_r0 (maxSpending, from 2057, 1 year, lowest 98.2% of the need), SR-1_r1 (maxSpending, from 2058, 1 year, lowest 97.6% of the need), SR-1_r2 (maxSpending, from 2055, 1 year, lowest 98.2% of the need), SR-1_r3 (maxSpending, from 2056, 1 year, lowest 98.2% of the need), SR-1_r4 (maxSpending, from 2057, 1 year, lowest 98.3% of the need), SR-1_r5 (maxSpending, from 2055, 1 year, lowest 97.2% of the need), SR-1_r6 (maxSpending, from 2056, 1 year, lowest 98.4% of the need), SR-1_r7 (maxSpending, from 2058, 1 year, lowest 97.3% of the need), SR-2_r4 (maxSpending, from 2059, 1 year, lowest 96.1% of the need), SR-4_r1 (maxSpending, from 2059, 1 year, lowest 98.7% of the need), SR-4_r2 (maxSpending, from 2059, 1 year, lowest 99.7% of the need), SR-4_r3 (maxSpending, from 2058, 1 year, lowest 97.5% of the need), SR-4_r4 (maxSpending, from 2059, 1 year, lowest 96.9% of the need), SR-4_r5 (maxSpending, from 2055, 1 year, lowest 98.5% of the need), SR-4_r6 (maxSpending, from 2058, 1 year, lowest 97.1% of the need), SR-4_r7 (maxSpending, from 2057, 1 year, lowest 99.6% of the need), SR-5_r0 (maxSpending, from 2057, 1 year, lowest 95.5% of the need), SR-5_r1 (maxSpending, from 2059, 1 year, lowest 98.9% of the need), SR-5_r2 (maxSpending, from 2055, 1 year, lowest 98.7% of the need), SR-5_r3 (maxSpending, from 2058, 1 year, lowest 97.1% of the need), SR-5_r4 (maxSpending, from 2055, 1 year, lowest 96.4% of the need), SR-7_r0 (maxSpending, from 2059, 1 year, lowest 95.8% of the need), SR-7_r1 (maxSpending, from 2060, 1 year, lowest 98.4% of the need), SR-7_r2 (maxSpending, from 2059, 1 year, lowest 98.8% of the need), SR-7_r3 (maxSpending, from 2060, 1 year, lowest 99.3% of the need), SR-7_r4 (maxSpending, from 2060, 1 year, lowest 99.9% of the need), SR-7_r5 (maxSpending, from 2059, 1 year, lowest 96.9% of the need), SR-7_r6 (maxSpending, from 2059, 1 year, lowest 97.6% of the need), SR-7_r7 (maxSpending, from 2060, 1 year, lowest 97.5% of the need).
-- V0h at Owl's own first-year spending: mean path not funded on 30 records: SR-1_r0 (from 2057, lowest 98.2%), SR-1_r1 (from 2058, lowest 97.6%), SR-1_r2 (from 2055, lowest 98.2%), SR-1_r3 (from 2056, lowest 98.2%), SR-1_r4 (from 2057, lowest 98.3%), SR-1_r5 (from 2055, lowest 97.2%), SR-1_r6 (from 2056, lowest 98.4%), SR-1_r7 (from 2058, lowest 97.3%), SR-2_r0 (from 2056, lowest 98.5%), SR-2_r4 (from 2059, lowest 99.7%), SR-4_r1 (from 2059, lowest 98.7%), SR-4_r2 (from 2059, lowest 99.7%), SR-4_r3 (from 2058, lowest 97.5%), SR-4_r4 (from 2059, lowest 96.9%), SR-4_r5 (from 2055, lowest 98.5%), SR-4_r6 (from 2058, lowest 97.1%), SR-4_r7 (from 2057, lowest 99.6%), SR-5_r0 (from 2057, lowest 95.5%), SR-5_r1 (from 2059, lowest 98.9%), SR-5_r2 (from 2055, lowest 98.7%), SR-5_r3 (from 2058, lowest 97.1%), SR-5_r4 (from 2055, lowest 96.4%), SR-7_r0 (from 2059, lowest 95.8%), SR-7_r1 (from 2060, lowest 98.4%), SR-7_r2 (from 2059, lowest 98.8%), SR-7_r3 (from 2060, lowest 99.3%), SR-7_r4 (from 2060, lowest 99.9%), SR-7_r5 (from 2059, lowest 96.9%), SR-7_r6 (from 2059, lowest 97.6%), SR-7_r7 (from 2060, lowest 97.5%).
-- B0 (the base plan) mean path not funded on 36 records, 107 years in all; in 28 of those years the HSA still holds money at the year's end, up to $27,653 (B0 keeps HSA draws within the year's medical costs).
-- V0h without the floor: mean path not funded on 6 records: SR-1_r1, SR-1_r2, SR-2_r4, SR-4_r6, SR-7_r0, SR-7_r7. Short only with the floor: 23 records.
+- Owl's loop error on the 100 records whose loop converged: taxable Social Security up to $1,353 in a year, federal tax up to $170.
+- Owl's loop error on the 44 records whose loop did not converge: taxable Social Security up to $24,913 in a year, federal tax up to $2,480.
+- Owl's own first-year spending differs from the target by more than $1 on 0 records.
+- The income cap's target: Owl's charged ordinary income differs from the exact ordinary income of its own flows by more than $50 in a year on 137 records; largest SR-7_r6 $24,913 in 2027 (Owl's loop: max iterations), IV-2_r3 -$16,464 in 2050 (Owl's loop: cycle), SR-3_r0 $13,270 in 2057 (Owl's loop: cycle), SR-2_r0 $11,400 in 2053 (Owl's loop: cycle).
+- V0 conversions differ from Owl's over the plan by more than $100 on 3 records; the largest in a year: IV-5_r2 -$42 in 2058, BR-7_r3 -$32 in 2058, IV-5_r6 -$23 in 2059.
+- V0 income cap: cuts conversions on the mean path on 19 records, $870 in all; largest IV-5_r2 $239 (most in a year $42 in 2058; heirs -$15), BR-7_r3 $195 (most in a year $32 in 2058; heirs -$6.79), IV-5_r6 $119 (most in a year $23 in 2059; heirs -$6.24), IV-4_r3 $75 (most in a year $15 in 2057; heirs -$6.91).
+- V0 income cap at Owl's charged target instead (the old one, same Owl solve): it would cut conversions on 26 records, $19,355 in all, more than $1,000 in a year on 2; it cuts more than the exact target on 18 records. Largest IV-2_r0 $10,937 (most in a year $10,937 in 2033; exact target $0.00), IV-2_r4 $4,974 (most in a year $5,199 in 2034; exact target $0.00), SR-7_r5 $591 (most in a year $618 in 2027; exact target $0.00), IV-7_r1 $438 (most in a year $251 in 2054; exact target -$0.01).
+- V0 heirs less Owl's bequest: median $64, range -$2,763 to $350.
+- V0 mean path not funded on 11 records (11 short in the plan's last year only): SR-1_r1 (maxSpending, from 2058, 1 year, lowest 98.1% of the need), SR-1_r4 (maxSpending, from 2057, 1 year, lowest 98.5% of the need), SR-1_r7 (maxSpending, from 2058, 1 year, lowest 99.2% of the need), SR-4_r3 (maxSpending, from 2058, 1 year, lowest 99.0% of the need), SR-4_r4 (maxSpending, from 2059, 1 year, lowest 94.8% of the need), SR-4_r6 (maxSpending, from 2058, 1 year, lowest 99.9% of the need), SR-5_r0 (maxSpending, from 2057, 1 year, lowest 98.9% of the need), SR-5_r4 (maxSpending, from 2055, 1 year, lowest 97.5% of the need), SR-7_r2 (maxSpending, from 2059, 1 year, lowest 99.9% of the need), SR-7_r5 (maxSpending, from 2059, 1 year, lowest 99.9% of the need), SR-7_r6 (maxSpending, from 2059, 1 year, lowest 91.6% of the need).
+- V0 at Owl's own first-year spending: mean path not funded on 11 records: SR-1_r1 (from 2058, lowest 98.1%), SR-1_r4 (from 2057, lowest 98.5%), SR-1_r7 (from 2058, lowest 99.2%), SR-4_r3 (from 2058, lowest 99.0%), SR-4_r4 (from 2059, lowest 94.8%), SR-4_r6 (from 2058, lowest 99.9%), SR-5_r0 (from 2057, lowest 98.9%), SR-5_r4 (from 2055, lowest 97.5%), SR-7_r2 (from 2059, lowest 99.9%), SR-7_r5 (from 2059, lowest 99.9%), SR-7_r6 (from 2059, lowest 91.6%).
+- V0h conversions differ from Owl's over the plan by more than $100 on 3 records; the largest in a year: IV-5_r2 -$42 in 2058, BR-7_r3 -$32 in 2058, IV-5_r6 -$23 in 2059.
+- V0h income cap: cuts conversions on the mean path on 19 records, $870 in all; largest IV-5_r2 $239 (most in a year $42 in 2058; heirs -$15), BR-7_r3 $195 (most in a year $32 in 2058; heirs -$6.79), IV-5_r6 $119 (most in a year $23 in 2059; heirs -$6.24), IV-4_r3 $75 (most in a year $15 in 2057; heirs -$6.91).
+- V0h income cap at Owl's charged target instead (the old one, same Owl solve): it would cut conversions on 26 records, $19,355 in all, more than $1,000 in a year on 2; it cuts more than the exact target on 18 records. Largest IV-2_r0 $10,937 (most in a year $10,937 in 2033; exact target $0.00), IV-2_r4 $4,974 (most in a year $5,199 in 2034; exact target $0.00), SR-7_r5 $591 (most in a year $618 in 2027; exact target $0.00), IV-7_r1 $438 (most in a year $251 in 2054; exact target -$0.01).
+- V0h heirs less Owl's bequest: median $64, range -$2,763 to $350.
+- V0h mean path not funded on 11 records (11 short in the plan's last year only): SR-1_r1 (maxSpending, from 2058, 1 year, lowest 98.1% of the need), SR-1_r4 (maxSpending, from 2057, 1 year, lowest 98.5% of the need), SR-1_r7 (maxSpending, from 2058, 1 year, lowest 99.2% of the need), SR-4_r3 (maxSpending, from 2058, 1 year, lowest 99.0% of the need), SR-4_r4 (maxSpending, from 2059, 1 year, lowest 94.8% of the need), SR-4_r6 (maxSpending, from 2058, 1 year, lowest 99.9% of the need), SR-5_r0 (maxSpending, from 2057, 1 year, lowest 98.9% of the need), SR-5_r4 (maxSpending, from 2055, 1 year, lowest 97.5% of the need), SR-7_r2 (maxSpending, from 2059, 1 year, lowest 99.9% of the need), SR-7_r5 (maxSpending, from 2059, 1 year, lowest 99.9% of the need), SR-7_r6 (maxSpending, from 2059, 1 year, lowest 91.6% of the need).
+- V0h at Owl's own first-year spending: mean path not funded on 11 records: SR-1_r1 (from 2058, lowest 98.1%), SR-1_r4 (from 2057, lowest 98.5%), SR-1_r7 (from 2058, lowest 99.2%), SR-4_r3 (from 2058, lowest 99.0%), SR-4_r4 (from 2059, lowest 94.8%), SR-4_r6 (from 2058, lowest 99.9%), SR-5_r0 (from 2057, lowest 98.9%), SR-5_r4 (from 2055, lowest 97.5%), SR-7_r2 (from 2059, lowest 99.9%), SR-7_r5 (from 2059, lowest 99.9%), SR-7_r6 (from 2059, lowest 91.6%).
+- V0h, HSA floor beyond medical: mean path not funded on 11 records; of the 32 plans solved for the most they can spend, 11 short in their last year (lowest last year of any plan: SR-7_r6, 91.6% of the need, HSA draw $0.00 against Owl's $0.00); a year from 65 draws less from the HSA than Owl planned on 0 records; HSA left at the end on 0 records.
+- V0h, HSA floor even: mean path not funded on 27 records; of the 32 plans solved for the most they can spend, 27 short in their last year (lowest last year of any plan: SR-7_r6, 91.2% of the need, HSA draw $0.00 against Owl's $0.00); a year from 65 draws less from the HSA than Owl planned on 139 records; HSA left at the end on 0 records.
+- V0h, HSA floor none: mean path not funded on 11 records; of the 32 plans solved for the most they can spend, 11 short in their last year (lowest last year of any plan: SR-7_r6, 91.6% of the need, HSA draw $0.00 against Owl's $0.00); a year from 65 draws less from the HSA than Owl planned on 0 records; HSA left at the end on 0 records.
+- B0h (the base plan) mean path not funded on 32 records, 59 years in all; in 0 of those years the HSA still holds money at the year's end. HSA money taxed as ordinary income on 20 records, 23 years, $164,504 in all.
+- B0 (the base plan) mean path not funded on 32 records, 68 years in all; in 29 of those years the HSA still holds money at the year's end, up to $25,849. HSA money taxed as ordinary income on 0 records.
+- B0h's rows equal B0's on 124 of 144 records: the base plan needs no HSA money beyond the year's medical costs on their mean path.
 
 ## By record
 
-Largest difference in a year, ours less Owl's: federal tax and the total (taxes and Medicare) under each check, then V0h's conversions and heirs against Owl's, the income cap's cut on V0h's conversions, and whether the mean path is funded (V0 / V0h).
+Largest difference in a year, ours less Owl's: federal tax and the total (taxes and Medicare) under each check, then V0h's conversions and heirs against Owl's, the income cap's cut on V0h's conversions at the exact target and at Owl's charged target, whether the mean path is funded (V0 / V0h), V0h's last year under each HSA floor (the share of the need funded: beyond medical / even / none) and whether the base plan's mean path is funded (B0h / B0).
 
-| Record | Filing | State | Solved for | Owl's loop | Federal, exact | Total, exact | Total, V0 | Total, V0h | Conversions V0h | Heirs V0h | Cap cut V0h | Funded V0 / V0h |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| BR-7_r0 | married | FL | maxBequest | converged | -68 (2057) | -68 (2057) | -63 (2057) | +3,086 (2060) | -24 (2032) | -3,248 | 57 | yes / yes |
-| BR-7_r1 | married | NV | maxBequest | cycle | -897 (2051) | -897 (2051) | -896 (2051) | +2,374 (2057) | -9 (2031) | -2,646 | 9 | yes / yes |
-| BR-7_r2 | married | FL | maxBequest | cycle | +252 (2047) | +252 (2047) | +345 (2047) | +150 (2047) | 0 | -47 | 0 | yes / yes |
-| BR-7_r3 | married | FL | maxBequest | converged | +61 (2060) | +61 (2060) | -10 (2050) | -10 (2050) | -21 (2034) | -3 | 47 | yes / yes |
-| BR-7_r4 | married | FL | maxBequest | converged | 0 | 0 | 0 | +4 (2033) | -1 (2031) | -14 | 0 | yes / yes |
-| BR-7_r5 | married | WA | maxBequest | converged | +60 (2034) | +60 (2034) | -17 (2035) | -17 (2035) | -216 (2034) | +53 | 216 | yes / yes |
-| BR-7_r6 | married | WA | maxBequest | cycle | -640 (2057) | -640 (2057) | -695 (2057) | +2,587 (2059) | -15 (2032) | -4,312 | 23 | yes / yes |
-| BR-7_r7 | married | WA | maxBequest | converged | +38 (2039) | +38 (2039) | +45 (2039) | +45 (2039) | -49 (2038) | -276 | 64 | yes / yes |
-| BU-1_r0 | widowed | WA | maxBequest | converged | -12 (2032) | -12 (2032) | -11 (2032) | +1,561 (2053) | 0 | -2,241 | 0 | yes / yes |
-| BU-1_r1 | widowed | TX | maxBequest | converged | -137 (2029) | -137 (2029) | -136 (2029) | +2,754 (2054) | 0 | -2,953 | 0 | yes / yes |
-| BU-1_r2 | widowed | FL | maxBequest | converged | -16 (2032) | -16 (2032) | -16 (2032) | +927 (2053) | -5 (2027) | -1,176 | 5 | yes / yes |
-| BU-1_r3 | widowed | TN | maxBequest | converged | -11 (2032) | -11 (2032) | -11 (2032) | +890 (2053) | -10 (2028) | -1,096 | 14 | yes / yes |
-| BU-1_r4 | widowed | TN | maxBequest | converged | -125 (2032) | -125 (2032) | -124 (2032) | +332 (2051) | 0 | -216 | 0 | yes / yes |
-| BU-1_r5 | widowed | WA | maxBequest | converged | -88 (2026) | -88 (2026) | -87 (2026) | +243 (2051) | 0 | -95 | 0 | yes / yes |
-| BU-1_r6 | widowed | TX | maxBequest | converged | -102 (2027) | -102 (2027) | -101 (2027) | +597 (2053) | 0 | -362 | 0 | yes / yes |
-| BU-1_r7 | widowed | TX | maxBequest | converged | -130 (2032) | -130 (2032) | -129 (2032) | +1,371 (2053) | 0 | -1,551 | 0 | yes / yes |
-| BU-2_r0 | widowed | NV | maxBequest | converged | -19 (2032) | -19 (2032) | -19 (2032) | +80 (2050) | 0 | +33 | 0 | yes / yes |
-| BU-2_r1 | widowed | FL | maxBequest | max iterations | +2,407 (2043) | +2,407 (2043) | +2,926 (2043) | +1,829 (2050) | 0 | -2,143 | 0 | yes / yes |
-| BU-2_r2 | widowed | WA | maxBequest | cycle | +1,095 (2040) | +1,095 (2040) | +1,460 (2040) | +2,316 (2051) | 0 | -1,833 | 0 | yes / yes |
-| BU-2_r3 | widowed | TN | maxBequest | max iterations | +1,109 (2042) | +1,109 (2042) | +1,151 (2042) | +1,800 (2053) | 0 | -1,723 | 0 | yes / yes |
-| BU-2_r4 | widowed | FL | maxBequest | converged | -27 (2036) | -27 (2036) | -26 (2036) | +244 (2051) | 0 | -174 | 0 | yes / yes |
-| BU-2_r5 | widowed | FL | maxBequest | max iterations | +928 (2040) | +928 (2040) | +1,238 (2040) | +1,214 (2040) | 0 | -1,012 | 0 | yes / yes |
-| BU-2_r6 | widowed | WA | maxBequest | converged | -13 (2032) | -13 (2032) | -13 (2032) | +283 (2053) | 0 | -305 | 0 | yes / yes |
-| BU-2_r7 | widowed | TX | maxBequest | cycle | +1,524 (2046) | +1,524 (2046) | +1,674 (2046) | +1,379 (2054) | 0 | -1,290 | 0 | yes / yes |
-| BU-3_r0 | widowed | WA | maxBequest | cycle | +898 (2048) | +898 (2048) | +929 (2048) | +892 (2053) | -26 (2031) | -1,471 | 72 | yes / yes |
-| BU-3_r1 | widowed | WA | maxBequest | max iterations | +1,551 (2048) | +1,551 (2048) | +1,782 (2048) | +1,498 (2050) | -5 (2031) | -1,253 | 13 | yes / yes |
-| BU-3_r2 | widowed | TN | maxBequest | cycle | +1,475 (2047) | +1,475 (2047) | +1,720 (2047) | +1,229 (2047) | -8 (2031) | -1,378 | 22 | yes / yes |
-| BU-3_r3 | widowed | TX | maxBequest | converged | -68 (2051) | -68 (2051) | -67 (2051) | +817 (2050) | -37 (2031) | -656 | 101 | yes / yes |
-| BU-3_r4 | widowed | FL | maxBequest | cycle | +1,440 (2050) | +1,440 (2050) | +1,702 (2050) | +1,270 (2053) | -27 (2031) | -1,567 | 72 | yes / yes |
-| BU-3_r5 | widowed | TX | maxBequest | cycle | +1,236 (2047) | +1,236 (2047) | +1,263 (2047) | +1,288 (2051) | -32 (2031) | -2,235 | 88 | yes / yes |
-| BU-3_r6 | widowed | FL | maxBequest | cycle | +1,482 (2046) | +1,482 (2046) | +1,672 (2046) | +1,400 (2050) | -28 (2031) | -1,891 | 77 | yes / yes |
-| BU-3_r7 | widowed | TN | maxBequest | max iterations | +1,572 (2050) | +1,572 (2050) | +2,096 (2050) | +1,763 (2050) | -21 (2031) | -1,778 | 57 | yes / yes |
-| BU-4_r0 | married | TN | maxBequest | converged | -25 (2032) | -25 (2032) | -24 (2032) | +497 (2043) | 0 | -549 | 0 | yes / yes |
-| BU-4_r1 | married | TX | maxBequest | converged | -37 (2037) | -37 (2037) | -35 (2037) | +942 (2053) | 0 | -762 | 0 | yes / yes |
-| BU-4_r2 | married | TN | maxBequest | converged | -86 (2032) | -86 (2032) | -86 (2032) | +997 (2053) | 0 | -839 | 0 | yes / yes |
-| BU-4_r3 | married | NV | maxBequest | cycle | -32 (2032) | -32 (2032) | -31 (2032) | +1,024 (2053) | 0 | -1,063 | 0 | yes / yes |
-| BU-4_r4 | married | FL | maxBequest | converged | -21 (2032) | -21 (2032) | -21 (2032) | +316 (2052) | 0 | -372 | 0 | yes / yes |
-| BU-4_r5 | married | TN | maxBequest | converged | -18 (2032) | -18 (2032) | -18 (2032) | +216 (2053) | 0 | -341 | 0 | yes / yes |
-| BU-4_r6 | married | TN | maxBequest | converged | -24 (2032) | -24 (2032) | -24 (2032) | +465 (2051) | 0 | -505 | 0 | yes / yes |
-| BU-4_r7 | married | WA | maxBequest | converged | -56 (2033) | -56 (2033) | -55 (2033) | +131 (2051) | 0 | -15 | 0 | yes / yes |
-| BU-5_r0 | widowed | CA | maxBequest | converged | -58 (2033) | -58 (2033) | -57 (2033) | +968 (2051) | -11 (2031) | -586 | 30 | yes / yes |
-| BU-5_r1 | widowed | NY | maxBequest | converged | -84 (2027) | -84 (2027) | -83 (2027) | +537 (2051) | 0 | -566 | 0 | yes / yes |
-| BU-5_r2 | widowed | CA | maxBequest | converged | -33 (2044) | -33 (2044) | -32 (2044) | +1,747 (2051) | 0 | -2,410 | 0 | yes / yes |
-| BU-5_r3 | widowed | OR | maxBequest | converged | +153 (2031) | +153 (2031) | +193 (2031) | +335 (2053) | 0 | -375 | 0 | yes / yes |
-| BU-5_r4 | widowed | MN | maxBequest | converged | -15 (2030) | -23 (2030) | -23 (2030) | +1,051 (2053) | 0 | -1,451 | 0 | yes / yes |
-| BU-5_r5 | widowed | NY | maxBequest | converged | -17 (2030) | -17 (2030) | -17 (2030) | +917 (2054) | 0 | -1,207 | 0 | yes / yes |
-| BU-5_r6 | widowed | NY | maxBequest | converged | -17 (2033) | -17 (2033) | -16 (2033) | +489 (2054) | -4 (2028) | -619 | 6 | yes / yes |
-| BU-5_r7 | widowed | NJ | maxBequest | converged | -119 (2027) | -119 (2027) | -117 (2027) | +221 (2041) | 0 | -86 | 0 | yes / yes |
-| IV-1_r0 | married | TX | maxBequest | cycle | +1,673 (2033) | +2,004 (2033) | -829 (2035) | -822 (2035) | -7,885 (2033) | -3,627 | 7,847 | yes / yes |
-| IV-1_r1 | married | TN | maxBequest | converged | -94 (2038) | -94 (2038) | -93 (2038) | -43 (2038) | -88 (2059) | -74 | 579 | yes / yes |
-| IV-1_r2 | married | FL | maxBequest | cycle | +1,959 (2058) | +1,959 (2058) | +2,473 (2058) | +1,794 (2060) | -10 (2032) | -2,693 | 18 | yes / yes |
-| IV-1_r3 | married | TN | maxBequest | converged | -220 (2047) | -220 (2047) | -217 (2047) | +317 (2058) | -947 (2057) | -4,202 | 5,374 | yes / yes |
-| IV-1_r4 | married | NV | maxBequest | converged | -22 (2058) | -22 (2058) | -19 (2036) | +2,192 (2058) | -54 (2035) | -3,754 | 164 | yes / yes |
-| IV-1_r5 | married | WA | maxBequest | converged | -95 (2056) | -95 (2056) | -94 (2056) | +1,393 (2059) | -6 (2032) | -2,573 | 13 | yes / yes |
-| IV-1_r6 | married | FL | maxBequest | cycle | -1,446 (2056) | -1,446 (2056) | -1,470 (2056) | +1,097 (2056) | -6 (2032) | -1,296 | 10 | yes / yes |
-| IV-1_r7 | married | FL | maxBequest | converged | +58 (2058) | +58 (2058) | -5 (2036) | -5 (2036) | -87 (2035) | +11 | 98 | yes / yes |
-| IV-2_r0 | married | TX | maxBequest | max iterations | +5,171 (2034) | +5,544 (2034) | -1,263 (2035) | +3,403 (2057) | -18,004 (2034) | -8,982 | 18,224 | yes / yes |
-| IV-2_r1 | married | FL | maxBequest | converged | +194 (2056) | +194 (2056) | +125 (2057) | +77 (2057) | -374 (2055) | -1,704 | 3,331 | yes / yes |
-| IV-2_r2 | married | TX | maxBequest | converged | -19 (2044) | -19 (2044) | -19 (2044) | +173 (2050) | -1,127 (2055) | -2,897 | 6,972 | yes / yes |
-| IV-2_r3 | married | TN | maxBequest | cycle | +2,173 (2050) | +2,173 (2050) | +3,005 (2050) | +2,652 (2050) | -2 (2033) | -486 | 13 | yes / yes |
-| IV-2_r4 | married | FL | maxBequest | cycle | +3,549 (2036) | +3,856 (2036) | -1,014 (2049) | +1,439 (2057) | -16,202 (2036) | -8,504 | 16,413 | yes / yes |
-| IV-2_r5 | married | FL | maxBequest | converged | 0 | 0 | 0 | +33 (2056) | -107 (2055) | -282 | 678 | yes / yes |
-| IV-2_r6 | married | NV | maxBequest | cycle | -2,555 (2038) | -2,576 (2038) | -2,567 (2038) | -2,567 (2038) | 0 | -4,813 | 2 | yes / yes |
-| IV-2_r7 | married | WA | maxBequest | converged | 0 | 0 | 0 | +20 (2039) | -35 (2055) | -136 | 288 | yes / yes |
-| IV-3_r0 | married | FL | maxBequest | converged | -31 (2033) | -31 (2033) | -30 (2033) | +1,740 (2055) | -201 (2041) | -3,049 | 1,574 | yes / yes |
-| IV-3_r1 | married | WA | maxBequest | converged | -19 (2044) | -19 (2044) | -18 (2044) | +38 (2056) | -79 (2043) | -252 | 586 | yes / yes |
-| IV-3_r2 | married | FL | maxBequest | converged | +109 (2055) | +109 (2055) | +82 (2056) | +104 (2054) | -772 (2054) | -2,750 | 7,071 | yes / yes |
-| IV-3_r3 | married | TX | maxBequest | converged | +83 (2053) | +83 (2053) | +82 (2053) | +244 (2053) | -13 (2031) | -495 | 71 | yes / yes |
-| IV-3_r4 | married | NV | maxBequest | converged | +6 (2028) | +6 (2028) | +6 (2028) | +1,311 (2055) | -39 (2036) | -1,829 | 255 | yes / yes |
-| IV-3_r5 | married | TN | maxBequest | cycle | +638 (2039) | +815 (2039) | +235 (2039) | +2,273 (2056) | -2,586 (2039) | -4,183 | 3,122 | yes / yes |
-| IV-3_r6 | married | TX | maxBequest | converged | -30 (2036) | -30 (2036) | -30 (2036) | +96 (2054) | -807 (2054) | -2,883 | 6,696 | yes / yes |
-| IV-3_r7 | married | TN | maxBequest | converged | -34 (2036) | -34 (2036) | -33 (2036) | +2,049 (2055) | -59 (2032) | -2,888 | 285 | yes / yes |
-| IV-4_r0 | single | FL | maxBequest | converged | -117 (2040) | -117 (2040) | -116 (2040) | -116 (2040) | -1 (2031) | +138 | 0 | yes / yes |
-| IV-4_r1 | single | FL | maxBequest | converged | +157 (2060) | +157 (2060) | +107 (2061) | +107 (2061) | -33 (2059) | -47 | 126 | yes / yes |
-| IV-4_r2 | single | TN | maxBequest | converged | +45 (2059) | +45 (2059) | +47 (2059) | +47 (2059) | -4 (2057) | +128 | 7 | yes / yes |
-| IV-4_r3 | single | NV | maxBequest | converged | +65 (2044) | +65 (2044) | -7 (2045) | -7 (2045) | -235 (2044) | +49 | 236 | yes / yes |
-| IV-4_r4 | single | TN | maxBequest | converged | -12 (2036) | -12 (2036) | -12 (2036) | +15 (2034) | -1 (2036) | +263 | 0 | yes / yes |
-| IV-4_r5 | single | TX | maxBequest | converged | -53 (2052) | -53 (2052) | -53 (2052) | -53 (2052) | -10 (2032) | +138 | 12 | yes / yes |
-| IV-4_r6 | single | TX | maxBequest | converged | -19 (2042) | -19 (2042) | -18 (2042) | -18 (2042) | -1 (2032) | +240 | 1 | yes / yes |
-| IV-4_r7 | single | FL | maxBequest | converged | -21 (2057) | -21 (2057) | -21 (2057) | -21 (2057) | -4 (2033) | +158 | 0 | yes / yes |
-| IV-5_r0 | married | NY | maxBequest | converged | +24 (2043) | +24 (2043) | +31 (2043) | +35 (2033) | -62 (2034) | -259 | 172 | yes / yes |
-| IV-5_r1 | married | CA | maxBequest | cycle | -36 (2035) | -36 (2035) | -35 (2035) | -30 (2037) | -23 (2036) | +514 | 26 | yes / yes |
-| IV-5_r2 | married | MN | maxBequest | converged | -17 (2036) | -23 (2036) | -21 (2036) | +31 (2034) | -194 (2035) | -415 | 1,453 | yes / yes |
-| IV-5_r3 | married | MN | maxBequest | converged | -101 (2053) | -146 (2053) | -145 (2053) | -143 (2053) | -28 (2033) | +96 | 100 | yes / yes |
-| IV-5_r4 | married | NJ | maxBequest | converged | +58 (2056) | +58 (2056) | +19 (2058) | +746 (2058) | -7 (2032) | -1,796 | 13 | yes / yes |
-| IV-5_r5 | married | OR | maxBequest | cycle | -35 (2043) | -35 (2043) | -35 (2043) | +1,841 (2061) | -3 (2032) | -2,321 | 3 | yes / yes |
-| IV-5_r6 | married | MN | maxBequest | converged | -88 (2046) | -128 (2046) | -127 (2046) | -126 (2046) | -27 (2034) | +59 | 149 | yes / yes |
-| IV-5_r7 | married | CA | maxBequest | converged | +65 (2056) | +65 (2056) | -22 (2057) | +26 (2038) | -233 (2056) | +95 | 234 | yes / yes |
-| IV-7_r0 | married | TX | maxBequest | converged | +71 (2051) | +71 (2051) | -15 (2052) | -15 (2052) | -255 (2051) | +101 | 256 | yes / yes |
-| IV-7_r1 | married | TX | maxBequest | converged | +150 (2061) | +150 (2061) | +66 (2061) | +66 (2061) | -9 (2047) | -157 | 44 | yes / yes |
-| IV-7_r2 | married | NV | maxBequest | converged | +85 (2037) | +85 (2037) | +118 (2037) | +676 (2060) | -6 (2033) | -2,165 | 10 | yes / yes |
-| IV-7_r3 | married | WA | maxBequest | converged | -124 (2039) | -124 (2039) | -123 (2039) | +1,791 (2061) | -21 (2033) | -4,384 | 38 | yes / yes |
-| IV-7_r4 | married | NV | maxBequest | converged | -35 (2054) | -35 (2054) | -33 (2054) | -32 (2054) | -11 (2050) | +102 | 47 | yes / yes |
-| IV-7_r5 | married | TX | maxBequest | converged | 0 | 0 | 0 | +185 (2059) | -4 (2035) | -315 | 20 | yes / yes |
-| IV-7_r6 | married | TX | maxBequest | converged | +77 (2059) | +77 (2059) | +41 (2059) | +37 (2059) | -15 (2034) | +24 | 35 | yes / yes |
-| IV-7_r7 | married | FL | maxBequest | converged | -109 (2053) | -109 (2053) | -108 (2053) | +3,934 (2060) | -25 (2033) | -3,844 | 44 | yes / yes |
-| SR-1_r0 | married | WA | maxSpending | converged | -8 (2057) | -8 (2057) | -7 (2057) | +1,376 (2057) | 0 | +0 | 0 | yes / no |
-| SR-1_r1 | married | FL | maxSpending | cycle | +910 (2056) | +910 (2056) | +1,220 (2056) | +1,041 (2057) | 0 | +0 | 0 | no / no |
-| SR-1_r2 | married | TX | maxSpending | converged | +54 (2054) | +54 (2054) | +71 (2054) | +1,331 (2054) | -65 (2031) | +0 | 125 | no / no |
-| SR-1_r3 | married | NV | maxSpending | converged | -118 (2031) | -118 (2031) | -118 (2031) | +1,926 (2052) | 0 | +0 | 0 | yes / no |
-| SR-1_r4 | married | NV | maxSpending | converged | -32 (2036) | -32 (2036) | -32 (2036) | +928 (2057) | 0 | +0 | 0 | yes / no |
-| SR-1_r5 | married | NV | maxSpending | converged | -53 (2031) | -53 (2031) | -52 (2031) | +2,297 (2055) | 0 | +0 | 0 | yes / no |
-| SR-1_r6 | married | TN | maxSpending | converged | -45 (2031) | -45 (2031) | -45 (2031) | +1,611 (2052) | -3 (2027) | +0 | 3 | yes / no |
-| SR-1_r7 | married | WA | maxSpending | cycle | -12 (2034) | -12 (2034) | -12 (2034) | +1,785 (2058) | 0 | +0 | 0 | yes / no |
-| SR-2_r0 | married | TX | maxSpending | cycle | +2,258 (2052) | +2,258 (2052) | -1,424 (2053) | -1,411 (2053) | -113 (2031) | +14,812 | 263 | yes / yes |
-| SR-2_r1 | married | FL | maxBequest | max iterations | +1,484 (2048) | +1,484 (2048) | +1,652 (2048) | +2,789 (2056) | -25 (2031) | -3,024 | 48 | yes / yes |
-| SR-2_r2 | married | FL | maxBequest | max iterations | +1,419 (2051) | +1,419 (2051) | +1,641 (2051) | +1,612 (2057) | -27 (2031) | -2,960 | 50 | yes / yes |
-| SR-2_r3 | married | WA | maxBequest | max iterations | +1,468 (2053) | +1,468 (2053) | +1,729 (2053) | +2,493 (2054) | -38 (2031) | -2,399 | 97 | yes / yes |
-| SR-2_r4 | married | WA | maxSpending | converged | -18 (2059) | -18 (2059) | -660 (2059) | +993 (2057) | -4 (2027) | +0 | 0 | no / no |
-| SR-2_r5 | married | FL | maxBequest | converged | -82 (2031) | -82 (2031) | -82 (2031) | +2,150 (2055) | -38 (2030) | -2,223 | 88 | yes / yes |
-| SR-2_r6 | married | NV | maxBequest | cycle | +853 (2050) | +853 (2050) | +837 (2050) | +789 (2050) | -10 (2031) | -360 | 24 | yes / yes |
-| SR-2_r7 | married | WA | maxBequest | converged | -95 (2031) | -95 (2031) | -94 (2031) | +157 (2055) | -4 (2030) | -11 | 8 | yes / yes |
-| SR-3_r0 | married | TN | maxBequest | converged | -84 (2052) | -84 (2052) | -82 (2052) | +382 (2052) | -34 (2031) | -1,074 | 65 | yes / yes |
-| SR-3_r1 | married | NV | maxBequest | cycle | -1,647 (2050) | -1,647 (2050) | -1,668 (2050) | -1,665 (2050) | 0 | -75 | 1 | yes / yes |
-| SR-3_r2 | married | TN | maxBequest | converged | -13 (2031) | -13 (2031) | -13 (2031) | +777 (2057) | -9 (2029) | -832 | 13 | yes / yes |
-| SR-3_r3 | married | TX | maxBequest | cycle | -1,592 (2049) | -1,592 (2049) | -1,579 (2049) | -1,515 (2049) | -38 (2031) | -1,081 | 97 | yes / yes |
-| SR-3_r4 | married | TN | maxBequest | cycle | +1,583 (2047) | +1,583 (2047) | +1,727 (2047) | +2,426 (2050) | -35 (2031) | -1,275 | 91 | yes / yes |
-| SR-3_r5 | married | FL | maxBequest | cycle | +1,987 (2050) | +1,987 (2050) | +2,318 (2050) | +2,087 (2053) | -43 (2031) | -1,688 | 100 | yes / yes |
-| SR-3_r6 | married | WA | maxBequest | max iterations | +1,666 (2045) | +1,666 (2045) | +1,960 (2045) | +2,423 (2050) | -37 (2031) | -1,576 | 94 | yes / yes |
-| SR-3_r7 | married | TN | maxBequest | cycle | +917 (2050) | +917 (2050) | +1,259 (2045) | +1,101 (2050) | -28 (2031) | -490 | 75 | yes / yes |
-| SR-4_r0 | single | WA | maxSpending | converged | -72 (2035) | -72 (2035) | -72 (2035) | -72 (2035) | 0 | +134 | 0 | yes / yes |
-| SR-4_r1 | single | TX | maxSpending | cycle | -486 (2054) | -486 (2054) | -482 (2054) | +457 (2055) | -8 (2031) | +0 | 12 | yes / no |
-| SR-4_r2 | single | TX | maxSpending | converged | -5 (2059) | -5 (2059) | -5 (2033) | +196 (2057) | 0 | +0 | 0 | yes / no |
-| SR-4_r3 | single | NV | maxSpending | converged | -144 (2031) | -144 (2031) | -144 (2031) | +1,462 (2058) | 0 | +0 | 0 | yes / no |
-| SR-4_r4 | single | TN | maxSpending | converged | -16 (2059) | -16 (2059) | -16 (2059) | +1,882 (2058) | 0 | +0 | 0 | yes / no |
-| SR-4_r5 | single | NV | maxSpending | cycle | -455 (2028) | -455 (2028) | -455 (2028) | +1,143 (2053) | 0 | +0 | 0 | yes / no |
-| SR-4_r6 | single | TN | maxSpending | cycle | +481 (2056) | +481 (2056) | +590 (2056) | +590 (2056) | 0 | +0 | 0 | no / no |
-| SR-4_r7 | single | WA | maxSpending | converged | -17 (2030) | -17 (2030) | -16 (2030) | +250 (2057) | 0 | +0 | 0 | yes / no |
-| SR-5_r0 | married | MN | maxSpending | converged | -12 (2057) | -19 (2057) | -18 (2057) | +3,122 (2057) | 0 | +0 | 0 | yes / no |
-| SR-5_r1 | married | OR | maxSpending | converged | -15 (2036) | -15 (2036) | -15 (2036) | +1,074 (2057) | 0 | +0 | 0 | yes / no |
-| SR-5_r2 | married | NY | maxSpending | converged | -28 (2032) | -28 (2032) | -28 (2032) | +1,170 (2051) | -24 (2031) | +0 | 42 | yes / no |
-| SR-5_r3 | married | MN | maxSpending | converged | -21 (2058) | -32 (2058) | -31 (2058) | +2,047 (2058) | 0 | +0 | 0 | yes / no |
-| SR-5_r4 | married | MN | maxSpending | converged | -55 (2031) | -80 (2031) | -79 (2031) | +2,639 (2055) | -20 (2029) | +0 | 19 | yes / no |
-| SR-5_r5 | married | OR | maxSpending | converged | -37 (2037) | -37 (2037) | -37 (2037) | -37 (2037) | 0 | +202 | 0 | yes / yes |
-| SR-5_r6 | married | CA | maxSpending | converged | -15 (2056) | -15 (2056) | -14 (2056) | -14 (2056) | 0 | +183 | 0 | yes / yes |
-| SR-5_r7 | married | MN | maxSpending | converged | -26 (2031) | -40 (2031) | -41 (2031) | -41 (2031) | -1 (2031) | +75 | 0 | yes / yes |
-| SR-7_r0 | married | WA | maxSpending | cycle | +1,593 (2048) | +1,593 (2048) | +1,957 (2048) | +2,169 (2058) | -17 (2031) | +0 | 26 | no / no |
-| SR-7_r1 | married | TN | maxSpending | cycle | -1,525 (2055) | -1,525 (2055) | -1,547 (2055) | +2,318 (2057) | -7 (2031) | +0 | 7 | yes / no |
-| SR-7_r2 | married | WA | maxSpending | converged | +69 (2055) | +69 (2055) | -66 (2054) | +379 (2055) | -16 (2031) | +0 | 23 | yes / no |
-| SR-7_r3 | married | TN | maxSpending | converged | -22 (2028) | -22 (2028) | -22 (2028) | +716 (2058) | 0 | +0 | 0 | yes / no |
-| SR-7_r4 | married | FL | maxSpending | converged | -16 (2060) | -16 (2060) | -16 (2060) | +110 (2060) | -1 (2031) | +0 | 1 | yes / no |
-| SR-7_r5 | married | WA | maxSpending | converged | -68 (2030) | -68 (2030) | -68 (2030) | +2,545 (2059) | 0 | +0 | 0 | yes / no |
-| SR-7_r6 | married | TX | maxSpending | converged | -30 (2058) | -30 (2058) | -30 (2058) | +2,168 (2059) | -19 (2031) | +0 | 28 | yes / no |
-| SR-7_r7 | married | FL | maxSpending | max iterations | +1,486 (2058) | +1,486 (2058) | +1,962 (2058) | +2,473 (2059) | -7 (2031) | +0 | 7 | no / no |
+| Record | Filing | State | Solved for | Owl's loop | Federal, exact | Total, exact | Total, V0 | Total, V0h | Conversions V0h | Heirs V0h | Cap cut V0h, exact / Owl's | Funded V0 / V0h | Last year V0h by floor | Funded B0h / B0 |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| BR-7_r0 | married | FL | maxBequest | converged | -25 (2037) | -25 (2037) | -25 (2037) | -25 (2037) | 0 | +84 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BR-7_r1 | married | NV | maxBequest | converged | +77 (2055) | +77 (2055) | +82 (2055) | +82 (2055) | 0 | -40 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BR-7_r2 | married | FL | maxBequest | converged | -70 (2060) | -70 (2060) | -77 (2060) | -77 (2060) | 0 | +43 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BR-7_r3 | married | FL | maxBequest | converged | -114 (2035) | -114 (2035) | -114 (2035) | -114 (2035) | -32 (2058) | +182 | 195 / 161 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BR-7_r4 | married | FL | maxBequest | converged | -33 (2055) | -33 (2055) | -33 (2055) | -33 (2055) | 0 | +180 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BR-7_r5 | married | WA | maxBequest | converged | -19 (2039) | -19 (2039) | -19 (2039) | -19 (2039) | 0 | +193 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BR-7_r6 | married | WA | maxBequest | max iterations | +962 (2056) | +962 (2056) | +984 (2056) | +984 (2056) | 0 | -66 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BR-7_r7 | married | WA | maxBequest | converged | +30 (2042) | +30 (2042) | +38 (2042) | +38 (2042) | 0 | -222 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-1_r0 | widowed | WA | maxBequest | converged | -15 (2046) | -15 (2046) | -15 (2046) | -15 (2046) | 0 | +43 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-1_r1 | widowed | TX | maxBequest | converged | -95 (2027) | -95 (2027) | -94 (2027) | -94 (2027) | 0 | +135 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-1_r2 | widowed | FL | maxBequest | converged | -14 (2046) | -14 (2046) | -13 (2046) | -13 (2046) | 0 | +89 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-1_r3 | widowed | TN | maxBequest | converged | +170 (2048) | +170 (2048) | +213 (2048) | +213 (2048) | 0 | -172 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-1_r4 | widowed | TN | maxBequest | converged | -91 (2029) | -91 (2029) | -90 (2029) | -90 (2029) | 0 | +139 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-1_r5 | widowed | WA | maxBequest | converged | -10 (2029) | -10 (2029) | -10 (2029) | -10 (2029) | 0 | +191 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-1_r6 | widowed | TX | maxBequest | converged | -45 (2053) | -45 (2053) | -45 (2053) | -45 (2053) | 0 | +60 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-1_r7 | widowed | TX | maxBequest | converged | -69 (2029) | -69 (2029) | -68 (2029) | -68 (2029) | 0 | +167 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-2_r0 | widowed | NV | maxBequest | cycle | +898 (2039) | +898 (2039) | +1,147 (2039) | +1,147 (2039) | 0 | -327 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-2_r1 | widowed | FL | maxBequest | cycle | +966 (2045) | +966 (2045) | +1,053 (2045) | +1,053 (2045) | 0 | -710 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-2_r2 | widowed | WA | maxBequest | cycle | +847 (2042) | +847 (2042) | +957 (2042) | +957 (2042) | 0 | -711 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-2_r3 | widowed | TN | maxBequest | converged | -21 (2038) | -21 (2038) | -20 (2038) | -20 (2038) | 0 | +162 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-2_r4 | widowed | FL | maxBequest | converged | -41 (2034) | -41 (2034) | -41 (2034) | -41 (2034) | 0 | +170 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-2_r5 | widowed | FL | maxBequest | converged | -48 (2038) | -48 (2038) | -48 (2038) | -48 (2038) | 0 | +64 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-2_r6 | widowed | WA | maxBequest | converged | -18 (2040) | -18 (2040) | -17 (2040) | -17 (2040) | 0 | +190 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-2_r7 | widowed | TX | maxBequest | converged | -50 (2040) | -50 (2040) | -50 (2040) | -50 (2040) | 0 | +91 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-3_r0 | widowed | WA | maxBequest | converged | +42 (2044) | +42 (2044) | +41 (2044) | +41 (2044) | 0 | +61 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-3_r1 | widowed | WA | maxBequest | cycle | +629 (2042) | +629 (2042) | +628 (2042) | +628 (2042) | 0 | +10 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-3_r2 | widowed | TN | maxBequest | cycle | -121 (2041) | -121 (2041) | -120 (2041) | -120 (2041) | 0 | +22 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-3_r3 | widowed | TX | maxBequest | max iterations | -756 (2048) | -756 (2048) | +805 (2045) | +805 (2045) | 0 | -658 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-3_r4 | widowed | FL | maxBequest | cycle | +592 (2045) | +592 (2045) | +596 (2045) | +596 (2045) | 0 | -93 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-3_r5 | widowed | TX | maxBequest | cycle | -309 (2042) | -309 (2042) | +328 (2039) | +328 (2039) | 0 | +14 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-3_r6 | widowed | FL | maxBequest | converged | -30 (2040) | -30 (2040) | -30 (2040) | -30 (2040) | 0 | +119 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-3_r7 | widowed | TN | maxBequest | cycle | +703 (2042) | +703 (2042) | +797 (2042) | +797 (2042) | 0 | +28 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-4_r0 | married | TN | maxBequest | converged | -23 (2029) | -23 (2029) | -23 (2029) | -23 (2029) | 0 | +26 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-4_r1 | married | TX | maxBequest | converged | -127 (2031) | -127 (2031) | -126 (2031) | -126 (2031) | 0 | +181 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-4_r2 | married | TN | maxBequest | converged | -86 (2028) | -86 (2028) | -86 (2028) | -86 (2028) | 0 | +146 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-4_r3 | married | NV | maxBequest | converged | -30 (2036) | -30 (2036) | -29 (2036) | -29 (2036) | 0 | +156 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-4_r4 | married | FL | maxBequest | converged | -92 (2028) | -92 (2028) | -92 (2028) | -92 (2028) | 0 | +162 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-4_r5 | married | TN | maxBequest | converged | -53 (2028) | -53 (2028) | -53 (2028) | -53 (2028) | 0 | +96 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-4_r6 | married | TN | maxBequest | converged | -19 (2029) | -19 (2029) | -19 (2029) | -19 (2029) | 0 | +23 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-4_r7 | married | WA | maxBequest | converged | -73 (2031) | -73 (2031) | -72 (2031) | -72 (2031) | 0 | +198 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-5_r0 | widowed | CA | maxBequest | converged | -68 (2042) | -68 (2042) | -67 (2042) | -67 (2042) | 0 | +169 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-5_r1 | widowed | NY | maxBequest | converged | -55 (2042) | -55 (2042) | +56 (2037) | +56 (2037) | 0 | +63 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-5_r2 | widowed | CA | maxBequest | converged | -46 (2026) | -46 (2026) | -46 (2026) | -46 (2026) | 0 | +152 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-5_r3 | widowed | OR | maxBequest | converged | -17 (2049) | -17 (2049) | -17 (2049) | -17 (2049) | 0 | +122 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-5_r4 | widowed | MN | maxBequest | converged | -13 (2052) | -21 (2052) | -20 (2052) | -20 (2052) | 0 | +94 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-5_r5 | widowed | NY | maxBequest | converged | -16 (2053) | -16 (2053) | -15 (2053) | -15 (2053) | 0 | +44 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-5_r6 | widowed | NY | maxBequest | cycle | +1,181 (2043) | +1,181 (2043) | +1,701 (2043) | +1,701 (2043) | 0 | -1,084 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| BU-5_r7 | widowed | NJ | maxBequest | cycle | +1,155 (2041) | +1,155 (2041) | +2,147 (2041) | +2,147 (2041) | 0 | -1,174 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-1_r0 | married | TX | maxBequest | converged | +24 (2044) | +24 (2044) | +28 (2044) | +28 (2044) | 0 | -186 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-1_r1 | married | TN | maxBequest | converged | -133 (2038) | -133 (2038) | -132 (2038) | -132 (2038) | -6 (2059) | +179 | 40 / 79 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-1_r2 | married | FL | maxBequest | cycle | -856 (2045) | -856 (2045) | -853 (2045) | -853 (2045) | 0 | -409 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-1_r3 | married | TN | maxBequest | converged | +44 (2058) | +44 (2058) | +47 (2058) | +47 (2058) | -5 (2057) | +237 | 6 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-1_r4 | married | NV | maxBequest | converged | +36 (2046) | +36 (2046) | +46 (2046) | +46 (2046) | 0 | +132 | 0 / 162 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-1_r5 | married | WA | maxBequest | converged | +45 (2060) | +45 (2060) | +45 (2060) | +45 (2060) | 0 | +85 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-1_r6 | married | FL | maxBequest | converged | -51 (2059) | -51 (2059) | -52 (2059) | -52 (2059) | -1 (2054) | +75 | 10 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-1_r7 | married | FL | maxBequest | converged | +50 (2040) | +50 (2040) | +64 (2040) | +64 (2040) | 0 | +64 | 0 / 226 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-2_r0 | married | TX | maxBequest | max iterations | +2,374 (2033) | +2,734 (2033) | +2,734 (2033) | +2,734 (2033) | 0 | -2,763 | 0 / 10,937 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-2_r1 | married | FL | maxBequest | converged | 0 | 0 | 0 | 0 | 0 | +0 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-2_r2 | married | TX | maxBequest | converged | 0 | 0 | 0 | 0 | 0 | +0 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-2_r3 | married | TN | maxBequest | cycle | +1,976 (2050) | +1,976 (2050) | +2,245 (2050) | +2,245 (2050) | 0 | -177 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-2_r4 | married | FL | maxBequest | max iterations | +891 (2034) | +1,304 (2034) | +1,304 (2034) | +1,304 (2034) | 0 | -1,131 | 0 / 4,974 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-2_r5 | married | FL | maxBequest | converged | +61 (2051) | +61 (2051) | +70 (2051) | +70 (2051) | 0 | -204 | 0 / 225 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-2_r6 | married | NV | maxBequest | converged | -37 (2037) | -37 (2037) | -37 (2037) | -37 (2037) | -1 (2039) | +77 | 1 / 1 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-2_r7 | married | WA | maxBequest | converged | 0 | 0 | 0 | 0 | 0 | +0 | 1 / 1 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-3_r0 | married | FL | maxBequest | converged | -113 (2054) | -113 (2054) | -117 (2054) | -117 (2054) | 0 | +49 | 0 / 11 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-3_r1 | married | WA | maxBequest | converged | 0 | 0 | 0 | 0 | 0 | +0 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-3_r2 | married | FL | maxBequest | converged | 0 | 0 | 0 | 0 | 0 | +0 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-3_r3 | married | TX | maxBequest | converged | -45 (2036) | -45 (2036) | -45 (2036) | -45 (2036) | 0 | +192 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-3_r4 | married | NV | maxBequest | converged | 0 | 0 | 0 | 0 | 0 | +0 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-3_r5 | married | TN | maxBequest | cycle | -469 (2039) | -511 (2039) | -509 (2039) | -509 (2039) | 0 | -612 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-3_r6 | married | TX | maxBequest | converged | -72 (2055) | -72 (2055) | -72 (2055) | -72 (2055) | 0 | +94 | -0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-3_r7 | married | TN | maxBequest | converged | -36 (2036) | -36 (2036) | -35 (2036) | -35 (2036) | 0 | +141 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-4_r0 | single | FL | maxBequest | converged | -20 (2043) | -20 (2043) | -19 (2043) | -19 (2043) | 0 | +115 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-4_r1 | single | FL | maxBequest | converged | -30 (2044) | -30 (2044) | -30 (2044) | -30 (2044) | -1 (2059) | +44 | 3 / 3 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-4_r2 | single | TN | maxBequest | converged | -11 (2043) | -11 (2043) | -10 (2043) | -10 (2043) | -2 (2058) | +74 | 10 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-4_r3 | single | NV | maxBequest | converged | +19 (2059) | +19 (2059) | +19 (2059) | +19 (2059) | -15 (2057) | +167 | 75 / 8 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-4_r4 | single | TN | maxBequest | converged | -162 (2059) | -162 (2059) | -162 (2059) | -162 (2059) | 0 | +172 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-4_r5 | single | TX | maxBequest | converged | -113 (2046) | -113 (2046) | -112 (2046) | -112 (2046) | -4 (2058) | +134 | 28 / 23 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-4_r6 | single | TX | maxBequest | converged | -112 (2060) | -112 (2060) | -111 (2060) | -111 (2060) | 0 | +210 | 1 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-4_r7 | single | FL | maxBequest | converged | -115 (2048) | -115 (2048) | -114 (2048) | -114 (2048) | -5 (2059) | +148 | 19 / 28 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-5_r0 | married | NY | maxBequest | converged | +42 (2046) | +42 (2046) | +51 (2046) | +51 (2046) | 0 | -154 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-5_r1 | married | CA | maxBequest | converged | +37 (2038) | +37 (2038) | +37 (2038) | +37 (2038) | -4 (2057) | +116 | 15 / 262 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-5_r2 | married | MN | maxBequest | converged | -74 (2037) | -116 (2037) | -115 (2037) | -115 (2037) | -42 (2058) | +134 | 239 / 216 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-5_r3 | married | MN | maxBequest | converged | -97 (2050) | -152 (2050) | -150 (2050) | -150 (2050) | -13 (2058) | +184 | 56 / 35 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-5_r4 | married | NJ | maxBequest | converged | -54 (2056) | -54 (2056) | -54 (2056) | -54 (2056) | 0 | +80 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-5_r5 | married | OR | maxBequest | cycle | -24 (2050) | -24 (2050) | -23 (2050) | -23 (2050) | 0 | +261 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-5_r6 | married | MN | maxBequest | converged | -88 (2046) | -139 (2046) | -137 (2046) | -137 (2046) | -23 (2059) | +158 | 119 / 102 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-5_r7 | married | CA | maxBequest | converged | +39 (2055) | +39 (2055) | +39 (2055) | +39 (2055) | -3 (2055) | +94 | 13 / 178 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-7_r0 | married | TX | maxBequest | converged | +39 (2047) | +39 (2047) | +46 (2047) | +46 (2047) | -4 (2050) | +86 | 1 / 254 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-7_r1 | married | TX | maxBequest | converged | +55 (2054) | +55 (2054) | +70 (2054) | +70 (2054) | -14 (2056) | +3 | -0 / 438 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-7_r2 | married | NV | maxBequest | cycle | -169 (2061) | -169 (2061) | -215 (2061) | -215 (2061) | 0 | +7 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-7_r3 | married | WA | maxBequest | converged | -36 (2038) | -36 (2038) | -36 (2038) | -36 (2038) | 0 | +51 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-7_r4 | married | NV | maxBequest | converged | -39 (2049) | -39 (2049) | -39 (2049) | -39 (2049) | -2 (2059) | +58 | 7 / 15 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-7_r5 | married | TX | maxBequest | converged | 0 | 0 | 0 | 0 | 0 | -0 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-7_r6 | married | TX | maxBequest | cycle | -24 (2041) | -24 (2041) | -24 (2041) | -24 (2041) | 0 | +287 | 0 / 33 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| IV-7_r7 | married | FL | maxBequest | converged | -44 (2061) | -44 (2061) | -44 (2061) | -44 (2061) | 0 | +127 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-1_r0 | married | WA | maxSpending | converged | -18 (2057) | -18 (2057) | -18 (2057) | -18 (2057) | 0 | +86 | 0 / 0 | yes / yes | 100.0% / 98.5% / 100.0% | no / no |
+| SR-1_r1 | married | FL | maxSpending | cycle | +314 (2054) | +314 (2054) | +386 (2054) | +386 (2054) | 0 | +0 | 0 / 0 | no / no | 98.1% / 96.4% / 98.1% | no / no |
+| SR-1_r2 | married | TX | maxSpending | cycle | +1,364 (2043) | +1,364 (2043) | +1,481 (2043) | +1,481 (2043) | 0 | +92 | 0 / 0 | yes / yes | 100.0% / 99.2% / 100.0% | no / no |
+| SR-1_r3 | married | NV | maxSpending | converged | -29 (2056) | -29 (2056) | -29 (2056) | -29 (2056) | 0 | +98 | 0 / 0 | yes / yes | 100.0% / 98.8% / 100.0% | no / no |
+| SR-1_r4 | married | NV | maxSpending | cycle | +389 (2053) | +389 (2053) | +478 (2053) | +478 (2053) | 0 | +0 | 0 / 0 | no / no | 98.5% / 98.3% / 98.5% | no / no |
+| SR-1_r5 | married | NV | maxSpending | converged | -23 (2053) | -23 (2053) | -23 (2053) | -23 (2053) | 0 | +104 | 0 / 0 | yes / yes | 100.0% / 97.6% / 100.0% | no / no |
+| SR-1_r6 | married | TN | maxSpending | converged | -115 (2036) | -115 (2036) | -114 (2036) | -114 (2036) | 0 | +150 | 0 / 0 | yes / yes | 100.0% / 98.9% / 100.0% | no / no |
+| SR-1_r7 | married | WA | maxSpending | cycle | -1,043 (2046) | -1,043 (2046) | +1,270 (2042) | +1,270 (2042) | 0 | +0 | 0 / 0 | no / no | 99.2% / 97.5% / 99.2% | no / no |
+| SR-2_r0 | married | TX | maxBequest | cycle | -1,368 (2053) | -1,368 (2053) | -1,433 (2053) | -1,433 (2053) | 0 | -389 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-2_r1 | married | FL | maxBequest | cycle | -842 (2053) | -842 (2053) | -863 (2053) | -863 (2053) | 0 | -52 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-2_r2 | married | FL | maxBequest | cycle | -584 (2049) | -584 (2049) | -582 (2049) | -582 (2049) | 0 | +212 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-2_r3 | married | WA | maxBequest | cycle | -1,156 (2045) | -1,156 (2045) | -1,158 (2045) | -1,158 (2045) | 0 | -208 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-2_r4 | married | WA | maxBequest | converged | +41 (2039) | +41 (2039) | +52 (2039) | +52 (2039) | 0 | +78 | 0 / 195 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-2_r5 | married | FL | maxBequest | cycle | -1,162 (2049) | -1,162 (2049) | -1,204 (2049) | -1,204 (2049) | 0 | -13 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-2_r6 | married | NV | maxBequest | converged | +39 (2031) | +39 (2031) | +45 (2031) | +45 (2031) | 0 | -186 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-2_r7 | married | WA | maxBequest | cycle | -108 (2044) | -108 (2044) | -107 (2044) | -107 (2044) | 0 | +35 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-3_r0 | married | TN | maxBequest | cycle | -1,592 (2057) | -1,592 (2057) | -1,755 (2057) | -1,755 (2057) | 0 | +56 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-3_r1 | married | NV | maxBequest | converged | -26 (2031) | -26 (2031) | -26 (2031) | -26 (2031) | 0 | +87 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-3_r2 | married | TN | maxBequest | converged | -62 (2056) | -62 (2056) | -61 (2056) | -61 (2056) | 0 | +98 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-3_r3 | married | TX | maxBequest | converged | +37 (2045) | +37 (2045) | +42 (2045) | +42 (2045) | 0 | -220 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-3_r4 | married | TN | maxBequest | cycle | -380 (2055) | -380 (2055) | -495 (2055) | -495 (2055) | 0 | -27 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-3_r5 | married | FL | maxBequest | cycle | -435 (2052) | -435 (2052) | -447 (2052) | -447 (2052) | 0 | -252 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-3_r6 | married | WA | maxBequest | converged | -58 (2055) | -58 (2055) | -91 (2055) | -91 (2055) | 0 | -58 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-3_r7 | married | TN | maxBequest | cycle | -541 (2053) | -541 (2053) | +676 (2052) | +676 (2052) | 0 | +20 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | yes / yes |
+| SR-4_r0 | single | WA | maxSpending | converged | -106 (2050) | -106 (2050) | -105 (2050) | -105 (2050) | 0 | +126 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | no / no |
+| SR-4_r1 | single | TX | maxSpending | cycle | -1,089 (2053) | -1,089 (2053) | -1,114 (2053) | -1,114 (2053) | 0 | +0 | 0 / 0 | yes / yes | 100.0% / 99.2% / 100.0% | no / no |
+| SR-4_r2 | single | TX | maxSpending | converged | -121 (2040) | -121 (2040) | -121 (2040) | -121 (2040) | 0 | +186 | 0 / 0 | yes / yes | 100.0% / 99.9% / 100.0% | no / no |
+| SR-4_r3 | single | NV | maxSpending | cycle | +141 (2057) | +255 (2026) | +256 (2026) | +256 (2026) | 0 | +0 | 0 / 0 | no / no | 99.0% / 98.2% / 99.0% | no / no |
+| SR-4_r4 | single | TN | maxSpending | cycle | +500 (2059) | +500 (2059) | +614 (2053) | +614 (2053) | 0 | +0 | 0 / 0 | no / no | 94.8% / 92.9% / 94.8% | no / no |
+| SR-4_r5 | single | NV | maxSpending | converged | -20 (2055) | -20 (2055) | -20 (2055) | -20 (2055) | 0 | +97 | 0 / 0 | yes / yes | 100.0% / 98.4% / 100.0% | no / no |
+| SR-4_r6 | single | TN | maxSpending | cycle | +31 (2040) | +31 (2040) | +30 (2040) | +30 (2040) | 0 | +0 | 0 / 0 | no / no | 99.9% / 99.9% / 99.9% | no / no |
+| SR-4_r7 | single | WA | maxSpending | converged | -90 (2035) | -90 (2035) | -90 (2035) | -90 (2035) | 0 | +129 | 0 / 0 | yes / yes | 100.0% / 99.7% / 100.0% | no / no |
+| SR-5_r0 | married | MN | maxSpending | cycle | +384 (2029) | +590 (2029) | +696 (2029) | +696 (2029) | 0 | +0 | 0 / 0 | no / no | 98.9% / 95.2% / 98.9% | no / no |
+| SR-5_r1 | married | OR | maxSpending | converged | -16 (2048) | -16 (2048) | -16 (2048) | -16 (2048) | 0 | +168 | 0 / 0 | yes / yes | 100.0% / 99.2% / 100.0% | no / no |
+| SR-5_r2 | married | NY | maxSpending | converged | +67 (2038) | +67 (2038) | +67 (2038) | +67 (2038) | 0 | +22 | 0 / 0 | yes / yes | 100.0% / 98.7% / 100.0% | no / no |
+| SR-5_r3 | married | MN | maxSpending | converged | -21 (2035) | -32 (2035) | -32 (2035) | -32 (2035) | 0 | +302 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | no / no |
+| SR-5_r4 | married | MN | maxSpending | max iterations | +746 (2030) | +1,145 (2030) | +1,599 (2030) | +1,599 (2030) | 0 | +0 | 0 / 0 | no / no | 97.5% / 94.9% / 97.5% | no / no |
+| SR-5_r5 | married | OR | maxSpending | converged | -17 (2059) | -17 (2059) | -16 (2059) | -16 (2059) | 0 | +185 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | no / no |
+| SR-5_r6 | married | CA | maxSpending | converged | -26 (2053) | -26 (2053) | -25 (2053) | -25 (2053) | -1 (2042) | +164 | 3 / 6 | yes / yes | 100.0% / 100.0% / 100.0% | no / no |
+| SR-5_r7 | married | MN | maxSpending | converged | -15 (2031) | -24 (2031) | -24 (2031) | -24 (2031) | 0 | +350 | 0 / 0 | yes / yes | 100.0% / 100.0% / 100.0% | no / no |
+| SR-7_r0 | married | WA | maxSpending | converged | -111 (2059) | -111 (2059) | -110 (2059) | -110 (2059) | 0 | +143 | 0 / 0 | yes / yes | 100.0% / 97.8% / 100.0% | no / no |
+| SR-7_r1 | married | TN | maxSpending | converged | +69 (2047) | +69 (2047) | +75 (2047) | +75 (2047) | 0 | +47 | 0 / 0 | yes / yes | 100.0% / 99.1% / 100.0% | no / no |
+| SR-7_r2 | married | WA | maxSpending | cycle | -926 (2051) | -926 (2051) | -941 (2051) | -941 (2051) | 0 | +0 | 0 / 0 | no / no | 99.9% / 99.3% / 99.9% | no / no |
+| SR-7_r3 | married | TN | maxSpending | converged | -119 (2030) | -119 (2030) | -118 (2030) | -118 (2030) | 0 | +180 | 0 / 0 | yes / yes | 100.0% / 99.6% / 100.0% | no / no |
+| SR-7_r4 | married | FL | maxSpending | cycle | -399 (2053) | -399 (2053) | -411 (2053) | -411 (2053) | 0 | +0 | 0 / 0 | yes / yes | 100.0% / 99.9% / 100.0% | no / no |
+| SR-7_r5 | married | WA | maxSpending | converged | +74 (2027) | +74 (2027) | +74 (2027) | +74 (2027) | 0 | +0 | 0 / 591 | no / no | 99.9% / 97.7% / 99.9% | no / no |
+| SR-7_r6 | married | TX | maxSpending | max iterations | -2,480 (2027) | -2,480 (2027) | -2,480 (2027) | -2,480 (2027) | -29 (2028) | +0 | 29 / 192 | no / no | 91.6% / 91.2% / 91.6% | no / no |
+| SR-7_r7 | married | FL | maxSpending | cycle | +836 (2049) | +836 (2049) | +834 (2049) | +834 (2049) | 0 | +127 | 0 / 0 | yes / yes | 100.0% / 99.8% / 100.0% | no / no |

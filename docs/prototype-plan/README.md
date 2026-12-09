@@ -361,7 +361,7 @@ more than twenty tuning steps.
 | A label-only check of the wording | The guard checks that each weakness is named with its figures, not that its status word is right | The expert read in stage 4; the judge stage of the guard later |
 | Weakness rules and labels from the same source | Detection scores cannot catch a rule error the label shares | The expert read, and the library owner's own tests |
 | A silent model fallback in the gateway | Scores would mix two models under one manifest | Confirm in stage 0 that the gateway reports the model that served each call |
-| Owl flatters the plans | Each simulated path is re-planned with hindsight, so success is higher than a fixed schedule would reach | Since MVP1 step 2 the replay simulates instead of Owl: no hindsight, but its own rule (V0h since MVP1 step 2b) and the fixed order (B0); the supplied simulator replaces it before any figure is pitched |
+| Owl flatters the plans | Each simulated path is re-planned with hindsight, so success is higher than a fixed schedule would reach | Since MVP1 step 2 the replay simulates instead of Owl: no hindsight, but its own rule (V0h since MVP1 step 2b) and the fixed order (B0, B0h since 2026-12-09); the supplied simulator replaces it before any figure is pitched |
 | The calendar year changes the figures | Owl plans start in the year it treats as today | The planning date is pinned (2026-12-06 by default) and recorded on every log record's manifest |
 | Retirees only | Four of the eleven weaknesses need wages and are never exercised; scores say nothing about people still working | Report weakness detection only for the weaknesses the set contains; widen the scope after the prototype |
 

@@ -12,11 +12,13 @@ One `owl_engines` factory serves both seams: the single run's `Optimizer` and
 column reproduces the single run's figures exactly on the same market set.
 
 Owl optimizes; it does not simulate. The simulator is the replay (`replay/`): the
-optimized plan's own rule, V0h, and the fixed order for the base plan, B0, played
+optimized plan's own rule, V0h, and the fixed order for the base plan, B0h, played
 forward on every market path with no Owl solve and no hindsight. V0h is the study's V0
-with the HSA paying for anything from 65 and spent down by the plan's end (since MVP1
-step 2b). A plan the replay
-does not cover is handed to the advisor with a note (`replay.gate`).
+with the HSA paying for anything from 65 (since MVP1 step 2b) and spent down by the
+plan's end, beyond what later years' medical costs will use (since 2026-12-09). B0h is
+the study's B0 with the HSA paying for anything from 65, still drawn last, with no
+spend-down (since 2026-12-09). A plan the replay does not cover is handed to the
+advisor with a note (`replay.gate`).
 
 Plans are Owl cases (`case.OWL_SCHEMA`); see `case.py` for the body, `market.py` for
 the assumptions and scenario library, `core.py` for how Owl's figures are made and
@@ -61,12 +63,18 @@ OWL_VERSION_PIN = "2026.11.19"
 # simulator is the replay: V0 for the optimized plan, the fixed order B0 for the base
 # plan (replay/). 6: a couple's case that leaves the surplus split unset deposits each
 # surplus with the spouse who holds the savings (case.py), where Owl would split it.
-ADAPTER_VERSION = "6"
+# 7 (2026-12-09): Owl solves under the 2025 tax law with no end date (scenario library 1,
+# market.py), and the replay holds a strategy's ordinary income to the exact ordinary
+# income of its own flows, not to Owl's charged value (replay.params.plan_inputs).
+ADAPTER_VERSION = "7"
 # The replay's own version, on the simulator's: the rules revision (replay.RULE_REVISION),
 # with the base plan's fixed order and the rescue of a path within the solve's precision.
 # replay2 (MVP1 step 2b): a strategy is replayed by V0h, V0 with the HSA for any use from
 # 65 and spent down by the plan's end; the base plan's B0 is unchanged.
-REPLAY_VERSION = "replay2-v0hr20261208"
+# replay3 (2026-12-09): V0h spends down only the HSA balance beyond what later years'
+# medical costs will use, and the base plan is replayed by B0h, B0 with the HSA for any
+# use from 65 and no spend-down.
+REPLAY_VERSION = "replay3-v0hb0hr20261209"
 
 __all__ = ["OWL_SCHEMA", "OwlCore", "OwlCase", "owl_engines", "owl_library"]
 
@@ -191,7 +199,7 @@ class OwlSimulator:
 # the counterfactual tools -------------------------------------------------------
 
 # The replay carries a strategy as its rule on every path: the solved plan's shares of
-# each balance (V0h), or the fixed order (B0). Nothing is re-planned along a path.
+# each balance (V0h), or the fixed order (B0h). Nothing is re-planned along a path.
 REPLAY_CARRY = Carry(StrategyForm.RULE)
 
 
@@ -302,7 +310,7 @@ class OwlCounterfactualEngines:
         self.version = f"{optimizer_version}+{simulator_version}"
 
     def library(self):
-        """Scenario library v0 without the scenarios the replay refuses (longer_life)."""
+        """The scenario library without the scenarios the replay refuses (longer_life)."""
         return market.replay_library()
 
     def for_plan(self, plan: PlanDocument):

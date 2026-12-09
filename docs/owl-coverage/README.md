@@ -4,12 +4,18 @@ As of 2026-12-06, for `owlplanner` 2026.11.19 with `highspy` 1.16.1 and adapter 
 
 **Since MVP1 step 2 (2026-12-08), the Owl engine no longer simulates with Owl.** Owl
 still optimizes; the simulator is the replay (`engines/owl/replay/`), which plays the
-optimized plan forward by a fixed rule (V0h) and the base plan by the fixed order (B0).
+optimized plan forward by a fixed rule (V0h) and the base plan by the fixed order (B0h).
 Since MVP1 step 2b the optimized plan's HSA pays for anything from 65, above the year's
-medical costs as ordinary income, and is spent down by the plan's end; the base plan
-still draws the HSA last, capped at medical costs. A simulation takes a few seconds on
-1,000 paths. Since MVP1 step 3 each simulation also carries the plan's years on its
-mean path, with each year's taxes; the agent spec describes them, and
+medical costs as ordinary income, and is spent down by the plan's end. Since 2026-12-09
+the spend-down takes only the balance beyond what the later years' medical costs will
+use, the base plan's HSA also pays for anything from 65 (still drawn last, with no
+spend-down), and the optimized plan's income cap holds each year to the exact ordinary
+income of its own planned flows rather than to what Owl's solve charged. Since the same
+date Owl solves under current law, the 2025 tax law with no end date; the return to
+the rules from before 2018 in 2032, the base when this page was written, is now the
+scenario `tax_cuts_expire`. A simulation takes a few seconds on 1,000 paths. Since
+MVP1 step 3 each simulation also carries the plan's years on its mean path, with each
+year's taxes; the agent spec describes them, and
 [benchmark/mvp1/tax_check.py](../../benchmark/mvp1/tax_check.py) checks them against
 Owl. Where this page describes simulated
 paths, run times or the unfunded rate, it describes the per-path Owl simulator that
@@ -237,8 +243,8 @@ Owl holds is an adapter change, likely cheap but not measured.
 - Owl's state data taxes Minnesota Social Security in full.
 - Owl enters New Jersey's pension and IRA exclusion as zero.
 - Owl caps HSA withdrawals at qualified medical costs in every year. Since MVP1 step 2b
-  the replay keeps that cap for the base plan, and for the optimized plan only until
-  the holder is 65.
+  the replay keeps that cap for the optimized plan only until the holder is 65, and
+  since 2026-12-09 for the base plan too.
 - Owl discounts tax-deferred and HSA money left to heirs by the plan's heirs' rate
   (30% in the demo); the checker takes 24% off pre-tax money only and counts the HSA in
   full.

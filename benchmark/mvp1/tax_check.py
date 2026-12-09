@@ -9,9 +9,10 @@ and by year, in today's dollars, against what Owl's solve reports:
    Owl's own solved flows, with the values Owl's last linear program charged pinned:
    its taxable Social Security (Psi_n times the benefit), its federal deduction
    (sigmaBar_n) and its MAGI two years back for Medicare. Not pinned: the room in the
-   capital-gains brackets, which Owl carries from its previous solve. So a difference
-   in capital-gains tax is Owl's loop (the check against the tax Owl's own plan implies
-   shows the formulas agree), and any other difference is a difference in the formulas.
+   capital-gains brackets and NIIT, which Owl carries from its previous solve. So a
+   difference in capital-gains tax or NIIT is Owl's loop (the check against the tax
+   Owl's own plan implies shows the formulas agree; Owl reports its own NIIT residual),
+   and any other difference is a difference in the formulas.
 2. **Exact formulas on Owl's flows.** The same formulas on the same flows with nothing
    pinned: taxable Social Security by IRS Pub. 915, the deduction and its senior phase-
    out on these flows' own MAGI, and Medicare on that MAGI two years back. Any
@@ -22,11 +23,21 @@ and by year, in today's dollars, against what Owl's solve reports:
 4. **V0h on the mean path.** The engine's rule: these are the engine's yearly rows.
 
 With them: Owl's loop exit, the replay's Roth conversions against Owl's, the estate
-against Owl's bequest, whether the mean path is funded (for V0h also without its HSA
-spend-down floor, and for the base plan by B0, with the HSA money left in the years it
-does not fund), and how much the income cap (the rule's limit at the plan's ordinary
-income) cuts conversions on the mean path, against the same rule without it. Writes
-``tax_check.json`` and ``tax_check.md`` next to this file.
+against Owl's bequest, and whether the mean path is funded. Three comparisons on the
+same Owl solve, each on the mean path:
+
+- the income cap (the rule's limit at the plan's ordinary income): what it cuts from
+  conversions against the same rule without it, at the engine's target (the exact
+  ordinary income of the plan's own flows) and at the old one (what Owl charged);
+- V0h's HSA spend-down floor from 65: the engine's (beyond what later years' medical
+  costs will use) against MVP1 step 2b's (the whole balance over the years left) and
+  none;
+- the base plan by B0h (the HSA for any use from 65) against B0 (the HSA within the
+  year's medical costs in every year): the years it does not fund with HSA money left,
+  and the HSA money taxed as ordinary income.
+
+Owl solves under the base assumptions, in which the 2025 tax law has no end date.
+Writes ``tax_check.json`` and ``tax_check.md`` next to this file.
 
     OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.tax_check [--workers 4]
     uv run python -m benchmark.mvp1.tax_check --markdown-only   # rewrite the .md only
@@ -49,6 +60,7 @@ import numpy as np
 
 from . import records
 from .convert import ConvertRefused, record_to_plan
+from .replay_table import _versions_line, engine_versions
 
 HERE = Path(__file__).resolve().parent
 # Taxes and Medicare premiums, then taxable Social Security; "total" is the six charges.
@@ -82,6 +94,9 @@ ROW_FIELDS = {
     "taxable_ss": "taxable_social_security",
 }
 MATERIAL = 50.0  # today's dollars in a year
+# V0h's HSA floors from 65, the engine's first (`replay.rule.HSA_SPEND_DOWN`).
+FLOORS = ("beyond_medical", "even", "none")
+FLOOR_LABELS = {"beyond_medical": "beyond medical", "even": "even", "none": "none"}
 
 
 def loop_exit(convergence: str) -> str:
@@ -101,8 +116,10 @@ def loop_exit(convergence: str) -> str:
 def owl_reported(p) -> dict[str, np.ndarray]:
     """What Owl's solve reports for each year, nominal: the values its last linear
     program charged (``medicare`` is Owl's medicare_n, M_n + m_n)."""
+    from analyst_agent.engines.owl.replay import params
+
     N = int(p.N_n)
-    ss = np.asarray(p.zetaBar_in, float).sum(axis=0)[:N]
+    charged = params.owl_charged(p)
     out = {
         "federal": p.T_n - p.P_n,  # Owl's T_n carries the penalty
         "capital_gains": p.U_n,
@@ -110,65 +127,33 @@ def owl_reported(p) -> dict[str, np.ndarray]:
         "penalty": p.P_n,
         "state": p.st_T_n,
         "medicare": p.M_n + p.m_n,
-        "taxable_ss": p.Psi_n * ss,
     }
     out = {k: np.asarray(v, float)[:N].copy() for k, v in out.items()}
-    out["sigma"] = np.asarray(p.sigmaBar_n, float)[:N].copy()
+    out["taxable_ss"] = charged["taxable_ss"]
+    out["sigma"] = charged["sigma"]
     return out
 
 
 def owl_flows(p) -> dict[str, np.ndarray]:
-    """Owl's solved flows, nominal, summed over the household (the replay covers a couple
-    whose money is on one spouse): the taxable start-of-year balance, withdrawals from
-    taxable and pre-tax, Roth conversions and deposits to taxable."""
-    N = int(p.N_n)
-    return {
-        "b_tx": np.asarray(p.b_ijn[:, 0, :N], float).sum(axis=0),
-        "w0": np.asarray(p.w_ijn[:, 0, :N], float).sum(axis=0),
-        "w1": np.asarray(p.w_ijn[:, 1, :N], float).sum(axis=0),
-        "x": np.asarray(p.x_in[:, :N], float).sum(axis=0),
-        "d": np.asarray(p.d_in[:, :N], float).sum(axis=0),
-    }
+    """Owl's solved flows, nominal, summed over the household (`params.owl_flows`)."""
+    from analyst_agent.engines.owl.replay import params
+
+    return params.owl_flows(p)
 
 
 def on_owl_flows(P, p, *, pinned: bool) -> dict[str, np.ndarray]:
     """`year_taxes` year by year on Owl's solved flows, at Owl's own rates and prices,
-    nominal. ``pinned``: with Owl's charged taxable Social Security and deduction, and
-    Owl's MAGI two years back for Medicare (check 1). Otherwise nothing pinned, Medicare
-    read on these flows' own MAGI two years back (check 2). Both start from Owl's
-    MAGI before the plan (prevMAGI) for the first two years. ``P`` is the replay's
-    `params.Params` for the plan (`replay.rule_inputs(...).P`)."""
+    nominal: the engine's own computation (`params.on_owl_flows`, which the income cap's
+    target reads), the components and MAGI. ``pinned``: with Owl's charged taxable Social
+    Security and deduction, and Owl's MAGI two years back for Medicare (check 1).
+    Otherwise nothing pinned, Medicare read on these flows' own MAGI two years back
+    (check 2). Both start from Owl's MAGI before the plan (prevMAGI) for the first two
+    years. ``P`` is the replay's `params.Params` for the plan
+    (`replay.rule_inputs(...).P`)."""
     from analyst_agent.engines.owl.replay import params
 
-    N = int(p.N_n)
-    f = owl_flows(p)
-    reported = owl_reported(p)
-    tau = np.asarray(p.tau_kn[:, :N], float).T
-    gamma = np.asarray(p.gamma_n, float)[None, :]
-    stock_prev = np.roll(tau[:, 0], 1)  # as the replay reads it (year 0: the last year's)
-    out = {k: np.zeros(N) for k in (*COMPONENTS, "magi")}
-    for n in range(N):
-        g = gamma[:, n]
-        fak = np.array([float(P.alpha[0, 1:, n] @ np.maximum(0.0, tau[n, 1:]))])
-        cgr = np.array([max(0.0, float(stock_prev[n]) - P.mu)])
-        if n < 2:
-            lag = float(p.prevMAGI[n])
-        else:
-            lag = float(p.MAGI_n[n - 2]) if pinned else out["magi"][n - 2]
-        pins = {}
-        if pinned:
-            pins = {
-                "pin_taxable_ss": np.array([reported["taxable_ss"][n]]),
-                "pin_sigma": np.array([reported["sigma"][n]]),
-            }
-        flows = (np.array([f[k][n]]) for k in ("b_tx", "w0", "w1", "x", "d"))
-        _, magi, parts = params.year_taxes(
-            P, n, g, gamma, fak, cgr, *flows, np.array([lag]), **pins
-        )
-        for key, value in zip(COMPONENTS, (*parts[:6], parts[7]), strict=True):
-            out[key][n] = float(np.asarray(value).reshape(-1)[0])
-        out["magi"][n] = float(magi[0])
-    return out
+    out = params.on_owl_flows(P, p, pinned=pinned)
+    return {key: out[key] for key in (*COMPONENTS, "magi")}
 
 
 def from_rows(rows) -> dict[str, np.ndarray]:
@@ -219,6 +204,64 @@ def mean_path(rows) -> dict:
         "unfunded_years": len(short),
         "last_year_only": short == [rows[-1]["year"]],
         "min_ratio": round(min(ratios), 5),
+    }
+
+
+def conversions(rows) -> np.ndarray:
+    return np.array([r["roth_conversion"] for r in rows])
+
+
+def cap_effect(capped, uncapped, nu: float, year0: int) -> dict:
+    """What an income cap cuts on the mean path: the rows of a rule with its cap against
+    the same rule without it. Conversions cut (in all, the most in a year and when, how
+    many years), and the estate's change."""
+    cut = conversions(uncapped) - conversions(capped)
+    k = int(np.argmax(cut))
+    return {
+        "conversions_cut": round(float(cut.sum()), 2),
+        "max_year_cut": round(float(cut[k]), 2),
+        "year": year0 + k,
+        "years_cut": int((cut > 1.0).sum()),
+        "heirs_effect": round(heirs(capped, nu) - heirs(uncapped, nu), 2),
+    }
+
+
+def floor_effect(rows, nu: float, owl_hsa: np.ndarray, n65: int) -> dict:
+    """V0h's rows under one HSA floor: the mean path, the estate, the HSA left at the
+    end, the last year (the share of the need it funds, its shortfall, its HSA and
+    pre-tax draws), and the years from 65 in which the replay drew less from the HSA than
+    Owl planned (``owl_hsa``, today's dollars a year), by more than $1."""
+    last = rows[-1]
+    hsa = np.array([r["hsa_withdrawal"] for r in rows])
+    below = [i for i in range(n65, len(rows)) if owl_hsa[i] > 1.0 and hsa[i] < owl_hsa[i] - 1.0]
+    return {
+        "mean_path": mean_path(rows),
+        "heirs": round(heirs(rows, nu), 2),
+        "hsa_left": last["hsa_balance"],
+        "last_year": {
+            "funded_share": round(last["spending"] / last["need"], 5) if last["need"] > 0 else 1.0,
+            "shortfall": round(max(0.0, last["need"] - last["spending"]), 2),
+            "hsa_withdrawal": last["hsa_withdrawal"],
+            "owl_hsa_withdrawal": round(float(owl_hsa[-1]), 2),
+            "pretax_withdrawal": last["pretax_withdrawal"],
+        },
+        "planned_hsa_years_below_owl": len(below),
+    }
+
+
+def base_effect(rows, nu: float) -> dict:
+    """The base plan's rows under one rule: the mean path, the years it does not fund
+    with HSA money still there at the year's end (and the most), the HSA draws above the
+    year's medical costs (taxed as ordinary income: years, in all), and the estate."""
+    short_hsa = [r["hsa_balance"] for r in rows if not r["funded"] and r["hsa_balance"] > 1]
+    taxed = [r["hsa_taxable"] for r in rows if r["hsa_taxable"] > 0]
+    return {
+        "mean_path": mean_path(rows),
+        "unfunded_years_with_hsa_left": len(short_hsa),
+        "most_hsa_left": round(max(short_hsa, default=0.0), 2),
+        "hsa_taxable_years": len(taxed),
+        "hsa_taxable": round(sum(taxed), 2),
+        "heirs": round(heirs(rows, nu), 2),
     }
 
 
@@ -285,27 +328,28 @@ def _one(rid: str) -> dict:
     owl_x = owl_flows(p)["x"] / g
     owl_heirs = float(p.bequest)
     owl_spending = float(p.g_n[0] / p.gamma_n[0])
+    owl_hsa = np.asarray(p.w_ijn[:, 3, :N], float).sum(axis=0) / g
+    # The income cap's old target on the same Owl solve: what Owl's last linear program
+    # charged (G_n + e_n), with the taxable Social Security its loop fixed from the
+    # iteration before. The engine's target (plan_in) is the exact ordinary income of
+    # the plan's own flows.
+    plan_owl = replay.plan_inputs(p, income_target="owl")
+    owl_target = difference(plan_owl.O_plan / g, plan_in.O_plan / g, year0)
     rules = {"v0": rule.V0, "v0h": rule.V0H}
     replayed = {}
     for name, variant in rules.items():
-        x = np.array([r["roth_conversion"] for r in rows[name]])
+        x = conversions(rows[name])
         uncapped = replay.yearly(
             case,
             plan_in,
             target=target,
             variant=dataclasses.replace(variant, name=f"{variant.name}-uncapped", income_cap=False),
         )
-        x_free = np.array([r["roth_conversion"] for r in uncapped])
-        cut = x_free - x
-        k = int(np.argmax(cut))
+        at_owl_target = replay.yearly(case, plan_owl, target=target, variant=variant)
         estate = heirs(rows[name], case.nu)
         # At Owl's own first-year spending, which is above the target when the target is
         # the base plan's most spending (a case solved for the most it can spend).
         own = replay.yearly(case, plan_in, target=owl_spending, variant=variant)
-        if name == "v0h":
-            # The same rule without its spend-down floor: what the floor alone changes.
-            no_floor = dataclasses.replace(variant, name="V0h-no-floor", hsa_spend_down=False)
-            without_floor = replay.yearly(case, plan_in, target=target, variant=no_floor)
         replayed[name] = {
             "conversions": difference(x, owl_x, year0),
             "conversions_lifetime": round(float(x.sum()), 2),
@@ -313,18 +357,34 @@ def _one(rid: str) -> dict:
             "heirs_vs_owl": round(estate - owl_heirs, 2),
             "mean_path": mean_path(rows[name]),
             "mean_path_at_owl_spending": mean_path(own),
-            **({"mean_path_without_floor": mean_path(without_floor)} if name == "v0h" else {}),
-            "income_cap": {
-                "conversions_cut": round(float(cut.sum()), 2),
-                "max_year_cut": round(float(cut[k]), 2),
-                "year": year0 + k,
-                "years_cut": int((cut > 1.0).sum()),
-                "heirs_effect": round(estate - heirs(uncapped, case.nu), 2),
-            },
+            "income_cap": cap_effect(rows[name], uncapped, case.nu, year0),
+            "income_cap_owl_target": cap_effect(at_owl_target, uncapped, case.nu, year0),
         }
-    # The base plan's rows (B0): years it does not fund, and the HSA money left in them
-    # (B0 keeps HSA draws within the year's medical costs, so money can be left).
-    short_hsa = [r["hsa_balance"] for r in base_rows if not r["funded"] and r["hsa_balance"] > 1]
+    # V0h's HSA floor from 65: the engine's (beyond_medical, its rows), MVP1 step 2b's
+    # (even) and none, on the same plan at the same target.
+    assert rule.V0H.hsa_spend_down == "beyond_medical"
+    floors = {"beyond_medical": rows["v0h"]}
+    for floor in ("even", "none"):
+        variant = dataclasses.replace(rule.V0H, name=f"V0h-{floor}", hsa_spend_down=floor)
+        floors[floor] = list(replay.yearly(case, plan_in, target=target, variant=variant))
+    n65 = int(P.n65)
+    replayed["v0h"]["floors"] = {
+        floor: floor_effect(f_rows, case.nu, owl_hsa, n65) for floor, f_rows in floors.items()
+    }
+    # The base plan's rows by the engine's rule (B0h, the engine's yearly rows) and by
+    # the study's B0, which keeps HSA draws within the year's medical costs in every year.
+    b0h_rows = list(replay.yearly(case, None, target=target))
+    assert [r["year"] for r in b0h_rows] == [r["year"] for r in base_rows]
+    assert all(
+        a["hsa_balance"] == b["hsa_balance"] and a["funded"] == b["funded"]
+        for a, b in zip(b0h_rows, base_rows, strict=True)
+    )
+    b0_rows = list(replay.yearly(case, None, target=target, variant=rule.B0))
+    base = {
+        "B0h": base_effect(base_rows, case.nu),
+        "B0": base_effect(b0_rows, case.nu),
+        "B0h_equals_B0": b0h_rows == b0_rows,
+    }
     return row | {
         "status": "answered",
         "objective": solution.objective,
@@ -342,11 +402,8 @@ def _one(rid: str) -> dict:
         "owl_heirs": round(owl_heirs, 2),
         "checks": checks,
         "pinned_capital_gains_vs_owl_implied": capital_gains_implied,
-        "b0": {
-            "mean_path": mean_path(base_rows),
-            "unfunded_years_with_hsa_left": len(short_hsa),
-            "most_hsa_left": round(max(short_hsa, default=0.0), 2),
-        },
+        "owl_target_vs_exact": owl_target,
+        "base": base,
         **replayed,
     }
 
@@ -398,16 +455,116 @@ def _component_line(rows: list[dict], check: str) -> str:
     return "; ".join(parts)
 
 
-def _markdown(rows: list[dict], planning_date: str) -> str:
+def _owl_target_line(rows: list[dict], name: str, label: str) -> str:
+    """The headline's line on the income cap at Owl's charged target against the exact
+    target, on the same Owl solve."""
+    old = sorted(
+        (r for r in rows if r[name]["income_cap_owl_target"]["conversions_cut"] > 1.0),
+        key=lambda r: -r[name]["income_cap_owl_target"]["conversions_cut"],
+    )
+    big = [r for r in old if r[name]["income_cap_owl_target"]["max_year_cut"] > 1000]
+    more = [
+        r
+        for r in rows
+        if r[name]["income_cap_owl_target"]["conversions_cut"]
+        > r[name]["income_cap"]["conversions_cut"] + 1.0
+    ]
+    return (
+        f"- {label} income cap at Owl's charged target instead (the old one, same Owl "
+        f"solve): it would cut conversions on {_count(len(old), 'record')}, "
+        f"{_money(sum(r[name]['income_cap_owl_target']['conversions_cut'] for r in old))} "
+        f"in all, more than $1,000 in a year on {len(big)}; it cuts more than the exact "
+        f"target on {_count(len(more), 'record')}"
+        + (". Largest " if old else ".")
+        + ", ".join(
+            f"{r['record_id']} {_money(r[name]['income_cap_owl_target']['conversions_cut'])} "
+            f"(most in a year {_money(r[name]['income_cap_owl_target']['max_year_cut'])} in "
+            f"{r[name]['income_cap_owl_target']['year']}; exact target "
+            f"{_money(r[name]['income_cap']['conversions_cut'])})"
+            for r in old[:4]
+        )
+        + ("." if old else "")
+    )
+
+
+def _floor_lines(rows: list[dict]) -> list[str]:
+    """The headline's lines on V0h's HSA floor: each floor's mean paths, and the last
+    year of the plans solved for the most they can spend."""
+    spenders = [r for r in rows if r["objective"] == "maxSpending"]
+    lines = []
+    for floor in FLOORS:
+        f = {r["record_id"]: r["v0h"]["floors"][floor] for r in rows}
+        short = [rid for rid, v in f.items() if not v["mean_path"]["funded"]]
+        last = [r for r in spenders if f[r["record_id"]]["last_year"]["shortfall"] > 1.0]
+        worst = min(rows, key=lambda r: f[r["record_id"]]["last_year"]["funded_share"])
+        w = f[worst["record_id"]]["last_year"]
+        below = [rid for rid, v in f.items() if v["planned_hsa_years_below_owl"]]
+        reach = [r for r in rows if r["v0h"]["floors"][floor]["hsa_left"] > 1.0]
+        lines.append(
+            f"- V0h, HSA floor {FLOOR_LABELS[floor]}: mean path not funded on "
+            f"{_count(len(short), 'record')}; of the {len(spenders)} plans solved for the "
+            f"most they can spend, {len(last)} short in their last year (lowest last "
+            f"year of any plan: {worst['record_id']}, {w['funded_share']:.1%} of the need, "
+            f"HSA draw {_money(w['hsa_withdrawal'])} against Owl's "
+            f"{_money(w['owl_hsa_withdrawal'])}); a year "
+            f"from 65 draws less from the HSA than Owl planned on {len(below)} records; "
+            f"HSA left at the end on {len(reach)} records"
+            + (
+                f" (most {_money(max(r['v0h']['floors'][floor]['hsa_left'] for r in reach))})"
+                if reach
+                else ""
+            )
+            + "."
+        )
+    return lines
+
+
+def _base_lines(rows: list[dict]) -> list[str]:
+    """The headline's lines on the base plan by B0h against B0."""
+    lines = []
+    for name in ("B0h", "B0"):
+        b = [r["base"][name] for r in rows]
+        short = [v for v in b if not v["mean_path"]["funded"]]
+        taxed = [v for v in b if v["hsa_taxable_years"]]
+        lines.append(
+            f"- {name} (the base plan) mean path not funded on {_count(len(short), 'record')}, "
+            + _count(sum(v["mean_path"]["unfunded_years"] for v in short), "year")
+            + f" in all; in {sum(v['unfunded_years_with_hsa_left'] for v in b)} of those "
+            "years the HSA still holds money at the year's end"
+            + (
+                f", up to {_money(max(v['most_hsa_left'] for v in b))}"
+                if any(v["unfunded_years_with_hsa_left"] for v in b)
+                else ""
+            )
+            + f". HSA money taxed as ordinary income on {_count(len(taxed), 'record')}"
+            + (
+                f", {_count(sum(v['hsa_taxable_years'] for v in taxed), 'year')}, "
+                f"{_money(sum(v['hsa_taxable'] for v in taxed))} in all"
+                if taxed
+                else ""
+            )
+            + "."
+        )
+    same = sum(bool(r["base"]["B0h_equals_B0"]) for r in rows)
+    lines.append(
+        f"- B0h's rows equal B0's on {same} of {len(rows)} records: the base plan needs no HSA "
+        "money beyond the year's medical costs on their mean path."
+    )
+    return lines
+
+
+def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None) -> str:
     answered = [r for r in rows if r["status"] == "answered"]
     refused = [r for r in rows if r["status"] != "answered"]
     lines = [
         "# Yearly taxes on the mean path, checked against Owl",
         "",
-        f"Owl plans pinned to {planning_date}; base assumptions; written by "
-        "`benchmark/mvp1/tax_check.py`. Each record's optimized plan, as Owl solved it, "
-        "and its years as the engine reports them (`SimulateResult.yearly`). All amounts "
-        "are in today's dollars; a difference is ours less Owl's.",
+        f"Owl plans pinned to {planning_date}; base assumptions, under which the 2025 tax "
+        "law has no end date (Owl's senior bonus deduction still ends after 2028); "
+        "written by `benchmark/mvp1/tax_check.py`." + _versions_line(versions) + " Each "
+        "record's optimized plan, as Owl solved it, and its years as the engine reports "
+        "them (`SimulateResult.yearly`). All amounts are in today's dollars; a difference "
+        "is ours less Owl's.",
         "",
         "- **Owl's reported taxes** are what its last linear program charged. Owl solves "
         "inside a self-consistent loop: taxable Social Security, the deduction's senior "
@@ -419,9 +576,10 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "conversions and deposits, at its rates), with the values Owl charged pinned: "
         "its taxable Social Security, its deduction and its MAGI two years back for "
         "Medicare. Taxable Social Security is pinned, so it is not shown. Not pinned: "
-        "the room in the capital-gains brackets, which Owl carries from its previous "
-        "solve, so a capital-gains difference here is Owl's loop (see the line on the "
-        "tax Owl's own plan implies); any other difference is in the formulas.",
+        "the room in the capital-gains brackets and NIIT, which Owl carries from its "
+        "previous solve, so a capital-gains or NIIT difference here is Owl's loop (see "
+        "the line on the tax Owl's own plan implies; Owl reports its own NIIT residual); "
+        "any other difference is in the formulas.",
         "- **Exact formulas on Owl's flows:** the same, with nothing pinned: taxable "
         "Social Security by IRS Publication 915, the senior deduction's phase-out and "
         "Medicare on these flows' own income. A difference is Owl's loop error.",
@@ -441,17 +599,29 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
         "- **Income cap:** the rule holds each year's ordinary income to the plan's, "
         "cutting a conversion first. Its effect is the replay against the same rule "
         "without the cap, on the mean path: conversions cut, and the estate's change. "
-        "The cap targets Owl's planned ordinary income, which carries Owl's taxable "
-        "Social Security; this report only measures it.",
+        "The cap's target is the ordinary income of the plan's own flows by the exact "
+        "formulas (taxable Social Security by Publication 915 on them). **Owl's charged "
+        "target** is the one the engine used before 2026-12-09: what Owl's last linear "
+        "program charged, whose taxable Social Security is the share Owl fixed from its "
+        "loop's previous iteration. Both are shown on the same Owl solve.",
         "- **Funded:** whether the mean path funds the target in every year, within the "
         "replay's own precision (the 1,000-path figures also count a path short by less "
         "than the solve's precision as funded). For a plan solved for the most it can "
         "spend, the target is the most the plan as it stands can spend, from its own "
         "solve, and Owl's own first-year spending in the optimized plan can differ from "
         "it (the headline names where), so its draws and taxes differ for that reason "
-        "too. **Without the floor:** V0h with its HSA spend-down floor turned off (the "
-        "HSA still pays for anything from 65). **B0:** the base plan's own rows, the "
-        "engine's yearly rows for the plan as it stands.",
+        "too.",
+        "- **HSA floor:** V0h's floor on each year's HSA draw from the year the HSA "
+        "holder turns 65. **Beyond medical** (the engine's, since 2026-12-09): the "
+        "balance beyond what the later plan years' medical costs will use, over the years "
+        "left. **Even** (MVP1 step 2b's): the whole balance over the years left. **None:** "
+        "no floor (the HSA still pays for anything from 65). The last year is the plan's "
+        "last; Owl's planned HSA draw is in its plan at its own spending.",
+        "- **B0h / B0:** the base plan's rows by the engine's rule, B0h (from 65 the HSA, "
+        "still drawn last, pays for anything, the part above the year's medical costs "
+        "taxed as ordinary income), and by the study's B0 (the HSA within the year's "
+        "medical costs in every year). B0h's are the engine's yearly rows for the plan as "
+        "it stands.",
         "",
     ]
     if not answered:
@@ -497,6 +667,25 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
                 f"{_money(fed)}."
             )
     lines.append(spending_line(answered))
+    off = sorted(
+        (r for r in answered if r["owl_target_vs_exact"]["max_year"] > MATERIAL),
+        key=lambda r: -r["owl_target_vs_exact"]["max_year"],
+    )
+    lines.append(
+        "- The income cap's target: Owl's charged ordinary income differs from the exact "
+        f"ordinary income of its own flows by more than $50 in a year on {len(off)} records"
+        + (
+            "; largest "
+            + ", ".join(
+                f"{r['record_id']} {_money(r['owl_target_vs_exact']['signed'])} in "
+                f"{r['owl_target_vs_exact']['year']} (Owl's loop: {r['owl_loop']})"
+                for r in off[:4]
+            )
+            if off
+            else ""
+        )
+        + "."
+    )
     for name in ("v0", "v0h"):
         label = "V0" if name == "v0" else "V0h"
         x = [r for r in answered if abs(r[name]["conversions"]["lifetime"]) > 100]
@@ -528,6 +717,7 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
                 for r in cut[:4]
             )
             + ".",
+            _owl_target_line(answered, name, label),
             f"- {label} heirs less Owl's bequest: median {_money(statistics.median(h))}, "
             f"range {_money(min(h))} to {_money(max(h))}.",
             f"- {label} mean path not funded on {_count(len(short), 'record')}"
@@ -559,36 +749,24 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
             )
             + ".",
         ]
-    base_short = [r for r in answered if not r["b0"]["mean_path"]["funded"]]
-    lines.append(
-        f"- B0 (the base plan) mean path not funded on {_count(len(base_short), 'record')}, "
-        + _count(sum(r["b0"]["mean_path"]["unfunded_years"] for r in base_short), "year")
-        + f" in all; in {sum(r['b0']['unfunded_years_with_hsa_left'] for r in answered)} of "
-        + "those years the HSA still holds money at the year's end, up to "
-        + _money(max((r["b0"]["most_hsa_left"] for r in answered), default=0.0))
-        + " (B0 keeps HSA draws within the year's medical costs)."
-    )
-    v0h_short = {r["record_id"] for r in answered if not r["v0h"]["mean_path"]["funded"]}
-    kept = [r for r in answered if not r["v0h"]["mean_path_without_floor"]["funded"]]
-    lines.append(
-        f"- V0h without the floor: mean path not funded on {_count(len(kept), 'record')}"
-        + (": " + ", ".join(r["record_id"] for r in kept) if kept else "")
-        + ". Short only with the floor: "
-        + f"{_count(len(v0h_short - {r['record_id'] for r in kept}), 'record')}."
-    )
+    lines += _floor_lines(answered)
+    lines += _base_lines(answered)
     lines += [
         "",
         "## By record",
         "",
         "Largest difference in a year, ours less Owl's: federal tax and the total "
         "(taxes and Medicare) under each check, then V0h's conversions and heirs "
-        "against Owl's, the income cap's cut on V0h's conversions, and whether the mean "
-        "path is funded (V0 / V0h).",
+        "against Owl's, the income cap's cut on V0h's conversions at the exact target and "
+        "at Owl's charged target, whether the mean path is funded (V0 / V0h), V0h's last "
+        "year under each HSA floor (the share of the need funded: beyond medical / even / "
+        "none) and whether the base plan's mean path is funded (B0h / B0).",
         "",
         "| Record | Filing | State | Solved for | Owl's loop | Federal, exact | "
         "Total, exact | Total, V0 | Total, V0h | Conversions V0h | Heirs V0h | "
-        "Cap cut V0h | Funded V0 / V0h |",
-        "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        "Cap cut V0h, exact / Owl's | Funded V0 / V0h | Last year V0h by floor | "
+        "Funded B0h / B0 |",
+        "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|",
     ]
 
     def signed(d: dict) -> str:
@@ -596,6 +774,13 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
 
     def yes(r: dict, name: str) -> str:
         return "yes" if r[name]["mean_path"]["funded"] else "no"
+
+    def base_yes(r: dict, name: str) -> str:
+        return "yes" if r["base"][name]["mean_path"]["funded"] else "no"
+
+    def last_years(r: dict) -> str:
+        floors = r["v0h"]["floors"]
+        return " / ".join(f"{floors[f]['last_year']['funded_share']:.1%}" for f in FLOORS)
 
     for r in answered:
         c = r["checks"]
@@ -605,8 +790,10 @@ def _markdown(rows: list[dict], planning_date: str) -> str:
             f"| {signed(c['exact']['total'])} | {signed(c['v0']['total'])} "
             f"| {signed(c['v0h']['total'])} | {signed(r['v0h']['conversions'])} "
             f"| {r['v0h']['heirs_vs_owl']:+,.0f} "
-            f"| {r['v0h']['income_cap']['conversions_cut']:,.0f} "
-            f"| {yes(r, 'v0')} / {yes(r, 'v0h')} |"
+            f"| {r['v0h']['income_cap']['conversions_cut']:,.0f} / "
+            f"{r['v0h']['income_cap_owl_target']['conversions_cut']:,.0f} "
+            f"| {yes(r, 'v0')} / {yes(r, 'v0h')} | {last_years(r)} "
+            f"| {base_yes(r, 'B0h')} / {base_yes(r, 'B0')} |"
         )
     if refused:
         lines += ["", "## Handed off", ""]
@@ -627,7 +814,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.markdown_only:
         saved = json.loads((HERE / "tax_check.json").read_text())
-        (HERE / "tax_check.md").write_text(_markdown(saved["rows"], saved["planning_date"]))
+        (HERE / "tax_check.md").write_text(
+            _markdown(saved["rows"], saved["planning_date"], saved.get("versions"))
+        )
         return 0
     from analyst_agent.config import Settings
 
@@ -636,10 +825,12 @@ def main(argv: list[str] | None = None) -> int:
     with ProcessPoolExecutor(args.workers) as pool:
         rows = list(pool.map(_one, ids))
     planning_date = Settings().planning_date
+    versions = engine_versions()
     (HERE / "tax_check.json").write_text(
         json.dumps(
             {
                 "planning_date": planning_date,
+                "versions": versions,
                 "workers": args.workers,
                 "total_s": round(time.monotonic() - started, 1),
                 "rows": rows,
@@ -648,7 +839,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         + "\n"
     )
-    text = _markdown(rows, planning_date)
+    text = _markdown(rows, planning_date, versions)
     (HERE / "tax_check.md").write_text(text)
     print(text.split("\n## By record")[0])
     return 0

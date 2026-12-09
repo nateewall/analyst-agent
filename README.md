@@ -185,12 +185,16 @@ year, once. The simulator then replays each plan on the 1,000 paths without Owl
 (`engines/owl/replay/`, from the replay study in `benchmark/owl_replay/`): the
 optimized plan by its own rule, drawing and converting the solved plan's share of each
 balance, with any shortfall topped up from taxable, pre-tax, the HSA and Roth last; the
-base plan as it stands by a fixed order, with no Roth conversion. In the optimized plan
-the HSA pays for anything once its holder is 65, above the year's medical costs as
-ordinary income, and is spent down by the plan's end; the base plan still draws the HSA
-last, capped at medical costs. Each simulation takes a few seconds: a median of 3.9 s
-over both plans of the 144 benchmark records
-(`benchmark/mvp1/replay_table.md`).
+base plan as it stands by a fixed order, with no Roth conversion. The optimized plan
+holds each year's ordinary income to the exact ordinary income of its own planned
+flows. In both plans the HSA pays for anything once its holder is 65, above the year's
+medical costs as ordinary income. The optimized plan spends down the HSA balance beyond
+what the later years' medical costs will use, so the HSA is empty at the plan's end;
+the base plan draws the HSA last, with no spend-down. Owl solves under current law, the
+2025 tax law with no end date; a return to the rates from before 2018 in 2032 is a
+scenario (`tax_cuts_expire`). Each simulation takes a few seconds: a median of 4.3 s
+over both plans of the 144 benchmark records (`benchmark/mvp1/replay_table.md`; what
+each decision of 2026-12-09 changed is in `benchmark/mvp1/decision_effects.md`).
 Each simulation also carries the plan's years on its mean path, the single path of the
 average rates the plan was solved at: each year's income, draws, conversion, taxes,
 Medicare premiums, brackets, what one more dollar of conversion would cost, and balances

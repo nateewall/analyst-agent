@@ -1,4 +1,4 @@
-"""Assumptions, the Owl scenario library v0, and market paths from the shock bank.
+"""Assumptions, the Owl scenario library, and market paths from the shock bank.
 
 Owl models four yearly series: S&P 500 returns, Baa corporate bond returns, 10-year
 Treasury note returns, and inflation (the cash class earns inflation). Every path the
@@ -9,6 +9,11 @@ PLACEHOLDERS. None of the values below is a firm value:
 - expected returns and inflation: Owl's "conservative" preset (6.0%, 4.0%, 3.3%, 2.8%);
 - volatility and correlation: Owl's annual history, 1928 to 2025;
 - the scenarios: suggestions to put in front of compliance and the investment office.
+
+Tax law: the base assumes current law, the 2025 tax law (OBBBA) with no end date
+(`OBBBA_NEVER_EXPIRES`, since library 1, 2026-12-09). Owl still ends the senior bonus
+deduction after 2028, as the law does. The risk that the lower rates end is a scenario,
+``tax_cuts_expire``.
 """
 
 from functools import cache
@@ -26,7 +31,17 @@ from ...counterfactual import (
 
 SERIES = ("S&P 500", "Bonds Baa", "T-Notes", "Inflation")
 MEAN_KEYS = ("return_sp500", "return_bonds_baa", "return_tnotes", "inflation")
-LIBRARY_VERSION = "owl-placeholder-0"
+# 1 (2026-12-09): the 2025 tax law never expires in the base; the tax-rise scenario is
+# tax_cuts_expire (2032), which replaced tax_cuts_expire_early (2028 instead of 2032).
+LIBRARY_VERSION = "owl-placeholder-1"
+# Owl's year for "the 2025 tax law never expires": owlplanner.tax_federal._YEAR_FAR_FUTURE,
+# the default expiry year of its taxParams and taxBrackets. Mirrored, not imported, since
+# owlplanner is an optional dependency and this library is read without it;
+# tests/test_owl.py checks the two agree. Any year after the plan's last does the same.
+OBBBA_NEVER_EXPIRES = 2099
+# The year the tax_cuts_expire scenario ends the 2025 law: the year Owl's own case files
+# default to (owlplanner.config.defaults.DEFAULT_OBBBA_YEAR), the base before library 1.
+OBBBA_SUNSET_YEAR = 2032
 CMA = "capital market assumptions"
 # The bank is longer than the plan, so a scenario with a longer plan would still have
 # draws (the replay refuses one today: replay_library).
@@ -51,7 +66,8 @@ def volatility_and_correlation() -> tuple[np.ndarray, np.ndarray]:
 
 
 def owl_library() -> ScenarioLibrary:
-    """Scenario library v0 for Owl. Placeholder values; none is approved."""
+    """The scenario library for Owl, library 1 (`LIBRARY_VERSION`). Placeholder values;
+    none is approved."""
     return ScenarioLibrary(
         version=LIBRARY_VERSION,
         assumptions=(
@@ -63,7 +79,10 @@ def owl_library() -> ScenarioLibrary:
             Assumption("volatility_scale", 1.0, None, CMA, "protected"),
             Assumption("ss_benefit_cut", 0.0, "objective_bound_rhs", "law", "key", 0.05),
             Assumption("ss_cut_year", 2034.0, "objective_bound_rhs", "law", "key"),
-            Assumption("obbba_expiration_year", 2032.0, "structure", "law", "key"),
+            # The first year under the tax rules from before 2018 (Owl's yOBBBA).
+            Assumption(
+                "obbba_expiration_year", float(OBBBA_NEVER_EXPIRES), "structure", "law", "key"
+            ),
             Assumption("medical_inflation_excess", 0.0, "objective_bound_rhs", CMA, "key", 0.01),
             Assumption("life_expectancy_shift", 0.0, "structure", "firm default", "key", 1.0),
         ),
@@ -96,11 +115,17 @@ def owl_library() -> ScenarioLibrary:
                 "Everyone lives three years longer",
                 (Change("life_expectancy_shift", 3.0),),
             ),
+            # Owl's sunset (tax_federal.taxParams): from the expiry year, the federal rates
+            # and brackets from before 2018 (10% to 39.6%) and their smaller standard
+            # deduction ($8,580 single, $17,160 joint in 2026 dollars), indexed to inflation
+            # as the 2025 law's are. The extra deduction at 65 stays; personal exemptions
+            # do not come back; the senior bonus has ended after 2028 either way.
             Scenario(
-                "tax_cuts_expire_early",
+                "tax_cuts_expire",
                 "v0",
-                "The 2025 tax law's lower rates end in 2028 instead of 2032",
-                (Change("obbba_expiration_year", 2028.0),),
+                "The 2025 tax law's lower rates end in 2032 and the rates and smaller "
+                "standard deduction from before 2018 return",
+                (Change("obbba_expiration_year", float(OBBBA_SUNSET_YEAR)),),
             ),
             Scenario(
                 "faster_healthcare_costs",
@@ -130,9 +155,10 @@ HORIZON_ASSUMPTIONS = ("life_expectancy_shift",)
 
 
 def replay_library() -> ScenarioLibrary:
-    """Scenario library v0 as the counterfactual tools use it with the replay: every
-    scenario except those that change how long the plan runs (longer_life). The
-    assumptions are all kept, so the optimizer's sensitivities still cover them."""
+    """The scenario library (`owl_library`) as the counterfactual tools use it with the
+    replay: every scenario except those that change how long the plan runs
+    (longer_life). The assumptions are all kept, so the optimizer's sensitivities still
+    cover them."""
     full = owl_library()
     return ScenarioLibrary(
         version=full.version,

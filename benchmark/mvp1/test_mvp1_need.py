@@ -3,7 +3,9 @@
 The optimized plan is the largest estate that funds the need. When Owl cannot fund it,
 the plan is the one that spends the most, and both plans are judged at that level. The
 replay study found the same levels (``max_spending_probe`` in its manifests), so the
-figures here are checked against it.
+figures here are checked against it, under the study's settings (`benchmark.mvp1.study`:
+the 2025 tax law ending in 2032). The other tests run under the engine's own, where the
+law never expires.
 """
 
 import dataclasses
@@ -22,7 +24,7 @@ from analyst_agent.counterfactual.strategies import strategy_from_optimize  # no
 from analyst_agent.engines.owl import REPLAY_VERSION, owl_engines  # noqa: E402
 from analyst_agent.logs import MemoryLog  # noqa: E402
 from analyst_agent.placeholders import MarketSet  # noqa: E402
-from benchmark.mvp1 import records  # noqa: E402
+from benchmark.mvp1 import records, study  # noqa: E402
 from benchmark.mvp1.convert import record_to_plan  # noqa: E402
 
 STUDY = Path(__file__).resolve().parent.parent / "owl_replay"
@@ -55,6 +57,13 @@ def engines():
     return owl_engines(Settings())
 
 
+@pytest.fixture
+def study_engines(monkeypatch):
+    """Engines of their own, solving under the replay study's settings for this test."""
+    study.apply(monkeypatch)
+    return owl_engines(Settings())
+
+
 def test_a_funded_record_is_judged_at_its_need(engines):
     plan = _plan("BU-1_r0")
     result = engines.optimizer.optimize(plan, "s1")
@@ -70,24 +79,36 @@ def test_a_funded_record_is_judged_at_its_need(engines):
     )
 
 
-@pytest.mark.parametrize("rid", ["SR-4_r0", "SR-1_r0"])
-def test_a_record_short_of_its_need_is_judged_at_what_it_can_fund(engines, rid):
+def _short(engines, rid: str):
+    """A record short of its need: judged at what it can fund, by both plans."""
     plan = _plan(rid)
     result = engines.optimizer.optimize(plan, "s1")
     need = result.need
-    probe = _study_probe(rid)
     assert need.short and result.objective == "maxSpending"
     assert need.judged_at == need.fundable == result.objective_value
-    # The study's probe solved once; the engine settles (two solves, the better kept).
-    assert need.fundable == pytest.approx(probe["first_year_spending_today"], rel=0.002)
-    assert need.fundable / need.stated == pytest.approx(probe["share_of_need"], abs=0.002)
     assert "cannot fund the stated need" in need.note and "infeasible" in need.note
     # The simulator judges both plans at the same level.
     assert engines.optimizer._cores.get(plan).target() == need.judged_at
+    return need
 
 
-def test_a_need_owl_could_not_settle_at_but_can_fund_is_still_the_level_judged(engines):
-    result = engines.optimizer.optimize(_plan("SR-2_r0"), "s1")
+@pytest.mark.parametrize("rid", ["SR-4_r0", "SR-1_r0"])
+def test_a_record_short_of_its_need_is_judged_at_what_it_can_fund(engines, rid):
+    _short(engines, rid)
+
+
+@pytest.mark.parametrize("rid", ["SR-4_r0", "SR-1_r0"])
+def test_what_a_short_record_can_fund_is_the_studys(study_engines, rid):
+    need = _short(study_engines, rid)
+    probe = _study_probe(rid)
+    # The study's probe solved once; the engine settles (two solves, the better kept).
+    assert need.fundable == pytest.approx(probe["first_year_spending_today"], rel=0.002)
+    assert need.fundable / need.stated == pytest.approx(probe["share_of_need"], abs=0.002)
+
+
+def test_a_need_owl_could_not_settle_at_but_can_fund_is_still_the_level_judged(study_engines):
+    # Under the study's settings: its probe is the most SR-2_r0 can fund there.
+    result = study_engines.optimizer.optimize(_plan("SR-2_r0"), "s1")
     need = result.need
     assert not need.short and result.objective == "maxSpending"
     assert need.judged_at == need.stated < need.fundable
@@ -97,11 +118,14 @@ def test_a_need_owl_could_not_settle_at_but_can_fund_is_still_the_level_judged(e
     )
 
 
-def test_a_shortfall_within_the_solves_precision_counts_as_funded(engines):
+def test_a_shortfall_within_the_solves_precision_counts_as_funded(study_engines):
+    # Under the study's settings, where SR-2_r4's need is short by less than the solve's
+    # precision. Under the engine's own (the 2025 law never expiring) no benchmark record
+    # is: each is funded at its need or short by more than 0.1% (2026-12-09).
     plan = _plan("SR-2_r4")
-    result = engines.optimizer.optimize(plan, "s1")
+    result = study_engines.optimizer.optimize(plan, "s1")
     need = result.need
-    solved = engines.optimizer._cores.get(plan).need().optimum
+    solved = study_engines.optimizer._cores.get(plan).need().optimum
     assert result.objective == "maxSpending" and not need.short
     assert need.judged_at == need.stated
     # Short by about 0.07%, inside the solve's precision (at least 0.1%).
@@ -109,8 +133,7 @@ def test_a_shortfall_within_the_solves_precision_counts_as_funded(engines):
     assert "within the solve's precision" in need.note
 
 
-@pytest.mark.parametrize("rid", ["SR-4_r0", "SR-2_r0"])
-def test_the_counterfactual_tools_solve_a_fallback_plan_for_the_same_objective(engines, rid):
+def _check_the_fallback_objective(engines, rid: str) -> None:
     """A plan judged with the maxSpending plan must be re-solved and re-scored the same way
     by the counterfactual tools; maxBequest at the need would fail or mean something else."""
     plan = _plan(rid)
@@ -125,6 +148,17 @@ def test_the_counterfactual_tools_solve_a_fallback_plan_for_the_same_objective(e
     )
     assert own.feasible
     assert own.objective_value == pytest.approx(result.objective_value, rel=1e-3)
+
+
+@pytest.mark.parametrize("rid", ["SR-4_r0", "SR-1_r0"])
+def test_the_counterfactual_tools_solve_a_fallback_plan_for_the_same_objective(engines, rid):
+    # Two records short of their need.
+    _check_the_fallback_objective(engines, rid)
+
+
+def test_a_need_owl_could_not_settle_at_keeps_the_fallback_objective(study_engines):
+    # Under the study's settings, where Owl could not settle at SR-2_r0's need.
+    _check_the_fallback_objective(study_engines, "SR-2_r0")
 
 
 def test_the_need_reaches_the_run_log(monkeypatch):

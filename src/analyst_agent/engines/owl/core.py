@@ -18,7 +18,7 @@ How Owl is used, and what that means for the figures:
   ``gap`` if it loosens them, and the oscillation Owl measures when the loop cycles,
   stagnates or reaches its iteration cap. The gap is an observed bound, not a proven
   one: another strategy's conversions can lead the loop to a better point than
-  settling found (about 0.7% on a couple's case), which is why Owl's scenario
+  settling found (about 0.6% on a couple's case), which is why Owl's scenario
   optimizer is not ``exact``. A loop that stopped because an iteration could not be
   solved is a failed solve (`NotSettled`), not an optimum.
 - **Spending** is first-year spending in today's dollars (Owl's ``g_n[0]``), the amount
@@ -33,15 +33,22 @@ How Owl is used, and what that means for the figures:
   strategy this engine solved, is replayed by V0h, "shares with guardrails": each year
   it draws and converts the solved plan's shares of the path's balances, with the RMD
   as a floor, ordinary income held to the plan's level, and any shortfall topped up
-  from taxable, pre-tax, HSA and Roth last. Before the HSA holder turns 65 the HSA
-  pays at most the year's medical costs, as Owl caps it. From the year they turn 65
-  (since MVP1 step 2b) it pays for anything: the plan's own share still stays within
-  the year's medical costs, but the top-up may draw all of it, and each year draws at
-  least the HSA's balance over the plan years left, so the HSA is empty at the plan's
-  end. The part of a year's draw above its medical costs is taxed as ordinary income. The base
-  plan as it stands is replayed by B0, the fixed order: no conversion, the RMD, then
-  taxable, pre-tax beyond the RMD, Roth, and the HSA last, capped at the year's
-  medical costs in every year. The replay needs the solved Owl plan behind a
+  from taxable, pre-tax, HSA and Roth last. The plan's level is the ordinary income of
+  its own flows by the exact formulas, taxable Social Security by IRS Pub. 915 on them
+  (since 2026-12-09; before, the value Owl's last solve charged). Before the HSA holder
+  turns 65 the HSA pays at most the year's medical costs, as Owl caps it. From the year
+  they turn 65 (since MVP1 step 2b) it pays for anything: the plan's own share still
+  stays within the year's medical costs, but the top-up may draw all of it, and each
+  year draws at least the HSA's balance beyond what the later years' medical costs will
+  use (Medicare with no IRMAA surcharge, at the year's price level), over the plan years
+  left, so the HSA keeps what later medical costs will draw from it tax-free and is
+  empty at the plan's end (since 2026-12-09; before, the whole balance over the years left). The
+  part of a year's draw above its medical costs is taxed as ordinary income. The base
+  plan as it stands is replayed by B0h, the fixed order: no conversion, the RMD, then
+  taxable, pre-tax beyond the RMD, Roth, and the HSA last. Before the holder turns 65
+  the HSA pays at most the year's medical costs; from that year (since 2026-12-09; it
+  was capped in every year) it pays for anything, taxed above the medical costs as in
+  the optimized plan's rule, with no floor. The replay needs the solved Owl plan behind a
   strategy, not only its decisions, so the core keeps every plan it solved for a
   strategy by the strategy's fingerprint; it can carry nothing else
   (`CannotRepresent`). The case's inputs (taxes, Social
@@ -83,10 +90,10 @@ How Owl is used, and what that means for the figures:
 - **Yearly rows** (`OwlCore.yearly`, since MVP1 step 3). Each plan the single run
   simulates also gets its years on its mean path: the single path on which every year
   earns the base assumptions' average rates, the rates the plan was solved at. It is
-  replayed there by its own rule (B0 for the base plan, V0h for the optimized one), at
+  replayed there by its own rule (B0h for the base plan, V0h for the optimized one), at
   the target, under the base assumptions, so both plans' years are measured on the same
-  path with the same tax formulas (the two rules also differ in what the HSA may pay
-  for: see `contracts.TaxYear`): what each year spends, draws, converts and pays in
+  path with the same tax formulas (the two rules also differ in when the HSA is drawn:
+  see `contracts.TaxYear`): what each year spends, draws, converts and pays in
   tax, with that year's brackets, what one more dollar of conversion would cost, and
   the end-of-year balances. They are the replay's figures, not Owl's: on the mean path
   the replay's draws and income cap can differ from Owl's plan, and its taxes are the
@@ -193,6 +200,11 @@ def _owl_solve(plan, objective: str, options: dict) -> None:
 
 class OwlCore:
     """Everything the two seams need for one case."""
+
+    # The income cap's target for a strategy this engine solved (`replay.plan_inputs`):
+    # the exact ordinary income of its own flows. "owl", Owl's charged value, only lets
+    # the tests that compare with the replay study run under the study's settings.
+    income_target = "exact"
 
     def __init__(self, case: OwlCase, version: str) -> None:
         self.case = case
@@ -564,7 +576,9 @@ class OwlCore:
         key = strategy.fingerprint
         plan = self._plans.get(key)
         if plan is None:
-            plan = replay.plan_inputs(self.solved_for(strategy).plan)
+            plan = replay.plan_inputs(
+                self.solved_for(strategy).plan, income_target=self.income_target
+            )
             self._plans[key] = plan
         return plan
 

@@ -86,9 +86,11 @@ This is not built. When it is, the harness step and the explanation need:
 
 **Since MVP1 step 2 (2026-12-08), the simulated figures come from the replay, not from
 Owl.** Each strategy is replayed by a fixed rule on every path: the scenario's optimum
-and the recommended strategy by V0h, the plan as it stands by the fixed order (B0).
-V0h is the study's V0, except that since MVP1 step 2b the HSA pays for anything from
-65 and is spent down by the plan's end. They carry the `rule` form. Nothing is re-planned along a path, so recovered is no
+and the recommended strategy by V0h, the plan as it stands by the fixed order (B0;
+B0h since 2026-12-09, whose HSA pays for anything from 65). V0h is the study's V0,
+except that since MVP1 step 2b the HSA pays for anything from 65 and is spent down by
+the plan's end (since 2026-12-09, only the balance beyond what later years' medical
+costs will use). They carry the `rule` form. Nothing is re-planned along a path, so recovered is no
 longer limited to this year's Roth conversion. The unfunded rate is still reported as
 zero until it is defined for the replay. Scenarios that change how long the plan runs
 are not offered. The replay reads a case as Owl's solve does (balances on 1 January,
@@ -124,7 +126,10 @@ described.
 - **Settling does not find every point.** On a couple's case, the base
   recommendation pinned as a schedule led Owl to a point 0.7% above the settled
   `lower_returns` optimum; under the default carry a cell beat the optimum by $608
-  on another couple. Owl's optimum is the best its loop found, not a proven one, so
+  on another couple. (Measured with the 2025 tax law ending in 2032, the base
+  assumption until 2026-12-09. Under current law the same couple's pinned
+  recommendation beats the `higher_inflation` optimum instead, by $4,531, about 0.6%
+  of the estate.) Owl's optimum is the best its loop found, not a proven one, so
   `OwlScenarioOptimizer.exact` is False. For an optimizer that is not exact, a cell
   that beats the optimum by more than the two gaps is reported as zero regret (not
   "inside the solver gap") and flagged, on the matrix and on the card. The reference

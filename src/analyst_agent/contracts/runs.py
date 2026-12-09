@@ -69,10 +69,16 @@ class TaxYear(Frozen):
     returns and inflation the plan was solved at. A simulator that computes it replays
     each plan there by the same rule as on its simulated paths, so both plans' years are
     measured on the same path with the same tax formulas. Each plan keeps its own rule,
-    though (for Owl, the replay: B0 for the base plan, V0h for the optimized one), and
-    the two rules differ in more than the strategy: B0 keeps HSA draws within the
-    year's medical costs in every year, while V0h lets the HSA pay for anything from 65.
-    So a base-plan year can be unfunded with money left in the HSA (``hsa_balance``).
+    though (for Owl, the replay: B0h for the base plan, V0h for the optimized one). The
+    two rules share the HSA's access from 65: before the year its holder turns 65 the
+    HSA pays at most the year's medical costs, and from that year it pays for anything,
+    the part above the year's medical costs taxed as ordinary income. They differ in
+    when the HSA is drawn: the base plan's fixed order draws it last, only once the
+    other accounts are empty, while the optimized plan's rule also draws each year from
+    65 at least an even share of the balance beyond what later years' medical costs will
+    use, so its HSA ends the plan empty. So a base-plan year before 65 can be unfunded
+    with money left in the HSA (``hsa_balance``), and a base plan can end with money in
+    it.
 
     Dollar amounts are in today's dollars, rounded to the cent: a year's flows are
     divided by that year's price level on the mean path (``price_index``; multiply by
@@ -92,8 +98,8 @@ class TaxYear(Frozen):
       ``pretax_withdrawal`` (the RMD included), ``roth_conversion``,
       ``taxable_withdrawal``, ``roth_withdrawal``, ``hsa_withdrawal`` and, of it,
       ``hsa_taxable`` (the part above the year's medical costs, taxed as ordinary income;
-      0 for the base plan), and ``taxable_deposit`` (surplus put into the taxable
-      account).
+      0 before the year the HSA's holder turns 65), and ``taxable_deposit`` (surplus put
+      into the taxable account).
     - Investment income: ``interest`` (ordinary: bonds, notes and cash) and
       ``dividends_and_gains`` (dividends and capital gains, taxed at their own rates).
     - Federal income: ``taxable_social_security``, ``ordinary_income`` (before the

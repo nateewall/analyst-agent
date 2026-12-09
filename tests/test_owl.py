@@ -10,6 +10,7 @@ this to about a minute. tests/test_replay.py checks the replay's own figures.
 import dataclasses
 from datetime import date
 
+import numpy as np
 import pytest
 
 pytest.importorskip("owlplanner")
@@ -357,8 +358,8 @@ class _FlatSimulator:
 
 
 def test_a_strategy_that_beats_owls_optimum_is_flagged_and_becomes_the_reference():
-    # On a couple, the base recommendation pinned as a schedule leads Owl's loop to a
-    # point about 0.7% above its own optimum under lower_returns. Owl is not exact, so
+    # On a couple, the base recommendation pinned as a schedule leads Owl's loop to an
+    # estate $4,531 above its own optimum under higher_inflation. Owl is not exact, so
     # that is zero regret and a flag, not RegretInvariantError. The replay does not
     # cover this couple (savings on both spouses), so its simulated layer is a stand-in.
     plan = _couple()
@@ -370,13 +371,19 @@ def test_a_strategy_that_beats_owls_optimum_is_flagged_and_becomes_the_reference
     bench.simulator = _FlatSimulator()
     report = regret_matrix(
         bench,
-        (BASE, "lower_returns"),
+        (BASE, "higher_inflation"),
         recommended=strategy_from_optimize(solution),
         carry=Carry(StrategyForm.SCHEDULE),
     )
     layer = report.optimizer
     assert (layer.values >= 0).all()
-    assert any("'lower_returns'" in flag and "not exact" in flag for flag in layer.flags)
+    assert any("'higher_inflation'" in flag and "not exact" in flag for flag in layer.flags)
+    # By about 0.6% of the optimum's estate, as the spec and OwlCore's docstring say.
+    (flag,) = [flag for flag in layer.flags if "'higher_inflation'" in flag]
+    margin = float(flag.split(" by ")[1].split(":")[0])
+    best = float(layer.best[list(layer.columns).index("higher_inflation")])
+    assert margin == pytest.approx(4_531, abs=1.0)
+    assert margin / best == pytest.approx(0.006, abs=0.0005)
 
 
 def test_a_couple_the_replay_does_not_cover_is_handed_off_with_a_note(monkeypatch):
@@ -557,9 +564,14 @@ def test_a_card_runs_on_owl_and_labels_its_forms(engines, plan, solution):
 def test_the_simulator_names_the_replay_in_its_version(plan):
     engines = owl_engines()
     owl = engines.optimizer.version
-    assert owl.endswith(f"+adapter{ADAPTER_VERSION}") and ADAPTER_VERSION == "6"
+    assert owl.endswith(f"+adapter{ADAPTER_VERSION}") and ADAPTER_VERSION == "7"
     assert engines.simulator.version == f"{owl}+{REPLAY_VERSION}"
+    assert replay.RULE_REVISION == "2026-12-09"
+    assert REPLAY_VERSION == "replay3-v0hb0hr20261209"
     assert replay.RULE_REVISION.replace("-", "") in REPLAY_VERSION
+    # It names both of the engine's rules: V0h for a strategy, B0h for the plan as it stands.
+    assert replay.variant_for(None).name == "B0h" and "b0h" in REPLAY_VERSION
+    assert "v0h" in REPLAY_VERSION
     # Each scenario engine carries its own seam's version, whichever seam built the core.
     engines.simulator.simulate(plan, None, TINY)
     optimizer, simulator = engines.counterfactual.for_plan(plan)
@@ -669,14 +681,15 @@ def test_the_largest_estate_is_judged_within_the_loops_precision_on_spending():
     # Near the most the demo can fund, the largest estate is a few thousand dollars, so
     # its solve's gap (Owl's $100 stopping rule on the estate) is a few percent of the
     # estate. That solve holds spending at the need, so a path may still miss the need
-    # by only 0.1%.
+    # by only 0.1%. (At 99.8% of the most: at 99.9%, under the 2025 law with no end
+    # date, Owl's loop does not settle and the engine falls back to the most it can spend.)
     from analyst_agent.engines.owl.core import OwlCore
 
     demo = OwlCore(OwlCase.from_document(job_loss_at_58_owl()), "test")
     most = demo.solve(
         demo.build_base(), objective="maxSpending", **demo._spending_options()
     ).objective_value
-    near = job_loss_at_58_owl(solver_options={"netSpending": 0.999 * most / demo.case.unit})
+    near = job_loss_at_58_owl(solver_options={"netSpending": 0.998 * most / demo.case.unit})
     core = OwlCore(OwlCase.from_document(near), "test")
     need = core.need()
     assert need.objective == "maxBequest" and not need.short
@@ -699,6 +712,70 @@ def test_a_max_spending_case_is_judged_within_its_target_solves_gap(monkeypatch)
     core = OwlCore(OwlCase.from_document(plan), "test")
     monkeypatch.setattr(OwlCore, "loop_gap", staticmethod(lambda *args, **kwargs: 0.004))
     assert core.success_tolerance() == 0.004
+
+
+# the tax law ---------------------------------------------------------------------------
+
+
+def test_the_base_assumes_the_2025_tax_law_never_expires():
+    # Current law: the 2025 law has no end date. The library sets Owl's own year for that,
+    # mirrored rather than imported since owlplanner is an optional dependency.
+    from owlplanner import tax_federal
+
+    assert market.OBBBA_NEVER_EXPIRES == tax_federal._YEAR_FAR_FUTURE
+    library = market.owl_library()
+    assert library.version == market.LIBRARY_VERSION == "owl-placeholder-1"
+    base = library.resolve(BASE).assumptions
+    assert base["obbba_expiration_year"] == market.OBBBA_NEVER_EXPIRES
+    built = OwlCase.from_document(job_loss_at_58_owl()).build(base)
+    assert built.yOBBBA == tax_federal._YEAR_FAR_FUTURE
+    N = int(built.N_n)
+    assert int(built.year_n[N - 1]) < built.yOBBBA
+    rates = tax_federal.taxParams(
+        built.yobs_tax, built.i_d, built.n_d, N, np.ones(N + 1), np.full(N, np.inf), built.yOBBBA
+    )[1]
+    assert (rates == tax_federal.rates_OBBBA[:, None]).all()
+
+
+# Alex at 68 in the planning year: the senior bonus applies until it ends after 2028.
+def _retiree():
+    return job_loss_at_58_owl(basic_info={"date_of_birth": ["1958-03-15"]})
+
+
+def test_the_tax_rise_is_a_scenario_from_2032():
+    # The rates and standard deduction from before 2018 coming back is a counterfactual,
+    # from 2032; every other scenario keeps the 2025 law. The replay's tables follow each
+    # scenario's build, and the senior bonus ends after 2028 in all of them.
+    from owlplanner import tax_federal
+
+    engines = owl_engines()
+    for library in (market.owl_library(), engines.counterfactual.library()):
+        assert "tax_cuts_expire" in library.ids()
+        assert "tax_cuts_expire_early" not in library.ids()
+        resolved = library.resolve("tax_cuts_expire")
+        assert resolved.assumptions["obbba_expiration_year"] == market.OBBBA_SUNSET_YEAR == 2032
+        assert library.cost_class("tax_cuts_expire") == "structure"
+    library = engines.counterfactual.library()
+    case = OwlCase.from_document(_retiree())
+    switched = 0
+    for scenario_id in library.ids():
+        inputs = replay.case_inputs(case.build(library.resolve(scenario_id).assumptions))
+        years = inputs.year0 + np.arange(inputs.N)
+        before = (years < 2032) | (scenario_id != "tax_cuts_expire")
+        switched += int((~before).sum())
+        rates = np.where(
+            before[None, :],
+            tax_federal.rates_OBBBA[:, None],
+            tax_federal.rates_preTCJA[:, None],
+        )
+        assert np.array_equal(inputs.theta, rates), scenario_id
+        deduction = np.where(
+            before, tax_federal.stdDeduction_OBBBA[0], tax_federal.stdDeduction_preTCJA[0]
+        )
+        assert np.array_equal(inputs.sigma_unit, deduction + tax_federal.extra65Deduction[0])
+        assert inputs.bonus_count[years <= 2028].all()
+        assert not inputs.bonus_count[years > 2028].any()
+    assert switched == inputs.N - (2032 - inputs.year0)  # every year from 2032, once
 
 
 # the planning date -------------------------------------------------------------------
