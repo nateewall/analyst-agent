@@ -88,6 +88,12 @@ class Harness:
                 empty_account_draws=(
                     record.simulate.empty_account_draws if record.simulate else None
                 ),
+                # The plan's years on its mean path: logged, not reported (MVP1 step 3).
+                yearly=(
+                    [year.model_dump(mode="json") for year in record.simulate.yearly]
+                    if record.simulate
+                    else None
+                ),
                 objective_value=record.optimize.objective_value if record.optimize else None,
                 objective=record.optimize.objective if record.optimize else None,
                 need=(

@@ -1,11 +1,15 @@
 """Settings and plug-in resolution: every supplied component plugs in from the environment."""
 
+import hashlib
+import json
+
 import pytest
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
 
 from analyst_agent import Analyst
 from analyst_agent.agent import LLMPolicy, ScriptedPolicy, chat_model
 from analyst_agent.bootstrap import build_deps, build_engines, build_log, build_weaknesses
+from analyst_agent.cli import main
 from analyst_agent.config import DEFAULT_MODEL, Settings
 from analyst_agent.engines import Engines, StubEngine
 from analyst_agent.fixtures import job_loss_at_58
@@ -132,3 +136,39 @@ def test_an_unknown_market_set_is_rejected():
 
 def test_the_serving_label_goes_on_the_manifest():
     assert Analyst(build_deps(Settings(serving="gw-prod"))).manifest.serving == "gw-prod"
+
+
+# What `analyst-agent contracts` publishes for each supplied component: its contract
+# version, and a digest of the shape of what it must read and return (the JSON schema
+# without its descriptions). A shape that changes without a new version fails here:
+# give the contract a new version and record the new digest.
+PUBLISHED = {
+    "engines": ("0.4.0", "81ff7d24870b0ab0"),
+    "weaknesses": ("0.2.0", "74b6ec4b411c119d"),
+    "llm_gateway": ("draft-1", "ff0755e615597242"),
+}
+
+
+def _shape(schema):
+    """The schema without its descriptions (a field named ``description`` stays)."""
+    if isinstance(schema, dict):
+        return {
+            k: _shape(v)
+            for k, v in schema.items()
+            if not (k == "description" and isinstance(v, str))
+        }
+    if isinstance(schema, list):
+        return [_shape(v) for v in schema]
+    return schema
+
+
+def test_a_published_contract_changes_shape_only_with_its_version(capsys):
+    # A supplied weakness library reads PlanSubject, the simulation included: the rows
+    # added to SimulateResult in engine contract 0.4.0 also made weakness contract 0.2.0.
+    assert main(["contracts"]) == 0
+    published = json.loads(capsys.readouterr().out)
+    for name, expected in PUBLISHED.items():
+        body = dict(published[name])
+        version = body.pop("contract_version")
+        shape = json.dumps(_shape(body), sort_keys=True).encode()
+        assert (version, hashlib.sha256(shape).hexdigest()[:16]) == expected, name

@@ -8,6 +8,8 @@ from langchain_core.outputs import ChatGeneration, ChatResult
 
 from analyst_agent import Analyst
 from analyst_agent.agent import LLMPolicy
+from analyst_agent.contracts import TaxYear
+from analyst_agent.engines import Engines, StubEngine
 from analyst_agent.fixtures import demo_deps, job_loss_at_58
 
 
@@ -76,3 +78,57 @@ def test_an_invented_figure_from_the_model_never_reaches_the_reader():
     _, _, response = run("invent")
     assert "90%" not in response.text
     assert response.standard_reply_used
+
+
+def _a_year(**values) -> TaxYear:
+    """One yearly row, as a simulator that computes them would give it (MVP1 step 3)."""
+    money = {
+        name: 1234.56
+        for name, field in TaxYear.model_fields.items()
+        if field.annotation is float and name not in ("price_index", "marginal_rate")
+    }
+    row = money | {
+        "year": 2026,
+        "plan_year": 0,
+        "ages": (66,),
+        "price_index": 1.0,
+        "funded": True,
+        "irmaa_tier": 2,
+        "marginal_rate": 0.22,
+        "bracket_rates": (0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37),
+        "bracket_tops": (12_400.0, 50_400.0, 105_700.0, 201_775.0, 256_225.0, 640_600.0, None),
+        "bracket_room": 4321.0,
+        "conversion_room": 4321.0,
+    }
+    return TaxYear(**(row | values))
+
+
+def test_the_yearly_rows_reach_neither_the_packet_nor_the_model():
+    # SimulateResult.yearly is logged, not reported (MVP1 step 3): the same run with and
+    # without rows sends the model the same messages and says the same thing.
+    class WithYears(StubEngine):
+        def simulate(self, plan, solution, market_set):
+            result = super().simulate(plan, solution, market_set)
+            years = (_a_year(), _a_year(year=2027, plan_year=1, bracket_room=None))
+            return result.model_copy(update={"yearly": years})
+
+    runs = {}
+    for name, engine in (("without", StubEngine()), ("with", WithYears())):
+        model = FakeModel(seen=[])
+        deps = demo_deps(engines=Engines(engine, engine), policy=LLMPolicy(model))
+        runs[name] = deps, model, Analyst(deps).run(job_loss_at_58())
+    (plain, plain_model, before), (deps, model, after) = runs["without"], runs["with"]
+    assert after.status == "answered" and not after.standard_reply_used
+    assert after.claims.claims == before.claims.claims
+    assert after.comparison == before.comparison
+    assert after.text == before.text
+    assert [m.content for m in model.seen[0]] == [m.content for m in plain_model.seen[0]]
+    assert "1234.56" not in json.dumps([m.content for m in model.seen[0]])
+    # The rows are on each simulation's engine_run record, and nowhere else.
+    simulated = [r.body for r in deps.log.of("engine_run") if r.body["run_kind"] == "simulate"]
+    assert [len(r["yearly"]) for r in simulated] == [2, 2]
+    assert simulated[0]["yearly"][1]["bracket_tops"][-1] is None
+    others = [r for r in deps.log.records if r.kind != "engine_run"]
+    assert "1234.56" not in json.dumps([r.body for r in others], default=str)
+    blank = [r.body for r in plain.log.of("engine_run") if r.body["run_kind"] == "simulate"]
+    assert [r["yearly"] for r in blank] == [[], []]

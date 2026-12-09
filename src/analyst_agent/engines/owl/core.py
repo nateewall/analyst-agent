@@ -80,6 +80,19 @@ How Owl is used, and what that means for the figures:
   unfunded rate is not yet defined for the replay and is reported as zero; the share of
   paths on which a planned draw met an empty account is reported beside it
   (`PathOutcomes.empty_account_draws`).
+- **Yearly rows** (`OwlCore.yearly`, since MVP1 step 3). Each plan the single run
+  simulates also gets its years on its mean path: the single path on which every year
+  earns the base assumptions' average rates, the rates the plan was solved at. It is
+  replayed there by its own rule (B0 for the base plan, V0h for the optimized one), at
+  the target, under the base assumptions, so both plans' years are measured on the same
+  path with the same tax formulas (the two rules also differ in what the HSA may pay
+  for: see `contracts.TaxYear`): what each year spends, draws, converts and pays in
+  tax, with that year's brackets, what one more dollar of conversion would cost, and
+  the end-of-year balances. They are the replay's figures, not Owl's: on the mean path
+  the replay's draws and income cap can differ from Owl's plan, and its taxes are the
+  exact formulas on the replay's own flows, where Owl's are its last linear program's
+  (``benchmark/mvp1/tax_check.md`` measures both). The counterfactual tools' results
+  carry no rows.
 - **Pins.** A strategy pinned whole (the plan as it stands, or a schedule) holds no
   conversion in years beyond the plan it was built for, such as the extra years of a
   longer-life scenario. A person ``noRothConversions`` excludes is never pinned: Owl
@@ -92,6 +105,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from ...contracts import TaxYear
 from ...counterfactual import (
     BASE,
     Carry,
@@ -194,6 +208,8 @@ class OwlCore:
         # The replay's inputs: the case under each scenario, the plan of each strategy.
         self._cases: dict[tuple, replay.CaseInputs] = {}
         self._plans: dict[str, replay.PlanInputs] = {}
+        # Each strategy's years on its mean path (`yearly`), by fingerprint.
+        self._yearly: dict[str, tuple[TaxYear, ...]] = {}
 
     # building and solving ----------------------------------------------------
 
@@ -589,3 +605,17 @@ class OwlCore:
             unfunded_rate=0.0,
             empty_account_draws=dict(outcome.empty_account_draws),
         )
+
+    def yearly(self, strategy: Strategy) -> tuple[TaxYear, ...]:
+        """The strategy's years on its mean path (see "Yearly rows"): replayed by its own
+        rule under the base assumptions, at the target, on the single path of the rates
+        the plan was solved at. Kept by strategy: they do not depend on the market set."""
+        rows = self._yearly.get(strategy.fingerprint)
+        if rows is None:
+            self.check_first_year(strategy)
+            case = self.case_inputs(market.replay_library().resolve(BASE))
+            target = self.target()
+            plan = self.plan_inputs(strategy)
+            rows = tuple(TaxYear(**row) for row in replay.yearly(case, plan, target=target))
+            self._yearly[strategy.fingerprint] = rows
+        return rows

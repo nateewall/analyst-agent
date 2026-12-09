@@ -93,7 +93,7 @@ it. A plan the engine cannot represent is handed to the advisor.
 | `src/analyst_agent/fixtures.py` | The job-loss-at-58 demo plan, in the stub's schema and as an Owl case |
 | `src/analyst_agent/graph.py`, `langgraph.json` | The graph LangGraph Studio loads |
 | `tests/contract/` | Conformance suites for the engines (and their counterfactual base), and the weakness library |
-| `tests/counterfactual/`, `tests/test_owl.py`, `tests/test_replay.py` | The counterfactual tools; Owl and the replay, skipped unless `owlplanner` is installed |
+| `tests/counterfactual/`, `tests/test_owl.py`, `tests/test_replay.py`, `tests/test_yearly.py` | The counterfactual tools; Owl, the replay and its yearly rows, skipped unless `owlplanner` is installed |
 | `tests/live/` | Live smoke test against the configured model; skipped unless `ANALYST_AGENT_LIVE=1` |
 | `benchmark/` | The `retirement-scenario-synth` skill and the 77 synthetic benchmark range specs it produces for the mccheck checker; `ranges/retirees.py` lists the 18 the prototype draws from |
 
@@ -191,6 +191,12 @@ ordinary income, and is spent down by the plan's end; the base plan still draws 
 last, capped at medical costs. Each simulation takes a few seconds: a median of 3.9 s
 over both plans of the 144 benchmark records
 (`benchmark/mvp1/replay_table.md`).
+Each simulation also carries the plan's years on its mean path, the single path of the
+average rates the plan was solved at: each year's income, draws, conversion, taxes,
+Medicare premiums, brackets, what one more dollar of conversion would cost, and balances
+(`SimulateResult.yearly`). The run logs them
+and reports nothing from them yet; `benchmark/mvp1/tax_check.py` checks them against
+Owl.
 A plan the replay does not cover, such as one with a pension or savings held by both
 spouses, is handed to the advisor as `out_of_scope`, with a note that names what is not
 covered (`PlanResponse.note`). A plan for Owl is a

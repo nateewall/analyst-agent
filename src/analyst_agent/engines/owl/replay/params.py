@@ -108,6 +108,10 @@ class CaseInputs:
     gamma: np.ndarray  # (N+1,) the price path at the scenario's mean inflation
     tau: np.ndarray  # (N, 4) the scenario's mean rates
     xmax: float  # maxRothConversion in dollars a year; inf when unset
+    # For the yearly rows only (`replay.yearly`): each person's birth year, as Owl counts
+    # ages (calendar year less birth year), and the plan years each person lives.
+    yobs_i: np.ndarray  # (people,)
+    horizons_i: np.ndarray  # (people,)
 
 
 @dataclass(frozen=True, eq=False)
@@ -399,6 +403,8 @@ def case_inputs(plan) -> CaseInputs:
         gamma=np.asarray(p.gamma_n, float).copy(),
         tau=np.asarray(p.tau_kn, float)[:, :N].T.copy(),
         xmax=xmax_option(p),
+        yobs_i=np.asarray(p.yobs, int).copy(),
+        horizons_i=np.asarray(p.horizons, int).copy(),
     )
 
 
@@ -558,9 +564,10 @@ def params(case: CaseInputs, plan: PlanInputs, need_real: float) -> Params:
     )
 
 
-def medicare(P: Params, n, g, gamma_p, magi_lag2):
+def medicare(P: Params, n, g, gamma_p, magi_lag2, detail: dict | None = None):
     """Year n's Medicare Part B and D premiums with IRMAA on MAGI two years back (Owl's
-    mediCosts), on every path."""
+    mediCosts), on every path. With ``detail`` (a dict), also records the IRMAA tier
+    (``irmaa_tier``, 0 for none) and the premiums at tier 0 (``medicare_base``)."""
     if P.med_frac[n] > 0:
         status = P.med_status[n]
         brackets = P.irmaa_brackets[status]
@@ -573,8 +580,14 @@ def medicare(P: Params, n, g, gamma_p, magi_lag2):
         tier = tier + ((tier == len(brackets) - 2) & (magi_lag2 >= top))
         cum = np.concatenate([[0.0], np.cumsum(P.fees_b[1:] + P.fees_d[1:])])
         med = P.med_frac[n] * g * P.med_excess[n] * (P.fees_b[0] + cum[tier])
+        if detail is not None:
+            detail["irmaa_tier"] = tier
+            detail["medicare_base"] = P.med_frac[n] * g * P.med_excess[n] * P.fees_b[0]
     else:
         med = 0.0 * g
+        if detail is not None:
+            detail["irmaa_tier"] = np.zeros(np.shape(g), dtype=int)
+            detail["medicare_base"] = 0.0 * g
     return med
 
 
@@ -585,7 +598,25 @@ def _bracket_tax(income, widths, rates):
     return filled @ rates
 
 
-def year_taxes(P: Params, n, g, gamma_p, fak, cgr, b_tx, w0, w1, x, d, magi_lag2, hsa=None):
+def year_taxes(
+    P: Params,
+    n,
+    g,
+    gamma_p,
+    fak,
+    cgr,
+    b_tx,
+    w0,
+    w1,
+    x,
+    d,
+    magi_lag2,
+    hsa=None,
+    *,
+    pin_taxable_ss=None,
+    pin_sigma=None,
+    detail: dict | None = None,
+):
     """All of year n's taxes and Medicare premiums on every path. Returns (total, magi,
     parts), parts being (federal, capital gains, NIIT, penalty, state, Medicare, Q,
     taxable Social Security).
@@ -598,7 +629,20 @@ def year_taxes(P: Params, n, g, gamma_p, fak, cgr, b_tx, w0, w1, x, d, magi_lag2
     state that does not recognize HSAs (`HSA_NONCONFORMING_STATES`, by year:
     ``P.st_hsa_income``). It is not net investment income, carries no penalty after 65,
     and takes no part of a state's retirement-income exemption, which Owl gives to
-    pre-tax draws, conversions and pensions only."""
+    pre-tax draws, conversions and pensions only.
+
+    The replay passes none of the keywords below; they only read or pin, and change no
+    figure when left out.
+
+    - ``pin_taxable_ss`` and ``pin_sigma`` (paths,) replace the year's taxable Social
+      Security and its federal deduction (standard deduction and senior bonus) by given
+      values: what Owl's last linear program charged (its Psi_n x Social Security and
+      sigmaBar_n), for the check against Owl (``benchmark/mvp1/tax_check.py``).
+    - ``detail``, a dict, receives what the taxes were worked from, nominal, by path:
+      ``interest`` (ordinary investment income), ``ordinary`` (ordinary income before the
+      deduction, taxable Social Security included), ``sigma`` (the deduction available),
+      ``deduction`` (the part used), ``taxable`` (taxable income) and ``magi``, with the
+      Medicare tier and base premium (`medicare`)."""
     a_stock = P.alpha[0, 0, n]
     held = b_tx - w0 + d
     interest = fak * held
@@ -607,19 +651,24 @@ def year_taxes(P: Params, n, g, gamma_p, fak, cgr, b_tx, w0, w1, x, d, magi_lag2
     non_ss = w1 + x + interest + P.other_inc[n]
     if hsa is not None:
         non_ss = non_ss + hsa
-    # Social Security taxability: Pub. 915, as Owl's compute_social_security_taxability
-    pi = non_ss + Q + 0.5 * ss
-    lo, hi = P.ss_lo[n], P.ss_hi[n]
-    a50 = 0.5 * np.minimum(ss, np.minimum(hi - lo, np.maximum(0.0, pi - lo)))
-    a85 = 0.85 * np.maximum(0.0, pi - hi)
-    taxable_ss = np.where(pi < lo, 0.0, np.where(pi < hi, a50, np.minimum(a50 + a85, 0.85 * ss)))
+    if pin_taxable_ss is None:
+        # Social Security taxability: Pub. 915, as Owl's compute_social_security_taxability
+        pi = non_ss + Q + 0.5 * ss
+        lo, hi = P.ss_lo[n], P.ss_hi[n]
+        a50 = 0.5 * np.minimum(ss, np.minimum(hi - lo, np.maximum(0.0, pi - lo)))
+        a85 = 0.85 * np.maximum(0.0, pi - hi)
+        taxable_ss = np.where(
+            pi < lo, 0.0, np.where(pi < hi, a50, np.minimum(a50 + a85, 0.85 * ss))
+        )
+    else:
+        taxable_ss = pin_taxable_ss
     O = non_ss + taxable_ss  # noqa: E741 (Owl's name)
     magi = O + Q
     bonus = P.bonus_count[n] * np.maximum(
         0.0, P.senior_bonus - P.senior_phaseout * np.maximum(0.0, magi - P.bonus_thr[n])
     )
     sigma_nb = P.sigma_unit[n] * g
-    sigma = sigma_nb + bonus
+    sigma = sigma_nb + bonus if pin_sigma is None else pin_sigma
     e = np.minimum(O, sigma)
     G = np.maximum(0.0, O - sigma)
     fed = _bracket_tax(G, P.delta_unit[:, n][None, :] * g[:, None], P.theta[:, n])
@@ -657,6 +706,9 @@ def year_taxes(P: Params, n, g, gamma_p, fak, cgr, b_tx, w0, w1, x, d, magi_lag2
         st = np.maximum(0.0, st - credit)
     else:
         st = 0.0 * g
-    med = medicare(P, n, g, gamma_p, magi_lag2)
+    med = medicare(P, n, g, gamma_p, magi_lag2, detail)
     total = fed + ltcg + niit + penalty + st + med
+    if detail is not None:
+        detail.update(interest=interest, ordinary=O, sigma=sigma, deduction=e, taxable=G)
+        detail["magi"] = magi
     return total, magi, (fed, ltcg, niit, penalty, st, med, Q, taxable_ss)

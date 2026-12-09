@@ -164,7 +164,8 @@ class OwlSimulator:
         self, plan: PlanDocument, solution: OptimizeResult | None, market_set: MarketSet
     ) -> SimulateResult:
         """The base plan (``solution=None``) replayed by the fixed order, or the
-        optimizer's strategy replayed by its own rule, on the market set's paths."""
+        optimizer's strategy replayed by its own rule, on the market set's paths, with
+        the plan's years on its mean path (`core.OwlCore.yearly`)."""
         core = self._cores.get(plan)
         if solution is None:
             strategy = core.as_it_stands()
@@ -174,6 +175,7 @@ class OwlSimulator:
         scenario = market.replay_library().resolve(BASE)
         try:
             outcomes = core.simulate(strategy, scenario, bank, REPLAY_CARRY)
+            yearly = core.yearly(strategy)
         except SolveFailed as error:
             raise CannotRepresent(str(error)) from None
         return SimulateResult(
@@ -182,6 +184,7 @@ class OwlSimulator:
             metrics=dict(outcomes.figures),
             unfunded_rate=outcomes.unfunded_rate,
             empty_account_draws=dict(outcomes.empty_account_draws),
+            yearly=yearly,
         )
 
 

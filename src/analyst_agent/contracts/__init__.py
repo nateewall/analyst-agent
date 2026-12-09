@@ -11,6 +11,7 @@ from .runs import (
     SimulateResult,
     SpendingNeed,
     Subject,
+    TaxYear,
     YearCashflow,
 )
 from .weaknesses import (
@@ -45,6 +46,7 @@ __all__ = [
     "Status",
     "Subject",
     "Tag",
+    "TaxYear",
     "Unit",
     "WeaknessChange",
     "WeaknessMeasure",

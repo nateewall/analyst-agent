@@ -485,6 +485,33 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
     assert [r["subject"] for r in runs] == ["base", "optimized"]
     assert not any(runs[0]["empty_account_draws"].values())
     assert set(runs[1]["empty_account_draws"]) >= {"tax_deferred", "roth_conversion", "any"}
+    # So do both plans' years on the mean path (logged, not reported).
+    years = [run["yearly"] for run in runs]
+    assert len(years[0]) == len(years[1]) > 0
+    assert years[0][0]["year"] == 2026 and years[0][0]["plan_year"] == 0
+    assert not any(y["roth_conversion"] for y in years[0])
+    assert any(y["roth_conversion"] > 0 for y in years[1])
+
+    # ... and reach nothing else: the same run on a simulator that drops them compares
+    # and says the same (with Owl's figures, an unfunded rate of zero among them).
+    class WithoutYears:
+        def __init__(self, inner):
+            self.inner, self.version = inner, inner.version
+
+        def simulate(self, plan, solution, market_set):
+            result = self.inner.simulate(plan, solution, market_set)
+            return result.model_copy(update={"yearly": ()})
+
+    engines = dataclasses.replace(deps.engines, simulator=WithoutYears(deps.engines.simulator))
+    plain_deps = build_deps(settings, engines=engines, log=MemoryLog())
+    plain = Analyst(plain_deps).run(job_loss_at_58_owl())
+    assert plain.status == "answered"
+    assert plain.comparison == response.comparison
+    ids = {"request_id", "packet_id"}  # each run's own
+    assert plain.claims.model_dump(exclude=ids) == response.claims.model_dump(exclude=ids)
+    assert plain.text == response.text
+    stripped = [r.body for r in plain_deps.log.of("engine_run") if r.body["run_kind"] == "simulate"]
+    assert [run["yearly"] for run in stripped] == [[], []]
 
 
 def test_a_strategy_from_another_year_is_refused(engines, plan, solution):

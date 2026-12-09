@@ -10,8 +10,9 @@ engines. Run them against the engine package with a plan in its schema:
 
 import pytest
 
+from analyst_agent.bootstrap import build_engines
 from analyst_agent.engines import CannotRepresent
-from analyst_agent.placeholders import METRICS
+from analyst_agent.placeholders import METRICS, MarketSet
 
 SHARES = [name for name, spec in METRICS.items() if spec.unit in ("percent", "points")]
 
@@ -42,6 +43,25 @@ def test_the_simulator_returns_every_metric_in_range(engines, contract_plan, mar
         assert -1.0 <= result.metrics[name] <= 1.0, name
     assert 0.0 <= result.metrics["probability_of_success"] <= 1.0
     assert 0.0 <= result.unfunded_rate <= 1.0
+
+
+@pytest.mark.parametrize("optimized", [False, True], ids=["base", "optimized"])
+def test_yearly_rows_cover_the_plan_years_whatever_the_market_set(
+    engines, settings, contract_plan, market, optimized
+):
+    # Optional since contract 0.4.0: a simulator that gives the plan's years on its mean
+    # path gives one row a year from the first, and the same rows on any market set.
+    solution = engines.optimizer.optimize(contract_plan, "s-contract") if optimized else None
+    result = engines.simulator.simulate(contract_plan, solution, market)
+    other = MarketSet(f"{market.name}-other", market.paths, market.seed + 1, market.used_by)
+    assert engines.simulator.simulate(contract_plan, solution, other).yearly == result.yearly
+    # Also from engines built afresh by the same factory, so rows an engine kept from an
+    # earlier simulation cannot stand in for the ones the other market set gives.
+    fresh = build_engines(settings)
+    again = fresh.optimizer.optimize(contract_plan, "s-contract") if optimized else None
+    assert fresh.simulator.simulate(contract_plan, again, other).yearly == result.yearly
+    assert [year.plan_year for year in result.yearly] == list(range(len(result.yearly)))
+    assert len({year.year - year.plan_year for year in result.yearly}) <= 1  # consecutive
 
 
 def test_the_same_inputs_give_the_same_figures(engines, contract_plan, market):

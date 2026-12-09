@@ -216,8 +216,40 @@ factory. Every implementation must:
 
 `tests/contract/test_engine_contract.py` checks these against whichever engines are
 configured, with no figures named, so it passes unchanged on the stub, Owl and the
-supplied engines. The engine contract is version 0.3.0. A simulator may also report
+supplied engines. The engine contract is version 0.4.0. A simulator may also report
 `SimulateResult.empty_account_draws` (see Owl below); it is optional and logged only.
+
+Since contract 0.4.0 a simulator may also report `SimulateResult.yearly`: the plan's
+years on its mean path, one `TaxYear` row a year. The mean path is the single market
+path on which every year earns the average returns and inflation the plan was solved
+at. The simulator replays each plan there by the same rule it uses on that plan's
+simulated paths, so both plans' years are measured on the same path with the same tax
+formulas, and the rows do not depend on the market set. Each plan keeps its own rule,
+though, and on Owl the two rules differ in more than the strategy (see Owl, yearly
+rows). Each row gives, in today's dollars to the cent:
+
+- the year, each person's age, and the year's price level on the mean path;
+- the need, what was spent, and whether the year was funded;
+- Social Security, other income, the RMD, each withdrawal, the Roth conversion, the
+  taxable part of an HSA draw, and any surplus put into the taxable account;
+- interest, dividends and gains, taxable Social Security, ordinary income, the
+  deduction available and used, taxable income and MAGI;
+- federal tax, capital-gains tax, NIIT, the early-withdrawal penalty, state tax and
+  their total, and, apart, Medicare premiums with the IRMAA surcharge and tier;
+- that year's federal rates and bracket tops, the rate on the next dollar of taxable
+  income, and how much more taxable income fits in its bracket;
+- what one more dollar of Roth conversion would cost in federal and in state tax, and
+  the conversion that would fill the bracket. These differ from the two before while
+  Social Security is still being phased into taxable income (each dollar of income can
+  make up to $0.85 of benefits taxable), while the senior deduction phases out, and
+  while income is below the deduction;
+- the four balances at the end of the year.
+
+`contracts.TaxYear` defines each field. The rows are optional: a simulator that does not
+compute them leaves them empty, as the stub does. The run logs them on each
+simulation's `engine_run` record and reports nothing from them yet. They reach neither
+the packet nor the model; MVP1 step 4's weakness rules read them, and step 5 decides
+what reaches the packet.
 
 An engine package that supports scenarios also sets `Engines.counterfactual`, so one
 plug-in serves the counterfactual tools too. Its base scenario must reproduce
@@ -393,6 +425,58 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
   - Options that change what Owl maximizes are refused: `spendingSlack` (first-year
     spending would no longer be a fixed share of the spending Owl maximizes), and
     `partialBequestWeight` or `epsilon` above Owl's own small defaults.
+- **Yearly rows.** Since MVP1 step 3 each simulation also carries the plan's years on
+  its mean path (`SimulateResult.yearly`; see Engines above). On Owl the mean path is
+  the single path of the base assumptions' rates (6% stocks, 4% Baa bonds, 3.3%
+  Treasury notes, 2.8% inflation, the rates Owl solved the plan at). The replay plays
+  the plan along it by the plan's own rule (V0h for the optimized plan, B0 for the base
+  plan), at the spending every path is judged at, from the case as the base scenario
+  builds it, and records each year's flows, taxes and balances as it goes. Recording
+  them changes no figure: the 1,000-path figures of all 144 benchmark records are
+  identical with and without them. The next-dollar fields tax the year again with one
+  more dollar of conversion, or with the conversion that fills the bracket, and every
+  other flow as the year had it. The rows are kept by strategy, so a second simulation
+  of the same plan reuses them. The counterfactual tools' results carry no rows.
+  - Each plan is replayed by its own rule, and B0 and V0h differ in the HSA as well as
+    in the strategy: B0 keeps HSA draws within the year's medical costs in every year,
+    while V0h lets the HSA pay for anything from 65 and spends it down. So a base-plan
+    year can be unfunded with money left in the HSA: on the mean path 36 base plans
+    have unfunded years (107 in all), and in 28 of those years the HSA still holds
+    money at the year's end, up to $27,653. A shortfall rule that compares the two
+    plans compares the rules too, unless it allows for that.
+  - A year is funded when spending meets the need within the replay's own precision,
+    not within the looser tolerance a simulated path is judged by. A plan solved for
+    the most it can spend ends with nothing left. On the mean path V0 funds 28 of the
+    34 such benchmark plans, but V0h is short in the last year on 29 of them, by 0.1%
+    to 4.5% of the need, in that year only. 23 of those 29 come from V0h's HSA
+    spend-down floor, not from the plan: with the floor off, V0h is short on the same
+    6 plans as V0. From 65 the floor draws at least the HSA's balance over the years
+    left, an even share each year, where Owl's plan can keep the HSA for the last
+    years' medical costs. What a year does not need goes to the taxable account, so
+    the HSA is gone by the last years, and their medical costs are paid from pre-tax
+    draws, which are taxed. On SR-5_r0 (V0 against V0h) the last year draws $938 from
+    the HSA instead of $14,065, its pre-tax draw rises from $22,112 to $30,425, its
+    taxes and premiums from $8,178 to $11,317, and it funds 95.5% of the need.
+    `tax_check.md` counts the plans short with and without the floor. Whether V0h
+    should keep the floor is open (MVP1 step 4).
+  - **Checked against Owl** over the 144 benchmark records
+    (`benchmark/mvp1/tax_check.py`, which writes `tax_check.md`). On Owl's own flows,
+    with the values Owl's last solve charged held fixed (taxable Social Security, the
+    deduction, and MAGI two years back), the replay's formulas give Owl's federal tax,
+    penalty, state tax and Medicare premiums to the cent on every record, NIIT within
+    $0.12 a year, and capital-gains tax exactly as Owl's own plan implies it. The
+    capital-gains tax Owl charged differs from that by up to $373 in a year (over $50
+    on 5 records): it is the charge Owl's loop stopped at, not what its plan implies.
+    With nothing held fixed, the differences are Owl's loop error: on the 99 records
+    whose loop converged, taxable Social Security up to $1,292 and federal tax up to
+    $220 in a year; on the 45 that cycled or hit the iteration cap, up to $20,685 and
+    $5,171 (IV-2_r0). The engine's rows differ more, since the replay makes its own
+    draws: taxes and Medicare premiums together up to $3,934 in a year (IV-7_r7).
+  - The optimized rule holds each year's ordinary income to the plan's, and Owl's
+    planned ordinary income carries the taxable Social Security Owl charged. On the
+    mean path that cap cuts conversions on 87 of the 144 plans, $85,090 in all, at
+    most $18,004 in a year (IV-2_r0, whose loop hit the iteration cap). The cap is
+    unchanged; whether to change it is open.
 - **What the replay covers.** One person, or a couple with all the savings on one
   spouse and both living to the plan's end. Anything else is handed to the advisor as
   `out_of_scope`, with a note that names it ("The fast simulator does not yet cover
@@ -439,7 +523,12 @@ Every rule must:
 5. Keep its threshold to itself. `present` is its verdict; the threshold is protected.
 
 `tests/contract/test_weakness_contract.py` checks these against whichever library is
-configured.
+configured. The weakness contract is version 0.2.0: since then the simulation in the
+subject may carry the plan's years on its mean path (`SimulateResult.yearly`, engine
+contract 0.4.0; see Engines). They do not depend on the market set, and they are empty
+when the simulator does not compute them. `analyst-agent contracts` prints each
+contract's version and schema, and a test fails when a schema changes shape without a
+new version.
 
 The library is expected to cover eleven weaknesses, with rules from the CFP and CFA
 experts: income valley, catch-up contribution usage, tax bracket usage,
@@ -521,7 +610,7 @@ records and nothing else.
 | --- | --- | --- |
 | `request` | Entry point | Plan ID, schema version, render, market set, or the refusal code |
 | `input_snapshot` | Evaluate | Plan hash, schema version, market set |
-| `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, the empty-account shares by kind of draw (`empty_account_draws`, when the simulator reports them), objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
+| `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, the empty-account shares by kind of draw (`empty_account_draws`, when the simulator reports them), the plan's years on its mean path (`yearly`, when the simulator reports them; logged only), objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
 | `weakness_evaluation` | Evaluate, Compare | Run ID, subject, library version, input hash, every measure |
 | `comparison` | Compare | Every metric change and weakness change |
 | `render` | Explain | Packet ID, model that served the call, declined or not, input and output tokens, seconds |
@@ -629,6 +718,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-08 | A shortfall within the solve's precision counts as funded, for the need and on every path |
 | 2026-12-08 | In the optimized plan (V0h), HSA money may pay for anything once the holder is 65, the part above the year's medical costs taxed as ordinary income, and the HSA is spent down by the plan's end. The plan's own HSA share stays within the year's medical costs; the top-up and the spend-down floor may go above them. The base plan still draws the HSA last, capped at medical costs |
 | 2026-12-08 | A couple's case that leaves the surplus split unset deposits each surplus with the spouse who holds the savings |
+| 2026-12-09 | Each simulation carries the plan's years on its mean path (`SimulateResult.yearly`, engine contract 0.4.0, weakness contract 0.2.0): the plan replayed by its own rule on the single path of the rates it was solved at, at the target, with each year's taxes and what one more dollar of conversion would cost. The rows are logged, not reported, until MVP1 step 5 decides what reaches the packet |
 
 ### Still open
 
@@ -645,3 +735,10 @@ the level metrics only, because the stresses overlap library scenarios.
   the replay's figures can stand in for the product simulator's.
 - The unfunded rate for the replay: which empty-account event, if any, counts as a
   draw that could not be funded as planned.
+- Whether the optimized rule should still hold ordinary income to Owl's planned level,
+  which carries Owl's taxable Social Security and so its loop error (see Owl, yearly
+  rows).
+- Whether V0h should keep its HSA spend-down floor: on the mean path it leaves 23 of
+  the 34 plans solved for the most they can spend short in their last year, which V0
+  funds (see Owl, yearly rows).
+- Which of the yearly rows' fields reach the packet (MVP1 step 5).

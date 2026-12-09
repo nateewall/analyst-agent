@@ -15,7 +15,10 @@ which runs against whatever ``ANALYST_AGENT_ENGINES`` selects):
    `placeholders.METRICS` and the unfunded rate, on exactly the market set the
    harness passes. With ``solution=None`` it simulates the base plan as it stands;
    with the optimizer's result it simulates that strategy. It never picks its own
-   paths or seed.
+   paths or seed. It may also return ``yearly``, the plan's years on its mean path
+   (`TaxYear`: spending, draws, conversions, income, taxes, brackets and balances,
+   one row a year); these do not depend on the market set. Optional (since 0.4.0):
+   empty means the simulator does not compute them.
 3. Both are deterministic: the same plan, strategy, market set and seed give the same
    figures, so a logged run re-runs to the same answer.
 4. Anything the engine cannot represent raises `CannotRepresent`, and the run is handed
@@ -38,7 +41,7 @@ from ..placeholders import MarketSet
 if TYPE_CHECKING:
     from ..counterfactual.engines import CounterfactualEngines
 
-ENGINE_CONTRACT_VERSION = "0.3.0"
+ENGINE_CONTRACT_VERSION = "0.4.0"
 
 
 class CannotRepresent(Exception):

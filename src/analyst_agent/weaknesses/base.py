@@ -14,7 +14,11 @@ which runs against whatever ``ANALYST_AGENT_WEAKNESSES`` selects):
 3. Measure the weakness the same way on the base and the optimized plan, in the same
    unit and direction, so the two values can be compared.
 4. Be deterministic, and read only the subject: the plan, the optimizer's strategy
-   (None for the base plan) and the simulation of that plan on the run's market set.
+   (None for the base plan) and the simulation of that plan. The simulation's figures
+   are on the run's market set. Since contract 0.2.0 (engine contract 0.4.0) it may
+   also carry the plan's years on its mean path (`SimulateResult.yearly`, see
+   `contracts.TaxYear`): they do not depend on the market set, and they are empty when
+   the simulator does not compute them.
 5. Keep its threshold to itself. ``present`` is its verdict; the threshold is a
    protected assumption and never appears in a measure.
 """
@@ -32,7 +36,7 @@ from ..contracts import (
     WeaknessMeasure,
 )
 
-WEAKNESS_CONTRACT_VERSION = "0.1.0"
+WEAKNESS_CONTRACT_VERSION = "0.2.0"
 
 
 class PlanSubject(Frozen):

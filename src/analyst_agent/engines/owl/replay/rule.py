@@ -68,6 +68,29 @@ DRAW_KINDS = ("taxable", "tax_deferred", "tax_free", "hsa", "roth_conversion")
 # Sustainable spending: a safety bound on how many times the top of the search may
 # double (to 2^40 times the target). No plan comes near it.
 MAX_DOUBLINGS = 40
+# The year's taxes as `replay_v` records them with ``detail`` (``taxes_n``): the parts
+# `params.year_taxes` returns, in its order, then what they were worked from.
+TAX_PARTS = (
+    "federal",  # ordinary brackets
+    "capital_gains",
+    "niit",
+    "penalty",  # 10% on pre-tax draws before 59 1/2
+    "state",
+    "medicare",  # the Part B premium with any Part B and D IRMAA surcharge
+    "gains",  # dividends and capital gains (Owl's Q_n)
+    "taxable_ss",
+)
+TAX_RECORDED = (
+    "interest",  # ordinary investment income
+    "ordinary",  # ordinary income before the deduction, taxable Social Security included
+    "sigma",  # the federal deduction available: standard and senior
+    "deduction",  # the part of it used
+    "taxable",  # taxable income
+    "magi",
+    "irmaa_tier",  # 0 for none
+    "medicare_base",  # the premiums at tier 0
+)
+TAX_DETAIL = TAX_PARTS + TAX_RECORDED
 
 
 @dataclasses.dataclass(frozen=True)
@@ -252,18 +275,19 @@ class Year:
         years back, so it is known at the start of the year."""
         return np.maximum(0.0, w[:, 3] - self.hsa_room())
 
-    def taxes(self, w, x, d, hsa_taxed=None):
-        """The year's taxes; ``hsa_taxed`` overrides `hsa_taxed` (the income cap's view)."""
+    def taxes(self, w, x, d, hsa_taxed=None, record=None):
+        """The year's taxes; ``hsa_taxed`` overrides `hsa_taxed` (the income cap's view).
+        ``record``, a dict, receives what they were worked from (`year_taxes`)."""
         self.evals += 1
         taxed = self.hsa_taxed if hsa_taxed is None else hsa_taxed
         return year_taxes(
             self.P, self.n, self.g, self.gamma, self.fak, self.cgr,
             self.b[:, 0], w[:, 0], w[:, 1], x, d, self.magi2,
-            hsa=self.hsa_over(w) if taxed else None,
+            hsa=self.hsa_over(w) if taxed else None, detail=record,
         )  # fmt: skip
 
-    def cash(self, w, x, d):
-        T, magi, parts = self.taxes(w, x, d)
+    def cash(self, w, x, d, record=None):
+        T, magi, parts = self.taxes(w, x, d, record=record)
         return self.inc + w.sum(axis=1) - T, T, magi, parts
 
     def fill(self, alloc, Emax, E0=None):
@@ -457,8 +481,20 @@ def replay_v(
     ``need_real`` overrides the target (a number, or one per path). Returns success,
     the first failing plan year (-1 if none), the estate in today's dollars, the price
     path, the worst spending over need, and for every path and kind of draw whether the
-    plan drew from an empty account (``empty_draws``, `DRAW_KINDS`). With ``detail``,
-    yearly flows, balances and taxes, nominal."""
+    plan drew from an empty account (``empty_draws``, `DRAW_KINDS`).
+
+    With ``detail``, also the yearly flows, balances and taxes, nominal, (paths, N) by
+    year unless noted: conversions ``x_n``, withdrawals ``w_n`` (paths, 4, N), deposits
+    to taxable ``d_n``, spending ``spend_real`` (today's dollars) against the need
+    ``need_n``, whether the year was funded ``funded_n``, the RMD ``rmd_n``, Social
+    Security ``ss_n``, start-of-year balances ``bal_n`` (paths, 4, N + 1), the year's
+    taxes and premiums ``tax_n``, ordinary income ``O_n``, Medicare ``med_n``, the HSA's
+    medical cap ``hsa_room_n`` and taxable part ``hsa_taxed_n``, and ``taxes_n``, a dict
+    of each tax and what it was worked from (`TAX_DETAIL`). They come from the evaluation
+    the year's cash used, and recording them changes no figure. With them, the rest of
+    what that evaluation passed `params.year_taxes`, so a caller can evaluate the year
+    again with one flow changed: the taxable account's interest yield ``fak_n``, the
+    capital-gain rate ``cgr_n`` and MAGI two years back ``magi2_n``."""
     P = R.P
     Pn, N = rates.shape[0], P.N
     tau = rates[:, :N, :]
@@ -496,6 +532,12 @@ def replay_v(
         hsa_room_n = np.full((Pn, N), np.nan)
         hsa_taxed_n = np.zeros((Pn, N))
         med_n = np.zeros((Pn, N))
+        need_n = np.zeros((Pn, N))
+        funded_n = np.zeros((Pn, N), bool)
+        rmd_n = np.zeros((Pn, N))
+        ss_n = np.zeros((Pn, N))
+        taxes_n = {key: np.zeros((Pn, N)) for key in TAX_DETAIL}
+        magi2_n = np.zeros((Pn, N))
     for n in range(N):
         g = gamma[:, n]
         need = need0 * g * P.xi[n] / P.xi[0]
@@ -518,12 +560,15 @@ def replay_v(
                 empty_draws[:, 4] |= empty[:, 1]
         w, x = rule_variant(Y, scale[:, n], V)
         # surplus to taxable: d solves d = cash(d) - need (the deposit earns the year's interest)
-        cash, T, magi, parts = Y.cash(w, x, 0.0)
+        # With detail, each evaluation records what its taxes were worked from; the last
+        # one, which the year's cash uses, stays.
+        record = {} if detail else None
+        cash, T, magi, parts = Y.cash(w, x, 0.0, record=record)
         d = np.maximum(0.0, cash - need)
         for _ in range(3):
             if not (d > 0).any():
                 break
-            cash, T, magi, parts = Y.cash(w, x, d)
+            cash, T, magi, parts = Y.cash(w, x, d, record=record)
             d = np.maximum(0.0, cash - need)
         spend = np.minimum(cash - d, need)
         fail = spend < need * (1 - S.tol)
@@ -547,6 +592,14 @@ def replay_v(
                 hsa_room_n[:, n] = Y.hsa_room()
             if Y.hsa_taxed:
                 hsa_taxed_n[:, n] = Y.hsa_over(w)
+            need_n[:, n], funded_n[:, n] = need, ~fail
+            rmd_n[:, n] = np.minimum(P.rho[n] * b[:, 1], b[:, 1])
+            ss_n[:, n] = P.zeta[n] * g
+            magi2_n[:, n] = magi2
+            for key, value in zip(TAX_PARTS, parts, strict=True):
+                taxes_n[key][:, n] = value
+            for key in TAX_RECORDED:
+                taxes_n[key][:, n] = record[key]
         b = np.stack(
             [
                 (1 + Ret[:, 0, n]) * (b[:, 0] - w[:, 0] + d),
@@ -573,6 +626,8 @@ def replay_v(
         out.update(
             x_n=x_n, w_n=w_n, d_n=d_n, spend_real=spend_real, bal_n=bal_n, tax_n=tax_n,
             O_n=O_n, hsa_room_n=hsa_room_n, hsa_taxed_n=hsa_taxed_n, med_n=med_n,
+            need_n=need_n, funded_n=funded_n, rmd_n=rmd_n, ss_n=ss_n, taxes_n=taxes_n,
+            fak_n=fak, cgr_n=cgr, magi2_n=magi2_n,
         )  # fmt: skip
     return out
 

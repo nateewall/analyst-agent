@@ -24,6 +24,11 @@ Three steps, each a plain function, so a caller can cache the parts:
 cover (`gate`), raising `OutOfScope` with a note for the advisor. Nothing here reads the
 clock: the planning year is the plan's own first year.
 
+`yearly(case, plan, target=...)` gives one plan's years on its mean path, the single
+path of the constant rates the plan was solved at, replayed by the same rule: what it
+spends, draws, converts and pays in tax each year (since MVP1 step 3). No market set
+enters, and recording them changes no figure.
+
 Where the study read a case differently from Owl's solve, the replay follows Owl (since
 MVP1 step 2): balances entered after 1 January are taken back to 1 January
 (`params.jan1_balances`; on each path at its own first-year return,
@@ -54,6 +59,7 @@ from .rule import (
     Settings,
     Variant,
     figures_v,
+    replay_v,
     rule_params,
 )
 
@@ -86,6 +92,8 @@ __all__ = [
     "rule_inputs",
     "simulate",
     "variant_for",
+    "yearly",
+    "yearly_rows",
 ]
 
 
@@ -139,16 +147,188 @@ def simulate(
     (paths, years, 4): S&P 500, Baa bonds, T-notes, inflation, as `market.paths` gives.
     ``tolerance`` is the share of the target a path may miss and still count as funded
     (0 reproduces the study; see `rule.figures_v`)."""
+    variant = _rule_for(plan, variant)
+    if rates.ndim != 3 or rates.shape[1] < case.N or rates.shape[2] != 4:
+        raise ValueError(f"rates must be (paths, at least {case.N} years, 4), not {rates.shape}")
+    R = rule_inputs(case, plan, target)
+    return figures_v(R, rates, variant, settings, tolerance=float(tolerance))
+
+
+def _rule_for(plan: PlanInputs | None, variant: Variant | None) -> Variant:
+    """The rule a plan is replayed by: ``variant``, or the engine's (`variant_for`)."""
     if variant is None:
         variant = variant_for(plan)
     if plan is None and variant.step1 != "none":
         raise ValueError(f"{variant.name} replays a plan's own draws: pass the plan")
     if plan is not None and variant.step1 == "none":
         raise ValueError(f"{variant.name} is the base plan, which plans no draws: pass plan=None")
-    if rates.ndim != 3 or rates.shape[1] < case.N or rates.shape[2] != 4:
-        raise ValueError(f"rates must be (paths, at least {case.N} years, 4), not {rates.shape}")
-    R = rule_inputs(case, plan, target)
-    return figures_v(R, rates, variant, settings, tolerance=float(tolerance))
+    return variant
+
+
+def yearly(
+    case: CaseInputs,
+    plan: PlanInputs | None,
+    *,
+    target: float,
+    variant: Variant | None = None,
+    settings: Settings = PRIMARY,
+) -> tuple[dict, ...]:
+    """One plan's years on its mean path: a row a year, as plain dicts with the fields of
+    `analyst_agent.contracts.TaxYear` (which defines each).
+
+    The mean path is the single path of the constant rates the plan was solved at
+    (`RuleParams.tau_exp`: the strategy's own, or the case's for the base plan), so no
+    market set enters. The plan is replayed on it as on any simulated path: by its own
+    rule (`variant_for`, or ``variant``), at ``target`` (first-year spending in today's
+    dollars), from the case's inputs. Dollar amounts are in today's dollars, rounded to
+    the cent: a year's flows over the path's price level that year (``price_index``),
+    end-of-year balances over the next year's. Rates and the price index are kept
+    whole."""
+    variant = _rule_for(plan, variant)
+    return yearly_rows(case, rule_inputs(case, plan, target), variant, settings)
+
+
+def yearly_rows(
+    case: CaseInputs, R: RuleParams, variant: Variant, settings: Settings = PRIMARY
+) -> tuple[dict, ...]:
+    """`yearly`'s rows from rule inputs already built (`rule_inputs`): ``variant``
+    replayed on the mean path of ``R`` (``R.tau_exp``). For a caller that changes the
+    inputs first, such as a test; `yearly` checks that the rule fits the plan."""
+    out = replay_v(R, R.tau_exp[None], variant, settings, detail=True)
+    return tuple(_year_row(case, R, out, n) for n in range(case.N))
+
+
+def _cents(value) -> float:
+    return round(float(value), 2) + 0.0  # + 0.0: no negative zero
+
+
+def _again(R: RuleParams, out: dict, n: int, more) -> tuple[tuple, dict]:
+    """Year n of the mean path (path 0 of ``out``, `rule.replay_v` with ``detail``) taxed
+    again by `params.year_taxes`, with ``more`` (nominal, one value per evaluation) Roth
+    conversion on top of the year's and every other flow as the year had it. Returns
+    the parts and the detail `year_taxes` gives, one value per evaluation. With ``more``
+    0 they are the year's own to a fraction of a cent: the replay settles the year's
+    deposit once more after the tax evaluation it records."""
+    more = np.atleast_1d(np.asarray(more, float))
+
+    def each(value):
+        return np.full(more.size, float(value))
+
+    gamma = np.repeat(out["gamma"][:1], more.size, axis=0)
+    w = out["w_n"][0, :, n]
+    detail: dict = {}
+    _, _, parts = _params.year_taxes(
+        R.P, n, gamma[:, n], gamma, each(out["fak_n"][0, n]), each(out["cgr_n"][0, n]),
+        each(out["bal_n"][0, 0, n]), each(w[0]), each(w[1]), out["x_n"][0, n] + more,
+        each(out["d_n"][0, n]), each(out["magi2_n"][0, n]),
+        hsa=each(out["hsa_taxed_n"][0, n]), detail=detail,
+    )  # fmt: skip
+    return parts, detail
+
+
+def _next_dollar(R: RuleParams, out: dict, n: int, g: float) -> tuple[float, float]:
+    """The federal income tax (ordinary, capital gains, NIIT) and the state tax on one
+    more dollar (today's) of Roth conversion in year n, per dollar."""
+    (fed, ltcg, niit, _, st, *_), _ = _again(R, out, n, [0.0, g])
+    federal = fed + ltcg + niit
+    state = np.broadcast_to(st, (2,))
+    return (
+        round(float(federal[1] - federal[0]) / g, 6) + 0.0,
+        round(float(state[1] - state[0]) / g, 6) + 0.0,
+    )
+
+
+def _conversion_to(R: RuleParams, out: dict, n: int, top: float) -> float:
+    """The least Roth conversion (nominal) on top of year n's that brings taxable income
+    to ``top`` (nominal), every other flow as the year had it. Taxable income never falls
+    as a conversion grows, and once the deduction is used up it rises by at least the
+    conversion (more with Social Security still being phased in, or the senior deduction
+    phasing out). So a conversion of ``top`` less the year's ordinary income over its
+    deduction reaches it, and the least one lies below: found on a grid of 64 steps,
+    narrowed until it is known within a tenth of a cent."""
+    _, detail = _again(R, out, n, 0.0)
+    if detail["taxable"][0] >= top:
+        return 0.0
+    lo = 0.0
+    hi = max(0.0, top - float(detail["ordinary"][0] - detail["sigma"][0])) + 1.0
+    while hi - lo > 1e-3:
+        grid = np.linspace(lo, hi, 65)
+        reached = _again(R, out, n, grid)[1]["taxable"] >= top  # the last always is
+        i = int(np.argmax(reached))
+        lo, hi = float(grid[max(i - 1, 0)]), float(grid[i])
+    return hi
+
+
+def _year_row(case: CaseInputs, R: RuleParams, out: dict, n: int) -> dict:
+    """Year n of the mean path (path 0 of ``out``, `rule.replay_v` with ``detail``)."""
+    P = R.P
+    g, g_end = float(out["gamma"][0, n]), float(out["gamma"][0, n + 1])
+    tax = {key: float(values[0, n]) for key, values in out["taxes_n"].items()}
+    w, end = out["w_n"][0, :, n], out["bal_n"][0, :, n + 1]
+    year = case.year0 + n
+    # That year's federal ordinary schedule, in today's dollars; the top bracket is open
+    # (Owl closes it at an unreachable $10 million). The next dollar's bracket is read
+    # in cents, as the row reports them: a plan that fills a bracket to its top (as
+    # Owl's conversions do) pays the next bracket's rate on the next dollar.
+    rates = P.theta[:, n]
+    tops = [_cents(top) for top in np.cumsum(P.delta_unit[:-1, n] * g) / g]
+    taxable = _cents(tax["taxable"] / g)
+    k = int(np.searchsorted(tops, taxable, side="right"))
+    open_top = k == len(tops)
+    total = tax["federal"] + tax["capital_gains"] + tax["niit"] + tax["penalty"] + tax["state"]
+    # What the next dollar of income costs, and how much of it fits in the bracket.
+    effective, state = _next_dollar(R, out, n, g)
+    room = None if open_top else _cents(_conversion_to(R, out, n, tops[k] * g) / g)
+    return {
+        "year": year,
+        "plan_year": n,
+        "ages": tuple(
+            year - int(born) if n < int(lives) else None
+            for born, lives in zip(case.yobs_i, case.horizons_i, strict=True)
+        ),
+        "price_index": g,
+        "need": _cents(out["need_n"][0, n] / g),
+        "spending": _cents(out["spend_real"][0, n]),
+        "funded": bool(out["funded_n"][0, n]),
+        "social_security": _cents(out["ss_n"][0, n] / g),
+        "other_income": _cents(P.other_inc[n] / g),
+        "rmd": _cents(out["rmd_n"][0, n] / g),
+        "pretax_withdrawal": _cents(w[1] / g),
+        "roth_conversion": _cents(out["x_n"][0, n] / g),
+        "taxable_withdrawal": _cents(w[0] / g),
+        "roth_withdrawal": _cents(w[2] / g),
+        "hsa_withdrawal": _cents(w[3] / g),
+        "hsa_taxable": _cents(out["hsa_taxed_n"][0, n] / g),
+        "taxable_deposit": _cents(out["d_n"][0, n] / g),
+        "interest": _cents(tax["interest"] / g),
+        "dividends_and_gains": _cents(tax["gains"] / g),
+        "taxable_social_security": _cents(tax["taxable_ss"] / g),
+        "ordinary_income": _cents(tax["ordinary"] / g),
+        "deduction_available": _cents(tax["sigma"] / g),
+        "deduction": _cents(tax["deduction"] / g),
+        "taxable_income": taxable,
+        "magi": _cents(tax["magi"] / g),
+        "federal_tax": _cents(tax["federal"] / g),
+        "capital_gains_tax": _cents(tax["capital_gains"] / g),
+        "niit": _cents(tax["niit"] / g),
+        "penalty": _cents(tax["penalty"] / g),
+        "state_tax": _cents(tax["state"] / g),
+        "total_tax": _cents(total / g),
+        "medicare_premiums": _cents(tax["medicare"] / g),
+        "irmaa_surcharge": _cents((tax["medicare"] - tax["medicare_base"]) / g),
+        "irmaa_tier": int(round(tax["irmaa_tier"])),
+        "marginal_rate": float(rates[k]),
+        "bracket_rates": tuple(float(r) for r in rates),
+        "bracket_tops": (*tops, None),
+        "bracket_room": None if open_top else _cents(tops[k] - taxable),
+        "effective_marginal_rate": effective,
+        "state_marginal_rate": state,
+        "conversion_room": room,
+        "taxable_balance": _cents(end[0] / g_end),
+        "tax_deferred_balance": _cents(end[1] / g_end),
+        "roth_balance": _cents(end[2] / g_end),
+        "hsa_balance": _cents(end[3] / g_end),
+    }
 
 
 def replay(

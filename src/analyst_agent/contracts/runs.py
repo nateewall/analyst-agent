@@ -62,6 +62,125 @@ class OptimizeResult(Frozen):
     need: SpendingNeed | None = None
 
 
+class TaxYear(Frozen):
+    """One year of a plan on its mean path: what it spends, draws, converts and pays.
+
+    The mean path is the single market path on which every year earns the average
+    returns and inflation the plan was solved at. A simulator that computes it replays
+    each plan there by the same rule as on its simulated paths, so both plans' years are
+    measured on the same path with the same tax formulas. Each plan keeps its own rule,
+    though (for Owl, the replay: B0 for the base plan, V0h for the optimized one), and
+    the two rules differ in more than the strategy: B0 keeps HSA draws within the
+    year's medical costs in every year, while V0h lets the HSA pay for anything from 65.
+    So a base-plan year can be unfunded with money left in the HSA (``hsa_balance``).
+
+    Dollar amounts are in today's dollars, rounded to the cent: a year's flows are
+    divided by that year's price level on the mean path (``price_index``; multiply by
+    it for the year's own dollars), end-of-year balances by the next year's.
+
+    - When: ``year`` (calendar), ``plan_year`` (0 for the first), ``ages`` (one per
+      person, the calendar year less their birth year; None once they have died in the
+      plan) and ``price_index`` (the year's price level on the mean path, 1 in the
+      plan's first year, whose dollars are today's dollars).
+    - Spending: ``need`` (what the year must fund), ``spending`` (what it funded) and
+      ``funded`` (whether spending met the need, within the simulator's own precision;
+      not the looser tolerance a simulated path is judged by, so a year can show as
+      unfunded on a path that counts as funded).
+    - Income and draws: gross ``social_security``, ``other_income`` (other income the
+      plan states, such as royalties; the Owl replay hands off plans with pensions or
+      annuities), the year's required minimum distribution (``rmd``),
+      ``pretax_withdrawal`` (the RMD included), ``roth_conversion``,
+      ``taxable_withdrawal``, ``roth_withdrawal``, ``hsa_withdrawal`` and, of it,
+      ``hsa_taxable`` (the part above the year's medical costs, taxed as ordinary income;
+      0 for the base plan), and ``taxable_deposit`` (surplus put into the taxable
+      account).
+    - Investment income: ``interest`` (ordinary: bonds, notes and cash) and
+      ``dividends_and_gains`` (dividends and capital gains, taxed at their own rates).
+    - Federal income: ``taxable_social_security``, ``ordinary_income`` (before the
+      deduction, taxable Social Security and ``hsa_taxable`` included),
+      ``deduction_available`` (the standard deduction with any senior deduction left
+      after its phase-out), ``deduction`` (the part ordinary income used),
+      ``taxable_income`` (ordinary income less the deduction, never below 0) and
+      ``magi`` (ordinary income plus dividends and gains).
+    - Taxes: ``federal_tax`` (on taxable income at the ordinary rates),
+      ``capital_gains_tax``, ``niit`` (the 3.8% net investment income tax), ``penalty``
+      (10% on pre-tax draws before 59 1/2), ``state_tax`` and ``total_tax`` (those five).
+      Medicare premiums are apart: ``medicare_premiums`` (the Part B premium and any
+      Part B and Part D IRMAA surcharges; no Part D plan premium), ``irmaa_surcharge``
+      (the premiums above the no-surcharge premium) and ``irmaa_tier`` (0 for none), set
+      by MAGI two years earlier.
+    - Brackets, in taxable-income dollars: ``bracket_rates`` and ``bracket_tops`` are
+      that year's federal ordinary schedule (the top of each bracket; None for the open
+      top bracket); ``marginal_rate`` is the schedule's rate on the next dollar of
+      taxable income and ``bracket_room`` how much more taxable income fits in its
+      bracket (None in the top bracket). Taxable income at a bracket's top, to the
+      cent, is in the next bracket: the next dollar pays its rate.
+    - The next dollar of income, in income dollars. A dollar more of pre-tax income is
+      not always a dollar more of taxable income: while ordinary income is below the
+      deduction it adds none, while Social Security is being phased into taxable income
+      each dollar also makes up to $0.85 of benefits taxable (up to $1.85 of ordinary
+      income), and while the senior deduction phases out each dollar also takes 6 cents
+      of it a person. So ``effective_marginal_rate`` is the federal income tax
+      (ordinary rates, capital gains pushed out of a lower rate, and NIIT) on one more
+      dollar of Roth conversion, every other flow as the year had it, per dollar;
+      ``state_marginal_rate`` is the state tax on that dollar, per dollar; and
+      ``conversion_room`` is the Roth conversion beyond the year's that brings taxable
+      income to the top of ``marginal_rate``'s bracket (None in the top bracket; while
+      taxable income is 0 it includes the deduction left; it can be more than the
+      pre-tax account holds). Medicare premiums are not in them (a year's MAGI sets the
+      premiums two years later). A pre-tax draw is taxed as a conversion is, but before
+      59 1/2 it also pays the 10% penalty, and a state may treat the two differently.
+    - Balances at the end of the year: ``taxable_balance``, ``tax_deferred_balance``,
+      ``roth_balance`` and ``hsa_balance``.
+    """
+
+    year: int
+    plan_year: int
+    ages: tuple[int | None, ...]
+    price_index: float
+    need: float
+    spending: float
+    funded: bool
+    social_security: float
+    other_income: float
+    rmd: float
+    pretax_withdrawal: float
+    roth_conversion: float
+    taxable_withdrawal: float
+    roth_withdrawal: float
+    hsa_withdrawal: float
+    hsa_taxable: float
+    taxable_deposit: float
+    interest: float
+    dividends_and_gains: float
+    taxable_social_security: float
+    ordinary_income: float
+    deduction_available: float
+    deduction: float
+    taxable_income: float
+    magi: float
+    federal_tax: float
+    capital_gains_tax: float
+    niit: float
+    penalty: float
+    state_tax: float
+    total_tax: float
+    medicare_premiums: float
+    irmaa_surcharge: float
+    irmaa_tier: int
+    marginal_rate: float
+    bracket_rates: tuple[float, ...]
+    bracket_tops: tuple[float | None, ...]
+    bracket_room: float | None
+    effective_marginal_rate: float
+    state_marginal_rate: float
+    conversion_room: float | None
+    taxable_balance: float
+    tax_deferred_balance: float
+    roth_balance: float
+    hsa_balance: float
+
+
 class SimulateResult(Frozen):
     """How a strategy holds up on one market set.
 
@@ -70,6 +189,11 @@ class SimulateResult(Frozen):
     ``empty_account_draws`` is the share of paths on which a planned draw met an empty
     account, by kind of draw and "any", from a simulator that plans draws and tracks
     it (the Owl replay); it is logged, not reported. Empty otherwise.
+    ``yearly`` is the plan's years on its mean path (the average-return path the plan
+    was solved at; see `TaxYear`), from a simulator that computes them (the Owl replay),
+    one row a year from the plan's first; empty otherwise. They do not depend on the
+    market set. They are logged, not reported: nothing in the explanation packet or
+    the model's prompt reads them yet.
     """
 
     plan_id: str
@@ -78,6 +202,7 @@ class SimulateResult(Frozen):
     # How often a planned withdrawal or conversion could not be funded as planned.
     unfunded_rate: float = 0.0
     empty_account_draws: dict[str, float] = Field(default_factory=dict)
+    yearly: tuple[TaxYear, ...] = ()
 
 
 class RunRecord(Frozen):

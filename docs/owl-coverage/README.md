@@ -8,7 +8,10 @@ optimized plan forward by a fixed rule (V0h) and the base plan by the fixed orde
 Since MVP1 step 2b the optimized plan's HSA pays for anything from 65, above the year's
 medical costs as ordinary income, and is spent down by the plan's end; the base plan
 still draws the HSA last, capped at medical costs. A simulation takes a few seconds on
-1,000 paths. Where this page describes simulated
+1,000 paths. Since MVP1 step 3 each simulation also carries the plan's years on its
+mean path, with each year's taxes; the agent spec describes them, and
+[benchmark/mvp1/tax_check.py](../../benchmark/mvp1/tax_check.py) checks them against
+Owl. Where this page describes simulated
 paths, run times or the unfunded rate, it describes the per-path Owl simulator that
 step 2 replaced. The replay's figures for every MVP1 record are in
 [benchmark/mvp1/replay_table.md](../../benchmark/mvp1/replay_table.md). The replay reads
