@@ -566,8 +566,8 @@ def test_the_simulator_names_the_replay_in_its_version(plan):
     owl = engines.optimizer.version
     assert owl.endswith(f"+adapter{ADAPTER_VERSION}") and ADAPTER_VERSION == "7"
     assert engines.simulator.version == f"{owl}+{REPLAY_VERSION}"
-    assert replay.RULE_REVISION == "2026-12-09"
-    assert REPLAY_VERSION == "replay3-v0hb0hr20261209"
+    assert replay.RULE_REVISION == "2026-12-10"
+    assert REPLAY_VERSION == "replay4-v0hb0hr20261210"
     assert replay.RULE_REVISION.replace("-", "") in REPLAY_VERSION
     # It names both of the engine's rules: V0h for a strategy, B0h for the plan as it stands.
     assert replay.variant_for(None).name == "B0h" and "b0h" in REPLAY_VERSION

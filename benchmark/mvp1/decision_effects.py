@@ -1,17 +1,20 @@
-"""What each of the plan owner's four decisions of 2026-12-09 changed, record by record.
+"""What each of the plan owner's decisions of 2026-12-09 and 2026-12-10 changed, record by
+record.
 
 MVP1 step 3 (the committed tables at commit 8e1db67) ran Owl with the 2025 tax law
 ending in 2032, held the optimized plan's ordinary income to what Owl's last linear
 program charged, spent V0h's HSA down evenly from 65 (the whole balance over the years
-left) and replayed the base plan by B0, which keeps HSA draws within each year's
-medical costs. The decisions changed all four:
+left), let V0h's top-up draw all of the HSA before Roth, and replayed the base plan by
+B0, which keeps HSA draws within each year's medical costs. The four decisions of
+2026-12-09 changed the first four, and the decision of 2026-12-10 the fifth:
 
 1. the income cap's target is the exact ordinary income of the plan's own flows
    (taxable Social Security by IRS Publication 915 on them);
 2. the base assumes the 2025 tax law never expires (Owl still ends the senior bonus
    deduction after 2028);
 3. V0h spends down only the HSA balance beyond what later years' medical costs will use;
-4. the base plan, B0h, may draw the HSA for anything from 65, still last, with no floor.
+4. the base plan, B0h, may draw the HSA for anything from 65, still last, with no floor;
+5. from 65, V0h's top-up draws the HSA beyond the year's medical costs only after Roth.
 
 For each MVP1 record this runs the engine's own code: Owl through `owl_engines` (its
 need and optimum solves, under scenario library 0 for the 2032 law and the engine's
@@ -24,26 +27,32 @@ steps, each on the previous step's settings:
 - **decision 2:** the law never expires (Owl solves again);
 - **decision 1:** the exact target (the same Owl solve);
 - **decision 3:** the floor beyond medical costs (the same solve);
-- **decision 4:** the base plan by B0h. This is the engine as it stands.
+- **decision 4:** the base plan by B0h;
+- **decision 5:** V0h's top-up draws the HSA beyond medical costs after Roth (the same
+  solve). This is the engine as it stands.
 
 The first step is checked figure by figure against MVP1 step 3's ``replay_table.json``
 (``--step3-table PATH``, or else read from commit 8e1db67 with ``git show``), and the
 last against the current ``replay_table.json`` next to this file. The output records
 each step's settings and the step-3 table's provenance (`settings`). Decisions 1 and 3
-are also taken in the other order, to show how much the order matters. Each decision is
-also measured on the mean path (the single path of the rates the plan was solved at):
-Owl's plans and federal tax under each law, the conversions the income cap cuts at each
-target (under the engine's floor and the even one), the last year of each floor, and the
-base plan's unfunded years with HSA money left. Two checks run on every record: the HSA
-ends at zero on every funded path of V0h from 65 under both floors, and B0h equals B0 bit
-for bit on every path on which it never draws the HSA beyond the year's medical costs.
+are also taken in the other order, to show how much the order matters. Decisions 1 to 4
+are measured with the top-up order of their day (all of the HSA before Roth). Each
+decision is also measured on the mean path (the single path of the rates the plan was
+solved at): Owl's plans and federal tax under each law, the conversions the income cap
+cuts at each target (under the floor beyond medical costs and the even one), the last
+year of each floor, the base plan's unfunded years with HSA money left, and V0h's under
+each top-up order. Decision 5 is also measured on every path: the paths on which the two
+orders differ, and the paths on which a planned HSA draw from 65 finds the HSA already
+empty (`hsa_emptied`). Two checks run on every record: the HSA ends at zero on every
+funded path of V0h from 65 under both floors, and B0h equals B0 bit for bit on every path
+on which it never draws the HSA beyond the year's medical costs.
 Writes ``decision_effects.json`` and ``decision_effects.md`` next to this file.
 
     OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.decision_effects \\
         [--workers 4] [--step3-table PATH]
     uv run python -m benchmark.mvp1.decision_effects --markdown-only
 
-No model tokens; about twenty-five minutes on four workers.
+No model tokens; about thirty minutes on three workers.
 """
 
 from __future__ import annotations
@@ -67,24 +76,43 @@ from .tax_check import base_effect, cap_effect, floor_effect, heirs, loop_exit
 
 HERE = Path(__file__).resolve().parent
 LAWS = ("2032", "never")
+# V0h's top-up order from 65 (`Variant.hsa_beyond_medical_after_roth`): all of the HSA
+# before Roth, or the HSA beyond the year's medical costs after Roth (since 2026-12-10).
+TOP_UPS = {"before_roth": False, "after_roth": True}
 # The steps, in order: what each one adds, then the law Owl solves under, the optimized
-# plan's income target and HSA floor, and the base plan's rule.
+# plan's income target and HSA floor, the base plan's rule, and V0h's top-up order.
 STEPS = {
-    "step3": ("MVP1 step 3", "2032", "owl", "even", "B0"),
-    "law": ("Decision 2: the law never expires", "never", "owl", "even", "B0"),
-    "target": ("Decision 1: the exact target", "never", "exact", "even", "B0"),
-    "floor": ("Decision 3: the floor beyond medical", "never", "exact", "beyond_medical", "B0"),
+    "step3": ("MVP1 step 3", "2032", "owl", "even", "B0", "before_roth"),
+    "law": ("Decision 2: the law never expires", "never", "owl", "even", "B0", "before_roth"),
+    "target": ("Decision 1: the exact target", "never", "exact", "even", "B0", "before_roth"),
+    "floor": (
+        "Decision 3: the floor beyond medical",
+        "never",
+        "exact",
+        "beyond_medical",
+        "B0",
+        "before_roth",
+    ),
     "base_hsa": (
-        "Decision 4: the base plan's HSA (now)",
+        "Decision 4: the base plan's HSA",
         "never",
         "exact",
         "beyond_medical",
         "B0h",
+        "before_roth",
+    ),
+    "hsa_order": (
+        "Decision 5: the HSA after Roth (now)",
+        "never",
+        "exact",
+        "beyond_medical",
+        "B0h",
+        "after_roth",
     ),
 }
 # Decisions 1 and 3 in the other order: the floor first, at Owl's charged target.
-FLOOR_FIRST = ("never", "owl", "beyond_medical")
-FINAL = "base_hsa"
+FLOOR_FIRST = ("never", "owl", "beyond_medical", "before_roth")
+FINAL = "hsa_order"
 # MVP1 step 3's committed replay table, which the first step is checked against, and the
 # engine that made it (ADAPTER_VERSION 6, REPLAY_VERSION replay2-v0hr20261208).
 STEP3_COMMIT = "8e1db67"
@@ -100,9 +128,10 @@ DETAIL = (
 
 def settings() -> dict:
     """What each step ran under, for the output: the scenario library Owl solved in (by
-    its version), the optimized plan's income target and V0h's HSA floor, and the base
-    plan's rule; and where the step-3 table it is checked against came from. Every step
-    runs this engine's code; the 2032 law is scenario library 0 (`study.library`)."""
+    its version), the optimized plan's income target, V0h's HSA floor and top-up order,
+    and the base plan's rule; and where the step-3 table it is checked against came from.
+    Every step runs this engine's code; the 2032 law is scenario library 0
+    (`study.library`)."""
     from analyst_agent.engines.owl import market
     from analyst_agent.engines.owl.replay import rule
 
@@ -111,12 +140,18 @@ def settings() -> dict:
     libraries = {"2032": study.LIBRARY_VERSION, "never": market.LIBRARY_VERSION}
     bases = {"B0": rule.B0.name, "B0h": rule.B0H.name}
 
-    def one(law_name: str, target: str, floor: str, base: str | None) -> dict:
-        row = {"library": libraries[law_name], "income_target": target, "hsa_floor": floor}
+    def one(law_name: str, target: str, floor: str, base: str | None, top_up: str) -> dict:
+        row = {
+            "library": libraries[law_name],
+            "income_target": target,
+            "hsa_floor": floor,
+            "hsa_top_up": top_up,
+        }
         return row if base is None else row | {"base_rule": bases[base]}
 
     steps = {step: one(*v[1:]) for step, v in STEPS.items()}
-    steps["floor_first"] = one(*FLOOR_FIRST, None)
+    law_name, target, floor, top_up = FLOOR_FIRST
+    steps["floor_first"] = one(law_name, target, floor, None, top_up)
     return {
         "steps": steps,
         "step3_table": {
@@ -261,6 +296,64 @@ def _b0h_against_b0(side) -> dict:
     return {"paths_taxing_hsa": int(taxed.sum()), "other_paths_identical": bool(same)}
 
 
+def v0h(floor: str, top_up: str):
+    """V0h with this HSA floor and top-up order (`TOP_UPS`): the engine's own rule when
+    both are its own."""
+    from analyst_agent.engines.owl.replay import rule
+
+    after = TOP_UPS[top_up]
+    if (floor, after) == (rule.V0H.hsa_spend_down, rule.V0H.hsa_beyond_medical_after_roth):
+        return rule.V0H
+    return dataclasses.replace(
+        rule.V0H,
+        name=f"V0h-{floor}-{top_up}",
+        label=f"V0h with the HSA floor {floor} and the top-up order {top_up}",
+        hsa_spend_down=floor,
+        hsa_beyond_medical_after_roth=after,
+    )
+
+
+def hsa_emptied(P, out: dict) -> float:
+    """The share of paths on which a planned HSA draw from 65 finds the HSA already
+    empty: a year from the holder's 65 whose planned draw is above `rule.EMPTY` and whose
+    start-of-year balance is at most that (``out`` is `rule.replay_v` with its detail).
+    Under a spend-down floor `rule.replay_v` does not count this against the plan."""
+    from analyst_agent.engines.owl.replay import rule
+
+    N, n65 = int(P.N), int(P.n65)
+    if n65 >= N:
+        return 0.0
+    planned = np.asarray(P.w_plan[3, n65:N]) > rule.EMPTY
+    empty = out["bal_n"][:, 3, n65:N] <= rule.EMPTY
+    return float((empty & planned[None, :]).any(axis=1).mean())
+
+
+def _top_up_paths(side) -> dict:
+    """V0h at the exact target with the floor beyond medical costs under each top-up
+    order, on every path (`rule.replay_v` with its yearly detail): the paths on which the
+    two orders draw differently in some year, and under each order (and under the even
+    floor, the order before 2026-12-10) the share of paths `hsa_emptied` counts."""
+    from analyst_agent.engines.owl import replay
+    from analyst_agent.engines.owl.replay import rule
+
+    R = replay.rule_inputs(side["case"], side["plans"]["exact"], side["target"])
+    runs = {
+        top_up: rule.replay_v(
+            R, side["rates"], v0h("beyond_medical", top_up), rule.PRIMARY, detail=True
+        )
+        for top_up in TOP_UPS
+    }
+    even = rule.replay_v(R, side["rates"], v0h("even", "before_roth"), rule.PRIMARY, detail=True)
+    differ = (runs["before_roth"]["w_n"] != runs["after_roth"]["w_n"]).any(axis=(1, 2))
+    return {
+        "paths_differ": int(differ.sum()),
+        "hsa_emptied": {
+            "even_before_roth": hsa_emptied(R.P, even),
+            **{top_up: hsa_emptied(R.P, out) for top_up, out in runs.items()},
+        },
+    }
+
+
 def _one(rid: str) -> dict:
     from analyst_agent.config import Settings
     from analyst_agent.counterfactual import SolveFailed
@@ -286,18 +379,13 @@ def _one(rid: str) -> dict:
     except SolveFailed as error:
         return row | {"status": "cannot_represent", "note": str(error)}
 
-    def v0h(floor: str):
-        if floor == rule.V0H.hsa_spend_down:
-            return rule.V0H
-        return dataclasses.replace(rule.V0H, name=f"V0h-{floor}", hsa_spend_down=floor)
-
     base_rules = {"B0": rule.B0, "B0h": rule.B0H}
     paths: dict = {}
-    for step, (_, law_name, target_kind, floor, base_rule) in STEPS.items():
+    for step, (_, law_name, target_kind, floor, base_rule, top_up) in STEPS.items():
         side = sides[law_name]
         case, plan_in = side["case"], side["plans"][target_kind]
         started = time.monotonic()
-        optimized = _sim(case, plan_in, v0h(floor), side)
+        optimized = _sim(case, plan_in, v0h(floor, top_up), side)
         base_key = (law_name, base_rule)
         base = next(
             (paths[s]["base"] for s, v in STEPS.items() if s in paths and (v[1], v[4]) == base_key),
@@ -307,13 +395,14 @@ def _one(rid: str) -> dict:
             base = _sim(case, None, base_rules[base_rule], side)
         paths[step] = {"optimized": optimized, "base": base}
         paths[step]["wall_s"] = round(time.monotonic() - started, 2)
-    law_name, target_kind, floor = FLOOR_FIRST
+    law_name, target_kind, floor, top_up = FLOOR_FIRST
     side = sides[law_name]
     paths["floor_first"] = {
-        "optimized": _sim(side["case"], side["plans"][target_kind], v0h(floor), side)
+        "optimized": _sim(side["case"], side["plans"][target_kind], v0h(floor, top_up), side)
     }
 
-    # The mean path. Decision 2: federal tax under each law, the optimized plan by the
+    # The mean path. Decisions 1 to 4 with V0h's top-up order of their day (all of the
+    # HSA before Roth). Decision 2: federal tax under each law, the optimized plan by the
     # step-3 rule (Owl's charged target, even floor) and the base plan by B0.
     mean: dict = {"federal": {}}
     for law_name in LAWS:
@@ -321,7 +410,9 @@ def _one(rid: str) -> dict:
         case, target = side["case"], side["target"]
         mean["federal"][law_name] = {
             "optimized": _federal(
-                replay.yearly(case, side["plans"]["owl"], target=target, variant=v0h("even"))
+                replay.yearly(
+                    case, side["plans"]["owl"], target=target, variant=v0h("even", "before_roth")
+                )
             ),
             "base": _federal(replay.yearly(case, None, target=target, variant=rule.B0)),
         }
@@ -329,10 +420,10 @@ def _one(rid: str) -> dict:
     case, target, nu = side["case"], side["target"], side["case"].nu
     year0 = int(side["years"][0])
     # Decision 1: V0h at each target, against the same rule without its cap, with the
-    # engine's floor (beyond medical) and with the even floor (as in the steps).
+    # floor beyond medical costs and with the even floor (as in the steps).
     mean["income_cap"] = {}
     for floor in ("beyond_medical", "even"):
-        variant = v0h(floor)
+        variant = v0h(floor, "before_roth")
         uncapped = replay.yearly(
             case, side["plans"]["exact"], target=target,
             variant=dataclasses.replace(variant, name=f"{variant.name}-uncapped", income_cap=False),
@@ -356,7 +447,9 @@ def _one(rid: str) -> dict:
     n65 = int(replay.rule_inputs(case, side["plans"]["exact"], target).P.n65)
     mean["floors"] = {
         floor: floor_effect(
-            replay.yearly(case, side["plans"]["exact"], target=target, variant=v0h(floor)),
+            replay.yearly(
+                case, side["plans"]["exact"], target=target, variant=v0h(floor, "before_roth")
+            ),
             nu,
             side["owl_hsa"],
             n65,
@@ -368,9 +461,22 @@ def _one(rid: str) -> dict:
         name: base_effect(replay.yearly(case, None, target=target, variant=variant), nu)
         for name, variant in base_rules.items()
     }
-    # The HSA left at the end on funded paths, and B0h against B0 path by path.
+    # Decision 5: V0h at the exact target with the floor beyond medical costs under each
+    # top-up order, by the measures `base_effect` takes of the base plan (the unfunded
+    # years with HSA money left, the HSA taxed as ordinary income, the estate).
+    mean["top_up"] = {
+        top_up: base_effect(
+            replay.yearly(
+                case, side["plans"]["exact"], target=target, variant=v0h("beyond_medical", top_up)
+            ),
+            nu,
+        )
+        for top_up in TOP_UPS
+    }
+    # The HSA left at the end on funded paths (the even floor, and the engine's V0h), and
+    # B0h against B0 path by path.
     hsa_left = {
-        "V0h-even": _hsa_left(case, side["plans"]["exact"], v0h("even"), side),
+        "V0h-even": _hsa_left(case, side["plans"]["exact"], v0h("even", "before_roth"), side),
         "V0h": _hsa_left(case, side["plans"]["exact"], rule.V0H, side),
         "B0": _hsa_left(case, None, rule.B0, side),
         "B0h": _hsa_left(case, None, rule.B0H, side),
@@ -383,6 +489,7 @@ def _one(rid: str) -> dict:
         "mean_path": mean,
         "hsa_left": hsa_left,
         "b0h_against_b0": _b0h_against_b0(side),
+        "top_up_paths": _top_up_paths(side),
     }
 
 
@@ -603,8 +710,8 @@ def brief(rows: list[dict]) -> list[str]:
         + ". Base success: "
         + success("step3", "law", "base")
         + ".",
-        f"- **Decision 1, the exact target.** On the mean path of V0h as the engine runs "
-        f"it (floor beyond medical costs), the cap at Owl's charged target cut conversions "
+        f"- **Decision 1, the exact target.** On the mean path of V0h with the floor "
+        f"beyond medical costs, the cap at Owl's charged target cut conversions "
         f"on {_count(len(_cuts(rows, 'owl')), 'record')} "
         f"({_money(_cut_total(rows, 'owl'))} in all), at the exact target on "
         f"{len(_cuts(rows, 'exact'))} ({_money(_cut_total(rows, 'exact'))}). With the even "
@@ -629,6 +736,17 @@ def brief(rows: list[dict]) -> list[str]:
         + success("floor", "base_hsa", "base")
         + ". Years the base plan's mean path does not fund while the HSA still holds money: "
         f"{hsa_left['B0']} under B0, {hsa_left['B0h']} under B0h.",
+        "- **Decision 5, the HSA beyond medical costs after Roth.** Optimized success: "
+        + success("base_hsa", "hsa_order", "optimized")
+        + "; median heirs "
+        + _moved(
+            _col(rows, "base_hsa", "optimized", "median_net_to_heirs"),
+            _col(rows, "hsa_order", "optimized", "median_net_to_heirs"),
+            money=True,
+        )
+        + ". Records with more than 5% of paths on which a planned HSA draw from 65 finds "
+        f"the HSA empty: {_emptied(rows, 'before_roth')} with the HSA before Roth, "
+        f"{_emptied(rows, 'after_roth')} with the part beyond medical costs after Roth.",
     ]
 
 
@@ -747,8 +865,8 @@ def _decision_1(rows: list[dict]) -> list[str]:
         "## Decision 1: the exact income-cap target",
         "",
         "Current law, the same Owl solve: the optimized plan by V0h at Owl's charged target "
-        "and at the exact one, with the engine's HSA floor (beyond medical costs) and with "
-        "the even floor of the step-by-step table. On the mean path, each against the same "
+        "and at the exact one, with the HSA floor beyond medical costs and with the even "
+        "floor of the step-by-step table. On the mean path, each against the same "
         "rule without its cap; on the 1,000 paths, the step that changes only the target.",
         "",
         "- Owl's charged ordinary income differs from the exact by more than $50 in a year "
@@ -761,7 +879,7 @@ def _decision_1(rows: list[dict]) -> list[str]:
         + ".",
     ]
     for floor, label, before, after in (
-        ("beyond_medical", "With the floor beyond medical costs (V0h as the engine runs it)",
+        ("beyond_medical", "With the floor beyond medical costs (decision 3)",
          "floor_first", "floor"),
         ("even", "With the even floor (the order of the step-by-step table)", "law", "target"),
     ):  # fmt: skip
@@ -824,8 +942,9 @@ def _decision_3(rows: list[dict]) -> list[str]:
         "",
         "Current law, the same Owl solve, the exact target: the optimized plan by V0h with "
         "the even floor (the whole balance over the years left) and with the floor beyond "
-        "medical costs (the engine's). The last year is the plan's last; Owl's planned HSA "
-        "draw is in its own plan.",
+        "medical costs, both with the top-up drawing all of the HSA before Roth. The last "
+        "year is the plan's last; Owl's planned HSA draw is in its own plan. The HSA left "
+        "at the end under the floor beyond medical costs is the engine's V0h's.",
         "",
     ]
     for floor, label in (("even", "Even floor"), ("beyond_medical", "Beyond medical")):
@@ -936,26 +1055,118 @@ def _decision_4(rows: list[dict]) -> list[str]:
     return lines
 
 
+def _emptied(rows: list[dict], key: str, share: float = 0.05) -> int:
+    """The records with more than ``share`` of paths on which a planned HSA draw from 65
+    finds the HSA empty, V0h under one top-up order (`hsa_emptied`)."""
+    return sum(r["top_up_paths"]["hsa_emptied"][key] > share for r in rows)
+
+
+def _decision_5(rows: list[dict]) -> list[str]:
+    differ = [r["top_up_paths"]["paths_differ"] for r in rows]
+    success = [
+        a - b
+        for a, b in zip(
+            _col(rows, "hsa_order", "optimized"), _col(rows, "base_hsa", "optimized"), strict=True
+        )
+    ]
+    heirs_moved = [
+        a - b
+        for a, b in zip(
+            _col(rows, "hsa_order", "optimized", "median_net_to_heirs"),
+            _col(rows, "base_hsa", "optimized", "median_net_to_heirs"),
+            strict=True,
+        )
+    ]
+    figures = sum(
+        r["paths"]["hsa_order"]["optimized"]["figures"]
+        != r["paths"]["base_hsa"]["optimized"]["figures"]
+        for r in rows
+    )
+    lines = [
+        "## Decision 5: the HSA beyond medical costs after Roth",
+        "",
+        "Decided on 2026-12-10. Current law, the same Owl solve, the exact target, the floor "
+        "beyond medical costs: the optimized plan by V0h with the top-up drawing all of "
+        "the HSA before Roth (taxable, pre-tax, HSA, Roth) and with the engine's order "
+        "from 65 (taxable, pre-tax, the HSA within the year's medical costs, Roth, then "
+        "the HSA beyond them). Before 65 the two are the same. The base plan is not "
+        "changed.",
+        "",
+    ]
+    for top_up, label in (("before_roth", "HSA before Roth"), ("after_roth", "After Roth")):
+        v = [r["mean_path"]["top_up"][top_up] for r in rows]
+        taxed = [x for x in v if x["hsa_taxable_years"]]
+        left = [x["unfunded_years_with_hsa_left"] for x in v]
+        lines.append(
+            f"- {label}, mean path: not funded on "
+            f"{_count(sum(not x['mean_path']['funded'] for x in v), 'record')}; unfunded "
+            f"years with HSA money left at the year's end {sum(left)}; HSA money taxed as "
+            f"ordinary income on {_count(len(taxed), 'record')}"
+            + (f", {_money(sum(x['hsa_taxable'] for x in taxed))} in all" if taxed else "")
+            + "."
+        )
+    mean_same = sum(
+        r["mean_path"]["top_up"]["before_roth"] == r["mean_path"]["top_up"]["after_roth"]
+        for r in rows
+    )
+    lines += [
+        f"- The mean path's measures are the same under both orders on {mean_same} of "
+        f"{len(rows)} records.",
+        f"- On the 1,000 paths the two orders draw differently in some year on "
+        f"{sum(differ):,} of the {len(rows) * 1000:,} paths, on "
+        f"{_count(sum(x > 0 for x in differ), 'record')} (at most {max(differ)} on one).",
+        "- A planned HSA draw from 65 that finds the HSA empty: the replay does not count it "
+        "against the plan, because the floor spends the HSA down on purpose. Records with "
+        "more than 5% of paths on which it happens: "
+        f"{_emptied(rows, 'even_before_roth')} with the even floor, "
+        f"{_emptied(rows, 'before_roth')} with the floor beyond medical costs and the HSA "
+        f"before Roth, {_emptied(rows, 'after_roth')} with the part beyond medical costs "
+        "after Roth.",
+        "- Optimized success "
+        + _moved(_col(rows, "base_hsa", "optimized"), _col(rows, "hsa_order", "optimized"))
+        + "; median heirs "
+        + _moved(
+            _col(rows, "base_hsa", "optimized", "median_net_to_heirs"),
+            _col(rows, "hsa_order", "optimized", "median_net_to_heirs"),
+            money=True,
+        )
+        + f". All seven figures are the same on {_count(len(rows) - figures, 'record')}.",
+        f"- Records whose success changed: {_named(rows, success)}.",
+        "- Records whose median heirs changed: "
+        + (
+            ", ".join(
+                f"{r['record_id']} {_change(x)}"
+                for r, x in sorted(zip(rows, heirs_moved, strict=True), key=lambda t: -t[1])
+                if x
+            )
+            or "none"
+        )
+        + ".",
+        "",
+    ]
+    return lines
+
+
 def _by_record(rows: list[dict]) -> list[str]:
     lines = [
         "## By record",
         "",
         "Success on the 1,000 paths. The optimized plan (V0h): at step 3, then after "
-        "decisions 2 (law), 1 (target) and 3 (floor, now). The base plan: at step 3, after "
-        "decision 2, and after decision 4 (now). Then the optimized plan's lead over the "
-        "base plan, Owl's solve under each law (what it solved for, its loop exit), the "
-        "cap's cut on the mean path at Owl's charged / the exact target (current law, V0h "
-        "with the floor beyond medical costs), and, "
-        "for a plan solved for the most it can spend, its last year on the mean path (the "
-        "share of the need funded, even floor / beyond medical).",
+        "decisions 2 (law), 1 (target), 3 (floor) and 5 (top-up, now). The base plan: at "
+        "step 3, after decision 2, and after decision 4 (now). Then the optimized plan's "
+        "lead over the base plan, Owl's solve under each law (what it solved for, its "
+        "loop exit), the cap's cut on the mean path at Owl's charged / the exact target "
+        "(current law, V0h with the floor beyond medical costs), and, for a plan solved "
+        "for the most it can spend, its last year on the mean path (the share of the need "
+        "funded, even floor / beyond medical).",
         "",
-        "| Record | V0h step 3 | Law | Target | Floor | Base step 3 | Law | B0h "
+        "| Record | V0h step 3 | Law | Target | Floor | Top-up | Base step 3 | Law | B0h "
         "| Lead step 3 / now | Owl solved for, 2032 / never | Owl's loop, 2032 / never "
         "| Cap cut, Owl's / exact | Last year, even / beyond |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---:|---|",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---:|---|",
     ]
     for r in rows:
-        o = [_fig(r, s, "optimized") for s in ("step3", "law", "target", "floor")]
+        o = [_fig(r, s, "optimized") for s in ("step3", "law", "target", "floor", FINAL)]
         b = [_fig(r, s, "base") for s in ("step3", "law", "base_hsa")]
         floors = r["mean_path"]["floors"]
         last = ""
@@ -982,18 +1193,20 @@ def _markdown(saved: dict) -> str:
     refused = [r for r in rows if r["status"] != "answered"]
     checks = saved.get("checks") or {}
     lines = [
-        "# What each decision of 2026-12-09 changed",
+        "# What each decision of 2026-12-09 and 2026-12-10 changed",
         "",
         f"Owl plans pinned to {saved['planning_date']}; market set `{MARKET_SET}` (1,000 "
         "paths, seed 1001); written by `benchmark/mvp1/decision_effects.py`."
         + _versions_line(saved.get("versions")),
         "",
         "MVP1 step 3 ran Owl with the 2025 tax law ending in 2032, held the optimized "
-        "plan's ordinary income to what Owl charged, spent its HSA down evenly from 65, and "
-        "replayed the base plan with HSA draws capped at each year's medical costs. The "
-        "four decisions changed each of these. Their effects are measured in steps, each on "
-        "the previous step's settings, so the steps add up to the change from step 3 to "
-        "the engine now:",
+        "plan's ordinary income to what Owl charged, spent its HSA down evenly from 65, "
+        "let its top-up draw all of the HSA before Roth, and replayed the base plan with "
+        "HSA draws capped at each year's medical costs. The four decisions of 2026-12-09 "
+        "changed the first, second, third and last of these, and the decision of "
+        "2026-12-10 the top-up. Their effects are measured in steps, each on the previous "
+        "step's settings, so the steps add up to the change from step 3 to the engine now. "
+        "Decisions 1 to 4 are measured with the top-up of their day:",
         "",
         "1. **Decision 2, the 2025 tax law never expires:** Owl solves each plan again "
         "under current law. Before, the brackets and the smaller standard deduction from "
@@ -1009,6 +1222,11 @@ def _markdown(saved: dict) -> str:
         "4. **Decision 4, the base plan's HSA for any use from 65:** the base plan may draw "
         "all of its HSA from 65, still last, the part above the year's medical costs taxed "
         "as ordinary income, with no spend-down. Same paths.",
+        "5. **Decision 5 (2026-12-10), the HSA beyond medical costs after Roth:** from 65 "
+        "the optimized plan's top-up draws taxable, pre-tax, the HSA within the year's "
+        "medical costs, Roth, and only then the HSA beyond them. Before, it drew all of "
+        "the HSA before Roth, so a short year could spend the reserve the floor keeps back "
+        "for later medical costs. Same Owl solve.",
         "",
         "Success is the share of the 1,000 paths on which the plan funds the target in "
         "every year (a path short by less than the solve's precision counts as funded). "
@@ -1067,6 +1285,7 @@ def _markdown(saved: dict) -> str:
     lines += _decision_1(answered)
     lines += _decision_3(answered)
     lines += _decision_4(answered)
+    lines += _decision_5(answered)
     lines += _by_record(answered)
     if refused:
         lines += ["", "## Handed off", ""]
@@ -1089,12 +1308,14 @@ def _settings_lines(recorded: dict | None) -> list[str]:
         f"MVP1 step 3's `{t['path']}` at commit {t['commit']}, made by engine "
         f"`{t['engine']}` under rules revision {t['rules_revision']}.",
         "",
-        "| Step | Scenario library | Income target | V0h's HSA floor | Base plan's rule |",
-        "|---|---|---|---|---|",
+        "| Step | Scenario library | Income target | V0h's HSA floor | V0h's HSA top-up "
+        "| Base plan's rule |",
+        "|---|---|---|---|---|---|",
     ]
     for step, v in recorded["steps"].items():
         lines.append(
             f"| {labels[step]} | `{v['library']}` | {v['income_target']} | {v['hsa_floor']} "
+            f"| {v['hsa_top_up']} "
             f"| {v.get('base_rule', '(not replayed: optimized plan only)')} |"
         )
     return lines + [""]

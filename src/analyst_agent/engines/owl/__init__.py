@@ -15,10 +15,11 @@ Owl optimizes; it does not simulate. The simulator is the replay (`replay/`): th
 optimized plan's own rule, V0h, and the fixed order for the base plan, B0h, played
 forward on every market path with no Owl solve and no hindsight. V0h is the study's V0
 with the HSA paying for anything from 65 (since MVP1 step 2b) and spent down by the
-plan's end, beyond what later years' medical costs will use (since 2026-12-09). B0h is
-the study's B0 with the HSA paying for anything from 65, still drawn last, with no
-spend-down (since 2026-12-09). A plan the replay does not cover is handed to the
-advisor with a note (`replay.gate`).
+plan's end, beyond what later years' medical costs will use (since 2026-12-09); its
+top-up draws the HSA beyond the year's medical costs only after Roth (since
+2026-12-10). B0h is the study's B0 with the HSA paying for anything from 65, still
+drawn last, with no spend-down (since 2026-12-09). A plan the replay does not cover is
+handed to the advisor with a note (`replay.gate`).
 
 Plans are Owl cases (`case.OWL_SCHEMA`); see `case.py` for the body, `market.py` for
 the assumptions and scenario library, `core.py` for how Owl's figures are made and
@@ -74,7 +75,9 @@ ADAPTER_VERSION = "7"
 # replay3 (2026-12-09): V0h spends down only the HSA balance beyond what later years'
 # medical costs will use, and the base plan is replayed by B0h, B0 with the HSA for any
 # use from 65 and no spend-down.
-REPLAY_VERSION = "replay3-v0hb0hr20261209"
+# replay4 (2026-12-10): V0h's top-up draws the HSA beyond the year's medical costs only
+# after Roth; the base plan's B0h is unchanged.
+REPLAY_VERSION = "replay4-v0hb0hr20261210"
 
 __all__ = ["OWL_SCHEMA", "OwlCore", "OwlCase", "owl_engines", "owl_library"]
 

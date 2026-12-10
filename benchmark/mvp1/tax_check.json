@@ -1,11 +1,11 @@
 {
  "planning_date": "2026-12-06",
  "versions": {
-  "engine": "owl-2026.11.19+adapter7+replay3-v0hb0hr20261209",
+  "engine": "owl-2026.11.19+adapter7+replay4-v0hb0hr20261210",
   "library": "owl-placeholder-1"
  },
- "workers": 4,
- "total_s": 70.6,
+ "workers": 3,
+ "total_s": 70.3,
  "rows": [
   {
    "record_id": "BR-7_r0",

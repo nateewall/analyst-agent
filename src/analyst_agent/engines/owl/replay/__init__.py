@@ -11,7 +11,9 @@ from the year its holder turns 65 changed in both (`RULE_REVISION`). In both the
 then pays for anything, and the part of a draw above the year's medical costs is
 taxed as ordinary income (V0h since MVP1 step 2b, B0h since 2026-12-09). V0h also
 spends the HSA down by the plan's end, and since 2026-12-09 spends only the balance
-beyond what later years' medical costs will use (`rule.hsa_reserve`). B0h draws the
+beyond what later years' medical costs will use (`rule.hsa_reserve`). Its top-up draws
+taxable, pre-tax, the HSA within the year's medical costs, Roth, and only then the HSA
+beyond them (since 2026-12-10; before, all of the HSA came before Roth). B0h draws the
 HSA last, as B0 does, with no floor. V0 and B0 are kept as the study has them
 (`STUDY_REVISION`); the goldens run them by name.
 
@@ -73,8 +75,9 @@ STUDY_REVISION = "2026-12-06b"
 # The engine's rules: V0h for a strategy (since MVP1 step 2b), B0h for the plan as it
 # stands. 2026-12-09: V0h's HSA floor spends only the balance beyond what later years'
 # medical costs will use, and the base plan's rule is B0h, B0 with the HSA for any use
-# from 65 (it was B0).
-RULE_REVISION = "2026-12-09"
+# from 65 (it was B0). 2026-12-10: V0h's top-up draws the HSA beyond the year's medical
+# costs only after Roth (it drew all of the HSA before Roth).
+RULE_REVISION = "2026-12-10"
 
 __all__ = [
     "B0",

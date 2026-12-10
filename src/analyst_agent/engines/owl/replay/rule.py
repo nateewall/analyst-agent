@@ -22,21 +22,23 @@ Four rules, two of them the study's and two the engine's:
 - **V0h, V0 with the HSA spent down from 65** (the optimized plan in the engine, since
   MVP1 step 2b). V0 until the year the HSA holder turns 65 (`Params.n65`). From that
   year the HSA pays for anything. The plan's own HSA share still stays within the
-  year's medical costs, as Owl planned it; the top-up has no medical cap. Each year
-  also draws at least the HSA's start-of-year balance beyond its reserve, over the plan
-  years left: max(0, balance - reserve) / (N - n), the reserve being what the later
-  plan years' medical costs will use (`hsa_reserve`; since 2026-12-09). So the floor
-  never takes the HSA below what later years' medical costs will draw from it
-  tax-free, it spends only the rest, the last year (reserve 0) draws all of it, and
-  the HSA ends the plan empty. (MVP1 step 2b's floor, the whole balance over the years
-  left, is `Variant.hsa_spend_down` "even", kept for comparison.) The part of a year's
-  draw up to its medical costs stays tax-free; the rest is ordinary income
-  (`params.year_taxes`). A draw above the year's need goes to taxable, as any surplus
-  does. The income cap reads ordinary income without the HSA's taxable part
-  (`Variant.hsa_in_income_cap`). From that year an empty HSA is not counted as a
-  planned draw from an empty account, since the rule spends it down on purpose. A
-  holder who does not reach 65 within the plan keeps the cap in every year and has no
-  floor, so V0h is V0 for them.
+  year's medical costs, as Owl planned it. The top-up draws taxable, pre-tax, the HSA
+  up to what is left of the year's medical costs, Roth, and only then the HSA beyond
+  them (`Variant.hsa_beyond_medical_after_roth`; since 2026-12-10, before which all of
+  the HSA came before Roth). Each year also draws at least the HSA's start-of-year
+  balance beyond its reserve, over the plan years left: max(0, balance - reserve) /
+  (N - n), the reserve being what the later plan years' medical costs will use
+  (`hsa_reserve`; since 2026-12-09). So the floor never takes the HSA below what later
+  years' medical costs will draw from it tax-free, it spends only the rest, the last
+  year (reserve 0) draws all of it, and the HSA ends the plan empty. (MVP1 step 2b's
+  floor, the whole balance over the years left, is `Variant.hsa_spend_down` "even",
+  kept for comparison.) The part of a year's draw up to its medical costs stays
+  tax-free; the rest is ordinary income (`params.year_taxes`). A draw above the year's
+  need goes to taxable, as any surplus does. The income cap reads ordinary income
+  without the HSA's taxable part (`Variant.hsa_in_income_cap`). From that year an empty
+  HSA is not counted as a planned draw from an empty account, since the rule spends it
+  down on purpose. A holder who does not reach 65 within the plan keeps the cap in
+  every year and has no floor, so V0h is V0 for them.
 - **B0, the fixed order** (the study's rule for the base plan). No conversion and no
   planned draw: the RMD, then taxable, pre-tax beyond the RMD, Roth and HSA, in that
   order, each year found by the same top-up. The HSA pays at most the year's medical
@@ -143,6 +145,14 @@ class Variant:
     # matters only in a year whose spend-down floor is above its medical costs. Off in
     # V0h. On 16 benchmark records both give the same figures (MVP1 step 2b).
     hsa_in_income_cap: bool = False
+    # From that year, the top-up draws the HSA at its place in the order only up to what
+    # is left of the year's medical costs (tax-free), and the rest of it after Roth (as
+    # ordinary income): taxable, pre-tax, the HSA within the medical costs, Roth, the HSA
+    # beyond them (V0h, since 2026-12-10). Roth money is tax-free either way, while HSA
+    # money beyond the medical costs is taxed, and drawing it before Roth can spend the
+    # reserve the "beyond_medical" floor keeps back for later medical costs. Needs the
+    # HSA before Roth in `order`.
+    hsa_beyond_medical_after_roth: bool = False
 
     def __post_init__(self):
         if self.step1 not in ("shares", "none"):
@@ -158,6 +168,13 @@ class Variant:
             raise ValueError("Variant.hsa_spend_down needs hsa_any_use_after_65")
         if self.hsa_in_income_cap and not (self.income_cap and self.hsa_any_use_after_65):
             raise ValueError("Variant.hsa_in_income_cap needs income_cap and hsa_any_use_after_65")
+        if self.hsa_beyond_medical_after_roth and not (
+            self.hsa_any_use_after_65 and self.order.index(3) < self.order.index(2)
+        ):
+            raise ValueError(
+                "Variant.hsa_beyond_medical_after_roth needs hsa_any_use_after_65 and the "
+                "HSA before Roth in the order"
+            )
 
 
 V0 = Variant(
@@ -177,15 +194,19 @@ B0 = Variant(
 # but from the year the holder turns 65 the HSA pays for anything and is spent down by
 # the plan's end. Since 2026-12-09 the floor spends only the balance beyond what later
 # years' medical costs will use (it was the whole balance over the years left, "even").
-# V0 stays the study's rule, for the goldens.
+# Since 2026-12-10 the top-up draws the HSA beyond the year's medical costs only after
+# Roth (before, all of the HSA came before Roth). V0 stays the study's rule, for the
+# goldens.
 V0H = Variant(
     "V0h",
     "shares with guardrails, HSA spent down from 65: V0, but from the year the holder "
     "turns 65 the HSA pays for anything (above the year's medical costs as ordinary "
-    "income) and each year draws at least its balance beyond what later years' medical "
-    "costs will use, over the years left",
+    "income), each year draws at least its balance beyond what later years' medical "
+    "costs will use, over the years left, and the top-up draws taxable, pre-tax, the HSA "
+    "within the year's medical costs, Roth, then the HSA beyond them",
     hsa_any_use_after_65=True,
     hsa_spend_down="beyond_medical",
+    hsa_beyond_medical_after_roth=True,
 )
 # The engine's rule for the plan as it stands, since 2026-12-09: B0, but from the year
 # the holder turns 65 the HSA, still drawn last, pays for anything. No floor. B0 stays
@@ -272,7 +293,8 @@ def hsa_reserve(P: Params, n: int, g: np.ndarray) -> np.ndarray:
 
 
 def order_fill(E, rooms, order):
-    """Spread E (P,) over accounts in order, each up to its room (P, 4)."""
+    """Spread E (P,) over slots in order, each up to its room (P, k): the four accounts,
+    or the accounts with the HSA split in two (`rule_variant`)."""
     take = np.zeros_like(rooms)
     rem = E.copy()
     for j in order:
@@ -488,7 +510,8 @@ def rule_variant(Y: Year, s, V: Variant):
         wcut = np.minimum(over - cut, np.maximum(0.0, w[:, 1] - rmd))
         w[:, 1] = w[:, 1] - wcut
     # 4. shortfall top-up in the rule's order, the HSA limited to the room step one left
-    # (all of its balance once it pays for anything)
+    # (all of its balance once it pays for anything; under `hsa_beyond_medical_after_roth`
+    # the part beyond the year's medical costs comes after Roth, below)
     rmd2 = P.rho[n] * b[:, 1]
     w_base = w.copy()
     w_base[:, 1] = np.minimum(np.maximum(w_base[:, 1], rmd2), b[:, 1] - x)
@@ -519,6 +542,31 @@ def rule_variant(Y: Year, s, V: Variant):
             rooms[:, 3] = whole
             _, w_all, _ = Y.fill(alloc, rooms.sum(axis=1))
             w = np.where(short[:, None], w_all, w)
+    # From 65 under `hsa_beyond_medical_after_roth` (V0h), the HSA's room in the order is
+    # split in two slots: what is left of the year's medical costs after step one's draw,
+    # at the HSA's place, and the rest, after Roth. The year is first filled as before,
+    # all of the HSA at its place, and filled again with the two slots only on the paths
+    # where that drew the HSA beyond the medical costs while Roth still had room. So a
+    # year whose top-up stays within taxable, pre-tax and the HSA's medical room is the
+    # one-slot fill's, bit for bit; where Roth is drawn in full, both orders draw the same.
+    if cap3 is None and V.hsa_beyond_medical_after_roth and np.any(b[:, 3] > 0):
+        medical = np.minimum(rooms[:, 3], np.maximum(0.0, Y.hsa_room() - w_base[:, 3]))
+        take = order_fill(E, rooms, order)
+        again = (take[:, 3] > medical) & (take[:, 2] < rooms[:, 2])
+        if again.any():
+            # slots: 0 taxable, 1 pre-tax, 2 Roth, 3 the HSA within the medical costs,
+            # 4 the HSA beyond them, right after Roth
+            slots = np.column_stack([rooms[:, :3], medical, rooms[:, 3] - medical])
+            after = order.index(2) + 1
+            slot_order = (*order[:after], 4, *order[after:])
+
+            def alloc_slots(E):
+                take = order_fill(E, slots, slot_order)
+                take[:, 3] += take[:, 4]
+                return w_base + take[:, :4], x
+
+            _, w_after, _ = Y.fill(alloc_slots, rooms.sum(axis=1), E0=E)
+            w = np.where(again[:, None], w_after, w)
     return w, x
 
 
@@ -637,8 +685,8 @@ def replay_v(
                 # The rule spends the HSA down on purpose from 65: an empty HSA then says
                 # nothing about the plan. Under "beyond_medical" the floor keeps back what
                 # later years' medical costs will use, but the top-up may still spend
-                # that reserve on anything in a short year, before Roth, and the HSA
-                # still ends the plan empty by design.
+                # that reserve on anything in a short year (in V0h only once Roth is
+                # empty), and the HSA still ends the plan empty by design.
                 planned = planned.copy()
                 planned[3] = False
             empty_draws[:, :4] |= empty & planned[None, :]

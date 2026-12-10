@@ -10,7 +10,8 @@ revision 2026-12-08). Since 2026-12-09 the engine assumes the law never expires
 (library 1), holds the income to the exact ordinary income of the plan's own flows
 (``income_target`` in `analyst_agent.engines.owl.replay.params.plan_inputs`), replays
 the base plan by B0h and spends V0h's HSA down only beyond what later years' medical
-costs will use (`analyst_agent.engines.owl.replay.variant_for`). A test that compares
+costs will use (`analyst_agent.engines.owl.replay.variant_for`); since 2026-12-10 V0h's
+top-up draws the HSA beyond the year's medical costs only after Roth. A test that compares
 with a figure made the old way runs under `apply`, which restores all three for that
 test only, so its figures stay the study's bit for bit. Nothing in the engine reads
 this module.
@@ -36,8 +37,9 @@ V0H_EVEN = dataclasses.replace(
     rule.V0H,
     name="V0h-even",
     label="V0h as of rules revision 2026-12-08: the HSA floor from 65 is its whole "
-    "balance over the plan years left",
+    "balance over the plan years left, and the top-up draws all of the HSA before Roth",
     hsa_spend_down="even",
+    hsa_beyond_medical_after_roth=False,
 )
 # Library 0's tax scenario, which library 1 replaced with tax_cuts_expire.
 _TAX_SCENARIO = Scenario(

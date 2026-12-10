@@ -8,6 +8,7 @@ change to the engine that moves them fails here until the reports are run again.
 tests that solve are skipped unless owlplanner is installed.
 """
 
+import dataclasses
 import json
 from pathlib import Path
 
@@ -19,10 +20,12 @@ from benchmark.mvp1 import decision_effects, need_table, replay_table, study, ta
 
 HERE = Path(__file__).resolve().parent
 TABLES = {"need_table": need_table, "replay_table": replay_table, "tax_check": tax_check}
-# A record on whose mean path each decision shows: Owl solves it differently under each
-# law; the cap at Owl's charged target cuts $591 of its conversions and the exact target
-# none; the even floor leaves its last year $1,820 short and the floor beyond medical
-# costs $54; B0 ends two unfunded years with HSA money left and B0h none.
+# A record on whose mean path each decision of 2026-12-09 shows: Owl solves it
+# differently under each law; the cap at Owl's charged target cuts $591 of its
+# conversions and the exact target none; the even floor leaves its last year $1,820 short
+# and the floor beyond medical costs $54; B0 ends two unfunded years with HSA money left
+# and B0h none. Decision 5 (2026-12-10) leaves its mean path as it was, as it does every
+# record's.
 EVERY_DECISION = "SR-7_r5"
 
 
@@ -89,22 +92,43 @@ def test_a_table_names_the_scenario_library_in_use(pinned, monkeypatch):
 
 def test_each_step_of_decision_effects_changes_one_setting():
     # The settings, in order: the law, the optimized plan's income target, V0h's HSA
-    # floor, the base plan's rule. Each step changes the one its decision names.
+    # floor, the base plan's rule, V0h's top-up order. Each step changes the one its
+    # decision names.
     steps = list(decision_effects.STEPS.values())
     changed = [
-        [k for k in range(1, 5) if before[k] != after[k]]
+        [k for k in range(1, 6) if before[k] != after[k]]
         for before, after in zip(steps, steps[1:], strict=False)
     ]
-    assert changed == [[1], [2], [3], [4]]
+    assert changed == [[1], [2], [3], [4], [5]]
     assert [label.split(":")[0] for label, *_ in steps[1:]] == [
         "Decision 2",
         "Decision 1",
         "Decision 3",
         "Decision 4",
+        "Decision 5",
     ]
     law, target = decision_effects.STEPS["law"], decision_effects.STEPS["target"]
-    assert decision_effects.FLOOR_FIRST == (law[1], law[2], "beyond_medical")
-    assert (target[2], decision_effects.STEPS[decision_effects.FINAL][4]) == ("exact", "B0h")
+    assert decision_effects.FLOOR_FIRST == (law[1], law[2], "beyond_medical", law[5])
+    final = decision_effects.STEPS[decision_effects.FINAL]
+    assert (target[2], final[4], final[5]) == ("exact", "B0h", "after_roth")
+
+
+def test_decision_effects_v0h_is_the_engines_rule_at_the_engines_settings():
+    # Decisions 1 to 4 are measured with the top-up order of their day; the last step
+    # runs the engine's own V0h, and the first study.V0H_EVEN's settings.
+    from analyst_agent.engines.owl.replay import rule
+
+    def named(variant, like):
+        return dataclasses.replace(variant, name=like.name, label=like.label)
+
+    assert decision_effects.v0h("beyond_medical", "after_roth") is rule.V0H
+    old = decision_effects.v0h("beyond_medical", "before_roth")
+    assert not old.hsa_beyond_medical_after_roth
+    assert dataclasses.replace(named(old, rule.V0H), hsa_beyond_medical_after_roth=True) == (
+        rule.V0H
+    )
+    even = decision_effects.v0h("even", "before_roth")
+    assert named(even, study.V0H_EVEN) == study.V0H_EVEN
 
 
 def test_decision_effects_records_what_each_step_ran_under(pinned):
@@ -115,16 +139,19 @@ def test_decision_effects_records_what_each_step_ran_under(pinned):
     from analyst_agent.engines.owl.replay import rule
 
     settings = decision_effects.settings()
+    top_up = {after: name for name, after in decision_effects.TOP_UPS.items()}
     assert settings["steps"]["step3"] == {
         "library": study.LIBRARY_VERSION,
         "income_target": study.INCOME_TARGET,
         "hsa_floor": study.V0H_EVEN.hsa_spend_down,
+        "hsa_top_up": top_up[study.V0H_EVEN.hsa_beyond_medical_after_roth],
         "base_rule": study.variant_for(None).name,
     }
     assert settings["steps"][decision_effects.FINAL] == {
         "library": market.LIBRARY_VERSION,
         "income_target": OwlCore.income_target,
         "hsa_floor": rule.V0H.hsa_spend_down,
+        "hsa_top_up": top_up[rule.V0H.hsa_beyond_medical_after_roth],
         "base_rule": replay.variant_for(None).name,
     }
     assert settings["step3_table"]["rules_revision"] == study.RULE_REVISION
@@ -176,3 +203,4 @@ def test_decision_effects_solves_a_records_mean_path_as_committed(pinned, monkey
     assert floors["beyond_medical"]["last_year"]["shortfall"] < 100.0
     assert mean["base"]["B0"]["unfunded_years_with_hsa_left"] == 2
     assert mean["base"]["B0h"]["unfunded_years_with_hsa_left"] == 0
+    assert mean["top_up"]["before_roth"] == mean["top_up"]["after_roth"]

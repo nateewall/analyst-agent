@@ -209,11 +209,12 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "ordinary income to the exact ordinary income of the plan's own flows (taxable "
         "Social Security by IRS Publication 915 on them), cutting conversions first. "
         "From the year the HSA holder turns 65 the HSA pays for anything: the plan's own "
-        "share stays within the year's medical costs, the top-up may draw all of it, and "
-        "each year draws at least the HSA's balance beyond what the later years' medical "
-        "costs will use, over the plan years left, so it is empty at the plan's end. The "
-        "part of a year's draw above its medical costs is taxed as ordinary income. "
-        "Before 65 it pays at most the year's medical costs.",
+        "share stays within the year's medical costs, the top-up may draw all of it (the "
+        "part beyond the year's medical costs only after Roth), and each year draws at "
+        "least the HSA's balance beyond what the later years' medical costs will use, "
+        "over the plan years left, so it is empty at the plan's end. The part of a year's "
+        "draw above its medical costs is taxed as ordinary income. Before 65 it pays at "
+        "most the year's medical costs.",
         "- **B0h:** the base plan as it stands, replayed by the fixed order: no Roth "
         "conversion; the RMD, then taxable, pre-tax beyond the RMD, Roth, and the HSA "
         "last. Before the HSA holder turns 65 the HSA pays at most the year's medical "
@@ -240,8 +241,9 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "- **HSA left:** the HSA money at the end of the plan on the funded paths (rescued "
         "ones included), today's dollars: the median, and the share of funded paths with "
         "more than $1,000 left. The heirs pay their tax rate on it.",
-        "- **Wall:** seconds for one simulation (seven figures), one worker of four. B0h's "
-        "includes resolving the need with Owl, which the run's first simulation does.",
+        "- **Wall:** seconds for one simulation (seven figures), on one of the run's "
+        "workers (`workers` in the JSON). B0h's includes resolving the need with Owl, "
+        "which the run's first simulation does.",
         "- **Stage 0:** the counterfactual tools' simulator gives the single run's figures "
         "on the same draws.",
         "- **Risks:** the drop in success under each stress: healthcare, early "

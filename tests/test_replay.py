@@ -579,7 +579,11 @@ def test_the_engine_replays_the_plan_as_it_stands_by_b0h():
 # Records whose HSA holder turns 65 within the plan (plan years 4 and 3). IV-5_r0's HSA
 # outgrows what its later medical costs will use on some paths; IV-4_r0's never does.
 HSA_RECORDS = {"single": "IV-4_r0", "couple": "IV-5_r0"}
-EVEN = dataclasses.replace(rule.V0H, name="V0h-even", hsa_spend_down="even")
+# MVP1 step 2b's floor, with the top-up order of its day (all of the HSA before Roth), as
+# `study.V0H_EVEN` has it.
+EVEN = dataclasses.replace(
+    rule.V0H, name="V0h-even", hsa_spend_down="even", hsa_beyond_medical_after_roth=False
+)
 
 
 def _v0h(who: str):
@@ -748,12 +752,14 @@ def test_an_hsa_far_above_its_reserve_spends_the_excess_evenly():
     # The even floor spends the whole balance the same way, so it draws more of it early.
     even = rule.replay_v(R, R.tau_exp[None], EVEN, rule.PRIMARY, detail=True)
     assert even["w_n"][0, 3, n65] > w3[0] + 1000.0
-    # With no medical costs to come the reserve is 0, and the two floors are one.
+    # With no medical costs to come the reserve is 0, and the two floors are one (with the
+    # same top-up order).
     no_medical = dataclasses.replace(R.P, med_frac=np.zeros_like(P.med_frac), other_med_k=0.0)
     R0 = dataclasses.replace(R, P=no_medical)
     assert rule.hsa_reserve(no_medical, n65, np.ones(1))[0] == 0.0
     a = rule.replay_v(R0, R.tau_exp[None], rule.V0H, rule.PRIMARY, detail=True)
-    b = rule.replay_v(R0, R.tau_exp[None], EVEN, rule.PRIMARY, detail=True)
+    even_now = dataclasses.replace(rule.V0H, name="V0h-even-now", hsa_spend_down="even")
+    b = rule.replay_v(R0, R.tau_exp[None], even_now, rule.PRIMARY, detail=True)
     for key in ("w_n", "x_n", "d_n", "bal_n", "tax_n", "hsa_taxed_n"):
         assert np.array_equal(a[key], b[key]), key
 
@@ -798,9 +804,9 @@ def test_from_65_an_empty_hsa_is_not_counted_against_v0h(rid):
     # about the plan. The other accounts, and the HSA before 65, are counted as in V0.
     # The same under the "even" floor. BU-4_r5's holder is past 65 from the start; Owl's
     # plan keeps the HSA to the last year and draws all of it then, while V0h's top-up
-    # takes it before Roth in a short year, so on many paths it is empty by then (the
-    # floor keeps back far more than this HSA holds, and draws nothing before the last
-    # year; with no floor at all the share is the same).
+    # takes it before Roth in a short year (it is within the year's medical costs), so on
+    # many paths it is empty by then (the floor keeps back far more than this HSA holds,
+    # and draws nothing before the last year; with no floor at all the share is the same).
     r = _record(rid)
     rates = _rates("loop-v0", r.horizon)
     P = replay.rule_inputs(r.case, r.plan, r.target).P
@@ -1060,6 +1066,185 @@ def test_the_income_cap_leaves_the_hsas_taxable_part_out():
     pretax = out["x_n"] + out["w_n"][:, 1]
     cut = pretax[paths, first] - (counted["x_n"] + counted["w_n"][:, 1])[paths, first]
     assert (cut > -0.01).all() and (cut > 1.0).mean() > 0.9
+
+
+# the HSA beyond medical costs after Roth: V0h since 2026-12-10 ---------------------------
+
+
+def _hsa_before_roth() -> rule.Variant:
+    """V0h with the top-up order it had until 2026-12-10: all of the HSA before Roth."""
+    return dataclasses.replace(
+        rule.V0H, name="V0h-hsa-before-roth", hsa_beyond_medical_after_roth=False
+    )
+
+
+def _year(R, n: int, balances, need) -> rule.Year:
+    """Plan year n of a plan's mean path, set up as `rule.replay_v` sets up a year, on one
+    path per row of ``balances``: each path starts the year with its row's balances
+    (taxable, pre-tax, Roth, HSA) and needs its entry of ``need`` (nominal dollars)."""
+    mean = rule.replay_v(R, R.tau_exp[None], rule.V0H, rule.PRIMARY, detail=True)
+    k = len(balances)
+
+    def each(key):
+        return np.repeat(mean[key][:, n], k)
+
+    gamma = np.repeat(mean["gamma"], k, axis=0)
+    need = np.asarray(need, float)
+    b = np.asarray(balances, float)
+    Y = rule.Year(R, n, gamma[:, n], gamma, each("fak_n"), each("cgr_n"), b, need, each("magi2_n"))
+    Y.tol = np.minimum(rule.TOL, rule.PRIMARY.fill_rel * rule.PRIMARY.tol * need)
+    Y.hsa_taxed = n >= R.P.n65
+    assert n >= R.P.n595  # no limit on Roth draws
+    return Y
+
+
+def test_a_short_year_from_65_draws_roth_before_the_hsa_beyond_medical_costs():
+    # SR-1_r7's couple in plan year 3, the HSA holder 66: nothing in taxable or pre-tax, no
+    # Roth or HSA draw planned that year, and an HSA well below what later years' medical
+    # costs will use, so no floor. Each path's top-up is the whole year.
+    r = _record("SR-1_r7")
+    R = replay.rule_inputs(r.case, r.plan, r.target)
+    n = 3
+    assert R.P.n65 < n and R.fw[2, n] == R.fw[3, n] == 0.0
+    balances = [
+        [0.0, 0.0, 200_000.0, 60_000.0],  # (a) Roth enough for the year
+        [0.0, 0.0, 20_000.0, 120_000.0],  # (b) Roth short of it
+        [0.0, 0.0, 200_000.0, 60_000.0],  # (c) a need within the year's medical costs
+        [0.0, 0.0, 0.0, 60_000.0],  # no Roth, and short of the year
+    ]
+    need = [80_000.0, 80_000.0, 6_000.0, 80_000.0]
+    Y = _year(R, n, balances, need)
+    w, x = rule.rule_variant(Y, Y.g / R.P.gamma_plan[n], rule.V0H)
+    room = Y.hsa_room()
+    assert (6_000.0 < room).all() and (room < 20_000.0).all()
+    assert (Y.hsa_reserve() > 120_000.0).all()
+    cash, T, _, _ = Y.cash(w, x, 0.0)
+    assert (cash[:3] >= Y.need[:3] - Y.tol[:3]).all() and cash[3] < 60_000.0
+    over = Y.hsa_over(w)
+    untaxed = Y.taxes(w, x, 0.0, hsa_taxed=False)[0]
+    # (a) The HSA pays the year's medical costs, tax-free, and Roth the rest.
+    assert w[0, 3] == room[0] and over[0] == 0.0 and T[0] == untaxed[0]
+    assert w[0, 2] > 60_000.0
+    # (b) Roth is drawn in full first, then the HSA beyond the medical costs, which is
+    # ordinary income.
+    assert w[1, 2] == 20_000.0 and w[1, 3] > room[1] + 40_000.0
+    assert over[1] == w[1, 3] - room[1] and T[1] > untaxed[1] + 1_000.0
+    # The old order drew the HSA beyond the medical costs first, taxed, so it drew more in
+    # all where Roth was enough, and left Roth untouched where it was not.
+    old = _year(R, n, balances, need)
+    w_old, _ = rule.rule_variant(old, old.g / R.P.gamma_plan[n], _hsa_before_roth())
+    assert w_old[0, 3] > room[0] + 40_000.0 and w_old[0, 2] < w[0, 2] - 40_000.0
+    assert w_old[0].sum() > w[0].sum() + 1_000.0
+    assert w_old[1, 2] == 0.0
+    # (c) A top-up that stops within the HSA's medical room draws no Roth and is the old
+    # order's bit for bit; so is a year with no Roth to draw, which takes all of the HSA.
+    assert 0.0 < w[2, 3] < room[2] and w[2, 2] == 0.0 and w[3, 3] == 60_000.0
+    assert np.array_equal(w[2], w_old[2]) and np.array_equal(w[3], w_old[3])
+    assert not np.array_equal(w[:2], w_old[:2])
+
+
+def _hsa_top_up_beyond_medical(R, out) -> np.ndarray:
+    """What each year's top-up drew from the HSA beyond the year's medical costs (paths,
+    years; 0 before the holder turns 65), worked by hand: the HSA draw above both the
+    medical costs and step one's draw, the plan's capped share or the floor."""
+    N, n65 = R.P.N, R.P.n65
+    b3 = out["bal_n"][:, 3, :N]
+    room = np.nan_to_num(out["hsa_room_n"], nan=0.0)
+    floor = np.zeros_like(b3)
+    floor[:, n65:] = _floors(R, out)[0]
+    step_one = np.maximum(np.minimum(R.fw[3][None, :] * b3, room), floor)
+    beyond = out["w_n"][:, 3] - np.maximum(room, step_one)
+    beyond[:, :n65] = 0.0
+    return beyond
+
+
+def test_on_every_path_v0h_draws_the_hsa_beyond_medical_costs_only_once_roth_is_empty():
+    # SR-1_r7 on loop-v0: the HSA holder turns 65 in plan year 2, and the plan keeps Roth
+    # money for most of its years.
+    r = _record("SR-1_r7")
+    rates = _rates("loop-v0", r.horizon)
+    out, R = _main(r, rates, rule.V0H, detail=True)
+    N = R.P.N
+    # (b) Wherever the top-up draws the HSA beyond the year's medical costs, Roth is empty
+    # at the year's end, and that part is ordinary income.
+    beyond = _hsa_top_up_beyond_medical(R, out)
+    drawn = beyond > 1e-6
+    assert drawn.sum() > 100
+    roth_left = out["bal_n"][:, 2, :N] - out["w_n"][:, 2]
+    assert roth_left[drawn].max() <= 0.01
+    assert (out["hsa_taxed_n"][drawn] >= beyond[drawn] - 1e-6).all()
+    old, _ = _main(r, rates, _hsa_before_roth(), detail=True)
+    # (a) The old order drew it with Roth money left, in a few hundred years. (Any money:
+    # where the old order drew Roth in full, but for a rounding remainder, the new order
+    # draws the same to within that remainder.)
+    old_left = old["bal_n"][:, 2, :N] - old["w_n"][:, 2]
+    early = (_hsa_top_up_beyond_medical(R, old) > 1e-6) & (old_left > 0.0)
+    assert (early & (old_left > 1_000.0)).sum() > 200
+    # (c) Path by path, the two orders agree bit for bit up to the first year in which the
+    # old one drew the HSA beyond the medical costs with Roth money left, and throughout
+    # on a path with no such year. In that year the new order draws more Roth and less HSA.
+    first = np.where(early.any(axis=1), early.argmax(axis=1), N)
+    same = first == N
+    assert same.sum() > 600 and (~same).sum() > 200
+    for key, a in [*out.items(), *(("taxes_n:" + k, v) for k, v in out["taxes_n"].items())]:
+        b = old["taxes_n"][key[8:]] if key.startswith("taxes_n:") else old[key]
+        if not isinstance(a, np.ndarray):
+            continue
+        if a.ndim >= 2 and a.shape[-1] in (N, N + 1):
+            # by year; a start-of-year balance up to the start of that year
+            upto = np.arange(a.shape[-1])[None, :] < (first + a.shape[-1] - N)[:, None]
+            upto = upto.reshape(len(upto), *[1] * (a.ndim - 2), a.shape[-1])
+            assert np.array_equal(np.where(upto, a, 0.0), np.where(upto, b, 0.0), True), key
+        assert np.array_equal(a[same], b[same], equal_nan=True), key
+    p = np.flatnonzero(~same)
+    n = first[p]
+    assert (out["w_n"][p, 2, n] >= old["w_n"][p, 2, n] - 1e-6).all()
+    assert (out["w_n"][p, 3, n] <= old["w_n"][p, 3, n] + 1e-6).all()
+    roomy = old_left[p, n] > 1_000.0
+    assert roomy.sum() > 200
+    assert (out["w_n"][p, 3, n][roomy] < old["w_n"][p, 3, n][roomy] - 1.0).all()
+
+
+def test_before_65_v0hs_top_up_is_unchanged_even_where_it_reaches_roth():
+    # (d) IV-7_r3's HSA holder turns 65 in plan year 5. At four times its target, the
+    # optimized plan's top-up reaches Roth before then on most paths. Before 65 the HSA
+    # pays at most the year's medical costs, so the top-up is the old order's there, bit
+    # for bit; from 65 the two orders differ.
+    r = _record("IV-7_r3")
+    R = replay.rule_inputs(r.case, r.plan, 4 * r.target)
+    rates = _rates("loop-v0", r.horizon)
+    out = rule.replay_v(R, rates, rule.V0H, rule.PRIMARY, detail=True)
+    old = rule.replay_v(R, rates, _hsa_before_roth(), rule.PRIMARY, detail=True)
+    n65 = R.P.n65
+    assert n65 == 5
+    roth = out["w_n"][:, 2, :n65] > R.fw[2, :n65][None, :] * out["bal_n"][:, 2, :n65] + 1.0
+    assert roth.any(axis=1).sum() > 500
+    for key in ("w_n", "x_n", "d_n", "tax_n", "spend_real", "hsa_room_n", "hsa_taxed_n"):
+        assert np.array_equal(out[key][..., :n65], old[key][..., :n65], equal_nan=True), key
+    assert np.array_equal(out["bal_n"][..., : n65 + 1], old["bal_n"][..., : n65 + 1])
+    room = np.nan_to_num(out["hsa_room_n"][:, :n65], nan=0.0)
+    assert (out["w_n"][:, 3, :n65] <= room + 1e-6).all()
+    assert (out["w_n"][:, :, n65:] != old["w_n"][:, :, n65:]).any()
+
+
+def test_only_v0h_draws_the_hsa_beyond_medical_costs_after_roth():
+    # (e) The order changed for V0h alone. B0h already draws the HSA last; V0, B0 and the
+    # study's V0h (`study.V0H_EVEN`, and EVEN here) keep theirs, so the goldens above
+    # replay them bit for bit.
+    assert rule.V0H.hsa_beyond_medical_after_roth is True
+    for variant in (rule.V0, rule.B0, rule.B0H, study.V0H_EVEN, EVEN):
+        assert variant.hsa_beyond_medical_after_roth is False, variant.name
+    before = _hsa_before_roth()
+    differ = {
+        f.name
+        for f in dataclasses.fields(rule.Variant)
+        if getattr(before, f.name) != getattr(rule.V0H, f.name)
+    }
+    assert differ == {"name", "hsa_beyond_medical_after_roth"}
+    with pytest.raises(ValueError, match="hsa_beyond_medical_after_roth needs"):
+        dataclasses.replace(rule.V0, hsa_beyond_medical_after_roth=True)  # capped HSA
+    with pytest.raises(ValueError, match="hsa_beyond_medical_after_roth needs"):
+        dataclasses.replace(rule.B0H, hsa_beyond_medical_after_roth=True)  # the HSA is last
 
 
 # the solve's precision -------------------------------------------------------------------

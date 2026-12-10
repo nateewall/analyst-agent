@@ -1,8 +1,8 @@
 # Both plans of each MVP1 record, replayed
 
-Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law has no end date; market set `loop-v0` (1,000 paths, seed 1001); written by `benchmark/mvp1/replay_table.py`. Engine `owl-2026.11.19+adapter7+replay3-v0hb0hr20261209`, scenario library `owl-placeholder-1`.
+Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law has no end date; market set `loop-v0` (1,000 paths, seed 1001); written by `benchmark/mvp1/replay_table.py`. Engine `owl-2026.11.19+adapter7+replay4-v0hb0hr20261210`, scenario library `owl-placeholder-1`.
 
-- **V0h:** the optimized plan, replayed by its own rule (shares with guardrails): Owl's planned shares, the RMD floor, and an income cap that holds each year's ordinary income to the exact ordinary income of the plan's own flows (taxable Social Security by IRS Publication 915 on them), cutting conversions first. From the year the HSA holder turns 65 the HSA pays for anything: the plan's own share stays within the year's medical costs, the top-up may draw all of it, and each year draws at least the HSA's balance beyond what the later years' medical costs will use, over the plan years left, so it is empty at the plan's end. The part of a year's draw above its medical costs is taxed as ordinary income. Before 65 it pays at most the year's medical costs.
+- **V0h:** the optimized plan, replayed by its own rule (shares with guardrails): Owl's planned shares, the RMD floor, and an income cap that holds each year's ordinary income to the exact ordinary income of the plan's own flows (taxable Social Security by IRS Publication 915 on them), cutting conversions first. From the year the HSA holder turns 65 the HSA pays for anything: the plan's own share stays within the year's medical costs, the top-up may draw all of it (the part beyond the year's medical costs only after Roth), and each year draws at least the HSA's balance beyond what the later years' medical costs will use, over the plan years left, so it is empty at the plan's end. The part of a year's draw above its medical costs is taxed as ordinary income. Before 65 it pays at most the year's medical costs.
 - **B0h:** the base plan as it stands, replayed by the fixed order: no Roth conversion; the RMD, then taxable, pre-tax beyond the RMD, Roth, and the HSA last. Before the HSA holder turns 65 the HSA pays at most the year's medical costs; from that year it pays for anything, the part above the year's medical costs taxed as ordinary income, with no spend-down.
 - **Plan solved for:** what Owl solved the optimized plan for. `maxBequest` is the largest estate that funds the need. `maxSpending` is the most the plan can spend, with no bequest: the need is short, or Owl could not settle the estate solve.
 - **Need:** funded means the plan funds the stated need. Short means it cannot, and every figure of both plans is judged at the most it can fund (see `need_table.md`).
@@ -10,7 +10,7 @@ Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law h
 - **Success:** share of paths on which the plan funds the target in every year. A path that misses by less than the tolerance is funded; **Rescued** counts those paths, of 1,000. The tolerance is the solve's precision on spending: 0.1% for the largest estate, which holds spending at the need, and the solve's gap, at least 0.1%, for the most the plan can spend.
 - **Empty-account draws:** share of paths on which a planned draw (or Roth conversion) met an empty account at least once, V0h only (B0h plans no draw). From the year the HSA holder turns 65, V0h's HSA is not counted: the rule spends it down on purpose.
 - **HSA left:** the HSA money at the end of the plan on the funded paths (rescued ones included), today's dollars: the median, and the share of funded paths with more than $1,000 left. The heirs pay their tax rate on it.
-- **Wall:** seconds for one simulation (seven figures), one worker of four. B0h's includes resolving the need with Owl, which the run's first simulation does.
+- **Wall:** seconds for one simulation (seven figures), on one of the run's workers (`workers` in the JSON). B0h's includes resolving the need with Owl, which the run's first simulation does.
 - **Stage 0:** the counterfactual tools' simulator gives the single run's figures on the same draws.
 - **Risks:** the drop in success under each stress: healthcare, early retirement, inflation.
 
@@ -22,159 +22,159 @@ Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law h
 - V0h minus B0h: mean 0.011, median 0.009, range -0.004 to 0.049; V0h below B0h on 8 of 144 records, equal on 17.
 - HSA left at the end, funded paths, today's dollars: V0h median over records 0 (most 0), more than $1,000 left on 0.0% of funded paths; B0h median 18,587, more than $1,000 left on 96.8%. The HSA holder is 65 before the plan ends on 144 records; on those, V0h leaves at most $0.00 on any funded path.
 - Tolerance: mean 0.101%, median 0.100%, range 0.100% to 0.149%; above 0.1% on 2 of 144 records.
-- Rescued paths, V0h: 225 on 103 records (at most 8); B0h: 224 on 95 records (at most 9).
-- Empty-account draws, V0h, mean share of paths by kind: taxable 0.177, tax_deferred 0.547, tax_free 0.162, hsa 0.000, roth_conversion 0.072, any 0.586; B0h above zero on 0 records.
-- Wall time per simulation: median 4.31 s, max 8.66 s.
+- Rescued paths, V0h: 221 on 101 records (at most 8); B0h: 224 on 95 records (at most 9).
+- Empty-account draws, V0h, mean share of paths by kind: taxable 0.177, tax_deferred 0.547, tax_free 0.163, hsa 0.000, roth_conversion 0.072, any 0.586; B0h above zero on 0 records.
+- Wall time per simulation: median 3.55 s, max 7.70 s.
 - Counterfactual simulator equals the single run (stage 0) on 144 of 144 records.
 
 ## Success, rescues, empty accounts and time
 
 | Record | Filing | Plan solved for | Need | Target ($/yr) | Tolerance | Success V0h | Success B0h | V0h - B0h | Rescued V0h | Rescued B0h | Empty, any | Empty, conversion | Wall V0h (s) | Wall B0h (s) |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| BR-7_r0 | married | maxBequest | funded | $98,125 | 0.0010 | 0.860 | 0.849 | +0.011 | 4 | 0 | 0.661 | 0.000 | 3.99 | 3.95 |
-| BR-7_r1 | married | maxBequest | funded | $83,103 | 0.0010 | 0.741 | 0.737 | +0.004 | 2 | 1 | 0.590 | 0.000 | 3.54 | 4.31 |
-| BR-7_r2 | married | maxBequest | funded | $97,560 | 0.0010 | 0.658 | 0.642 | +0.016 | 2 | 5 | 0.681 | 0.000 | 4.00 | 6.03 |
-| BR-7_r3 | married | maxBequest | funded | $76,206 | 0.0010 | 0.969 | 0.973 | -0.004 | 1 | 0 | 0.539 | 0.456 | 7.07 | 7.50 |
-| BR-7_r4 | married | maxBequest | funded | $85,881 | 0.0010 | 0.928 | 0.929 | -0.001 | 0 | 0 | 0.661 | 0.357 | 8.59 | 7.33 |
-| BR-7_r5 | married | maxBequest | funded | $96,820 | 0.0010 | 0.801 | 0.798 | +0.003 | 1 | 1 | 0.579 | 0.006 | 3.24 | 4.56 |
-| BR-7_r6 | married | maxBequest | funded | $106,093 | 0.0010 | 0.651 | 0.627 | +0.024 | 1 | 1 | 0.682 | 0.000 | 4.35 | 5.65 |
-| BR-7_r7 | married | maxBequest | funded | $88,381 | 0.0010 | 0.860 | 0.855 | +0.005 | 1 | 1 | 0.625 | 0.013 | 3.46 | 2.91 |
-| BU-1_r0 | widowed | maxBequest | funded | $90,599 | 0.0010 | 0.638 | 0.631 | +0.007 | 0 | 1 | 0.614 | 0.000 | 4.47 | 2.82 |
-| BU-1_r1 | widowed | maxBequest | funded | $89,050 | 0.0010 | 0.791 | 0.781 | +0.010 | 1 | 4 | 0.608 | 0.000 | 3.18 | 2.83 |
-| BU-1_r2 | widowed | maxBequest | funded | $90,203 | 0.0010 | 0.659 | 0.653 | +0.006 | 0 | 1 | 0.567 | 0.000 | 3.60 | 3.17 |
-| BU-1_r3 | widowed | maxBequest | funded | $93,478 | 0.0010 | 0.712 | 0.699 | +0.013 | 4 | 0 | 0.588 | 0.000 | 3.84 | 3.28 |
-| BU-1_r4 | widowed | maxBequest | funded | $88,105 | 0.0010 | 0.735 | 0.723 | +0.012 | 2 | 4 | 0.557 | 0.000 | 3.03 | 2.39 |
-| BU-1_r5 | widowed | maxBequest | funded | $90,974 | 0.0010 | 0.652 | 0.638 | +0.014 | 1 | 2 | 0.547 | 0.000 | 4.14 | 3.16 |
-| BU-1_r6 | widowed | maxBequest | funded | $90,375 | 0.0010 | 0.833 | 0.821 | +0.012 | 2 | 1 | 0.588 | 0.000 | 3.28 | 2.69 |
-| BU-1_r7 | widowed | maxBequest | funded | $91,295 | 0.0010 | 0.679 | 0.667 | +0.012 | 3 | 3 | 0.607 | 0.000 | 3.23 | 3.35 |
-| BU-2_r0 | widowed | maxBequest | funded | $76,482 | 0.0010 | 0.718 | 0.704 | +0.014 | 0 | 1 | 0.555 | 0.000 | 3.01 | 3.08 |
-| BU-2_r1 | widowed | maxBequest | funded | $76,637 | 0.0010 | 0.830 | 0.820 | +0.010 | 0 | 1 | 0.555 | 0.000 | 3.43 | 3.28 |
-| BU-2_r2 | widowed | maxBequest | funded | $78,113 | 0.0010 | 0.741 | 0.725 | +0.016 | 0 | 5 | 0.550 | 0.000 | 2.86 | 2.85 |
-| BU-2_r3 | widowed | maxBequest | funded | $76,831 | 0.0010 | 0.683 | 0.671 | +0.012 | 2 | 1 | 0.617 | 0.000 | 3.06 | 3.39 |
-| BU-2_r4 | widowed | maxBequest | funded | $78,256 | 0.0010 | 0.673 | 0.666 | +0.007 | 0 | 1 | 0.555 | 0.000 | 3.20 | 3.68 |
-| BU-2_r5 | widowed | maxBequest | funded | $77,025 | 0.0010 | 0.837 | 0.829 | +0.008 | 2 | 0 | 0.544 | 0.000 | 3.13 | 2.83 |
-| BU-2_r6 | widowed | maxBequest | funded | $76,536 | 0.0010 | 0.709 | 0.693 | +0.016 | 1 | 1 | 0.606 | 0.000 | 3.58 | 3.13 |
-| BU-2_r7 | widowed | maxBequest | funded | $79,159 | 0.0010 | 0.667 | 0.648 | +0.019 | 1 | 3 | 0.607 | 0.000 | 4.00 | 3.48 |
-| BU-3_r0 | widowed | maxBequest | funded | $60,576 | 0.0010 | 0.803 | 0.796 | +0.007 | 0 | 0 | 0.590 | 0.000 | 2.66 | 3.23 |
-| BU-3_r1 | widowed | maxBequest | funded | $60,194 | 0.0010 | 0.750 | 0.741 | +0.009 | 1 | 2 | 0.550 | 0.000 | 3.49 | 3.35 |
-| BU-3_r2 | widowed | maxBequest | funded | $60,603 | 0.0010 | 0.882 | 0.878 | +0.004 | 1 | 0 | 0.535 | 0.000 | 2.68 | 2.79 |
-| BU-3_r3 | widowed | maxBequest | funded | $60,945 | 0.0010 | 0.842 | 0.837 | +0.005 | 2 | 0 | 0.547 | 0.000 | 3.08 | 3.46 |
-| BU-3_r4 | widowed | maxBequest | funded | $60,226 | 0.0010 | 0.713 | 0.705 | +0.008 | 1 | 1 | 0.627 | 0.000 | 3.32 | 3.38 |
-| BU-3_r5 | widowed | maxBequest | funded | $60,733 | 0.0010 | 0.888 | 0.885 | +0.003 | 1 | 2 | 0.551 | 0.000 | 3.14 | 2.95 |
-| BU-3_r6 | widowed | maxBequest | funded | $61,263 | 0.0010 | 0.831 | 0.830 | +0.001 | 0 | 3 | 0.613 | 0.000 | 3.23 | 3.47 |
-| BU-3_r7 | widowed | maxBequest | funded | $61,237 | 0.0010 | 0.874 | 0.868 | +0.006 | 1 | 0 | 0.534 | 0.000 | 2.68 | 2.97 |
-| BU-4_r0 | married | maxBequest | funded | $164,255 | 0.0010 | 0.687 | 0.669 | +0.018 | 2 | 1 | 0.529 | 0.000 | 2.95 | 2.62 |
-| BU-4_r1 | married | maxBequest | funded | $161,872 | 0.0010 | 0.603 | 0.591 | +0.012 | 2 | 9 | 0.607 | 0.000 | 3.79 | 3.95 |
-| BU-4_r2 | married | maxBequest | funded | $161,251 | 0.0010 | 0.632 | 0.625 | +0.007 | 3 | 4 | 0.623 | 0.000 | 3.44 | 3.37 |
-| BU-4_r3 | married | maxBequest | funded | $160,171 | 0.0010 | 0.678 | 0.666 | +0.012 | 1 | 1 | 0.606 | 0.000 | 3.97 | 3.52 |
-| BU-4_r4 | married | maxBequest | funded | $165,458 | 0.0010 | 0.599 | 0.595 | +0.004 | 1 | 0 | 0.619 | 0.000 | 4.45 | 5.23 |
-| BU-4_r5 | married | maxBequest | funded | $161,262 | 0.0010 | 0.633 | 0.630 | +0.003 | 0 | 0 | 0.617 | 0.000 | 3.15 | 4.38 |
-| BU-4_r6 | married | maxBequest | funded | $166,606 | 0.0010 | 0.765 | 0.752 | +0.013 | 3 | 0 | 0.550 | 0.000 | 2.45 | 2.78 |
-| BU-4_r7 | married | maxBequest | funded | $161,495 | 0.0010 | 0.702 | 0.691 | +0.011 | 4 | 0 | 0.557 | 0.000 | 2.94 | 3.06 |
-| BU-5_r0 | widowed | maxBequest | funded | $89,349 | 0.0010 | 0.774 | 0.770 | +0.004 | 1 | 3 | 0.624 | 0.000 | 4.24 | 2.90 |
-| BU-5_r1 | widowed | maxBequest | funded | $90,630 | 0.0010 | 0.651 | 0.631 | +0.020 | 2 | 0 | 0.590 | 0.000 | 3.60 | 3.56 |
-| BU-5_r2 | widowed | maxBequest | funded | $88,620 | 0.0010 | 0.761 | 0.748 | +0.013 | 4 | 1 | 0.593 | 0.000 | 3.11 | 3.00 |
-| BU-5_r3 | widowed | maxBequest | funded | $91,745 | 0.0010 | 0.600 | 0.588 | +0.012 | 1 | 2 | 0.500 | 0.000 | 4.23 | 3.55 |
-| BU-5_r4 | widowed | maxBequest | funded | $92,414 | 0.0010 | 0.588 | 0.576 | +0.012 | 2 | 3 | 0.620 | 0.000 | 4.44 | 3.34 |
-| BU-5_r5 | widowed | maxBequest | funded | $88,069 | 0.0010 | 0.719 | 0.711 | +0.008 | 2 | 0 | 0.636 | 0.000 | 4.47 | 3.17 |
-| BU-5_r6 | widowed | maxBequest | funded | $92,315 | 0.0010 | 0.668 | 0.648 | +0.020 | 2 | 5 | 0.612 | 0.000 | 3.94 | 4.12 |
-| BU-5_r7 | widowed | maxBequest | funded | $89,733 | 0.0010 | 0.797 | 0.772 | +0.025 | 0 | 0 | 0.553 | 0.000 | 3.20 | 3.72 |
-| IV-1_r0 | married | maxBequest | funded | $97,195 | 0.0010 | 0.790 | 0.777 | +0.013 | 2 | 2 | 0.541 | 0.027 | 4.13 | 3.48 |
-| IV-1_r1 | married | maxBequest | funded | $90,978 | 0.0010 | 0.974 | 0.974 | +0.000 | 0 | 0 | 0.589 | 0.419 | 5.89 | 8.10 |
-| IV-1_r2 | married | maxBequest | funded | $93,911 | 0.0010 | 0.642 | 0.629 | +0.013 | 1 | 0 | 0.640 | 0.000 | 3.77 | 4.39 |
-| IV-1_r3 | married | maxBequest | funded | $97,589 | 0.0010 | 1.000 | 1.000 | +0.000 | 0 | 0 | 0.474 | 0.004 | 4.36 | 4.76 |
-| IV-1_r4 | married | maxBequest | funded | $126,219 | 0.0010 | 0.824 | 0.808 | +0.016 | 2 | 0 | 0.550 | 0.231 | 3.21 | 3.97 |
-| IV-1_r5 | married | maxBequest | funded | $125,454 | 0.0010 | 0.702 | 0.678 | +0.024 | 3 | 0 | 0.644 | 0.001 | 3.30 | 4.60 |
-| IV-1_r6 | married | maxBequest | funded | $97,540 | 0.0010 | 0.896 | 0.891 | +0.005 | 1 | 1 | 0.556 | 0.426 | 2.61 | 4.08 |
-| IV-1_r7 | married | maxBequest | funded | $115,719 | 0.0010 | 0.967 | 0.965 | +0.002 | 0 | 0 | 0.509 | 0.055 | 6.14 | 7.89 |
-| IV-2_r0 | married | maxBequest | funded | $128,500 | 0.0010 | 0.688 | 0.677 | +0.011 | 1 | 3 | 0.662 | 0.000 | 3.80 | 4.83 |
-| IV-2_r1 | married | maxBequest | funded | $93,710 | 0.0010 | 0.992 | 0.993 | -0.001 | 0 | 0 | 0.294 | 0.173 | 7.05 | 6.21 |
-| IV-2_r2 | married | maxBequest | funded | $105,627 | 0.0010 | 0.985 | 0.986 | -0.001 | 0 | 1 | 0.524 | 0.365 | 6.90 | 6.72 |
-| IV-2_r3 | married | maxBequest | funded | $100,609 | 0.0010 | 0.747 | 0.732 | +0.015 | 1 | 0 | 0.608 | 0.000 | 3.24 | 4.26 |
-| IV-2_r4 | married | maxBequest | funded | $119,805 | 0.0010 | 0.735 | 0.727 | +0.008 | 4 | 0 | 0.628 | 0.000 | 3.55 | 4.29 |
-| IV-2_r5 | married | maxBequest | funded | $102,686 | 0.0010 | 0.898 | 0.898 | +0.000 | 0 | 1 | 0.603 | 0.342 | 2.74 | 2.95 |
-| IV-2_r6 | married | maxBequest | funded | $89,315 | 0.0010 | 0.889 | 0.890 | -0.001 | 3 | 1 | 0.619 | 0.048 | 2.84 | 3.46 |
-| IV-2_r7 | married | maxBequest | funded | $109,699 | 0.0010 | 0.918 | 0.916 | +0.002 | 2 | 1 | 0.590 | 0.439 | 6.72 | 7.06 |
-| IV-3_r0 | married | maxBequest | funded | $125,872 | 0.0010 | 0.893 | 0.889 | +0.004 | 1 | 1 | 0.588 | 0.099 | 2.25 | 2.73 |
-| IV-3_r1 | married | maxBequest | funded | $104,096 | 0.0010 | 0.995 | 0.995 | +0.000 | 0 | 0 | 0.528 | 0.313 | 6.12 | 4.96 |
-| IV-3_r2 | married | maxBequest | funded | $96,536 | 0.0010 | 0.993 | 0.994 | -0.001 | 0 | 0 | 0.285 | 0.157 | 5.72 | 4.39 |
-| IV-3_r3 | married | maxBequest | funded | $104,761 | 0.0010 | 0.744 | 0.737 | +0.007 | 0 | 0 | 0.615 | 0.000 | 2.94 | 3.19 |
-| IV-3_r4 | married | maxBequest | funded | $125,795 | 0.0010 | 0.739 | 0.739 | +0.000 | 3 | 1 | 0.612 | 0.074 | 3.32 | 3.12 |
-| IV-3_r5 | married | maxBequest | funded | $120,695 | 0.0010 | 0.723 | 0.724 | -0.001 | 1 | 0 | 0.650 | 0.016 | 2.92 | 3.40 |
-| IV-3_r6 | married | maxBequest | funded | $92,504 | 0.0010 | 0.994 | 0.994 | +0.000 | 0 | 0 | 0.166 | 0.110 | 5.64 | 5.17 |
-| IV-3_r7 | married | maxBequest | funded | $127,030 | 0.0010 | 0.704 | 0.704 | +0.000 | 1 | 2 | 0.621 | 0.000 | 2.89 | 3.33 |
-| IV-4_r0 | single | maxBequest | funded | $55,181 | 0.0010 | 1.000 | 1.000 | +0.000 | 0 | 0 | 0.279 | 0.008 | 4.80 | 4.65 |
-| IV-4_r1 | single | maxBequest | funded | $57,687 | 0.0010 | 0.994 | 0.994 | +0.000 | 0 | 0 | 0.509 | 0.177 | 5.57 | 5.91 |
-| IV-4_r2 | single | maxBequest | funded | $52,365 | 0.0010 | 0.996 | 0.996 | +0.000 | 0 | 0 | 0.461 | 0.244 | 5.67 | 5.52 |
-| IV-4_r3 | single | maxBequest | funded | $50,763 | 0.0010 | 0.990 | 0.990 | +0.000 | 0 | 0 | 0.566 | 0.465 | 5.59 | 6.28 |
-| IV-4_r4 | single | maxBequest | funded | $59,056 | 0.0010 | 0.950 | 0.949 | +0.001 | 1 | 0 | 0.635 | 0.450 | 6.51 | 6.67 |
-| IV-4_r5 | single | maxBequest | funded | $49,440 | 0.0010 | 1.000 | 1.000 | +0.000 | 0 | 0 | 0.487 | 0.367 | 4.63 | 4.82 |
-| IV-4_r6 | single | maxBequest | funded | $55,018 | 0.0010 | 0.958 | 0.957 | +0.001 | 0 | 0 | 0.558 | 0.441 | 7.29 | 6.34 |
-| IV-4_r7 | single | maxBequest | funded | $54,589 | 0.0010 | 0.998 | 0.998 | +0.000 | 0 | 0 | 0.437 | 0.245 | 5.09 | 6.06 |
-| IV-5_r0 | married | maxBequest | funded | $96,890 | 0.0010 | 0.916 | 0.905 | +0.011 | 2 | 2 | 0.582 | 0.056 | 7.21 | 7.24 |
-| IV-5_r1 | married | maxBequest | funded | $96,760 | 0.0010 | 0.926 | 0.927 | -0.001 | 0 | 3 | 0.583 | 0.428 | 7.52 | 7.15 |
-| IV-5_r2 | married | maxBequest | funded | $97,919 | 0.0010 | 0.971 | 0.967 | +0.004 | 0 | 1 | 0.531 | 0.494 | 5.57 | 7.62 |
-| IV-5_r3 | married | maxBequest | funded | $92,742 | 0.0010 | 0.980 | 0.979 | +0.001 | 2 | 1 | 0.568 | 0.434 | 6.14 | 7.18 |
-| IV-5_r4 | married | maxBequest | funded | $122,655 | 0.0010 | 0.655 | 0.631 | +0.024 | 1 | 4 | 0.650 | 0.033 | 3.86 | 4.31 |
-| IV-5_r5 | married | maxBequest | funded | $107,934 | 0.0010 | 0.776 | 0.759 | +0.017 | 4 | 5 | 0.589 | 0.000 | 3.71 | 4.35 |
-| IV-5_r6 | married | maxBequest | funded | $97,709 | 0.0010 | 0.980 | 0.979 | +0.001 | 0 | 0 | 0.519 | 0.409 | 6.11 | 7.51 |
-| IV-5_r7 | married | maxBequest | funded | $108,941 | 0.0010 | 0.837 | 0.825 | +0.012 | 2 | 1 | 0.554 | 0.301 | 2.85 | 4.88 |
-| IV-7_r0 | married | maxBequest | funded | $111,169 | 0.0010 | 0.944 | 0.939 | +0.005 | 1 | 1 | 0.599 | 0.309 | 6.09 | 6.34 |
-| IV-7_r1 | married | maxBequest | funded | $109,003 | 0.0010 | 0.949 | 0.943 | +0.006 | 0 | 3 | 0.566 | 0.387 | 6.23 | 6.62 |
-| IV-7_r2 | married | maxBequest | funded | $118,775 | 0.0010 | 0.655 | 0.635 | +0.020 | 2 | 2 | 0.651 | 0.000 | 3.28 | 3.61 |
-| IV-7_r3 | married | maxBequest | funded | $124,520 | 0.0010 | 0.673 | 0.661 | +0.012 | 3 | 0 | 0.589 | 0.000 | 3.41 | 3.91 |
-| IV-7_r4 | married | maxBequest | funded | $97,899 | 0.0010 | 1.000 | 1.000 | +0.000 | 0 | 0 | 0.455 | 0.127 | 5.11 | 5.19 |
-| IV-7_r5 | married | maxBequest | funded | $117,474 | 0.0010 | 0.828 | 0.822 | +0.006 | 0 | 1 | 0.609 | 0.478 | 3.01 | 2.98 |
-| IV-7_r6 | married | maxBequest | funded | $89,600 | 0.0010 | 0.948 | 0.948 | +0.000 | 0 | 1 | 0.530 | 0.019 | 7.52 | 7.32 |
-| IV-7_r7 | married | maxBequest | funded | $98,680 | 0.0010 | 0.877 | 0.870 | +0.007 | 0 | 0 | 0.567 | 0.000 | 3.50 | 4.80 |
-| SR-1_r0 | married | maxSpending | short | $79,256 | 0.0010 | 0.385 | 0.357 | +0.028 | 1 | 1 | 0.603 | 0.000 | 7.06 | 6.40 |
-| SR-1_r1 | married | maxSpending | short | $68,438 | 0.0010 | 0.392 | 0.370 | +0.022 | 3 | 5 | 0.889 | 0.024 | 5.57 | 7.41 |
-| SR-1_r2 | married | maxSpending | short | $98,280 | 0.0010 | 0.413 | 0.381 | +0.032 | 1 | 3 | 0.565 | 0.000 | 5.16 | 5.88 |
-| SR-1_r3 | married | maxSpending | short | $87,519 | 0.0010 | 0.392 | 0.364 | +0.028 | 2 | 3 | 0.590 | 0.000 | 4.75 | 5.71 |
-| SR-1_r4 | married | maxSpending | short | $71,873 | 0.0010 | 0.389 | 0.369 | +0.020 | 0 | 4 | 0.602 | 0.000 | 6.37 | 5.86 |
-| SR-1_r5 | married | maxSpending | short | $80,850 | 0.0010 | 0.380 | 0.355 | +0.025 | 1 | 1 | 0.606 | 0.000 | 4.48 | 5.86 |
-| SR-1_r6 | married | maxSpending | short | $88,938 | 0.0010 | 0.393 | 0.344 | +0.049 | 3 | 5 | 0.592 | 0.000 | 4.32 | 6.25 |
-| SR-1_r7 | married | maxSpending | short | $72,434 | 0.0010 | 0.363 | 0.329 | +0.034 | 3 | 1 | 0.634 | 0.000 | 4.59 | 5.08 |
-| SR-2_r0 | married | maxBequest | funded | $95,142 | 0.0010 | 0.426 | 0.395 | +0.031 | 8 | 1 | 0.576 | 0.000 | 4.22 | 4.23 |
-| SR-2_r1 | married | maxBequest | funded | $92,121 | 0.0010 | 0.419 | 0.414 | +0.005 | 2 | 0 | 0.610 | 0.000 | 4.97 | 4.78 |
-| SR-2_r2 | married | maxBequest | funded | $94,507 | 0.0010 | 0.438 | 0.433 | +0.005 | 1 | 0 | 0.623 | 0.000 | 4.61 | 4.09 |
-| SR-2_r3 | married | maxBequest | funded | $82,500 | 0.0010 | 0.470 | 0.467 | +0.003 | 0 | 0 | 0.625 | 0.000 | 3.93 | 4.34 |
-| SR-2_r4 | married | maxBequest | funded | $82,001 | 0.0010 | 0.458 | 0.458 | +0.000 | 6 | 9 | 0.549 | 0.043 | 4.33 | 5.52 |
-| SR-2_r5 | married | maxBequest | funded | $93,398 | 0.0010 | 0.444 | 0.434 | +0.010 | 2 | 1 | 0.605 | 0.000 | 4.68 | 5.05 |
-| SR-2_r6 | married | maxBequest | funded | $83,934 | 0.0010 | 0.495 | 0.495 | +0.000 | 1 | 1 | 0.580 | 0.000 | 4.03 | 3.97 |
-| SR-2_r7 | married | maxBequest | funded | $77,431 | 0.0010 | 0.501 | 0.497 | +0.004 | 3 | 1 | 0.572 | 0.000 | 3.57 | 4.62 |
-| SR-3_r0 | married | maxBequest | funded | $101,935 | 0.0010 | 0.548 | 0.533 | +0.015 | 4 | 0 | 0.574 | 0.000 | 3.93 | 4.21 |
-| SR-3_r1 | married | maxBequest | funded | $85,704 | 0.0010 | 0.544 | 0.541 | +0.003 | 2 | 0 | 0.569 | 0.000 | 3.99 | 3.84 |
-| SR-3_r2 | married | maxBequest | funded | $88,038 | 0.0010 | 0.492 | 0.491 | +0.001 | 3 | 4 | 0.576 | 0.004 | 4.41 | 4.85 |
-| SR-3_r3 | married | maxBequest | funded | $86,059 | 0.0010 | 0.494 | 0.490 | +0.004 | 1 | 1 | 0.592 | 0.000 | 4.06 | 3.44 |
-| SR-3_r4 | married | maxBequest | funded | $91,258 | 0.0010 | 0.524 | 0.516 | +0.008 | 1 | 2 | 0.581 | 0.000 | 3.88 | 3.70 |
-| SR-3_r5 | married | maxBequest | funded | $80,628 | 0.0010 | 0.558 | 0.553 | +0.005 | 4 | 2 | 0.565 | 0.000 | 4.67 | 4.66 |
-| SR-3_r6 | married | maxBequest | funded | $83,903 | 0.0010 | 0.501 | 0.498 | +0.003 | 0 | 1 | 0.584 | 0.000 | 4.22 | 3.62 |
-| SR-3_r7 | married | maxBequest | funded | $98,438 | 0.0010 | 0.544 | 0.535 | +0.009 | 4 | 2 | 0.553 | 0.000 | 3.61 | 3.91 |
-| SR-4_r0 | single | maxSpending | short | $47,619 | 0.0010 | 0.383 | 0.363 | +0.020 | 4 | 4 | 0.670 | 0.008 | 4.31 | 5.16 |
-| SR-4_r1 | single | maxSpending | short | $57,501 | 0.0010 | 0.418 | 0.406 | +0.012 | 4 | 3 | 0.566 | 0.000 | 4.37 | 5.28 |
-| SR-4_r2 | single | maxSpending | short | $48,347 | 0.0010 | 0.406 | 0.390 | +0.016 | 3 | 2 | 0.580 | 0.000 | 4.39 | 4.74 |
-| SR-4_r3 | single | maxSpending | short | $50,228 | 0.0010 | 0.379 | 0.353 | +0.026 | 1 | 0 | 0.615 | 0.000 | 4.26 | 5.05 |
-| SR-4_r4 | single | maxSpending | short | $52,467 | 0.0015 | 0.408 | 0.396 | +0.012 | 2 | 3 | 0.581 | 0.000 | 3.88 | 5.06 |
-| SR-4_r5 | single | maxSpending | short | $50,892 | 0.0010 | 0.370 | 0.354 | +0.016 | 2 | 2 | 0.617 | 0.000 | 4.13 | 4.39 |
-| SR-4_r6 | single | maxSpending | short | $34,339 | 0.0010 | 0.394 | 0.374 | +0.020 | 1 | 1 | 0.660 | 0.000 | 4.70 | 4.50 |
-| SR-4_r7 | single | maxSpending | short | $45,378 | 0.0010 | 0.397 | 0.365 | +0.032 | 4 | 3 | 0.588 | 0.000 | 4.46 | 3.96 |
-| SR-5_r0 | married | maxSpending | short | $75,503 | 0.0010 | 0.408 | 0.369 | +0.039 | 1 | 2 | 0.576 | 0.000 | 4.84 | 5.39 |
-| SR-5_r1 | married | maxSpending | short | $85,288 | 0.0010 | 0.417 | 0.388 | +0.029 | 1 | 2 | 0.574 | 0.000 | 5.18 | 6.25 |
-| SR-5_r2 | married | maxSpending | short | $82,386 | 0.0010 | 0.365 | 0.342 | +0.023 | 0 | 0 | 0.630 | 0.000 | 5.61 | 6.09 |
-| SR-5_r3 | married | maxSpending | short | $85,923 | 0.0010 | 0.358 | 0.352 | +0.006 | 3 | 6 | 0.885 | 0.035 | 5.80 | 6.66 |
-| SR-5_r4 | married | maxSpending | short | $75,424 | 0.0010 | 0.414 | 0.377 | +0.037 | 3 | 5 | 0.567 | 0.000 | 6.05 | 7.71 |
-| SR-5_r5 | married | maxSpending | short | $76,717 | 0.0010 | 0.413 | 0.398 | +0.015 | 2 | 3 | 0.932 | 0.025 | 5.51 | 8.42 |
-| SR-5_r6 | married | maxSpending | short | $67,476 | 0.0010 | 0.394 | 0.380 | +0.014 | 4 | 3 | 0.902 | 0.217 | 6.69 | 8.66 |
-| SR-5_r7 | married | maxSpending | short | $79,298 | 0.0010 | 0.376 | 0.366 | +0.010 | 7 | 4 | 0.614 | 0.000 | 5.96 | 7.95 |
-| SR-7_r0 | married | maxSpending | short | $65,236 | 0.0010 | 0.382 | 0.345 | +0.037 | 3 | 2 | 0.697 | 0.000 | 4.37 | 5.51 |
-| SR-7_r1 | married | maxSpending | short | $88,745 | 0.0010 | 0.330 | 0.323 | +0.007 | 0 | 2 | 0.657 | 0.000 | 4.61 | 4.95 |
-| SR-7_r2 | married | maxSpending | short | $98,281 | 0.0010 | 0.416 | 0.396 | +0.020 | 2 | 1 | 0.563 | 0.000 | 4.83 | 4.74 |
-| SR-7_r3 | married | maxSpending | short | $76,970 | 0.0010 | 0.382 | 0.369 | +0.013 | 1 | 2 | 0.598 | 0.000 | 4.62 | 4.72 |
-| SR-7_r4 | married | maxSpending | short | $88,212 | 0.0010 | 0.328 | 0.322 | +0.006 | 2 | 5 | 0.651 | 0.000 | 5.09 | 5.42 |
-| SR-7_r5 | married | maxSpending | short | $79,484 | 0.0010 | 0.388 | 0.370 | +0.018 | 2 | 2 | 0.590 | 0.000 | 4.68 | 5.32 |
-| SR-7_r6 | married | maxSpending | short | $96,789 | 0.0015 | 0.405 | 0.376 | +0.029 | 4 | 4 | 0.578 | 0.000 | 4.07 | 5.80 |
-| SR-7_r7 | married | maxSpending | short | $88,537 | 0.0010 | 0.368 | 0.357 | +0.011 | 1 | 1 | 0.608 | 0.000 | 4.10 | 5.17 |
+| BR-7_r0 | married | maxBequest | funded | $98,125 | 0.0010 | 0.860 | 0.849 | +0.011 | 4 | 0 | 0.661 | 0.000 | 2.39 | 2.93 |
+| BR-7_r1 | married | maxBequest | funded | $83,103 | 0.0010 | 0.741 | 0.737 | +0.004 | 2 | 1 | 0.590 | 0.000 | 3.31 | 3.12 |
+| BR-7_r2 | married | maxBequest | funded | $97,560 | 0.0010 | 0.658 | 0.642 | +0.016 | 2 | 5 | 0.681 | 0.000 | 3.03 | 3.91 |
+| BR-7_r3 | married | maxBequest | funded | $76,206 | 0.0010 | 0.969 | 0.973 | -0.004 | 1 | 0 | 0.539 | 0.456 | 5.85 | 5.66 |
+| BR-7_r4 | married | maxBequest | funded | $85,881 | 0.0010 | 0.928 | 0.929 | -0.001 | 0 | 0 | 0.661 | 0.357 | 5.98 | 5.29 |
+| BR-7_r5 | married | maxBequest | funded | $96,820 | 0.0010 | 0.801 | 0.798 | +0.003 | 1 | 1 | 0.579 | 0.006 | 2.92 | 3.53 |
+| BR-7_r6 | married | maxBequest | funded | $106,093 | 0.0010 | 0.651 | 0.627 | +0.024 | 1 | 1 | 0.682 | 0.000 | 3.53 | 4.50 |
+| BR-7_r7 | married | maxBequest | funded | $88,381 | 0.0010 | 0.860 | 0.855 | +0.005 | 1 | 1 | 0.625 | 0.013 | 2.70 | 2.59 |
+| BU-1_r0 | widowed | maxBequest | funded | $90,599 | 0.0010 | 0.638 | 0.631 | +0.007 | 0 | 1 | 0.614 | 0.000 | 3.49 | 2.52 |
+| BU-1_r1 | widowed | maxBequest | funded | $89,050 | 0.0010 | 0.791 | 0.781 | +0.010 | 0 | 4 | 0.608 | 0.000 | 3.15 | 2.07 |
+| BU-1_r2 | widowed | maxBequest | funded | $90,203 | 0.0010 | 0.659 | 0.653 | +0.006 | 0 | 1 | 0.567 | 0.000 | 2.84 | 2.74 |
+| BU-1_r3 | widowed | maxBequest | funded | $93,478 | 0.0010 | 0.712 | 0.699 | +0.013 | 4 | 0 | 0.588 | 0.000 | 2.96 | 2.39 |
+| BU-1_r4 | widowed | maxBequest | funded | $88,105 | 0.0010 | 0.735 | 0.723 | +0.012 | 2 | 4 | 0.557 | 0.000 | 2.35 | 2.21 |
+| BU-1_r5 | widowed | maxBequest | funded | $90,974 | 0.0010 | 0.652 | 0.638 | +0.014 | 1 | 2 | 0.547 | 0.000 | 3.39 | 2.39 |
+| BU-1_r6 | widowed | maxBequest | funded | $90,375 | 0.0010 | 0.833 | 0.821 | +0.012 | 2 | 1 | 0.588 | 0.000 | 2.57 | 2.32 |
+| BU-1_r7 | widowed | maxBequest | funded | $91,295 | 0.0010 | 0.679 | 0.667 | +0.012 | 3 | 3 | 0.607 | 0.000 | 3.15 | 2.56 |
+| BU-2_r0 | widowed | maxBequest | funded | $76,482 | 0.0010 | 0.718 | 0.704 | +0.014 | 0 | 1 | 0.555 | 0.000 | 2.49 | 2.55 |
+| BU-2_r1 | widowed | maxBequest | funded | $76,637 | 0.0010 | 0.830 | 0.820 | +0.010 | 0 | 1 | 0.555 | 0.000 | 2.43 | 2.36 |
+| BU-2_r2 | widowed | maxBequest | funded | $78,113 | 0.0010 | 0.741 | 0.725 | +0.016 | 0 | 5 | 0.550 | 0.000 | 2.52 | 2.02 |
+| BU-2_r3 | widowed | maxBequest | funded | $76,831 | 0.0010 | 0.683 | 0.671 | +0.012 | 2 | 1 | 0.617 | 0.000 | 2.95 | 2.44 |
+| BU-2_r4 | widowed | maxBequest | funded | $78,256 | 0.0010 | 0.673 | 0.666 | +0.007 | 0 | 1 | 0.555 | 0.000 | 2.68 | 2.43 |
+| BU-2_r5 | widowed | maxBequest | funded | $77,025 | 0.0010 | 0.837 | 0.829 | +0.008 | 2 | 0 | 0.544 | 0.000 | 2.03 | 1.75 |
+| BU-2_r6 | widowed | maxBequest | funded | $76,536 | 0.0010 | 0.709 | 0.693 | +0.016 | 1 | 1 | 0.606 | 0.000 | 2.52 | 2.75 |
+| BU-2_r7 | widowed | maxBequest | funded | $79,159 | 0.0010 | 0.667 | 0.648 | +0.019 | 1 | 3 | 0.607 | 0.000 | 3.11 | 2.42 |
+| BU-3_r0 | widowed | maxBequest | funded | $60,576 | 0.0010 | 0.803 | 0.796 | +0.007 | 0 | 0 | 0.590 | 0.000 | 2.44 | 2.62 |
+| BU-3_r1 | widowed | maxBequest | funded | $60,194 | 0.0010 | 0.750 | 0.741 | +0.009 | 1 | 2 | 0.550 | 0.000 | 2.56 | 2.19 |
+| BU-3_r2 | widowed | maxBequest | funded | $60,603 | 0.0010 | 0.882 | 0.878 | +0.004 | 1 | 0 | 0.535 | 0.000 | 2.15 | 1.39 |
+| BU-3_r3 | widowed | maxBequest | funded | $60,945 | 0.0010 | 0.842 | 0.837 | +0.005 | 2 | 0 | 0.547 | 0.000 | 2.48 | 2.54 |
+| BU-3_r4 | widowed | maxBequest | funded | $60,226 | 0.0010 | 0.713 | 0.705 | +0.008 | 1 | 1 | 0.627 | 0.000 | 2.73 | 2.59 |
+| BU-3_r5 | widowed | maxBequest | funded | $60,733 | 0.0010 | 0.888 | 0.885 | +0.003 | 1 | 2 | 0.551 | 0.000 | 2.02 | 2.01 |
+| BU-3_r6 | widowed | maxBequest | funded | $61,263 | 0.0010 | 0.831 | 0.830 | +0.001 | 0 | 3 | 0.613 | 0.000 | 2.30 | 2.39 |
+| BU-3_r7 | widowed | maxBequest | funded | $61,237 | 0.0010 | 0.874 | 0.868 | +0.006 | 1 | 0 | 0.534 | 0.000 | 2.00 | 2.46 |
+| BU-4_r0 | married | maxBequest | funded | $164,255 | 0.0010 | 0.687 | 0.669 | +0.018 | 2 | 1 | 0.529 | 0.000 | 2.56 | 1.97 |
+| BU-4_r1 | married | maxBequest | funded | $161,872 | 0.0010 | 0.603 | 0.591 | +0.012 | 2 | 9 | 0.607 | 0.000 | 3.37 | 2.79 |
+| BU-4_r2 | married | maxBequest | funded | $161,251 | 0.0010 | 0.632 | 0.625 | +0.007 | 3 | 4 | 0.623 | 0.000 | 3.01 | 3.16 |
+| BU-4_r3 | married | maxBequest | funded | $160,171 | 0.0010 | 0.678 | 0.666 | +0.012 | 1 | 1 | 0.606 | 0.000 | 3.01 | 2.75 |
+| BU-4_r4 | married | maxBequest | funded | $165,458 | 0.0010 | 0.599 | 0.595 | +0.004 | 1 | 0 | 0.619 | 0.000 | 2.81 | 3.26 |
+| BU-4_r5 | married | maxBequest | funded | $161,262 | 0.0010 | 0.633 | 0.630 | +0.003 | 0 | 0 | 0.617 | 0.000 | 3.20 | 2.71 |
+| BU-4_r6 | married | maxBequest | funded | $166,606 | 0.0010 | 0.765 | 0.752 | +0.013 | 3 | 0 | 0.550 | 0.000 | 2.13 | 2.31 |
+| BU-4_r7 | married | maxBequest | funded | $161,495 | 0.0010 | 0.702 | 0.691 | +0.011 | 4 | 0 | 0.557 | 0.000 | 2.60 | 2.63 |
+| BU-5_r0 | widowed | maxBequest | funded | $89,349 | 0.0010 | 0.774 | 0.770 | +0.004 | 1 | 3 | 0.624 | 0.000 | 3.16 | 2.78 |
+| BU-5_r1 | widowed | maxBequest | funded | $90,630 | 0.0010 | 0.651 | 0.631 | +0.020 | 2 | 0 | 0.590 | 0.000 | 3.03 | 3.11 |
+| BU-5_r2 | widowed | maxBequest | funded | $88,620 | 0.0010 | 0.761 | 0.748 | +0.013 | 3 | 1 | 0.593 | 0.000 | 3.01 | 2.70 |
+| BU-5_r3 | widowed | maxBequest | funded | $91,745 | 0.0010 | 0.600 | 0.588 | +0.012 | 1 | 2 | 0.500 | 0.000 | 3.58 | 2.88 |
+| BU-5_r4 | widowed | maxBequest | funded | $92,414 | 0.0010 | 0.588 | 0.576 | +0.012 | 2 | 3 | 0.620 | 0.000 | 3.99 | 2.69 |
+| BU-5_r5 | widowed | maxBequest | funded | $88,069 | 0.0010 | 0.719 | 0.711 | +0.008 | 2 | 0 | 0.636 | 0.000 | 3.44 | 3.11 |
+| BU-5_r6 | widowed | maxBequest | funded | $92,315 | 0.0010 | 0.668 | 0.648 | +0.020 | 2 | 5 | 0.612 | 0.000 | 3.55 | 3.10 |
+| BU-5_r7 | widowed | maxBequest | funded | $89,733 | 0.0010 | 0.797 | 0.772 | +0.025 | 0 | 0 | 0.553 | 0.000 | 2.67 | 2.47 |
+| IV-1_r0 | married | maxBequest | funded | $97,195 | 0.0010 | 0.790 | 0.777 | +0.013 | 2 | 2 | 0.541 | 0.027 | 2.97 | 3.03 |
+| IV-1_r1 | married | maxBequest | funded | $90,978 | 0.0010 | 0.974 | 0.974 | +0.000 | 0 | 0 | 0.589 | 0.419 | 6.54 | 7.60 |
+| IV-1_r2 | married | maxBequest | funded | $93,911 | 0.0010 | 0.642 | 0.629 | +0.013 | 1 | 0 | 0.640 | 0.000 | 3.47 | 4.30 |
+| IV-1_r3 | married | maxBequest | funded | $97,589 | 0.0010 | 1.000 | 1.000 | +0.000 | 0 | 0 | 0.474 | 0.004 | 6.50 | 4.30 |
+| IV-1_r4 | married | maxBequest | funded | $126,219 | 0.0010 | 0.824 | 0.808 | +0.016 | 2 | 0 | 0.550 | 0.231 | 2.82 | 3.42 |
+| IV-1_r5 | married | maxBequest | funded | $125,454 | 0.0010 | 0.702 | 0.678 | +0.024 | 3 | 0 | 0.644 | 0.001 | 3.10 | 3.68 |
+| IV-1_r6 | married | maxBequest | funded | $97,540 | 0.0010 | 0.896 | 0.891 | +0.005 | 1 | 1 | 0.556 | 0.426 | 2.15 | 3.41 |
+| IV-1_r7 | married | maxBequest | funded | $115,719 | 0.0010 | 0.967 | 0.965 | +0.002 | 0 | 0 | 0.509 | 0.055 | 5.61 | 6.72 |
+| IV-2_r0 | married | maxBequest | funded | $128,500 | 0.0010 | 0.688 | 0.677 | +0.011 | 1 | 3 | 0.662 | 0.000 | 3.01 | 3.94 |
+| IV-2_r1 | married | maxBequest | funded | $93,710 | 0.0010 | 0.992 | 0.993 | -0.001 | 0 | 0 | 0.294 | 0.173 | 6.49 | 5.25 |
+| IV-2_r2 | married | maxBequest | funded | $105,627 | 0.0010 | 0.985 | 0.986 | -0.001 | 0 | 1 | 0.524 | 0.365 | 7.27 | 5.06 |
+| IV-2_r3 | married | maxBequest | funded | $100,609 | 0.0010 | 0.747 | 0.732 | +0.015 | 1 | 0 | 0.608 | 0.000 | 2.97 | 3.60 |
+| IV-2_r4 | married | maxBequest | funded | $119,805 | 0.0010 | 0.735 | 0.727 | +0.008 | 3 | 0 | 0.628 | 0.000 | 3.63 | 4.07 |
+| IV-2_r5 | married | maxBequest | funded | $102,686 | 0.0010 | 0.898 | 0.898 | +0.000 | 0 | 1 | 0.603 | 0.342 | 2.14 | 2.59 |
+| IV-2_r6 | married | maxBequest | funded | $89,315 | 0.0010 | 0.889 | 0.890 | -0.001 | 3 | 1 | 0.619 | 0.048 | 2.45 | 3.33 |
+| IV-2_r7 | married | maxBequest | funded | $109,699 | 0.0010 | 0.918 | 0.916 | +0.002 | 2 | 1 | 0.590 | 0.439 | 7.13 | 5.50 |
+| IV-3_r0 | married | maxBequest | funded | $125,872 | 0.0010 | 0.893 | 0.889 | +0.004 | 1 | 1 | 0.588 | 0.099 | 2.65 | 2.33 |
+| IV-3_r1 | married | maxBequest | funded | $104,096 | 0.0010 | 0.995 | 0.995 | +0.000 | 0 | 0 | 0.528 | 0.313 | 6.99 | 4.48 |
+| IV-3_r2 | married | maxBequest | funded | $96,536 | 0.0010 | 0.993 | 0.994 | -0.001 | 0 | 0 | 0.285 | 0.157 | 5.68 | 4.83 |
+| IV-3_r3 | married | maxBequest | funded | $104,761 | 0.0010 | 0.744 | 0.737 | +0.007 | 0 | 0 | 0.615 | 0.000 | 3.60 | 3.39 |
+| IV-3_r4 | married | maxBequest | funded | $125,795 | 0.0010 | 0.739 | 0.739 | +0.000 | 3 | 1 | 0.612 | 0.074 | 2.97 | 3.10 |
+| IV-3_r5 | married | maxBequest | funded | $120,695 | 0.0010 | 0.723 | 0.724 | -0.001 | 0 | 0 | 0.650 | 0.016 | 3.49 | 3.72 |
+| IV-3_r6 | married | maxBequest | funded | $92,504 | 0.0010 | 0.994 | 0.994 | +0.000 | 0 | 0 | 0.166 | 0.110 | 7.70 | 5.16 |
+| IV-3_r7 | married | maxBequest | funded | $127,030 | 0.0010 | 0.704 | 0.704 | +0.000 | 1 | 2 | 0.621 | 0.000 | 4.72 | 3.63 |
+| IV-4_r0 | single | maxBequest | funded | $55,181 | 0.0010 | 1.000 | 1.000 | +0.000 | 0 | 0 | 0.279 | 0.008 | 4.78 | 6.17 |
+| IV-4_r1 | single | maxBequest | funded | $57,687 | 0.0010 | 0.994 | 0.994 | +0.000 | 0 | 0 | 0.509 | 0.177 | 5.67 | 5.69 |
+| IV-4_r2 | single | maxBequest | funded | $52,365 | 0.0010 | 0.996 | 0.996 | +0.000 | 0 | 0 | 0.461 | 0.244 | 6.79 | 5.24 |
+| IV-4_r3 | single | maxBequest | funded | $50,763 | 0.0010 | 0.990 | 0.990 | +0.000 | 0 | 0 | 0.566 | 0.465 | 7.65 | 7.33 |
+| IV-4_r4 | single | maxBequest | funded | $59,056 | 0.0010 | 0.950 | 0.949 | +0.001 | 1 | 0 | 0.635 | 0.450 | 6.75 | 6.97 |
+| IV-4_r5 | single | maxBequest | funded | $49,440 | 0.0010 | 1.000 | 1.000 | +0.000 | 0 | 0 | 0.487 | 0.367 | 4.51 | 4.92 |
+| IV-4_r6 | single | maxBequest | funded | $55,018 | 0.0010 | 0.958 | 0.957 | +0.001 | 0 | 0 | 0.558 | 0.441 | 7.48 | 6.91 |
+| IV-4_r7 | single | maxBequest | funded | $54,589 | 0.0010 | 0.998 | 0.998 | +0.000 | 0 | 0 | 0.437 | 0.245 | 5.24 | 5.99 |
+| IV-5_r0 | married | maxBequest | funded | $96,890 | 0.0010 | 0.916 | 0.905 | +0.011 | 2 | 2 | 0.582 | 0.056 | 7.10 | 6.96 |
+| IV-5_r1 | married | maxBequest | funded | $96,760 | 0.0010 | 0.926 | 0.927 | -0.001 | 0 | 3 | 0.583 | 0.428 | 6.25 | 6.49 |
+| IV-5_r2 | married | maxBequest | funded | $97,919 | 0.0010 | 0.971 | 0.967 | +0.004 | 0 | 1 | 0.531 | 0.494 | 5.40 | 7.00 |
+| IV-5_r3 | married | maxBequest | funded | $92,742 | 0.0010 | 0.980 | 0.979 | +0.001 | 2 | 1 | 0.568 | 0.434 | 5.75 | 6.47 |
+| IV-5_r4 | married | maxBequest | funded | $122,655 | 0.0010 | 0.655 | 0.631 | +0.024 | 1 | 4 | 0.650 | 0.033 | 3.20 | 3.85 |
+| IV-5_r5 | married | maxBequest | funded | $107,934 | 0.0010 | 0.776 | 0.759 | +0.017 | 4 | 5 | 0.589 | 0.000 | 2.69 | 3.82 |
+| IV-5_r6 | married | maxBequest | funded | $97,709 | 0.0010 | 0.980 | 0.979 | +0.001 | 0 | 0 | 0.519 | 0.409 | 6.12 | 7.02 |
+| IV-5_r7 | married | maxBequest | funded | $108,941 | 0.0010 | 0.837 | 0.825 | +0.012 | 2 | 1 | 0.554 | 0.301 | 2.35 | 4.43 |
+| IV-7_r0 | married | maxBequest | funded | $111,169 | 0.0010 | 0.944 | 0.939 | +0.005 | 1 | 1 | 0.599 | 0.309 | 5.96 | 5.83 |
+| IV-7_r1 | married | maxBequest | funded | $109,003 | 0.0010 | 0.949 | 0.943 | +0.006 | 0 | 3 | 0.566 | 0.387 | 5.68 | 6.07 |
+| IV-7_r2 | married | maxBequest | funded | $118,775 | 0.0010 | 0.655 | 0.635 | +0.020 | 2 | 2 | 0.651 | 0.000 | 2.82 | 2.92 |
+| IV-7_r3 | married | maxBequest | funded | $124,520 | 0.0010 | 0.673 | 0.661 | +0.012 | 3 | 0 | 0.589 | 0.000 | 3.19 | 3.25 |
+| IV-7_r4 | married | maxBequest | funded | $97,899 | 0.0010 | 1.000 | 1.000 | +0.000 | 0 | 0 | 0.455 | 0.127 | 4.06 | 4.88 |
+| IV-7_r5 | married | maxBequest | funded | $117,474 | 0.0010 | 0.828 | 0.822 | +0.006 | 0 | 1 | 0.609 | 0.478 | 2.30 | 2.04 |
+| IV-7_r6 | married | maxBequest | funded | $89,600 | 0.0010 | 0.948 | 0.948 | +0.000 | 0 | 1 | 0.530 | 0.019 | 5.51 | 6.20 |
+| IV-7_r7 | married | maxBequest | funded | $98,680 | 0.0010 | 0.877 | 0.870 | +0.007 | 0 | 0 | 0.567 | 0.000 | 2.66 | 2.81 |
+| SR-1_r0 | married | maxSpending | short | $79,256 | 0.0010 | 0.385 | 0.357 | +0.028 | 1 | 1 | 0.603 | 0.000 | 4.40 | 3.68 |
+| SR-1_r1 | married | maxSpending | short | $68,438 | 0.0010 | 0.392 | 0.370 | +0.022 | 3 | 5 | 0.889 | 0.024 | 3.62 | 4.49 |
+| SR-1_r2 | married | maxSpending | short | $98,280 | 0.0010 | 0.413 | 0.381 | +0.032 | 1 | 3 | 0.565 | 0.000 | 3.71 | 3.80 |
+| SR-1_r3 | married | maxSpending | short | $87,519 | 0.0010 | 0.392 | 0.364 | +0.028 | 2 | 3 | 0.590 | 0.000 | 3.56 | 3.89 |
+| SR-1_r4 | married | maxSpending | short | $71,873 | 0.0010 | 0.389 | 0.369 | +0.020 | 0 | 4 | 0.602 | 0.000 | 3.87 | 5.01 |
+| SR-1_r5 | married | maxSpending | short | $80,850 | 0.0010 | 0.380 | 0.355 | +0.025 | 1 | 1 | 0.606 | 0.000 | 3.82 | 3.28 |
+| SR-1_r6 | married | maxSpending | short | $88,938 | 0.0010 | 0.393 | 0.344 | +0.049 | 3 | 5 | 0.592 | 0.000 | 3.57 | 3.77 |
+| SR-1_r7 | married | maxSpending | short | $72,434 | 0.0010 | 0.363 | 0.329 | +0.034 | 3 | 1 | 0.634 | 0.000 | 4.21 | 3.57 |
+| SR-2_r0 | married | maxBequest | funded | $95,142 | 0.0010 | 0.426 | 0.395 | +0.031 | 8 | 1 | 0.576 | 0.000 | 3.85 | 4.32 |
+| SR-2_r1 | married | maxBequest | funded | $92,121 | 0.0010 | 0.419 | 0.414 | +0.005 | 2 | 0 | 0.610 | 0.000 | 4.01 | 3.69 |
+| SR-2_r2 | married | maxBequest | funded | $94,507 | 0.0010 | 0.438 | 0.433 | +0.005 | 1 | 0 | 0.623 | 0.000 | 4.06 | 3.58 |
+| SR-2_r3 | married | maxBequest | funded | $82,500 | 0.0010 | 0.470 | 0.467 | +0.003 | 0 | 0 | 0.625 | 0.000 | 3.70 | 3.58 |
+| SR-2_r4 | married | maxBequest | funded | $82,001 | 0.0010 | 0.458 | 0.458 | +0.000 | 6 | 9 | 0.549 | 0.043 | 3.37 | 4.40 |
+| SR-2_r5 | married | maxBequest | funded | $93,398 | 0.0010 | 0.444 | 0.434 | +0.010 | 2 | 1 | 0.605 | 0.000 | 3.44 | 3.96 |
+| SR-2_r6 | married | maxBequest | funded | $83,934 | 0.0010 | 0.495 | 0.495 | +0.000 | 1 | 1 | 0.580 | 0.000 | 3.21 | 3.04 |
+| SR-2_r7 | married | maxBequest | funded | $77,431 | 0.0010 | 0.501 | 0.497 | +0.004 | 3 | 1 | 0.572 | 0.000 | 3.28 | 3.29 |
+| SR-3_r0 | married | maxBequest | funded | $101,935 | 0.0010 | 0.548 | 0.533 | +0.015 | 4 | 0 | 0.574 | 0.000 | 3.92 | 3.57 |
+| SR-3_r1 | married | maxBequest | funded | $85,704 | 0.0010 | 0.544 | 0.541 | +0.003 | 2 | 0 | 0.569 | 0.000 | 3.19 | 2.80 |
+| SR-3_r2 | married | maxBequest | funded | $88,038 | 0.0010 | 0.492 | 0.491 | +0.001 | 3 | 4 | 0.576 | 0.004 | 3.18 | 3.71 |
+| SR-3_r3 | married | maxBequest | funded | $86,059 | 0.0010 | 0.494 | 0.490 | +0.004 | 1 | 1 | 0.592 | 0.000 | 3.69 | 2.90 |
+| SR-3_r4 | married | maxBequest | funded | $91,258 | 0.0010 | 0.524 | 0.516 | +0.008 | 1 | 2 | 0.581 | 0.000 | 3.23 | 3.02 |
+| SR-3_r5 | married | maxBequest | funded | $80,628 | 0.0010 | 0.558 | 0.553 | +0.005 | 4 | 2 | 0.565 | 0.000 | 3.49 | 3.53 |
+| SR-3_r6 | married | maxBequest | funded | $83,903 | 0.0010 | 0.501 | 0.498 | +0.003 | 0 | 1 | 0.584 | 0.000 | 3.21 | 2.99 |
+| SR-3_r7 | married | maxBequest | funded | $98,438 | 0.0010 | 0.544 | 0.535 | +0.009 | 4 | 2 | 0.553 | 0.000 | 2.94 | 3.23 |
+| SR-4_r0 | single | maxSpending | short | $47,619 | 0.0010 | 0.383 | 0.363 | +0.020 | 4 | 4 | 0.670 | 0.008 | 3.43 | 3.50 |
+| SR-4_r1 | single | maxSpending | short | $57,501 | 0.0010 | 0.418 | 0.406 | +0.012 | 4 | 3 | 0.566 | 0.000 | 3.91 | 4.14 |
+| SR-4_r2 | single | maxSpending | short | $48,347 | 0.0010 | 0.406 | 0.390 | +0.016 | 3 | 2 | 0.580 | 0.000 | 3.50 | 3.89 |
+| SR-4_r3 | single | maxSpending | short | $50,228 | 0.0010 | 0.379 | 0.353 | +0.026 | 1 | 0 | 0.615 | 0.000 | 3.70 | 4.09 |
+| SR-4_r4 | single | maxSpending | short | $52,467 | 0.0015 | 0.408 | 0.396 | +0.012 | 2 | 3 | 0.581 | 0.000 | 3.94 | 4.25 |
+| SR-4_r5 | single | maxSpending | short | $50,892 | 0.0010 | 0.370 | 0.354 | +0.016 | 2 | 2 | 0.617 | 0.000 | 3.88 | 3.51 |
+| SR-4_r6 | single | maxSpending | short | $34,339 | 0.0010 | 0.394 | 0.374 | +0.020 | 1 | 1 | 0.660 | 0.000 | 3.82 | 3.57 |
+| SR-4_r7 | single | maxSpending | short | $45,378 | 0.0010 | 0.397 | 0.365 | +0.032 | 4 | 3 | 0.588 | 0.000 | 3.95 | 3.60 |
+| SR-5_r0 | married | maxSpending | short | $75,503 | 0.0010 | 0.408 | 0.369 | +0.039 | 1 | 2 | 0.576 | 0.000 | 4.31 | 4.46 |
+| SR-5_r1 | married | maxSpending | short | $85,288 | 0.0010 | 0.417 | 0.388 | +0.029 | 1 | 2 | 0.574 | 0.000 | 4.51 | 4.83 |
+| SR-5_r2 | married | maxSpending | short | $82,386 | 0.0010 | 0.365 | 0.342 | +0.023 | 0 | 0 | 0.630 | 0.000 | 4.51 | 5.16 |
+| SR-5_r3 | married | maxSpending | short | $85,923 | 0.0010 | 0.358 | 0.352 | +0.006 | 3 | 6 | 0.885 | 0.035 | 3.55 | 5.58 |
+| SR-5_r4 | married | maxSpending | short | $75,424 | 0.0010 | 0.414 | 0.377 | +0.037 | 3 | 5 | 0.567 | 0.000 | 2.81 | 4.38 |
+| SR-5_r5 | married | maxSpending | short | $76,717 | 0.0010 | 0.413 | 0.398 | +0.015 | 2 | 3 | 0.932 | 0.025 | 3.83 | 4.79 |
+| SR-5_r6 | married | maxSpending | short | $67,476 | 0.0010 | 0.394 | 0.380 | +0.014 | 4 | 3 | 0.902 | 0.217 | 4.34 | 5.56 |
+| SR-5_r7 | married | maxSpending | short | $79,298 | 0.0010 | 0.376 | 0.366 | +0.010 | 7 | 4 | 0.614 | 0.000 | 3.89 | 4.60 |
+| SR-7_r0 | married | maxSpending | short | $65,236 | 0.0010 | 0.382 | 0.345 | +0.037 | 3 | 2 | 0.697 | 0.000 | 4.07 | 4.76 |
+| SR-7_r1 | married | maxSpending | short | $88,745 | 0.0010 | 0.330 | 0.323 | +0.007 | 0 | 2 | 0.657 | 0.000 | 4.27 | 4.79 |
+| SR-7_r2 | married | maxSpending | short | $98,281 | 0.0010 | 0.416 | 0.396 | +0.020 | 2 | 1 | 0.563 | 0.000 | 4.31 | 4.26 |
+| SR-7_r3 | married | maxSpending | short | $76,970 | 0.0010 | 0.382 | 0.369 | +0.013 | 1 | 2 | 0.598 | 0.000 | 3.96 | 4.27 |
+| SR-7_r4 | married | maxSpending | short | $88,212 | 0.0010 | 0.328 | 0.322 | +0.006 | 2 | 5 | 0.651 | 0.000 | 4.24 | 5.10 |
+| SR-7_r5 | married | maxSpending | short | $79,484 | 0.0010 | 0.388 | 0.370 | +0.018 | 2 | 2 | 0.590 | 0.000 | 4.41 | 4.21 |
+| SR-7_r6 | married | maxSpending | short | $96,789 | 0.0015 | 0.405 | 0.376 | +0.029 | 4 | 4 | 0.578 | 0.000 | 3.82 | 5.06 |
+| SR-7_r7 | married | maxSpending | short | $88,537 | 0.0010 | 0.368 | 0.357 | +0.011 | 1 | 1 | 0.608 | 0.000 | 3.81 | 4.57 |
 
 ## The other figures
 
@@ -188,10 +188,10 @@ Sustainable spending, median heirs and the HSA left in today's dollars; shortfal
 | BR-7_r3 | $82,186 | $82,741 | $1,243,459 | $1,061,537 | 0.029 | 0.024 | 0.012 / 0.032 / 0.060 | 0.012 / 0.028 / 0.044 | $0 / 0.000 | $17,071 / 1.000 |
 | BR-7_r4 | $88,171 | $88,463 | $1,730,569 | $1,557,940 | 0.074 | 0.071 | 0.020 / 0.100 / 0.116 | 0.016 / 0.100 / 0.116 | $0 / 0.000 | $6,794 / 0.997 |
 | BR-7_r5 | $89,377 | $89,337 | $832,747 | $716,399 | 0.078 | 0.076 | 0.024 / 0.180 / 0.236 | 0.028 / 0.184 / 0.252 | $0 / 0.000 | $3,918 / 0.987 |
-| BR-7_r6 | $93,205 | $92,607 | $324,169 | $227,460 | 0.078 | 0.081 | 0.044 / 0.200 / 0.340 | 0.036 / 0.196 / 0.324 | $0 / 0.000 | $56,103 / 0.998 |
+| BR-7_r6 | $93,209 | $92,607 | $326,530 | $227,460 | 0.078 | 0.081 | 0.044 / 0.200 / 0.340 | 0.036 / 0.196 / 0.324 | $0 / 0.000 | $56,103 / 0.998 |
 | BR-7_r7 | $84,651 | $84,422 | $1,158,478 | $1,004,908 | 0.081 | 0.079 | 0.036 / 0.156 / 0.248 | 0.040 / 0.156 / 0.260 | $0 / 0.000 | $22,911 / 0.999 |
-| BU-1_r0 | $75,360 | $75,104 | $309,157 | $276,699 | 0.104 | 0.110 | 0.004 / 0.180 / 0.172 | 0.008 / 0.184 / 0.168 | $0 / 0.000 | $28,712 / 0.998 |
-| BU-1_r1 | $81,321 | $80,565 | $479,457 | $442,486 | 0.085 | 0.087 | 0.008 / 0.216 / 0.328 | 0.020 / 0.212 / 0.340 | $0 / 0.000 | $22,563 / 1.000 |
+| BU-1_r0 | $75,360 | $75,104 | $309,327 | $276,699 | 0.104 | 0.110 | 0.004 / 0.180 / 0.172 | 0.008 / 0.184 / 0.168 | $0 / 0.000 | $28,712 / 0.998 |
+| BU-1_r1 | $81,327 | $80,565 | $480,086 | $442,486 | 0.085 | 0.087 | 0.008 / 0.212 / 0.328 | 0.020 / 0.212 / 0.340 | $0 / 0.000 | $22,563 / 1.000 |
 | BU-1_r2 | $77,567 | $76,874 | $320,016 | $284,612 | 0.088 | 0.095 | 0.008 / 0.144 / 0.212 | 0.012 / 0.160 / 0.220 | $0 / 0.000 | $14,678 / 0.997 |
 | BU-1_r3 | $82,000 | $81,046 | $321,673 | $283,490 | 0.084 | 0.089 | 0.016 / 0.232 / 0.380 | 0.008 / 0.224 / 0.384 | $0 / 0.000 | $10,516 / 1.000 |
 | BU-1_r4 | $77,500 | $76,857 | $362,298 | $330,872 | 0.089 | 0.093 | 0.016 / 0.208 / 0.268 | 0.024 / 0.204 / 0.280 | $0 / 0.000 | $3,075 / 0.996 |
@@ -199,19 +199,19 @@ Sustainable spending, median heirs and the HSA left in today's dollars; shortfal
 | BU-1_r6 | $84,626 | $83,902 | $577,288 | $541,391 | 0.079 | 0.083 | 0.012 / 0.128 / 0.308 | 0.004 / 0.156 / 0.312 | $0 / 0.000 | $2,861 / 0.995 |
 | BU-1_r7 | $77,671 | $76,871 | $421,190 | $383,736 | 0.100 | 0.104 | 0.004 / 0.132 / 0.148 | 0.016 / 0.132 / 0.160 | $0 / 0.000 | $17,401 / 0.997 |
 | BU-2_r0 | $67,070 | $66,488 | $367,082 | $325,948 | 0.093 | 0.095 | 0.008 / 0.132 / 0.252 | 0.040 / 0.156 / 0.264 | $0 / 0.000 | $2,413 / 0.976 |
-| BU-2_r1 | $71,784 | $71,169 | $600,371 | $565,025 | 0.079 | 0.080 | 0.016 / 0.172 / 0.252 | 0.028 / 0.184 / 0.248 | $0 / 0.000 | $9,462 / 0.999 |
-| BU-2_r2 | $67,533 | $66,998 | $436,106 | $397,693 | 0.106 | 0.106 | 0.016 / 0.196 / 0.264 | 0.028 / 0.212 / 0.268 | $0 / 0.000 | $21,681 / 0.996 |
+| BU-2_r1 | $71,784 | $71,169 | $600,464 | $565,025 | 0.079 | 0.080 | 0.016 / 0.172 / 0.252 | 0.028 / 0.184 / 0.248 | $0 / 0.000 | $9,462 / 0.999 |
+| BU-2_r2 | $67,533 | $66,998 | $436,275 | $397,693 | 0.106 | 0.106 | 0.016 / 0.196 / 0.264 | 0.028 / 0.212 / 0.268 | $0 / 0.000 | $21,681 / 0.996 |
 | BU-2_r3 | $62,962 | $62,402 | $433,448 | $393,587 | 0.121 | 0.123 | 0.012 / 0.152 / 0.116 | 0.008 / 0.152 / 0.128 | $0 / 0.000 | $21,057 / 1.000 |
 | BU-2_r4 | $64,827 | $64,310 | $306,096 | $278,029 | 0.120 | 0.125 | 0.004 / 0.220 / 0.232 | 0.008 / 0.228 / 0.240 | $0 / 0.000 | $5,533 / 0.997 |
 | BU-2_r5 | $71,468 | $70,827 | $592,230 | $560,598 | 0.090 | 0.092 | 0.012 / 0.140 / 0.256 | 0.016 / 0.148 / 0.268 | $0 / 0.000 | $2,524 / 0.990 |
 | BU-2_r6 | $63,904 | $63,193 | $323,821 | $282,916 | 0.112 | 0.112 | 0.020 / 0.260 / 0.360 | 0.008 / 0.252 / 0.356 | $0 / 0.000 | $5,886 / 0.999 |
-| BU-2_r7 | $65,308 | $64,618 | $228,234 | $191,032 | 0.108 | 0.108 | 0.036 / 0.264 / 0.360 | 0.020 / 0.268 / 0.356 | $0 / 0.000 | $17,177 / 0.997 |
-| BU-3_r0 | $54,468 | $53,995 | $577,208 | $551,540 | 0.104 | 0.106 | 0.020 / 0.192 / 0.208 | 0.016 / 0.188 / 0.196 | $0 / 0.000 | $13,290 / 1.000 |
+| BU-2_r7 | $65,308 | $64,618 | $228,588 | $191,032 | 0.108 | 0.108 | 0.036 / 0.264 / 0.360 | 0.020 / 0.268 / 0.356 | $0 / 0.000 | $17,177 / 0.997 |
+| BU-3_r0 | $54,468 | $53,995 | $577,687 | $551,540 | 0.104 | 0.106 | 0.020 / 0.192 / 0.208 | 0.016 / 0.188 / 0.196 | $0 / 0.000 | $13,290 / 1.000 |
 | BU-3_r1 | $52,288 | $51,734 | $376,137 | $358,079 | 0.104 | 0.107 | 0.020 / 0.220 / 0.232 | 0.012 / 0.220 / 0.220 | $0 / 0.000 | $2,467 / 0.958 |
 | BU-3_r2 | $59,014 | $58,588 | $629,322 | $610,536 | 0.076 | 0.081 | 0.008 / 0.096 / 0.192 | 0.020 / 0.100 / 0.200 | $0 / 0.000 | $2,251 / 0.961 |
-| BU-3_r3 | $57,646 | $57,197 | $555,714 | $524,861 | 0.077 | 0.083 | 0.024 / 0.152 / 0.260 | 0.024 / 0.164 / 0.252 | $0 / 0.000 | $10,983 / 0.999 |
-| BU-3_r4 | $48,196 | $47,693 | $348,021 | $328,142 | 0.128 | 0.136 | 0.020 / 0.308 / 0.296 | 0.020 / 0.300 / 0.296 | $0 / 0.000 | $19,566 / 0.994 |
-| BU-3_r5 | $59,601 | $59,296 | $806,784 | $790,101 | 0.116 | 0.119 | 0.020 / 0.160 / 0.156 | 0.020 / 0.160 / 0.160 | $0 / 0.000 | $14,478 / 0.998 |
+| BU-3_r3 | $57,646 | $57,197 | $555,835 | $524,861 | 0.077 | 0.083 | 0.024 / 0.152 / 0.260 | 0.024 / 0.164 / 0.252 | $0 / 0.000 | $10,983 / 0.999 |
+| BU-3_r4 | $48,196 | $47,693 | $348,692 | $328,142 | 0.128 | 0.136 | 0.020 / 0.308 / 0.296 | 0.020 / 0.300 / 0.296 | $0 / 0.000 | $19,566 / 0.994 |
+| BU-3_r5 | $59,601 | $59,296 | $807,475 | $790,101 | 0.116 | 0.119 | 0.020 / 0.160 / 0.156 | 0.020 / 0.160 / 0.160 | $0 / 0.000 | $14,478 / 0.998 |
 | BU-3_r6 | $55,850 | $55,418 | $811,683 | $787,971 | 0.116 | 0.121 | 0.012 / 0.228 / 0.228 | 0.016 / 0.224 / 0.224 | $0 / 0.000 | $18,630 / 0.998 |
 | BU-3_r7 | $59,207 | $58,691 | $575,192 | $553,748 | 0.076 | 0.082 | 0.016 / 0.100 / 0.208 | 0.008 / 0.104 / 0.216 | $0 / 0.000 | $5,908 / 0.997 |
 | BU-4_r0 | $141,969 | $141,642 | $421,362 | $378,820 | 0.084 | 0.082 | 0.028 / 0.204 / 0.304 | 0.016 / 0.204 / 0.292 | $0 / 0.000 | $11,006 / 0.999 |
@@ -224,7 +224,7 @@ Sustainable spending, median heirs and the HSA left in today's dollars; shortfal
 | BU-4_r7 | $137,681 | $136,976 | $703,061 | $662,133 | 0.110 | 0.108 | 0.016 / 0.228 / 0.248 | 0.012 / 0.224 / 0.240 | $0 / 0.000 | $2,865 / 0.980 |
 | BU-5_r0 | $78,782 | $78,125 | $565,684 | $537,925 | 0.105 | 0.108 | 0.012 / 0.272 / 0.308 | 0.016 / 0.276 / 0.308 | $0 / 0.000 | $5,827 / 0.996 |
 | BU-5_r1 | $73,500 | $72,711 | $274,937 | $235,443 | 0.124 | 0.128 | 0.024 / 0.300 / 0.256 | 0.020 / 0.288 / 0.248 | $0 / 0.000 | $6,136 / 1.000 |
-| BU-5_r2 | $78,199 | $77,482 | $528,610 | $485,451 | 0.099 | 0.101 | 0.004 / 0.216 / 0.204 | 0.004 / 0.216 / 0.204 | $0 / 0.000 | $22,682 / 1.000 |
+| BU-5_r2 | $78,199 | $77,482 | $529,584 | $485,451 | 0.099 | 0.101 | 0.004 / 0.216 / 0.200 | 0.004 / 0.216 / 0.204 | $0 / 0.000 | $22,682 / 1.000 |
 | BU-5_r3 | $75,014 | $74,069 | $178,001 | $137,762 | 0.113 | 0.121 | 0.000 / 0.200 / 0.220 | 0.008 / 0.220 / 0.228 | $0 / 0.000 | $1,151 / 0.588 |
 | BU-5_r4 | $71,560 | $70,737 | $152,912 | $126,532 | 0.141 | 0.149 | 0.016 / 0.232 / 0.224 | 0.008 / 0.236 / 0.216 | $0 / 0.000 | $13,178 / 0.997 |
 | BU-5_r5 | $74,517 | $73,950 | $433,074 | $398,295 | 0.102 | 0.107 | 0.024 / 0.308 / 0.300 | 0.028 / 0.308 / 0.300 | $0 / 0.000 | $9,045 / 1.000 |
@@ -238,20 +238,20 @@ Sustainable spending, median heirs and the HSA left in today's dollars; shortfal
 | IV-1_r5 | $109,544 | $108,739 | $727,649 | $574,523 | 0.089 | 0.088 | 0.028 / 0.216 / 0.188 | 0.024 / 0.196 / 0.200 | $0 / 0.000 | $32,444 / 0.999 |
 | IV-1_r6 | $97,144 | $96,889 | $936,751 | $772,277 | 0.044 | 0.042 | 0.028 / 0.120 / 0.188 | 0.024 / 0.124 / 0.204 | $0 / 0.000 | $28,745 / 0.999 |
 | IV-1_r7 | $122,842 | $121,847 | $1,406,121 | $1,171,500 | 0.032 | 0.031 | 0.012 / 0.068 / 0.104 | 0.012 / 0.076 / 0.120 | $0 / 0.000 | $3,054 / 0.943 |
-| IV-2_r0 | $109,211 | $108,454 | $653,489 | $538,375 | 0.108 | 0.110 | 0.024 / 0.248 / 0.252 | 0.012 / 0.240 / 0.240 | $0 / 0.000 | $54,085 / 0.997 |
+| IV-2_r0 | $109,211 | $108,454 | $653,489 | $538,375 | 0.107 | 0.110 | 0.024 / 0.248 / 0.252 | 0.012 / 0.240 / 0.240 | $0 / 0.000 | $54,085 / 0.997 |
 | IV-2_r1 | $111,834 | $111,466 | $2,157,109 | $1,939,907 | 0.041 | 0.046 | 0.000 / 0.012 / 0.028 | 0.004 / 0.016 / 0.032 | $0 / 0.000 | $10,338 / 1.000 |
 | IV-2_r2 | $122,511 | $121,912 | $2,403,320 | $2,136,592 | 0.046 | 0.044 | 0.004 / 0.032 / 0.060 | 0.008 / 0.032 / 0.064 | $0 / 0.000 | $26,154 / 0.999 |
 | IV-2_r3 | $90,394 | $89,718 | $619,744 | $491,951 | 0.084 | 0.086 | 0.020 / 0.180 / 0.284 | 0.028 / 0.188 / 0.284 | $0 / 0.000 | $1,744 / 0.870 |
-| IV-2_r4 | $104,316 | $103,482 | $913,992 | $780,229 | 0.100 | 0.101 | 0.008 / 0.224 / 0.220 | 0.020 / 0.232 / 0.220 | $0 / 0.000 | $55,809 / 1.000 |
+| IV-2_r4 | $104,316 | $103,482 | $917,686 | $780,229 | 0.100 | 0.101 | 0.008 / 0.224 / 0.220 | 0.020 / 0.232 / 0.220 | $0 / 0.000 | $55,809 / 1.000 |
 | IV-2_r5 | $102,520 | $102,050 | $1,716,059 | $1,516,067 | 0.068 | 0.067 | 0.012 / 0.136 / 0.140 | 0.016 / 0.136 / 0.144 | $0 / 0.000 | $3,784 / 0.972 |
 | IV-2_r6 | $88,252 | $88,225 | $1,169,620 | $1,029,877 | 0.059 | 0.058 | 0.020 / 0.132 / 0.136 | 0.020 / 0.128 / 0.140 | $0 / 0.000 | $216 / 0.024 |
 | IV-2_r7 | $111,436 | $111,129 | $1,748,655 | $1,505,255 | 0.064 | 0.066 | 0.024 / 0.124 / 0.156 | 0.028 / 0.124 / 0.164 | $0 / 0.000 | $5,708 / 0.999 |
-| IV-3_r0 | $125,424 | $124,866 | $1,282,810 | $1,123,074 | 0.052 | 0.053 | 0.012 / 0.120 / 0.192 | 0.008 / 0.124 / 0.196 | $0 / 0.000 | $27,897 / 1.000 |
+| IV-3_r0 | $125,424 | $124,866 | $1,282,961 | $1,123,074 | 0.052 | 0.053 | 0.012 / 0.120 / 0.192 | 0.008 / 0.124 / 0.196 | $0 / 0.000 | $27,897 / 1.000 |
 | IV-3_r1 | $127,598 | $127,539 | $2,383,873 | $2,116,510 | 0.047 | 0.045 | 0.000 / 0.004 / 0.012 | 0.000 / 0.004 / 0.012 | $0 / 0.000 | $6,248 / 0.997 |
 | IV-3_r2 | $116,635 | $116,131 | $2,112,522 | $1,886,992 | 0.057 | 0.061 | 0.000 / 0.008 / 0.020 | 0.000 / 0.008 / 0.024 | $0 / 0.000 | $18,787 / 0.999 |
 | IV-3_r3 | $92,009 | $91,555 | $574,233 | $471,900 | 0.093 | 0.092 | 0.036 / 0.180 / 0.352 | 0.028 / 0.180 / 0.356 | $0 / 0.000 | $7,862 / 1.000 |
 | IV-3_r4 | $106,383 | $106,354 | $971,076 | $794,812 | 0.114 | 0.116 | 0.012 / 0.220 / 0.260 | 0.008 / 0.220 / 0.260 | $0 / 0.000 | $22,690 / 0.999 |
-| IV-3_r5 | $101,119 | $101,102 | $872,674 | $735,875 | 0.116 | 0.119 | 0.012 / 0.240 / 0.248 | 0.008 / 0.240 / 0.244 | $0 / 0.000 | $52,799 / 1.000 |
+| IV-3_r5 | $101,120 | $101,102 | $875,593 | $735,875 | 0.116 | 0.119 | 0.008 / 0.240 / 0.248 | 0.008 / 0.240 / 0.244 | $0 / 0.000 | $52,799 / 1.000 |
 | IV-3_r6 | $112,207 | $111,876 | $2,202,683 | $1,985,017 | 0.057 | 0.054 | 0.004 / 0.004 / 0.008 | 0.004 / 0.004 / 0.008 | $0 / 0.000 | $27,538 / 1.000 |
 | IV-3_r7 | $109,149 | $108,994 | $562,899 | $490,159 | 0.094 | 0.095 | 0.016 / 0.192 / 0.368 | 0.020 / 0.188 / 0.356 | $0 / 0.000 | $36,310 / 1.000 |
 | IV-4_r0 | $70,785 | $70,674 | $1,626,854 | $1,376,760 | 0.000 | 0.000 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 | $0 / 0.000 | $5,311 / 0.965 |
@@ -277,7 +277,7 @@ Sustainable spending, median heirs and the HSA left in today's dollars; shortfal
 | IV-7_r4 | $122,049 | $121,268 | $2,211,799 | $1,833,876 | 0.000 | 0.000 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 | $0 / 0.000 | $2,873 / 0.941 |
 | IV-7_r5 | $107,605 | $106,526 | $1,422,131 | $1,196,682 | 0.094 | 0.102 | 0.012 / 0.180 / 0.212 | 0.016 / 0.180 / 0.220 | $0 / 0.000 | $3,621 / 0.979 |
 | IV-7_r6 | $93,767 | $93,379 | $1,317,428 | $1,125,432 | 0.041 | 0.041 | 0.016 / 0.080 / 0.160 | 0.016 / 0.076 / 0.172 | $0 / 0.000 | $29,605 / 1.000 |
-| IV-7_r7 | $96,432 | $95,417 | $1,111,595 | $927,111 | 0.063 | 0.066 | 0.016 / 0.120 / 0.276 | 0.024 / 0.136 / 0.300 | $0 / 0.000 | $54,654 / 1.000 |
+| IV-7_r7 | $96,447 | $95,417 | $1,112,350 | $927,111 | 0.063 | 0.066 | 0.016 / 0.120 / 0.276 | 0.024 / 0.136 / 0.300 | $0 / 0.000 | $54,654 / 1.000 |
 | SR-1_r0 | $57,821 | $57,908 | $0 | $0 | 0.158 | 0.161 | 0.036 / 0.188 / 0.220 | 0.032 / 0.192 / 0.212 | $0 / 0.000 | $35,551 / 0.997 |
 | SR-1_r1 | $59,051 | $58,813 | $0 | $0 | 0.080 | 0.081 | 0.072 / 0.144 / 0.276 | 0.072 / 0.156 / 0.272 | $0 / 0.000 | $46,807 / 0.989 |
 | SR-1_r2 | $78,425 | $77,916 | $0 | $0 | 0.114 | 0.118 | 0.024 / 0.168 / 0.276 | 0.040 / 0.172 / 0.276 | $0 / 0.000 | $34,304 / 0.995 |
