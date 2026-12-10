@@ -548,7 +548,9 @@ def rule_variant(Y: Year, s, V: Variant):
     # all of the HSA at its place, and filled again with the two slots only on the paths
     # where that drew the HSA beyond the medical costs while Roth still had room. So a
     # year whose top-up stays within taxable, pre-tax and the HSA's medical room is the
-    # one-slot fill's, bit for bit; where Roth is drawn in full, both orders draw the same.
+    # one-slot fill's, bit for bit; where Roth is drawn in full, both orders draw the same
+    # to float precision. A first fill can leave about 1e-12 dollars in Roth, which fills
+    # the year again for the same draws.
     if cap3 is None and V.hsa_beyond_medical_after_roth and np.any(b[:, 3] > 0):
         medical = np.minimum(rooms[:, 3], np.maximum(0.0, Y.hsa_room() - w_base[:, 3]))
         take = order_fill(E, rooms, order)

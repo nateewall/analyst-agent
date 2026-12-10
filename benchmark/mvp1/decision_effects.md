@@ -45,7 +45,7 @@ Records: 144; answered 144; handed off 0.
 - **Decision 1, the exact target.** On the mean path of V0h with the floor beyond medical costs, the cap at Owl's charged target cut conversions on 26 records ($19,355 in all), at the exact target on 19 ($870). With the even floor: 54 ($54,041) and 53 ($36,715). Optimized success, even floor: down on 2 records (most -0.001), mean change over all records -0.00001; floor beyond medical costs: up on 1 record (most +0.001), down on 2 records (most -0.001), mean change over all records -0.00001.
 - **Decision 3, the floor beyond medical costs.** Of the 32 plans solved for the most they can spend, short in their last year on the mean path: 27 with the even floor, 11 with the new one. Optimized success: up on 10 records (most +0.002), down on 13 records (most -0.001), mean change over all records +0.00000. The HSA ends at zero on every funded path under both floors (checked) on the 144 records whose HSA holder turns 65 within the plan.
 - **Decision 4, the base plan's HSA from 65.** Base success: up on 52 records (most +0.029), mean change over all records +0.00231. Years the base plan's mean path does not fund while the HSA still holds money: 29 under B0, 0 under B0h.
-- **Decision 5, the HSA beyond medical costs after Roth.** Optimized success: unchanged on every record; median heirs up on 15 records (most +$3,694), down on 1 record (most -$0.00), mean change over all records +$99. Records with more than 5% of paths on which a planned HSA draw from 65 finds the HSA empty: 110 with the HSA before Roth, 110 with the part beyond medical costs after Roth.
+- **Decision 5, the HSA beyond medical costs after Roth.** Optimized success: unchanged on every record; median heirs up on 15 records (most +$3,694), mean change over all records +$99. Records with more than 5% of paths on which a planned HSA draw from 65 finds the HSA empty: 110 with the HSA before Roth, 110 with the part beyond medical costs after Roth.
 
 ### Step by step
 
@@ -85,13 +85,13 @@ Current law, the same Owl solve: the optimized plan by V0h at Owl's charged targ
   - At the exact target: the cap cuts conversions on 19 records, $870 in all; more than $100 on 3, more than $1,000 on 0, more than $5,000 on 0.
   - Largest cuts at Owl's charged target: IV-2_r0 $10,937 (most in a year $10,937 in 2033; exact target $0.00), IV-2_r4 $4,974 (most in a year $5,199 in 2034; exact target $0.00), SR-7_r5 $591 (most in a year $618 in 2027; exact target $0.00), IV-7_r1 $438 (most in a year $251 in 2054; exact target -$0.01).
   - Estate on the mean path, exact target less Owl's: changed on 58 records, median $0.00, range -$7.68 to +$1,291.
-  - On the 1,000 paths, optimized success up on 1 record (most +0.001), down on 2 records (most -0.001), mean change over all records -0.00001; median heirs up on 62 records (most +$123), down on 39 records (most -$177), mean change over all records +$1.84. Records whose success changed: SR-2_r0 -0.001, SR-7_r6 -0.001, BU-1_r7 +0.001.
+  - On the 1,000 paths, optimized success up on 1 record (most +0.001), down on 2 records (most -0.001), mean change over all records -0.00001; median heirs up on 45 records (most +$123), down on 26 records (most -$177), mean change over all records +$1.84. Records whose success changed: SR-2_r0 -0.001, SR-7_r6 -0.001, BU-1_r7 +0.001.
 - With the even floor (the order of the step-by-step table):
   - At Owl's charged target: the cap cuts conversions on 54 records, $54,041 in all; more than $100 on 30, more than $1,000 on 10, more than $5,000 on 5.
   - At the exact target: the cap cuts conversions on 53 records, $36,715 in all; more than $100 on 24, more than $1,000 on 8, more than $5,000 on 3.
   - Largest cuts at Owl's charged target: IV-2_r0 $11,050 (most in a year $10,954 in 2033; exact target $113), IV-2_r2 $8,362 (most in a year $1,037 in 2055; exact target $8,362), IV-3_r2 $6,231 (most in a year $870 in 2054; exact target $6,231), IV-3_r6 $5,540 (most in a year $726 in 2054; exact target $5,540).
   - Estate on the mean path, exact target less Owl's: changed on 96 records, median $0.00, range -$474 to +$1,875.
-  - On the 1,000 paths, optimized success down on 2 records (most -0.001), mean change over all records -0.00001; median heirs up on 56 records (most +$105), down on 44 records (most -$658), mean change over all records -$5.59. Records whose success changed: SR-2_r0 -0.001, SR-7_r6 -0.001.
+  - On the 1,000 paths, optimized success down on 2 records (most -0.001), mean change over all records -0.00001; median heirs up on 40 records (most +$105), down on 34 records (most -$658), mean change over all records -$5.59. Records whose success changed: SR-2_r0 -0.001, SR-7_r6 -0.001.
 - Why the even floor still cuts at the exact target: it draws HSA money Owl planned to keep, so less is drawn from the taxable account (or a surplus goes into it); the interest and dividends on the money left there raise ordinary income above Owl's plan, and the cap trims the next conversions. The floor beyond medical costs keeps back what later medical costs will use and spends only the rest, so it draws less early, and the effect nearly vanishes.
 
 ## Decision 3: the HSA floor beyond medical costs
@@ -122,11 +122,11 @@ Decided on 2026-12-10. Current law, the same Owl solve, the exact target, the fl
 - HSA before Roth, mean path: not funded on 11 records; unfunded years with HSA money left at the year's end 0; HSA money taxed as ordinary income on 0 records.
 - After Roth, mean path: not funded on 11 records; unfunded years with HSA money left at the year's end 0; HSA money taxed as ordinary income on 0 records.
 - The mean path's measures are the same under both orders on 144 of 144 records.
-- On the 1,000 paths the two orders draw differently in some year on 8,135 of the 144,000 paths, on 68 records (at most 538 on one).
+- On the 1,000 paths the two orders draw differently (by more than half a cent) in some year on 8,101 of the 144,000 paths, on 67 records (at most 538 on one).
 - A planned HSA draw from 65 that finds the HSA empty: the replay does not count it against the plan, because the floor spends the HSA down on purpose. Records with more than 5% of paths on which it happens: 110 with the even floor, 110 with the floor beyond medical costs and the HSA before Roth, 110 with the part beyond medical costs after Roth.
-- Optimized success unchanged on every record; median heirs up on 15 records (most +$3,694), down on 1 record (most -$0.00), mean change over all records +$99. All seven figures are the same on 126 records.
+- Optimized success unchanged on every record; median heirs up on 15 records (most +$3,694), mean change over all records +$99. All seven figures are the same on 127 records.
 - Records whose success changed: none.
-- Records whose median heirs changed: IV-2_r4 +$3,694, IV-3_r5 +$2,919, BR-7_r6 +$2,361, BU-5_r2 +$974, IV-7_r7 +$755, BU-3_r5 +$691, BU-3_r4 +$671, BU-1_r1 +$629, BU-3_r0 +$479, BU-2_r7 +$354, BU-1_r0 +$170, BU-2_r2 +$169, IV-3_r0 +$151, BU-3_r3 +$121, BU-2_r1 +$93, BU-2_r3 -$0.00.
+- Records whose median heirs changed: IV-2_r4 +$3,694, IV-3_r5 +$2,919, BR-7_r6 +$2,361, BU-5_r2 +$974, IV-7_r7 +$755, BU-3_r5 +$691, BU-3_r4 +$671, BU-1_r1 +$629, BU-3_r0 +$479, BU-2_r7 +$354, BU-1_r0 +$170, BU-2_r2 +$169, IV-3_r0 +$151, BU-3_r3 +$121, BU-2_r1 +$93.
 
 ## By record
 

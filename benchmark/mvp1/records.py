@@ -54,11 +54,18 @@ def _params(spec: str) -> dict:
 
 
 @cache
-def _drawn(spec: str, n: int) -> tuple[dict, ...]:
+def _sampled(spec: str, n: int) -> tuple[tuple[dict, dict], ...]:
+    """The sampler's first ``n`` draws of a spec: each record's values and its hidden
+    values."""
     records, _, _ = sample(_params(spec), n, zlib.crc32(spec.encode()))
     if len(records) < n:
         raise ValueError(f"{spec}: only {len(records)} of {n} records could be drawn")
-    return tuple({k: _plain(v) for k, v in values.items()} for values, _ in records)
+    return tuple(records)
+
+
+@cache
+def _drawn(spec: str, n: int) -> tuple[dict, ...]:
+    return tuple({k: _plain(v) for k, v in values.items()} for values, _ in _sampled(spec, n))
 
 
 # Draw at least this many at once, so looking records up one by one draws each spec once.
@@ -88,6 +95,16 @@ def record(rid: str) -> dict:
     """One record by id, e.g. ``IV-1_r3``."""
     spec, k = split_id(rid)
     return draw(spec, k + 1)[k]
+
+
+def checker_inputs(rid: str) -> tuple[dict, dict]:
+    """One record as the sampler drew it, with its hidden values: what the light checker
+    reads (``mccheck_lite.signatures.Ctx(values, hidden)``). Copies."""
+    spec, k = split_id(rid)
+    if spec not in SPECS:
+        raise KeyError(f"{spec!r} is not one of the MVP1 specs")
+    values, hidden = _sampled(spec, max(k + 1, _BATCH))[k]
+    return dict(values), dict(hidden)
 
 
 def record_ids(draws: int, specs: tuple[str, ...] = SPECS) -> list[str]:

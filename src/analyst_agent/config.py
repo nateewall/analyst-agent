@@ -6,8 +6,8 @@ component supplied there:
 
     ANALYST_AGENT_POLICY         scripted | llm
     ANALYST_AGENT_LLM_PROVIDER   anthropic | llm_gateway | package.module:factory
-    ANALYST_AGENT_ENGINES        stub | package.module:factory
-    ANALYST_AGENT_WEAKNESSES     stub | package.module:factory
+    ANALYST_AGENT_ENGINES        stub | owl | package.module:factory
+    ANALYST_AGENT_WEAKNESSES     stub | interim | package.module:factory
     ANALYST_AGENT_LOG            memory | jsonl | package.module:factory
 
 A factory named by an import string is called with the `Settings` and returns the
@@ -80,9 +80,10 @@ class Settings:
     llm_gateway_url: str | None = None
     llm_gateway_timeout_s: float = 120.0
 
-    # The optimizer and the simulator: "stub", or the supplied engine package's factory.
+    # The optimizer and the simulator: "stub", "owl", or the supplied engine package's factory.
     engines: str = "stub"
-    # The weakness signatures and rules: "stub", or the supplied library's factory.
+    # The weakness signatures and rules: "stub", "interim" (the interim rules of MVP1
+    # step 4, which read the yearly rows Owl reports), or the supplied library's factory.
     weaknesses: str = "stub"
     # The market set every run simulates on. Chosen here, never by the caller. Owl runs
     # on loop-v0 too: its simulator is the replay, a few seconds a plan on 1,000 paths.

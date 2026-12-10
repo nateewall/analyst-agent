@@ -42,10 +42,11 @@ solved at): Owl's plans and federal tax under each law, the conversions the inco
 cuts at each target (under the floor beyond medical costs and the even one), the last
 year of each floor, the base plan's unfunded years with HSA money left, and V0h's under
 each top-up order. Decision 5 is also measured on every path: the paths on which the two
-orders differ, and the paths on which a planned HSA draw from 65 finds the HSA already
-empty (`hsa_emptied`). Two checks run on every record: the HSA ends at zero on every
-funded path of V0h from 65 under both floors, and B0h equals B0 bit for bit on every path
-on which it never draws the HSA beyond the year's medical costs.
+orders' draws differ by more than half a cent, and the paths on which a planned HSA draw
+from 65 finds the HSA already empty (`hsa_emptied`). A money figure counts as changed
+only by more than half a cent. Two checks run on every record: the HSA ends at zero on
+every funded path of V0h from 65 under both floors, and B0h equals B0 bit for bit on
+every path on which it never draws the HSA beyond the year's medical costs.
 Writes ``decision_effects.json`` and ``decision_effects.md`` next to this file.
 
     OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.decision_effects \\
@@ -76,6 +77,10 @@ from .tax_check import base_effect, cap_effect, floor_effect, heirs, loop_exit
 
 HERE = Path(__file__).resolve().parent
 LAWS = ("2032", "never")
+# Amounts are to the cent: two amounts within half a cent of each other are the same.
+# Two orders of float operations can leave dollars apart by about 1e-11.
+CENT = 0.005
+MONEY_FIGURES = ("sustainable_spending", "median_net_to_heirs")
 # V0h's top-up order from 65 (`Variant.hsa_beyond_medical_after_roth`): all of the HSA
 # before Roth, or the HSA beyond the year's medical costs after Roth (since 2026-12-10).
 TOP_UPS = {"before_roth": False, "after_roth": True}
@@ -328,11 +333,18 @@ def hsa_emptied(P, out: dict) -> float:
     return float((empty & planned[None, :]).any(axis=1).mean())
 
 
+def paths_differ(w_a: np.ndarray, w_b: np.ndarray) -> np.ndarray:
+    """Per path, whether two replays' draws (paths, accounts, years) differ by more than
+    half a cent in some year and account."""
+    return (np.abs(w_a - w_b) > CENT).any(axis=(1, 2))
+
+
 def _top_up_paths(side) -> dict:
     """V0h at the exact target with the floor beyond medical costs under each top-up
     order, on every path (`rule.replay_v` with its yearly detail): the paths on which the
-    two orders draw differently in some year, and under each order (and under the even
-    floor, the order before 2026-12-10) the share of paths `hsa_emptied` counts."""
+    two orders draw differently in some year (by more than half a cent), and under each
+    order (and under the even floor, the order before 2026-12-10) the share of paths
+    `hsa_emptied` counts."""
     from analyst_agent.engines.owl import replay
     from analyst_agent.engines.owl.replay import rule
 
@@ -344,7 +356,7 @@ def _top_up_paths(side) -> dict:
         for top_up in TOP_UPS
     }
     even = rule.replay_v(R, side["rates"], v0h("even", "before_roth"), rule.PRIMARY, detail=True)
-    differ = (runs["before_roth"]["w_n"] != runs["after_roth"]["w_n"]).any(axis=(1, 2))
+    differ = paths_differ(runs["before_roth"]["w_n"], runs["after_roth"]["w_n"])
     return {
         "paths_differ": int(differ.sum()),
         "hsa_emptied": {
@@ -535,6 +547,14 @@ def _count(n: int, word: str) -> str:
     return f"{n} {word}" if n == 1 else f"{n} {word}s"
 
 
+def figures_same(a: dict, b: dict) -> bool:
+    """Whether two simulations' figures are the same: money to the cent, the rest
+    exactly."""
+    return a.keys() == b.keys() and all(
+        abs(a[k] - b[k]) <= CENT if k in MONEY_FIGURES else a[k] == b[k] for k in a
+    )
+
+
 def _fig(r: dict, step: str, plan: str, name: str = "probability_of_success") -> float:
     return r["paths"][step][plan]["figures"][name]
 
@@ -552,9 +572,10 @@ def _spread(values: list[float]) -> str:
 
 def _moved(before: list[float], after: list[float], *, money: bool = False) -> str:
     """How a figure moved over the records: how many up and down, the mean change and the
-    largest change either way."""
+    largest change either way. Money moves only by more than half a cent."""
     d = [a - b for a, b in zip(after, before, strict=True)]
-    up, down = sum(x > 0 for x in d), sum(x < 0 for x in d)
+    tol = CENT if money else 0.0
+    up, down = sum(x > tol for x in d), sum(x < -tol for x in d)
     if not up and not down:
         return "unchanged on every record"
 
@@ -1078,8 +1099,10 @@ def _decision_5(rows: list[dict]) -> list[str]:
         )
     ]
     figures = sum(
-        r["paths"]["hsa_order"]["optimized"]["figures"]
-        != r["paths"]["base_hsa"]["optimized"]["figures"]
+        not figures_same(
+            r["paths"]["hsa_order"]["optimized"]["figures"],
+            r["paths"]["base_hsa"]["optimized"]["figures"],
+        )
         for r in rows
     )
     lines = [
@@ -1112,7 +1135,8 @@ def _decision_5(rows: list[dict]) -> list[str]:
     lines += [
         f"- The mean path's measures are the same under both orders on {mean_same} of "
         f"{len(rows)} records.",
-        f"- On the 1,000 paths the two orders draw differently in some year on "
+        f"- On the 1,000 paths the two orders draw differently (by more than half a cent) "
+        f"in some year on "
         f"{sum(differ):,} of the {len(rows) * 1000:,} paths, on "
         f"{_count(sum(x > 0 for x in differ), 'record')} (at most {max(differ)} on one).",
         "- A planned HSA draw from 65 that finds the HSA empty: the replay does not count it "
@@ -1137,7 +1161,7 @@ def _decision_5(rows: list[dict]) -> list[str]:
             ", ".join(
                 f"{r['record_id']} {_change(x)}"
                 for r, x in sorted(zip(rows, heirs_moved, strict=True), key=lambda t: -t[1])
-                if x
+                if abs(x) > CENT
             )
             or "none"
         )

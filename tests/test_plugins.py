@@ -84,6 +84,13 @@ def test_blank_variables_mean_the_default():
     assert (settings.policy, settings.max_tokens) == ("scripted", 16_000)
 
 
+def test_the_interim_library_is_a_built_in_choice():
+    settings = Settings.from_env({"ANALYST_AGENT_WEAKNESSES": "interim"})
+    assert settings.weaknesses == "interim"
+    assert build_weaknesses(settings).version == "interim-0.1"
+    assert Analyst(build_deps(settings)).manifest.weaknesses == "interim-0.1"
+
+
 def test_supplied_engines_and_weaknesses_plug_in_and_go_on_the_manifest():
     settings = Settings(
         engines=f"{__name__}:supplied_engines", weaknesses=f"{__name__}:supplied_weaknesses"
@@ -105,6 +112,11 @@ def test_a_factory_must_return_the_right_component():
 def test_an_unknown_choice_fails_loudly():
     with pytest.raises(PluginError, match="unknown ANALYST_AGENT_ENGINES"):
         build_engines(Settings(engines="package"))
+    # The message names the built-in choices of each plug-in point.
+    with pytest.raises(PluginError, match="use stub, owl or a 'package.module:factory'"):
+        build_engines(Settings(engines="replay"))
+    with pytest.raises(PluginError, match="use stub, interim or a 'package.module:factory'"):
+        build_weaknesses(Settings(weaknesses="interim-0.1"))
     with pytest.raises(PluginError, match="unknown ANALYST_AGENT_LLM_PROVIDER"):
         chat_model(Settings(llm_provider="openish"))
 

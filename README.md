@@ -26,6 +26,8 @@ prototyping, the optimizer is **Owl**, an open-source retirement planner
 ([mdlacasse/Owl](https://github.com/mdlacasse/Owl), package `owlplanner`), and the
 simulator replays Owl's plans on every market path; both are selected with
 `ANALYST_AGENT_ENGINES=owl`: see [Owl as the engine](#owl-as-the-engine).
+On Owl, six **interim weakness rules** read each plan's years
+(`ANALYST_AGENT_WEAKNESSES=interim`).
 The LLM gateway, the engine package and contracts, and the weakness signatures and
 rules are supplied in the internal environment, and each plugs in from the environment
 with no edit to the code: see [Plugging in the supplied components](#plugging-in-the-supplied-components).
@@ -82,7 +84,7 @@ it. A plan the engine cannot represent is handed to the advisor.
 | `src/analyst_agent/engines/` | The engine contract (`base.py`) and the closed-form stub |
 | `src/analyst_agent/engines/owl/` | Owl as the prototype optimizer, and the replay as its simulator: the case schema (`case.py`), the market model and scenario library (`market.py`), one core serving the run and the counterfactual tools (`core.py`), and the replay's rules and coverage checks (`replay/`) |
 | `src/analyst_agent/counterfactual/` | Core tier of the counterfactual tools: scenario library, strategy forms, shock bank, run records, the workbench, the counterfactual card and the regret matrix. Toy engines for the tests, and a Gurobi adapter |
-| `src/analyst_agent/weaknesses/` | The weakness library contract (`base.py`), three stand-in rules, and the comparison (`compare.py`) |
+| `src/analyst_agent/weaknesses/` | The weakness library contract (`base.py`), three stand-in rules (`stub.py`), six interim rules for Owl (`interim.py`), and the comparison (`compare.py`) |
 | `src/analyst_agent/explain/` | The claims built from the comparison, the output guard, and the code-written reply |
 | `src/analyst_agent/agent/` | The wording policy: `ScriptedPolicy` (no model) and `LLMPolicy` (chat model), and the prompts |
 | `src/analyst_agent/llm_gateway/` | A draft HTTPS adapter for the LLM gateway, if it has no LangChain client |
@@ -109,7 +111,7 @@ factory is called with the `Settings` and returns the component.
 | Wording | `ANALYST_AGENT_POLICY` | `scripted` | | `scripted` or `llm` |
 | Model | `ANALYST_AGENT_MODEL`, `ANALYST_AGENT_EFFORT` | `claude-haiku-5-5`, `medium` | | |
 | Engines | `ANALYST_AGENT_ENGINES` | `stub`; or `owl` | `Engines` | `engines/base.py` |
-| Weakness library | `ANALYST_AGENT_WEAKNESSES` | `stub` | `WeaknessLibrary` | `weaknesses/base.py` |
+| Weakness library | `ANALYST_AGENT_WEAKNESSES` | `stub`; or `interim` | `WeaknessLibrary` | `weaknesses/base.py` |
 | Market set | `ANALYST_AGENT_MARKET_SET` | `loop-v0` | | `placeholders.py` |
 | Log | `ANALYST_AGENT_LOG` | `memory` | A `LogSink` (or use `jsonl`) | `logs.py` |
 | Planning date | `ANALYST_AGENT_PLANNING_DATE` | `2026-12-06`; `today` for the real date | | `engines/owl/clock.py` |
@@ -200,9 +202,21 @@ each decision of 2026-12-09 and 2026-12-10 changed is in
 Each simulation also carries the plan's years on its mean path, the single path of the
 average rates the plan was solved at: each year's income, draws, conversion, taxes,
 Medicare premiums, brackets, what one more dollar of conversion would cost, and balances
-(`SimulateResult.yearly`). The run logs them
-and reports nothing from them yet; `benchmark/mvp1/tax_check.py` checks them against
-Owl.
+(`SimulateResult.yearly`). The run logs them, and the interim weakness rules read
+them; `benchmark/mvp1/tax_check.py` checks them against Owl.
+
+```bash
+ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_WEAKNESSES=interim uv run analyst-agent demo
+```
+
+The interim rules (`weaknesses/interim.py`, version interim-0.1) measure six
+weaknesses on each plan: income valley, tax bracket usage, shortfall risk, RMD tax
+pressure, early retirement income gap and bridge to Social Security. Their definitions
+are in the [spec](docs/agent-spec/README.md#the-interim-library); their lines are
+protected and live in the code. On the demo client, the base plan has an income valley
+of 3 years and 34.8 points of RMD tax pressure, and the optimized plan resolves both.
+`benchmark/mvp1/weakness_table.md` scores each rule on the 144 benchmark records
+against the labels and the light checker.
 A plan the replay does not cover, such as one with a pension or savings held by both
 spouses, is handed to the advisor as `out_of_scope`, with a note that names what is not
 covered (`PlanResponse.note`). A plan for Owl is a
@@ -266,11 +280,11 @@ uv run analyst-agent envelope
 
 ## Status
 
-Built: the single run over the stub engine or Owl and stand-in weakness rules, the
-comparison, the claims, the deterministic output guard and its code-written reply, the
-scripted and model-backed wording, the draft gateway adapter, the plug-in points,
-production-shaped logs with token counts, and conformance suites for the supplied
-engines and weakness library. The counterfactual core tier (card, regret matrix,
+Built: the single run over the stub engine or Owl and the stand-in or interim weakness
+rules, the comparison, the claims, the deterministic output guard and its code-written
+reply, the scripted and model-backed wording, the draft gateway adapter, the plug-in
+points, production-shaped logs with token counts, and conformance suites for the
+supplied engines and weakness library. The counterfactual core tier (card, regret matrix,
 sensitivities) runs on the toy engines and Owl, beside the run but not in it.
 
 Not built:
@@ -278,8 +292,10 @@ Not built:
 - **The guard's judge stage**, and the vocabulary table and must-say list from
   compliance. The guard checks that each weakness is named with its figures, not that
   its status word is right.
-- **Benchmark runner and scoring code.** Stage 2 of the prototype plan, including a
-  converter from the retiree benchmark records to Owl cases.
+- **Benchmark runner and scoring code over the run's logs.** Stage 2 of the prototype
+  plan. `benchmark/mvp1/` has the converter from the retiree benchmark records to Owl
+  cases, and reports over the 144 records, among them the interim weakness rules'
+  scores (`weakness_table.md`).
 - **The counterfactual card inside the run.** The conditions are in
   [single-run-fit.md](docs/counterfactual-tools/single-run-fit.md).
 
@@ -293,7 +309,8 @@ These go beyond what the spec states. Each is easy to change.
 
 - **The plan body is opaque.** The scaffold passes `PlanDocument.body` to the engines
   and the weakness rules and never reads it, so the supplied plan schema needs no
-  change here.
+  change here. The interim weakness rules are the one exception: the bridge to Social
+  Security reads an Owl case's birth dates, claim ages and benefits.
 - **Metrics are a registry, not fixed fields.** `placeholders.METRICS` names the
   metrics every simulation must return and the comparison reports. Replace it with the
   published definitions.

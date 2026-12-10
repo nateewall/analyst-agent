@@ -1,6 +1,6 @@
 # Analyst agent spec
 
-As of 2026-12-09. This is the spec the scaffold in this repository is built from. It
+As of 2026-12-10. This is the spec the scaffold in this repository is built from. It
 stands on its own. The plan to run and tune the agent is in
 [`docs/prototype-plan`](../prototype-plan/README.md).
 
@@ -60,7 +60,7 @@ the code.
 | LLM gateway | The internal gateway and its contract | Anthropic API, or a draft HTTPS adapter | `ANALYST_AGENT_LLM_PROVIDER`: a factory returning a LangChain `BaseChatModel` |
 | Optimizer and simulator | A Python package and its contracts | For prototyping, Owl as the optimizer and the replay of its plans as the simulator (`ANALYST_AGENT_ENGINES=owl`, see [Engines](#engines)). For tests, a closed-form toy (`engines/stub.py`). | `ANALYST_AGENT_ENGINES`: a factory returning `Engines` |
 | Plan schema | With the engine contracts | `PlanDocument` with an opaque `body`: an Owl case (`owl-case-1`) for Owl, a small demo schema for the stub | The plan file a caller sends |
-| Weakness signatures and rules | A library of rules | Three stand-in rules (`weaknesses/stub.py`) | `ANALYST_AGENT_WEAKNESSES`: a factory returning `WeaknessLibrary` |
+| Weakness signatures and rules | A library of rules | For prototyping on Owl, six interim rules that read the plan's years (`ANALYST_AGENT_WEAKNESSES=interim`, see [The interim library](#the-interim-library)). By default and for tests, three stand-in rules (`weaknesses/stub.py`). | `ANALYST_AGENT_WEAKNESSES`: a factory returning `WeaknessLibrary` |
 
 Also needed, from other owners:
 
@@ -247,9 +247,10 @@ rows). Each row gives, in today's dollars to the cent:
 
 `contracts.TaxYear` defines each field. The rows are optional: a simulator that does not
 compute them leaves them empty, as the stub does. The run logs them on each
-simulation's `engine_run` record and reports nothing from them yet. They reach neither
-the packet nor the model; MVP1 step 4's weakness rules read them, and step 5 decides
-what reaches the packet.
+simulation's `engine_run` record. The interim weakness rules read them (see
+[The interim library](#the-interim-library)), so they reach the packet only through
+those rules' measures. No row reaches the packet or the model itself; MVP1 step 5
+decides what does.
 
 On 2026-12-09, with the base plan's new rule on Owl (B0h, below), the description of
 `hsa_taxable` changed from "0 for the base plan" to "0 before the year the HSA's holder
@@ -478,10 +479,10 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
     floor move the optimized plan's average by less than 0.0001 (at most 0.002 on a
     record). The decision of 2026-12-10, V0h's top-up drawing the HSA beyond medical
     costs only after Roth, changes no record's success and leaves the base plan as it
-    was. It changes how the optimized plan draws on 8,135 of the 144,000 paths, on 68
-    records, and raises its median heirs on 15 records, by at most $3,694 (IV-2_r4);
-    all seven figures are unchanged on 126 records. `benchmark/mvp1/decision_effects.md`
-    measures each decision in turn.
+    was. It changes how the optimized plan draws, by more than half a cent, on 8,101 of
+    the 144,000 paths, on 67 records, and raises its median heirs on 15 records, by at
+    most $3,694 (IV-2_r4); all seven figures are unchanged, to the cent, on 127 records.
+    `benchmark/mvp1/decision_effects.md` measures each decision in turn.
   - After 59 1/2 the replay may draw converted money within five years of its
     conversion, which the IRS allows. Owl's plan does not: it keeps recent conversions
     in Roth at every age.
@@ -646,6 +647,77 @@ and tax bracket usage as primary weaknesses, bridge to Social Security in two
 composites, and RMD tax pressure in one composite and as a secondary label in eight
 more specs. The early retirement income gap needs retiree specs first.
 
+### The interim library
+
+Until the supplied library arrives, the prototype on Owl runs six interim rules
+(`weaknesses/interim.py`, version interim-0.1), selected with
+`ANALYST_AGENT_WEAKNESSES=interim`. The default stays the three stand-in rules. Each
+rule reads the plan's years on its mean path (`SimulateResult.yearly`), the
+simulation's metrics and, for the bridge to Social Security only, the plan document.
+Every value is better lower.
+
+| Weakness | `weakness_id` | Unit | The value |
+| --- | --- | --- | --- |
+| Income valley | `income_valley` | Years | The years before Social Security and RMDs that are lived on taxable or Roth savings, with taxable income well under the low step top (the 12% top under the 2025 law), and with a tax on one more dollar well under the tax on the last dollar of the first RMD years |
+| Tax bracket usage | `bracket_usage` | Years | The years whose pre-tax draw beyond the RMD pushes taxable income well over a step top (the 12% or the 24% top), where that draw is what crosses the top, the year's taxable and Roth money could have covered the excess, and the later years leave room under the same top to take it |
+| Shortfall risk | `shortfall_risk` | Percent | One minus the probability of success |
+| RMD tax pressure | `rmd_pressure` | Points | How far the tax on the last dollar of the first RMD years is above the tax on one more dollar in the plan's first years |
+| Early retirement income gap | `early_access` | Years | The years with an early-withdrawal penalty, or unfunded while everyone living is 59 or younger |
+| Bridge to Social Security | `ss_bridge` | Years | From the earliest claim still to come to age 70 |
+
+`present` is each rule's verdict, judged on the figure before it is rounded. The value is
+then rounded to what its display shows, so two values that show the same are equal. The
+bridge to Social Security is the exception: its value keeps two decimals and shows one,
+and it is the same on both plans. Near a line, two values that show the same can get
+different verdicts. Shortfall risk cannot, on 1,000 paths, where success is a whole
+number of paths; and on the 144 benchmark records no RMD tax pressure lies within a
+tenth of a point of its line. The bridge's verdict also reads the claim age and how long
+the claimant lives in the plan (below), so two equal bridge values can get different
+verdicts. The lines a verdict is judged against are protected (see
+[Key and protected assumptions](#key-and-protected-assumptions)). They live in the
+code's `Thresholds`, and no measure, label or message states them. A change to a line,
+a definition, a None rule or the rounding gives the library a new version.
+
+A rule returns None only on facts no strategy changes, so the base and the optimized
+plan are None together:
+
+- no yearly rows: on the stub engine only shortfall risk applies;
+- no pre-tax money at the start: income valley, tax bracket usage and RMD tax pressure;
+- a benefit or an RMD in the plan's first year: income valley;
+- nobody 59 or younger in the first year: early retirement income gap;
+- no claim still to come, or a plan that is not an Owl case: bridge to Social Security.
+
+The bridge to Social Security reads the birth dates, claim ages and benefits in the
+plan body; it is the only rule that does. It is present only when the claimant lives in
+the plan to old age, so that delaying would pay. Claim ages are plan facts, so no
+strategy changes it: it is still present or absent, never resolved. RMD tax pressure
+judges only the rise in rate. An RMD year in the 24% bracket, or an IRMAA tier, does
+not make it present; the benchmark table reports both as diagnostics.
+
+On the base plans of the 144 benchmark records
+([`benchmark/mvp1/weakness_table.md`](../../benchmark/mvp1/weakness_table.md)), each
+rule's verdict matches the label on this many:
+
+| Weakness | All 144 | Funded 112 | Short 32 | Matches the light checker |
+| --- | ---: | ---: | ---: | ---: |
+| Income valley | 131 | 106 | 25 | 133 |
+| Tax bracket usage | 144 | 112 | 32 | 135 |
+| Shortfall risk | 142 | 110 | 32 | 143 |
+| RMD tax pressure | 111 | 106 | 5 | 115 |
+| Early retirement income gap | 144 | 112 | 32 | 144 |
+| Bridge to Social Security | 144 | 112 | 32 | 144 |
+
+A weakness the label does not list counts as expected absent, and None counts as
+absent. A short record cannot fund its stated need, so the engine judges both plans at
+the most they can fund, while the label describes the stated need; short and funded
+records are scored apart. RMD tax pressure finds the weakness on 27 short records the
+label does not expect it on, and misses it on 6 funded records. The early retirement
+income gap is None on 117 base plans and found on none, so its score says little until
+the benchmark has younger retirees. The rules read one path, the mean path, where the
+labels' claims are stated over many paths and the light checker reads one path of
+median returns; the table says what each rule stands in for. Shortfall risk's line is
+set for this engine and market set, not taken from the benchmark's claims.
+
 ## Explanation: claims, wording and the output guard
 
 The agent never composes a figure or a conclusion. Code builds the claims from the
@@ -727,7 +799,7 @@ manifest that earned it.
 | Engines | `tests/contract/test_engine_contract.py` passes unchanged against the supplied engines (it passes on the stub and on Owl) |
 | Counterfactual base | `tests/contract/test_counterfactual_contract.py`: the base scenario reproduces the run's figures (passes on Owl) |
 | Weakness library | `tests/contract/test_weakness_contract.py` passes against the supplied library |
-| Weakness detection | On the benchmark base plans, each rule's verdict matches the label's expected weaknesses. Scored per weakness. |
+| Weakness detection | On the benchmark base plans, each rule's verdict matches the label's expected weaknesses. Scored per weakness. The interim rules' scores are in `benchmark/mvp1/weakness_table.md`. |
 | Harness | Both plans run on the settings' market set and seed. Every figure traces to a run of the same request. A contract violation fails the run. |
 | Comparison | Statuses and improvements match those recomputed from the run records: 100% |
 | Claims and guard | Number provenance 100%. Must-say recall 100%: every reported weakness named with its change, the remaining weaknesses stated. Identical claims across repeat runs. |
@@ -744,6 +816,8 @@ manifest that earned it.
    the judge stage and with placeholder compliance lists.*
 4. **Supplied components.** Plug in the LLM gateway, the engine package and the
    weakness library, and pass both contract suites. *In the internal environment.*
+   For prototyping, Owl and the replay stand in for the engine package, and the
+   interim rules for the weakness library; both pass the contract suites.
 5. **Benchmark and scoring.** Base plans with labels, scoring code over the logs.
    *Not built.*
 6. **Tuning and expert read.** *Not started.*
@@ -821,6 +895,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-09 | From the year the HSA's holder turns 65, the optimized plan spends down only the HSA balance beyond what the remaining plan years' medical costs will use, and the HSA still ends at zero at the plan's end. In MVP1 step 3 the even spend-down floor drained the HSA Owl kept for the last years' medical costs: on the mean path it left 29 of the 34 plans solved for the most they can spend short in their last year, 23 of them only because of the floor (V0, with no floor, funds them) |
 | 2026-12-09 | The base plan (B0h) may also use its HSA for anything from 65, the part above the year's medical costs taxed as ordinary income, as in the optimized plan. It is still drawn last in the fixed order, with no spend-down floor. In MVP1 step 3, with the HSA capped at medical costs in every year, 36 base plans had unfunded years on the mean path, and in 28 of those years the HSA still held money. `TaxYear.hsa_taxable` is now described as 0 before the year the HSA's holder turns 65, where it was 0 for the base plan. The engine and weakness contracts keep versions 0.4.0 and 0.2.0, because their shape did not change |
 | 2026-12-10 | From the year the HSA's holder turns 65, the optimized plan's top-up draws taxable, pre-tax, the HSA within the year's medical costs, Roth, and only then the HSA beyond those costs, taxed as ordinary income. Before, it drew all of the HSA before Roth, so a short year could spend the reserve the spend-down floor keeps back for later medical costs while Roth still held money. Before 65, and in the base plan (B0h), nothing changes. Over the 144 benchmark records no plan's success changed; the optimized plan's median heirs rose on 15 records, by at most $3,694 (IV-2_r4). The engine's version is replay4-v0hb0hr20261210; the engine and weakness contracts keep versions 0.4.0 and 0.2.0 |
+| 2026-12-10 | The prototype on Owl has interim weakness rules (`interim`, version interim-0.1): income valley, tax bracket usage, shortfall risk, RMD tax pressure, early retirement income gap and bridge to Social Security. They read the plan's years on its mean path, its metrics and, for the bridge, the plan's birth dates, claim ages and benefits. The default stays the three stand-in rules. A short plan is measured like any plan and scored apart from funded ones. Shortfall risk's line is set for this engine and market set. RMD tax pressure's 24% and IRMAA triggers are diagnostics, not part of its verdict. In scoring, a weakness a label does not list is expected absent, for these six weaknesses only. The bridge to Social Security is never resolved, as no strategy changes it. The weakness contract keeps version 0.2.0, because its shape did not change |
 
 ### Still open
 
@@ -838,5 +913,13 @@ the level metrics only, because the stresses overlap library scenarios.
 - The unfunded rate for the replay: which empty-account event, if any, counts as a
   draw that could not be funded as planned.
 - Which of the yearly rows' fields reach the packet (MVP1 step 5).
+- The interim weakness rules' open questions, taken at their recommended answers on
+  2026-12-10: how short plans are scored, shortfall risk's line, whether RMD tax
+  pressure's 24% and IRMAA triggers join its verdict, what a weakness a label does not
+  list means, and how the bridge to Social Security's status is reported.
+- Whether an interim rule's verdict should be judged on its value as shown, so that two
+  values that show the same always get the same verdict. Proposed in the build; the
+  rules judge the figure before rounding, as designed. On the 144 benchmark records the
+  two give the same verdicts.
 - Why the optimized plan's success is below the base plan's on 8 of the 144 benchmark
   records, by at most 0.004 (see Owl, figures and limits).

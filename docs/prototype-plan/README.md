@@ -1,6 +1,6 @@
 # Internal agent prototype plan
 
-As of 2026-12-05. This plan runs the analyst agent's single run on a live model in
+As of 2026-12-10. This plan runs the analyst agent's single run on a live model in
 the internal environment, and tunes the explanation against a scored benchmark one
 measured change at a time. The run is specified in
 [`docs/agent-spec`](../agent-spec/README.md).
@@ -28,8 +28,9 @@ The LLM gateway and the weakness signatures and rules are supplied in the intern
 environment, so they are plugged in first. For prototyping, the engine is Owl, an
 open-source retirement planner the scaffold already wraps (`ANALYST_AGENT_ENGINES=owl`):
 Owl optimizes, and since MVP1 step 2 the replay simulates its plans. The supplied engine package replaces it later through
-the same plug-in. If the weakness library is not ready, its stand-in runs in its
-place, and only the wording can be scored.
+the same plug-in. Until the weakness library is ready, six interim rules that read the
+plan's years run in its place (`ANALYST_AGENT_WEAKNESSES=interim`, since MVP1 step 4),
+so detection is scored against the interim rules, not the supplied ones.
 
 **Who it covers.** People already in retirement: no wages and no contributions to any
 account from the plan's first year on. They may still be waiting to claim Social
@@ -51,7 +52,7 @@ challenges, multi-pass loops, client-facing wording, and LangSmith.
 | --- | --- | --- |
 | Agent model | `claude-haiku-5-5` through the supplied LLM gateway; one call per run, to word the claims | Built. Tested against a fake chat model and a fake gateway transport. Never run live. |
 | Engines | Owl (`owlplanner` 2026.11.19), then the supplied engine package | Owl adapter for the run and the counterfactual tools, a closed-form stub for tests, and a conformance suite |
-| Weaknesses | The supplied signatures and rules | Three stand-in rules, and a conformance suite for the supplied library |
+| Weaknesses | The supplied signatures and rules; until then, the interim rules | Six interim rules for Owl (`weaknesses/interim.py`), scored on the 144 benchmark records in `benchmark/mvp1/weakness_table.md`; three stand-in rules for tests; a conformance suite for the supplied library |
 | The run, the comparison, the claims, the guard | As built. They are the fixed frame the wording is tuned inside. | Built and tested |
 | Requests | A benchmark runner that sends base plans to `Analyst.run` | The CLI: `demo` and `run PLAN.json` |
 | Scoring | Code that reads the log records and scores each measure | Not built |
@@ -296,8 +297,9 @@ kept only when a measure moves by more than the noise.
 Three rules keep the numbers honest:
 
 - The test set is scored only at a stage exit. It is never used to choose a change.
-- Wording is tuned on the supplied engines and weakness library. Scores taken on a
-  stand-in cover wording only.
+- Wording is tuned on the supplied engines and weakness library. Of the scores taken on
+  a stand-in, only the wording scores carry over: a detection score taken on the interim
+  rules scores those rules, not the supplied library.
 - Every score is tied to a manifest. A kept change bumps `PROMPTS_VERSION` or the
   claims code, so a score always names the exact agent that earned it.
 
@@ -378,6 +380,7 @@ more than twenty tuning steps.
 | 2026-12-05 | For prototyping, Owl is the optimizer and the simulator. The engine package replaces it later through the same plug-in. |
 | 2026-12-05 | The prototype covers people already in retirement only. A plan with wages or contributions is handed to the advisor as `out_of_scope`. |
 | 2026-12-08 | MVP1 step 2: Owl stays the optimizer; the replay is the simulator, on `loop-v0` (1,000 paths) by default. A plan the replay does not cover goes to the advisor as `out_of_scope` with a note. |
+| 2026-12-10 | MVP1 step 4: until the supplied weakness library arrives, six interim rules take its place on Owl (`ANALYST_AGENT_WEAKNESSES=interim`). The default stays the three stand-in rules (`stub`). Their definitions and scores are in the [spec](../agent-spec/README.md#the-interim-library). |
 
 Still open:
 

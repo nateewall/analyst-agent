@@ -1,4 +1,5 @@
-"""The weakness contract, run against whatever ANALYST_AGENT_WEAKNESSES selects.
+"""The weakness contract, run against whatever ANALYST_AGENT_WEAKNESSES selects, and
+against the interim library when something else is selected.
 
 The subjects come from the configured engines, so the supplied library is checked on
 real simulations once the supplied engines are configured too:
@@ -9,10 +10,22 @@ real simulations once the supplied engines are configured too:
     uv run pytest tests/contract
 """
 
+import dataclasses
+
 import pytest
 
+from analyst_agent.bootstrap import build_weaknesses
+from analyst_agent.config import Settings
 from analyst_agent.placeholders import PROTECTED_TERMS
 from analyst_agent.weaknesses import PlanSubject
+
+# The configured library first, then the built-in interim library if it is another.
+LIBRARIES = tuple(dict.fromkeys((Settings.from_env().weaknesses, "interim")))
+
+
+@pytest.fixture(scope="module", params=LIBRARIES)
+def weaknesses(request, settings):
+    return build_weaknesses(dataclasses.replace(settings, weaknesses=request.param))
 
 
 @pytest.fixture(scope="module")

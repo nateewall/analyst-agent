@@ -1,25 +1,40 @@
-"""The MVP1 reports (need_table, replay_table, tax_check, decision_effects) against the
-code that writes them.
+"""The MVP1 reports (need_table, replay_table, tax_check, decision_effects,
+weakness_table) against the code that writes them.
 
 Each report's markdown is written again from its committed JSON and compared with the
 committed markdown. tax_check is solved again on two records, and decision_effects'
-Owl solves and mean path on one, and each is compared with its committed JSON row, so a
-change to the engine that moves them fails here until the reports are run again. The
-tests that solve are skipped unless owlplanner is installed.
+Owl solves and mean path and weakness_table's measures on one each, and each is
+compared with its committed JSON row, so a change to the engine or the weakness rules
+that moves them fails here until the reports are run again. The tests that solve are
+skipped unless owlplanner is installed.
 """
 
 import dataclasses
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from analyst_agent.config import Settings
 from analyst_agent.placeholders import MarketSet
-from benchmark.mvp1 import decision_effects, need_table, replay_table, study, tax_check
+from analyst_agent.weaknesses import INTERIM_LIBRARY_VERSION
+from benchmark.mvp1 import (
+    decision_effects,
+    need_table,
+    replay_table,
+    study,
+    tax_check,
+    weakness_table,
+)
 
 HERE = Path(__file__).resolve().parent
-TABLES = {"need_table": need_table, "replay_table": replay_table, "tax_check": tax_check}
+TABLES = {
+    "need_table": need_table,
+    "replay_table": replay_table,
+    "tax_check": tax_check,
+    "weakness_table": weakness_table,
+}
 # A record on whose mean path each decision of 2026-12-09 shows: Owl solves it
 # differently under each law; the cap at Owl's charged target cuts $591 of its
 # conversions and the exact target none; the even floor leaves its last year $1,820 short
@@ -164,6 +179,35 @@ def test_decision_effects_records_what_each_step_ran_under(pinned):
         assert value in text
 
 
+def test_a_change_of_half_a_cent_or_less_is_no_change():
+    # Two orders of float operations leave dollars about 1e-11 apart: BU-2_r3's median
+    # heirs under decision 5, and a few paths' draws on SR-1_r0. That is no change.
+    assert decision_effects._moved([5.0, 7.0], [5.0 - 1e-10, 7.0 + 1e-11], money=True) == (
+        "unchanged on every record"
+    )
+    moved = decision_effects._moved([100.0, 5.0], [101.0, 5.0 - 1e-10], money=True)
+    assert moved == "up on 1 record (most +$1.00), mean change over all records +$0.50"
+    figures = {"median_net_to_heirs": 433_447.88848000776, "probability_of_success": 0.86}
+    same = decision_effects.figures_same
+    assert same(figures, figures | {"median_net_to_heirs": 433_447.88848000765})
+    assert not same(figures, figures | {"median_net_to_heirs": 433_447.9})
+    assert not same(figures, figures | {"probability_of_success": 0.861})
+    draws = np.zeros((3, 4, 2))  # paths, accounts, years
+    other = draws.copy()
+    other[1, 2, 0] = 4.8e-12
+    other[2, 3, 1] = 0.01
+    assert decision_effects.paths_differ(draws, other).tolist() == [False, False, True]
+
+
+def test_decision_5_reports_no_float_noise_as_a_change():
+    text = (HERE / "decision_effects.md").read_text()
+    assert "(most -$0.00)" not in text and "(most +$0.00)" not in text
+    heirs = next(
+        line for line in text.splitlines() if line.startswith("- Records whose median heirs")
+    )
+    assert "$0.00" not in heirs
+
+
 # solved again ------------------------------------------------------------------------
 
 
@@ -204,3 +248,114 @@ def test_decision_effects_solves_a_records_mean_path_as_committed(pinned, monkey
     assert mean["base"]["B0"]["unfunded_years_with_hsa_left"] == 2
     assert mean["base"]["B0h"]["unfunded_years_with_hsa_left"] == 0
     assert mean["top_up"]["before_roth"] == mean["top_up"]["after_roth"]
+
+
+# the weakness table -------------------------------------------------------------------
+
+
+AGENT_SPEC = HERE.parents[1] / "docs" / "agent-spec" / "README.md"
+# The optimized plan's statuses per rule (resolved, remaining, new, absent), pinned here:
+# weakness_table.md shows them, and a change to the rules or the engine that moves one
+# fails here until the docs are checked.
+WEAKNESS_STATUSES = {
+    "income_valley": (42, 7, 3, 92),
+    "bracket_usage": (32, 0, 0, 112),
+    "shortfall_risk": (0, 38, 0, 106),
+    "rmd_pressure": (59, 34, 0, 51),
+    "early_access": (0, 0, 0, 144),
+    "ss_bridge": (0, 16, 0, 128),
+}
+
+
+def _interim_section() -> str:
+    """The agent spec's section on the interim library."""
+    text = AGENT_SPEC.read_text()
+    return text.split("### The interim library\n", 1)[1].split("\n## ", 1)[0]
+
+
+def _agreement_table(section: str) -> tuple[list[str], dict[str, tuple[int, ...]]]:
+    """The section's agreement table: its header cells, and each weakness's counts."""
+    lines = [line for line in section.splitlines() if line.startswith("| ")]
+    start = next(i for i, line in enumerate(lines) if line.startswith("| Weakness | All "))
+    cells = [[c.strip() for c in line.strip("|").split("|")] for line in lines[start:]]
+    header, rows = cells[0], cells[2:]
+    return header, {row[0]: tuple(int(c) for c in row[1:]) for row in rows}
+
+
+def test_the_weakness_tables_scores_are_its_rows():
+    saved = _saved("weakness_table")
+    scores = {wid: weakness_table.scores(saved["rows"], wid) for wid in weakness_table.RULE_IDS}
+    assert saved["scores"] == json.loads(json.dumps(scores))
+
+
+def test_the_weakness_tables_headline_is_the_one_the_agent_spec_cites():
+    from analyst_agent.weaknesses.interim import LABELS
+
+    scores = _saved("weakness_table")["scores"]
+    assert list(scores) == list(WEAKNESS_STATUSES) == list(LABELS)
+    section = _interim_section()
+    header, table = _agreement_table(section)
+    n, funded = scores["income_valley"]["records"], scores["income_valley"]["funded"]
+    assert (n, funded) == (144, 112)
+    assert header == [
+        "Weakness",
+        f"All {n}",
+        f"Funded {funded}",
+        f"Short {n - funded}",
+        "Matches the light checker",
+    ]
+    assert list(table) == [LABELS[wid] for wid in scores]
+    for wid, s in scores.items():
+        assert (s["records"], s["funded"], s["none_one_plan_only"]) == (n, funded, 0), wid
+        cited = (s["label"], s["label_funded"], s["label_short"], s["checker"])
+        assert table[LABELS[wid]] == cited, wid
+        statuses = tuple(s["statuses"][k] for k in weakness_table.STATUSES)
+        assert statuses == WEAKNESS_STATUSES[wid], wid
+    # The section's other figures: RMD tax pressure's disagreements on short and funded
+    # records, and how often the early retirement income gap is None.
+    text = " ".join(section.split())
+    rm = scores["rmd_pressure"]["disagree_label"]
+    extra = sum(e["rule"] and e["need"] == "short" for e in rm)
+    missed = sum(not e["rule"] and e["need"] == "funded" for e in rm)
+    assert (
+        f"finds the weakness on {extra} short records the label does not expect it on, and "
+        f"misses it on {missed} funded records"
+    ) in text
+    assert f"None on {scores['early_access']['none_base']} base plans" in text
+
+
+def test_the_weakness_table_ran_the_codes_versions(pinned):
+    saved = _saved("weakness_table")
+    assert saved["versions"] == weakness_table.table_versions()
+    assert saved["versions"]["weaknesses"] == INTERIM_LIBRARY_VERSION
+    # The same engine as the replay table, and the same probability of success.
+    assert saved["replay_table"] == {
+        "engine": _saved("replay_table")["versions"]["engine"],
+        "differ": [],
+    }
+    assert saved["versions"]["engine"] == saved["replay_table"]["engine"]
+
+
+def test_the_weakness_table_measures_a_record_as_committed(pinned, monkeypatch):
+    # The paths are a few, not the run's 1,000: what is compared is what does not depend
+    # on them, every rule but shortfall risk, and every label and checker verdict. The
+    # record's optimized plan fires both of RMD tax pressure's other triggers.
+    from analyst_agent import placeholders
+
+    rid = "IV-4_r0"
+    tiny = MarketSet("mvp1-reports-test", 6, 1001, "run")
+    monkeypatch.setitem(placeholders.MARKET_SETS, tiny.name, tiny)
+    monkeypatch.setattr(weakness_table, "MARKET_SET", tiny.name)
+    row = json.loads(json.dumps(weakness_table._one(rid)))
+    saved = _row("weakness_table", rid)
+    for key in ("status", "objective", "need", "years"):
+        assert row[key] == saved[key], key
+    paths = ("base", "optimized", "status", "base_detail", "optimized_detail")
+    for wid in weakness_table.RULE_IDS:
+        got, want = row["rules"][wid], saved["rules"][wid]
+        if wid == "shortfall_risk":
+            got, want = ({k: v for k, v in rule.items() if k not in paths} for rule in (got, want))
+        assert got == want, wid
+    detail = row["rules"]["rmd_pressure"]["optimized_detail"]
+    assert detail["in_24"] and detail["irmaa"]
+    assert row["rules"]["rmd_pressure"]["status"] == "resolved"

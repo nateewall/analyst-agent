@@ -26,6 +26,13 @@ test, and Owl's limit on Roth draws before 59½. What it refuses is listed in th
 spec, under
 [Owl, the prototype engine](../agent-spec/README.md#owl-the-prototype-engine).
 
+**Since MVP1 step 4 (2026-12-10), six interim weakness rules run on Owl**
+(`ANALYST_AGENT_WEAKNESSES=interim`) until the supplied weakness library arrives. They
+read each plan's years on its mean path, so where this page says the yearly tax figures
+are not returned or no rule exists, it describes the page's date. What each rule
+measures is in the agent spec, under
+[The interim library](../agent-spec/README.md#the-interim-library).
+
 This page answers three questions about Owl, the prototype engine:
 
 - Which capabilities from the original project plan can Owl support?
@@ -153,9 +160,11 @@ decision to cover retirees only.
 
 That is 18 of 77 specs kept. 55 are out because the person is still working in some
 draws, 3 because of a data gap and 1 because the client holds an inherited IRA. Of the
-four claims the 18 specs test as primary, only shortfall risk is measured today, by a
-stand-in rule with its own threshold (15% failure; the benchmark fires below 75%
-success). The rest wait for the supplied weakness library.
+four claims the 18 specs test as primary, only shortfall risk was measured at this
+page's date, by a stand-in rule with its own threshold (15% failure; the benchmark fires
+below 75% success). Since MVP1 step 4 the interim rules measure all four on Owl until
+the supplied weakness library arrives; their scores on the 144 benchmark records are in
+[benchmark/mvp1/weakness_table.md](../../benchmark/mvp1/weakness_table.md).
 
 **Options for people still working**, with what each costs:
 

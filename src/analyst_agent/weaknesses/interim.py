@@ -1,0 +1,647 @@
+"""The interim weakness rules (MVP1 step 4): library ``interim``, version ``interim-0.1``.
+
+Six rules that read what an engine reports about a plan, for the prototype on Owl until
+the supplied library arrives. ``ANALYST_AGENT_WEAKNESSES=interim`` selects them; the
+default stays ``stub``.
+
+Each rule reads three things and nothing else:
+
+- the plan's years on its mean path (`SimulateResult.yearly`, one `contracts.TaxYear` row
+  a year), as TaxYear objects or as dicts with TaxYear's field names. They are empty when
+  the simulator does not compute them, as on the stub engine;
+- the simulation's metrics;
+- the plan facts (`plan_facts`): the birth years, Social Security claim ages and
+  benefits the plan document states. Only ``ss_bridge`` reads them, and `plan_facts` is
+  the only code here that knows Owl's keys.
+
+The rows are on one path, so a rule judges each plan on that path.
+
+What each rule measures. Every value is better lower, and every rule measures the base
+and the optimized plan the same way:
+
+- ``income_valley`` (years): the valley years before Social Security and RMDs. A valley
+  year is lived on taxable or Roth savings, its taxable income is well under the low step
+  top (`step_tops`), and its tax on one more dollar (`next_rate`) is well under the tax
+  on the last dollar of the first RMD years (`last_rate`).
+- ``bracket_usage`` (years): the years whose pre-tax draws beyond the RMD push taxable
+  income well over a step top, where that draw is what crosses the top, the year's
+  opening taxable and Roth money could have covered the excess, and the later years
+  leave room under the same top to take it.
+- ``shortfall_risk`` (percent): one minus the probability of success.
+- ``rmd_pressure`` (points): how far the tax on the last dollar of the first RMD years
+  is above the tax on one more dollar in the plan's first years; 0 when it is not above,
+  and 0 with no RMD year.
+- ``early_access`` (years): the years with an early-withdrawal penalty, or unfunded while
+  everyone living is 59 or younger.
+- ``ss_bridge`` (years): from the earliest Social Security claim still to come to age
+  70. Claim ages are plan facts, so no strategy changes it.
+
+``present`` is each rule's verdict, judged on the figure before it is rounded to the
+value; ``ss_bridge``'s also needs the claim to be early and the claimant to live in the
+plan to old age. The lines a verdict is judged against are protected assumptions: they
+live in `Thresholds` and never appear in a measure, a label or a message. Any change to
+a line, a definition, a None rule or the rounding gives the library a new version.
+
+A rule returns None when the weakness cannot apply to the plan, and only on conditions
+no strategy changes: no rows, no pre-tax money at the start, a benefit or an RMD in the
+plan's first year, the ages in the first year, the plan facts, a missing metric. So the
+base and the optimized plan are None together. Rows that break TaxYear's contract raise
+`RowsError`: an engine bug, not a plan finding.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from itertools import pairwise
+from typing import Any
+
+from ..contracts import WeaknessMeasure
+from .base import PlanSubject, WeaknessLibrary
+
+INTERIM_LIBRARY_VERSION = "interim-0.1"
+# The plan schema whose body `plan_facts` reads: an Owl case (engines/owl/case.py).
+OWL_SCHEMA = "owl-case-1"
+
+LABELS = {
+    "income_valley": "Income valley",
+    "bracket_usage": "Tax bracket usage",
+    "shortfall_risk": "Shortfall risk",
+    "rmd_pressure": "RMD tax pressure",
+    "early_access": "Early retirement income gap",
+    "ss_bridge": "Bridge to Social Security",
+}
+UNITS = {
+    "income_valley": "years",
+    "bracket_usage": "years",
+    "shortfall_risk": "percent",
+    "rmd_pressure": "points",
+    "early_access": "years",
+    "ss_bridge": "years",
+}
+# Each value is rounded to what its display shows (formatting.show), so two values that
+# show the same are equal; ``ss_bridge`` keeps two decimals and shows one, but it is a
+# plan fact, the same on both plans. A verdict is judged before the rounding.
+DIGITS = {
+    "income_valley": 0,
+    "bracket_usage": 0,
+    "shortfall_risk": 3,  # success is a count of paths over 1,000
+    "rmd_pressure": 3,  # a tenth of a point
+    "early_access": 0,
+    "ss_bridge": 2,
+}
+
+
+@dataclass(frozen=True)
+class Thresholds:
+    """The lines the rules judge against. Protected: none leaves the library."""
+
+    # income_valley (the benchmark's claims.md, IV; the light checker's income_valley)
+    iv_room: float = 40_000.0  # taxable income this far or more under the low step top
+    iv_points: float = 10  # the first RMD years' rate this many points above the year's
+    iv_years: float = 3  # valley years for present
+    # bracket_usage (claims.md, BU)
+    bu_excess: float = 5_000.0  # taxable income this far or more over a step top
+    bu_years: float = 2  # crossing years for present
+    # shortfall_risk: fitted to this engine on loop-v0 (claims.md's line is 0.75)
+    sr_success: float = 0.48  # present below this probability of success
+    # rmd_pressure (claims.md, RM)
+    rm_points: float = 10  # the first RMD years' rate this many points above today's
+    # early_access (claims.md, EA)
+    ea_years: float = 1  # gap years for present
+    ea_last_age: int = 59  # the last whole age that can fall before 59 1/2
+    # ss_bridge (claims.md, BR)
+    br_claim_age: float = 65.0  # a claim at this age or earlier is early
+    br_delay_age: float = 70.0  # the age a claim can be delayed to
+    br_horizon_age: float = 85  # the claimant lives in the plan to this age or later
+    # shared
+    step_points: float = 8  # a step top: a bracket top where the rate rises this much
+    rmd_rows: int = 3  # the first RMD years read
+    today_rows: int = 3  # the plan's first years read as today
+
+
+T = Thresholds()
+
+CENT = 0.005  # amounts are to the cent: more than half a cent counts as nonzero
+EPS = 1e-9  # float slack on every comparison with a line
+POINT_TOL = 0.005  # rate differences are judged to the whole point: 9.5 reaches 10
+# The next-dollar rate at a bracket top is read back to the last dollar when taxable
+# income is at most AT_TOP_ABOVE over the top or less than AT_TOP_BELOW under it. One
+# more dollar of conversion adds at most about $1.97 of taxable income (the Social
+# Security phase-in adds $0.85, the senior deduction's phase-out $0.06 a person), so a
+# row further under the top cannot straddle it.
+AT_TOP_ABOVE = 1.00
+AT_TOP_BELOW = 2.00
+
+Row = Any  # a TaxYear, or a dict with TaxYear's field names
+Measure = dict[str, Any]  # WeaknessMeasure's fields
+
+
+class RowsError(ValueError):
+    """The rows break TaxYear's contract: an engine bug, not a plan finding."""
+
+
+def _g(row: Row, name: str) -> Any:
+    return row[name] if isinstance(row, Mapping) else getattr(row, name)
+
+
+def _f(row: Row, name: str) -> float:
+    return float(_g(row, name))
+
+
+_NUMERIC = (
+    "need",
+    "spending",
+    "social_security",
+    "rmd",
+    "pretax_withdrawal",
+    "roth_conversion",
+    "taxable_withdrawal",
+    "roth_withdrawal",
+    "taxable_deposit",
+    "taxable_income",
+    "penalty",
+    "effective_marginal_rate",
+    "state_marginal_rate",
+    "taxable_balance",
+    "tax_deferred_balance",
+    "roth_balance",
+)
+
+
+def check_rows(rows: Sequence[Row]) -> list[Row]:
+    """The rows as a list, checked. Raises `RowsError` when a row is out of order, a
+    field a rule reads is missing or not finite, a bracket schedule is malformed, or the
+    number of people changes."""
+    rows = list(rows)
+    people = None
+    for i, row in enumerate(rows):
+        if _g(row, "plan_year") != i:
+            raise RowsError(f"row {i} has plan_year {_g(row, 'plan_year')}")
+        if i and _g(row, "year") != _g(rows[i - 1], "year") + 1:
+            raise RowsError(f"row {i} is not the year after row {i - 1}")
+        for name in _NUMERIC:
+            value = _g(row, name)
+            if value is None or not math.isfinite(float(value)):
+                raise RowsError(f"row {i} {name} is {value!r}")
+        rates, tops = _g(row, "bracket_rates"), _g(row, "bracket_tops")
+        if len(rates) < 2 or len(rates) != len(tops) or tops[-1] is not None:
+            raise RowsError(f"row {i} has a malformed bracket schedule")
+        inner = tops[:-1]
+        if any(t is None for t in inner) or any(b <= a for a, b in pairwise(inner)):
+            raise RowsError(f"row {i} has bracket tops that do not rise")
+        n = len(_g(row, "ages"))
+        if people is not None and n != people:
+            raise RowsError(f"row {i} has {n} people, row 0 has {people}")
+        people = n
+    return rows
+
+
+# the plan facts ------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Facts:
+    """What the rows cannot say, read from the plan document. No strategy changes them."""
+
+    birth_years: tuple[int, ...]
+    claim_ages: tuple[float, ...]  # Social Security claim age per person, in years
+    pia_monthly: tuple[float, ...]  # benefit at full retirement age per person; 0: none
+
+
+def plan_facts(schema_version: str, body: Any) -> Facts | None:
+    """The facts of an Owl case (schema ``owl-case-1``): the birth year from
+    ``basic_info.date_of_birth``, and the claim age and monthly benefit from
+    ``fixed_income.social_security_ages`` and ``social_security_pia_amounts``, per person.
+    None for any other schema, and when a key is missing, a value is malformed or not
+    finite, or the lists are empty or differ in length."""
+    if schema_version != OWL_SCHEMA or not isinstance(body, Mapping):
+        return None
+    case = body.get("case")
+    if not isinstance(case, Mapping):
+        return None
+    try:
+        births = tuple(int(str(d)[:4]) for d in case["basic_info"]["date_of_birth"])
+        fixed = case["fixed_income"]
+        ages = tuple(float(a) for a in fixed["social_security_ages"])
+        pias = tuple(float(p) for p in fixed["social_security_pia_amounts"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not births or not len(births) == len(ages) == len(pias):
+        return None
+    if not all(math.isfinite(x) for x in (*ages, *pias)):
+        return None
+    return Facts(birth_years=births, claim_ages=ages, pia_monthly=pias)
+
+
+# what the rules read from a row ------------------------------------------------------
+
+
+def next_rate(row: Row) -> float:
+    """Federal plus state tax on one more dollar of Roth conversion in the year, per
+    dollar: what converting more would cost. TaxYear's ``effective_marginal_rate`` plus
+    its ``state_marginal_rate``, as they are."""
+    return _f(row, "effective_marginal_rate") + _f(row, "state_marginal_rate")
+
+
+def last_rate(row: Row) -> float:
+    """Federal plus state tax on the year's last dollar of ordinary income, per dollar:
+    what one dollar less of it would save.
+
+    It is `next_rate` except at a bracket top. Taxable income at a top is in the next
+    bracket (TaxYear's convention, to the cent), so a year that fills a bracket shows the
+    next bracket's rate on its next dollar although none of its income pays it. At a top
+    the federal part is read back to the bracket below, with ``e`` the row's
+    ``effective_marginal_rate``, ``lo`` and ``hi`` the rates under and over the top, and
+    ``d`` the top less taxable income:
+
+    - at the top or at most $1 over it (``-1 <= d <= 0``): the next dollar adds ``e / hi``
+      taxable dollars, all at ``hi``, so the last dollar's rate is ``e / hi * lo``;
+    - less than $2 under it (``0 < d < 2``): if ``e > d * lo``, the next dollar straddled
+      the top: it added ``m = d + (e - d * lo) / hi`` taxable dollars, and the last
+      dollar's rate is ``m * lo``. Otherwise the row did not reach the top and ``e``
+      stands;
+    - anywhere else ``e`` stands.
+
+    The lowest top that matches is used. The state part is always the row's own.
+    """
+    e = _f(row, "effective_marginal_rate")
+    state = _f(row, "state_marginal_rate")
+    ti = _f(row, "taxable_income")
+    rates, tops = _g(row, "bracket_rates"), _g(row, "bracket_tops")
+    for k, top in enumerate(tops[:-1]):
+        lo, hi = float(rates[k]), float(rates[k + 1])
+        d = float(top) - ti
+        if -AT_TOP_ABOVE <= d <= 0:
+            return e / hi * lo + state
+        if 0 < d < AT_TOP_BELOW:
+            if e > d * lo + EPS:
+                m = d + (e - d * lo) / hi
+                return m * lo + state
+            return e + state
+    return e + state
+
+
+def step_tops(row: Row, t: Thresholds = T) -> list[tuple[float, int]]:
+    """``(top, k)`` for each bracket top of the row's schedule where the rate rises
+    ``t.step_points`` or more, lowest first. Under the 2025 law, the 12% and the 24% tops;
+    under the law before 2018, the 15% top. The first is the low step top."""
+    rates, tops = _g(row, "bracket_rates"), _g(row, "bracket_tops")
+    out = []
+    for k in range(len(rates) - 1):
+        if round((float(rates[k + 1]) - float(rates[k])) * 100, 6) >= t.step_points - EPS:
+            out.append((float(tops[k]), k))
+    return out
+
+
+def _top_for_rate(row: Row, rate: float) -> float | None:
+    """The top of the row's bracket taxed at ``rate``; None if it has none or it is the
+    open top bracket."""
+    for r, top in zip(_g(row, "bracket_rates"), _g(row, "bracket_tops"), strict=True):
+        if abs(float(r) - rate) < EPS:
+            return None if top is None else float(top)
+    return None
+
+
+def reaches_points(diff: float, points: float) -> bool:
+    """Whether a rate difference reaches ``points``, judged to the whole point: 0.095
+    reaches 10 points and 0.0949 does not."""
+    return round(diff, 6) >= points / 100 - POINT_TOL - EPS
+
+
+def _mean(values) -> float:
+    values = list(values)
+    return sum(values) / len(values)
+
+
+def _has_rmd(row: Row) -> bool:
+    return _f(row, "rmd") > CENT
+
+
+def _has_benefit(row: Row) -> bool:
+    return _f(row, "social_security") > CENT
+
+
+def pretax_at_start(rows: Sequence[Row]) -> bool:
+    """Whether the plan starts with pre-tax money: what is left of it at the end of the
+    first year plus what left it that year. The start balance is a plan fact, so both
+    plans agree."""
+    r = rows[0]
+    left = _f(r, "tax_deferred_balance") + _f(r, "pretax_withdrawal") + _f(r, "roth_conversion")
+    return left > CENT
+
+
+def rmd_rows(rows: Sequence[Row], t: Thresholds = T) -> list[Row]:
+    """The first ``t.rmd_rows`` rows with an RMD, anywhere in the plan."""
+    return [r for r in rows if _has_rmd(r)][: t.rmd_rows]
+
+
+def _living(row: Row) -> list[int]:
+    return [a for a in _g(row, "ages") if a is not None]
+
+
+def _measure(weakness_id: str, present: bool, value: float) -> Measure:
+    return {
+        "weakness_id": weakness_id,
+        "label": LABELS[weakness_id],
+        "rule_version": INTERIM_LIBRARY_VERSION,
+        "present": bool(present),
+        "value": round(float(value), DIGITS[weakness_id]) + 0.0,
+        "unit": UNITS[weakness_id],
+        "better": "lower",
+    }
+
+
+# the rules -------------------------------------------------------------------------
+#
+# Each is ``rule(rows, metrics, facts, t=T, detail=None)`` and returns WeaknessMeasure's
+# fields, or None when the weakness cannot apply. ``detail``, when a dict is passed, is
+# filled with diagnostics for the benchmark tables; they never go into a measure.
+
+
+def income_valley(
+    rows: Sequence[Row],
+    metrics: Mapping[str, float] | None,
+    facts: Facts | None,
+    t: Thresholds = T,
+    detail: dict | None = None,
+) -> Measure | None:
+    """The valley years: years before the first Social Security benefit or RMD, lived on
+    taxable or Roth savings, with taxable income ``t.iv_room`` or more under the low step
+    top, whose `next_rate` is ``t.iv_points`` or more under the mean `last_rate` of the
+    first RMD years. With no RMD year the value is 0. Present at ``t.iv_years``.
+
+    None: no rows, no pre-tax money at the start, or a benefit or an RMD in the first
+    year."""
+    if not rows:
+        return None
+    rows = check_rows(rows)
+    if not pretax_at_start(rows):
+        return None
+    end = next((i for i, r in enumerate(rows) if _has_benefit(r) or _has_rmd(r)), len(rows))
+    if end == 0:
+        return None
+    later = rmd_rows(rows, t)
+    rmd_rate = _mean(map(last_rate, later)) if later else None
+    low, valley, gaps = 0, 0, []
+    for r in rows[:end]:
+        tops = step_tops(r, t)
+        if not tops or _f(r, "taxable_income") > tops[0][0] - t.iv_room + EPS:
+            continue
+        if _f(r, "taxable_withdrawal") + _f(r, "roth_withdrawal") <= CENT:
+            continue
+        low += 1
+        if rmd_rate is None:
+            continue
+        gap = round(rmd_rate - next_rate(r), 6)
+        gaps.append(gap)
+        if reaches_points(gap, t.iv_points):
+            valley += 1
+    if detail is not None:
+        detail.update(window=end, low_years=low, rmd_rate=rmd_rate, rmd_years=len(later), gaps=gaps)
+    return _measure("income_valley", valley >= t.iv_years - EPS, valley)
+
+
+def _opening_other(rows: Sequence[Row], i: int) -> float:
+    """Taxable plus Roth money at the start of year ``i``: the year before's closing
+    balances; for the first year, its closing balances plus what it drew from them, less
+    what it put in (the taxable deposit and the Roth conversion)."""
+    if i > 0:
+        p = rows[i - 1]
+        return _f(p, "taxable_balance") + _f(p, "roth_balance")
+    r = rows[0]
+    return (
+        _f(r, "taxable_balance")
+        + _f(r, "taxable_withdrawal")
+        - _f(r, "taxable_deposit")
+        + _f(r, "roth_balance")
+        + _f(r, "roth_withdrawal")
+        - _f(r, "roth_conversion")
+    )
+
+
+def bracket_usage(
+    rows: Sequence[Row],
+    metrics: Mapping[str, float] | None,
+    facts: Facts | None,
+    t: Thresholds = T,
+    detail: dict | None = None,
+) -> Measure | None:
+    """The crossing years: years whose pre-tax draw beyond the RMD pushes taxable income
+    ``t.bu_excess`` or more over a step top, where without that draw income would be
+    under the top, and the year's opening taxable and Roth money could have covered the
+    excess. A crossing counts when the later years leave room under the same top (the
+    top of the bracket taxed at the same rate) of at least the smaller of the excess and
+    the draw: the rows cannot rerun the plan, so that room stands in for "spreading the
+    draw would gain". Present at ``t.bu_years``.
+
+    None: no rows, or no pre-tax money at the start."""
+    if not rows:
+        return None
+    rows = check_rows(rows)
+    if not pretax_at_start(rows):
+        return None
+    years, crossed = 0, 0
+    for i, r in enumerate(rows):
+        beyond = _f(r, "pretax_withdrawal") - _f(r, "rmd")
+        if beyond <= CENT:
+            continue
+        ti = _f(r, "taxable_income")
+        other = _opening_other(rows, i)
+        for top, k in step_tops(r, t):
+            excess = ti - top
+            if excess < t.bu_excess - EPS or ti - beyond >= top or other < excess:
+                continue
+            crossed += 1
+            rate = float(_g(r, "bracket_rates")[k])
+            room = 0.0
+            for q in rows[i + 1 :]:
+                q_top = _top_for_rate(q, rate)
+                if q_top is not None:
+                    room += max(0.0, q_top - _f(q, "taxable_income"))
+            if room + EPS >= min(excess, beyond):
+                years += 1
+                break
+    if detail is not None:
+        detail.update(crossing_checks=crossed)
+    return _measure("bracket_usage", years >= t.bu_years - EPS, years)
+
+
+def shortfall_risk(
+    rows: Sequence[Row],
+    metrics: Mapping[str, float] | None,
+    facts: Facts | None,
+    t: Thresholds = T,
+    detail: dict | None = None,
+) -> Measure | None:
+    """One minus the probability of success on the run's market set. Present when the
+    probability of success is under ``t.sr_success``, a line fitted to this engine and
+    market set.
+
+    None when the metric is missing. A success that is not finite or not between 0 and
+    1 raises ValueError."""
+    success = metrics.get("probability_of_success") if metrics else None
+    if success is None:
+        return None
+    success = float(success)
+    if not math.isfinite(success) or not 0.0 <= success <= 1.0:
+        raise ValueError(f"probability_of_success is {success!r}")
+    if detail is not None:
+        detail.update(success=success)
+    return _measure("shortfall_risk", round(success, 6) < t.sr_success - EPS, 1.0 - success)
+
+
+def rmd_pressure(
+    rows: Sequence[Row],
+    metrics: Mapping[str, float] | None,
+    facts: Facts | None,
+    t: Thresholds = T,
+    detail: dict | None = None,
+) -> Measure | None:
+    """How many points the mean `last_rate` of the first RMD years is above the mean
+    `next_rate` of the plan's first ``t.today_rows`` years: what a dollar converted now
+    would save later, less what it costs now. 0 when it is not above, and 0 with no RMD
+    year. Present at ``t.rm_points``, judged to the whole point (`reaches_points`) on the
+    rise before it is rounded, as `income_valley` judges each year's gap.
+
+    None: no rows, or no pre-tax money at the start."""
+    if not rows:
+        return None
+    rows = check_rows(rows)
+    if not pretax_at_start(rows):
+        return None
+    later = rmd_rows(rows, t)
+    if not later:
+        if detail is not None:
+            detail.update(rmd_years=0, today=None, jump=None, in_24=False, irmaa=False)
+        return _measure("rmd_pressure", False, 0.0)
+    today = _mean(next_rate(r) for r in rows[: t.today_rows])
+    jump = round(_mean(map(last_rate, later)) - today, 6)
+    if detail is not None:
+        # The benchmark's two other triggers, as diagnostics only, on the first RMD years
+        # read above: one whose taxable income is above the top of the bracket over the
+        # low step top (so in the 24% bracket or higher under the 2025 law), and an
+        # IRMAA tier two years after one of them.
+        in_24 = False
+        for r in later:
+            tops = step_tops(r, t)
+            above = _g(r, "bracket_tops")[tops[0][1] + 1] if tops else None
+            if above is not None and _f(r, "taxable_income") > float(above) + EPS:
+                in_24 = True
+        by_year = {_g(r, "plan_year"): r for r in rows}
+        irmaa = any(
+            int(_g(by_year[_g(r, "plan_year") + 2], "irmaa_tier")) > 0
+            for r in later
+            if _g(r, "plan_year") + 2 in by_year
+        )
+        detail.update(rmd_years=len(later), today=today, jump=jump, in_24=in_24, irmaa=irmaa)
+    return _measure("rmd_pressure", reaches_points(jump, t.rm_points), max(0.0, jump))
+
+
+def early_access(
+    rows: Sequence[Row],
+    metrics: Mapping[str, float] | None,
+    facts: Facts | None,
+    t: Thresholds = T,
+    detail: dict | None = None,
+) -> Measure | None:
+    """The gap years: years with an early-withdrawal penalty, or not funded while
+    everyone living is ``t.ea_last_age`` or younger. Present at ``t.ea_years``.
+
+    None: no rows, or nobody living in the first year is ``t.ea_last_age`` or younger."""
+    if not rows:
+        return None
+    rows = check_rows(rows)
+    if not any(a <= t.ea_last_age for a in _living(rows[0])):
+        return None
+    gap = 0
+    for r in rows:
+        ages = _living(r)
+        penalty = _f(r, "penalty") > CENT
+        unfunded = not _g(r, "funded") and bool(ages) and max(ages) <= t.ea_last_age
+        gap += penalty or unfunded
+    if detail is not None:
+        detail.update(gap_years=gap)
+    return _measure("early_access", gap >= t.ea_years - EPS, gap)
+
+
+def ss_bridge(
+    rows: Sequence[Row],
+    metrics: Mapping[str, float] | None,
+    facts: Facts | None,
+    t: Thresholds = T,
+    detail: dict | None = None,
+) -> Measure | None:
+    """The years from the earliest Social Security claim still to come to
+    ``t.br_delay_age``, at least 0. A claim is still to come when the person has a
+    benefit and their claim falls in the plan's first year or later; the earliest by
+    age is read, a tie going to the first person. Present when that claim is at
+    ``t.br_claim_age`` or earlier and the claimant lives in the plan to
+    ``t.br_horizon_age`` or later: the rows cannot rerun the plan, so living that long
+    stands in for "delaying would pay".
+
+    None: no rows, no plan facts, or no claim still to come. Plan facts that name a
+    different number of people from the rows raise `RowsError`."""
+    if not rows:
+        return None
+    rows = check_rows(rows)
+    if facts is None:
+        return None
+    if len(facts.claim_ages) != len(_g(rows[0], "ages")):
+        raise RowsError("the plan facts and the rows name different numbers of people")
+    first = int(_g(rows[0], "year"))
+    pending = [
+        (age, p)
+        for p, (age, pia, born) in enumerate(
+            zip(facts.claim_ages, facts.pia_monthly, facts.birth_years, strict=True)
+        )
+        if pia > 0 and born + age >= first - EPS
+    ]
+    if not pending:
+        return None
+    age, p = min(pending)
+    alive = [_g(r, "ages")[p] for r in rows if _g(r, "ages")[p] is not None]
+    horizon = alive[-1] if alive else 0
+    present = age <= t.br_claim_age + EPS and horizon >= t.br_horizon_age - EPS
+    if detail is not None:
+        detail.update(claim_age=age, claimant=p, horizon_age=horizon)
+    return _measure("ss_bridge", present, max(0.0, t.br_delay_age - age))
+
+
+Rule = Callable[..., Measure | None]
+RULES: dict[str, Rule] = {
+    "income_valley": income_valley,
+    "bracket_usage": bracket_usage,
+    "shortfall_risk": shortfall_risk,
+    "rmd_pressure": rmd_pressure,
+    "early_access": early_access,
+    "ss_bridge": ss_bridge,
+}
+
+
+def inputs(subject: PlanSubject) -> tuple[tuple, Mapping[str, float], Facts | None]:
+    """What the rules read of a subject: the rows, the metrics and the plan facts."""
+    simulation = subject.simulation
+    facts = plan_facts(subject.plan.schema_version, subject.plan.body)
+    return tuple(simulation.yearly or ()), simulation.metrics, facts
+
+
+@dataclass(frozen=True)
+class InterimRule:
+    """One interim rule behind the `WeaknessRule` contract."""
+
+    weakness_id: str
+    label: str
+
+    def evaluate(self, subject: PlanSubject) -> WeaknessMeasure | None:
+        found = RULES[self.weakness_id](*inputs(subject))
+        return None if found is None else WeaknessMeasure(**found)
+
+
+def interim_weaknesses(settings: object | None = None) -> WeaknessLibrary:
+    """The six interim rules, in a fixed order."""
+    return WeaknessLibrary(
+        version=INTERIM_LIBRARY_VERSION,
+        rules=tuple(InterimRule(wid, LABELS[wid]) for wid in RULES),
+    )

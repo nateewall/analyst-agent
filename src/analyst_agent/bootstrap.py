@@ -13,7 +13,7 @@ from .engines import Engines, stub_engines
 from .harness import Deps
 from .logs import JsonlLog, LogSink, MemoryLog
 from .plugins import PluginError, is_import_string, load_factory
-from .weaknesses import WeaknessLibrary, stub_weaknesses
+from .weaknesses import WeaknessLibrary, interim_weaknesses, stub_weaknesses
 
 
 def build_policy(settings: Settings) -> AgentPolicy:
@@ -24,14 +24,17 @@ def build_policy(settings: Settings) -> AgentPolicy:
     raise PluginError(f"unknown ANALYST_AGENT_POLICY {settings.policy!r}: use scripted or llm")
 
 
-def _plugin(name: str, choice: str, stub, expected: type, settings: Settings):
-    if choice == "stub":
-        component = stub(settings)
+def _plugin(name: str, choice: str, built_in: dict, expected: type, settings: Settings):
+    """The component ``choice`` names: one of the ``built_in`` factories by name, or a
+    ``package.module:factory`` import string."""
+    if choice in built_in:
+        component = built_in[choice](settings)
     elif is_import_string(choice):
         component = load_factory(choice)(settings)
     else:
+        names = ", ".join(built_in)
         raise PluginError(
-            f"unknown {name} {choice!r}: use stub or a 'package.module:factory' import string"
+            f"unknown {name} {choice!r}: use {names} or a 'package.module:factory' import string"
         )
     if not isinstance(component, expected):
         raise PluginError(
@@ -50,15 +53,17 @@ def _owl_engines(settings: Settings) -> Engines:
 def build_engines(settings: Settings) -> Engines:
     """The optimizer and the simulator ANALYST_AGENT_ENGINES selects: ``stub``, ``owl``
     (needs ``uv sync --group owl``), or a ``package.module:factory``."""
-    if settings.engines == "owl":
-        return _plugin("ANALYST_AGENT_ENGINES", "stub", _owl_engines, Engines, settings)
-    return _plugin("ANALYST_AGENT_ENGINES", settings.engines, stub_engines, Engines, settings)
+    built_in = {"stub": stub_engines, "owl": _owl_engines}
+    return _plugin("ANALYST_AGENT_ENGINES", settings.engines, built_in, Engines, settings)
 
 
 def build_weaknesses(settings: Settings) -> WeaknessLibrary:
-    """The weakness library ANALYST_AGENT_WEAKNESSES selects."""
+    """The weakness library ANALYST_AGENT_WEAKNESSES selects: ``stub`` (three stand-in
+    rules), ``interim`` (the interim rules of MVP1 step 4, for Owl), or a
+    ``package.module:factory``."""
+    built_in = {"stub": stub_weaknesses, "interim": interim_weaknesses}
     return _plugin(
-        "ANALYST_AGENT_WEAKNESSES", settings.weaknesses, stub_weaknesses, WeaknessLibrary, settings
+        "ANALYST_AGENT_WEAKNESSES", settings.weaknesses, built_in, WeaknessLibrary, settings
     )
 
 
