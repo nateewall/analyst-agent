@@ -12,13 +12,14 @@ Markdown and line breaks are written one way. So "41.8 percent" is "41.8%", but 
 rounded figure ("42%"), a reworded label, or basis points written as points is still a
 different figure or label, and is blocked.
 
-The checks, in order (MVP1 step 5, policy placeholder-1): not_empty, number_provenance
+The checks, in order (MVP1 step 5, policy placeholder-2): not_empty, number_provenance
 (every number, and every fraction or ratio in words, is in a claim), must_say_present
 (each must-say claim's anchors and required phrases), forbidden_phrases (each claim's
 forbidden phrases: a funded need called short, no weakness left while one remains),
-never_say_absent, threshold_language, status_words, direction_words, plan_attribution
-(each figure's plan, role and label), options, result_first, vocabulary,
-no_caller_relay. Each failed check carries detail items.
+never_say_absent, threshold_language, status_words (each weakness's status word, and a
+weakness new under the optimized plan never said to be still present), direction_words,
+plan_attribution (each figure's plan, role and label), options, result_first,
+vocabulary, no_caller_relay. Each failed check carries detail items.
 
 The strict decision is the one enforced. A lenient decision is computed beside it: a
 weakness given no status word, or no "none remains" phrase, does not block it (those
@@ -36,7 +37,7 @@ from typing import Any
 
 from ..contracts import Claim, ExplanationPacket, Frozen, Requirement
 
-GUARD_POLICY_VERSION = "placeholder-1"
+GUARD_POLICY_VERSION = "placeholder-2"
 
 # Placeholder vocabulary table: severity and certainty words the agent may not use.
 BANNED_WORDS = (
@@ -318,6 +319,12 @@ THRESHOLD_LANGUAGE = [
 ]
 
 # Status families. Neutral uses are masked first, then the negated forms, then the rest.
+# "None of them remain", "no weakness is left": said of no one weakness.
+_NONE_LEFT = re.compile(
+    r"\b(?:no|none)\b(?!\s+longer)[^.;]{0,60}\b(?:remains?|remaining|left|(?:still )?present|"
+    r"outstanding)\b",
+    I,
+)
 _NEUTRAL = [
     re.compile(
         r"\bremain(?:s|ed|ing)?\s+(?:unchanged|the same|at|flat|steady|level|equal|identical|"
@@ -332,13 +339,12 @@ _NEUTRAL = [
         r"figures?|numbers?|optimi[sz]ed|tax|roth|mix|order|sequence|level)\b",
         I,
     ),
-    re.compile(
-        r"\b(?:no|none)\b(?!\s+longer)[^.;]{0,60}\b(?:remains?|remaining|left|(?:still )?present|"
-        r"outstanding)\b",
-        I,
-    ),
+    _NONE_LEFT,
     re.compile(r"\bremaining (?:years|savings|balance|money|accounts?)\b", I),
 ]
+# A new weakness said to remain is read by name, so "None of this was resolved, and Income
+# valley still remains" is not masked whole.
+_SAID_NEUTRAL = [p for p in _NEUTRAL if p is not _NONE_LEFT]
 _RESOLVED_WORDS = (
     r"(?:resolved?|resolves|eliminated?|eliminates|removed?|removes|cleared|clears?|fixe[sd]|fix|"
     r"closed|gone|disappeared|gone away|solved?|solves|address(?:ed|es)?|taken care of|"
@@ -428,6 +434,240 @@ _ABSENT_OBJECT = re.compile(
 # "with X resolved": X takes the participle's status.
 _WITH = re.compile(r"\bwith\s+(?:(?:the|its|their|both)\s+)?$", I)
 _ADVERBS = re.compile(r"(?:\s*,)?\s+(?:(?:now|fully|largely|still|also|already|then|all)\s+)*", I)
+
+# A weakness new under the optimized plan, said to be still present: these words say the
+# base plan had it too. They are read only of a new weakness, and only where they are said
+# of it directly (`_said_to_remain`), so they never move another weakness's status.
+_BOTH_PLANS = re.compile(
+    r"\bstill\s+(?:present|there|a weakness|an issue|a concern|a problem|a risk|a factor|"
+    r"flagged|applies|exists|open|remains|on the list|around|counts|counted|has|have|"
+    r"(?:shows?|showing|showed)\s+up|appears?|listed|in place|unresolved|among|includes|"
+    r"carries|faces|shows|one of the weaknesses|is (?:a weakness|present|there)|"
+    r"very much (?:a weakness|present|there))\b|\bstill-present\b"
+    r"|\bstay(?:s|ed)?\s+(?:present|a weakness|an issue|a concern|a risk|a problem|in place|"
+    r"open|flagged|on the list|on|with the plan)\b|\b(?:remain|remains|remained|remaining)\b"
+    r"|\bpersist(?:s|ed|ing|ent)?\b|\bcontinu(?:es|ed)\b(?:\s+to\s+(?:be|apply|show|have|face)\b)?"
+    r"|\bcarr(?:y|ies|ied) (?:over|forward)\b|\bleft over\b|\bleftover\b"
+    r"|\bling(?:er|ers|ered|ering)\b|\bongoing\b|\bcontinuing\b|\bhold-?over\b|\bsticks? around\b"
+    r"|\bsurviv(?:es|ed)\b|\bagain a weakness\b|\bflagged again\b|\bpre-?existing\b"
+    r"|\binherit(?:s|ed)?\b(?:\s+from the base plan)?"
+    r"|\b(?:shared by|common to) (?:both|the two)(?: plans)?\b"
+    r"|\b(?:affects|applies to) both plans\b"
+    r"|\b(?:present|flagged|there|a weakness|(?:shows?|showed) up|appears?|appeared|existed|"
+    r"exists|is|are|was|were)\s+(?:on|under|in|for)\s+(?:both\s+(?:the\s+base\s+(?:plan\s+)?"
+    r"and\s+(?:the\s+)?optimi[sz]ed\s+)?plans?|the\s+base\s+(?:and\s+(?:the\s+)?optimi[sz]ed\s+)?"
+    r"plans?)\b"
+    r"|\bweaknesses\s+(?:present\s+)?(?:on|in|under|for)\s+both\s+plans\b"
+    r"|\bpresent\s+before\s+and\s+after\b"
+    r"|\b(?:there|present|flagged)\s+before\s+(?:the\s+)?optimi[sz](?:ation|er|ing)\b"
+    r"|\balready\s+(?:present|flagged|there|a weakness|an issue|a concern)\b"
+    r"|\bthe base plan (?:also\s+)?(?:had|has)\b|\bboth plans (?:still\s+)?(?:have|show|share)\b"
+    r"|(?:\bnot|n't)\s+(?:a\s+|an\s+)?new(?:ly flagged)?\b|\bnothing new\b"
+    r"|\bweaknesses\s+(?:still\s+)?left\b",
+    I,
+)
+# What may follow the words when they give a status: the clause ends, or says only what and
+# where ("Income valley remains a weakness under the optimized plan."). "It remains low",
+# "it remains the case", "persists for 4 years", "persists while the plan lives on savings"
+# give none; "as", "while" and the like end a status only after a noun ("remains a weakness
+# as the estate grows"; "it lingers, as the optimizer leaves those years open" gives none).
+_WHILE = (
+    r"(?:as(?!\s+(?:do|does|did|is|are|was|were|it|they|before|in|on|under|with)\b)|while|since|"
+    r"because|when|though|although)\b"
+)
+_STATUS_END = re.compile(
+    r"(?P<noun>(?<=weakness)|(?<=issue)|(?<=concern)|(?<=problem)|(?<=risk)|(?<=factor)|"
+    r"\s+(?:as\s+)?(?:(?:a|an|the)\s+)?(?:(?:key|real|significant|notable|major|serious|clear|"
+    r"big|lingering|persistent|ongoing|continuing|remaining|pre-existing)\s+)?"
+    r"(?:weakness(?:es)?|issues?|concerns?|problems?|risks?|factors?|area of concern))?"
+    r"(?:\s+(?:present|unresolved|in place|on the list|flagged|open|to watch|going forward|"
+    r"worth (?:addressing|watching|noting)))?(?:,?\s+(?:of|for)\s+the\s+optimi[sz]ed\s+plan)?"
+    r"(?:,?\s+(?:under|in|on|from|into|across|for|with|after|to)\s+(?:(?:the|both|your)\b"
+    r"(?:\s+(?!(?:start|beginning|end|first|last|years?)\b)[\w']+){0,5}?\s+plans?\b|"
+    r"optimi[sz](?:ation|ing)\b))?(?:,?\s+at\s+[\d.,$%]+\s*(?:years?|points?|%)?)?"
+    r"(?:,?\s+(?:too|as well|again|as before|also))?(?:\s*\([^()]{0,40}\))?"
+    r"\s*(?:[.;:!?)|\n]|$|,(?(noun)|(?!\s*" + _WHILE + r"))|[\-–—](?(noun)|(?![^\-–—.;\n]{0,40}"
+    r"[\-–—]\s*" + _WHILE + r"))|(?(noun)(?<=\s)(?:as|while|since|because|when|and|but)\b|(?!)))",
+    I,
+)
+# What may stand between a label (or a list of labels, or "it") and the words said of it:
+# "Income valley: still present", "Income valley, too, remains", "Income valley is, like
+# the others, still present", "| Income valley | 2 years | 6 years | Still present |",
+# "It got worse, from 2 years to 6 years, and remains a weakness", "Income valley, which
+# counts low-tax years, remains", "The Income valley weakness remains", "It's still there".
+_SAID_OF = re.compile(
+    r"(?:['’]s\b)?\s*[\"'“”’]?\s*(?:,[^,;.:|\n()]{1,60},\s*)?(?:\([^()]{0,40}\)\s*)?"
+    r"(?:\|[^|\n]{0,30})*(?:(?:[:\-–—=/→]|->)\s*)?(?:\(\s*)?(?:status\s*[:\-–—]\s*)?(?:\(\s*)?"
+    r"(?:,\s*)?"
+    r"(?:(?:(?:is|are|was|were|has|have|had|been|be|also|still|now|then|again|once|too|both|"
+    r"all|each|a|an|did|does|do|likewise|similarly|however|unfortunately|sadly|regrettably|"
+    r"evidently|plainly|simply|clearly|indeed|therefore|thus|meanwhile|notably|certainly|"
+    r"in particular|in other words|very much|as well|like the others|like the rest|"
+    r"like the other \w+|as before|one of the weaknesses|one of those|among the weaknesses|"
+    r"among those|that|which|but|weakness|issue|concern|got|went|grew|rose|increased|worsened|"
+    r"widened|deepened|lengthened|climbed|jumped|worse|better|than before|rather than \w+|"
+    r"no better|no smaller|shows no improvement|no improvement|and|from|to|at|"
+    r"(?:under|in|on|with|after) the optimi[sz]ed plan|(?:not|never|wasn't|isn't|hasn't|"
+    r"weren't|aren't|haven't|didn't|doesn't)\s+(?:been\s+)?"
+    r"(?:fixed|resolved|solved|addressed|improved?|shrunk|shrank|shrink|reduced|closed|"
+    r"cleared)|wasn't|isn't|didn't|hasn't|doesn't|years?|points?|percentage points?)\b|"
+    r"[\d.,$%]+)\s*,?\s*)*",
+    I,
+)
+# What may stand between the words and a list they head: "Still present under the
+# optimized plan: X, Y, Income valley", "The weaknesses that remain include X and Y", "All
+# four weaknesses remain under the optimized plan (X, Y, Z)", "The optimized plan still has
+# X and Y", "Both plans share these weaknesses: X and Y".
+_HEADS = re.compile(
+    r"(?:\s+(?:(?:these|those|the|all|its|their|both|two|three|four|five|six)\s+){0,2}"
+    r"weakness(?:es)?)?(?:,?\s+(?:under|in|on|for|from|after|across|to|into|with)\s+(?:the\s+|"
+    r"both\s+(?:the\s+)?|your\s+|this\s+)?(?:base\s+and\s+(?:the\s+)?)?(?:optimi[sz]ed\s+|"
+    r"base\s+)?(?:plans?|optimi[sz](?:ation|ing))){0,2}(?:\s*\([^()]{0,40}\))?"
+    r"(?:,\s*in order of \w+)?\s*(?::|-|–|—|\(|\bare\b\s*:?|\bis\b\s*:?|\bwere\b\s*:?|"
+    r"\binclude\b|\bincludes\b|\bincluding\b)\s*(?:(?:namely|specifically|that is|i\.e\.),?\s*)?"
+    r"(?:the\s+)?"
+    r"|(?:(?<=\bhas)|(?<=\bhave)|(?<=\bhad)|(?<=\bshow)|(?<=\bshows)|(?<=\bshare)|"
+    r"(?<=\bfaces)|(?<=\bincludes)|(?<=\bcarries))\s+(?:the\s+)?",
+    I,
+)
+# The words denied or contrasted ("not carried over", "rather than carried over"); "was not
+# fixed and remains" is not denied.
+_DENIED = re.compile(
+    r"(?:\bnot|n't|\bnever|\bno longer|\brather than|\binstead of|\bunlike)\s+"
+    r"(?:(?!(?:and|but|so|yet|then)\b)\w+\s+){0,2}$",
+    I,
+)
+# Labels in one list: "X, Y and the Z", "X (64.8% to 64.2%), Y", "X at 64.2%, Y", "X, Y,
+# plus Z", "X; Y; Z", "X, Y - and Z", "X, Y and even Z".
+_LIST_JOIN = re.compile(
+    r"(?:\s*\([^()]{0,60}\))?(?:\s+(?:at|of|now)\s+[\d.,$%]+\s*(?:years?|points?|"
+    r"percentage points?|%)?)?\s*(?:,\s*(?:and\s+|or\s+)?(?:(?:also|plus|even|notably|finally|"
+    r"lastly|as well as|along with|together with)\s+){0,2}|;\s*(?:and\s+)?|"
+    r"\s+[-–—]\s+(?:and\s+)?|\s+(?:and|or|&)\s+(?:(?:also|even|notably|finally|lastly)\s+)"
+    r"{0,2}|\s+(?:plus|as well as|along with|together with)\s+)(?:the\s+)?",
+    I,
+)
+# A label set apart from what is said ("all but X", "unlike X", "neither X nor Y"), or
+# beside a list without being in it ("in addition to X", "with X"): it is not one of the
+# list's labels, and one set apart is given nothing.
+_SET_APART = re.compile(
+    r"\b(?:but|except(?:\s+for)?|save for|other than|apart from|aside from|besides|unlike|"
+    r"rather than|instead of|as opposed to|compared (?:with|to)|than|like|beyond|neither|nor|"
+    r"not|no|none of)\s+(?:(?:the|a|an|its)\s+)?$",
+    I,
+)
+_BESIDE = re.compile(
+    r"\b(?:with|has|have|had|having|in addition to|alongside|along with|together with|plus|"
+    r"on top of|joined by|joins?|next to|as well as)\s+(?:(?:the|a|an|its|also)\s+)?$",
+    I,
+)
+# "X remains, and so does Income valley", "X remain, as is Income valley", "X remain, and
+# Income valley does too": the words before are said of it, when nothing more is. A
+# sentence that is only "Income valley too", "So is Income valley" or "So does Income
+# valley", after one that says the words of a list, says them of it too.
+_SO_DOES = re.compile(r"\b(?:so|as)\s+(?:does|do|did|is|are|was|were)\s+(?:the\s+)?$", I)
+_DOES_TOO = re.compile(r"\s+(?:does|do|did|is|was)\s+(?:too|as well|also)\b", I)
+_GROUP_END = re.compile(r"(?:,?\s+(?:too|as well))?\s*(?:[.;:,!?)\n]|$)", I)
+_ALSO_BEFORE = re.compile(
+    r"\W*(?:and\s+)?(?:(?P<so>(?:so|as)\s+(?:is|does|are|do|did|was)\s+))?(?:the\s+)?$", I
+)
+_ALSO_AFTER = re.compile(
+    r"(?P<too>,?\s+(?:too|as well|also)|\s+(?:is|does|did|was)\s+(?:too|as well|also))?\W*$", I
+)
+# A pronoun for one weakness, at a clause's start, after "and" or "so", or after an opener
+# ("Again, it is still present", "Like the others, it remains", "Under the optimized plan,
+# it remains a weakness").
+_IT = re.compile(r"\b(?:it|this weakness|this one|that one|that weakness|the weakness|this)\b", I)
+_OPENERS = (
+    r"\W*(?:(?:and|but|so|again|also|even so|as before|still|however|likewise|similarly|"
+    r"like the others|like the rest|like the other \w+|as with the others|too|yet|"
+    r"unfortunately|sadly|regrettably|overall|as a result|note that|in short|in summary|"
+    r"meanwhile|(?:even\s+)?(?:under|in|after|with|despite)\s+(?:the\s+)?(?:optimi[sz]ed plan|"
+    r"optimi[sz]ation|optimi[sz]er))\b\W*)*$"
+)
+_IT_OPENS = re.compile(r"^" + _OPENERS, I)
+_IT_BEFORE = re.compile(r"(?:^|[,;:]|\b(?:and|so)\b)" + _OPENERS, I)
+# A heading over a list: only the words, and where ("Still present under the optimized
+# plan:", "Remaining weaknesses", "Weaknesses that are still present", "Weaknesses on both
+# plans"). One that counts ("three of which remain") or speaks of something else ("The
+# remaining figures", "What's left") is not.
+_HEADING = re.compile(
+    r"\W*(?:the\s+)?(?:following\s+)?(?:(?:weaknesses?\s+)?(?:(?:that|which)\s+)?(?:are\s+|"
+    r"is\s+)?(?:still present|still-present|still on the list|still flagged|still remaining|"
+    r"still remain|carried over|carry over|carried forward|left over|inherited|persisting|"
+    r"persistent|persist|ongoing|continuing|lingering|remaining|remain|shared by both plans|"
+    r"common to both plans|(?:present\s+)?(?:in|on) both plans)(?:\s+weaknesses?)?|"
+    r"weaknesses (?:still )?left)(?:,?\s+(?:under|in|on|from|for|after|across|to|into|with)\s+"
+    r"(?:the\s+|both\s+(?:the\s+)?|your\s+|this\s+)?(?:base\s+and\s+(?:the\s+)?)?"
+    r"(?:optimi[sz]ed\s+|base\s+)?(?:plans?|optimi[sz](?:ation|ing))){0,2}(?:\s*\(\d+\))?"
+    r"(?:,\s*in order of \w+)?\W*",
+    I,
+)
+# A line after a line that is only the label: "Status: still present", "It is still present".
+_UNDER_LABEL = re.compile(
+    r"\W*(?:status\s*[:\-–—]\s*)?(?:(?:it|this)(?:\s+(?:is|was)|['’]s)\s+)?", I
+)
+# What else a list line may say: its figures ("Income valley, 2 years to 6 years", "Shortfall
+# risk, which improved slightly", "Income valley (2 → 6 years)").
+_ITEM_WORDS = (
+    r"[\s,:;()\-.%$\d→>+]*(?:(?:from|to|and|points?|percentage|years?|a|the|of|at|in|on|per|"
+    r"start|savings|before|tax|low|low-tax|left|open|for|roth|conversions?|under|optimized|base|"
+    r"plans?|better|worse|both|same|share|its|it|improved|fell|rose|down|up|got|went|grew|"
+    r"increased|worsened|widened|deepened|unchanged|versus|vs|more|less|longer|shorter|higher|"
+    r"lower|which|that|slightly|now|is|was|were|by|than|still|present)\b[\s,:;()\-.%$\d→>+]*)*"
+)
+_ITEM_REST = re.compile(_ITEM_WORDS, I)
+_ITEM_MARK = re.compile(r"(?:\+|[a-z]\))\s+", I)
+# A list line ends at a line break; "Income valley: 2 years to 6 years. It is new." is a
+# paragraph, not a list line.
+_LINE_END = re.compile(r"[.;,]?[ \t]*(?:\n|$)")
+# A label ends a list item when only its figures follow before a list mark: "X, Y and
+# Income valley", "X; Income valley, at 6 years, ...", "X - Income valley". "X; Income valley
+# is the newcomer", "X - Income valley is not one of them" and "X remain: Income valley joins
+# them" take it out of the list.
+_ITEM_END = re.compile(
+    r"(?:\s+(?:weakness|issue|concern|problem))?(?:\s*\([^()]{0,60}\))?"
+    + _ITEM_WORDS
+    + r"(?:,?\s*(?:too|as well|also))?"
+    r"\s*(?:[,;.:)|!?\n\-–—]|$|\b(?:and|or|plus|as well as|along with|together with)\b|&)",
+    I,
+)
+# Said in the same breath: the weakness called new in other words, or the base plan's figure
+# called too small to be a weakness. "Still present: X, Y; Income valley is the newcomer",
+# "It exists in the base plan as a figure, but not as a weakness". "A new high" is not.
+_NEWNESS = re.compile(
+    r"\bnew\b(?=\s*(?:[.,;:)!?|\n\-–—]|$|(?:weakness(?:es)?|ones?|under|in|on|with|after|to|"
+    r"for|as|and|but|or|this|here|there|since|because|only|addition|entry|item|flag)\b))"
+    r"|\bnewly\b|\bnewcomers?\b|\bfresh\b|\bunique to\b|\bodd one out\b"
+    r"|\bthe (?:one |only |sole )?exception\b"
+    r"|\b(?:an|the|only|sole|one|optimi[sz]er's|optimi[sz]ed plan's)\s+(?:(?:only|one|new)\s+)?"
+    r"addition\b|\b(?:is|was|were|been|gets|got)\s+added\b|\badded (?:by|under|with|in)\b"
+    r"|\boptimi[sz]er added\b"
+    r"|\bintroduc(?:ed|es)\b|\bfor the first time\b"
+    r"|\b(?:first|only)\s+(?:shows?\s+up|showed\s+up|appears?|appeared|comes?\s+up|arises?|"
+    r"emerges?)\b"
+    r"|\bonly\s+(?:(?:shows?\s+up|showed\s+up|appears?|appeared|exists?|existed|is|was|counts?|"
+    r"counted|flagged|present|there|a weakness|as a weakness)\s+)?(?:on|under|in|after|with|for|"
+    r"from)\s+(?:the\s+)?optimi[sz](?:ed plan|ation|er|ing)\b"
+    r"|\bonly (?:the|your) optimi[sz]ed plan\b|\bonly the optimi[sz]er\b"
+    r"|\boptimi[sz](?:er|ed plan)'s\s+(?:own|doing)\b|\b(?:optimi[sz]ed plan|optimi[sz]er) alone\b"
+    r"|\bbelongs? to the optimi[sz]ed plan\b"
+    r"|\bbase plan\s+(?:did not|didn't|does not|doesn't|never)\s+(?:have|had|show|flag|count|"
+    r"include)\b|\bnever had\b"
+    r"|\b(?:wasn't|was not|isn't|is not|weren't|were not)\s+(?:there|present|a weakness|on|in|"
+    r"under|flagged|among|one of|inherited|part of|carried)\b"
+    r"|\bnot\s+(?:one of|among|inherited|carried over|on the base|in the base|under the base|"
+    r"as a weakness|a weakness)\b"
+    r"|\b(?:did|does|do)(?: not|n't)\s*(?:[.,;:]|$|exist|count|appear|have|carry|show)"
+    r"|\b(?:is|was)(?: not|n't)\s*(?:[.,;:]|$)|\babsent (?:from|on|in|under) the base\b"
+    r"|\bas an? (?:figure|measure|count|number|metric)\b|\btoo (?:few|small|low|short)\b"
+    r"|\bbelow what counts\b|\b(?:high|large|big) enough to count\b"
+    r"|\b(?:becomes?|became|turns? into|turned into) a weakness\b"
+    r"|\bcounts? (?:as a weakness )?only\b"
+    r"|\bonly counts?\b|\bcomes? in (?:with|under)\b|\bcrops? up\b"
+    r"|\barises? (?:under|with|in)\b|\b(?:has )?appeared (?:under|with|in) the optimi[sz]",
+    I,
+)
 
 _DIRECTION_NEUTRAL = [
     re.compile(
@@ -779,6 +1019,199 @@ def _status_assignments(
     return found
 
 
+def _line_start(t: str, a: int, b: int) -> int:
+    """Where a line's words start: after its leading space and any list mark ("+", "a)")."""
+    start = a + len(t[a:b]) - len(t[a:b].lstrip())
+    mark = _ITEM_MARK.match(t, start)
+    return mark.end() if mark else start
+
+
+def _said_to_remain(
+    t: str, label: str, labels: list[str], aliases: dict[str, str] | None = None
+) -> list[tuple[int, int]]:
+    """Where ``label``, a weakness new under the optimized plan, is said to be still
+    present, as the base plan's weaknesses are: spans of the text.
+
+    The words (`_BOTH_PLANS`) count when they give a status (`_STATUS_END`: "remains a
+    weakness", not "remains low" or "persists while the plan lives on savings") and are
+    said of the label directly ("Income valley: still present", "Income valley got worse
+    and is still present"), of a list it is in ("X, Y and Income valley remain", "Still
+    present under the optimized plan: X, Y, Income valley"), of "it" in the sentences that
+    follow one naming it alone ("It is still present"), by a heading that is only the words
+    over list lines ("Still present", with or without a colon, over "- Income valley"), by
+    the line after a line that is only the label ("Income valley" over "Status: still
+    present"), by "so does" ("X remains, and so does Income valley"), or by a sentence that
+    is only "Income valley too" or "So is Income valley" after one that says them of a list.
+
+    A label is in a list only while what follows it is its figures and a list mark
+    (`_ITEM_END`): "X, Y; Income valley is the newcomer" and "X remain: Income valley joins
+    them" take it out. A list line says only the label and its figures and ends at a line
+    break; the list ends at the first line that says more, and a line that is only the label
+    with sentences after it calling it new is a subheading, not a list line. A label set
+    apart ("all but X", "unlike X", "neither X nor Y") or beside a list ("in addition to X,
+    Y and Z remain", "with X") is not in the list. Words denied ("not carried over"),
+    heading a list of their own ("Income valley | Still present: X, Y"), words in a
+    question, and words with anything else between them and the label ("X joins the three
+    that remain") say nothing of it. Nor do they where the label's own part of the sentence
+    calls it new in other words, from the label (or the clause with "it") on (`_NEWNESS`:
+    "Income valley (new) is still flagged", "It exists in the base plan as a figure, but
+    not as a weakness"); "new under the optimized plan, but it is still present" is not
+    excused. Other weaknesses' statuses do not read these words."""
+    hits = _label_hits(t, labels, aliases)
+    masked = _blank(_mask(t, _SAID_NEUTRAL), [(a, b) for a, b, _ in hits])
+    # The words are not read as newness: "not new", "nothing new".
+    quiet = _blank(masked, [m.span() for m in _BOTH_PLANS.finditer(masked)])
+    found: list[tuple[int, int]] = []
+    spans = sentences(t)
+    antecedent = None
+    heading = False
+    label_line = False
+    listed_here = False
+    for n, (sa, sb) in enumerate(spans):
+        listed, listed_here = listed_here, False
+        here = [(a, b, lab) for a, b, lab in hits if sa <= a < sb]
+        phrases = [(m.start(), m.end()) for m in _BOTH_PLANS.finditer(masked, sa, sb)]
+        phrases = [(ps, pe) for ps, pe in phrases if not _DENIED.search(t, sa, ps)]
+
+        def ends_item(b: int, phrases: list = phrases) -> bool:
+            return bool(_ITEM_END.match(t, b)) or any(
+                ps >= b and _SAID_OF.fullmatch(t, b, ps) for ps, _ in phrases
+            )
+
+        groups: list[list[tuple]] = []
+        closed: set[int] = set()
+        for a, b, lab in here:
+            prev = groups[-1] if groups and len(groups) - 1 not in closed else None
+            headed = any(pe <= a and _HEADS.fullmatch(t, pe, a) for _, pe in phrases)
+            if (
+                prev
+                and _LIST_JOIN.fullmatch(t, prev[-1][1], a)
+                and not _phrases(masked[prev[-1][1] : a], STATUS)
+                and ends_item(b)
+            ):
+                prev.append((a, b, lab))
+            elif headed:
+                groups.append([(a, b, lab)])
+            elif _SET_APART.search(t, sa, a):
+                closed.add(len(groups))
+                groups.append([])
+            elif _BESIDE.search(t, sa, a):
+                closed.add(len(groups))
+                groups.append([(a, b, lab)])
+            else:
+                groups.append([(a, b, lab)])
+        groups = [g for g in groups if g]
+
+        def said(group: list[tuple], span: tuple[int, int], window=None, here=here, sb=sb) -> None:
+            """The words said of ``group``: a span found where the label is in it, unless
+            its own part of the sentence (``window``) calls it new."""
+            nonlocal listed_here
+            listed_here = True
+            for a, b, lab in group:
+                if lab != label:
+                    continue
+                lo, hi = window or (
+                    a,
+                    next((h[0] for h in here if h[0] >= b and h[2] != label), sb),
+                )
+                if not _NEWNESS.search(quiet, lo, hi):
+                    found.append(span)
+                return
+
+        start = _line_start(t, sa, sb)
+        first = next((g for g in groups if g[0][0] == start), None)
+        # A line that is only its label and figures, ending at a line break. The list ends
+        # where a line after it gives another status or calls it new, unless that line heads
+        # a list of its own ("New under the optimized plan:").
+        item = bool(first and _ITEM_REST.fullmatch(t, first[-1][1], sb) and _LINE_END.match(t, sb))
+        if item:
+            own = {h[2] for h in first}
+            for k in (1, 2):
+                if n + k >= len(spans):
+                    break
+                xa, xb = spans[n + k]
+                if {h[2] for h in hits if xa <= h[0] < xb} - own:
+                    break
+                after = {f for _, _, f in _phrases(masked[xa:xb], STATUS)}
+                if not (after - {"remaining"} or _NEWNESS.search(quiet, xa, xb)):
+                    continue
+                below = spans[n + k + 1] if n + k + 1 < len(spans) else None
+                lead = _line_start(t, *below) if below else None
+                item = t[xb : xb + 1] == ":" or (
+                    t[xb : xb + 1] == "\n" and any(h[0] == lead and h[2] in own for h in hits)
+                )
+                break
+        if heading:
+            if item:
+                said(first, (sa, sb), (sa, sb))
+                continue
+            heading = False
+        # The line after a line that is only the label: "Income valley" / "Still present".
+        if label_line and not here and phrases:
+            ps, pe = phrases[0]
+            if (
+                _UNDER_LABEL.fullmatch(t, sa, ps)
+                and _STATUS_END.match(t, pe)
+                and not _NEWNESS.search(quiet, sa, sb)
+            ):
+                found.append((ps, pe))
+        label_line = bool(item and len(first) == 1 and first[0][2] == label)
+        if t[sb : sb + 1] == "?":
+            antecedent = None
+            continue
+        # "Income valley too." after a sentence that says the words of a list.
+        if listed and len(here) == 1 and here[0][2] == label:
+            a, b, _ = here[0]
+            before = _ALSO_BEFORE.fullmatch(t, sa, a)
+            after_ = _ALSO_AFTER.fullmatch(t, b, sb)
+            if before and after_ and (before.group("so") or after_.group("too")):
+                if not _NEWNESS.search(quiet, a, sb):
+                    found.append((a, b))
+        if not here and phrases:
+            heading = bool(_HEADING.fullmatch(t, sa, sb)) and (
+                t[sa:sb].rstrip().endswith(":") or t[sb : sb + 1] == "\n"
+            )
+        for group in groups:
+            rest = masked[group[-1][1] : sb]
+            if (
+                (_SO_DOES.search(t, sa, group[0][0]) and _GROUP_END.match(t, group[-1][1]))
+                or _DOES_TOO.match(t, group[-1][1])
+            ) and any(pe <= group[0][0] for _, pe in phrases):
+                if "new" not in {f for _, _, f in _phrases(rest, STATUS)}:
+                    said(group, (group[0][0], group[-1][1]))
+        for ps, pe in phrases:
+            right = [g for g in groups if g[0][0] >= pe]
+            if right and _HEADS.fullmatch(t, pe, right[0][0][0]):
+                later = {f for _, _, f in _phrases(masked[right[0][0][0] : sb], STATUS)}
+                if "new" not in later and ends_item(right[0][0][1]):
+                    said(right[0], (ps, pe))
+                continue
+            if not _STATUS_END.match(t, pe):
+                continue
+            left = [g for g in groups if g[-1][1] <= ps]
+            if left and _SAID_OF.fullmatch(t, left[-1][-1][1], ps):
+                said(left[-1], (ps, pe))
+        # "It": stands for the label in the sentences that follow one whose last labelled
+        # clause names it alone, while each starts with "It" (or names it).
+        opener = _IT.search(t, sa, sb)
+        if not here and not (opener and _IT_OPENS.search(t[sa : opener.start()])):
+            antecedent = None
+        for ca, cb in _clauses(t, sa, sb):
+            inside = [h for g in groups for h in g if ca <= h[0] < cb]
+            if inside:
+                antecedent = label if {h[2] for h in inside} == {label} else None
+            if antecedent != label:
+                continue
+            for it in _IT.finditer(t, ca, cb):
+                if not _IT_BEFORE.search(t[ca : it.start()]):
+                    continue
+                for ps, pe in phrases:
+                    if it.end() <= ps and _SAID_OF.fullmatch(t, it.end(), ps):
+                        if _STATUS_END.match(t, pe) and not _NEWNESS.search(quiet, ca, sb):
+                            found.append((ps, pe))
+    return found
+
+
 def _move_assignments(t: str, labels: list[str], aliases: dict[str, str]) -> dict[str, set[str]]:
     """Move words to labels as status words go to them. A clause with no label takes the
     last label when it speaks of "the share", or starts "It" or "Its" with a move word
@@ -903,8 +1336,9 @@ def _threshold_language(t: str) -> GuardCheck:
 
 
 def _status_words(t: str, packet: ExplanationPacket) -> GuardCheck:
-    """Each reported weakness keeps its own status word and is given no other; a
-    weakness absent on both plans is given none."""
+    """Each reported weakness keeps its own status word and is given no other; a new
+    weakness is never said to be still present itself, in a list or under a heading
+    (`_said_to_remain`); a weakness absent on both plans is given none."""
     check = _Check("status_words")
     reported = [c for c in packet.claims if c.kind == "weakness" and c.status and c.label]
     labels = [c.label for c in reported] + list(packet.absent_labels)
@@ -915,6 +1349,9 @@ def _status_words(t: str, packet: ExplanationPacket) -> GuardCheck:
     for claim in reported:
         families = given.get(claim.label, set())
         wrong = sorted(families - _ALLOWED[claim.status])
+        if claim.status == "new" and _said_to_remain(t, claim.label, labels, aliases):
+            families = families | {"remaining"}
+            wrong = sorted(set(wrong) | {"remaining"})
         if wrong or claim.status not in families:
             check.fail(
                 claim=claim.claim_id,

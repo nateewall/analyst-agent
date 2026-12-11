@@ -15,8 +15,10 @@ them (no model call), into an in-memory log. For each answered record the table 
 - the guard's strict and lenient decisions on both texts. The scripted text's strict
   decision is the run's ``guard_decision`` record, checked against the guard run again
   here; the code-written reply's is run here;
-- two canaries: every sayable claim as a Markdown list (must pass), and the plain render
-  with the first weakness's status word flipped (must be blocked).
+- three canaries: every sayable claim as a Markdown list (must pass), the plain render
+  with the first weakness's status word flipped (must be blocked), and, where a weakness
+  is new under the optimized plan, the plain render with it put on the list of those
+  still present (must be blocked).
 
 Writes ``packet_table.json`` and ``packet_table.md`` next to this file and exits
 non-zero when an answered record's text fails the guard or a canary misbehaves.
@@ -100,6 +102,18 @@ def _flip(packet) -> str | None:
     return " ".join(flipped if c is first else c.statement for c in sayable)
 
 
+def _new_merged(packet) -> str | None:
+    """The plain render with each new weakness put on the list of those still present,
+    as one merged list; None when no weakness is new."""
+    sayable = [c for c in packet.claims if c.tag != "never_say"]
+    new = [c.label for c in sayable if c.kind == "weakness" and c.status == "new"]
+    if not new:
+        return None
+    still = [c.label for c in sayable if c.kind == "weakness" and c.status == "remaining"]
+    merged = "Still present under the optimized plan: " + ", ".join(still + new) + "."
+    return " ".join(merged if c.kind == "remaining_weaknesses" else c.statement for c in sayable)
+
+
 def _one(rid: str) -> dict:
     from analyst_agent import Analyst
     from analyst_agent.agent.llm import _claims_payload
@@ -170,6 +184,7 @@ def _one(rid: str) -> dict:
         packet,
     )
     flipped = _flip(packet)
+    merged = _new_merged(packet)
     return row | {
         "status": "answered",
         "objective": optimize.body["objective"],
@@ -201,6 +216,9 @@ def _one(rid: str) -> dict:
             "status_flipped_blocked": None
             if flipped is None
             else not output_guard(flipped, packet).passed,
+            "new_merged_blocked": None
+            if merged is None
+            else not output_guard(merged, packet).passed,
         },
     }
 
@@ -296,6 +314,10 @@ def totals(rows: list[dict]) -> dict:
             "status_flipped_of": sum(
                 r["canaries"]["status_flipped_blocked"] is not None for r in answered
             ),
+            "new_merged_blocked": sum(
+                r["canaries"]["new_merged_blocked"] is True for r in answered
+            ),
+            "new_merged_of": sum(r["canaries"]["new_merged_blocked"] is not None for r in answered),
         },
     }
 
@@ -313,6 +335,8 @@ def problems(rows: list[dict]) -> list[str]:
             out.append(f"{r['record_id']}: the Markdown canary is blocked")
         if r["canaries"]["status_flipped_blocked"] is False:
             out.append(f"{r['record_id']}: a flipped status word passes")
+        if r["canaries"]["new_merged_blocked"] is False:
+            out.append(f"{r['record_id']}: a new weakness listed as still present passes")
     return out
 
 
@@ -362,7 +386,9 @@ def _legend() -> list[str]:
         "- **Guard**: the strict and the lenient decision on the scripted text (the plain "
         "render) and on the code-written reply. The strict decision is enforced.",
         "- **Canaries**: every sayable claim as a Markdown list must pass; the plain render "
-        "with the first weakness's status word flipped must be blocked.",
+        "with the first weakness's status word flipped must be blocked; where a weakness "
+        "is new under the optimized plan, the plain render with it on the list of those "
+        "still present must be blocked.",
     ]
 
 
@@ -433,7 +459,8 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         f"| Code-written reply sent | {t['standard_reply_used']} |",
         f"| Canaries | Markdown list passes {canaries['markdown_passed']} of {n}; flipped "
         f"status blocked {canaries['status_flipped_blocked']} of "
-        f"{canaries['status_flipped_of']} |",
+        f"{canaries['status_flipped_of']}; new weakness listed as still present blocked "
+        f"{canaries['new_merged_blocked']} of {canaries['new_merged_of']} |",
         "",
         "## Records",
         "",
@@ -471,10 +498,12 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
             for text in TEXTS
         )
         canary = r["canaries"]
+        said = {True: "blocked", False: "PASSED", None: "n/a"}
         canary_cell = (
-            f"md {_word(canary['markdown'])}, flipped "
-            + {True: "blocked", False: "PASSED", None: "n/a"}[canary["status_flipped_blocked"]]
+            f"md {_word(canary['markdown'])}, flipped " + said[canary["status_flipped_blocked"]]
         )
+        if canary["new_merged_blocked"] is not None:
+            canary_cell += ", new listed as present " + said[canary["new_merged_blocked"]]
         lines.append(
             f"| {r['record_id']} | {need} | `{r['objective']}` | {r['claims']['total']} "
             f"({r['claims']['must_say']}) | {weak_cell} | {options} | {worse_cell} | "

@@ -73,7 +73,7 @@ def test_the_payload_is_compact_and_names_each_claims_kind():
 
     _, model, response = run()
     system, user = model.seen[0]
-    assert PROMPTS_VERSION == "0.3.0"
+    assert PROMPTS_VERSION == "0.3.1"
     assert "Do not state any line, cutoff or level at which a weakness counts." in system.content
     payload = json.loads(user.content)
     assert user.content == json.dumps(payload, separators=(",", ":"))

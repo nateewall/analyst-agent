@@ -177,4 +177,4 @@ def test_a_status_word_that_contradicts_the_comparison_sends_the_code_written_re
     assert "Severe shortfalls: resolved." in response.text
     decision = deps.log.of("guard_decision")[0].body
     assert list(decision["failed"]) == ["status_words"]
-    assert decision["policy_version"] == "placeholder-1"
+    assert decision["policy_version"] == "placeholder-2"

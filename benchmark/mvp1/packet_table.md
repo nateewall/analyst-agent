@@ -1,6 +1,6 @@
 # The explanation packet and the output guard on each MVP1 record
 
-Owl plans pinned to 2026-12-06; market set `loop-v0`; the interim weakness library; the scripted policy, so no model was called; written by `benchmark/mvp1/packet_table.py`. Optimizer `owl-2026.11.19+adapter7` and simulator `owl-2026.11.19+adapter7+replay4-v0hb0hr20261210` (the manifest joins the two as its engine), scenario library `owl-placeholder-1`, weakness library `interim-0.3` (contract 0.3.0), prompts 0.3.0, guard policy `placeholder-1`.
+Owl plans pinned to 2026-12-06; market set `loop-v0`; the interim weakness library; the scripted policy, so no model was called; written by `benchmark/mvp1/packet_table.py`. Optimizer `owl-2026.11.19+adapter7` and simulator `owl-2026.11.19+adapter7+replay4-v0hb0hr20261210` (the manifest joins the two as its engine), scenario library `owl-placeholder-1`, weakness library `interim-0.3` (contract 0.3.0), prompts 0.3.1, guard policy `placeholder-2`.
 
 How to read it:
 
@@ -12,7 +12,7 @@ How to read it:
 - **Worse**: the metrics whose two figures show them worse, each a must-say claim. A stress metric's change is also given in paths of the 250 its figures are judged on.
 - **Sizes**: characters of the claims payload the model would be sent, and of the code-written reply.
 - **Guard**: the strict and the lenient decision on the scripted text (the plain render) and on the code-written reply. The strict decision is enforced.
-- **Canaries**: every sayable claim as a Markdown list must pass; the plain render with the first weakness's status word flipped must be blocked.
+- **Canaries**: every sayable claim as a Markdown list must pass; the plain render with the first weakness's status word flipped must be blocked; where a weakness is new under the optimized plan, the plain render with it on the list of those still present must be blocked.
 
 ## Totals
 
@@ -30,12 +30,12 @@ How to read it:
 | Worse metrics | 211 in 107 packets: early_retirement_risk 44, healthcare_risk 48, inflation_risk 59, shortfall_severity 37, sustainable_spending 23 |
 | Stress worsenings by paths | 1: 68, 2: 31, 3: 23, 4: 11, 5: 9, 7: 1, 8: 2, 9: 4, 10: 1, 11: 1 |
 | Payload characters | 1,418 / 2,476.5 / 4,950; 387,323 in all |
-| System prompt characters | 2,515 |
+| System prompt characters | 2,596 |
 | Code-written reply characters | 484 / 1,239.0 / 2,954 |
 | Plain render characters | 723 / 1,480.0 / 3,422 |
 | Guard, strict / lenient passes | scripted 144 / 144 of 144; reply 144 / 144 of 144 |
 | Code-written reply sent | 0 |
-| Canaries | Markdown list passes 144 of 144; flipped status blocked 132 of 132 |
+| Canaries | Markdown list passes 144 of 144; flipped status blocked 132 of 132; new weakness listed as still present blocked 3 of 3 |
 
 ## Records
 
@@ -172,11 +172,11 @@ How to read it:
 | SR-5_r0 | short: $144,423 a year judged at $75,503 a year | `maxSpending` | 13 (10) | income_valley remaining (same), shortfall_risk remaining (better, mirrored), rmd_pressure remaining (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | healthcare_risk (1) | 4,116 | 2,200 | pass/pass, pass/pass | md pass, flipped blocked |
 | SR-5_r1 | short: $135,176 a year judged at $85,288 a year | `maxSpending` | 14 (11) | income_valley resolved (better), shortfall_risk remaining (better, mirrored), rmd_pressure resolved (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | early_retirement_risk (1), inflation_risk (3) | 4,332 | 2,384 | pass/pass, pass/pass | md pass, flipped blocked |
 | SR-5_r2 | short: $116,566 a year judged at $82,386 a year | `maxSpending` | 14 (11) | shortfall_risk remaining (better, mirrored), rmd_pressure resolved (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | sustainable_spending, early_retirement_risk (1), inflation_risk (3) | 4,177 | 2,239 | pass/pass, pass/pass | md pass, flipped blocked |
-| SR-5_r3 | short: $106,854 a year judged at $85,923 a year | `maxSpending` | 12 (9) | income_valley new (worse), shortfall_risk remaining (better, mirrored), rmd_pressure remaining (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | none | 4,069 | 2,098 | pass/pass, pass/pass | md pass, flipped blocked |
-| SR-5_r4 | short: $119,695 a year judged at $75,424 a year | `maxSpending` | 13 (10) | income_valley new (worse), shortfall_risk remaining (better, mirrored), rmd_pressure remaining (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | inflation_risk (1) | 4,272 | 2,273 | pass/pass, pass/pass | md pass, flipped blocked |
+| SR-5_r3 | short: $106,854 a year judged at $85,923 a year | `maxSpending` | 12 (9) | income_valley new (worse), shortfall_risk remaining (better, mirrored), rmd_pressure remaining (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | none | 4,069 | 2,098 | pass/pass, pass/pass | md pass, flipped blocked, new listed as present blocked |
+| SR-5_r4 | short: $119,695 a year judged at $75,424 a year | `maxSpending` | 13 (10) | income_valley new (worse), shortfall_risk remaining (better, mirrored), rmd_pressure remaining (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | inflation_risk (1) | 4,272 | 2,273 | pass/pass, pass/pass | md pass, flipped blocked, new listed as present blocked |
 | SR-5_r5 | short: $104,554 a year judged at $76,717 a year | `maxSpending` | 13 (10) | shortfall_risk remaining (better, mirrored), rmd_pressure resolved (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | healthcare_risk (3), inflation_risk (3) | 3,926 | 2,002 | pass/pass, pass/pass | md pass, flipped blocked |
 | SR-5_r6 | short: $145,412 a year judged at $67,476 a year | `maxSpending` | 14 (11) | shortfall_risk remaining (better, mirrored), ss_bridge remaining (same) | annuity, earlier_claim, more_work | shortfall_severity, healthcare_risk (2), early_retirement_risk (3), inflation_risk (1) | 3,948 | 2,077 | pass/pass, pass/pass | md pass, flipped blocked |
-| SR-5_r7 | short: $112,112 a year judged at $79,298 a year | `maxSpending` | 15 (12) | income_valley new (worse), shortfall_risk remaining (better, mirrored), rmd_pressure remaining (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | healthcare_risk (3), early_retirement_risk (2), inflation_risk (3) | 4,725 | 2,672 | pass/pass, pass/pass | md pass, flipped blocked |
+| SR-5_r7 | short: $112,112 a year judged at $79,298 a year | `maxSpending` | 15 (12) | income_valley new (worse), shortfall_risk remaining (better, mirrored), rmd_pressure remaining (better), ss_bridge remaining (same) | annuity, earlier_claim, more_work | healthcare_risk (3), early_retirement_risk (2), inflation_risk (3) | 4,725 | 2,672 | pass/pass, pass/pass | md pass, flipped blocked, new listed as present blocked |
 | SR-7_r0 | short: $101,288 a year judged at $65,236 a year | `maxSpending` | 13 (11) | shortfall_risk remaining (better, mirrored), rmd_pressure remaining (better) | none | shortfall_severity, sustainable_spending, early_retirement_risk (1), inflation_risk (4) | 3,260 | 1,903 | pass/pass, pass/pass | md pass, flipped blocked |
 | SR-7_r1 | short: $149,848 a year judged at $88,745 a year | `maxSpending` | 11 (9) | shortfall_risk remaining (better, mirrored) | none | sustainable_spending, early_retirement_risk (3), inflation_risk (2) | 2,633 | 1,428 | pass/pass, pass/pass | md pass, flipped blocked |
 | SR-7_r2 | short: $146,557 a year judged at $98,281 a year | `maxSpending` | 9 (7) | shortfall_risk remaining (better, mirrored) | none | early_retirement_risk (1) | 2,054 | 1,027 | pass/pass, pass/pass | md pass, flipped blocked |

@@ -1,8 +1,8 @@
 {
  "planning_date": "2026-12-06",
  "versions": {
-  "prompts": "0.3.0",
-  "guard_policy": "placeholder-1",
+  "prompts": "0.3.1",
+  "guard_policy": "placeholder-2",
   "weaknesses": "interim-0.3",
   "weakness_contract": "0.3.0",
   "engine": "owl-2026.11.19+adapter7+owl-2026.11.19+adapter7+replay4-v0hb0hr20261210",
@@ -13,7 +13,7 @@
  },
  "market_set": "loop-v0",
  "workers": 3,
- "total_s": 322.4,
+ "total_s": 384.5,
  "totals": {
   "records": 144,
   "answered": 144,
@@ -128,7 +128,7 @@
     "max": 3422
    },
    "payload_total": 387323,
-   "system_prompt": 2515
+   "system_prompt": 2596
   },
   "guard": {
    "scripted": {
@@ -144,7 +144,9 @@
   "canaries": {
    "markdown_passed": 144,
    "status_flipped_blocked": 132,
-   "status_flipped_of": 132
+   "status_flipped_of": 132,
+   "new_merged_blocked": 3,
+   "new_merged_of": 3
   }
  },
  "rows": [
@@ -247,7 +249,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -353,7 +356,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -458,7 +462,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -575,7 +580,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -681,7 +687,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -786,7 +793,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -892,7 +900,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -997,7 +1006,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1081,7 +1091,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1159,7 +1170,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1237,7 +1249,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1325,7 +1338,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1409,7 +1423,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1493,7 +1508,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1577,7 +1593,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1655,7 +1672,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1733,7 +1751,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1817,7 +1836,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1895,7 +1915,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -1979,7 +2000,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2057,7 +2079,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2135,7 +2158,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2227,7 +2251,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2315,7 +2340,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2406,7 +2432,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2493,7 +2520,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2570,7 +2598,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2653,7 +2682,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2736,7 +2766,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2813,7 +2844,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2900,7 +2932,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -2983,7 +3016,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3075,7 +3109,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3170,7 +3205,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3265,7 +3301,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3353,7 +3390,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3438,7 +3476,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3523,7 +3562,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3615,7 +3655,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3711,7 +3752,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3789,7 +3831,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3881,7 +3924,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -3959,7 +4003,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4037,7 +4082,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4125,7 +4171,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4203,7 +4250,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4291,7 +4339,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4387,7 +4436,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4489,7 +4539,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4588,7 +4639,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4680,7 +4732,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4772,7 +4825,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4877,7 +4931,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -4990,7 +5045,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5099,7 +5155,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5197,7 +5254,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5303,7 +5361,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5395,7 +5454,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5493,7 +5553,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5585,7 +5646,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5677,7 +5739,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5775,7 +5838,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5877,7 +5941,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -5969,7 +6034,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6067,7 +6133,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6165,7 +6232,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6257,7 +6325,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6359,7 +6428,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6457,7 +6527,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6555,7 +6626,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6653,7 +6725,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6755,7 +6828,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6847,7 +6921,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -6945,7 +7020,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7043,7 +7119,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7141,7 +7218,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7239,7 +7317,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7337,7 +7416,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7439,7 +7519,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7541,7 +7622,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7639,7 +7721,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7731,7 +7814,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7836,7 +7920,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -7935,7 +8020,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8034,7 +8120,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8139,7 +8226,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8238,7 +8326,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8343,7 +8432,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8448,7 +8538,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8553,7 +8644,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8662,7 +8754,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8761,7 +8854,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8860,7 +8954,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -8952,7 +9047,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9050,7 +9146,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9149,7 +9246,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9260,7 +9358,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9363,7 +9462,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9455,7 +9555,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9566,7 +9667,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9673,7 +9775,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9780,7 +9883,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -9891,7 +9995,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10009,7 +10114,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10120,7 +10226,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10234,7 +10341,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10345,7 +10453,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10448,7 +10557,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10552,7 +10662,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10663,7 +10774,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10764,7 +10876,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10866,7 +10979,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -10972,7 +11086,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11074,7 +11189,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11172,7 +11288,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11269,7 +11386,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11366,7 +11484,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11472,7 +11591,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11569,7 +11689,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": null
+    "status_flipped_blocked": null,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11671,7 +11792,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11782,7 +11904,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -11889,7 +12012,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12000,7 +12124,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12111,7 +12236,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12222,7 +12348,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12337,7 +12464,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12434,7 +12562,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12541,7 +12670,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12644,7 +12774,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12758,7 +12889,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12869,7 +13001,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -12966,7 +13099,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": true
    }
   },
   {
@@ -13069,7 +13203,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": true
    }
   },
   {
@@ -13183,7 +13318,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -13305,7 +13441,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -13416,7 +13553,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": true
    }
   },
   {
@@ -13519,7 +13657,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -13625,7 +13764,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -13730,7 +13870,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -13828,7 +13969,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -13942,7 +14084,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -14037,7 +14180,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -14136,7 +14280,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   },
   {
@@ -14228,7 +14373,8 @@
    },
    "canaries": {
     "markdown": true,
-    "status_flipped_blocked": true
+    "status_flipped_blocked": true,
+    "new_merged_blocked": null
    }
   }
  ]

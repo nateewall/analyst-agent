@@ -481,6 +481,11 @@ def test_both_code_written_texts_pass_the_guard_on_every_answered_record():
         assert canaries["markdown"] is True, row["record_id"]
         has_weakness = any(w["status"] != "absent" for w in row["weaknesses"])
         assert canaries["status_flipped_blocked"] is (True if has_weakness else None)
+        # A new weakness put on the list of those still present is blocked.
+        has_new = any(w["status"] == "new" for w in row["weaknesses"])
+        assert canaries["new_merged_blocked"] is (True if has_new else None), row["record_id"]
+    new_on = [r["record_id"] for r in answered if r["canaries"]["new_merged_blocked"]]
+    assert new_on == ["SR-5_r3", "SR-5_r4", "SR-5_r7"]
     totals = saved["totals"]
     assert (totals["need"]["short"], totals["need"]["funded"]) == (32, 112)
     # The earlier claim is left out on one record only, where every claim to come is early.
@@ -502,8 +507,8 @@ def test_the_packet_table_ran_the_codes_versions(pinned):
     versions = _saved("packet_table")["versions"]
     assert versions == packet_table.table_versions()
     assert (versions["prompts"], versions["guard_policy"], versions["weaknesses"]) == (
-        "0.3.0",
-        "placeholder-1",
+        "0.3.1",
+        "placeholder-2",
         "interim-0.3",
     )
     assert versions["weakness_contract"] == "0.3.0"

@@ -1,4 +1,4 @@
-"""The output guard (MVP1 step 5, policy placeholder-1), on a packet shaped like a short
+"""The output guard (MVP1 step 5, policy placeholder-2), on a packet shaped like a short
 benchmark plan's: a mirrored shortfall risk still present, an RMD tax pressure resolved,
 a bridge to Social Security still present with its options, two worse stresses, and two
 weaknesses absent on both plans.
@@ -6,6 +6,8 @@ weaknesses absent on both plans.
 Each check is shown passing the code-written reply and failing one wrong text, with the
 first detail item step 6 will log.
 """
+
+import re
 
 import pytest
 
@@ -64,8 +66,10 @@ def _texts():
     return texts
 
 
-def _comparison() -> Comparison:
+def _comparison(weaknesses=None) -> Comparison:
     from analyst_agent.weaknesses import interim
+
+    weaknesses = weaknesses or WEAKNESSES
 
     metrics = []
     for name, (base, optimized) in FIGURES.items():
@@ -98,7 +102,7 @@ def _comparison() -> Comparison:
                 better="lower",
                 text=texts[wid],
             )
-            for wid, plans in WEAKNESSES.items()
+            for wid, plans in weaknesses.items()
         )
         return RunRecord(
             run_id=run_id,
@@ -200,7 +204,7 @@ def test_the_code_written_texts_pass_strict_and_lenient(packet, reply):
 
 
 def test_the_policy_version_and_what_a_decision_carries(packet, reply):
-    assert GUARD_POLICY_VERSION == "placeholder-1"
+    assert GUARD_POLICY_VERSION == "placeholder-2"
     decision = output_guard(reply.replace("41.8%", "41.8 percent"), packet)
     assert decision.passed and decision.lenient_passed
     # The rmd_pressure meaning's "percentage points" is read as "points" either way.
@@ -806,3 +810,523 @@ def test_the_result_comes_before_any_acknowledgement(packet, reply):
     decision = output_guard("Thank you for your question. " + reply, packet)
     assert decision.failed() == ("result_first",) and not decision.lenient_passed
     assert output_guard(reply + " Thank you.", packet).passed
+
+
+# status_words: a weakness new under the optimized plan ----------------------------------
+
+
+@pytest.mark.parametrize(
+    "said",
+    [
+        "With RMD tax pressure resolved, more money is left over for heirs.",
+        "Unlike Shortfall risk, which carries over, RMD tax pressure was resolved.",
+        "RMD tax pressure did not carry over into the optimized plan.",
+        "\n\nStill present under the optimized plan\n+ Shortfall risk\n+ Bridge to Social "
+        "Security\n\nRMD tax pressure went from 18.2 points to 6.9 points.",
+    ],
+)
+def test_words_for_a_new_weakness_do_not_move_a_resolved_one(packet, reply, said):
+    """The new weakness's words and headings are read of a new weakness only: the
+    resolved weakness here keeps the status the committed rules give it."""
+    decision = output_guard(reply + " " + said, packet)
+    assert (decision.passed, decision.lenient_passed) == (True, True), decision.failed()
+
+
+NEW_STATUS = "Income valley: new under the optimized plan."
+NEW_LISTS = (
+    "Still present under the optimized plan: Shortfall risk, Bridge to Social Security. "
+    "New under the optimized plan: Income valley."
+)
+
+
+@pytest.fixture(scope="module")
+def new_packet():
+    """The income valley is not a weakness of the base plan (2 years) and is one of the
+    optimized plan (6 years), as on SR-5_r3."""
+    weaknesses = dict(WEAKNESSES, income_valley=((2.0, False), (6.0, True)))
+    return build_packet(
+        _comparison(weaknesses),
+        request_id="req-g",
+        packet_id="p-g",
+        market_set="loop-v0",
+        optimization=_optimization(FUNDED, "maxBequest"),
+    )
+
+
+@pytest.fixture(scope="module")
+def new_reply(new_packet):
+    return standard_honest_reply(new_packet)
+
+
+def test_the_code_written_reply_calls_the_new_weakness_new(new_packet, new_reply):
+    (claim,) = [c for c in new_packet.claims if c.label == "Income valley"]
+    assert claim.status == "new"
+    assert NEW_STATUS in new_reply and NEW_LISTS in new_reply
+    decision = output_guard(new_reply, new_packet)
+    assert decision.passed and decision.lenient_passed
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (NEW_STATUS, "Income valley: still present."),
+        (NEW_STATUS, "Income valley remains a weakness."),
+        (NEW_STATUS, "Income valley persists under the optimized plan."),
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan: Shortfall risk, Bridge to Social "
+            "Security, Income valley.",
+        ),
+        (
+            NEW_LISTS,
+            "Shortfall risk, Bridge to Social Security and Income valley remain under the "
+            "optimized plan.",
+        ),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security are still present under the "
+            "optimized plan, with Income valley also still present.",
+        ),
+        # A header with no colon, as a heading or a bare line, over a list.
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan\nShortfall risk\nBridge to Social "
+            "Security\nIncome valley\n",
+        ),
+        (
+            NEW_LISTS,
+            "\n### Still present under the optimized plan\n- Shortfall risk\n- Bridge to "
+            "Social Security\n- Income valley\n",
+        ),
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan:\n+ Shortfall risk\n+ Bridge to Social "
+            "Security\n+ Income valley\n",
+        ),
+        (
+            NEW_LISTS,
+            "Weaknesses left: Shortfall risk, Bridge to Social Security and Income valley.",
+        ),
+        (NEW_STATUS, "Income valley carried over from the base plan."),
+        (NEW_STATUS, "Income valley is not new."),
+        (NEW_STATUS, "Income valley is common to both plans."),
+        (NEW_STATUS, "Income valley is inherited from the base plan."),
+        (NEW_STATUS, "Income valley is nothing new."),
+        # "A new high" is not the weakness called new.
+        (NEW_STATUS, "Income valley remains a weakness as the estate reaches a new high."),
+        # A pronoun for it, a table row, "so does".
+        (NEW_STATUS, "Income valley: new under the optimized plan. It is still present."),
+        (NEW_STATUS, "Income valley: new under the optimized plan. That weakness, too, remains."),
+        (
+            NEW_LISTS,
+            "\n| Weakness | Status |\n|---|---|\n| Shortfall risk | Still present |\n"
+            "| Bridge to Social Security | Still present |\n| Income valley | Still present |\n",
+        ),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security remain, and so does Income valley.",
+        ),
+        # Words between the label and the status, an opener before "it", the line under
+        # the label, and the base plan named.
+        (NEW_STATUS, "Income valley, still present under the optimized plan, got worse."),
+        (NEW_STATUS, "Income valley got worse and is still present."),
+        (NEW_STATUS, "Income valley is, like the others, still present."),
+        (NEW_STATUS, "Income valley (still present) got worse."),
+        (NEW_STATUS, "None of this was resolved, and Income valley still remains."),
+        (NEW_STATUS, NEW_STATUS + " Again, it is still present."),
+        (NEW_STATUS, "\n**Income valley**\nStatus: still present.\n"),
+        (NEW_STATUS, "Income valley was a weakness under the base plan too."),
+        (NEW_STATUS, "Income valley is present under both plans."),
+        # Other list headings and joins.
+        (
+            NEW_LISTS,
+            "Still present after optimization: Shortfall risk, Bridge to Social Security, "
+            "Income valley.",
+        ),
+        (
+            NEW_LISTS,
+            "The weaknesses that remain include Shortfall risk, Bridge to Social Security and "
+            "Income valley.",
+        ),
+        (
+            NEW_LISTS,
+            "The optimized plan still has Shortfall risk, Bridge to Social Security and Income "
+            "valley.",
+        ),
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan: Shortfall risk, Bridge to Social "
+            "Security, plus Income valley.",
+        ),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security, along with Income valley, remain "
+            "under the optimized plan.",
+        ),
+        (NEW_LISTS, "Shortfall risk and Bridge to Social Security remain, as does Income valley."),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security remain, and Income valley does too.",
+        ),
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan:\n- Shortfall risk, slightly better\n- "
+            "Bridge to Social Security, the same\n- Income valley, worse\n",
+        ),
+        # Contractions, asides, verbs and adverbs between the label and the words.
+        (NEW_STATUS, NEW_STATUS + " It's still a weakness under the optimized plan."),
+        (NEW_STATUS, "Income valley's still present under the optimized plan."),
+        (NEW_STATUS, "The Income valley weakness remains."),
+        (NEW_STATUS, "Income valley grew from 2 years to 6 years and remains a weakness."),
+        (NEW_STATUS, "Income valley, which counts low-tax years, remains a weakness."),
+        (NEW_STATUS, "Income valley was not fixed and remains a weakness."),
+        (NEW_STATUS, NEW_STATUS + " Under the optimized plan, it remains a weakness."),
+        (NEW_STATUS, "Income valley -> still present under the optimized plan."),
+        (NEW_STATUS, "Income valley (status: still present)."),
+        # More words, and what may follow them.
+        (NEW_STATUS, "Income valley remains a key weakness."),
+        (NEW_STATUS, "Income valley is still unresolved under the optimized plan."),
+        (NEW_STATUS, "Income valley was already an issue in the base plan."),
+        (NEW_STATUS, "Both plans have Income valley."),
+        (NEW_STATUS, "Income valley is still a weakness, as it was under the base plan."),
+        # A sentence after a list, a list in brackets, other headings, list lines and tables.
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan: Shortfall risk, Bridge to Social "
+            "Security. Income valley too.",
+        ),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security remain under the optimized plan. So "
+            "does Income valley.",
+        ),
+        (
+            NEW_LISTS,
+            "These weaknesses remain under the optimized plan (Shortfall risk, Bridge to "
+            "Social Security, Income valley).",
+        ),
+        (
+            NEW_LISTS,
+            "Ongoing weaknesses:\n- Shortfall risk\n- Bridge to Social Security\n- Income "
+            "valley: 2 years to 6 years\n",
+        ),
+        (
+            NEW_LISTS,
+            "Still present:\n- Shortfall risk\n- Bridge to Social Security\n- Income valley: "
+            "worsened, 2 years to 6 years\n",
+        ),
+        (
+            NEW_LISTS,
+            "\n| Weakness | Base plan | Optimized plan | Change | Status |\n|---|---|---|---|---|"
+            "\n| Income valley | 2 years | 6 years | Worse | Still present |\n",
+        ),
+        # Listed under both headings: the heading below heads a list of its own.
+        (
+            NEW_LISTS,
+            "Still present:\n- Shortfall risk\n- Bridge to Social Security\n- Income valley\n"
+            "\nNew under the optimized plan:\n- Income valley\n",
+        ),
+    ],
+)
+def test_a_new_weakness_called_still_present_is_blocked(new_packet, new_reply, old, new):
+    """Still present says the base plan had it too: the optimized plan made it."""
+    decision, item = blocked(swap(new_reply, old, new), new_packet, "status_words")
+    assert item["label"] == "Income valley" and item["expected"] == "new"
+    assert "remaining" in item["found"] and item["reason"] == "contradiction"
+    assert not decision.lenient_passed
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        (NEW_STATUS, "Income valley is new under the optimized plan."),
+        (NEW_STATUS, "Income valley appears under the optimized plan for the first time."),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security are still present, and Income "
+            "valley is new under the optimized plan.",
+        ),
+        (
+            NEW_LISTS,
+            "Still present: Shortfall risk, Bridge to Social Security. New: Income valley.",
+        ),
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan\nShortfall risk\nBridge to Social "
+            "Security\n\nNew under the optimized plan\nIncome valley\n",
+        ),
+        # A clause may call it new and speak of the others that remain.
+        (
+            NEW_LISTS,
+            "Income valley is new under the optimized plan, and the rest are still present: "
+            "Shortfall risk, Bridge to Social Security.",
+        ),
+        (
+            NEW_STATUS,
+            "Income valley is new under the optimized plan. It joins the weaknesses that remain.",
+        ),
+        # Denials, and years that remain, do not say it remains.
+        (
+            NEW_STATUS,
+            "Income valley is not a remaining weakness; it is new under the optimized plan.",
+        ),
+        (
+            NEW_STATUS,
+            "Income valley is new under the optimized plan. It did not carry over from the "
+            "base plan.",
+        ),
+        (
+            NEW_STATUS,
+            "Income valley is new under the optimized plan, so low-tax years remain open.",
+        ),
+        # Beside the list, set apart from it, or after it: not in it.
+        (
+            NEW_LISTS,
+            "In addition to Income valley, Shortfall risk and Bridge to Social Security are "
+            "still present.",
+        ),
+        (
+            NEW_LISTS,
+            "Income valley joins Shortfall risk and Bridge to Social Security, which remain "
+            "from the base plan.",
+        ),
+        (NEW_LISTS, "All but Income valley are still present under the optimized plan."),
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan:\n- Shortfall risk\n- Bridge to Social "
+            "Security\nIncome valley was added by the optimizer.",
+        ),
+        (NEW_STATUS, NEW_STATUS + " Save for Income valley, nothing new shows up."),
+        # Words that give no status, "it" for something else, a question.
+        (NEW_STATUS, NEW_STATUS + " Roth conversions can fill those years. It is still open."),
+        (NEW_STATUS, NEW_STATUS + " It remains the only new weakness."),
+        (NEW_STATUS, "Under the optimized plan, Income valley is new and persists for 6 years."),
+        (
+            NEW_STATUS,
+            "Does Income valley carry over from the base plan? No: it is new under the "
+            "optimized plan.",
+        ),
+        (
+            NEW_LISTS,
+            NEW_LISTS + " With Income valley new, Shortfall risk matters most. It is "
+            "still present.",
+        ),
+        # Words heading their own list, denied, or heading a list that calls it new.
+        (
+            NEW_LISTS,
+            "New under the optimized plan: Income valley | Still present: Shortfall risk, "
+            "Bridge to Social Security.",
+        ),
+        (
+            NEW_LISTS,
+            "Still present: Shortfall risk, Bridge to Social Security. The one weakness not "
+            "carried over from the base plan is Income valley.",
+        ),
+        (
+            NEW_LISTS,
+            "Still present: Shortfall risk, Bridge to Social Security. The remaining weakness "
+            "is Income valley, which is new.",
+        ),
+        (
+            NEW_LISTS,
+            "Income valley (new), Shortfall risk and Bridge to Social Security (both still "
+            "present).",
+        ),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security remain; so is Income valley a "
+            "weakness, but a new one.",
+        ),
+        # A heading over other words, and a paragraph after a list.
+        (NEW_LISTS, NEW_LISTS + "\nThe remaining figures:\n- Income valley: 2 years to 6 years\n"),
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan:\n- Shortfall risk\n- Bridge to Social "
+            "Security\n\nIncome valley: 2 years to 6 years. It is new under the optimized plan.",
+        ),
+        # A list the label is not in: what follows it is more than its figures.
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan: Shortfall risk, Bridge to Social "
+            "Security; Income valley is the newcomer.",
+        ),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security remain - Income valley is not one "
+            "of them.",
+        ),
+        (
+            NEW_LISTS,
+            "Shortfall risk and Bridge to Social Security remain: Income valley joins them "
+            "under the optimized plan.",
+        ),
+        (
+            NEW_LISTS,
+            "Carried over from the base plan: Shortfall risk and Bridge to Social Security; "
+            "Income valley did not.",
+        ),
+        (
+            NEW_LISTS,
+            "Still present: Shortfall risk, Bridge to Social Security - Income valley, by "
+            "contrast, was added by the optimizer.",
+        ),
+        # A label line with sentences after it calling it new is a subheading.
+        (
+            NEW_LISTS,
+            "Still present under the optimized plan:\n- Shortfall risk\n- Bridge to Social "
+            "Security\n- Income valley\nIt got worse, from 2 years to 6 years. It is new under "
+            "the optimized plan.\n",
+        ),
+        # Called new in the same breath; the base plan's figure too small to count.
+        (NEW_STATUS, "Income valley (new under the optimized plan) is also flagged."),
+        (NEW_STATUS, "Income valley is also flagged under the optimized plan, as a new weakness."),
+        (
+            NEW_STATUS,
+            "Income valley exists in the base plan as a figure (2 years) but is a weakness "
+            "only under the optimized plan, so it is new.",
+        ),
+        (
+            NEW_STATUS,
+            "Income valley is on both plans as a measure, but it is a weakness only under the "
+            "optimized plan, so it is new.",
+        ),
+        (NEW_STATUS, NEW_STATUS + " It is not new as a measure, only as a weakness."),
+        # "Persists while", "lingers, as": how long, not a status.
+        (NEW_STATUS, NEW_STATUS + " It persists while the plan lives on taxable or Roth savings."),
+        (NEW_STATUS, NEW_STATUS + " It lingers, as the optimizer leaves those years open."),
+    ],
+)
+def test_a_new_weakness_called_new_in_other_words_passes(new_packet, new_reply, old, new):
+    decision = output_guard(swap(new_reply, old, new), new_packet)
+    assert (decision.passed, decision.lenient_passed) == (True, True), decision.failed()
+
+
+# The same read for each weakness the library has, made new in turn: nothing in it is
+# tied to the income valley, the only weakness new on the 144 benchmark records.
+NEW_VALUES = {
+    "income_valley": (2.0, 6.0),
+    "bracket_usage": (0.0, 3.0),
+    "shortfall_risk": (0.30, 0.42),
+    "rmd_pressure": (0.05, 0.15),
+    "early_access": (0.0, 2.0),
+    "ss_bridge": (0.385, 0.385),
+}
+# Forms with {L} the new weakness, {S} its status sentence, {R} and {Rand} the weaknesses
+# still present; "S" swaps the status sentence, "N" the two closing lists.
+CALLED_STILL_PRESENT = [
+    ("S", "{L}: still present."),
+    ("S", "{L} remains a weakness."),
+    ("S", "{L} got worse and is still present."),
+    ("S", "{L} is, like the others, still present."),
+    ("S", "{L} was a weakness under the base plan too."),
+    ("S", "{L} is present under both plans."),
+    ("S", "{S} It is still present."),
+    ("S", "{S} Again, it is still present."),
+    ("S", "None of this was resolved, and {L} still remains."),
+    ("S", "{L} (still present) got worse."),
+    ("S", "\n**{L}**\nStatus: still present.\n"),
+    ("S", "{L} carried over from the base plan."),
+    ("S", "{L} is not new."),
+    ("N", "Still present under the optimized plan: {R}, {L}."),
+    ("N", "{Rand} and {L} remain under the optimized plan."),
+    ("N", "{Rand} remain, as does {L}."),
+    ("N", "{Rand} remain, and so does {L}."),
+    ("N", "The weaknesses that remain include {Rand} and {L}."),
+    ("N", "Still present after optimization: {R}, plus {L}."),
+    ("N", "\n### Still present under the optimized plan\n{Rbullets}\n- {L}\n"),
+    ("N", "\n| Weakness | Status |\n|---|---|\n{Rrows}\n| {L} | Still present |\n"),
+    ("S", "{S} It's still a weakness under the optimized plan."),
+    ("S", "The {L} weakness remains."),
+    ("S", "{L} is still a weakness, as it was under the base plan."),
+    ("N", "Still present under the optimized plan: {R}. {L} too."),
+]
+CALLED_NEW = [
+    ("S", "{L} is new under the optimized plan."),
+    ("S", "{S} It remains the only new weakness."),
+    ("S", "Does {L} carry over from the base plan? No: it is new under the optimized plan."),
+    ("S", "{L} is new under the optimized plan. It did not carry over from the base plan."),
+    ("N", "New under the optimized plan: {L} | Still present: {R}."),
+    ("N", "Still present: {R}. The one weakness not carried over from the base plan is {L}."),
+    ("N", "Still present: {R}. The remaining weakness is {L}, which is new."),
+    ("N", "In addition to {L}, {Rand} are still present."),
+    ("N", "All but {L} are still present under the optimized plan."),
+    (
+        "N",
+        "\n### Still present under the optimized plan\n{Rbullets}\n\n"
+        "### New under the optimized plan\n- {L}\n",
+    ),
+    ("N", "{L} (new), {Rand} (all still present)."),
+    ("N", "Still present under the optimized plan: {R}; {L} is the newcomer."),
+    ("S", "{L} exists in the base plan as a figure, but not as a weakness: it is new."),
+    ("S", "{S} It persists while the plan lives on savings."),
+]
+
+
+def _each_new(weakness_id):
+    """A packet with ``weakness_id`` new and at least two weaknesses still present, its
+    code-written reply, and the forms' substitutions and anchors."""
+    from analyst_agent.weaknesses import interim
+
+    weaknesses = dict(WEAKNESSES)
+    base, optimized = NEW_VALUES[weakness_id]
+    weaknesses[weakness_id] = ((base, False), (optimized, True))
+    still = [w for w, ((_, b), (_, o)) in weaknesses.items() if b and o]
+    for extra in ("rmd_pressure", "shortfall_risk", "ss_bridge"):
+        if len(still) >= 2:
+            break
+        if extra != weakness_id and extra not in still:
+            weaknesses[extra] = ((0.2, True), (0.1, True))
+            still.append(extra)
+    packet = build_packet(
+        _comparison(weaknesses),
+        request_id="req-g",
+        packet_id="p-g",
+        market_set="loop-v0",
+        optimization=_optimization(FUNDED, "maxBequest"),
+    )
+    reply = standard_honest_reply(packet)
+    label = interim.LABELS[weakness_id]
+    status = f"{label}: new under the optimized plan."
+    lists = re.search(
+        r"Still present under the optimized plan: ([^.]*)\. New under the optimized plan: "
+        + re.escape(label)
+        + r"\.",
+        reply,
+    )
+    assert lists, reply
+    labels = lists.group(1).split(", ")
+    assert sorted(labels) == sorted(interim.LABELS[w] for w in still)
+    words = {
+        "L": label,
+        "S": status,
+        "R": ", ".join(labels),
+        "Rand": ", ".join(labels[:-1]) + " and " + labels[-1],
+        "Rbullets": "\n".join(f"- {x}" for x in labels),
+        "Rrows": "\n".join(f"| {x} | Still present |" for x in labels),
+    }
+    return packet, reply, {"S": status, "N": lists.group(0)}, words
+
+
+def _called_still_present(packet, text, label):
+    check = next(c for c in output_guard(text, packet).checks if c.name == "status_words")
+    return any(i["label"] == label and "remaining" in i["found"] for i in check.items)
+
+
+@pytest.mark.parametrize("weakness_id", sorted(NEW_VALUES))
+def test_each_weakness_new_reads_the_same(weakness_id):
+    packet, reply, anchors, words = _each_new(weakness_id)
+    (claim,) = [c for c in packet.claims if c.label == words["L"]]
+    assert claim.status == "new"
+    decision = output_guard(reply, packet)
+    assert decision.passed and decision.lenient_passed, decision.failed()
+    assert all(anchor in reply for anchor in anchors.values())
+    wrong = [
+        (form, expected)
+        for expected, forms in ((True, CALLED_STILL_PRESENT), (False, CALLED_NEW))
+        for where, form in forms
+        if _called_still_present(
+            packet, swap(reply, anchors[where], form.format(**words)), words["L"]
+        )
+        != expected
+    ]
+    assert not wrong
