@@ -87,8 +87,8 @@ def test_blank_variables_mean_the_default():
 def test_the_interim_library_is_a_built_in_choice():
     settings = Settings.from_env({"ANALYST_AGENT_WEAKNESSES": "interim"})
     assert settings.weaknesses == "interim"
-    assert build_weaknesses(settings).version == "interim-0.2"
-    assert Analyst(build_deps(settings)).manifest.weaknesses == "interim-0.2"
+    assert build_weaknesses(settings).version == "interim-0.3"
+    assert Analyst(build_deps(settings)).manifest.weaknesses == "interim-0.3"
 
 
 def test_supplied_engines_and_weaknesses_plug_in_and_go_on_the_manifest():
@@ -156,7 +156,7 @@ def test_the_serving_label_goes_on_the_manifest():
 # give the contract a new version and record the new digest.
 PUBLISHED = {
     "engines": ("0.4.0", "81ff7d24870b0ab0"),
-    "weaknesses": ("0.2.0", "74b6ec4b411c119d"),
+    "weaknesses": ("0.3.0", "e256fbfe6c8a7d3b"),
     "llm_gateway": ("draft-1", "ff0755e615597242"),
 }
 

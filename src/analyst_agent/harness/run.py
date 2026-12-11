@@ -241,11 +241,13 @@ class Harness:
 
     def explain(self, state: RunState) -> dict[str, Any]:
         envelope = state.envelope
+        # The optimize run says what the plan was solved for and the need it is judged at.
         packet = build_packet(
             state.comparison,
             request_id=envelope.request_id,
             packet_id=f"{envelope.request_id}-p1",
             market_set=envelope.market_set,
+            optimization=state.runs.get(state.optimization) if state.optimization else None,
         )
         # The analyst agent words the explanation, with the agent persona.
         wording = self.deps.policy.word_claims(packet, envelope.render)
@@ -264,7 +266,8 @@ class Harness:
         return {"packet": packet, "wording": wording, "text": wording.text, "route": "guard"}
 
     def guard(self, state: RunState) -> dict[str, Any]:
-        """Check the last text before a person reads it. Blocked wording is replaced."""
+        """Check the last text before a person reads it. Wording the strict decision
+        blocks is replaced by the code-written reply, which must pass it."""
         decision = output_guard(state.text or "", state.packet)
         text = state.text
         if not decision.passed:

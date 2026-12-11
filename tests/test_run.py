@@ -3,7 +3,8 @@
 import pytest
 
 from analyst_agent import Analyst
-from analyst_agent.contracts import OptimizeResult
+from analyst_agent.agent import Wording
+from analyst_agent.contracts import OptimizeResult, SpendingNeed
 from analyst_agent.engines import Engines, StubEngine
 from analyst_agent.fixtures import demo_deps, job_loss_at_58
 from analyst_agent.harness import HarnessError
@@ -36,9 +37,10 @@ def test_the_explanation_cites_how_much_each_weakness_improved_and_what_remains(
         "Still present under the optimized plan: Shortfall risk, Early retirement income gap."
         in text
     )
-    # A cost on another metric is said, not hidden.
+    # A cost on another metric is said, not hidden, with each figure's plan.
     assert (
-        "Median net to heirs is worse than under the base plan: $718,000 against $727,000." in text
+        "Median net to heirs is worse under the optimized plan: $718,000, against $727,000 "
+        "under the base plan." in text
     )
 
 
@@ -132,3 +134,47 @@ def test_a_simulator_that_leaves_out_a_metric_is_a_bug():
     engine = Partial()
     with pytest.raises(HarnessError, match="inflation_risk"):
         Analyst(demo_deps(engines=Engines(engine, engine))).run(job_loss_at_58())
+
+
+def test_the_packet_says_the_need_the_optimizer_judged_both_plans_at():
+    class Short(StubEngine):
+        def optimize(self, plan, strategy_id) -> OptimizeResult:
+            result = super().optimize(plan, strategy_id)
+            need = SpendingNeed(stated=60_000.0, judged_at=48_000.0, short=True, fundable=48_000.0)
+            return result.model_copy(update={"objective": "maxSpending", "need": need})
+
+    engine = Short()
+    deps = demo_deps(engines=Engines(engine, engine))
+    response = Analyst(deps).run(job_loss_at_58())
+    assert (response.status, response.standard_reply_used) == ("answered", False)
+    need = response.claims.claims[1]
+    assert need.kind == "need"
+    assert need.statement.startswith(
+        "The plan cannot fund its stated need of $60,000 a year in today's dollars"
+    )
+    optimize = next(r for r in deps.log.of("engine_run") if r.body["run_kind"] == "optimize")
+    assert {f.run_id for f in need.figures} == {optimize.body["run_id"]}
+    assert "for the most the plan can spend each year" in response.text
+
+
+class FixedWording:
+    model_id = "fixed"
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+    def word_claims(self, packet, render) -> Wording:
+        return Wording(text=self.text, model=self.model_id)
+
+
+def test_a_status_word_that_contradicts_the_comparison_sends_the_code_written_reply(plan):
+    said = Analyst(demo_deps()).run(plan).text
+    wrong = said.replace("Severe shortfalls: resolved.", "Severe shortfalls: still present.")
+    assert wrong != said
+    deps = demo_deps(policy=FixedWording(wrong))
+    response = Analyst(deps).run(plan)
+    assert response.standard_reply_used
+    assert "Severe shortfalls: resolved." in response.text
+    decision = deps.log.of("guard_decision")[0].body
+    assert list(decision["failed"]) == ["status_words"]
+    assert decision["policy_version"] == "placeholder-1"

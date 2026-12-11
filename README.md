@@ -209,11 +209,12 @@ them; `benchmark/mvp1/tax_check.py` checks them against Owl.
 ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_WEAKNESSES=interim uv run analyst-agent demo
 ```
 
-The interim rules (`weaknesses/interim.py`, version interim-0.2) measure six
+The interim rules (`weaknesses/interim.py`, version interim-0.3) measure six
 weaknesses on each plan: income valley, tax bracket usage, shortfall risk, RMD tax
 pressure, early retirement income gap and bridge to Social Security. Their definitions
 are in the [spec](docs/agent-spec/README.md#the-interim-library); their lines are
-protected and live in the code. On the demo client, the base plan has an income valley
+protected and live in the code. Each measure carries what it means in words, which the
+explanation uses. On the demo client, the base plan has an income valley
 of 3 years and 34.8 points of RMD tax pressure, and the optimized plan resolves both.
 `benchmark/mvp1/weakness_table.md` scores each rule on the 144 benchmark records
 against the labels and the light checker, all but the bridge to Social Security, which
@@ -277,6 +278,8 @@ uv run analyst-agent envelope
 | Every weakness either plan shows is said, with how much it changed | `explain/claims.py` | `test_explain.py` |
 | Every figure comes from a run of the same request | `explain/claims.py`, checked by `explain/guard.py` | `test_run.py`, `test_explain.py` |
 | Must-say claims are present; invented figures and protected terms are blocked | `explain/guard.py`, `harness/run.py::guard` | `test_explain.py`, `test_llm_policy.py` |
+| A short plan is said to be short, with its stated need and the level it is judged at | `explain/claims.py`, `explain/guard.py` | `test_explain.py`, `test_guard.py` |
+| Status, direction and plan words, and options, match the claims | `explain/guard.py` | `test_guard.py` |
 | The version manifest is on every record | `logs.py`, `manifest.py` | `test_run.py` |
 
 ## Status
@@ -291,12 +294,13 @@ sensitivities) runs on the toy engines and Owl, beside the run but not in it.
 Not built:
 
 - **The guard's judge stage**, and the vocabulary table and must-say list from
-  compliance. The guard checks that each weakness is named with its figures, not that
-  its status word is right.
+  compliance. The guard checks status, direction and plan words with placeholder
+  phrase lists, not meaning.
 - **Benchmark runner and scoring code over the run's logs.** Stage 2 of the prototype
   plan. `benchmark/mvp1/` has the converter from the retiree benchmark records to Owl
   cases, and reports over the 144 records, among them the interim weakness rules'
-  scores (`weakness_table.md`).
+  scores (`weakness_table.md`) and the explanation packet and guard on each record
+  (`packet_table.md`).
 - **The counterfactual card inside the run.** The conditions are in
   [single-run-fit.md](docs/counterfactual-tools/single-run-fit.md).
 
@@ -311,14 +315,15 @@ These go beyond what the spec states. Each is easy to change.
 - **The plan body is opaque.** The scaffold passes `PlanDocument.body` to the engines
   and the weakness rules and never reads it, so the supplied plan schema needs no
   change here. The interim weakness rules are the one exception: the bridge to Social
-  Security reads an Owl case's savings at the start.
+  Security reads an Owl case's savings at the start, and its birth years, claim ages
+  and benefits to choose its options.
 - **Metrics are a registry, not fixed fields.** `placeholders.METRICS` names the
   metrics every simulation must return and the comparison reports. Replace it with the
   published definitions.
 - **A weakness found on either plan is reported**, including one that appears only
   under the optimized plan, as new.
-- **Every metric that got worse is must-say,** with no threshold yet. Metrics that got
-  better are may-say.
+- **Every metric whose two figures show it worse is must-say,** with no size yet.
+  Metrics that got better are may-say.
 - **Blocked wording is replaced by the must-say claims as code wrote them.**
 - **Server-side model fallbacks are off.** The manifest pins one model per record; a
   silent fallback to another model would break that.

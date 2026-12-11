@@ -844,16 +844,114 @@ def test_no_strategy_changes_the_bridges_value_or_window():
         }
 
 
-def test_the_bridges_options_are_fixed_text_with_no_figure_or_line():
-    assert set(interim.OPTIONS) == {"ss_bridge"} <= set(interim.LABELS)
-    options = interim.OPTIONS["ss_bridge"]
-    assert len(options) == 3
-    for text in options:
+def test_every_text_is_words_with_no_figure_or_line():
+    texts = [*interim.MEANINGS.values(), interim.BRIDGE_SAME, interim.BRIDGE_TURNED]
+    texts += [interim.ANNUITY, interim.EARLIER, interim.EARLIER_CONVERSIONS, interim.MORE_WORK]
+    texts += [phrase for group in interim.BRIDGE_REQUIRES for phrase in group]
+    assert set(interim.MEANINGS) == set(interim.LABELS)
+    for text in texts:
         lower = text.lower()
         assert not any(ch.isdigit() for ch in text), text
         assert not any(term in lower for term in PROTECTED_TERMS), text
         assert not any(word in lower for word in BANNED_WORDS), text
-    assert "smaller benefit" in options[1]  # an earlier claim carries its cost
+    assert interim.MEANINGS["ss_bridge"].count("{value}") == 1
+    assert all("{value}" not in m for w, m in interim.MEANINGS.items() if w != "ss_bridge")
+    assert interim.BRIDGE_TURNED.count("{status}") == 2
+    assert "smaller benefit" in interim.EARLIER  # an earlier claim carries its cost
+    assert not hasattr(interim, "OPTIONS")
+
+
+@pytest.mark.parametrize(
+    ("born", "age"),
+    [
+        (1937, 65.0),
+        (1938, 65 + 2 / 12),
+        (1943, 66.0),
+        (1954, 66.0),
+        (1955, 66 + 2 / 12),
+        (1959, 66 + 10 / 12),
+        (1960, 67.0),
+        (1975, 67.0),
+    ],
+)
+def test_full_retirement_age_follows_the_laws_table(born, age):
+    assert interim.full_retirement_age(born) == pytest.approx(age)
+
+
+def _people(*people) -> Facts:
+    """Facts for ``(birth year, claim age, monthly benefit)`` per person."""
+    return Facts(
+        birth_years=tuple(p[0] for p in people),
+        claim_ages=tuple(float(p[1]) for p in people),
+        pia_monthly=tuple(float(p[2]) for p in people),
+        start_savings=1_000_000.0,
+    )
+
+
+@pytest.mark.parametrize(
+    ("people", "expected"),
+    [
+        (((1964, 67, 2_500),), (True, "")),
+        (((1964, 70, 2_500),), (True, "")),
+        (((1950, 70, 2_500),), (False, "every claim already made")),
+        (((1964, 62, 2_500),), (False, "every claim still to come is at the earliest age")),
+        (
+            ((1964, 65, 2_500),),
+            (False, "every claim still to come is already before full retirement age"),
+        ),
+        # A couple: one claim still to come at full retirement age keeps the option.
+        (((1958, 62, 2_000), (1964, 67, 2_500)), (True, "")),
+        # A spouse with no benefit of their own is not a claimant.
+        (
+            ((1964, 62, 2_500), (1966, 70, 0)),
+            (False, "every claim still to come is at the earliest age"),
+        ),
+    ],
+)
+def test_an_earlier_claim_is_an_option_only_where_a_claim_to_come_is_not_early(people, expected):
+    assert interim.earlier_claim(_people(*people), 2026) == expected
+
+
+def _bridge_text(rows, subject_name: str, claim_age: int = 67):
+    body = owl_body(social_security_ages=[claim_age])
+    simulation = SimulateResult(
+        plan_id="p", strategy_id=None, metrics={"probability_of_success": 0.4}, yearly=tuple(rows)
+    )
+    document = PlanDocument(plan_id="p", schema_version="owl-case-1", body=body)
+    who = PlanSubject(subject=subject_name, plan=document, solution=None, simulation=simulation)
+    found = {m.weakness_id: m for m in interim_weaknesses().evaluate(who)}
+    return found["ss_bridge"].text
+
+
+def test_the_earlier_claim_names_the_conversions_only_where_the_optimized_plan_makes_them():
+    early = changed(bridge_plan(), 2, roth_conversion=20_000.0)  # before benefits are paid
+    late = changed(bridge_plan(), 7, roth_conversion=20_000.0)  # after
+    said = {
+        (name, who): {o.option_id: o.text for o in _bridge_text(rows, who).options}
+        for name, rows in (("early", early), ("late", late))
+        for who in ("base", "optimized")
+    }
+    assert said[("early", "optimized")]["earlier_claim"] == (
+        interim.EARLIER + interim.EARLIER_CONVERSIONS
+    )
+    for key in (("early", "base"), ("late", "base"), ("late", "optimized")):
+        assert said[key]["earlier_claim"] == interim.EARLIER, key
+    assert all(
+        list(options) == ["annuity", "earlier_claim", "more_work"] for options in said.values()
+    )
+
+
+def test_the_bridge_logs_the_option_it_leaves_out_and_never_shows_it():
+    text = _bridge_text(bridge_plan(), "optimized", claim_age=62)
+    assert [o.option_id for o in text.options] == ["annuity", "more_work"]
+    assert [(d.option_id, d.reason) for d in text.dropped_options] == [
+        ("earlier_claim", "every claim still to come is at the earliest age")
+    ]
+    assert (text.same, text.turned, text.requires) == (
+        interim.BRIDGE_SAME,
+        interim.BRIDGE_TURNED,
+        interim.BRIDGE_REQUIRES,
+    )
 
 
 # the plan facts ------------------------------------------------------------------------
@@ -1000,7 +1098,7 @@ SAMPLES = {
 
 def test_the_library_is_the_six_rules_in_order():
     library = interim_weaknesses()
-    assert library.version == INTERIM_LIBRARY_VERSION == "interim-0.2"
+    assert library.version == INTERIM_LIBRARY_VERSION == "interim-0.3"
     assert [r.weakness_id for r in library.rules] == list(RULE_IDS)
     assert [r.label for r in library.rules] == [
         "Income valley",
@@ -1021,6 +1119,9 @@ def test_every_measure_has_the_contracts_shape_and_its_verdict_follows_its_value
     for m in library.evaluate(subject(rows, success)):
         assert isinstance(m, WeaknessMeasure)
         assert (m.better, m.rule_version) == ("lower", INTERIM_LIBRARY_VERSION)
+        # Each measure says what its value means, in the library's words.
+        assert m.text is not None and m.text.meaning == interim.MEANINGS[m.weakness_id]
+        assert bool(m.text.options) is (m.weakness_id == "ss_bridge")
         assert m.unit in UNITS and m.unit == interim.UNITS[m.weakness_id]
         assert m.value >= 0 and math.copysign(1.0, m.value) == 1.0  # no -0.0
         assert m.value == round(m.value, interim.DIGITS[m.weakness_id])
@@ -1081,7 +1182,8 @@ def test_no_threshold_appears_in_a_measure(name):
                 assert {k: v for k, v in before.items() if k != "present"} == {
                     k: v for k, v in after.items() if k != "present"
                 }
-                assert set(before) == set(WeaknessMeasure.model_fields)
+                # The rule gives every field but the text, which the library adds.
+                assert set(before) == set(WeaknessMeasure.model_fields) - {"text"}
                 flipped += before["present"] != after["present"]
     assert flipped, f"moving {name} changed no verdict"
 
@@ -1243,11 +1345,16 @@ def test_the_owl_demo_finds_an_income_valley_and_rmd_pressure_and_resolves_both(
         "early_access": ((False, 0.0), (False, 0.0), "absent"),
         "ss_bridge": ((False, 0.407), (False, 0.407), "absent"),
     }
+    # Each weakness says what its value measures, in the library's words (interim-0.3).
     text = response.text
-    assert "Income valley: resolved. It improved from 3 years to 0 years, 3 years better." in text
+    meanings = interim.MEANINGS
     assert (
-        "RMD tax pressure: resolved. It improved from 34.8 points to 7.5 points, "
-        "27.3 points better." in text
+        f"Income valley: resolved. {meanings['income_valley']} It improved from 3 years to 0 "
+        "years, 3 years better." in text
+    )
+    assert (
+        f"RMD tax pressure: resolved. {meanings['rmd_pressure']} It improved from 34.8 points "
+        "to 7.5 points, 27.3 points better." in text
     )
 
 

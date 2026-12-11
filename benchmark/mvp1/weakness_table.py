@@ -217,8 +217,19 @@ def _one(rid: str) -> dict:
     }
     measures: dict = {}
     diagnostics: dict = {}
+    dropped: dict = {}
     for name, subject in subjects.items():
-        found = {m.weakness_id: m.model_dump() for m in library.evaluate(subject)}
+        # The measure without its words: the rules return values and verdicts only.
+        evaluated = library.evaluate(subject)
+        found = {m.weakness_id: m.model_dump(exclude={"text"}) for m in evaluated}
+        if name == "optimized":
+            # The options the explanation leaves out for the bridge, and why.
+            dropped = {
+                o.option_id: o.reason
+                for m in evaluated
+                if m.weakness_id == "ss_bridge" and m.text is not None
+                for o in m.text.dropped_options
+            }
         measures[name] = {
             wid: None
             if wid not in found
@@ -261,7 +272,7 @@ def _one(rid: str) -> dict:
                 "base_detail": diagnostics["base"][wid],
                 "optimized_detail": diagnostics["optimized"][wid],
             }
-            | ({"claim_timing": timing} if wid == "ss_bridge" else {})
+            | ({"claim_timing": timing, "dropped_options": dropped} if wid == "ss_bridge" else {})
             for wid in RULE_IDS
         },
     }
@@ -464,6 +475,8 @@ def br_diagnostic(rows: list[dict]) -> dict:
         "none": 0,
         "vs_rule": {"both": 0, "earlier_only": 0, "rule_only": 0, "neither": 0},
         "vs_rule_records": {"both": [], "earlier_only": []},
+        # Where both find it: why the explanation leaves out the earlier claim, or None.
+        "earlier_claim_dropped": {},
         "by_spec": {},
     }
     for r in answered:
@@ -486,6 +499,9 @@ def br_diagnostic(rows: list[dict]) -> dict:
         out["vs_rule"][key] += 1
         if key in out["vs_rule_records"]:
             out["vs_rule_records"][key].append(r["record_id"])
+        if key == "both":
+            reason = rule.get("dropped_options", {}).get("earlier_claim")
+            out["earlier_claim_dropped"][r["record_id"]] = reason
         spec = out["by_spec"].setdefault(
             r["spec"], {"label": rule["label"], "records": 0, "checker": 0, "earlier": 0, "rule": 0}
         )
@@ -497,6 +513,28 @@ def br_diagnostic(rows: list[dict]) -> dict:
 
 
 # the report -------------------------------------------------------------------------
+
+
+def _where_both(dropped: dict) -> list[str]:
+    """Where the earlier rule and the interim rule both find the bridge: the label asks
+    for a later claim, and the library's own reason for leaving out the earlier claim."""
+    if not dropped:
+        return []
+    by_reason: dict = {}
+    for rid, reason in dropped.items():
+        by_reason.setdefault(reason, []).append(rid)
+    lines = []
+    for reason, rids in by_reason.items():
+        said = (
+            f"the explanation leaves out the earlier claim there, since {reason}."
+            if reason
+            else "the explanation keeps the earlier claim there."
+        )
+        lines.append(
+            f"- **Where both find it** ({', '.join(rids)}), the label asks for a later "
+            f"claim; {said}"
+        )
+    return lines
 
 
 def _count(n: int, word: str) -> str:
@@ -858,16 +896,7 @@ def _br_section(rows: list[dict]) -> list[str]:
         + f"; the earlier rule only on {v['earlier_only']}"
         + (f" ({', '.join(ids['earlier_only'])})" if ids["earlier_only"] else "")
         + f"; the interim rule only on {v['rule_only']}; neither on {v['neither']}.",
-        *(
-            [
-                f"- **Where both find it** ({', '.join(ids['both'])}), the options kept with "
-                "the interim rule name an earlier claim while the label asks for a later one. "
-                "The explanation (MVP1 step 5) should drop that option, or say why it may "
-                "not suit, where the claim is already early."
-            ]
-            if ids["both"]
-            else []
-        ),
+        *_where_both(br["earlier_claim_dropped"]),
         "",
         "| Spec | Label | Records | Checker finds it | Earlier rule finds it "
         "| Interim rule finds it |",

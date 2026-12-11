@@ -1,5 +1,5 @@
 """The MVP1 reports (need_table, replay_table, tax_check, decision_effects,
-weakness_table) against the code that writes them.
+weakness_table, packet_table) against the code that writes them.
 
 Each report's markdown is written again from its committed JSON and compared with the
 committed markdown. tax_check is solved again on two records, and decision_effects'
@@ -18,12 +18,13 @@ import pytest
 
 from analyst_agent.config import Settings
 from analyst_agent.contracts import TaxYear
-from analyst_agent.placeholders import MarketSet
+from analyst_agent.placeholders import PROTECTED_TERMS, MarketSet
 from analyst_agent.weaknesses import INTERIM_LIBRARY_VERSION
 from analyst_agent.weaknesses.interim import Facts, RowsError
 from benchmark.mvp1 import (
     decision_effects,
     need_table,
+    packet_table,
     replay_table,
     study,
     tax_check,
@@ -33,6 +34,7 @@ from benchmark.mvp1 import (
 HERE = Path(__file__).resolve().parent
 TABLES = {
     "need_table": need_table,
+    "packet_table": packet_table,
     "replay_table": replay_table,
     "tax_check": tax_check,
     "weakness_table": weakness_table,
@@ -453,3 +455,55 @@ def test_the_weakness_table_measures_a_record_as_committed(pinned, monkeypatch):
     detail = row["rules"]["rmd_pressure"]["optimized_detail"]
     assert detail["in_24"] and detail["irmaa"]
     assert row["rules"]["rmd_pressure"]["status"] == "resolved"
+
+
+# the packet table ----------------------------------------------------------------------
+
+
+def test_the_packet_tables_totals_are_its_rows():
+    saved = _saved("packet_table")
+    assert saved["totals"] == packet_table.totals(saved["rows"])
+
+
+def test_both_code_written_texts_pass_the_guard_on_every_answered_record():
+    saved = _saved("packet_table")
+    answered = [r for r in saved["rows"] if r["status"] == "answered"]
+    assert len(answered) == len(saved["rows"]) == 144
+    for row in answered:
+        for text in packet_table.TEXTS:
+            guard = row["guard"][text]
+            assert (guard["strict"], guard["lenient"], guard["failed"]) == (True, True, []), (
+                row["record_id"],
+                text,
+            )
+        # A Markdown list of the must-say claims passes; a flipped status is blocked.
+        canaries = row["canaries"]
+        assert canaries["markdown"] is True, row["record_id"]
+        has_weakness = any(w["status"] != "absent" for w in row["weaknesses"])
+        assert canaries["status_flipped_blocked"] is (True if has_weakness else None)
+    totals = saved["totals"]
+    assert (totals["need"]["short"], totals["need"]["funded"]) == (32, 112)
+    # The earlier claim is left out on one record only, where every claim to come is early.
+    dropped = {r["record_id"]: r["dropped"] for r in answered if r["dropped"]}
+    assert dropped == {
+        "SR-7_r4": [
+            {
+                "option": "earlier_claim",
+                "reason": "every claim still to come is already before full retirement age",
+            }
+        ]
+    }
+    # No yearly figure and no protected term reaches the table.
+    text = (HERE / "packet_table.md").read_text().lower()
+    assert not any(term in text for term in PROTECTED_TERMS)
+
+
+def test_the_packet_table_ran_the_codes_versions(pinned):
+    versions = _saved("packet_table")["versions"]
+    assert versions == packet_table.table_versions()
+    assert (versions["prompts"], versions["guard_policy"], versions["weaknesses"]) == (
+        "0.3.0",
+        "placeholder-1",
+        "interim-0.3",
+    )
+    assert versions["weakness_contract"] == "0.3.0"

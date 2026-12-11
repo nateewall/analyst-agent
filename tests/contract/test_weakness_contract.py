@@ -73,3 +73,68 @@ def test_the_same_subject_gives_the_same_measures(weaknesses, subjects):
 def test_labels_leak_no_protected_term(weaknesses):
     for rule in weaknesses.rules:
         assert not any(term in rule.label.lower() for term in PROTECTED_TERMS), rule.label
+
+
+def test_a_measures_text_holds_no_figure_or_protected_term(weaknesses, subjects):
+    # A library may give a measure words (contract 0.3.0); they never carry a figure or a
+    # protected term, so no line can reach a claim through them.
+    for subject in subjects:
+        for measure in weaknesses.evaluate(subject):
+            text = measure.text
+            if text is None:
+                continue
+            parts = [text.meaning, text.same or "", text.turned or ""]
+            parts += [phrase for group in text.requires for phrase in group]
+            parts += [o.text for o in text.options] + [d.reason for d in text.dropped_options]
+            for part in parts:
+                assert not any(ch.isdigit() for ch in part), part
+                assert not any(term in part.lower() for term in PROTECTED_TERMS), part
+            assert text.meaning.count("{value}") <= 1
+            ids = [o.option_id for o in text.options]
+            assert len(ids) == len(set(ids))
+
+
+def test_a_measures_words_pass_the_guard_in_their_claim(weaknesses, subjects):
+    # Words the guard would block are left out of the packet (`library_words_fit`); a
+    # configured library's words should never need to be, whatever the status.
+    from analyst_agent.contracts import MetricChange, RunRecord
+    from analyst_agent.explain.claims import library_words_fit
+    from analyst_agent.placeholders import METRICS, PRIMARY_METRIC
+    from analyst_agent.weaknesses import compare_weaknesses
+
+    def found(subject):
+        return RunRecord(
+            run_id=f"w-{subject.subject}",
+            kind="weakness",
+            subject=subject.subject,
+            plan_id="contract",
+            input_hash="h",
+            version="t",
+            weaknesses=weaknesses.evaluate(subject),
+        )
+
+    base, optimized = subjects
+    spec = METRICS[PRIMARY_METRIC]
+    before = base.simulation.metrics[PRIMARY_METRIC]
+    after = optimized.simulation.metrics[PRIMARY_METRIC]
+    sign = 1 if spec.better == "higher" else -1
+    headline = MetricChange(
+        metric=PRIMARY_METRIC,
+        label=spec.label,
+        unit=spec.unit,
+        better=spec.better,
+        base=before,
+        optimized=after,
+        improvement=round(sign * (after - before), 6),
+        base_run_id="s-base",
+        optimized_run_id="s-optimized",
+    )
+    for change in compare_weaknesses(found(base), found(optimized)):
+        # A weakness absent on both plans has no claim; its words are tried as if the
+        # plans had it.
+        statuses = {change.status} - {"absent"}
+        if change.base is not None and change.optimized is not None:
+            statuses |= {"resolved", "remaining"}
+        for status in statuses:
+            said = change.model_copy(update={"status": status})
+            assert library_words_fit(said, headline), (change.weakness_id, status)

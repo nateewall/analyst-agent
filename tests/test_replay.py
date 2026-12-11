@@ -1977,3 +1977,16 @@ def test_a_solved_plan_the_replay_cannot_carry_is_handed_off(solved, feature):
     with pytest.raises(OutOfScope) as refused:
         gate.check_solved(solved)
     assert str(refused.value) == _note(feature)
+
+
+@pytest.mark.parametrize("paths", [5, 10, 39, 41, 100, 1_000])
+def test_the_market_sets_stress_paths_are_the_replays(paths):
+    # The packet's disclosure names the paths the stress figures are judged on; they are
+    # the replay's stress sets.
+    from analyst_agent.placeholders import MarketSet
+
+    k, *_ = rule.stress_sets(np.zeros((paths, 6, 4)))
+    assert MarketSet("t", paths, 1, "run").stress_paths == k
+    for market_set in MARKET_SETS.values():
+        k, *_ = rule.stress_sets(np.zeros((market_set.paths, 6, 4)))
+        assert market_set.stress_paths == k

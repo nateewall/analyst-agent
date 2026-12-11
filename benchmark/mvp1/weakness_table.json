@@ -3,11 +3,11 @@
  "versions": {
   "engine": "owl-2026.11.19+adapter7+replay4-v0hb0hr20261210",
   "library": "owl-placeholder-1",
-  "weaknesses": "interim-0.2"
+  "weaknesses": "interim-0.3"
  },
  "market_set": "loop-v0",
  "workers": 3,
- "total_s": 321.9,
+ "total_s": 338.1,
  "replay_table": {
   "engine": "owl-2026.11.19+adapter7+replay4-v0hb0hr20261210",
   "differ": []
@@ -1243,6 +1243,9 @@
     "SR-7_r7"
    ]
   },
+  "earlier_claim_dropped": {
+   "SR-7_r4": "every claim still to come is already before full retirement age"
+  },
   "by_spec": {
    "BR-7": {
     "label": "present (primary)",
@@ -1529,6 +1532,9 @@
       "present": true,
       "claim_age": 64.25,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -1689,6 +1695,9 @@
       "present": true,
       "claim_age": 64.416667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -1855,6 +1864,9 @@
       "present": true,
       "claim_age": 65.0,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -2021,6 +2033,9 @@
       "present": true,
       "claim_age": 64.5,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -2181,6 +2196,9 @@
       "present": true,
       "claim_age": 64.25,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -2347,6 +2365,9 @@
       "present": true,
       "claim_age": 64.666667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -2507,6 +2528,9 @@
       "present": true,
       "claim_age": 64.333333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -2673,6 +2697,9 @@
       "present": true,
       "claim_age": 64.333333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -2817,7 +2844,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -2961,7 +2989,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -3105,7 +3134,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -3249,7 +3279,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -3393,7 +3424,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -3537,7 +3569,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -3681,7 +3714,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -3825,7 +3859,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -3969,7 +4004,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -4113,7 +4149,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -4257,7 +4294,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -4401,7 +4439,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -4545,7 +4584,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -4689,7 +4729,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -4833,7 +4874,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -4977,7 +5019,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -5121,7 +5164,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -5265,7 +5309,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -5409,7 +5454,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -5553,7 +5599,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -5697,7 +5744,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -5841,7 +5889,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -5985,7 +6034,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -6129,7 +6179,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -6273,7 +6324,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -6427,6 +6479,9 @@
       "present": false,
       "claim_age": 66.666667,
       "horizon_age": 91
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -6581,6 +6636,9 @@
       "present": false,
       "claim_age": 66.666667,
       "horizon_age": 91
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -6725,7 +6783,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -6879,6 +6938,9 @@
       "present": false,
       "claim_age": 66.833333,
       "horizon_age": 91
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -7033,6 +7095,9 @@
       "present": false,
       "claim_age": 66.5,
       "horizon_age": 92
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -7177,7 +7242,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -7321,7 +7387,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -7465,7 +7532,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -7609,7 +7677,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -7753,7 +7822,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -7897,7 +7967,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -8041,7 +8112,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -8185,7 +8257,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -8329,7 +8402,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -8473,7 +8547,8 @@
       "savings": null,
       "success": null
      },
-     "claim_timing": null
+     "claim_timing": null,
+     "dropped_options": {}
     }
    }
   },
@@ -8633,7 +8708,8 @@
       "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -8799,7 +8875,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -8959,7 +9036,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -9119,7 +9197,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -9285,7 +9364,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -9451,7 +9531,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -9617,7 +9698,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -9777,7 +9859,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -9937,6 +10020,9 @@
       "present": false,
       "claim_age": 66.25,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -10097,6 +10183,9 @@
       "present": false,
       "claim_age": 66.25,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -10257,6 +10346,9 @@
       "present": false,
       "claim_age": 66.5,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -10417,7 +10509,8 @@
       "present": false,
       "claim_age": 67.166667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -10577,6 +10670,9 @@
       "present": false,
       "claim_age": 66.416667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -10737,6 +10833,9 @@
       "present": false,
       "claim_age": 66.416667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -10897,6 +10996,9 @@
       "present": false,
       "claim_age": 66.25,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -11057,6 +11159,9 @@
       "present": false,
       "claim_age": 66.916667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -11217,6 +11322,9 @@
       "present": false,
       "claim_age": 66.5,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -11377,6 +11485,9 @@
       "present": false,
       "claim_age": 66.166667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -11537,6 +11648,9 @@
       "present": false,
       "claim_age": 66.666667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -11697,6 +11811,9 @@
       "present": false,
       "claim_age": 66.5,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -11857,6 +11974,9 @@
       "present": false,
       "claim_age": 66.833333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -12017,6 +12137,9 @@
       "present": false,
       "claim_age": 66.333333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -12177,6 +12300,9 @@
       "present": false,
       "claim_age": 66.5,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -12337,6 +12463,9 @@
       "present": false,
       "claim_age": 66.583333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -12497,7 +12626,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -12657,7 +12787,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -12817,7 +12948,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -12977,7 +13109,8 @@
       "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -13137,7 +13270,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -13297,7 +13431,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -13457,7 +13592,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -13617,7 +13753,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -13777,7 +13914,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -13937,7 +14075,8 @@
       "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -14103,7 +14242,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -14269,7 +14409,8 @@
       "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -14435,7 +14576,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -14601,7 +14743,8 @@
       "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -14767,7 +14910,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -14933,7 +15077,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -15099,7 +15244,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -15265,7 +15411,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -15431,7 +15578,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -15597,7 +15745,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -15763,7 +15912,8 @@
       "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -15923,7 +16073,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -16083,7 +16234,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -16249,7 +16401,8 @@
       "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -16409,7 +16562,8 @@
       "present": false,
       "claim_age": 68.5,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -16569,7 +16723,8 @@
       "present": false,
       "claim_age": 68.916667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -16729,7 +16884,8 @@
       "present": false,
       "claim_age": 67.166667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -16889,7 +17045,8 @@
       "present": false,
       "claim_age": 67.083333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -17049,7 +17206,8 @@
       "present": false,
       "claim_age": 69.583333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -17209,7 +17367,8 @@
       "present": false,
       "claim_age": 69.083333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -17369,7 +17528,8 @@
       "present": false,
       "claim_age": 68.833333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -17529,7 +17689,8 @@
       "present": false,
       "claim_age": 68.583333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -17689,7 +17850,8 @@
       "present": false,
       "claim_age": 69.416667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -17855,7 +18017,8 @@
       "present": false,
       "claim_age": 67.666667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -18015,7 +18178,8 @@
       "present": false,
       "claim_age": 68.916667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -18175,7 +18339,8 @@
       "present": false,
       "claim_age": 69.916667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -18341,7 +18506,8 @@
       "present": false,
       "claim_age": 68.666667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -18501,7 +18667,8 @@
       "present": false,
       "claim_age": 68.416667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -18661,7 +18828,8 @@
       "present": false,
       "claim_age": 68.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -18821,7 +18989,8 @@
       "present": false,
       "claim_age": 68.5,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -18981,7 +19150,8 @@
       "present": false,
       "claim_age": 69.75,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -19141,7 +19311,8 @@
       "present": false,
       "claim_age": 67.916667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -19301,7 +19472,8 @@
       "present": false,
       "claim_age": 68.666667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -19461,7 +19633,8 @@
       "present": false,
       "claim_age": 68.75,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -19621,7 +19794,8 @@
       "present": false,
       "claim_age": 69.333333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -19781,7 +19955,8 @@
       "present": false,
       "claim_age": 69.666667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -19941,7 +20116,8 @@
       "present": false,
       "claim_age": 69.666667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -20101,7 +20277,8 @@
       "present": false,
       "claim_age": 69.5,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -20261,7 +20438,8 @@
       "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -20421,7 +20599,8 @@
       "present": false,
       "claim_age": 67.5,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -20581,7 +20760,8 @@
       "present": false,
       "claim_age": 68.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -20741,7 +20921,8 @@
       "present": false,
       "claim_age": 67.25,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -20901,7 +21082,8 @@
       "present": false,
       "claim_age": 68.5,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -21061,7 +21243,8 @@
       "present": false,
       "claim_age": 68.25,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -21221,7 +21404,8 @@
       "present": false,
       "claim_age": 69.833333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -21381,7 +21565,8 @@
       "present": false,
       "claim_age": 67.416667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -21541,7 +21726,8 @@
       "present": false,
       "claim_age": 67.5,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -21707,7 +21893,8 @@
       "present": false,
       "claim_age": 67.75,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -21867,7 +22054,8 @@
       "present": false,
       "claim_age": 69.5,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -22027,7 +22215,8 @@
       "present": false,
       "claim_age": 69.833333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -22187,7 +22376,8 @@
       "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -22353,7 +22543,8 @@
       "present": false,
       "claim_age": 67.916667,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -22519,7 +22710,8 @@
       "present": false,
       "claim_age": 67.5,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -22679,7 +22871,8 @@
       "present": false,
       "claim_age": 67.583333,
       "horizon_age": 95
-     }
+     },
+     "dropped_options": {}
     }
    }
   },
@@ -22833,6 +23026,9 @@
       "present": true,
       "claim_age": 62.333333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -22993,6 +23189,9 @@
       "present": true,
       "claim_age": 62.333333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -23159,6 +23358,9 @@
       "present": true,
       "claim_age": 63.166667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -23319,6 +23521,9 @@
       "present": true,
       "claim_age": 62.75,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -23485,6 +23690,9 @@
       "present": true,
       "claim_age": 63.833333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -23639,6 +23847,9 @@
       "present": true,
       "claim_age": 62.083333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is at the earliest age"
      }
     }
    }
@@ -23793,6 +24004,9 @@
       "present": true,
       "claim_age": 62.666667,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }
@@ -23953,6 +24167,9 @@
       "present": true,
       "claim_age": 63.583333,
       "horizon_age": 95
+     },
+     "dropped_options": {
+      "earlier_claim": "every claim still to come is already before full retirement age"
      }
     }
    }

@@ -1,6 +1,6 @@
 # Internal agent prototype plan
 
-As of 2026-12-10. This plan runs the analyst agent's single run on a live model in
+As of 2026-12-11. This plan runs the analyst agent's single run on a live model in
 the internal environment, and tunes the explanation against a scored benchmark one
 measured change at a time. The run is specified in
 [`docs/agent-spec`](../agent-spec/README.md).
@@ -363,7 +363,7 @@ more than twenty tuning steps.
 | Tuning to the test set | A score chosen on the test set no longer predicts new plans | Fixed splits. The test set is scored at stage exits only. |
 | Reading noise as a gain | The wording is sampled, so one run proves little | Several runs per plan, and a measured noise floor |
 | The guard hiding weak wording | The code-written reply keeps an answer safe when the model's wording fails | The fallback rate is reported beside every score |
-| A label-only check of the wording | The guard checks that each weakness is named with its figures, not that its status word is right | The expert read in stage 4; the judge stage of the guard later |
+| A phrase-list check of the wording | The guard checks status, direction and plan words against placeholder lists, not meaning | The expert read in stage 4; the judge stage of the guard later |
 | Weakness rules and labels from the same source | Detection scores cannot catch a rule error the label shares | The expert read, and the library owner's own tests |
 | A silent model fallback in the gateway | Scores would mix two models under one manifest | Confirm in stage 0 that the gateway reports the model that served each call |
 | Owl flatters the plans | Each simulated path is re-planned with hindsight, so success is higher than a fixed schedule would reach | Since MVP1 step 2 the replay simulates instead of Owl: no hindsight, but its own rule (V0h since MVP1 step 2b) and the fixed order (B0, B0h since 2026-12-09); the supplied simulator replaces it before any figure is pitched |
@@ -384,6 +384,7 @@ more than twenty tuning steps.
 | 2026-12-05 | The prototype covers people already in retirement only. A plan with wages or contributions is handed to the advisor as `out_of_scope`. |
 | 2026-12-08 | MVP1 step 2: Owl stays the optimizer; the replay is the simulator, on `loop-v0` (1,000 paths) by default. A plan the replay does not cover goes to the advisor as `out_of_scope` with a note. |
 | 2026-12-10 | MVP1 step 4: until the supplied weakness library arrives, six interim rules take its place on Owl (`ANALYST_AGENT_WEAKNESSES=interim`). The default stays the three stand-in rules (`stub`). Their definitions and scores are in the [spec](../agent-spec/README.md#the-interim-library). |
+| 2026-12-11 | MVP1 step 5: the packet carries the need, what the optimizer solved for, each weakness's meaning and the bridge's options, and the guard checks status, direction and plan words. `benchmark/mvp1/packet_table.md` shows both code-written texts pass on the 144 records. |
 
 Still open:
 

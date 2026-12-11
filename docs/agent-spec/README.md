@@ -1,6 +1,6 @@
 # Analyst agent spec
 
-As of 2026-12-10. This is the spec the scaffold in this repository is built from. It
+As of 2026-12-11. This is the spec the scaffold in this repository is built from. It
 stands on its own. The plan to run and tune the agent is in
 [`docs/prototype-plan`](../prototype-plan/README.md).
 
@@ -249,8 +249,8 @@ rows). Each row gives, in today's dollars to the cent:
 compute them leaves them empty, as the stub does. The run logs them on each
 simulation's `engine_run` record. The interim weakness rules read them (see
 [The interim library](#the-interim-library)), so they reach the packet only through
-those rules' measures. No row reaches the packet or the model itself; MVP1 step 5
-decides what does.
+those rules' measures and words. No row reaches the packet or the model itself (MVP1
+step 5).
 
 On 2026-12-09, with the base plan's new rule on Owl (B0h, below), the description of
 `hsa_taxable` changed from "0 for the base plan" to "0 before the year the HSA's holder
@@ -457,16 +457,17 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
     the first ten years; inflation two points higher every year. Each risk is the drop
     in success on the first quarter of the paths (at least 10).
 - **Figures and limits.**
-  - The unfunded rate is not yet defined for the replay; the owner is choosing a
-    definition, and it is reported as zero meanwhile. The replay counts how often a
-    planned draw met an empty account (a balance of $1 or less), by kind: taxable,
-    tax-deferred, tax-free, HSA, Roth conversion, and any. The run logs those shares on
-    each simulation's `engine_run` record (`empty_account_draws`). They are large: for
-    the optimized plans of the 144 benchmark records, 59% of paths on average, and
-    28-49% on the four plans that succeed on every path, because a share rule on a path
-    worse than the plan's mean empties an account before the plan does. The base plan's
-    shares are zero, since it plans no draw. From the year the HSA's holder turns 65
-    the optimized plan's HSA is not counted, since V0h spends it down on purpose.
+  - The unfunded rate stays zero on the replay, so no packet carries it (owner,
+    2026-12-11); the empty-account shares are monitored in the logs. The replay
+    counts how often a planned draw met an empty account (a balance of $1 or less), by
+    kind: taxable, tax-deferred, tax-free, HSA, Roth conversion, and any. The run logs
+    those shares on each simulation's `engine_run` record (`empty_account_draws`). They
+    are large: for the optimized plans of the 144 benchmark records, 59% of paths on
+    average, and 28-49% on the four plans that succeed on every path, because a share
+    rule on a path worse than the plan's mean empties an account before the plan does.
+    The base plan's shares are zero, since it plans no draw. From the year the HSA's
+    holder turns 65 the optimized plan's HSA is not counted, since V0h spends it down
+    on purpose.
   - The stress metrics run on the first quarter of the paths.
   - Over the 144 benchmark records (`benchmark/mvp1/replay_table.md`), the optimized
     plan's success averages 0.680 and the base plan's 0.670. The optimized plan is
@@ -604,7 +605,7 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
 simulated paths. The simulator then delivers the planned withdrawals and conversions
 by proportional logic, and reports how often that happened. That rate is a must-say
 claim whenever it is above zero. On Owl, the replay tops up from the other accounts in
-a fixed order instead, and the rate is pending (see Owl above).
+a fixed order instead, and the rate stays zero (see Owl above).
 
 ## Weakness library
 
@@ -619,14 +620,17 @@ Every rule must:
 3. Measure the base and optimized plans the same way, in the same unit and direction.
 4. Be deterministic, and read only the subject.
 5. Keep its threshold to itself. `present` is its verdict; the threshold is protected.
+6. Optionally give its measure words with no figure (`WeaknessMeasure.text`): what the
+   value means, why it cannot differ between plans, and options an advisor may
+   explore. The library refuses a text with a digit or a protected term.
 
 `tests/contract/test_weakness_contract.py` checks these against whichever library is
-configured. The weakness contract is version 0.2.0: since then the simulation in the
+configured. The weakness contract is version 0.3.0. Since 0.2.0 the simulation in the
 subject may carry the plan's years on its mean path (`SimulateResult.yearly`, engine
 contract 0.4.0; see Engines). They do not depend on the market set, and they are empty
-when the simulator does not compute them. `analyst-agent contracts` prints each
-contract's version and schema, and a test fails when a schema changes shape without a
-new version.
+when the simulator does not compute them. Since 0.3.0 a measure may carry its text.
+`analyst-agent contracts` prints each contract's version and schema, and a test fails
+when a schema changes shape without a new version.
 
 The library is expected to cover eleven weaknesses, with rules from the CFP and CFA
 experts: income valley, catch-up contribution usage, tax bracket usage,
@@ -651,7 +655,7 @@ label in eight more specs. The early retirement income gap needs retiree specs f
 ### The interim library
 
 Until the supplied library arrives, the prototype on Owl runs six interim rules
-(`weaknesses/interim.py`, version interim-0.2), selected with
+(`weaknesses/interim.py`, version interim-0.3), selected with
 `ANALYST_AGENT_WEAKNESSES=interim`. The default stays the three stand-in rules. Each
 rule reads the plan's years on its mean path (`SimulateResult.yearly`), the
 simulation's metrics and, for the bridge to Social Security only, the plan document.
@@ -695,13 +699,18 @@ be drawn without a penalty; the bridge is how much of the savings carries living
 until Social Security is paid in full. It reads the savings at the start in the plan
 body, the only rule that does: the rows hold only end-of-year balances. It is present
 only when the plan also has shortfall risk, judged as shortfall risk judges it, so it
-names a cause of that risk and never stands alone. No tax strategy changes when Social
-Security starts, what the plan spends or what it saved, so its value is the same on both
-plans, and it is resolved or new only when shortfall risk is. Three options to explore
-are kept with the rule (`OPTIONS`): an income annuity, an earlier claim, and more years
-of work. Nothing puts them in the explanation packet yet; MVP1 step 5 is to carry them
-as may-say claims beside a present bridge. None of them is measured: the engines model
-neither annuities nor wages, and no strategy moves a claim.
+names a cause of that risk and never stands alone. Both plans spend the same, claim
+Social Security at the same ages and start from the same savings, so its value is the
+same on both plans, and it is resolved or new only when shortfall risk is. Each interim measure
+carries its text (since interim-0.3): what its value means, in words with no figure. The
+bridge adds why its share is the same on both plans, why its verdict can turn, and three
+options an advisor may explore: an income annuity, an earlier claim, and more years of
+work. The earlier claim is left out when no one with a benefit has a claim still to come
+at or after full retirement age; the reason is logged with the measure, not shown. On
+the optimized plan, when it converts before Social Security is paid in full, the earlier
+claim also says it leaves fewer low-income years for those conversions. None of the
+options is measured: the engines model neither annuities nor wages, and no strategy
+moves a claim.
 
 RMD tax pressure judges only the rise in rate. An RMD year in the 24% bracket, or an
 IRMAA tier, does not make it present; the benchmark table reports both as diagnostics.
@@ -746,27 +755,49 @@ comparison, the model words them, and code checks the wording before anyone read
 | --- | --- | --- | --- |
 | Claims | Code (`explain/claims.py`) | Turns the comparison into typed claims, each figure tied to its run, each claim tagged must-say, may-say or never-say | Include a figure with no run record |
 | Wording | Model | Chooses wording and order within the rules | Add, drop, soften or strengthen a claim |
-| Output guard | Code (`explain/guard.py`) | Checks every number against the claims, every must-say claim is present, the result comes first, no banned word, no protected term | Pass text that fails any check |
+| Output guard | Code (`explain/guard.py`) | Checks every number against the claims, every must-say claim and its required words, each weakness's status word, each figure's direction, plan and label, a funded need called short, the options it knows only as offered and unmodeled, no stated line, the result first, no banned word, no protected term | Pass text that fails any check |
 
 Must-say claims on every answer:
 
 - **Headline.** The optimized plan's probability of success against the base plan's.
   Both engines are presented.
-- **Recommendation.** The optimizer re-solved the plan's yearly cashflows.
-- **Every weakness either plan shows**, by its label: resolved, still present or new,
-  and how much it changed (for example "Shortfall risk: still present. It improved
+- **The need**, when the optimizer reports one: the level both plans are judged at.
+  A plan that cannot fund its stated need says so, with the stated need and the most
+  it can fund.
+- **Recommendation.** The optimizer re-solved the plan's yearly Roth conversions and
+  withdrawals, and what for: the largest estate after tax (at the plan's stated need,
+  when the plan can fund it), or the most the plan can spend.
+- **Every weakness either plan shows**, by its label: resolved, still present or new;
+  what its value measures, when the library says; and how much it changed, or that it
+  is the same on both plans (for example "Shortfall risk: still present. It improved
   from 39% to 26%, 13 points better.").
-- **What remains.** The weaknesses still present under the optimized plan, or that
-  none remains.
-- **Every metric that got worse** than under the base plan.
-- **The unfunded rate**, whenever it is above zero.
-- **The number of market paths** behind the figures.
+- **What remains.** The weaknesses still present under the optimized plan, and those
+  new under it, or that none the library checks is present.
+- **Every metric that got worse**, when its two figures show differently: each
+  figure with its plan, and what the metric is.
+- **The unfunded rate**, whenever it is above zero. The replay reports zero.
+- **The number of market paths** behind the figures, and, when the packet names a
+  stress risk, the first part of them it is judged on.
 
-Metrics that got better are may-say. Protected assumptions are never-say.
+Metrics that got better are may-say, and so are the options an advisor may explore
+beside a weakness still present or new, none of them modeled. Protected assumptions
+are never-say.
 
-The guard checks that each weakness's label and each of its figures appear in the
-wording. It does not yet check that the status word (resolved, still present, new) is
-right; that is the judge stage, which is not built.
+The guard reads one canonical form of the wording, so "41.8 percent" is "41.8%" but
+"42%" is not. It checks each weakness's status word, each figure's direction word and
+plan, and the options, with placeholder phrase lists. A figure is tied to a plan by the
+words around it ("against", "from ... to", "Base plan: 40.6%", "41.8% (optimized)", a
+Markdown table's columns), to a role (the change, the stated need, the level both plans
+are judged at), and to the label of the clause it is in. A weakness's meaning is checked
+only through the words its library requires, such as the bridge's "savings" and "before
+tax". The options check knows an annuity, an earlier or later claim, more work, spending
+less and home equity; other advice is left to the judge stage. The check names are
+`not_empty`, `number_provenance`, `must_say_present`, `forbidden_phrases`,
+`never_say_absent`, `threshold_language`, `status_words`, `direction_words`,
+`plan_attribution`, `options`, `result_first`, `vocabulary` and `no_caller_relay`. The
+guard also computes a lenient decision, in which a weakness given no status word does
+not block; a wrong status word always blocks. The strict decision is enforced. The judge
+stage, which would check meaning, is not built.
 
 **Voice.** Candid first, plain and specific, receptive, steady, calibrated, and on the
 client's side. No name, backstory or relationship language.
@@ -780,7 +811,7 @@ client's side. No name, backstory or relationship language.
 | Entry point | The request carries a plan and nothing else. Advisor-facing wording only. |
 | Harness | Every call is made by code in a fixed order. The market set and seed come from the settings. A supplied component that answers for the wrong plan or strategy, leaves out a metric, or mislabels a weakness fails the run. |
 | Agent | Sees only the claims. Calls no tools. Keeps no memory. |
-| Output guard | Deterministic checks. Every number comes from a run record. No protected term. |
+| Output guard | Deterministic checks. Every number comes from a run record. Status, direction and plan words match the claims. The options it knows (an annuity, an earlier or later claim, more work) only as the library offers them and as unmodeled; other advice is left to the judge stage. No protected term and no stated line. |
 | Log | Built from what the harness did, not from the agent's account. |
 
 Client data does not leave the internal system: the engines, the weakness library and
@@ -799,7 +830,7 @@ records and nothing else.
 | `request` | Entry point | Plan ID, schema version, render, market set, or the refusal code |
 | `input_snapshot` | Evaluate | Plan hash, schema version, market set |
 | `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, the empty-account shares by kind of draw (`empty_account_draws`, when the simulator reports them), the plan's years on its mean path (`yearly`, when the simulator reports them; logged only), objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
-| `weakness_evaluation` | Evaluate, Compare | Run ID, subject, library version, input hash, every measure |
+| `weakness_evaluation` | Evaluate, Compare | Run ID, subject, library version, input hash, every measure, with its text when the library gives one |
 | `comparison` | Compare | Every metric change and weakness change |
 | `render` | Explain | Packet ID, model that served the call, declined or not, input and output tokens, seconds |
 | `guard_decision` | Guard | Each failed check, policy version, whether the code-written reply was used |
@@ -916,6 +947,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-10 | From the year the HSA's holder turns 65, the optimized plan's top-up draws taxable, pre-tax, the HSA within the year's medical costs, Roth, and only then the HSA beyond those costs, taxed as ordinary income. Before, it drew all of the HSA before Roth, so a short year could spend the reserve the spend-down floor keeps back for later medical costs while Roth still held money. Before 65, and in the base plan (B0h), nothing changes. Over the 144 benchmark records no plan's success changed; the optimized plan's median heirs rose on 15 records, by at most $3,694 (IV-2_r4). The engine's version is replay4-v0hb0hr20261210; the engine and weakness contracts keep versions 0.4.0 and 0.2.0 |
 | 2026-12-10 | The prototype on Owl has interim weakness rules (`interim`, version interim-0.1): income valley, tax bracket usage, shortfall risk, RMD tax pressure, early retirement income gap and bridge to Social Security. They read the plan's years on its mean path, its metrics and, for the bridge, the plan's birth dates, claim ages and benefits. The default stays the three stand-in rules. A short plan is measured like any plan and scored apart from funded ones. Shortfall risk's line is set for this engine and market set. RMD tax pressure's 24% and IRMAA triggers are diagnostics, not part of its verdict. In scoring, a weakness a label does not list is expected absent, for these six weaknesses only. The bridge to Social Security is never resolved, as no strategy changes it. The weakness contract keeps version 0.2.0, because its shape did not change |
 | 2026-12-10 | The interim rule bridge to Social Security (`ss_bridge`) now measures what the owner calls the Social Security bridge: the spending savings carry before Social Security is paid in full, as a share of the savings at the start. A year with part of the household's benefit counts in part, and the value is before tax. It is present only when the plan also has shortfall risk, so it names a cause of that risk. Its value is still the same on both plans, but it can now be resolved or new, when shortfall risk is. Three options to explore are kept with the rule for the explanation from MVP1 step 5: an income annuity, an earlier claim, and more years of work. It replaces the test of an early claim by a claimant who lives to old age, which the benchmark table keeps as a diagnostic of the BR label. The bridge is no longer scored against a label. The library is version interim-0.2; the weakness contract keeps version 0.2.0, because its shape did not change |
+| 2026-12-11 | MVP1 step 5. The packet says the need both plans are judged at, and for a short plan that it cannot fund its stated need, with the most it can fund. The recommendation says what the optimizer solved for. Each weakness says what its value measures, in the library's words (`WeaknessMeasure.text`, weakness contract 0.3.0, interim-0.3). The bridge to Social Security says its share is the same on both plans; its options are one may-say claim beside a bridge still present or new, without the earlier claim where no claim still to come is at or after full retirement age. A metric is worse only when its figures show differently, and the claim says what the metric is. No yearly row reaches the packet. The unfunded rate stays out of the replay's packets; the empty-account shares are monitored in the logs. The guard (placeholder-1) checks status, direction and plan words, the options, a funded need called short and any stated line, and computes a lenient decision beside the enforced one. Prompts 0.3.0 |
 
 ### Still open
 
@@ -923,16 +955,17 @@ the level metrics only, because the stresses overlap library scenarios.
 - Whether the LLM gateway can fall back to another model, and if so whether it reports
   the model that served the call.
 - The published market sets, metric definitions and assumption split.
-- Whether a metric that got worse needs a threshold before it is must-say. Today any
-  worsening is must-say.
-- The must-say list and vocabulary table from compliance.
-- The judge stage of the guard, which would check status words and meaning.
+- Whether a metric that got worse needs a size before it is must-say. Today any
+  worsening whose figures show differently is must-say; decide after the step 7
+  baseline.
+- The must-say list and vocabulary table from compliance, and the phrase lists the
+  guard reads.
+- The judge stage of the guard, which would check meaning.
+- Whether the guard enforces its strict or its lenient status check; decide from the
+  step 7 baseline's logs.
 - When people still working come into scope.
 - Whether Owl's licence (GPL-3.0) allows the way the prototype uses it, and how far
   the replay's figures can stand in for the product simulator's.
-- The unfunded rate for the replay: which empty-account event, if any, counts as a
-  draw that could not be funded as planned.
-- Which of the yearly rows' fields reach the packet (MVP1 step 5).
 - The interim weakness rules' open questions, taken at their recommended answers on
   2026-12-10: how short plans are scored, shortfall risk's line, whether RMD tax
   pressure's 24% and IRMAA triggers join its verdict, and what a weakness a label does
@@ -942,22 +975,9 @@ the level metrics only, because the stresses overlap library scenarios.
   year with part of the benefit counts in part, whether taxes count, whether the base
   Medicare premium counts, whether "resolved" may stand beside an unchanged share, and
   the options' wording.
-- What MVP1 step 5 must add for the bridge to Social Security. With the interim rules
-  selected, the packet's weakness claim gives the label and a bare percent today, and a
-  resolved or new bridge would be called resolved or new in the sentence that calls its
-  share unchanged. The claim must say that the percent is a share of the savings at the
-  start, before tax: until Social Security is paid in full, the savings carry living
-  costs equal to that share of what the household holds today, a year with part of the
-  benefit counted in part. A resolved or new bridge must say that its share is
-  unchanged and only the shortfall risk moved. The options reach the packet only from
-  step 5, as may-say claims beside a present bridge. Step 5 drops the earlier claim
-  where a claim is already at the earliest age. Where a claim is already early, it
-  drops that option or says why it may not suit: on SR-7_r4 the bridge and the
-  benchmark's BR label both find a weakness, and the label asks for a later claim. An
-  earlier claim also shortens the low-income years in which the optimizer converts.
 - Whether to test on this engine that the bridge to Social Security raises the shortfall
   risk, by running each plan it is present on again with an earlier claim. Not done for
-  interim-0.2.
+  interim-0.3.
 - Whether an interim rule's verdict should be judged on its value as shown, so that two
   values that show the same always get the same verdict. Proposed in the build; the
   rules judge the figure before rounding, as designed. On the 144 benchmark records the

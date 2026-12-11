@@ -1,4 +1,4 @@
-"""The interim weakness rules (MVP1 step 4): library ``interim``, version ``interim-0.2``.
+"""The interim weakness rules (MVP1 step 4): library ``interim``, version ``interim-0.3``.
 
 Six rules that read what an engine reports about a plan, for the prototype on Owl until
 the supplied library arrives. ``ANALYST_AGENT_WEAKNESSES=interim`` selects them; the
@@ -11,9 +11,9 @@ Each rule reads three things and nothing else:
   the simulator does not compute them, as on the stub engine;
 - the simulation's metrics;
 - the plan facts (`plan_facts`): the savings at the start, and the birth years, claim
-  ages and benefits the benchmark's diagnostic reads. Of the rules, only ``ss_bridge``
-  reads them, and only the savings at the start. `plan_facts` is the only code here that
-  knows Owl's keys.
+  ages and benefits. Of the rules, only ``ss_bridge`` reads them: the savings at the
+  start for its value, and the birth years, claim ages and benefits to choose the options
+  in its text. `plan_facts` is the only code here that knows Owl's keys.
 
 The rows are on one path, so a rule judges each plan on that path.
 
@@ -50,6 +50,13 @@ plan's first year, the ages in the first year, the plan facts, the savings at th
 Social Security never paid or paid in full from the first year, a missing metric. So the
 base and the optimized plan are None together. Rows that break TaxYear's contract raise
 `RowsError`: an engine bug, not a plan finding.
+
+Since interim-0.3 each measure carries its text (`interim_text`, MVP1 step 5): what its
+value means, in words with no figure (`MEANINGS`). The bridge's also says why its share
+is the same on both plans, why its verdict can turn, and three options an advisor may
+explore (an income annuity, an earlier claim, more years of work). None of the options is
+measured: the engines model neither annuities nor wages, and no strategy moves a claim.
+The texts change no value and no verdict.
 """
 
 from __future__ import annotations
@@ -60,10 +67,10 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any
 
-from ..contracts import WeaknessMeasure
-from .base import PlanSubject, WeaknessLibrary
+from ..contracts import DroppedOption, WeaknessMeasure, WeaknessOption, WeaknessText
+from .base import PlanSubject, WeaknessLibrary, check_text
 
-INTERIM_LIBRARY_VERSION = "interim-0.2"
+INTERIM_LIBRARY_VERSION = "interim-0.3"
 # The plan schema whose body `plan_facts` reads: an Owl case (engines/owl/case.py), its
 # savings lists in the adapter's order and unit.
 OWL_SCHEMA = "owl-case-1"
@@ -101,17 +108,68 @@ DIGITS = {
     "early_access": 0,
     "ss_bridge": 3,  # a tenth of a point
 }
-# What an advisor may explore when a weakness is present: fixed text for the explanation
-# packet (MVP1 step 5), with no figure. No rule reads it, and no option is measured: the
-# engines model neither annuities nor wages, and no strategy moves a claim.
-OPTIONS = {
+# What each value means, in words with no figure: the whole of `WeaknessText.meaning`.
+# The bridge's holds its value's display at ``{value}``. No rule reads these.
+MEANINGS = {
+    "income_valley": (
+        "It counts low-tax years left open for Roth conversions: years before Social Security "
+        "or RMDs begin that are lived on taxable or Roth savings, with taxable income well "
+        "under the top of a low bracket, and one more dollar of conversion taxed well below "
+        "the last dollar in the first RMD years."
+    ),
+    "bracket_usage": (
+        "It counts the years in which pre-tax withdrawals beyond the RMD push taxable income "
+        "well over the top of a bracket where the rate steps up, although taxable or Roth "
+        "money could have covered the excess and later years had room under that top."
+    ),
+    "shortfall_risk": (
+        "It is the share of market paths on which the plan cannot fund its planned spending: "
+        "one minus the probability of success."
+    ),
+    "rmd_pressure": (
+        "It is how many percentage points the tax on the last dollar of income in the first "
+        "RMD years is above the tax on one more dollar of Roth conversion in the plan's first "
+        "years, federal and state together."
+    ),
+    "early_access": (
+        "It counts the years with an early-withdrawal penalty, or with spending left "
+        "unfunded while everyone in the household is too young to draw retirement accounts "
+        "without a penalty."
+    ),
     "ss_bridge": (
-        "An income annuity, which turns part of savings into income for life.",
-        "An earlier Social Security claim, which shortens the bridge but pays a smaller "
-        "benefit for life.",
-        "More years of work, full or part time, so that earnings carry part of the bridge.",
+        "Until Social Security is paid in full, savings carry living costs equal to {value} "
+        "of the savings at the start, before tax; a year with part of the benefit counts in "
+        "part. Drawing that much before Social Security is paid in full leaves less savings "
+        "for later years, and it counts as a weakness only while the plan also has shortfall "
+        "risk."
     ),
 }
+# The bridge only: why its share cannot differ between plans, why its verdict can turn,
+# and the phrases a wording must keep near its label or figure (one of each group).
+BRIDGE_SAME = (
+    "Both plans spend the same and claim Social Security at the same ages, so the share is "
+    "the same on both plans."
+)
+BRIDGE_TURNED = "It is {status} only because shortfall risk is {status}."
+BRIDGE_REQUIRES = (
+    ("savings",),
+    ("before tax", "before taxes", "before-tax", "before any tax", "pre-tax", "pre tax", "pretax"),
+)
+# The options an advisor may explore beside the bridge, in this order. None is measured:
+# the engines model neither annuities nor wages, and no strategy moves a claim.
+ANNUITY = "an income annuity, which turns part of savings into income for life"
+EARLIER = (
+    "an earlier Social Security claim, which shortens the bridge but pays a smaller benefit "
+    "for life"
+)
+# Added on the optimized plan when it converts before Social Security is paid in full:
+# the bridge years are the low-income years in which the optimizer converts.
+EARLIER_CONVERSIONS = (
+    ", and leaves fewer low-income years for the Roth conversions the optimized plan makes "
+    "before Social Security is paid in full"
+)
+MORE_WORK = "more years of work, full or part time, so that earnings carry part of the bridge"
+EARLIEST_CLAIM_AGE = 62.0
 
 
 @dataclass(frozen=True)
@@ -243,9 +301,10 @@ def check_rows(rows: Sequence[Row]) -> list[Row]:
 class Facts:
     """What the rows cannot say, read from the plan document. No strategy changes them.
 
-    ``ss_bridge`` reads ``start_savings``: the rows hold only end-of-year balances. No
-    rule reads the birth years, claim ages and benefits now; the benchmark's diagnostic
-    of its BR label does (`benchmark.mvp1.weakness_table.claim_timing`)."""
+    ``ss_bridge`` reads ``start_savings`` for its value: the rows hold only end-of-year
+    balances. It also reads the birth years, claim ages and benefits to choose its
+    options (`earlier_claim`); no rule's value or verdict reads them. The benchmark's
+    diagnostic of its BR label does too (`benchmark.mvp1.weakness_table.claim_timing`)."""
 
     birth_years: tuple[int, ...]
     claim_ages: tuple[float, ...]  # Social Security claim age per person, in years
@@ -739,6 +798,95 @@ RULES: dict[str, Rule] = {
 }
 
 
+# the texts ----------------------------------------------------------------------------
+
+
+def full_retirement_age(birth_year: int) -> float:
+    """Social Security's full retirement age by birth year, in years (the law's table):
+    65 up to 1937, two months more a year to 1942, 66 to 1954, two months more a year
+    to 1959, and 67 from 1960."""
+    if birth_year <= 1937:
+        return 65.0
+    if birth_year <= 1942:
+        return 65.0 + (birth_year - 1937) * 2 / 12
+    if birth_year <= 1954:
+        return 66.0
+    if birth_year <= 1959:
+        return 66.0 + (birth_year - 1954) * 2 / 12
+    return 67.0
+
+
+def earlier_claim(facts: Facts, first_year: int) -> tuple[bool, str]:
+    """Whether an earlier claim is an option for the plan, and why not when it is not.
+
+    The claimants are the people with a benefit; a claim is still to come when the birth
+    year plus the claim age is the plan's first year or later. The option is kept when
+    a claim still to come is at or after its claimant's full retirement age. Otherwise
+    it is left out: every claim already made; every claim still to come at the earliest
+    age (62 and a month or earlier); every claim still to come already before full
+    retirement age."""
+    people = zip(facts.birth_years, facts.claim_ages, facts.pia_monthly, strict=True)
+    claimants = [(born, age) for born, age, pia in people if pia > 0]
+    to_come = [(born, age) for born, age in claimants if born + age >= first_year]
+    if not to_come:
+        return False, "every claim already made"
+    if any(age >= full_retirement_age(born) - EPS for born, age in to_come):
+        return True, ""
+    if all(age <= EARLIEST_CLAIM_AGE + 1 / 12 + EPS for _, age in to_come):
+        return False, "every claim still to come is at the earliest age"
+    return False, "every claim still to come is already before full retirement age"
+
+
+def converts_before_full_benefit(rows: Sequence[Row], end: int) -> bool:
+    """Whether a Roth conversion is made in a year before ``end``, the first year at the
+    full benefit (`bridge_window`)."""
+    return any(_f(r, "roth_conversion") > CENT for r in rows[:end])
+
+
+def interim_text(
+    weakness_id: str,
+    subject: str,
+    facts: Facts | None,
+    rows: Sequence[Row],
+    bridge_end: int | None,
+) -> WeaknessText:
+    """The words on a measure of ``weakness_id`` for one plan (``subject``, base or
+    optimized): its meaning, and for ``ss_bridge`` also `BRIDGE_SAME`, `BRIDGE_TURNED`,
+    `BRIDGE_REQUIRES` and its options. The earlier claim is left out (`earlier_claim`),
+    with its reason, where no claim still to come is at or after full retirement age; on
+    the optimized plan it adds `EARLIER_CONVERSIONS` when the plan converts before
+    ``bridge_end``. Only the bridge reads ``facts`` and ``rows``, and only for its
+    options."""
+    meaning = MEANINGS[weakness_id]
+    if weakness_id != "ss_bridge":
+        return check_text(WeaknessText(meaning=meaning), weakness_id)
+    options = [WeaknessOption(option_id="annuity", text=ANNUITY)]
+    dropped = []
+    if facts is None:
+        keep, why = False, "no plan facts"
+    else:
+        keep, why = earlier_claim(facts, int(_g(rows[0], "year")))
+    if keep:
+        text = EARLIER
+        if subject == "optimized" and converts_before_full_benefit(rows, bridge_end or 0):
+            text += EARLIER_CONVERSIONS
+        options.append(WeaknessOption(option_id="earlier_claim", text=text))
+    else:
+        dropped.append(DroppedOption(option_id="earlier_claim", reason=why))
+    options.append(WeaknessOption(option_id="more_work", text=MORE_WORK))
+    return check_text(
+        WeaknessText(
+            meaning=meaning,
+            same=BRIDGE_SAME,
+            turned=BRIDGE_TURNED,
+            requires=BRIDGE_REQUIRES,
+            options=tuple(options),
+            dropped_options=tuple(dropped),
+        ),
+        weakness_id,
+    )
+
+
 def inputs(subject: PlanSubject) -> tuple[tuple, Mapping[str, float], Facts | None]:
     """What the rules read of a subject: the rows, the metrics and the plan facts."""
     simulation = subject.simulation
@@ -754,8 +902,13 @@ class InterimRule:
     label: str
 
     def evaluate(self, subject: PlanSubject) -> WeaknessMeasure | None:
-        found = RULES[self.weakness_id](*inputs(subject))
-        return None if found is None else WeaknessMeasure(**found)
+        rows, metrics, facts = inputs(subject)
+        detail: dict = {}
+        found = RULES[self.weakness_id](rows, metrics, facts, T, detail)
+        if found is None:
+            return None
+        text = interim_text(self.weakness_id, subject.subject, facts, rows, detail.get("end"))
+        return WeaknessMeasure(**found, text=text)
 
 
 def interim_weaknesses(settings: object | None = None) -> WeaknessLibrary:

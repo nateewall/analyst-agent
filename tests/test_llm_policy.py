@@ -68,6 +68,33 @@ def test_the_model_makes_one_call_and_sees_only_the_claims():
     assert "seed" in payload["never_say"]
 
 
+def test_the_payload_is_compact_and_names_each_claims_kind():
+    from analyst_agent.agent.prompts import PROMPTS_VERSION
+
+    _, model, response = run()
+    system, user = model.seen[0]
+    assert PROMPTS_VERSION == "0.3.0"
+    assert "Do not state any line, cutoff or level at which a weakness counts." in system.content
+    payload = json.loads(user.content)
+    assert user.content == json.dumps(payload, separators=(",", ":"))
+    claims = payload["claims"]
+    assert claims[0] == {
+        "id": "c1",
+        "kind": "headline",
+        "tag": "must_say",
+        "statement": "The optimized plan's probability of success is 74%, against 61% for the "
+        "base plan.",
+        "figures": ["74%", "61%"],
+    }
+    # Only what the model words: no headline flag, anchors, roles or requirements.
+    assert all(set(c) <= {"id", "kind", "tag", "statement", "figures"} for c in claims)
+    assert "figures" not in next(c for c in claims if c["kind"] == "recommendation")
+    assert [c["id"] for c in claims] == [
+        c.claim_id for c in response.claims.claims if c.tag != "never_say"
+    ]
+    assert len(payload["never_say"]) == len(set(payload["never_say"]))
+
+
 def test_a_refusal_sends_the_code_written_reply():
     deps, _, response = run("refuse")
     assert response.status == "answered" and response.standard_reply_used

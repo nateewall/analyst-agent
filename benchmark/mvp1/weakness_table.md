@@ -1,6 +1,6 @@
 # The interim weakness rules on both plans of each MVP1 record
 
-Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law has no end date; market set `loop-v0` (1,000 paths, seed 1001); written by `benchmark/mvp1/weakness_table.py`. Engine `owl-2026.11.19+adapter7+replay4-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Weakness library `interim-0.2`.
+Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law has no end date; market set `loop-v0` (1,000 paths, seed 1001); written by `benchmark/mvp1/weakness_table.py`. Engine `owl-2026.11.19+adapter7+replay4-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Weakness library `interim-0.3`.
 
 Each plan is simulated by the engine (the base plan as it stands by B0h, the optimized plan by V0h) and measured by the interim library as the run measures it. Each rule's verdict on the base plan, all but the bridge to Social Security's, which no label states, is scored against the label and the light checker; the optimized plan's status is counted.
 
@@ -126,7 +126,7 @@ The benchmark's BR label (BR-7, SR-7) and the light checker describe a different
 
 - **The earlier rule** matches the label on 144 of 144 base plans (112 of 112 funded, 32 of 32 short) and the checker on 144. It finds the claim on 16 and is None on 36.
 - **Against the interim rule:** both find a weakness on 1 (SR-7_r4); the earlier rule only on 15 (BR-7_r0, BR-7_r1, BR-7_r2, BR-7_r3, BR-7_r4, BR-7_r5, BR-7_r6, BR-7_r7, SR-7_r0, SR-7_r1, SR-7_r2, SR-7_r3, SR-7_r5, SR-7_r6, SR-7_r7); the interim rule only on 29; neither on 99.
-- **Where both find it** (SR-7_r4), the options kept with the interim rule name an earlier claim while the label asks for a later one. The explanation (MVP1 step 5) should drop that option, or say why it may not suit, where the claim is already early.
+- **Where both find it** (SR-7_r4), the label asks for a later claim; the explanation leaves out the earlier claim there, since every claim still to come is already before full retirement age.
 
 | Spec | Label | Records | Checker finds it | Earlier rule finds it | Interim rule finds it |
 |---|---|---:|---:|---:|---:|

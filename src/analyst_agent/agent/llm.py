@@ -92,23 +92,20 @@ def _declined(reply: AIMessage) -> bool:
 
 
 def _claims_payload(packet: ExplanationPacket) -> str:
-    return json.dumps(
-        {
-            "claims": [
-                {
-                    "id": c.claim_id,
-                    "tag": c.tag,
-                    "headline": c.headline,
-                    "statement": c.statement,
-                    "figures": [f.display for f in c.figures],
-                }
-                for c in packet.claims
-                if c.tag != "never_say"
-            ],
-            "never_say": [a for c in packet.tagged("never_say") for a in c.anchors],
-        },
-        indent=2,
-    )
+    """What the model sees, as compact JSON: each sayable claim's id, kind, tag,
+    statement and figures (left out when it has none), and the never-say terms once
+    each. The kind says which claim leads. What the guard reads (anchors, roles,
+    required phrases) never reaches the model."""
+    claims = []
+    for c in packet.claims:
+        if c.tag == "never_say":
+            continue
+        item = {"id": c.claim_id, "kind": c.kind, "tag": c.tag, "statement": c.statement}
+        if c.figures:
+            item["figures"] = [f.display for f in c.figures]
+        claims.append(item)
+    never = list(dict.fromkeys(a for c in packet.tagged("never_say") for a in c.anchors))
+    return json.dumps({"claims": claims, "never_say": never}, separators=(",", ":"))
 
 
 def is_metered(settings: Settings) -> bool:

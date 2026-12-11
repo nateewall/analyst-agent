@@ -20,6 +20,12 @@ class MarketSet:
     seed: int
     used_by: str
 
+    @property
+    def stress_paths(self) -> int:
+        """The paths the stress metrics are judged on: the first quarter of the set, at
+        least 10 (the Owl replay's stress sets)."""
+        return min(self.paths, max(10, self.paths // 4))
+
 
 MARKET_SETS: dict[str, MarketSet] = {
     # Every run: the base plan and the optimized plan are simulated on these paths.

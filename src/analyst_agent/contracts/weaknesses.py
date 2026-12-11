@@ -8,12 +8,48 @@ Unit = Literal["percent", "points", "dollars", "dollars_per_year", "years", "cou
 Better = Literal["lower", "higher"]
 
 
+class WeaknessOption(Frozen):
+    """Something an advisor may explore for this weakness on this plan. Not modeled."""
+
+    option_id: str
+    # One clause, its first word in lower case, with no digit.
+    text: str
+
+
+class DroppedOption(Frozen):
+    """An option the library leaves out for this plan, and why. Logged, never shown."""
+
+    option_id: str
+    reason: str
+
+
+class WeaknessText(Frozen):
+    """What a library says about a measure, in words with no figure (contract 0.3.0).
+
+    ``meaning`` says what the value measures; it may hold ``{value}`` once, where the
+    claims code puts the value's display. ``same`` says why the value cannot differ
+    between plans. ``turned`` is said when the verdict changed while the value shows
+    the same on both plans, with ``{status}`` for the status word. ``requires`` lists
+    phrase groups a wording must keep near the weakness's label or figure: one phrase of
+    each group. ``options`` and ``dropped_options`` are for this plan. No part holds a
+    digit or a protected term: `WeaknessLibrary.evaluate` refuses one that does.
+    """
+
+    meaning: str
+    same: str | None = None
+    turned: str | None = None
+    requires: tuple[tuple[str, ...], ...] = ()
+    options: tuple[WeaknessOption, ...] = ()
+    dropped_options: tuple[DroppedOption, ...] = ()
+
+
 class WeaknessMeasure(Frozen):
     """What one weakness rule found on one plan.
 
     ``value`` is the rule's measure of the weakness (its signature), in ``unit``.
     ``present`` is the rule's verdict. The rule's threshold is protected and never
-    appears here.
+    appears here. ``text``, when the library gives it, is what the value means in words
+    (`WeaknessText`); the explanation uses it, and without it says only the figures.
     """
 
     weakness_id: str
@@ -23,6 +59,7 @@ class WeaknessMeasure(Frozen):
     value: float
     unit: Unit
     better: Better
+    text: WeaknessText | None = None
 
 
 WeaknessStatus = Literal["resolved", "remaining", "new", "absent"]

@@ -86,9 +86,9 @@ How Owl is used, and what that means for the figures:
   the need's plan is the largest estate, since that solve holds spending at the need
   and its gap is on the estate; it is the solve's gap, at least 0.1%, when the plan
   was solved for the most it can spend. The three stresses use the same test. The
-  unfunded rate is not yet defined for the replay and is reported as zero; the share of
-  paths on which a planned draw met an empty account is reported beside it
-  (`PathOutcomes.empty_account_draws`).
+  unfunded rate stays zero on the replay (owner, 2026-12-11), so no packet carries it;
+  the share of paths on which a planned draw met an empty account is reported beside it
+  (`PathOutcomes.empty_account_draws`) and monitored in the logs.
 - **Yearly rows** (`OwlCore.yearly`, since MVP1 step 3). Each plan the single run
   simulates also gets its years on its mean path: the single path on which every year
   earns the base assumptions' average rates, the rates the plan was solved at. It is
