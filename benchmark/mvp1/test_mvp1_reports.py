@@ -17,8 +17,10 @@ import numpy as np
 import pytest
 
 from analyst_agent.config import Settings
+from analyst_agent.contracts import TaxYear
 from analyst_agent.placeholders import MarketSet
 from analyst_agent.weaknesses import INTERIM_LIBRARY_VERSION
+from analyst_agent.weaknesses.interim import Facts, RowsError
 from benchmark.mvp1 import (
     decision_effects,
     need_table,
@@ -263,7 +265,7 @@ WEAKNESS_STATUSES = {
     "shortfall_risk": (0, 38, 0, 106),
     "rmd_pressure": (59, 34, 0, 51),
     "early_access": (0, 0, 0, 144),
-    "ss_bridge": (0, 16, 0, 128),
+    "ss_bridge": (0, 30, 0, 114),
 }
 
 
@@ -288,10 +290,82 @@ def test_the_weakness_tables_scores_are_its_rows():
     assert saved["scores"] == json.loads(json.dumps(scores))
 
 
+def test_the_weakness_table_keeps_its_br_diagnostic():
+    saved = _saved("weakness_table")
+    assert saved["br_diagnostic"] == json.loads(
+        json.dumps(weakness_table.br_diagnostic(saved["rows"]))
+    )
+
+
+def _timing_rows(ages: list[tuple]) -> list[TaxYear]:
+    """Plan years from 2026 with ``ages[i]`` in year ``i``, for `claim_timing`, which reads
+    the years and ages; the other fields are zero, on a two-step bracket schedule."""
+    zero = {n: 0.0 for n, f in TaxYear.model_fields.items() if f.annotation is float}
+    other = dict(funded=True, irmaa_tier=0, bracket_room=None, conversion_room=None)
+    brackets = dict(bracket_rates=(0.10, 0.12), bracket_tops=(23_850.0, None))
+    return [
+        TaxYear(**zero | other | brackets, year=2026 + i, plan_year=i, ages=a)
+        for i, a in enumerate(ages)
+    ]
+
+
+def _single(years: int = 30) -> list[TaxYear]:
+    """A single of 62 in 2026 (born 1964), living ``years`` plan years."""
+    return _timing_rows([(62 + i,) for i in range(years)])
+
+
+def _facts(births: tuple, claims: tuple, pias: tuple | None = None) -> Facts:
+    pias = pias or (2_500.0,) * len(births)
+    return Facts(birth_years=births, claim_ages=claims, pia_monthly=pias, start_savings=None)
+
+
+@pytest.mark.parametrize(("age", "present"), [(65.0, True), (65 + 1 / 12, False)])
+def test_the_earlier_bridge_rule_reads_a_claim_at_65_or_earlier(age, present):
+    got = weakness_table.claim_timing(_single(), _facts((1964,), (age,)))
+    assert got == {"present": present, "claim_age": round(age, 6), "horizon_age": 91}
+
+
+@pytest.mark.parametrize(("years", "present"), [(24, True), (23, False)], ids=["85", "84"])
+def test_the_earlier_bridge_rule_needs_the_claimant_in_the_plan_to_85(years, present):
+    got = weakness_table.claim_timing(_single(years), _facts((1964,), (62.0,)))
+    assert (got["present"], got["horizon_age"]) == (present, 61 + years)
+
+
+def test_the_earlier_bridge_rule_reads_a_couples_earliest_claim_still_to_come():
+    rows = _timing_rows([(62 + i, 60 + i) for i in range(30)])
+    got = weakness_table.claim_timing(rows, _facts((1964, 1966), (67.0, 62.0)))
+    assert got == {"present": True, "claim_age": 62.0, "horizon_age": 89}
+    # A claim made before the plan is not one still to come.
+    got = weakness_table.claim_timing(rows, _facts((1955, 1966), (62.0, 67.0)))
+    assert got == {"present": False, "claim_age": 67.0, "horizon_age": 89}
+
+
+def test_the_earlier_bridge_rule_gives_a_tie_to_the_first_person():
+    rows = _timing_rows([(62 + i if i < 18 else None, 62 + i) for i in range(30)])
+    got = weakness_table.claim_timing(rows, _facts((1964, 1964), (64.0, 64.0)))
+    assert got == {"present": False, "claim_age": 64.0, "horizon_age": 79}
+
+
+@pytest.mark.parametrize(
+    "facts",
+    [_facts((1955,), (62.0,)), _facts((1964,), (62.0,), (0.0,)), None],
+    ids=["claimed-before-the-plan", "no-benefit", "no-plan-facts"],
+)
+def test_the_earlier_bridge_rule_is_none_with_no_claim_still_to_come(facts):
+    assert weakness_table.claim_timing(_single(), facts) is None
+    assert weakness_table.claim_timing([], _facts((1964,), (62.0,))) is None
+
+
+def test_the_earlier_bridge_rule_raises_on_facts_for_another_number_of_people():
+    with pytest.raises(RowsError):
+        weakness_table.claim_timing(_single(), _facts((1964, 1966), (67.0, 62.0)))
+
+
 def test_the_weakness_tables_headline_is_the_one_the_agent_spec_cites():
     from analyst_agent.weaknesses.interim import LABELS
 
-    scores = _saved("weakness_table")["scores"]
+    saved = _saved("weakness_table")
+    scores = saved["scores"]
     assert list(scores) == list(WEAKNESS_STATUSES) == list(LABELS)
     section = _interim_section()
     header, table = _agreement_table(section)
@@ -304,13 +378,18 @@ def test_the_weakness_tables_headline_is_the_one_the_agent_spec_cites():
         f"Short {n - funded}",
         "Matches the light checker",
     ]
-    assert list(table) == [LABELS[wid] for wid in scores]
+    # The agreement table lists the scored rules; an unscored rule has no score to cite.
+    assert weakness_table.UNSCORED == ("ss_bridge",)
+    assert list(table) == [LABELS[w] for w in scores if w not in weakness_table.UNSCORED]
     for wid, s in scores.items():
         assert (s["records"], s["funded"], s["none_one_plan_only"]) == (n, funded, 0), wid
-        cited = (s["label"], s["label_funded"], s["label_short"], s["checker"])
-        assert table[LABELS[wid]] == cited, wid
         statuses = tuple(s["statuses"][k] for k in weakness_table.STATUSES)
         assert statuses == WEAKNESS_STATUSES[wid], wid
+        cited = (s["label"], s["label_funded"], s["label_short"], s["checker"])
+        if wid in weakness_table.UNSCORED:
+            assert cited == (None, None, None, None), wid
+            continue
+        assert table[LABELS[wid]] == cited, wid
     # The section's other figures: RMD tax pressure's disagreements on short and funded
     # records, and how often the early retirement income gap is None.
     text = " ".join(section.split())
@@ -322,6 +401,10 @@ def test_the_weakness_tables_headline_is_the_one_the_agent_spec_cites():
         f"misses it on {missed} funded records"
     ) in text
     assert f"None on {scores['early_access']['none_base']} base plans" in text
+    # The earlier bridge rule, kept as a diagnostic of the benchmark's BR label.
+    br = saved["br_diagnostic"]
+    assert (br["label"], br["checker"]) == (n, n)
+    assert f"matches it on {br['label']}" in text
 
 
 def test_the_weakness_table_ran_the_codes_versions(pinned):
@@ -338,8 +421,10 @@ def test_the_weakness_table_ran_the_codes_versions(pinned):
 
 def test_the_weakness_table_measures_a_record_as_committed(pinned, monkeypatch):
     # The paths are a few, not the run's 1,000: what is compared is what does not depend
-    # on them, every rule but shortfall risk, and every label and checker verdict. The
-    # record's optimized plan fires both of RMD tax pressure's other triggers.
+    # on them, every rule but shortfall risk, the bridge's value and window, and every
+    # label and checker verdict. The bridge's verdict, status and the success it read
+    # depend on the paths, as shortfall risk's do: the record's share is over its line.
+    # The record's optimized plan fires both of RMD tax pressure's other triggers.
     from analyst_agent import placeholders
 
     rid = "IV-4_r0"
@@ -350,11 +435,20 @@ def test_the_weakness_table_measures_a_record_as_committed(pinned, monkeypatch):
     saved = _row("weakness_table", rid)
     for key in ("status", "objective", "need", "years"):
         assert row[key] == saved[key], key
+    bridge = row["rules"]["ss_bridge"]
+    assert bridge["base"]["value"] > 0.3 and bridge["claim_timing"]["claim_age"] == 70.0
     paths = ("base", "optimized", "status", "base_detail", "optimized_detail")
     for wid in weakness_table.RULE_IDS:
         got, want = row["rules"][wid], saved["rules"][wid]
         if wid == "shortfall_risk":
             got, want = ({k: v for k, v in rule.items() if k not in paths} for rule in (got, want))
+        if wid == "ss_bridge":
+            # Its value and window; not its verdict, status or the success it read.
+            for rule in (got, want):
+                for plan in weakness_table.PLANS:
+                    rule[plan] = rule[plan]["value"]
+                    del rule[f"{plan}_detail"]["success"]
+                del rule["status"]
         assert got == want, wid
     detail = row["rules"]["rmd_pressure"]["optimized_detail"]
     assert detail["in_24"] and detail["irmaa"]

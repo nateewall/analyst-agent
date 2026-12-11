@@ -209,14 +209,15 @@ them; `benchmark/mvp1/tax_check.py` checks them against Owl.
 ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_WEAKNESSES=interim uv run analyst-agent demo
 ```
 
-The interim rules (`weaknesses/interim.py`, version interim-0.1) measure six
+The interim rules (`weaknesses/interim.py`, version interim-0.2) measure six
 weaknesses on each plan: income valley, tax bracket usage, shortfall risk, RMD tax
 pressure, early retirement income gap and bridge to Social Security. Their definitions
 are in the [spec](docs/agent-spec/README.md#the-interim-library); their lines are
 protected and live in the code. On the demo client, the base plan has an income valley
 of 3 years and 34.8 points of RMD tax pressure, and the optimized plan resolves both.
 `benchmark/mvp1/weakness_table.md` scores each rule on the 144 benchmark records
-against the labels and the light checker.
+against the labels and the light checker, all but the bridge to Social Security, which
+no label states.
 A plan the replay does not cover, such as one with a pension or savings held by both
 spouses, is handed to the advisor as `out_of_scope`, with a note that names what is not
 covered (`PlanResponse.note`). A plan for Owl is a
@@ -310,7 +311,7 @@ These go beyond what the spec states. Each is easy to change.
 - **The plan body is opaque.** The scaffold passes `PlanDocument.body` to the engines
   and the weakness rules and never reads it, so the supplied plan schema needs no
   change here. The interim weakness rules are the one exception: the bridge to Social
-  Security reads an Owl case's birth dates, claim ages and benefits.
+  Security reads an Owl case's savings at the start.
 - **Metrics are a registry, not fixed fields.** `placeholders.METRICS` names the
   metrics every simulation must return and the comparison reports. Replace it with the
   published definitions.

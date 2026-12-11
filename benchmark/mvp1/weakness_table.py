@@ -8,7 +8,8 @@ the optimized plan is simulated (V0h). Each simulation goes to the interim libra
 plan, the strategy and the simulation. The library reads each plan's years on its mean
 path, its metrics and, for ``ss_bridge``, the plan document.
 
-Each rule's verdict on the base plan is scored two ways:
+Each rule's verdict on the base plan, all but the bridge to Social Security's (below), is
+scored two ways:
 
 - against the spec's label (``benchmark/ranges/specs/<spec>_label.yaml``): a weakness
   the label lists as present is expected present; one it lists as absent, or does not
@@ -17,6 +18,12 @@ Each rule's verdict on the base plan is scored two ways:
 - against the light checker (`benchmark.mccheck_lite.signatures`), run on the record as
   the sampler drew it: its own projection of the record on one median-return path, at the
   stated need. A test that needs data the record lacks counts as not fired.
+
+The bridge to Social Security (``ss_bridge``) is not scored (`UNSCORED`): the benchmark's
+BR label and the checker's ``ss_bridge`` test state another weakness, a claim made early
+although a later claim would pay, while the rule measures the savings drawn before Social
+Security is paid in full. The earlier interim rule (interim-0.1), which tested that claim,
+is kept here as a diagnostic of the BR label (`claim_timing`, `br_diagnostic`).
 
 The optimized plan's status against the base plan (resolved, remaining, new, absent) is
 counted as `weaknesses.compare` sets it. Writes ``weakness_table.json`` and
@@ -61,6 +68,17 @@ SHORT = {
     "early_access": "EA",
     "ss_bridge": "BR",
 }
+# Rules not scored against the label and the checker: the benchmark's BR label and the
+# checker's ss_bridge test state a different weakness from the interim rule of that name
+# (a claim made early although a later claim would pay). Any scoring that joins the
+# interim measures to the labels by weakness_id must skip these. See `br_diagnostic`.
+UNSCORED = ("ss_bridge",)
+# The benchmark's BR claim (claims.md, "BR ss_bridge": a claim made early although
+# delaying to 70 would pay), as the earlier interim rule (interim-0.1) tested it: a claim
+# at BR_CLAIM_AGE or earlier, still to come, by a claimant who lives in the plan to
+# BR_HORIZON_AGE or later.
+BR_CLAIM_AGE = 65.0
+BR_HORIZON_AGE = 85
 PLANS = ("base", "optimized")
 STATUSES = ("resolved", "remaining", "new", "absent")
 LABEL_CLASSES = (
@@ -78,7 +96,7 @@ DIAGNOSTICS = {
     "shortfall_risk": ("success",),
     "rmd_pressure": ("today", "jump", "in_24", "irmaa"),
     "early_access": ("gap_years",),
-    "ss_bridge": ("claim_age", "horizon_age"),
+    "ss_bridge": ("years", "first", "end", "drawn", "savings", "success"),
 }
 
 
@@ -109,6 +127,44 @@ def light_checker(rid: str) -> dict:
               "detail": out[wid][1]}
         for wid in RULE_IDS
     }  # fmt: skip
+
+
+def _get(row, name: str):
+    return row[name] if isinstance(row, dict) else getattr(row, name)
+
+
+def claim_timing(rows, facts) -> dict | None:
+    """The benchmark's BR test, as the earlier interim rule (interim-0.1) made it, on a
+    plan's rows and its facts (`interim.plan_facts`): the earliest Social Security claim
+    still to come (a person with a benefit whose claim falls in the plan's first year or
+    later; the earliest by age, a tie going to the first person), present when it is at
+    `BR_CLAIM_AGE` or earlier and the claimant lives in the plan to `BR_HORIZON_AGE` or
+    later. Claim ages are plan facts, so it is the same on both plans.
+
+    None: no rows, no plan facts, or no claim still to come."""
+    from analyst_agent.weaknesses import interim
+
+    if not rows or facts is None:
+        return None
+    rows = interim.check_rows(rows)
+    if len(facts.claim_ages) != len(_get(rows[0], "ages")):
+        raise interim.RowsError("the plan facts and the rows name different numbers of people")
+    first = int(_get(rows[0], "year"))
+    pending = [
+        (age, p)
+        for p, (age, pia, born) in enumerate(
+            zip(facts.claim_ages, facts.pia_monthly, facts.birth_years, strict=True)
+        )
+        if pia > 0 and born + age >= first - interim.EPS
+    ]
+    if not pending:
+        return None
+    age, p = min(pending)
+    alive = [_get(r, "ages")[p] for r in rows if _get(r, "ages")[p] is not None]
+    horizon = alive[-1] if alive else 0
+    early = age <= BR_CLAIM_AGE + interim.EPS
+    present = early and horizon >= BR_HORIZON_AGE - interim.EPS
+    return {"present": present, "claim_age": _plain(float(age)), "horizon_age": horizon}
 
 
 def status(base: dict | None, optimized: dict | None) -> str:
@@ -179,6 +235,9 @@ def _one(rid: str) -> dict:
             if again != found.get(wid):
                 raise AssertionError(f"{rid} {name} {wid}: the rule and the library differ")
             diagnostics[name][wid] = {k: _plain(detail.get(k)) for k in DIAGNOSTICS[wid]}
+    # The benchmark's BR test on the base plan: a plan fact, the same on both plans.
+    base_rows, _, base_facts = interim.inputs(subjects["base"])
+    timing = claim_timing(base_rows, base_facts)
     checker = light_checker(rid)
     need = solution.need
     return row | {
@@ -202,6 +261,7 @@ def _one(rid: str) -> dict:
                 "base_detail": diagnostics["base"][wid],
                 "optimized_detail": diagnostics["optimized"][wid],
             }
+            | ({"claim_timing": timing} if wid == "ss_bridge" else {})
             for wid in RULE_IDS
         },
     }
@@ -227,8 +287,39 @@ def scores(rows: list[dict], wid: str) -> dict:
     funded, short), how the label classes fall, the statuses, and the disagreements. On
     the labels whose note asks to confirm the weakness with the checker, how often the
     rule's verdict is what the label expects (agree, disagree), and how often the
-    checker's is (checker_agrees)."""
+    checker's is (checker_agrees).
+
+    A rule in `UNSCORED` keeps its counts, None counts and statuses; its label and
+    checker scores are None and its comparisons empty."""
     answered = [r for r in rows if r["status"] == "answered"]
+    if wid in UNSCORED:
+        out = {
+            "records": len(answered),
+            "funded": sum(r["need"] == "funded" for r in answered),
+            "label": None,
+            "label_funded": None,
+            "label_short": None,
+            "checker": None,
+            "checker_funded": None,
+            "checker_short": None,
+            "none_base": 0,
+            "none_one_plan_only": 0,
+            "confirm_with_checker": {},
+            "by_label_class": {},
+            "vs_checker": {},
+            "statuses": dict.fromkeys(STATUSES, 0),
+            "statuses_funded": dict.fromkeys(STATUSES, 0),
+            "disagree_label": [],
+            "disagree_checker": [],
+        }
+        for r in answered:
+            rule = r["rules"][wid]
+            out["none_base"] += rule["base"] is None
+            out["none_one_plan_only"] += (rule["base"] is None) != (rule["optimized"] is None)
+            out["statuses"][rule["status"]] += 1
+            if r["need"] == "funded":
+                out["statuses_funded"][rule["status"]] += 1
+        return out
     out: dict = {
         "records": len(answered),
         "funded": sum(r["need"] == "funded" for r in answered),
@@ -352,6 +443,59 @@ def rmd_triggers(rows: list[dict]) -> dict:
     return out
 
 
+def br_diagnostic(rows: list[dict]) -> dict:
+    """The benchmark's BR label followed with the earlier rule (`claim_timing`) on the
+    base plans of the answered records: how often the earlier rule's verdict is what the
+    label expects and what the checker finds (all, funded, short), how often it finds
+    the claim or is None, how it meets the interim rule ``ss_bridge`` (both, the earlier
+    rule only, the interim rule only, neither), and per spec the label's class and the
+    plans the checker, the earlier rule and the interim rule each find."""
+    answered = [r for r in rows if r["status"] == "answered"]
+    out: dict = {
+        "records": len(answered),
+        "funded": sum(r["need"] == "funded" for r in answered),
+        "label": 0,
+        "label_funded": 0,
+        "label_short": 0,
+        "checker": 0,
+        "checker_funded": 0,
+        "checker_short": 0,
+        "present": 0,
+        "none": 0,
+        "vs_rule": {"both": 0, "earlier_only": 0, "rule_only": 0, "neither": 0},
+        "vs_rule_records": {"both": [], "earlier_only": []},
+        "by_spec": {},
+    }
+    for r in answered:
+        rule = r["rules"]["ss_bridge"]
+        timing = rule["claim_timing"]
+        earlier = timing is not None and timing["present"]
+        now = _verdict(rule)
+        part = "funded" if r["need"] == "funded" else "short"
+        for key, other in (("label", _expected(rule)), ("checker", _fired(rule))):
+            out[key] += earlier == other
+            out[f"{key}_{part}"] += earlier == other
+        out["present"] += earlier
+        out["none"] += timing is None
+        key = {
+            (True, True): "both",
+            (True, False): "earlier_only",
+            (False, True): "rule_only",
+            (False, False): "neither",
+        }[(earlier, now)]
+        out["vs_rule"][key] += 1
+        if key in out["vs_rule_records"]:
+            out["vs_rule_records"][key].append(r["record_id"])
+        spec = out["by_spec"].setdefault(
+            r["spec"], {"label": rule["label"], "records": 0, "checker": 0, "earlier": 0, "rule": 0}
+        )
+        spec["records"] += 1
+        spec["checker"] += _fired(rule)
+        spec["earlier"] += earlier
+        spec["rule"] += now
+    return out
+
+
 # the report -------------------------------------------------------------------------
 
 
@@ -362,7 +506,7 @@ def _count(n: int, word: str) -> str:
 def _value(wid: str, value: float | None) -> str:
     if value is None:
         return "None"
-    if wid == "shortfall_risk":
+    if wid in ("shortfall_risk", "ss_bridge"):
         return f"{value * 100:.1f}%"
     if wid == "rmd_pressure":
         return f"{value * 100:.1f}"
@@ -402,9 +546,13 @@ def _legend() -> list[str]:
         "  - **EA, early retirement income gap** (years): the years with an early-withdrawal "
         "penalty, or unfunded while everyone living is 59 or younger. None when nobody is "
         "59 or younger in the first year.",
-        "  - **BR, bridge to Social Security** (years): from the earliest claim still to "
-        "come to 70; present only when the claimant lives in the plan to old age. None "
-        "with no claim still to come.",
+        "  - **BR, bridge to Social Security** (percent): the spending savings carry "
+        "before Social Security is paid in full (the need and the base Medicare premium, "
+        "less Social Security and other income), before tax, as a share of the savings at "
+        "the start. A year with part of the household's benefit counts by the part still "
+        "to come. "
+        "Present only when the plan also has shortfall risk. None when Social Security is "
+        "paid in full from the first year, or never.",
         "- **Label:** the spec's label. A weakness it lists as present is expected present; "
         "one it lists as absent or does not list is expected absent. None counts as absent. "
         "The label describes the stated need.",
@@ -450,10 +598,10 @@ def _paths_and_proxies() -> list[str]:
         '- **BU\'s later room** stands in for "the fix gains": the rows cannot rerun the '
         "plan, so a crossing counts only when the later years leave room under the same "
         "top to take that income.",
-        '- **BR\'s horizon** stands in for "a claim at 70 raises the objective": no '
-        "counterfactual run is made, so the claimant must live in the plan to old age for "
-        "delaying to pay. Claim ages are plan facts, so no strategy changes BR: it is "
-        "remaining or absent, never resolved.",
+        "- **BR's shortfall test** stands in for \"the drawdown raises the shortfall "
+        'risk": the rows cannot rerun the plan with a shorter bridge, so the bridge is '
+        "present only on a plan shortfall risk finds. Its value is a plan fact, the same on "
+        "both plans, so its status follows shortfall risk's.",
         "- **SR's line** is fitted to this engine and market set, not taken from "
         "`claims.md`, whose line sits above most of the replay's success rates.",
         "- **RM's other triggers** (taxable income in the 24% bracket or higher in one of "
@@ -478,8 +626,9 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "",
         "Each plan is simulated by the engine (the base plan as it stands by B0h, the "
         "optimized plan by V0h) and measured by the interim library as the run measures "
-        "it. Each rule's verdict on the base plan is scored against the label and the "
-        "light checker; the optimized plan's status is counted.",
+        "it. Each rule's verdict on the base plan, all but the bridge to Social Security's, "
+        "which no label states, is scored against the label and the light checker; the "
+        "optimized plan's status is counted.",
         "",
         *_legend(),
         "",
@@ -504,6 +653,10 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
     ]
     for wid in RULE_IDS:
         a = s[wid]
+        if wid in UNSCORED:
+            cells = " | ".join(["not scored"] * 5)
+            lines.append(f"| {SHORT[wid]} `{wid}` | {cells} | {a['none_base']} | not scored |")
+            continue
         confirm = a["confirm_with_checker"]
         marked = confirm["agree"] + confirm["disagree"]
         to_confirm = (
@@ -514,7 +667,11 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
             f"| {a['checker']} | {a['checker_funded']} | {a['none_base']} | {to_confirm} |"
         )
     one_plan = sum(s[wid]["none_one_plan_only"] for wid in RULE_IDS)
+    scored = [wid for wid in RULE_IDS if wid not in UNSCORED]
     lines += [
+        "",
+        "The bridge to Social Security is not scored: no label states it. The benchmark's "
+        "BR label is followed below with the earlier rule.",
         "",
         f"A rule is None on one plan and not the other on {one_plan} records (None depends "
         "only on plan facts).",
@@ -540,7 +697,7 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "| Rule | " + " | ".join(LABEL_CLASSES) + " |",
         "|---|" + "---|" * len(LABEL_CLASSES),
     ]
-    for wid in RULE_IDS:
+    for wid in scored:
         cells = []
         for c in LABEL_CLASSES:
             f = s[wid]["by_label_class"][c]
@@ -552,7 +709,7 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
             )
         lines.append(f"| {SHORT[wid]} `{wid}` | " + " | ".join(cells) + " |")
     lines += ["", "Where the rule and the label disagree (base value; short records marked):", ""]
-    for wid in RULE_IDS:
+    for wid in scored:
         entries = s[wid]["disagree_label"]
         extra = [e for e in entries if e["rule"]]
         missed = [e for e in entries if not e["rule"]]
@@ -568,14 +725,14 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "| Rule | Both find it | Rule only | Checker only | Neither |",
         "|---|---:|---:|---:|---:|",
     ]
-    for wid in RULE_IDS:
+    for wid in scored:
         v = s[wid]["vs_checker"]
         lines.append(
             f"| {SHORT[wid]} `{wid}` | {v['both']} | {v['rule_only']} | {v['checker_only']} "
             f"| {v['neither']} |"
         )
     lines += ["", "Where they disagree (base value; short records marked):", ""]
-    for wid in RULE_IDS:
+    for wid in scored:
         entries = s[wid]["disagree_checker"]
         mine = [e for e in entries if e["rule"]]
         theirs = [e for e in entries if not e["rule"]]
@@ -589,7 +746,7 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "",
         "Over the plans each rule measures (not None): how many, how many at 0, the "
         "quartiles, and the smallest value found present and the largest found absent. "
-        "SR in percent, RM in points, the rest in years.",
+        "SR and BR in percent, RM in points, the rest in years.",
         "",
         "| Rule | Plan | Measured | At 0 | Min | Q1 | Median | Q3 | Max | Present "
         "| Smallest present | Largest absent |",
@@ -643,11 +800,14 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         + (f" ({', '.join(flips['optimized'])})" if flips["optimized"] else "")
         + ".",
         "",
+        *_br_section(rows),
         "## By record",
         "",
         "Each cell: the base value, then the optimized value (a * marks a weakness found), "
         "the status, the label (P present, A absent, - not listed) and the checker (yes, "
-        "no, or data: needs data). IV, BU, EA and BR in years, SR in percent, RM in points.",
+        "no, or data: needs data). For BR they are the benchmark's BR label and test, "
+        "which the rule is not scored against. SR and BR in percent, RM in points, the "
+        "rest in years.",
         "",
         "| Record | Need | " + " | ".join(SHORT[w] for w in RULE_IDS) + " |",
         "|---|---|" + "---|" * len(RULE_IDS),
@@ -668,6 +828,66 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         for r in refused:
             lines.append(f"- {r['record_id']} ({r['status']}): {r['note']}")
     return "\n".join(lines) + "\n"
+
+
+def _br_section(rows: list[dict]) -> list[str]:
+    """The diagnostic section on the benchmark's BR label and the earlier rule."""
+    br = br_diagnostic(rows)
+    n, funded = br["records"], br["funded"]
+    by_spec = br["by_spec"]
+    listed = sorted(w for w, v in by_spec.items() if v["label"] != "not listed")
+    present = [w for w in listed if by_spec[w]["label"].startswith("present")]
+    others = [w for w in by_spec if w not in listed]
+    v, ids = br["vs_rule"], br["vs_rule_records"]
+    lines = [
+        "## The benchmark's BR test",
+        "",
+        f"The benchmark's BR label ({', '.join(present)}) and the light checker describe "
+        "a different weakness from the interim rule of the same name: a claim made early "
+        "although a later claim would pay. The earlier rule (interim-0.1), kept here as a "
+        "diagnostic, finds a claim still to come, made early, by a claimant who lives in "
+        "the plan to old age. The two rarely meet: the interim rule flags a long, costly "
+        "bridge on a plan with shortfall risk, while BR asks for a longer one.",
+        "",
+        f"- **The earlier rule** matches the label on {br['label']} of {n} base plans "
+        f"({br['label_funded']} of {funded} funded, {br['label_short']} of {n - funded} "
+        f"short) and the checker on {br['checker']}. It finds the claim on {br['present']} "
+        f"and is None on {br['none']}.",
+        f"- **Against the interim rule:** both find a weakness on {v['both']}"
+        + (f" ({', '.join(ids['both'])})" if ids["both"] else "")
+        + f"; the earlier rule only on {v['earlier_only']}"
+        + (f" ({', '.join(ids['earlier_only'])})" if ids["earlier_only"] else "")
+        + f"; the interim rule only on {v['rule_only']}; neither on {v['neither']}.",
+        *(
+            [
+                f"- **Where both find it** ({', '.join(ids['both'])}), the options kept with "
+                "the interim rule name an earlier claim while the label asks for a later one. "
+                "The explanation (MVP1 step 5) should drop that option, or say why it may "
+                "not suit, where the claim is already early."
+            ]
+            if ids["both"]
+            else []
+        ),
+        "",
+        "| Spec | Label | Records | Checker finds it | Earlier rule finds it "
+        "| Interim rule finds it |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for w in listed:
+        x = by_spec[w]
+        lines.append(
+            f"| {w} | {x['label']} | {x['records']} | {x['checker']} | {x['earlier']} "
+            f"| {x['rule']} |"
+        )
+    if others:
+        labels = sorted({by_spec[w]["label"] for w in others})
+        total = {k: sum(by_spec[w][k] for w in others) for k in ("records", "checker")}
+        total |= {k: sum(by_spec[w][k] for w in others) for k in ("earlier", "rule")}
+        lines.append(
+            f"| The other {len(others)} specs | {', '.join(labels)} | {total['records']} "
+            f"| {total['checker']} | {total['earlier']} | {total['rule']} |"
+        )
+    return [*lines, ""]
 
 
 def table_versions() -> dict:
@@ -732,6 +952,7 @@ def main(argv: list[str] | None = None) -> int:
                 "total_s": round(time.monotonic() - started, 1),
                 "replay_table": replay_table_check(rows),
                 "scores": {wid: scores(rows, wid) for wid in RULE_IDS},
+                "br_diagnostic": br_diagnostic(rows),
                 "rows": rows,
             },
             indent=1,

@@ -87,8 +87,8 @@ def test_blank_variables_mean_the_default():
 def test_the_interim_library_is_a_built_in_choice():
     settings = Settings.from_env({"ANALYST_AGENT_WEAKNESSES": "interim"})
     assert settings.weaknesses == "interim"
-    assert build_weaknesses(settings).version == "interim-0.1"
-    assert Analyst(build_deps(settings)).manifest.weaknesses == "interim-0.1"
+    assert build_weaknesses(settings).version == "interim-0.2"
+    assert Analyst(build_deps(settings)).manifest.weaknesses == "interim-0.2"
 
 
 def test_supplied_engines_and_weaknesses_plug_in_and_go_on_the_manifest():

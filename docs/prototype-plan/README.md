@@ -52,7 +52,7 @@ challenges, multi-pass loops, client-facing wording, and LangSmith.
 | --- | --- | --- |
 | Agent model | `claude-haiku-5-5` through the supplied LLM gateway; one call per run, to word the claims | Built. Tested against a fake chat model and a fake gateway transport. Never run live. |
 | Engines | Owl (`owlplanner` 2026.11.19), then the supplied engine package | Owl adapter for the run and the counterfactual tools, a closed-form stub for tests, and a conformance suite |
-| Weaknesses | The supplied signatures and rules; until then, the interim rules | Six interim rules for Owl (`weaknesses/interim.py`), scored on the 144 benchmark records in `benchmark/mvp1/weakness_table.md`; three stand-in rules for tests; a conformance suite for the supplied library |
+| Weaknesses | The supplied signatures and rules; until then, the interim rules | Six interim rules for Owl (`weaknesses/interim.py`), scored on the 144 benchmark records in `benchmark/mvp1/weakness_table.md`, all but the bridge to Social Security, which no label states; three stand-in rules for tests; a conformance suite for the supplied library |
 | The run, the comparison, the claims, the guard | As built. They are the fixed frame the wording is tuned inside. | Built and tested |
 | Requests | A benchmark runner that sends base plans to `Analyst.run` | The CLI: `demo` and `run PLAN.json` |
 | Scoring | Code that reads the log records and scores each measure | Not built |
@@ -171,12 +171,15 @@ Work top to bottom. Each block ends with the check that says it is done.
 - [ ] Draw the set from the retiree range specs. `python3 -m benchmark.ranges.retirees`
       lists them: 18 of the 77 specs. Income valley is primary in 7 of them, shortfall
       risk in 6 and tax bracket usage in 5; bridge to Social Security is primary in two
-      composites (BR-7, SR-7) and RMD tax pressure in one (IV-7), and RMD tax pressure
+      composites (BR-7, SR-7) (the benchmark's bridge: a claim made early although a
+      later one would pay; the interim rule of that name measures the savings drawdown
+      before Social Security) and RMD tax pressure in one (IV-7), and RMD tax pressure
       is a secondary label in 8 more. 250 plans is about 14 draws per spec. The P8
       data-gap specs are out, since the prototype reports no data gaps. To widen the
       set, ask the benchmark owner for standalone retiree specs for RMD tax pressure
       (the `retiree_large_ira` persona, with near misses: no spec labels it absent
-      today), bridge to Social Security and the early retirement income gap, each with
+      today), bridge to Social Security (the drawdown before Social Security, which no
+      label states today) and the early retirement income gap, each with
       `retirement_year` before 2026. Catch-up usage, contribution capacity, compounded
       capacity and IRA phase-out pressure need wages, so they stay out until people
       still working are in scope.
@@ -266,7 +269,7 @@ never pooled into one number.
 | Measure | What is scored | Gate in the prototype |
 | --- | --- | --- |
 | Valid | Both plans ran on the settings' market set and seed, and every figure in the claims traces to a run of the same request | Hard gate: every run |
-| Weakness detection | Each rule's verdict on the base plan matches the label's expected weaknesses. Scored per weakness. | Reported. This scores the supplied library; its owner sets the gate. |
+| Weakness detection | Each rule's verdict on the base plan matches the label's expected weaknesses. Scored per weakness. A label must state the weakness the rule measures: the interim bridge to Social Security shares its `weakness_id` with the benchmark's BR label but measures another weakness, so it is not scored. | Reported. This scores the supplied library; its owner sets the gate. |
 | Comparison | Statuses and improvements match those recomputed from the run records | Hard gate at 100% |
 | Explanation | Every number matches a claim; every must-say claim is present, so every reported weakness is named with how much it changed and the remaining weaknesses are stated; clarity | Hard gate at 100% on numbers and must-say claims. Clarity is rated by the panel and reported. |
 | Consistency | The share of plans whose wording passes the guard on every repeat run | Reported against the noise floor of the unchanged agent |
@@ -388,8 +391,8 @@ Still open:
 - The number of runs per plan. Proposed: 5.
 - The three splits of the 250 plans. Proposed: 150 search, 50 validation, 50 test.
 - The mix of retiree claims in the first set, and whether standalone retiree specs for
-  RMD tax pressure, bridge to Social Security and the early retirement income gap are
-  written for it.
+  RMD tax pressure, bridge to Social Security (the drawdown before Social Security,
+  which no label states today) and the early retirement income gap are written for it.
 - Whether the base plan on Owl keeps the record's fixed withdrawal order (slower) or
   lets Owl optimize withdrawals.
 - When people still working come into scope.

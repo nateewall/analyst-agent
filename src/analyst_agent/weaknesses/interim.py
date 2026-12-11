@@ -1,4 +1,4 @@
-"""The interim weakness rules (MVP1 step 4): library ``interim``, version ``interim-0.1``.
+"""The interim weakness rules (MVP1 step 4): library ``interim``, version ``interim-0.2``.
 
 Six rules that read what an engine reports about a plan, for the prototype on Owl until
 the supplied library arrives. ``ANALYST_AGENT_WEAKNESSES=interim`` selects them; the
@@ -10,9 +10,10 @@ Each rule reads three things and nothing else:
   a year), as TaxYear objects or as dicts with TaxYear's field names. They are empty when
   the simulator does not compute them, as on the stub engine;
 - the simulation's metrics;
-- the plan facts (`plan_facts`): the birth years, Social Security claim ages and
-  benefits the plan document states. Only ``ss_bridge`` reads them, and `plan_facts` is
-  the only code here that knows Owl's keys.
+- the plan facts (`plan_facts`): the savings at the start, and the birth years, claim
+  ages and benefits the benchmark's diagnostic reads. Of the rules, only ``ss_bridge``
+  reads them, and only the savings at the start. `plan_facts` is the only code here that
+  knows Owl's keys.
 
 The rows are on one path, so a rule judges each plan on that path.
 
@@ -33,18 +34,20 @@ and the optimized plan the same way:
   and 0 with no RMD year.
 - ``early_access`` (years): the years with an early-withdrawal penalty, or unfunded while
   everyone living is 59 or younger.
-- ``ss_bridge`` (years): from the earliest Social Security claim still to come to age
-  70. Claim ages are plan facts, so no strategy changes it.
+- ``ss_bridge`` (percent): the spending savings carry before Social Security is paid in
+  full, as a share of the savings at the start; a year with part of the household's
+  benefit counts in part. No strategy changes it.
 
 ``present`` is each rule's verdict, judged on the figure before it is rounded to the
-value; ``ss_bridge``'s also needs the claim to be early and the claimant to live in the
-plan to old age. The lines a verdict is judged against are protected assumptions: they
-live in `Thresholds` and never appear in a measure, a label or a message. Any change to
-a line, a definition, a None rule or the rounding gives the library a new version.
+value; ``ss_bridge``'s also needs shortfall risk on the plan. The lines a verdict is
+judged against are protected assumptions: they live in `Thresholds` and never appear in
+a measure, a label or a message. Any change to a line, a definition, a None rule or the
+rounding gives the library a new version.
 
 A rule returns None when the weakness cannot apply to the plan, and only on conditions
 no strategy changes: no rows, no pre-tax money at the start, a benefit or an RMD in the
-plan's first year, the ages in the first year, the plan facts, a missing metric. So the
+plan's first year, the ages in the first year, the plan facts, the savings at the start,
+Social Security never paid or paid in full from the first year, a missing metric. So the
 base and the optimized plan are None together. Rows that break TaxYear's contract raise
 `RowsError`: an engine bug, not a plan finding.
 """
@@ -60,9 +63,17 @@ from typing import Any
 from ..contracts import WeaknessMeasure
 from .base import PlanSubject, WeaknessLibrary
 
-INTERIM_LIBRARY_VERSION = "interim-0.1"
-# The plan schema whose body `plan_facts` reads: an Owl case (engines/owl/case.py).
+INTERIM_LIBRARY_VERSION = "interim-0.2"
+# The plan schema whose body `plan_facts` reads: an Owl case (engines/owl/case.py), its
+# savings lists in the adapter's order and unit.
 OWL_SCHEMA = "owl-case-1"
+OWL_BALANCE_KEYS = (
+    "taxable_savings_balances",
+    "tax_deferred_savings_balances",
+    "tax_free_savings_balances",
+    "hsa_savings_balances",
+)
+OWL_BALANCE_UNIT = 1_000.0  # the case states balances in $k
 
 LABELS = {
     "income_valley": "Income valley",
@@ -78,18 +89,28 @@ UNITS = {
     "shortfall_risk": "percent",
     "rmd_pressure": "points",
     "early_access": "years",
-    "ss_bridge": "years",
+    "ss_bridge": "percent",
 }
 # Each value is rounded to what its display shows (formatting.show), so two values that
-# show the same are equal; ``ss_bridge`` keeps two decimals and shows one, but it is a
-# plan fact, the same on both plans. A verdict is judged before the rounding.
+# show the same are equal. A verdict is judged before the rounding.
 DIGITS = {
     "income_valley": 0,
     "bracket_usage": 0,
     "shortfall_risk": 3,  # success is a count of paths over 1,000
     "rmd_pressure": 3,  # a tenth of a point
     "early_access": 0,
-    "ss_bridge": 2,
+    "ss_bridge": 3,  # a tenth of a point
+}
+# What an advisor may explore when a weakness is present: fixed text for the explanation
+# packet (MVP1 step 5), with no figure. No rule reads it, and no option is measured: the
+# engines model neither annuities nor wages, and no strategy moves a claim.
+OPTIONS = {
+    "ss_bridge": (
+        "An income annuity, which turns part of savings into income for life.",
+        "An earlier Social Security claim, which shortens the bridge but pays a smaller "
+        "benefit for life.",
+        "More years of work, full or part time, so that earnings carry part of the bridge.",
+    ),
 }
 
 
@@ -111,10 +132,8 @@ class Thresholds:
     # early_access (claims.md, EA)
     ea_years: float = 1  # gap years for present
     ea_last_age: int = 59  # the last whole age that can fall before 59 1/2
-    # ss_bridge (claims.md, BR)
-    br_claim_age: float = 65.0  # a claim at this age or earlier is early
-    br_delay_age: float = 70.0  # the age a claim can be delayed to
-    br_horizon_age: float = 85  # the claimant lives in the plan to this age or later
+    # ss_bridge: present also needs shortfall risk, judged against sr_success
+    br_share: float = 0.20  # the bridge's share of the savings at the start, for present
     # shared
     step_points: float = 8  # a step top: a bracket top where the rate rises this much
     rmd_rows: int = 3  # the first RMD years read
@@ -125,6 +144,7 @@ T = Thresholds()
 
 CENT = 0.005  # amounts are to the cent: more than half a cent counts as nonzero
 EPS = 1e-9  # float slack on every comparison with a line
+BENEFIT_TOL = 1.00  # a year's Social Security within $1 of the plan's highest is the full benefit
 POINT_TOL = 0.005  # rate differences are judged to the whole point: 9.5 reaches 10
 # The next-dollar rate at a bracket top is read back to the last dollar when taxable
 # income is at most AT_TOP_ABOVE over the top or less than AT_TOP_BELOW under it. One
@@ -154,6 +174,7 @@ _NUMERIC = (
     "need",
     "spending",
     "social_security",
+    "other_income",
     "rmd",
     "pretax_withdrawal",
     "roth_conversion",
@@ -162,12 +183,26 @@ _NUMERIC = (
     "taxable_deposit",
     "taxable_income",
     "penalty",
+    "medicare_premiums",
+    "irmaa_surcharge",
     "effective_marginal_rate",
     "state_marginal_rate",
     "taxable_balance",
     "tax_deferred_balance",
     "roth_balance",
 )
+
+
+# Fields a rule reads that are not numbers: checked only for being there.
+_OTHER = ("funded", "irmaa_tier")
+
+
+def _field(row: Row, i: int, name: str) -> Any:
+    """Row ``i``'s field ``name``; `RowsError` when the row has no such field."""
+    try:
+        return _g(row, name)
+    except (KeyError, AttributeError):
+        raise RowsError(f"row {i} has no {name}") from None
 
 
 def check_rows(rows: Sequence[Row]) -> list[Row]:
@@ -177,21 +212,24 @@ def check_rows(rows: Sequence[Row]) -> list[Row]:
     rows = list(rows)
     people = None
     for i, row in enumerate(rows):
-        if _g(row, "plan_year") != i:
-            raise RowsError(f"row {i} has plan_year {_g(row, 'plan_year')}")
-        if i and _g(row, "year") != _g(rows[i - 1], "year") + 1:
+        plan_year = _field(row, i, "plan_year")
+        if plan_year != i:
+            raise RowsError(f"row {i} has plan_year {plan_year}")
+        if i and _field(row, i, "year") != _g(rows[i - 1], "year") + 1:
             raise RowsError(f"row {i} is not the year after row {i - 1}")
         for name in _NUMERIC:
-            value = _g(row, name)
+            value = _field(row, i, name)
             if value is None or not math.isfinite(float(value)):
                 raise RowsError(f"row {i} {name} is {value!r}")
-        rates, tops = _g(row, "bracket_rates"), _g(row, "bracket_tops")
+        for name in _OTHER:
+            _field(row, i, name)
+        rates, tops = _field(row, i, "bracket_rates"), _field(row, i, "bracket_tops")
         if len(rates) < 2 or len(rates) != len(tops) or tops[-1] is not None:
             raise RowsError(f"row {i} has a malformed bracket schedule")
         inner = tops[:-1]
         if any(t is None for t in inner) or any(b <= a for a, b in pairwise(inner)):
             raise RowsError(f"row {i} has bracket tops that do not rise")
-        n = len(_g(row, "ages"))
+        n = len(_field(row, i, "ages"))
         if people is not None and n != people:
             raise RowsError(f"row {i} has {n} people, row 0 has {people}")
         people = n
@@ -203,19 +241,49 @@ def check_rows(rows: Sequence[Row]) -> list[Row]:
 
 @dataclass(frozen=True)
 class Facts:
-    """What the rows cannot say, read from the plan document. No strategy changes them."""
+    """What the rows cannot say, read from the plan document. No strategy changes them.
+
+    ``ss_bridge`` reads ``start_savings``: the rows hold only end-of-year balances. No
+    rule reads the birth years, claim ages and benefits now; the benchmark's diagnostic
+    of its BR label does (`benchmark.mvp1.weakness_table.claim_timing`)."""
 
     birth_years: tuple[int, ...]
     claim_ages: tuple[float, ...]  # Social Security claim age per person, in years
     pia_monthly: tuple[float, ...]  # benefit at full retirement age per person; 0: none
+    start_savings: float | None  # savings on 1 January of the first year, dollars
+
+
+def start_savings(case: Mapping) -> float | None:
+    """An Owl case's savings at the start, in dollars: the sum of the four balance lists
+    of ``savings_assets`` (`OWL_BALANCE_KEYS`, $k a person), a missing list counting as
+    none, as the adapter reads them. None when ``savings_assets`` is not a mapping, a
+    list is not a list, or a balance is a bool, not a number or not finite."""
+    assets = case.get("savings_assets")
+    if not isinstance(assets, Mapping):
+        return None
+    total = 0.0
+    for key in OWL_BALANCE_KEYS:
+        values = assets.get(key)
+        if values is None:
+            continue
+        if not isinstance(values, list | tuple):
+            return None
+        for value in values:
+            if isinstance(value, bool) or not isinstance(value, int | float):
+                return None
+            if not math.isfinite(value):
+                return None
+            total += float(value)
+    return total * OWL_BALANCE_UNIT
 
 
 def plan_facts(schema_version: str, body: Any) -> Facts | None:
     """The facts of an Owl case (schema ``owl-case-1``): the birth year from
-    ``basic_info.date_of_birth``, and the claim age and monthly benefit from
-    ``fixed_income.social_security_ages`` and ``social_security_pia_amounts``, per person.
-    None for any other schema, and when a key is missing, a value is malformed or not
-    finite, or the lists are empty or differ in length."""
+    ``basic_info.date_of_birth``, the claim age and monthly benefit from
+    ``fixed_income.social_security_ages`` and ``social_security_pia_amounts``, per person,
+    and the savings at the start (`start_savings`). None for any other schema, and when
+    a claim key is missing, a value is malformed or not finite, or the lists are empty or
+    differ in length. Malformed savings leave ``start_savings`` None, not the facts."""
     if schema_version != OWL_SCHEMA or not isinstance(body, Mapping):
         return None
     case = body.get("case")
@@ -232,7 +300,12 @@ def plan_facts(schema_version: str, body: Any) -> Facts | None:
         return None
     if not all(math.isfinite(x) for x in (*ages, *pias)):
         return None
-    return Facts(birth_years=births, claim_ages=ages, pia_monthly=pias)
+    return Facts(
+        birth_years=births,
+        claim_ages=ages,
+        pia_monthly=pias,
+        start_savings=start_savings(case),
+    )
 
 
 # what the rules read from a row ------------------------------------------------------
@@ -339,6 +412,51 @@ def rmd_rows(rows: Sequence[Row], t: Thresholds = T) -> list[Row]:
 
 def _living(row: Row) -> list[int]:
     return [a for a in _g(row, "ages") if a is not None]
+
+
+def _success(metrics: Mapping[str, float] | None) -> float | None:
+    """The probability of success; None when it is missing. Raises ValueError when it
+    is not finite or not between 0 and 1."""
+    success = metrics.get("probability_of_success") if metrics else None
+    if success is None:
+        return None
+    success = float(success)
+    if not math.isfinite(success) or not 0.0 <= success <= 1.0:
+        raise ValueError(f"probability_of_success is {success!r}")
+    return success
+
+
+def below_success_line(success: float, t: Thresholds = T) -> bool:
+    """Shortfall risk's test: the probability of success, to 6 digits, under
+    ``t.sr_success``."""
+    return round(success, 6) < t.sr_success - EPS
+
+
+def spending_gap(row: Row) -> float:
+    """What savings carry in the year, before tax: the need plus the base Medicare
+    premium (the premiums less any IRMAA surcharge), less Social Security and other
+    income, at least 0. The engine's need leaves the base premium out; the surcharge
+    depends on the strategy."""
+    spend = _f(row, "need") + _f(row, "medicare_premiums") - _f(row, "irmaa_surcharge")
+    return max(0.0, spend - _f(row, "social_security") - _f(row, "other_income"))
+
+
+def bridge_window(rows: Sequence[Row]) -> tuple[float, int, int, list[float]] | None:
+    """``(full, first, end, weights)``: the household's full yearly benefit (the highest
+    Social Security in the rows), the first plan year with a benefit, the first at the
+    full benefit (within `BENEFIT_TOL`; a year with no benefit is never at it), and the
+    weight of each year before ``end``: the share of the full benefit not yet paid. None
+    with no benefit in any year, or the full benefit in the first."""
+    paid = [_f(r, "social_security") for r in rows]
+    full = max(paid, default=0.0)
+    if full <= CENT:
+        return None
+    end = next(i for i, x in enumerate(paid) if x > CENT and x >= full - BENEFIT_TOL)
+    if end == 0:
+        return None
+    first = next(i for i, x in enumerate(paid) if x > CENT)
+    weights = [max(0.0, 1.0 - x / full) for x in paid[:end]]
+    return full, first, end, weights
 
 
 def _measure(weakness_id: str, present: bool, value: float) -> Measure:
@@ -481,15 +599,12 @@ def shortfall_risk(
 
     None when the metric is missing. A success that is not finite or not between 0 and
     1 raises ValueError."""
-    success = metrics.get("probability_of_success") if metrics else None
+    success = _success(metrics)
     if success is None:
         return None
-    success = float(success)
-    if not math.isfinite(success) or not 0.0 <= success <= 1.0:
-        raise ValueError(f"probability_of_success is {success!r}")
     if detail is not None:
         detail.update(success=success)
-    return _measure("shortfall_risk", round(success, 6) < t.sr_success - EPS, 1.0 - success)
+    return _measure("shortfall_risk", below_success_line(success, t), 1.0 - success)
 
 
 def rmd_pressure(
@@ -573,40 +688,44 @@ def ss_bridge(
     t: Thresholds = T,
     detail: dict | None = None,
 ) -> Measure | None:
-    """The years from the earliest Social Security claim still to come to
-    ``t.br_delay_age``, at least 0. A claim is still to come when the person has a
-    benefit and their claim falls in the plan's first year or later; the earliest by
-    age is read, a tie going to the first person. Present when that claim is at
-    ``t.br_claim_age`` or earlier and the claimant lives in the plan to
-    ``t.br_horizon_age`` or later: the rows cannot rerun the plan, so living that long
-    stands in for "delaying would pay".
+    """The bridge's draw on savings: the spending savings carry before Social Security
+    is paid in full (`spending_gap`), as a share of the savings at the start. Each year
+    before the first year at the household's full benefit counts by the share of that
+    benefit not yet paid (`bridge_window`): a year with no benefit counts in full, a
+    year with half of it counts half. Present when the share is ``t.br_share`` or more
+    and the plan has shortfall risk (`below_success_line`): the rows cannot rerun the
+    plan with a shorter bridge, so the plan's own risk stands in for "the drawdown
+    raises the shortfall risk".
 
-    None: no rows, no plan facts, or no claim still to come. Plan facts that name a
-    different number of people from the rows raise `RowsError`."""
+    None: no rows, no savings at the start, no probability of success, no Social
+    Security in any year, or the full benefit in the first year. A success that is not
+    finite or not between 0 and 1 raises ValueError."""
     if not rows:
         return None
     rows = check_rows(rows)
-    if facts is None:
+    savings = None if facts is None else facts.start_savings
+    if savings is None or not math.isfinite(savings) or savings <= CENT:
         return None
-    if len(facts.claim_ages) != len(_g(rows[0], "ages")):
-        raise RowsError("the plan facts and the rows name different numbers of people")
-    first = int(_g(rows[0], "year"))
-    pending = [
-        (age, p)
-        for p, (age, pia, born) in enumerate(
-            zip(facts.claim_ages, facts.pia_monthly, facts.birth_years, strict=True)
-        )
-        if pia > 0 and born + age >= first - EPS
-    ]
-    if not pending:
+    success = _success(metrics)
+    if success is None:
         return None
-    age, p = min(pending)
-    alive = [_g(r, "ages")[p] for r in rows if _g(r, "ages")[p] is not None]
-    horizon = alive[-1] if alive else 0
-    present = age <= t.br_claim_age + EPS and horizon >= t.br_horizon_age - EPS
+    found = bridge_window(rows)
+    if found is None:
+        return None
+    _, first, end, weights = found
+    drawn = sum(spending_gap(r) * w for r, w in zip(rows[:end], weights, strict=True))
+    share = drawn / savings
+    present = share >= t.br_share - EPS and below_success_line(success, t)
     if detail is not None:
-        detail.update(claim_age=age, claimant=p, horizon_age=horizon)
-    return _measure("ss_bridge", present, max(0.0, t.br_delay_age - age))
+        detail.update(
+            years=sum(weights),
+            first=first,
+            end=end,
+            drawn=drawn,
+            savings=savings,
+            success=success,
+        )
+    return _measure("ss_bridge", present, share)
 
 
 Rule = Callable[..., Measure | None]

@@ -162,9 +162,12 @@ That is 18 of 77 specs kept. 55 are out because the person is still working in s
 draws, 3 because of a data gap and 1 because the client holds an inherited IRA. Of the
 four claims the 18 specs test as primary, only shortfall risk was measured at this
 page's date, by a stand-in rule with its own threshold (15% failure; the benchmark fires
-below 75% success). Since MVP1 step 4 the interim rules measure all four on Owl until
-the supplied weakness library arrives; their scores on the 144 benchmark records are in
-[benchmark/mvp1/weakness_table.md](../../benchmark/mvp1/weakness_table.md).
+below 75% success). Since MVP1 step 4 the interim rules measure three of the four on Owl
+until the supplied weakness library arrives; their scores on the 144 benchmark records
+are in [benchmark/mvp1/weakness_table.md](../../benchmark/mvp1/weakness_table.md). The
+fourth, the bridge to Social Security, is a claim made early although a later claim
+would pay. Since interim-0.2 the interim rule of that name measures the savings drawdown
+before Social Security instead, and the table follows the claim with a diagnostic.
 
 **Options for people still working**, with what each costs:
 

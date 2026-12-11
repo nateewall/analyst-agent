@@ -3,11 +3,11 @@
  "versions": {
   "engine": "owl-2026.11.19+adapter7+replay4-v0hb0hr20261210",
   "library": "owl-placeholder-1",
-  "weaknesses": "interim-0.1"
+  "weaknesses": "interim-0.2"
  },
  "market_set": "loop-v0",
  "workers": 3,
- "total_s": 434.0,
+ "total_s": 321.9,
  "replay_table": {
   "engine": "owl-2026.11.19+adapter7+replay4-v0hb0hr20261210",
   "differ": []
@@ -1177,66 +1177,199 @@
   "ss_bridge": {
    "records": 144,
    "funded": 112,
-   "label": 144,
-   "label_funded": 112,
-   "label_short": 32,
-   "checker": 144,
-   "checker_funded": 112,
-   "checker_short": 32,
+   "label": null,
+   "label_funded": null,
+   "label_short": null,
+   "checker": null,
+   "checker_funded": null,
+   "checker_short": null,
    "none_base": 36,
    "none_one_plan_only": 0,
-   "confirm_with_checker": {
-    "agree": 0,
-    "disagree": 0,
-    "checker_agrees": 0
-   },
-   "by_label_class": {
-    "present (primary)": {
-     "present": 16,
-     "absent": 0,
-     "none": 0
-    },
-    "present (secondary)": {
-     "present": 0,
-     "absent": 0,
-     "none": 0
-    },
-    "absent (primary)": {
-     "present": 0,
-     "absent": 0,
-     "none": 0
-    },
-    "absent (secondary)": {
-     "present": 0,
-     "absent": 0,
-     "none": 0
-    },
-    "not listed": {
-     "present": 0,
-     "absent": 92,
-     "none": 36
-    }
-   },
-   "vs_checker": {
-    "both": 16,
-    "rule_only": 0,
-    "checker_only": 0,
-    "neither": 128
-   },
+   "confirm_with_checker": {},
+   "by_label_class": {},
+   "vs_checker": {},
    "statuses": {
     "resolved": 0,
-    "remaining": 16,
+    "remaining": 30,
     "new": 0,
-    "absent": 128
+    "absent": 114
    },
    "statuses_funded": {
     "resolved": 0,
-    "remaining": 8,
+    "remaining": 6,
     "new": 0,
-    "absent": 104
+    "absent": 106
    },
    "disagree_label": [],
    "disagree_checker": []
+  }
+ },
+ "br_diagnostic": {
+  "records": 144,
+  "funded": 112,
+  "label": 144,
+  "label_funded": 112,
+  "label_short": 32,
+  "checker": 144,
+  "checker_funded": 112,
+  "checker_short": 32,
+  "present": 16,
+  "none": 36,
+  "vs_rule": {
+   "both": 1,
+   "earlier_only": 15,
+   "rule_only": 29,
+   "neither": 99
+  },
+  "vs_rule_records": {
+   "both": [
+    "SR-7_r4"
+   ],
+   "earlier_only": [
+    "BR-7_r0",
+    "BR-7_r1",
+    "BR-7_r2",
+    "BR-7_r3",
+    "BR-7_r4",
+    "BR-7_r5",
+    "BR-7_r6",
+    "BR-7_r7",
+    "SR-7_r0",
+    "SR-7_r1",
+    "SR-7_r2",
+    "SR-7_r3",
+    "SR-7_r5",
+    "SR-7_r6",
+    "SR-7_r7"
+   ]
+  },
+  "by_spec": {
+   "BR-7": {
+    "label": "present (primary)",
+    "records": 8,
+    "checker": 8,
+    "earlier": 8,
+    "rule": 0
+   },
+   "BU-1": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "BU-2": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "BU-3": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "BU-4": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "BU-5": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "IV-1": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "IV-2": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "IV-3": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "IV-4": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "IV-5": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "IV-7": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "SR-1": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 7
+   },
+   "SR-2": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 6
+   },
+   "SR-3": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 0
+   },
+   "SR-4": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 8
+   },
+   "SR-5": {
+    "label": "not listed",
+    "records": 8,
+    "checker": 0,
+    "earlier": 0,
+    "rule": 8
+   },
+   "SR-7": {
+    "label": "present (primary)",
+    "records": 8,
+    "checker": 8,
+    "earlier": 8,
+    "rule": 1
+   }
   }
  },
  "rows": [
@@ -1368,19 +1501,32 @@
      "checker": true,
      "checker_detail": "fix +286559, success 0.98->1.00",
      "base": {
-      "present": true,
-      "value": 5.75
+      "present": false,
+      "value": 0.14
      },
      "optimized": {
-      "present": true,
-      "value": 5.75
+      "present": false,
+      "value": 0.14
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 64.25,
-      "horizon_age": 95
+      "years": 3.333333,
+      "first": 3,
+      "end": 4,
+      "drawn": 313685.306797,
+      "savings": 2233036.157,
+      "success": 0.849
      },
      "optimized_detail": {
+      "years": 3.333333,
+      "first": 3,
+      "end": 4,
+      "drawn": 313685.306797,
+      "savings": 2233036.157,
+      "success": 0.86
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 64.25,
       "horizon_age": 95
      }
@@ -1515,19 +1661,32 @@
      "checker": true,
      "checker_detail": "fix +213697, success 0.96->1.00",
      "base": {
-      "present": true,
-      "value": 5.58
+      "present": false,
+      "value": 0.148
      },
      "optimized": {
-      "present": true,
-      "value": 5.58
+      "present": false,
+      "value": 0.148
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 64.416667,
-      "horizon_age": 95
+      "years": 3.5,
+      "first": 3,
+      "end": 4,
+      "drawn": 279758.243144,
+      "savings": 1891940.474,
+      "success": 0.737
      },
      "optimized_detail": {
+      "years": 3.5,
+      "first": 3,
+      "end": 4,
+      "drawn": 279758.243144,
+      "savings": 1891940.474,
+      "success": 0.741
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 64.416667,
       "horizon_age": 95
      }
@@ -1668,19 +1827,32 @@
      "checker": true,
      "checker_detail": "fix +168345, success 0.93->0.98",
      "base": {
-      "present": true,
-      "value": 5.0
+      "present": false,
+      "value": 0.29
      },
      "optimized": {
-      "present": true,
-      "value": 5.0
+      "present": false,
+      "value": 0.29
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 65.0,
-      "horizon_age": 95
+      "years": 5.261214,
+      "first": 4,
+      "end": 8,
+      "drawn": 464011.700712,
+      "savings": 1600378.463,
+      "success": 0.642
      },
      "optimized_detail": {
+      "years": 5.261214,
+      "first": 4,
+      "end": 8,
+      "drawn": 464011.700712,
+      "savings": 1600378.463,
+      "success": 0.658
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 65.0,
       "horizon_age": 95
      }
@@ -1821,19 +1993,32 @@
      "checker": true,
      "checker_detail": "fix +210230, success 1.00->1.00",
      "base": {
-      "present": true,
-      "value": 5.5
+      "present": false,
+      "value": 0.189
      },
      "optimized": {
-      "present": true,
-      "value": 5.5
+      "present": false,
+      "value": 0.189
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 64.5,
-      "horizon_age": 95
+      "years": 4.583333,
+      "first": 3,
+      "end": 7,
+      "drawn": 299303.05031,
+      "savings": 1581943.067,
+      "success": 0.973
      },
      "optimized_detail": {
+      "years": 4.583333,
+      "first": 3,
+      "end": 7,
+      "drawn": 299303.05031,
+      "savings": 1581943.067,
+      "success": 0.969
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 64.5,
       "horizon_age": 95
      }
@@ -1968,19 +2153,32 @@
      "checker": true,
      "checker_detail": "fix +249504, success 0.98->1.00",
      "base": {
-      "present": true,
-      "value": 5.75
+      "present": false,
+      "value": 0.116
      },
      "optimized": {
-      "present": true,
-      "value": 5.75
+      "present": false,
+      "value": 0.116
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 64.25,
-      "horizon_age": 95
+      "years": 3.333333,
+      "first": 3,
+      "end": 4,
+      "drawn": 273091.259271,
+      "savings": 2359305.837,
+      "success": 0.929
      },
      "optimized_detail": {
+      "years": 3.333333,
+      "first": 3,
+      "end": 4,
+      "drawn": 273091.259271,
+      "savings": 2359305.837,
+      "success": 0.928
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 64.25,
       "horizon_age": 95
      }
@@ -2121,19 +2319,32 @@
      "checker": true,
      "checker_detail": "fix +178806, success 0.96->0.99",
      "base": {
-      "present": true,
-      "value": 5.33
+      "present": false,
+      "value": 0.209
      },
      "optimized": {
-      "present": true,
-      "value": 5.33
+      "present": false,
+      "value": 0.209
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 64.666667,
-      "horizon_age": 95
+      "years": 5.083542,
+      "first": 3,
+      "end": 8,
+      "drawn": 430874.246821,
+      "savings": 2065247.028,
+      "success": 0.798
      },
      "optimized_detail": {
+      "years": 5.083542,
+      "first": 3,
+      "end": 8,
+      "drawn": 430874.246821,
+      "savings": 2065247.028,
+      "success": 0.801
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 64.666667,
       "horizon_age": 95
      }
@@ -2268,19 +2479,32 @@
      "checker": true,
      "checker_detail": "fix +349038, success 0.94->0.99",
      "base": {
-      "present": true,
-      "value": 5.67
+      "present": false,
+      "value": 0.186
      },
      "optimized": {
-      "present": true,
-      "value": 5.67
+      "present": false,
+      "value": 0.186
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 64.333333,
-      "horizon_age": 95
+      "years": 3.416667,
+      "first": 3,
+      "end": 4,
+      "drawn": 346558.353423,
+      "savings": 1867610.785,
+      "success": 0.627
      },
      "optimized_detail": {
+      "years": 3.416667,
+      "first": 3,
+      "end": 4,
+      "drawn": 346558.353423,
+      "savings": 1867610.785,
+      "success": 0.651
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 64.333333,
       "horizon_age": 95
      }
@@ -2421,19 +2645,32 @@
      "checker": true,
      "checker_detail": "fix +194783, success 0.98->1.00",
      "base": {
-      "present": true,
-      "value": 5.67
+      "present": false,
+      "value": 0.152
      },
      "optimized": {
-      "present": true,
-      "value": 5.67
+      "present": false,
+      "value": 0.152
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 64.333333,
-      "horizon_age": 95
+      "years": 4.416667,
+      "first": 3,
+      "end": 7,
+      "drawn": 351730.736111,
+      "savings": 2321624.582,
+      "success": 0.855
      },
      "optimized_detail": {
+      "years": 4.416667,
+      "first": 3,
+      "end": 7,
+      "drawn": 351730.736111,
+      "savings": 2321624.582,
+      "success": 0.86
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 64.333333,
       "horizon_age": 95
      }
@@ -2565,13 +2802,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -2700,13 +2946,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -2835,13 +3090,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -2970,13 +3234,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -3105,13 +3378,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -3240,13 +3522,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -3375,13 +3666,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -3510,13 +3810,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -3645,13 +3954,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -3780,13 +4098,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -3915,13 +4242,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -4050,13 +4386,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -4185,13 +4530,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -4320,13 +4674,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -4455,13 +4818,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -4590,13 +4962,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -4725,13 +5106,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -4860,13 +5250,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -4995,13 +5394,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -5130,13 +5538,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -5265,13 +5682,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -5400,13 +5826,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -5535,13 +5970,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -5670,13 +6114,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -5805,13 +6258,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -5938,18 +6400,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.33
+      "value": 0.052
      },
      "optimized": {
       "present": false,
-      "value": 3.33
+      "value": 0.052
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.666667,
-      "horizon_age": 91
+      "years": 1.240975,
+      "first": 0,
+      "end": 4,
+      "drawn": 138249.443802,
+      "savings": 2637082.945,
+      "success": 0.591
      },
      "optimized_detail": {
+      "years": 1.240975,
+      "first": 0,
+      "end": 4,
+      "drawn": 138249.443802,
+      "savings": 2637082.945,
+      "success": 0.603
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.666667,
       "horizon_age": 91
      }
@@ -6079,18 +6554,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.33
+      "value": 0.051
      },
      "optimized": {
       "present": false,
-      "value": 3.33
+      "value": 0.051
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.666667,
-      "horizon_age": 91
+      "years": 1.240601,
+      "first": 0,
+      "end": 4,
+      "drawn": 136984.37707,
+      "savings": 2686146.566,
+      "success": 0.625
      },
      "optimized_detail": {
+      "years": 1.240601,
+      "first": 0,
+      "end": 4,
+      "drawn": 136984.37707,
+      "savings": 2686146.566,
+      "success": 0.632
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.666667,
       "horizon_age": 91
      }
@@ -6222,13 +6710,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -6355,18 +6852,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.17
+      "value": 0.041
      },
      "optimized": {
       "present": false,
-      "value": 3.17
+      "value": 0.041
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.833333,
-      "horizon_age": 91
+      "years": 0.95646,
+      "first": 0,
+      "end": 3,
+      "drawn": 113370.955139,
+      "savings": 2742038.1,
+      "success": 0.595
      },
      "optimized_detail": {
+      "years": 0.95646,
+      "first": 0,
+      "end": 3,
+      "drawn": 113370.955139,
+      "savings": 2742038.1,
+      "success": 0.599
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.833333,
       "horizon_age": 91
      }
@@ -6496,18 +7006,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.5
+      "value": 0.021
      },
      "optimized": {
       "present": false,
-      "value": 3.5
+      "value": 0.021
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.5,
-      "horizon_age": 92
+      "years": 0.519895,
+      "first": 0,
+      "end": 2,
+      "drawn": 58627.660022,
+      "savings": 2772818.193,
+      "success": 0.63
      },
      "optimized_detail": {
+      "years": 0.519895,
+      "first": 0,
+      "end": 2,
+      "drawn": 58627.660022,
+      "savings": 2772818.193,
+      "success": 0.633
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.5,
       "horizon_age": 92
      }
@@ -6639,13 +7162,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -6774,13 +7306,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -6909,13 +7450,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -7044,13 +7594,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -7179,13 +7738,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -7314,13 +7882,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -7449,13 +8026,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -7584,13 +8170,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -7719,13 +8314,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -7854,13 +8458,22 @@
      "optimized": null,
      "status": "absent",
      "base_detail": {
-      "claim_age": null,
-      "horizon_age": null
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
      },
      "optimized_detail": {
-      "claim_age": null,
-      "horizon_age": null
-     }
+      "years": null,
+      "first": null,
+      "end": null,
+      "drawn": null,
+      "savings": null,
+      "success": null
+     },
+     "claim_timing": null
     }
    }
   },
@@ -7993,18 +8606,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.0
+      "value": 0.303
      },
      "optimized": {
       "present": false,
-      "value": 1.0
+      "value": 0.303
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.0,
-      "horizon_age": 95
+      "years": 7.083333,
+      "first": 7,
+      "end": 8,
+      "drawn": 703925.031667,
+      "savings": 2324338.57,
+      "success": 0.777
      },
      "optimized_detail": {
+      "years": 7.083333,
+      "first": 7,
+      "end": 8,
+      "drawn": 703925.031667,
+      "savings": 2324338.57,
+      "success": 0.79
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
      }
@@ -8146,18 +8772,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.478
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.478
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 11.487031,
+      "first": 10,
+      "end": 14,
+      "drawn": 999824.436374,
+      "savings": 2090180.632,
+      "success": 0.974
      },
      "optimized_detail": {
+      "years": 11.487031,
+      "first": 10,
+      "end": 14,
+      "drawn": 999824.436374,
+      "savings": 2090180.632,
+      "success": 0.974
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -8293,18 +8932,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.471
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.471
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.370802,
+      "first": 9,
+      "end": 11,
+      "drawn": 887386.296662,
+      "savings": 1885779.374,
+      "success": 0.629
      },
      "optimized_detail": {
+      "years": 9.370802,
+      "first": 9,
+      "end": 11,
+      "drawn": 887386.296662,
+      "savings": 1885779.374,
+      "success": 0.642
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -8440,18 +9092,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.271
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.271
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 8.370764,
+      "first": 8,
+      "end": 10,
+      "drawn": 815851.470396,
+      "savings": 3005658.369,
+      "success": 1.0
      },
      "optimized_detail": {
+      "years": 8.370764,
+      "first": 8,
+      "end": 10,
+      "drawn": 815851.470396,
+      "savings": 3005658.369,
+      "success": 1.0
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -8593,18 +9258,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.393
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.393
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.23286,
+      "first": 8,
+      "end": 13,
+      "drawn": 1109939.312076,
+      "savings": 2821159.533,
+      "success": 0.808
      },
      "optimized_detail": {
+      "years": 9.23286,
+      "first": 8,
+      "end": 13,
+      "drawn": 1109939.312076,
+      "savings": 2821159.533,
+      "success": 0.824
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -8746,18 +9424,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.465
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.465
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 10.411699,
+      "first": 9,
+      "end": 13,
+      "drawn": 1260118.786019,
+      "savings": 2710266.134,
+      "success": 0.678
      },
      "optimized_detail": {
+      "years": 10.411699,
+      "first": 9,
+      "end": 13,
+      "drawn": 1260118.786019,
+      "savings": 2710266.134,
+      "success": 0.702
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -8899,18 +9590,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.521
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.521
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 11.077471,
+      "first": 10,
+      "end": 13,
+      "drawn": 1060140.744341,
+      "savings": 2036648.001,
+      "success": 0.891
      },
      "optimized_detail": {
+      "years": 11.077471,
+      "first": 10,
+      "end": 13,
+      "drawn": 1060140.744341,
+      "savings": 2036648.001,
+      "success": 0.896
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -9046,18 +9750,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.408
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.408
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 8.083333,
+      "first": 8,
+      "end": 9,
+      "drawn": 952555.485,
+      "savings": 2336761.374,
+      "success": 0.965
      },
      "optimized_detail": {
+      "years": 8.083333,
+      "first": 8,
+      "end": 9,
+      "drawn": 952555.485,
+      "savings": 2336761.374,
+      "success": 0.967
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -9193,18 +9910,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.75
+      "value": 0.17
      },
      "optimized": {
       "present": false,
-      "value": 3.75
+      "value": 0.17
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.25,
-      "horizon_age": 95
+      "years": 3.581634,
+      "first": 2,
+      "end": 6,
+      "drawn": 404238.983609,
+      "savings": 2382390.973,
+      "success": 0.677
      },
      "optimized_detail": {
+      "years": 3.581634,
+      "first": 2,
+      "end": 6,
+      "drawn": 404238.983609,
+      "savings": 2382390.973,
+      "success": 0.688
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.25,
       "horizon_age": 95
      }
@@ -9340,18 +10070,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.75
+      "value": 0.098
      },
      "optimized": {
       "present": false,
-      "value": 3.75
+      "value": 0.098
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.25,
-      "horizon_age": 95
+      "years": 2.776395,
+      "first": 2,
+      "end": 4,
+      "drawn": 240062.440821,
+      "savings": 2455409.846,
+      "success": 0.993
      },
      "optimized_detail": {
+      "years": 2.776395,
+      "first": 2,
+      "end": 4,
+      "drawn": 240062.440821,
+      "savings": 2455409.846,
+      "success": 0.992
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.25,
       "horizon_age": 95
      }
@@ -9487,18 +10230,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.5
+      "value": 0.117
      },
      "optimized": {
       "present": false,
-      "value": 3.5
+      "value": 0.117
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.5,
-      "horizon_age": 95
+      "years": 3.916667,
+      "first": 2,
+      "end": 7,
+      "drawn": 343022.055543,
+      "savings": 2943575.656,
+      "success": 0.986
      },
      "optimized_detail": {
+      "years": 3.916667,
+      "first": 2,
+      "end": 7,
+      "drawn": 343022.055543,
+      "savings": 2943575.656,
+      "success": 0.985
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.5,
       "horizon_age": 95
      }
@@ -9634,18 +10390,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 2.83
+      "value": 0.172
      },
      "optimized": {
       "present": false,
-      "value": 2.83
+      "value": 0.172
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 67.166667,
-      "horizon_age": 95
+      "years": 3.25,
+      "first": 3,
+      "end": 4,
+      "drawn": 326835.505,
+      "savings": 1896522.485,
+      "success": 0.732
      },
      "optimized_detail": {
+      "years": 3.25,
+      "first": 3,
+      "end": 4,
+      "drawn": 326835.505,
+      "savings": 1896522.485,
+      "success": 0.747
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.166667,
       "horizon_age": 95
      }
@@ -9781,18 +10550,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.58
+      "value": 0.147
      },
      "optimized": {
       "present": false,
-      "value": 3.58
+      "value": 0.147
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.416667,
-      "horizon_age": 95
+      "years": 3.281698,
+      "first": 2,
+      "end": 5,
+      "drawn": 358672.257788,
+      "savings": 2438938.67,
+      "success": 0.727
      },
      "optimized_detail": {
+      "years": 3.281698,
+      "first": 2,
+      "end": 5,
+      "drawn": 358672.257788,
+      "savings": 2438938.67,
+      "success": 0.735
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.416667,
       "horizon_age": 95
      }
@@ -9928,18 +10710,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.58
+      "value": 0.106
      },
      "optimized": {
       "present": false,
-      "value": 3.58
+      "value": 0.106
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.416667,
-      "horizon_age": 95
+      "years": 2.869454,
+      "first": 2,
+      "end": 4,
+      "drawn": 278269.768673,
+      "savings": 2619143.263,
+      "success": 0.898
      },
      "optimized_detail": {
+      "years": 2.869454,
+      "first": 2,
+      "end": 4,
+      "drawn": 278269.768673,
+      "savings": 2619143.263,
+      "success": 0.898
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.416667,
       "horizon_age": 95
      }
@@ -10075,18 +10870,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.75
+      "value": 0.144
      },
      "optimized": {
       "present": false,
-      "value": 3.75
+      "value": 0.144
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.25,
-      "horizon_age": 95
+      "years": 3.666911,
+      "first": 2,
+      "end": 7,
+      "drawn": 272012.188541,
+      "savings": 1890463.444,
+      "success": 0.89
      },
      "optimized_detail": {
+      "years": 3.666911,
+      "first": 2,
+      "end": 7,
+      "drawn": 272012.188541,
+      "savings": 1890463.444,
+      "success": 0.889
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.25,
       "horizon_age": 95
      }
@@ -10222,18 +11030,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.08
+      "value": 0.121
      },
      "optimized": {
       "present": false,
-      "value": 3.08
+      "value": 0.121
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.916667,
-      "horizon_age": 95
+      "years": 3.337031,
+      "first": 3,
+      "end": 4,
+      "drawn": 361793.140901,
+      "savings": 2977853.537,
+      "success": 0.916
      },
      "optimized_detail": {
+      "years": 3.337031,
+      "first": 3,
+      "end": 4,
+      "drawn": 361793.140901,
+      "savings": 2977853.537,
+      "success": 0.918
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.916667,
       "horizon_age": 95
      }
@@ -10369,18 +11190,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.5
+      "value": 0.085
      },
      "optimized": {
       "present": false,
-      "value": 3.5
+      "value": 0.085
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.5,
-      "horizon_age": 95
+      "years": 1.916717,
+      "first": 1,
+      "end": 3,
+      "drawn": 220862.691705,
+      "savings": 2592605.236,
+      "success": 0.889
      },
      "optimized_detail": {
+      "years": 1.916717,
+      "first": 1,
+      "end": 3,
+      "drawn": 220862.691705,
+      "savings": 2592605.236,
+      "success": 0.893
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.5,
       "horizon_age": 95
      }
@@ -10516,18 +11350,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.83
+      "value": 0.071
      },
      "optimized": {
       "present": false,
-      "value": 3.83
+      "value": 0.071
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.166667,
-      "horizon_age": 95
+      "years": 2.583728,
+      "first": 1,
+      "end": 6,
+      "drawn": 200238.512354,
+      "savings": 2815485.63,
+      "success": 0.995
      },
      "optimized_detail": {
+      "years": 2.583728,
+      "first": 1,
+      "end": 6,
+      "drawn": 200238.512354,
+      "savings": 2815485.63,
+      "success": 0.995
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.166667,
       "horizon_age": 95
      }
@@ -10663,18 +11510,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.33
+      "value": 0.065
      },
      "optimized": {
       "present": false,
-      "value": 3.33
+      "value": 0.065
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.666667,
-      "horizon_age": 95
+      "years": 1.75,
+      "first": 1,
+      "end": 2,
+      "drawn": 164620.675577,
+      "savings": 2533136.957,
+      "success": 0.994
      },
      "optimized_detail": {
+      "years": 1.75,
+      "first": 1,
+      "end": 2,
+      "drawn": 164620.675577,
+      "savings": 2533136.957,
+      "success": 0.993
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.666667,
       "horizon_age": 95
      }
@@ -10810,18 +11670,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.5
+      "value": 0.121
      },
      "optimized": {
       "present": false,
-      "value": 3.5
+      "value": 0.121
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.5,
-      "horizon_age": 95
+      "years": 3.05595,
+      "first": 1,
+      "end": 6,
+      "drawn": 280487.943741,
+      "savings": 2316202.383,
+      "success": 0.737
      },
      "optimized_detail": {
+      "years": 3.05595,
+      "first": 1,
+      "end": 6,
+      "drawn": 280487.943741,
+      "savings": 2316202.383,
+      "success": 0.744
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.5,
       "horizon_age": 95
      }
@@ -10957,18 +11830,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.17
+      "value": 0.101
      },
      "optimized": {
       "present": false,
-      "value": 3.17
+      "value": 0.101
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.833333,
-      "horizon_age": 95
+      "years": 2.583499,
+      "first": 1,
+      "end": 4,
+      "drawn": 309597.911442,
+      "savings": 3076533.249,
+      "success": 0.739
      },
      "optimized_detail": {
+      "years": 2.583499,
+      "first": 1,
+      "end": 4,
+      "drawn": 309597.911442,
+      "savings": 3076533.249,
+      "success": 0.739
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.833333,
       "horizon_age": 95
      }
@@ -11104,18 +11990,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.67
+      "value": 0.061
      },
      "optimized": {
       "present": false,
-      "value": 3.67
+      "value": 0.061
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.333333,
-      "horizon_age": 95
+      "years": 1.416667,
+      "first": 1,
+      "end": 2,
+      "drawn": 165076.499499,
+      "savings": 2688478.514,
+      "success": 0.724
      },
      "optimized_detail": {
+      "years": 1.416667,
+      "first": 1,
+      "end": 2,
+      "drawn": 165076.499499,
+      "savings": 2688478.514,
+      "success": 0.723
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.333333,
       "horizon_age": 95
      }
@@ -11251,18 +12150,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.5
+      "value": 0.069
      },
      "optimized": {
       "present": false,
-      "value": 3.5
+      "value": 0.069
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.5,
-      "horizon_age": 95
+      "years": 1.916719,
+      "first": 1,
+      "end": 3,
+      "drawn": 157712.715288,
+      "savings": 2302175.435,
+      "success": 0.994
      },
      "optimized_detail": {
+      "years": 1.916719,
+      "first": 1,
+      "end": 3,
+      "drawn": 157712.715288,
+      "savings": 2302175.435,
+      "success": 0.994
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.5,
       "horizon_age": 95
      }
@@ -11398,18 +12310,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 3.42
+      "value": 0.09
      },
      "optimized": {
       "present": false,
-      "value": 3.42
+      "value": 0.09
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 66.583333,
-      "horizon_age": 95
+      "years": 2.000073,
+      "first": 1,
+      "end": 3,
+      "drawn": 243024.471237,
+      "savings": 2709871.277,
+      "success": 0.704
      },
      "optimized_detail": {
+      "years": 2.000073,
+      "first": 1,
+      "end": 3,
+      "drawn": 243024.471237,
+      "savings": 2709871.277,
+      "success": 0.704
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 66.583333,
       "horizon_age": 95
      }
@@ -11545,18 +12470,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.317
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.317
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 509095.655833,
+      "savings": 1605830.522,
+      "success": 1.0
      },
      "optimized_detail": {
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 509095.655833,
+      "savings": 1605830.522,
+      "success": 1.0
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -11692,18 +12630,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.36
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.36
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 10.083333,
+      "first": 10,
+      "end": 11,
+      "drawn": 589978.7875,
+      "savings": 1636653.671,
+      "success": 0.994
      },
      "optimized_detail": {
+      "years": 10.083333,
+      "first": 10,
+      "end": 11,
+      "drawn": 589978.7875,
+      "savings": 1636653.671,
+      "success": 0.994
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -11839,18 +12790,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.304
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.304
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 484586.550833,
+      "savings": 1593537.887,
+      "success": 0.996
      },
      "optimized_detail": {
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 484586.550833,
+      "savings": 1593537.887,
+      "success": 0.996
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -11986,18 +12950,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.0
+      "value": 0.322
      },
      "optimized": {
       "present": false,
-      "value": 1.0
+      "value": 0.322
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.0,
-      "horizon_age": 95
+      "years": 8.083333,
+      "first": 8,
+      "end": 9,
+      "drawn": 417064.965,
+      "savings": 1295868.815,
+      "success": 0.99
      },
      "optimized_detail": {
+      "years": 8.083333,
+      "first": 8,
+      "end": 9,
+      "drawn": 417064.965,
+      "savings": 1295868.815,
+      "success": 0.99
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
      }
@@ -12133,18 +13110,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.359
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.359
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 544999.99,
+      "savings": 1519592.849,
+      "success": 0.949
      },
      "optimized_detail": {
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 544999.99,
+      "savings": 1519592.849,
+      "success": 0.95
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -12280,18 +13270,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.344
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.344
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 457809.744167,
+      "savings": 1329765.124,
+      "success": 1.0
      },
      "optimized_detail": {
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 457809.744167,
+      "savings": 1329765.124,
+      "success": 1.0
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -12427,18 +13430,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.347
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.347
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 10.083333,
+      "first": 10,
+      "end": 11,
+      "drawn": 563909.255,
+      "savings": 1626964.765,
+      "success": 0.957
      },
      "optimized_detail": {
+      "years": 10.083333,
+      "first": 10,
+      "end": 11,
+      "drawn": 563909.255,
+      "savings": 1626964.765,
+      "success": 0.958
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -12574,18 +13590,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.4
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.4
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 10.083333,
+      "first": 10,
+      "end": 11,
+      "drawn": 558696.41,
+      "savings": 1396908.316,
+      "success": 0.998
      },
      "optimized_detail": {
+      "years": 10.083333,
+      "first": 10,
+      "end": 11,
+      "drawn": 558696.41,
+      "savings": 1396908.316,
+      "success": 0.998
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -12721,18 +13750,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.293
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.293
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 8.083333,
+      "first": 8,
+      "end": 9,
+      "drawn": 803542.575,
+      "savings": 2745393.616,
+      "success": 0.905
      },
      "optimized_detail": {
+      "years": 8.083333,
+      "first": 8,
+      "end": 9,
+      "drawn": 803542.575,
+      "savings": 2745393.616,
+      "success": 0.916
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -12868,18 +13910,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.0
+      "value": 0.322
      },
      "optimized": {
       "present": false,
-      "value": 1.0
+      "value": 0.322
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.0,
-      "horizon_age": 95
+      "years": 7.574172,
+      "first": 7,
+      "end": 9,
+      "drawn": 730828.061301,
+      "savings": 2270771.437,
+      "success": 0.927
      },
      "optimized_detail": {
+      "years": 7.574172,
+      "first": 7,
+      "end": 9,
+      "drawn": 730828.061301,
+      "savings": 2270771.437,
+      "success": 0.926
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
      }
@@ -13021,18 +14076,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.373
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.373
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.737116,
+      "first": 9,
+      "end": 12,
+      "drawn": 937112.926343,
+      "savings": 2510662.671,
+      "success": 0.967
      },
      "optimized_detail": {
+      "years": 9.737116,
+      "first": 9,
+      "end": 12,
+      "drawn": 937112.926343,
+      "savings": 2510662.671,
+      "success": 0.971
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -13174,18 +14242,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.0
+      "value": 0.327
      },
      "optimized": {
       "present": false,
-      "value": 1.0
+      "value": 0.327
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.0,
-      "horizon_age": 95
+      "years": 9.28826,
+      "first": 8,
+      "end": 13,
+      "drawn": 805304.549279,
+      "savings": 2464057.989,
+      "success": 0.979
      },
      "optimized_detail": {
+      "years": 9.28826,
+      "first": 8,
+      "end": 13,
+      "drawn": 805304.549279,
+      "savings": 2464057.989,
+      "success": 0.98
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
      }
@@ -13327,18 +14408,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.441
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.441
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.658282,
+      "first": 9,
+      "end": 12,
+      "drawn": 1171067.503094,
+      "savings": 2656746.959,
+      "success": 0.631
      },
      "optimized_detail": {
+      "years": 9.658282,
+      "first": 9,
+      "end": 12,
+      "drawn": 1171067.503094,
+      "savings": 2656746.959,
+      "success": 0.655
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -13480,18 +14574,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.0
+      "value": 0.414
      },
      "optimized": {
       "present": false,
-      "value": 1.0
+      "value": 0.414
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.0,
-      "horizon_age": 95
+      "years": 10.36295,
+      "first": 9,
+      "end": 14,
+      "drawn": 1071135.091528,
+      "savings": 2588604.171,
+      "success": 0.759
      },
      "optimized_detail": {
+      "years": 10.36295,
+      "first": 9,
+      "end": 14,
+      "drawn": 1071135.091528,
+      "savings": 2588604.171,
+      "success": 0.776
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
      }
@@ -13633,18 +14740,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.401
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.401
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 11.232975,
+      "first": 10,
+      "end": 15,
+      "drawn": 1044524.37501,
+      "savings": 2604285.201,
+      "success": 0.979
      },
      "optimized_detail": {
+      "years": 11.232975,
+      "first": 10,
+      "end": 15,
+      "drawn": 1044524.37501,
+      "savings": 2604285.201,
+      "success": 0.98
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -13786,18 +14906,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.578
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.578
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 10.945609,
+      "first": 10,
+      "end": 14,
+      "drawn": 1151798.724087,
+      "savings": 1993237.952,
+      "success": 0.825
      },
      "optimized_detail": {
+      "years": 10.945609,
+      "first": 10,
+      "end": 14,
+      "drawn": 1151798.724087,
+      "savings": 1993237.952,
+      "success": 0.837
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -13939,18 +15072,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.428
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.428
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.945469,
+      "first": 9,
+      "end": 13,
+      "drawn": 1061580.291667,
+      "savings": 2477677.106,
+      "success": 0.939
      },
      "optimized_detail": {
+      "years": 9.945469,
+      "first": 9,
+      "end": 13,
+      "drawn": 1061580.291667,
+      "savings": 2477677.106,
+      "success": 0.944
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -14092,18 +15238,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.404
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.404
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 10.658163,
+      "first": 10,
+      "end": 13,
+      "drawn": 1141823.772702,
+      "savings": 2824785.882,
+      "success": 0.943
      },
      "optimized_detail": {
+      "years": 10.658163,
+      "first": 10,
+      "end": 13,
+      "drawn": 1141823.772702,
+      "savings": 2824785.882,
+      "success": 0.949
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -14245,18 +15404,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.44
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.44
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 10.529819,
+      "first": 10,
+      "end": 12,
+      "drawn": 1256419.23138,
+      "savings": 2854021.867,
+      "success": 0.635
      },
      "optimized_detail": {
+      "years": 10.529819,
+      "first": 10,
+      "end": 12,
+      "drawn": 1256419.23138,
+      "savings": 2854021.867,
+      "success": 0.655
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -14398,18 +15570,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.43
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.43
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 10.945843,
+      "first": 10,
+      "end": 14,
+      "drawn": 1344645.876625,
+      "savings": 3123675.303,
+      "success": 0.661
      },
      "optimized_detail": {
+      "years": 10.945843,
+      "first": 10,
+      "end": 14,
+      "drawn": 1344645.876625,
+      "savings": 3123675.303,
+      "success": 0.673
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -14551,18 +15736,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.0
+      "value": 0.363
      },
      "optimized": {
       "present": false,
-      "value": 1.0
+      "value": 0.363
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.0,
-      "horizon_age": 95
+      "years": 10.28824,
+      "first": 9,
+      "end": 14,
+      "drawn": 934728.820194,
+      "savings": 2573664.039,
+      "success": 1.0
      },
      "optimized_detail": {
+      "years": 10.28824,
+      "first": 9,
+      "end": 14,
+      "drawn": 934728.820194,
+      "savings": 2573664.039,
+      "success": 1.0
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
      }
@@ -14698,18 +15896,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.319
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.319
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 8.370772,
+      "first": 8,
+      "end": 10,
+      "drawn": 990428.980914,
+      "savings": 3101677.032,
+      "success": 0.822
      },
      "optimized_detail": {
+      "years": 8.370772,
+      "first": 8,
+      "end": 10,
+      "drawn": 990428.980914,
+      "savings": 3101677.032,
+      "success": 0.828
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -14845,18 +16056,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.0
+      "value": 0.353
      },
      "optimized": {
       "present": false,
-      "value": 0.0
+      "value": 0.353
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 833532.334167,
+      "savings": 2364493.674,
+      "success": 0.948
      },
      "optimized_detail": {
+      "years": 9.083333,
+      "first": 9,
+      "end": 10,
+      "drawn": 833532.334167,
+      "savings": 2364493.674,
+      "success": 0.948
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -14998,18 +16222,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.0
+      "value": 0.363
      },
      "optimized": {
       "present": false,
-      "value": 1.0
+      "value": 0.363
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.0,
-      "horizon_age": 95
+      "years": 9.685999,
+      "first": 9,
+      "end": 12,
+      "drawn": 945089.862844,
+      "savings": 2601825.495,
+      "success": 0.87
      },
      "optimized_detail": {
+      "years": 9.685999,
+      "first": 9,
+      "end": 12,
+      "drawn": 945089.862844,
+      "savings": 2601825.495,
+      "success": 0.877
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
      }
@@ -15144,19 +16381,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.5
+      "present": true,
+      "value": 0.348
      },
      "optimized": {
-      "present": false,
-      "value": 1.5
+      "present": true,
+      "value": 0.348
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.5,
-      "horizon_age": 95
+      "years": 5.818741,
+      "first": 4,
+      "end": 9,
+      "drawn": 433977.924426,
+      "savings": 1245428.511,
+      "success": 0.357
      },
      "optimized_detail": {
+      "years": 5.818741,
+      "first": 4,
+      "end": 9,
+      "drawn": 433977.924426,
+      "savings": 1245428.511,
+      "success": 0.385
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.5,
       "horizon_age": 95
      }
@@ -15291,19 +16541,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.08
+      "present": true,
+      "value": 0.558
      },
      "optimized": {
-      "present": false,
-      "value": 1.08
+      "present": true,
+      "value": 0.558
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.916667,
-      "horizon_age": 95
+      "years": 6.907403,
+      "first": 6,
+      "end": 9,
+      "drawn": 454884.508062,
+      "savings": 815839.909,
+      "success": 0.37
      },
      "optimized_detail": {
+      "years": 6.907403,
+      "first": 6,
+      "end": 9,
+      "drawn": 454884.508062,
+      "savings": 815839.909,
+      "success": 0.392
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.916667,
       "horizon_age": 95
      }
@@ -15439,18 +16702,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 2.83
+      "value": 0.152
      },
      "optimized": {
       "present": false,
-      "value": 2.83
+      "value": 0.152
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 67.166667,
-      "horizon_age": 95
+      "years": 2.571586,
+      "first": 1,
+      "end": 6,
+      "drawn": 207673.445562,
+      "savings": 1366920.63,
+      "success": 0.381
      },
      "optimized_detail": {
+      "years": 2.571586,
+      "first": 1,
+      "end": 6,
+      "drawn": 207673.445562,
+      "savings": 1366920.63,
+      "success": 0.413
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.166667,
       "horizon_age": 95
      }
@@ -15585,19 +16861,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.92
+      "present": true,
+      "value": 0.253
      },
      "optimized": {
-      "present": false,
-      "value": 2.92
+      "present": true,
+      "value": 0.253
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.083333,
-      "horizon_age": 95
+      "years": 3.327202,
+      "first": 2,
+      "end": 6,
+      "drawn": 253928.32151,
+      "savings": 1001782.328,
+      "success": 0.364
      },
      "optimized_detail": {
+      "years": 3.327202,
+      "first": 2,
+      "end": 6,
+      "drawn": 253928.32151,
+      "savings": 1001782.328,
+      "success": 0.392
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.083333,
       "horizon_age": 95
      }
@@ -15732,19 +17021,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 0.42
+      "present": true,
+      "value": 0.528
      },
      "optimized": {
-      "present": false,
-      "value": 0.42
+      "present": true,
+      "value": 0.528
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 69.583333,
-      "horizon_age": 95
+      "years": 6.838567,
+      "first": 5,
+      "end": 10,
+      "drawn": 458029.06354,
+      "savings": 867770.58,
+      "success": 0.369
      },
      "optimized_detail": {
+      "years": 6.838567,
+      "first": 5,
+      "end": 10,
+      "drawn": 458029.06354,
+      "savings": 867770.58,
+      "success": 0.389
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.583333,
       "horizon_age": 95
      }
@@ -15879,19 +17181,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 0.92
+      "present": true,
+      "value": 0.262
      },
      "optimized": {
-      "present": false,
-      "value": 0.92
+      "present": true,
+      "value": 0.262
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 69.083333,
-      "horizon_age": 95
+      "years": 3.520508,
+      "first": 3,
+      "end": 5,
+      "drawn": 288148.502901,
+      "savings": 1101104.778,
+      "success": 0.355
      },
      "optimized_detail": {
+      "years": 3.520508,
+      "first": 3,
+      "end": 5,
+      "drawn": 288148.502901,
+      "savings": 1101104.778,
+      "success": 0.38
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.083333,
       "horizon_age": 95
      }
@@ -16026,19 +17341,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.17
+      "present": true,
+      "value": 0.338
      },
      "optimized": {
-      "present": false,
-      "value": 1.17
+      "present": true,
+      "value": 0.338
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.833333,
-      "horizon_age": 95
+      "years": 3.916667,
+      "first": 3,
+      "end": 4,
+      "drawn": 362863.621696,
+      "savings": 1072380.591,
+      "success": 0.344
      },
      "optimized_detail": {
+      "years": 3.916667,
+      "first": 3,
+      "end": 4,
+      "drawn": 362863.621696,
+      "savings": 1072380.591,
+      "success": 0.393
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.833333,
       "horizon_age": 95
      }
@@ -16173,19 +17501,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.42
+      "present": true,
+      "value": 0.412
      },
      "optimized": {
-      "present": false,
-      "value": 1.42
+      "present": true,
+      "value": 0.412
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.583333,
-      "horizon_age": 95
+      "years": 6.281743,
+      "first": 5,
+      "end": 8,
+      "drawn": 448558.823333,
+      "savings": 1088852.135,
+      "success": 0.329
      },
      "optimized_detail": {
+      "years": 6.281743,
+      "first": 5,
+      "end": 8,
+      "drawn": 448558.823333,
+      "savings": 1088852.135,
+      "success": 0.363
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.583333,
       "horizon_age": 95
      }
@@ -16320,19 +17661,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 0.58
+      "present": true,
+      "value": 0.329
      },
      "optimized": {
-      "present": false,
-      "value": 0.58
+      "present": true,
+      "value": 0.329
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 69.416667,
-      "horizon_age": 95
+      "years": 5.090634,
+      "first": 4,
+      "end": 7,
+      "drawn": 472276.850937,
+      "savings": 1437057.952,
+      "success": 0.395
      },
      "optimized_detail": {
+      "years": 5.090634,
+      "first": 4,
+      "end": 7,
+      "drawn": 472276.850937,
+      "savings": 1437057.952,
+      "success": 0.426
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.416667,
       "horizon_age": 95
      }
@@ -16473,19 +17827,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.33
+      "present": true,
+      "value": 0.332
      },
      "optimized": {
-      "present": false,
-      "value": 2.33
+      "present": true,
+      "value": 0.332
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.666667,
-      "horizon_age": 95
+      "years": 6.037883,
+      "first": 4,
+      "end": 9,
+      "drawn": 518475.281088,
+      "savings": 1560381.575,
+      "success": 0.414
      },
      "optimized_detail": {
+      "years": 6.037883,
+      "first": 4,
+      "end": 9,
+      "drawn": 518475.281088,
+      "savings": 1560381.575,
+      "success": 0.419
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.666667,
       "horizon_age": 95
      }
@@ -16620,19 +17987,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.08
+      "present": true,
+      "value": 0.378
      },
      "optimized": {
-      "present": false,
-      "value": 1.08
+      "present": true,
+      "value": 0.378
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.916667,
-      "horizon_age": 95
+      "years": 6.325636,
+      "first": 6,
+      "end": 7,
+      "drawn": 604731.609035,
+      "savings": 1601850.41,
+      "success": 0.433
      },
      "optimized_detail": {
+      "years": 6.325636,
+      "first": 6,
+      "end": 7,
+      "drawn": 604731.609035,
+      "savings": 1601850.41,
+      "success": 0.438
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.916667,
       "horizon_age": 95
      }
@@ -16767,19 +18147,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 0.08
+      "present": true,
+      "value": 0.323
      },
      "optimized": {
-      "present": false,
-      "value": 0.08
+      "present": true,
+      "value": 0.323
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 69.916667,
-      "horizon_age": 95
+      "years": 5.288552,
+      "first": 5,
+      "end": 6,
+      "drawn": 450599.95829,
+      "savings": 1395327.827,
+      "success": 0.467
      },
      "optimized_detail": {
+      "years": 5.288552,
+      "first": 5,
+      "end": 6,
+      "drawn": 450599.95829,
+      "savings": 1395327.827,
+      "success": 0.47
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.916667,
       "horizon_age": 95
      }
@@ -16920,19 +18313,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.33
+      "present": true,
+      "value": 0.559
      },
      "optimized": {
-      "present": false,
-      "value": 1.33
+      "present": true,
+      "value": 0.559
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.666667,
-      "horizon_age": 95
+      "years": 7.668643,
+      "first": 6,
+      "end": 10,
+      "drawn": 594690.63287,
+      "savings": 1063046.471,
+      "success": 0.458
      },
      "optimized_detail": {
+      "years": 7.668643,
+      "first": 6,
+      "end": 10,
+      "drawn": 594690.63287,
+      "savings": 1063046.471,
+      "success": 0.458
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.666667,
       "horizon_age": 95
      }
@@ -17067,19 +18473,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.58
+      "present": true,
+      "value": 0.22
      },
      "optimized": {
-      "present": false,
-      "value": 1.58
+      "present": true,
+      "value": 0.22
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.416667,
-      "horizon_age": 95
+      "years": 2.809942,
+      "first": 2,
+      "end": 4,
+      "drawn": 254925.565029,
+      "savings": 1156229.937,
+      "success": 0.434
      },
      "optimized_detail": {
+      "years": 2.809942,
+      "first": 2,
+      "end": 4,
+      "drawn": 254925.565029,
+      "savings": 1156229.937,
+      "success": 0.444
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.416667,
       "horizon_age": 95
      }
@@ -17215,18 +18634,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 2.0
+      "value": 0.23
      },
      "optimized": {
       "present": false,
-      "value": 2.0
+      "value": 0.23
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 68.0,
-      "horizon_age": 95
+      "years": 4.083333,
+      "first": 4,
+      "end": 5,
+      "drawn": 354652.585,
+      "savings": 1540325.777,
+      "success": 0.495
      },
      "optimized_detail": {
+      "years": 4.083333,
+      "first": 4,
+      "end": 5,
+      "drawn": 354652.585,
+      "savings": 1540325.777,
+      "success": 0.495
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.0,
       "horizon_age": 95
      }
@@ -17362,18 +18794,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.5
+      "value": 0.198
      },
      "optimized": {
       "present": false,
-      "value": 1.5
+      "value": 0.198
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 68.5,
-      "horizon_age": 95
+      "years": 3.064424,
+      "first": 2,
+      "end": 4,
+      "drawn": 236103.7519,
+      "savings": 1190005.118,
+      "success": 0.497
      },
      "optimized_detail": {
+      "years": 3.064424,
+      "first": 2,
+      "end": 4,
+      "drawn": 236103.7519,
+      "savings": 1190005.118,
+      "success": 0.501
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.5,
       "horizon_age": 95
      }
@@ -17509,18 +18954,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.25
+      "value": 0.391
      },
      "optimized": {
       "present": false,
-      "value": 0.25
+      "value": 0.391
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.75,
-      "horizon_age": 95
+      "years": 6.833333,
+      "first": 6,
+      "end": 7,
+      "drawn": 711247.285,
+      "savings": 1819919.442,
+      "success": 0.533
      },
      "optimized_detail": {
+      "years": 6.833333,
+      "first": 6,
+      "end": 7,
+      "drawn": 711247.285,
+      "savings": 1819919.442,
+      "success": 0.548
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.75,
       "horizon_age": 95
      }
@@ -17656,18 +19114,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 2.08
+      "value": 0.212
      },
      "optimized": {
       "present": false,
-      "value": 2.08
+      "value": 0.212
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 67.916667,
-      "horizon_age": 95
+      "years": 3.635875,
+      "first": 3,
+      "end": 5,
+      "drawn": 303641.169871,
+      "savings": 1435496.189,
+      "success": 0.541
      },
      "optimized_detail": {
+      "years": 3.635875,
+      "first": 3,
+      "end": 5,
+      "drawn": 303641.169871,
+      "savings": 1435496.189,
+      "success": 0.544
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.916667,
       "horizon_age": 95
      }
@@ -17803,18 +19274,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.33
+      "value": 0.405
      },
      "optimized": {
       "present": false,
-      "value": 1.33
+      "value": 0.405
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 68.666667,
-      "horizon_age": 95
+      "years": 5.362542,
+      "first": 4,
+      "end": 7,
+      "drawn": 453587.024522,
+      "savings": 1120603.737,
+      "success": 0.491
      },
      "optimized_detail": {
+      "years": 5.362542,
+      "first": 4,
+      "end": 7,
+      "drawn": 453587.024522,
+      "savings": 1120603.737,
+      "success": 0.492
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.666667,
       "horizon_age": 95
      }
@@ -17950,18 +19434,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 1.25
+      "value": 0.27
      },
      "optimized": {
       "present": false,
-      "value": 1.25
+      "value": 0.27
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 68.75,
-      "horizon_age": 95
+      "years": 5.053191,
+      "first": 3,
+      "end": 8,
+      "drawn": 408860.588723,
+      "savings": 1513931.999,
+      "success": 0.49
      },
      "optimized_detail": {
+      "years": 5.053191,
+      "first": 3,
+      "end": 8,
+      "drawn": 408860.588723,
+      "savings": 1513931.999,
+      "success": 0.494
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.75,
       "horizon_age": 95
      }
@@ -18097,18 +19594,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.67
+      "value": 0.236
      },
      "optimized": {
       "present": false,
-      "value": 0.67
+      "value": 0.236
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.333333,
-      "horizon_age": 95
+      "years": 4.009727,
+      "first": 3,
+      "end": 6,
+      "drawn": 355260.000431,
+      "savings": 1508183.381,
+      "success": 0.516
      },
      "optimized_detail": {
+      "years": 4.009727,
+      "first": 3,
+      "end": 6,
+      "drawn": 355260.000431,
+      "savings": 1508183.381,
+      "success": 0.524
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.333333,
       "horizon_age": 95
      }
@@ -18244,18 +19754,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.33
+      "value": 0.332
      },
      "optimized": {
       "present": false,
-      "value": 0.33
+      "value": 0.332
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.666667,
-      "horizon_age": 95
+      "years": 5.75,
+      "first": 5,
+      "end": 6,
+      "drawn": 477864.76,
+      "savings": 1440863.939,
+      "success": 0.553
      },
      "optimized_detail": {
+      "years": 5.75,
+      "first": 5,
+      "end": 6,
+      "drawn": 477864.76,
+      "savings": 1440863.939,
+      "success": 0.558
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.666667,
       "horizon_age": 95
      }
@@ -18391,18 +19914,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.33
+      "value": 0.28
      },
      "optimized": {
       "present": false,
-      "value": 0.33
+      "value": 0.28
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.666667,
-      "horizon_age": 95
+      "years": 5.202331,
+      "first": 3,
+      "end": 7,
+      "drawn": 422192.939078,
+      "savings": 1508359.881,
+      "success": 0.498
      },
      "optimized_detail": {
+      "years": 5.202331,
+      "first": 3,
+      "end": 7,
+      "drawn": 422192.939078,
+      "savings": 1508359.881,
+      "success": 0.501
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.666667,
       "horizon_age": 95
      }
@@ -18538,18 +20074,31 @@
      "checker_detail": "claims after 65",
      "base": {
       "present": false,
-      "value": 0.5
+      "value": 0.265
      },
      "optimized": {
       "present": false,
-      "value": 0.5
+      "value": 0.265
      },
      "status": "absent",
      "base_detail": {
-      "claim_age": 69.5,
-      "horizon_age": 95
+      "years": 3.877545,
+      "first": 3,
+      "end": 5,
+      "drawn": 378477.385503,
+      "savings": 1426397.485,
+      "success": 0.535
      },
      "optimized_detail": {
+      "years": 3.877545,
+      "first": 3,
+      "end": 5,
+      "drawn": 378477.385503,
+      "savings": 1426397.485,
+      "success": 0.544
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.5,
       "horizon_age": 95
      }
@@ -18684,19 +20233,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 0.0
+      "present": true,
+      "value": 0.56
      },
      "optimized": {
-      "present": false,
-      "value": 0.0
+      "present": true,
+      "value": 0.56
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 70.0,
-      "horizon_age": 95
+      "years": 5.083333,
+      "first": 5,
+      "end": 6,
+      "drawn": 251422.281667,
+      "savings": 449124.432,
+      "success": 0.363
      },
      "optimized_detail": {
+      "years": 5.083333,
+      "first": 5,
+      "end": 6,
+      "drawn": 251422.281667,
+      "savings": 449124.432,
+      "success": 0.383
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 70.0,
       "horizon_age": 95
      }
@@ -18831,19 +20393,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.5
+      "present": true,
+      "value": 0.385
      },
      "optimized": {
-      "present": false,
-      "value": 2.5
+      "present": true,
+      "value": 0.385
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.5,
-      "horizon_age": 95
+      "years": 5.583333,
+      "first": 5,
+      "end": 6,
+      "drawn": 318463.1425,
+      "savings": 828049.983,
+      "success": 0.406
      },
      "optimized_detail": {
+      "years": 5.583333,
+      "first": 5,
+      "end": 6,
+      "drawn": 318463.1425,
+      "savings": 828049.983,
+      "success": 0.418
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.5,
       "horizon_age": 95
      }
@@ -18978,19 +20553,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.0
+      "present": true,
+      "value": 0.531
      },
      "optimized": {
-      "present": false,
-      "value": 2.0
+      "present": true,
+      "value": 0.531
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.0,
-      "horizon_age": 95
+      "years": 6.083333,
+      "first": 6,
+      "end": 7,
+      "drawn": 298843.340833,
+      "savings": 563263.051,
+      "success": 0.39
      },
      "optimized_detail": {
+      "years": 6.083333,
+      "first": 6,
+      "end": 7,
+      "drawn": 298843.340833,
+      "savings": 563263.051,
+      "success": 0.406
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.0,
       "horizon_age": 95
      }
@@ -19125,19 +20713,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.75
+      "present": true,
+      "value": 0.334
      },
      "optimized": {
-      "present": false,
-      "value": 2.75
+      "present": true,
+      "value": 0.334
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.25,
-      "horizon_age": 95
+      "years": 4.333333,
+      "first": 4,
+      "end": 5,
+      "drawn": 216229.883333,
+      "savings": 647082.932,
+      "success": 0.353
      },
      "optimized_detail": {
+      "years": 4.333333,
+      "first": 4,
+      "end": 5,
+      "drawn": 216229.883333,
+      "savings": 647082.932,
+      "success": 0.379
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.25,
       "horizon_age": 95
      }
@@ -19272,19 +20873,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.5
+      "present": true,
+      "value": 0.502
      },
      "optimized": {
-      "present": false,
-      "value": 1.5
+      "present": true,
+      "value": 0.502
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.5,
-      "horizon_age": 95
+      "years": 6.583333,
+      "first": 6,
+      "end": 7,
+      "drawn": 345098.931667,
+      "savings": 686985.859,
+      "success": 0.396
      },
      "optimized_detail": {
+      "years": 6.583333,
+      "first": 6,
+      "end": 7,
+      "drawn": 345098.931667,
+      "savings": 686985.859,
+      "success": 0.408
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.5,
       "horizon_age": 95
      }
@@ -19419,19 +21033,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.75
+      "present": true,
+      "value": 0.206
      },
      "optimized": {
-      "present": false,
-      "value": 1.75
+      "present": true,
+      "value": 0.206
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 68.25,
-      "horizon_age": 95
+      "years": 2.333333,
+      "first": 2,
+      "end": 3,
+      "drawn": 117457.646667,
+      "savings": 569040.761,
+      "success": 0.354
      },
      "optimized_detail": {
+      "years": 2.333333,
+      "first": 2,
+      "end": 3,
+      "drawn": 117457.646667,
+      "savings": 569040.761,
+      "success": 0.37
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 68.25,
       "horizon_age": 95
      }
@@ -19566,19 +21193,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 0.17
+      "present": true,
+      "value": 0.55
      },
      "optimized": {
-      "present": false,
-      "value": 0.17
+      "present": true,
+      "value": 0.55
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 69.833333,
-      "horizon_age": 95
+      "years": 6.916667,
+      "first": 6,
+      "end": 7,
+      "drawn": 247564.360437,
+      "savings": 449793.513,
+      "success": 0.374
      },
      "optimized_detail": {
+      "years": 6.916667,
+      "first": 6,
+      "end": 7,
+      "drawn": 247564.360437,
+      "savings": 449793.513,
+      "success": 0.394
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.833333,
       "horizon_age": 95
      }
@@ -19713,19 +21353,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.58
+      "present": true,
+      "value": 0.259
      },
      "optimized": {
-      "present": false,
-      "value": 2.58
+      "present": true,
+      "value": 0.259
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.416667,
-      "horizon_age": 95
+      "years": 3.5,
+      "first": 3,
+      "end": 4,
+      "drawn": 158311.625,
+      "savings": 611877.304,
+      "success": 0.365
      },
      "optimized_detail": {
+      "years": 3.5,
+      "first": 3,
+      "end": 4,
+      "drawn": 158311.625,
+      "savings": 611877.304,
+      "success": 0.397
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.416667,
       "horizon_age": 95
      }
@@ -19860,19 +21513,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.5
+      "present": true,
+      "value": 0.26
      },
      "optimized": {
-      "present": false,
-      "value": 2.5
+      "present": true,
+      "value": 0.26
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.5,
-      "horizon_age": 95
+      "years": 4.232684,
+      "first": 3,
+      "end": 6,
+      "drawn": 306139.916158,
+      "savings": 1176200.901,
+      "success": 0.369
      },
      "optimized_detail": {
+      "years": 4.232684,
+      "first": 3,
+      "end": 6,
+      "drawn": 306139.916158,
+      "savings": 1176200.901,
+      "success": 0.408
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.5,
       "horizon_age": 95
      }
@@ -20013,19 +21679,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.25
+      "present": true,
+      "value": 0.422
      },
      "optimized": {
-      "present": false,
-      "value": 2.25
+      "present": true,
+      "value": 0.422
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.75,
-      "horizon_age": 95
+      "years": 6.795297,
+      "first": 5,
+      "end": 9,
+      "drawn": 548911.239323,
+      "savings": 1300839.593,
+      "success": 0.388
      },
      "optimized_detail": {
+      "years": 6.795297,
+      "first": 5,
+      "end": 9,
+      "drawn": 548911.239323,
+      "savings": 1300839.593,
+      "success": 0.417
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.75,
       "horizon_age": 95
      }
@@ -20160,19 +21839,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 0.5
+      "present": true,
+      "value": 0.279
      },
      "optimized": {
-      "present": false,
-      "value": 0.5
+      "present": true,
+      "value": 0.279
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 69.5,
-      "horizon_age": 95
+      "years": 3.877528,
+      "first": 3,
+      "end": 5,
+      "drawn": 322979.125194,
+      "savings": 1158626.732,
+      "success": 0.342
      },
      "optimized_detail": {
+      "years": 3.877528,
+      "first": 3,
+      "end": 5,
+      "drawn": 322979.125194,
+      "savings": 1158626.732,
+      "success": 0.365
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.5,
       "horizon_age": 95
      }
@@ -20307,19 +21999,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 0.17
+      "present": true,
+      "value": 0.6
      },
      "optimized": {
-      "present": false,
-      "value": 0.17
+      "present": true,
+      "value": 0.6
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 69.833333,
-      "horizon_age": 95
+      "years": 6.916667,
+      "first": 6,
+      "end": 7,
+      "drawn": 612971.8825,
+      "savings": 1021657.879,
+      "success": 0.352
      },
      "optimized_detail": {
+      "years": 6.916667,
+      "first": 6,
+      "end": 7,
+      "drawn": 612971.8825,
+      "savings": 1021657.879,
+      "success": 0.358
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.833333,
       "horizon_age": 95
      }
@@ -20454,19 +22159,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 1.0
+      "present": true,
+      "value": 0.255
      },
      "optimized": {
-      "present": false,
-      "value": 1.0
+      "present": true,
+      "value": 0.255
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 69.0,
-      "horizon_age": 95
+      "years": 3.083333,
+      "first": 3,
+      "end": 4,
+      "drawn": 243865.076667,
+      "savings": 954990.134,
+      "success": 0.377
      },
      "optimized_detail": {
+      "years": 3.083333,
+      "first": 3,
+      "end": 4,
+      "drawn": 243865.076667,
+      "savings": 954990.134,
+      "success": 0.414
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 69.0,
       "horizon_age": 95
      }
@@ -20607,19 +22325,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.08
+      "present": true,
+      "value": 0.559
      },
      "optimized": {
-      "present": false,
-      "value": 2.08
+      "present": true,
+      "value": 0.559
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.916667,
-      "horizon_age": 95
+      "years": 6.953451,
+      "first": 6,
+      "end": 9,
+      "drawn": 503639.267095,
+      "savings": 900942.498,
+      "success": 0.398
      },
      "optimized_detail": {
+      "years": 6.953451,
+      "first": 6,
+      "end": 9,
+      "drawn": 503639.267095,
+      "savings": 900942.498,
+      "success": 0.413
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.916667,
       "horizon_age": 95
      }
@@ -20760,19 +22491,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.5
+      "present": true,
+      "value": 0.572
      },
      "optimized": {
-      "present": false,
-      "value": 2.5
+      "present": true,
+      "value": 0.572
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.5,
-      "horizon_age": 95
+      "years": 6.949137,
+      "first": 5,
+      "end": 9,
+      "drawn": 433751.220144,
+      "savings": 758114.715,
+      "success": 0.38
      },
      "optimized_detail": {
+      "years": 6.949137,
+      "first": 5,
+      "end": 9,
+      "drawn": 433751.220144,
+      "savings": 758114.715,
+      "success": 0.394
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.5,
       "horizon_age": 95
      }
@@ -20907,19 +22651,32 @@
      "checker": false,
      "checker_detail": "claims after 65",
      "base": {
-      "present": false,
-      "value": 2.42
+      "present": true,
+      "value": 0.425
      },
      "optimized": {
-      "present": false,
-      "value": 2.42
+      "present": true,
+      "value": 0.425
      },
-     "status": "absent",
+     "status": "remaining",
      "base_detail": {
-      "claim_age": 67.583333,
-      "horizon_age": 95
+      "years": 4.666667,
+      "first": 4,
+      "end": 5,
+      "drawn": 369386.166667,
+      "savings": 869044.285,
+      "success": 0.366
      },
      "optimized_detail": {
+      "years": 4.666667,
+      "first": 4,
+      "end": 5,
+      "drawn": 369386.166667,
+      "savings": 869044.285,
+      "success": 0.376
+     },
+     "claim_timing": {
+      "present": false,
       "claim_age": 67.583333,
       "horizon_age": 95
      }
@@ -21048,19 +22805,32 @@
      "checker": true,
      "checker_detail": "fix +403229, success 0.00->0.00",
      "base": {
-      "present": true,
-      "value": 7.67
+      "present": false,
+      "value": 0.049
      },
      "optimized": {
-      "present": true,
-      "value": 7.67
+      "present": false,
+      "value": 0.049
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 62.333333,
-      "horizon_age": 95
+      "years": 0.750071,
+      "first": 0,
+      "end": 2,
+      "drawn": 34601.755575,
+      "savings": 709967.487,
+      "success": 0.345
      },
      "optimized_detail": {
+      "years": 0.750071,
+      "first": 0,
+      "end": 2,
+      "drawn": 34601.755575,
+      "savings": 709967.487,
+      "success": 0.382
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 62.333333,
       "horizon_age": 95
      }
@@ -21195,19 +22965,32 @@
      "checker": true,
      "checker_detail": "fix +472869, success 0.01->0.00",
      "base": {
-      "present": true,
-      "value": 7.67
+      "present": false,
+      "value": 0.106
      },
      "optimized": {
-      "present": true,
-      "value": 7.67
+      "present": false,
+      "value": 0.106
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 62.333333,
-      "horizon_age": 95
+      "years": 1.750063,
+      "first": 1,
+      "end": 3,
+      "drawn": 139181.646293,
+      "savings": 1316663.012,
+      "success": 0.323
      },
      "optimized_detail": {
+      "years": 1.750063,
+      "first": 1,
+      "end": 3,
+      "drawn": 139181.646293,
+      "savings": 1316663.012,
+      "success": 0.33
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 62.333333,
       "horizon_age": 95
      }
@@ -21348,19 +23131,32 @@
      "checker": true,
      "checker_detail": "fix +466684, success 0.01->0.01",
      "base": {
-      "present": true,
-      "value": 6.83
+      "present": false,
+      "value": 0.133
      },
      "optimized": {
-      "present": true,
-      "value": 6.83
+      "present": false,
+      "value": 0.133
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 63.166667,
-      "horizon_age": 95
+      "years": 2.316883,
+      "first": 1,
+      "end": 5,
+      "drawn": 184450.343942,
+      "savings": 1383868.731,
+      "success": 0.396
      },
      "optimized_detail": {
+      "years": 2.316883,
+      "first": 1,
+      "end": 5,
+      "drawn": 184450.343942,
+      "savings": 1383868.731,
+      "success": 0.416
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 63.166667,
       "horizon_age": 95
      }
@@ -21495,19 +23291,32 @@
      "checker": true,
      "checker_detail": "fix +451204, success 0.00->0.00",
      "base": {
-      "present": true,
-      "value": 7.25
+      "present": false,
+      "value": 0.135
      },
      "optimized": {
-      "present": true,
-      "value": 7.25
+      "present": false,
+      "value": 0.135
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 62.75,
-      "horizon_age": 95
+      "years": 1.833333,
+      "first": 1,
+      "end": 2,
+      "drawn": 134456.261667,
+      "savings": 995097.185,
+      "success": 0.369
      },
      "optimized_detail": {
+      "years": 1.833333,
+      "first": 1,
+      "end": 2,
+      "drawn": 134456.261667,
+      "savings": 995097.185,
+      "success": 0.382
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 62.75,
       "horizon_age": 95
      }
@@ -21649,18 +23458,31 @@
      "checker_detail": "fix +375088, success 0.00->0.00",
      "base": {
       "present": true,
-      "value": 6.17
+      "value": 0.296
      },
      "optimized": {
       "present": true,
-      "value": 6.17
+      "value": 0.296
      },
      "status": "remaining",
      "base_detail": {
-      "claim_age": 63.833333,
-      "horizon_age": 95
+      "years": 4.653708,
+      "first": 2,
+      "end": 7,
+      "drawn": 357055.616584,
+      "savings": 1205765.793,
+      "success": 0.322
      },
      "optimized_detail": {
+      "years": 4.653708,
+      "first": 2,
+      "end": 7,
+      "drawn": 357055.616584,
+      "savings": 1205765.793,
+      "success": 0.328
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 63.833333,
       "horizon_age": 95
      }
@@ -21789,19 +23611,32 @@
      "checker": true,
      "checker_detail": "fix +388158, success 0.09->0.10",
      "base": {
-      "present": true,
-      "value": 7.92
+      "present": false,
+      "value": 0.026
      },
      "optimized": {
-      "present": true,
-      "value": 7.92
+      "present": false,
+      "value": 0.026
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 62.083333,
-      "horizon_age": 95
+      "years": 0.503026,
+      "first": 0,
+      "end": 2,
+      "drawn": 27693.424527,
+      "savings": 1079868.022,
+      "success": 0.37
      },
      "optimized_detail": {
+      "years": 0.503026,
+      "first": 0,
+      "end": 2,
+      "drawn": 27693.424527,
+      "savings": 1079868.022,
+      "success": 0.388
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 62.083333,
       "horizon_age": 95
      }
@@ -21930,19 +23765,32 @@
      "checker": true,
      "checker_detail": "fix +488990, success 0.07->0.07",
      "base": {
-      "present": true,
-      "value": 7.33
+      "present": false,
+      "value": 0.075
      },
      "optimized": {
-      "present": true,
-      "value": 7.33
+      "present": false,
+      "value": 0.075
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 62.666667,
-      "horizon_age": 95
+      "years": 1.083333,
+      "first": 0,
+      "end": 2,
+      "drawn": 85424.459167,
+      "savings": 1132377.805,
+      "success": 0.376
      },
      "optimized_detail": {
+      "years": 1.083333,
+      "first": 0,
+      "end": 2,
+      "drawn": 85424.459167,
+      "savings": 1132377.805,
+      "success": 0.405
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 62.666667,
       "horizon_age": 95
      }
@@ -22077,19 +23925,32 @@
      "checker": true,
      "checker_detail": "fix +353003, success 0.01->0.01",
      "base": {
-      "present": true,
-      "value": 6.42
+      "present": false,
+      "value": 0.188
      },
      "optimized": {
-      "present": true,
-      "value": 6.42
+      "present": false,
+      "value": 0.188
      },
-     "status": "remaining",
+     "status": "absent",
      "base_detail": {
-      "claim_age": 63.583333,
-      "horizon_age": 95
+      "years": 3.000125,
+      "first": 2,
+      "end": 4,
+      "drawn": 248415.104796,
+      "savings": 1322549.129,
+      "success": 0.357
      },
      "optimized_detail": {
+      "years": 3.000125,
+      "first": 2,
+      "end": 4,
+      "drawn": 248415.104796,
+      "savings": 1322549.129,
+      "success": 0.368
+     },
+     "claim_timing": {
+      "present": true,
       "claim_age": 63.583333,
       "horizon_age": 95
      }

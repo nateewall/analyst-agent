@@ -11,6 +11,8 @@ import dataclasses
 import math
 import random
 import sys
+import types
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -19,6 +21,7 @@ from analyst_agent import Analyst
 from analyst_agent.bootstrap import build_deps, build_weaknesses
 from analyst_agent.config import Settings
 from analyst_agent.contracts import PlanDocument, SimulateResult, TaxYear, WeaknessMeasure
+from analyst_agent.explain.guard import BANNED_WORDS
 from analyst_agent.fixtures import job_loss_at_58
 from analyst_agent.logs import MemoryLog
 from analyst_agent.placeholders import MARKET_SETS, PROTECTED_TERMS, MarketSet
@@ -201,28 +204,49 @@ BROKEN = {
     "an-inner-top-open": changed(GOOD, 0, bracket_tops=(23_850.0, None, *TOPS_2025[2:])),
     "tops-that-do-not-rise": changed(GOOD, 0, bracket_tops=(23_850.0, 23_850.0, *TOPS_2025[2:])),
     "people-change": changed(GOOD, 1, ages=(61, 59)),
+    "nan-in-a-field-the-bridge-reads": changed(GOOD, 1, medicare_premiums=math.nan),
 }
 
 
 @pytest.mark.parametrize("rows", BROKEN.values(), ids=BROKEN.keys())
 @pytest.mark.parametrize("weakness_id", ROW_RULES)
 def test_rows_that_break_the_contract_raise_from_every_rule_that_reads_them(weakness_id, rows):
-    facts = Facts(birth_years=(1966,), claim_ages=(62.0,), pia_monthly=(2_000.0,))
+    metrics = {"probability_of_success": 0.4}
     with pytest.raises(RowsError):
-        run(weakness_id, rows, facts=facts)
+        run(weakness_id, rows, metrics, facts=bridge_facts())
     assert issubclass(RowsError, ValueError)
+
+
+def without(name: str, kind: str) -> list:
+    """GOOD with field ``name`` gone from row 1, as dicts or as plain objects."""
+    rows = [r.model_dump() for r in GOOD]
+    del rows[1][name]
+    return rows if kind == "dict" else [types.SimpleNamespace(**r) for r in rows]
+
+
+@pytest.mark.parametrize("kind", ["dict", "object"])
+@pytest.mark.parametrize(
+    "name", ["plan_year", "need", "other_income", "medicare_premiums", "funded", "ages"]
+)
+@pytest.mark.parametrize("weakness_id", ROW_RULES)
+def test_a_row_with_a_field_missing_raises_from_every_rule_that_reads_rows(weakness_id, name, kind):
+    metrics = {"probability_of_success": 0.4}
+    with pytest.raises(RowsError, match=f"row 1 has no {name}"):
+        run(weakness_id, without(name, kind), metrics, facts=bridge_facts())
 
 
 @pytest.mark.parametrize("success", [math.nan, 1.2, -0.1, math.inf])
 def test_a_success_that_is_not_a_share_raises(success):
+    metrics = {"probability_of_success": success}
     with pytest.raises(ValueError, match="probability_of_success"):
-        run("shortfall_risk", [], {"probability_of_success": success})
+        run("shortfall_risk", [], metrics)
+    with pytest.raises(ValueError, match="probability_of_success"):
+        run("ss_bridge", bridge_plan(), metrics, facts=bridge_facts())
 
 
 # None: only on what no strategy changes ------------------------------------------------
 
 
-FACTS_62 = Facts(birth_years=(1964,), claim_ages=(62.0,), pia_monthly=(2_500.0,))
 NONE_CASES = {
     "income_valley-no-rows": ("income_valley", [], None),
     "income_valley-no-pre-tax-money": ("income_valley", plan(tax_deferred_balance=0.0), None),
@@ -246,18 +270,6 @@ NONE_CASES = {
         "early_access",
         [year(i, ages=(60 + i, 62 + i)) for i in range(5)],
         None,
-    ),
-    "ss_bridge-no-rows": ("ss_bridge", [], FACTS_62),
-    "ss_bridge-no-plan-facts": ("ss_bridge", plan(), None),
-    "ss_bridge-claimed-before-the-plan": (
-        "ss_bridge",
-        plan(),
-        Facts(birth_years=(1955,), claim_ages=(62.0,), pia_monthly=(2_500.0,)),
-    ),
-    "ss_bridge-no-benefit": (
-        "ss_bridge",
-        plan(),
-        Facts(birth_years=(1964,), claim_ages=(62.0,), pia_monthly=(0.0,)),
     ),
 }
 
@@ -603,76 +615,261 @@ def test_after_a_death_only_the_living_count():
 # ss_bridge ----------------------------------------------------------------------------
 
 
-def lifetime(n: int = 30, start: int = 62, dies_after: int | None = None) -> list[TaxYear]:
+def bridge_facts(savings: float | None = 1_000_000.0) -> Facts:
+    """The plan facts of a retiree with ``savings`` at the start."""
+    return Facts(
+        birth_years=(1964,),
+        claim_ages=(62.0,),
+        pia_monthly=(2_500.0,),
+        start_savings=savings,
+    )
+
+
+def claim(at: int, amount: float = 30_000.0, paid: float = 1.0):
+    """Social Security by plan year: ``amount`` a year from plan year ``at``, of which
+    ``paid`` is paid in that year (less than all of it for a claim after January)."""
+    return lambda i: 0.0 if i < at else amount * paid if i == at else amount
+
+
+def bridge_plan(benefit=None, n: int = 30, couple: bool = False, **fields) -> list[TaxYear]:
+    """``n`` years of $80,000 of need, with ``benefit(i)`` of Social Security in year
+    ``i``; by default a single claiming at the start of plan year 5."""
+    benefit = benefit or claim(5)
     return [
-        year(i, ages=(None if dies_after is not None and i > dies_after else start + i,))
+        year(
+            i,
+            social_security=benefit(i),
+            ages=(62 + i, 60 + i) if couple else (60 + i,),
+            **fields,
+        )
         for i in range(n)
     ]
 
 
-def test_a_claim_at_62_by_someone_who_lives_to_91_is_an_8_year_bridge():
-    m = run("ss_bridge", lifetime(), facts=FACTS_62)
-    assert (m["present"], m["value"], m["unit"]) == (True, 8.0, "years")
-
-
-@pytest.mark.parametrize(("years", "present"), [(24, True), (23, False)], ids=["85", "84"])
-def test_the_claimant_lives_in_the_plan_to_85(years, present):
-    m = run("ss_bridge", lifetime(years), facts=FACTS_62)
-    assert (m["present"], m["value"]) == (present, 8.0)
-
-
-def test_a_claimant_who_dies_at_81_has_no_bridge_weakness():
-    m = run("ss_bridge", lifetime(dies_after=19), facts=FACTS_62)
-    assert (m["present"], m["value"]) == (False, 8.0)
-
-
-@pytest.mark.parametrize(
-    ("age", "present", "value"),
-    [(65.0, True, 5.0), (65 + 1 / 12, False, 4.92), (67.0, False, 3.0), (70.5, False, 0.0)],
-)
-def test_a_claim_after_65_is_no_bridge_weakness(age, present, value):
-    facts = Facts(birth_years=(1964,), claim_ages=(age,), pia_monthly=(2_500.0,))
-    m = run("ss_bridge", lifetime(), facts=facts)
-    assert (m["present"], m["value"]) == (present, value)
-
-
-def test_a_couples_earliest_claim_still_to_come_is_read():
-    rows = [year(i, ages=(62 + i, 60 + i)) for i in range(30)]
-    facts = Facts(birth_years=(1964, 1966), claim_ages=(67.0, 62.0), pia_monthly=(2_500.0, 1.0))
-    assert run("ss_bridge", rows, facts=facts)["value"] == 8.0
-    # A claim made before the plan is not one still to come.
-    earlier = Facts(birth_years=(1955, 1966), claim_ages=(62.0, 67.0), pia_monthly=(1.0, 1.0))
-    m = run("ss_bridge", rows, facts=earlier)
-    assert (m["present"], m["value"]) == (False, 3.0)
-
-
-def test_a_claim_in_the_plans_first_year_is_still_to_come():
-    facts = Facts(birth_years=(1964,), claim_ages=(62.0,), pia_monthly=(2_500.0,))
-    assert run("ss_bridge", lifetime(), facts=facts) is not None
-    assert lifetime()[0].year == 1964 + 62
-
-
-def test_a_tie_goes_to_the_first_person():
-    rows = [year(i, ages=(62 + i if i < 18 else None, 62 + i)) for i in range(30)]
-    facts = Facts(birth_years=(1964, 1964), claim_ages=(64.0, 64.0), pia_monthly=(1.0, 1.0))
+def bridge(rows, success: float = 0.4, savings: float = 1_000_000.0, t: Thresholds = interim.T):
+    """The bridge's measure and detail on ``rows``, at ``success`` and ``savings``."""
     detail: dict = {}
-    m = interim.ss_bridge(rows, {}, facts, interim.T, detail)
-    assert (detail["claimant"], detail["horizon_age"], m["present"]) == (0, 79, False)
+    metrics = {"probability_of_success": success}
+    m = interim.ss_bridge(rows, metrics, bridge_facts(savings), t, detail)
+    return m, detail
 
 
-def test_facts_for_another_number_of_people_raise():
-    facts = Facts(birth_years=(1964, 1966), claim_ages=(67.0, 62.0), pia_monthly=(1.0, 1.0))
-    with pytest.raises(RowsError):
-        run("ss_bridge", lifetime(), facts=facts)
+def test_a_single_claiming_in_year_5_draws_five_years_of_spending():
+    m, d = bridge(bridge_plan())
+    assert (m["present"], m["value"], m["unit"], m["better"]) == (True, 0.4, "percent", "lower")
+    assert (d["years"], d["first"], d["end"], d["drawn"]) == (5.0, 5, 5, 400_000.0)
+    assert (d["savings"], d["success"]) == (1_000_000.0, 0.4)
+    assert set(d) == {"years", "first", "end", "drawn", "savings", "success"}
+
+
+def test_a_claim_in_february_counts_the_claim_year_by_the_part_not_paid():
+    # Eleven months of $30,000 are paid in year 5, so it counts 1/12 of its $52,500 gap.
+    m, d = bridge(bridge_plan(claim(5, paid=11 / 12)))
+    assert d["drawn"] == pytest.approx(400_000.0 + 52_500.0 / 12)
+    assert d["years"] == pytest.approx(5 + 1 / 12)
+    assert (m["value"], d["first"], d["end"]) == (0.404, 5, 6)
+
+
+def test_a_later_claim_never_lowers_the_bridge_and_a_month_moves_it_little():
+    shares = []
+    for month in range(121):
+        at, late = divmod(month, 12)
+        _, d = bridge(bridge_plan(claim(1 + at, paid=1 - late / 12)))
+        shares.append(d["drawn"] / d["savings"])
+    steps = [b - a for a, b in pairwise(shares)]
+    assert min(steps) >= 0.0
+    assert max(steps) <= 0.009
+
+
+def test_a_couples_year_with_one_benefit_counts_by_the_part_still_to_come():
+    # Nothing for two years, then $30,000 of the couple's $50,000 for three:
+    # 2 x $80,000 + 3 x $50,000 x 0.4.
+    rows = bridge_plan(lambda i: 0.0 if i < 2 else 30_000.0 if i < 5 else 50_000.0, couple=True)
+    m, d = bridge(rows)
+    assert d["drawn"] == pytest.approx(220_000.0)
+    assert (m["value"], d["first"], d["end"]) == (0.22, 2, 5)
+
+
+def test_a_spouse_who_claimed_before_the_plan_leaves_the_others_bridge():
+    # 4 x ($80,000 - $20,000) x 0.6
+    rows = bridge_plan(lambda i: 20_000.0 if i < 4 else 50_000.0, couple=True)
+    m, d = bridge(rows)
+    assert m is not None
+    assert (m["value"], d["first"], d["end"]) == (0.144, 0, 4)
+
+
+def test_a_tiny_second_benefit_barely_moves_the_bridge():
+    one = bridge_plan(lambda i: 0.0 if i < 8 else 30_000.0, couple=True)
+    tiny = bridge_plan(lambda i: 0.0 if i < 8 else 30_000.0 if i < 16 else 30_012.0, couple=True)
+    (a, before), (b, after) = bridge(one), bridge(tiny)
+    assert (before["end"], after["end"]) == (8, 16)
+    assert 0.0 < after["drawn"] - before["drawn"] < 0.001 * 1_000_000.0
+    assert a["value"] == b["value"] == 0.64
+
+
+def test_other_income_lowers_what_savings_carry():
+    m, _ = bridge(bridge_plan(other_income=20_000.0))
+    assert m["value"] == 0.3
+
+
+def test_a_year_whose_other_income_covers_the_need_carries_nothing():
+    m, d = bridge(bridge_plan(other_income=100_000.0))
+    assert (m["present"], m["value"], d["drawn"]) == (False, 0.0, 0.0)
+
+
+def test_the_base_medicare_premium_counts_and_the_irmaa_surcharge_does_not():
+    _, d = bridge(bridge_plan(medicare_premiums=2_500.0, irmaa_surcharge=1_000.0))
+    assert d["drawn"] == pytest.approx(5 * 81_500.0)
+
+
+def test_a_death_in_the_bridge_leaves_the_survivors_benefit_as_the_full_one():
+    rows = [
+        year(i, social_security=claim(5)(i), ages=(62 + i, 60 + i if i < 3 else None))
+        for i in range(30)
+    ]
+    m, d = bridge(rows)
+    assert (m["value"], d["end"]) == (0.4, 5)
+
+
+def test_a_smaller_survivors_benefit_after_the_claims_does_not_reopen_the_bridge():
+    rows = [
+        year(
+            i,
+            social_security=0.0 if i < 4 else 50_000.0 if i < 15 else 30_000.0,
+            ages=(62 + i, 60 + i if i < 15 else None),
+        )
+        for i in range(30)
+    ]
+    m, d = bridge(rows)
+    assert (m["value"], d["end"]) == (0.32, 4)
+
+
+def test_a_survivors_benefit_below_the_couples_leaves_the_couples_as_the_full_one():
+    # One spouse claims in year 2, the other in year 5, and one dies after year 14. The
+    # couple's $50,000 stays the full benefit: 2 x $80,000 + 3 x $50,000 x 0.4.
+    def benefit(i: int) -> float:
+        return 0.0 if i < 2 else 30_000.0 if i < 5 else 50_000.0 if i < 15 else 30_000.0
+
+    rows = [
+        year(i, social_security=benefit(i), ages=(62 + i, 60 + i if i < 15 else None))
+        for i in range(30)
+    ]
+    m, d = bridge(rows)
+    assert (m["value"], d["first"], d["end"]) == (0.22, 2, 5)
+
+
+@pytest.mark.parametrize("amount", [0.75, 1.0, 1.5])
+def test_a_year_with_no_benefit_is_never_at_the_full_benefit_however_small(amount):
+    m, d = bridge(bridge_plan(lambda i: 0.0 if i < 5 else amount))
+    assert (m["value"], d["first"], d["end"]) == (0.4, 5, 5)
+
+
+def test_a_short_plan_is_measured_at_the_need_it_can_fund():
+    m, _ = bridge(bridge_plan(need=60_000.0, spending=60_000.0))
+    assert m["value"] == 0.3
+
+
+@pytest.mark.parametrize(("first", "measured"), [(29_999.0, False), (29_998.0, True)])
+def test_a_benefit_within_a_dollar_of_the_highest_is_the_full_benefit(first, measured):
+    rows = bridge_plan(lambda i: first if i == 0 else 30_000.0)
+    assert (bridge(rows)[0] is not None) is measured
+
+
+def test_the_share_line_is_judged_from_both_sides():
+    at = dataclasses.replace(interim.T, br_share=0.4)
+    assert bridge(bridge_plan(), t=at)[0]["present"] is True
+    assert bridge(bridge_plan(), savings=1_000_100.0, t=at)[0]["present"] is False
+    # A share a hair under the line, within the float slack, is on it.
+    assert bridge(bridge_plan(), savings=1_000_000.001, t=at)[0]["present"] is True
+
+
+def test_the_share_line_is_a_fifth_of_the_savings_at_the_start():
+    # The plan draws $400,000: a fifth of $2,000,000, and just under a fifth of $2,000,200.
+    assert bridge(bridge_plan(), savings=2_000_000.0)[0]["present"] is True
+    assert bridge(bridge_plan(), savings=2_000_200.0)[0]["present"] is False
+
+
+def test_the_success_line_is_shortfall_risks_and_moves_only_the_verdict():
+    line = interim.T.sr_success
+    below, at = bridge(bridge_plan(), success=line - 0.001), bridge(bridge_plan(), success=line)
+    assert (below[0]["present"], at[0]["present"]) == (True, False)
+    assert below[0]["value"] == at[0]["value"]
+
+
+@pytest.mark.parametrize("success", [0.0, 0.3, 0.479, 0.48, 0.4800004, 0.9, 1.0])
+@pytest.mark.parametrize("claim_year", [1, 2, 3, 5, 9])
+def test_the_bridge_is_present_only_beside_shortfall_risk(claim_year, success):
+    rows = bridge_plan(claim(claim_year))
+    metrics = {"probability_of_success": success}
+    m = run("ss_bridge", rows, metrics, bridge_facts())
+    risk = run("shortfall_risk", rows, metrics)
+    assert m["present"] is (m["value"] >= interim.T.br_share and risk["present"])
+
+
+NO_FACTS = "no plan facts"
+AT_RISK = {"probability_of_success": 0.4}
+BRIDGE_NONE = {
+    "no-rows": ([], 1_000_000.0, AT_RISK),
+    "no-plan-facts": (bridge_plan(), NO_FACTS, AT_RISK),
+    "savings-unknown": (bridge_plan(), None, AT_RISK),
+    "no-savings": (bridge_plan(), 0.0, AT_RISK),
+    "half-a-cent-of-savings": (bridge_plan(), 0.005, AT_RISK),
+    "savings-not-a-number": (bridge_plan(), math.nan, AT_RISK),
+    "infinite-savings": (bridge_plan(), math.inf, AT_RISK),
+    "no-benefit-in-any-year": (bridge_plan(lambda i: 0.0), 1_000_000.0, AT_RISK),
+    "the-full-benefit-in-the-first-year": (bridge_plan(lambda i: 30_000.0), 1_000_000.0, AT_RISK),
+    "no-metrics": (bridge_plan(), 1_000_000.0, None),
+    "no-success": (bridge_plan(), 1_000_000.0, {}),
+    "a-success-of-none": (bridge_plan(), 1_000_000.0, {"probability_of_success": None}),
+}
+
+
+@pytest.mark.parametrize(("rows", "savings", "metrics"), BRIDGE_NONE.values(), ids=BRIDGE_NONE)
+def test_the_bridge_is_none_only_on_plan_facts(rows, savings, metrics):
+    facts = None if savings == NO_FACTS else bridge_facts(savings)
+    assert interim.ss_bridge(rows, metrics, facts) is None
+
+
+def test_no_strategy_changes_the_bridges_value_or_window():
+    # The need, Social Security, other income and the base premium are plan facts.
+    rng = random.Random(11)
+    benefit = lambda i: 0.0 if i < 3 else 20_000.0 if i < 6 else 45_000.0  # noqa: E731
+    rows = bridge_plan(benefit, couple=True, medicare_premiums=3_000.0)
+    m, before = bridge(rows)
+    for _ in range(20):
+        other, after = bridge(strategy_shuffle(rows, rng), success=rng.random())
+        assert other["value"] == m["value"]
+        assert {k: v for k, v in after.items() if k != "success"} == {
+            k: v for k, v in before.items() if k != "success"
+        }
+
+
+def test_the_bridges_options_are_fixed_text_with_no_figure_or_line():
+    assert set(interim.OPTIONS) == {"ss_bridge"} <= set(interim.LABELS)
+    options = interim.OPTIONS["ss_bridge"]
+    assert len(options) == 3
+    for text in options:
+        lower = text.lower()
+        assert not any(ch.isdigit() for ch in text), text
+        assert not any(term in lower for term in PROTECTED_TERMS), text
+        assert not any(word in lower for word in BANNED_WORDS), text
+    assert "smaller benefit" in options[1]  # an earlier claim carries its cost
 
 
 # the plan facts ------------------------------------------------------------------------
 
 
 def owl_body(**fixed) -> dict:
+    """A single's Owl case: born 1964, claiming at 62, with $1,180,000 of savings in
+    $k (as the demo client holds them, with no HSA list)."""
     return {
         "case": {
             "basic_info": {"date_of_birth": ["1964-03-15"]},
+            "savings_assets": {
+                "taxable_savings_balances": [150],
+                "tax_deferred_savings_balances": [900],
+                "tax_free_savings_balances": [130],
+            },
             "fixed_income": {
                 "social_security_ages": [62],
                 "social_security_pia_amounts": [2500],
@@ -683,7 +880,62 @@ def owl_body(**fixed) -> dict:
 
 
 def test_plan_facts_read_an_owl_case():
-    assert interim.plan_facts("owl-case-1", owl_body()) == FACTS_62
+    assert interim.plan_facts("owl-case-1", owl_body()) == Facts(
+        birth_years=(1964,),
+        claim_ages=(62.0,),
+        pia_monthly=(2_500.0,),
+        start_savings=1_180_000.0,
+    )
+
+
+MISSING = "missing"
+TAXABLE = "taxable_savings_balances"
+
+
+@pytest.mark.parametrize(
+    ("change", "savings"),
+    [
+        ({"hsa_savings_balances": [20.5]}, 1_200_500.0),
+        ({"hsa_savings_balances": None}, 1_180_000.0),
+        ({TAXABLE: [150, 50.25]}, 1_230_250.0),
+        ({"spousal_surplus_deposit_fraction": 0.5}, 1_180_000.0),
+        ({TAXABLE: []}, 1_030_000.0),
+        (MISSING, None),
+        ([], None),
+        ({TAXABLE: 150}, None),
+        ({TAXABLE: [math.nan]}, None),
+        ({TAXABLE: [math.inf]}, None),
+        ({TAXABLE: [True]}, None),
+        ({TAXABLE: ["150"]}, None),
+    ],
+    ids=[
+        "an-hsa-list",
+        "no-hsa-list-counts-as-none",
+        "two-people",
+        "a-key-that-is-not-a-balance",
+        "an-empty-list",
+        "savings-missing",
+        "savings-not-a-mapping",
+        "a-list-that-is-not-a-list",
+        "a-balance-that-is-nan",
+        "a-balance-that-is-infinite",
+        "a-balance-that-is-a-bool",
+        "a-balance-that-is-not-a-number",
+    ],
+)
+def test_plan_facts_read_the_savings_at_the_start_in_thousands(change, savings):
+    # A malformed balance leaves the savings unknown, not the other facts.
+    body = owl_body()
+    case = body["case"]
+    if change == MISSING:
+        del case["savings_assets"]
+    elif isinstance(change, dict):
+        case["savings_assets"] |= change
+    else:
+        case["savings_assets"] = change
+    facts = interim.plan_facts("owl-case-1", body)
+    assert facts is not None and facts.claim_ages == (62.0,)
+    assert facts.start_savings == savings
 
 
 @pytest.mark.parametrize(
@@ -741,14 +993,14 @@ SAMPLES = {
     "filled-now": rm_plan(LOW_TOP, 0.22, PHASE_IN),
     "young": changed(young(), 1, penalty=1_200.0),
     "young-no-gap": young(),
-    "bridge": lifetime(),
+    "bridge": bridge_plan(),
     "no-pre-tax": plan(tax_deferred_balance=0.0),
 }
 
 
 def test_the_library_is_the_six_rules_in_order():
     library = interim_weaknesses()
-    assert library.version == INTERIM_LIBRARY_VERSION == "interim-0.1"
+    assert library.version == INTERIM_LIBRARY_VERSION == "interim-0.2"
     assert [r.weakness_id for r in library.rules] == list(RULE_IDS)
     assert [r.label for r in library.rules] == [
         "Income valley",
@@ -779,11 +1031,10 @@ def test_every_measure_has_the_contracts_shape_and_its_verdict_follows_its_value
             "shortfall_risk": 1 - m.value < t.sr_success - 1e-9,
             "rmd_pressure": interim.reaches_points(m.value, t.rm_points),
             "early_access": m.value >= t.ea_years,
+            # the bridge also needs the plan's shortfall risk
+            "ss_bridge": m.value >= t.br_share and success < t.sr_success,
         }
-        if m.weakness_id in line:
-            assert m.present is line[m.weakness_id], m
-        elif m.present:  # ss_bridge: the claim and the claimant's horizon also decide it
-            assert m.value >= t.br_delay_age - t.br_claim_age
+        assert m.present is line[m.weakness_id], m
 
 
 def test_the_samples_make_every_rule_present_absent_and_none():
@@ -809,8 +1060,7 @@ LINES = {
     "sr_success": 0.95,
     "rm_points": 20,
     "ea_years": 2,
-    "br_claim_age": 61.0,
-    "br_horizon_age": 60,
+    "br_share": 0.9,
 }
 
 
@@ -860,12 +1110,15 @@ def test_the_same_subject_gives_the_same_measures():
 
 def strategy_shuffle(rows: list[TaxYear], rng: random.Random) -> list[TaxYear]:
     """Another strategy for the same plan: new draws, conversions, deposits, balances,
-    rates, taxable income, RMDs after the first year, penalties and funded years. What no
-    strategy changes stays: the years and ages, Social Security, the brackets, the first
-    year's RMD, and its pre-tax money (its closing balance plus what left it)."""
+    rates, taxable income, RMDs after the first year, penalties, funded years and IRMAA
+    surcharges (the premiums move with them). What no strategy changes stays: the years
+    and ages, the need, Social Security, other income, the base Medicare premium, the
+    brackets, the first year's RMD, and its pre-tax money (its closing balance plus what
+    left it)."""
     out = []
     for i, r in enumerate(rows):
         money = lambda: rng.choice([0.0, rng.uniform(0, 200_000)])  # noqa: E731
+        surcharge = rng.choice([0.0, rng.uniform(0, 5_000)])
         fields = {
             "taxable_withdrawal": money(),
             "roth_withdrawal": money(),
@@ -878,6 +1131,8 @@ def strategy_shuffle(rows: list[TaxYear], rng: random.Random) -> list[TaxYear]:
             "penalty": rng.choice([0.0, 500.0]),
             "funded": rng.random() < 0.7,
             "irmaa_tier": rng.choice([0, 0, 2]),
+            "irmaa_surcharge": surcharge,
+            "medicare_premiums": r.medicare_premiums - r.irmaa_surcharge + surcharge,
         }
         if i == 0:
             start = r.tax_deferred_balance + r.pretax_withdrawal + r.roth_conversion
@@ -956,9 +1211,12 @@ def owl():
 
 
 def test_the_facts_schema_is_the_owl_engines(owl):
-    from analyst_agent.engines.owl.case import OWL_SCHEMA
+    from analyst_agent.engines.owl import case
 
-    assert interim.OWL_SCHEMA == OWL_SCHEMA
+    assert interim.OWL_SCHEMA == case.OWL_SCHEMA
+    # The savings at the start are read as the adapter reads them.
+    assert interim.OWL_BALANCE_KEYS == case._BALANCE_KEYS
+    assert interim.OWL_BALANCE_UNIT == case._BALANCE_UNIT
 
 
 def test_the_owl_demo_finds_an_income_valley_and_rmd_pressure_and_resolves_both(owl):
@@ -983,7 +1241,7 @@ def test_the_owl_demo_finds_an_income_valley_and_rmd_pressure_and_resolves_both(
         "shortfall_risk": ((False, 0.39), (False, 0.38), "absent"),
         "rmd_pressure": ((True, 0.348), (False, 0.075), "resolved"),
         "early_access": ((False, 0.0), (False, 0.0), "absent"),
-        "ss_bridge": ((False, 3.0), (False, 3.0), "absent"),
+        "ss_bridge": ((False, 0.407), (False, 0.407), "absent"),
     }
     text = response.text
     assert "Income valley: resolved. It improved from 3 years to 0 years, 3 years better." in text
@@ -994,29 +1252,31 @@ def test_the_owl_demo_finds_an_income_valley_and_rmd_pressure_and_resolves_both(
 
 
 # Three benchmark records through the seams, pinned to weakness_table.json: an income
-# valley a strategy resolves with RMD pressure that remains; a short plan with a
-# shortfall risk that remains; a bridge to Social Security no strategy changes.
+# valley a strategy resolves with RMD pressure that remains, and a long bridge to Social
+# Security on a plan that succeeds; a short plan whose shortfall risk and bridge remain
+# on the run's 1,000 paths; the benchmark's BR composite, whose bridge is small. The
+# bridge's value is a plan fact, the same on both plans.
 RECORDS = {
     "IV-1_r3": {
         "income_valley": ((True, 8.0), (False, 0.0)),
         "bracket_usage": ((False, 0.0), (False, 0.0)),
         "rmd_pressure": ((True, 0.22), (True, 0.1)),
         "early_access": (None, None),
-        "ss_bridge": ((False, 0.0), (False, 0.0)),
+        "ss_bridge": 0.271,
     },
     "SR-1_r0": {
         "income_valley": ((True, 3.0), (False, 0.0)),
         "bracket_usage": ((False, 0.0), (False, 0.0)),
         "rmd_pressure": ((True, 0.188), (False, 0.065)),
         "early_access": (None, None),
-        "ss_bridge": ((False, 1.5), (False, 1.5)),
+        "ss_bridge": 0.348,
     },
     "BR-7_r0": {
         "income_valley": ((True, 3.0), (False, 0.0)),
         "bracket_usage": ((False, 0.0), (False, 0.0)),
         "rmd_pressure": ((True, 0.12), (True, 0.102)),
         "early_access": (None, None),
-        "ss_bridge": ((True, 5.75), (True, 5.75)),
+        "ss_bridge": 0.14,
     },
 }
 TINY = MarketSet("interim-test", 6, 1001, "run")
@@ -1049,5 +1309,12 @@ def test_benchmark_records_through_the_seams(rid, owl, monkeypatch):
         risk = found[-1]["shortfall_risk"]
         assert risk.value == round(1 - sim.metrics["probability_of_success"], 3)
     for wid, expected in RECORDS[rid].items():
+        if wid == "ss_bridge":
+            # Its verdict reads the few paths' success, as shortfall risk's does.
+            assert [f[wid].value for f in found] == [expected, expected]
+            for f in found:
+                risk = f["shortfall_risk"].present
+                assert f[wid].present is (f[wid].value >= interim.T.br_share and risk)
+            continue
         got = tuple(None if wid not in f else (f[wid].present, f[wid].value) for f in found)
         assert got == expected, wid

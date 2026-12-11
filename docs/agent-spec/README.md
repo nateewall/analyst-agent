@@ -644,13 +644,14 @@ into its inputs (see
 Inherited IRA RMDs need an account Owl does not have. The
 prototype's benchmark (18 retiree range specs) exercises income valley, shortfall risk
 and tax bracket usage as primary weaknesses, bridge to Social Security in two
-composites, and RMD tax pressure in one composite and as a secondary label in eight
-more specs. The early retirement income gap needs retiree specs first.
+composites (there, a claim made early although a later one would pay, not the drawdown
+the interim rule measures), and RMD tax pressure in one composite and as a secondary
+label in eight more specs. The early retirement income gap needs retiree specs first.
 
 ### The interim library
 
 Until the supplied library arrives, the prototype on Owl runs six interim rules
-(`weaknesses/interim.py`, version interim-0.1), selected with
+(`weaknesses/interim.py`, version interim-0.2), selected with
 `ANALYST_AGENT_WEAKNESSES=interim`. The default stays the three stand-in rules. Each
 rule reads the plan's years on its mean path (`SimulateResult.yearly`), the
 simulation's metrics and, for the bridge to Social Security only, the plan document.
@@ -663,17 +664,16 @@ Every value is better lower.
 | Shortfall risk | `shortfall_risk` | Percent | One minus the probability of success |
 | RMD tax pressure | `rmd_pressure` | Points | How far the tax on the last dollar of the first RMD years is above the tax on one more dollar in the plan's first years |
 | Early retirement income gap | `early_access` | Years | The years with an early-withdrawal penalty, or unfunded while everyone living is 59 or younger |
-| Bridge to Social Security | `ss_bridge` | Years | From the earliest claim still to come to age 70 |
+| Bridge to Social Security | `ss_bridge` | Percent | The spending that savings carry before Social Security is paid in full, before tax, as a share of the savings at the start. A year with part of the household's benefit counts in part |
 
 `present` is each rule's verdict, judged on the figure before it is rounded. The value is
-then rounded to what its display shows, so two values that show the same are equal. The
-bridge to Social Security is the exception: its value keeps two decimals and shows one,
-and it is the same on both plans. Near a line, two values that show the same can get
-different verdicts. Shortfall risk cannot, on 1,000 paths, where success is a whole
-number of paths; and on the 144 benchmark records no RMD tax pressure lies within a
-tenth of a point of its line. The bridge's verdict also reads the claim age and how long
-the claimant lives in the plan (below), so two equal bridge values can get different
-verdicts. The lines a verdict is judged against are protected (see
+then rounded to what its display shows, so two values that show the same are equal.
+Near a line, two values that show the same can get different verdicts. Shortfall risk
+cannot, on 1,000 paths, where success is a whole number of paths; and on the 144
+benchmark records no RMD tax pressure lies within a tenth of a point of its line, and no
+bridge to Social Security within a tenth of a point of its share line. The bridge's
+verdict also reads the probability of success (below), so two equal bridge values can
+get different verdicts. The lines a verdict is judged against are protected (see
 [Key and protected assumptions](#key-and-protected-assumptions)). They live in the
 code's `Thresholds`, and no measure, label or message states them. A change to a line,
 a definition, a None rule or the rounding gives the library a new version.
@@ -685,14 +685,26 @@ plan are None together:
 - no pre-tax money at the start: income valley, tax bracket usage and RMD tax pressure;
 - a benefit or an RMD in the plan's first year: income valley;
 - nobody 59 or younger in the first year: early retirement income gap;
-- no claim still to come, or a plan that is not an Owl case: bridge to Social Security.
+- no Social Security in any year, Social Security paid in full from the first year, no
+  savings at the start, or a plan that is not an Owl case: bridge to Social Security;
+- no probability of success: shortfall risk and the bridge to Social Security.
 
-The bridge to Social Security reads the birth dates, claim ages and benefits in the
-plan body; it is the only rule that does. It is present only when the claimant lives in
-the plan to old age, so that delaying would pay. Claim ages are plan facts, so no
-strategy changes it: it is still present or absent, never resolved. RMD tax pressure
-judges only the rise in rate. An RMD year in the 24% bracket, or an IRMAA tier, does
-not make it present; the benchmark table reports both as diagnostics.
+The bridge to Social Security is the spending savings carry before Social Security is
+paid in full. The early retirement income gap is about reaching savings before they can
+be drawn without a penalty; the bridge is how much of the savings carries living costs
+until Social Security is paid in full. It reads the savings at the start in the plan
+body, the only rule that does: the rows hold only end-of-year balances. It is present
+only when the plan also has shortfall risk, judged as shortfall risk judges it, so it
+names a cause of that risk and never stands alone. No tax strategy changes when Social
+Security starts, what the plan spends or what it saved, so its value is the same on both
+plans, and it is resolved or new only when shortfall risk is. Three options to explore
+are kept with the rule (`OPTIONS`): an income annuity, an earlier claim, and more years
+of work. Nothing puts them in the explanation packet yet; MVP1 step 5 is to carry them
+as may-say claims beside a present bridge. None of them is measured: the engines model
+neither annuities nor wages, and no strategy moves a claim.
+
+RMD tax pressure judges only the rise in rate. An RMD year in the 24% bracket, or an
+IRMAA tier, does not make it present; the benchmark table reports both as diagnostics.
 
 On the base plans of the 144 benchmark records
 ([`benchmark/mvp1/weakness_table.md`](../../benchmark/mvp1/weakness_table.md)), each
@@ -705,7 +717,14 @@ rule's verdict matches the label on this many:
 | Shortfall risk | 142 | 110 | 32 | 143 |
 | RMD tax pressure | 111 | 106 | 5 | 115 |
 | Early retirement income gap | 144 | 112 | 32 | 144 |
-| Bridge to Social Security | 144 | 112 | 32 | 144 |
+
+The bridge to Social Security is not scored: no label states it. The benchmark's BR
+label describes another weakness, a claim made early although a later claim would pay.
+The earlier rule, kept in the benchmark table as a diagnostic of that label, matches it
+on 144. The interim rule keeps the `weakness_id` `ss_bridge`, which the labels and the
+light checker use for that other weakness. So any scoring that joins the interim
+measures to the labels by `weakness_id` must skip the bridge, as the benchmark table
+does (`UNSCORED`).
 
 A weakness the label does not list counts as expected absent, and None counts as
 absent. A short record cannot fund its stated need, so the engine judges both plans at
@@ -799,7 +818,7 @@ manifest that earned it.
 | Engines | `tests/contract/test_engine_contract.py` passes unchanged against the supplied engines (it passes on the stub and on Owl) |
 | Counterfactual base | `tests/contract/test_counterfactual_contract.py`: the base scenario reproduces the run's figures (passes on Owl) |
 | Weakness library | `tests/contract/test_weakness_contract.py` passes against the supplied library |
-| Weakness detection | On the benchmark base plans, each rule's verdict matches the label's expected weaknesses. Scored per weakness. The interim rules' scores are in `benchmark/mvp1/weakness_table.md`. |
+| Weakness detection | On the benchmark base plans, each rule's verdict matches the label's expected weaknesses. Scored per weakness. The interim rules' scores are in `benchmark/mvp1/weakness_table.md`. The bridge to Social Security is not scored: its `weakness_id` names another weakness in the labels. |
 | Harness | Both plans run on the settings' market set and seed. Every figure traces to a run of the same request. A contract violation fails the run. |
 | Comparison | Statuses and improvements match those recomputed from the run records: 100% |
 | Claims and guard | Number provenance 100%. Must-say recall 100%: every reported weakness named with its change, the remaining weaknesses stated. Identical claims across repeat runs. |
@@ -896,6 +915,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-09 | The base plan (B0h) may also use its HSA for anything from 65, the part above the year's medical costs taxed as ordinary income, as in the optimized plan. It is still drawn last in the fixed order, with no spend-down floor. In MVP1 step 3, with the HSA capped at medical costs in every year, 36 base plans had unfunded years on the mean path, and in 28 of those years the HSA still held money. `TaxYear.hsa_taxable` is now described as 0 before the year the HSA's holder turns 65, where it was 0 for the base plan. The engine and weakness contracts keep versions 0.4.0 and 0.2.0, because their shape did not change |
 | 2026-12-10 | From the year the HSA's holder turns 65, the optimized plan's top-up draws taxable, pre-tax, the HSA within the year's medical costs, Roth, and only then the HSA beyond those costs, taxed as ordinary income. Before, it drew all of the HSA before Roth, so a short year could spend the reserve the spend-down floor keeps back for later medical costs while Roth still held money. Before 65, and in the base plan (B0h), nothing changes. Over the 144 benchmark records no plan's success changed; the optimized plan's median heirs rose on 15 records, by at most $3,694 (IV-2_r4). The engine's version is replay4-v0hb0hr20261210; the engine and weakness contracts keep versions 0.4.0 and 0.2.0 |
 | 2026-12-10 | The prototype on Owl has interim weakness rules (`interim`, version interim-0.1): income valley, tax bracket usage, shortfall risk, RMD tax pressure, early retirement income gap and bridge to Social Security. They read the plan's years on its mean path, its metrics and, for the bridge, the plan's birth dates, claim ages and benefits. The default stays the three stand-in rules. A short plan is measured like any plan and scored apart from funded ones. Shortfall risk's line is set for this engine and market set. RMD tax pressure's 24% and IRMAA triggers are diagnostics, not part of its verdict. In scoring, a weakness a label does not list is expected absent, for these six weaknesses only. The bridge to Social Security is never resolved, as no strategy changes it. The weakness contract keeps version 0.2.0, because its shape did not change |
+| 2026-12-10 | The interim rule bridge to Social Security (`ss_bridge`) now measures what the owner calls the Social Security bridge: the spending savings carry before Social Security is paid in full, as a share of the savings at the start. A year with part of the household's benefit counts in part, and the value is before tax. It is present only when the plan also has shortfall risk, so it names a cause of that risk. Its value is still the same on both plans, but it can now be resolved or new, when shortfall risk is. Three options to explore are kept with the rule for the explanation from MVP1 step 5: an income annuity, an earlier claim, and more years of work. It replaces the test of an early claim by a claimant who lives to old age, which the benchmark table keeps as a diagnostic of the BR label. The bridge is no longer scored against a label. The library is version interim-0.2; the weakness contract keeps version 0.2.0, because its shape did not change |
 
 ### Still open
 
@@ -915,8 +935,29 @@ the level metrics only, because the stresses overlap library scenarios.
 - Which of the yearly rows' fields reach the packet (MVP1 step 5).
 - The interim weakness rules' open questions, taken at their recommended answers on
   2026-12-10: how short plans are scored, shortfall risk's line, whether RMD tax
-  pressure's 24% and IRMAA triggers join its verdict, what a weakness a label does not
-  list means, and how the bridge to Social Security's status is reported.
+  pressure's 24% and IRMAA triggers join its verdict, and what a weakness a label does
+  not list means.
+- The bridge to Social Security's open questions, taken at their recommended answers on
+  2026-12-10: whether it needs shortfall risk to be present, its share line, whether a
+  year with part of the benefit counts in part, whether taxes count, whether the base
+  Medicare premium counts, whether "resolved" may stand beside an unchanged share, and
+  the options' wording.
+- What MVP1 step 5 must add for the bridge to Social Security. With the interim rules
+  selected, the packet's weakness claim gives the label and a bare percent today, and a
+  resolved or new bridge would be called resolved or new in the sentence that calls its
+  share unchanged. The claim must say that the percent is a share of the savings at the
+  start, before tax: until Social Security is paid in full, the savings carry living
+  costs equal to that share of what the household holds today, a year with part of the
+  benefit counted in part. A resolved or new bridge must say that its share is
+  unchanged and only the shortfall risk moved. The options reach the packet only from
+  step 5, as may-say claims beside a present bridge. Step 5 drops the earlier claim
+  where a claim is already at the earliest age. Where a claim is already early, it
+  drops that option or says why it may not suit: on SR-7_r4 the bridge and the
+  benchmark's BR label both find a weakness, and the label asks for a later claim. An
+  earlier claim also shortens the low-income years in which the optimizer converts.
+- Whether to test on this engine that the bridge to Social Security raises the shortfall
+  risk, by running each plan it is present on again with an earlier claim. Not done for
+  interim-0.2.
 - Whether an interim rule's verdict should be judged on its value as shown, so that two
   values that show the same always get the same verdict. Proposed in the build; the
   rules judge the figure before rounding, as designed. On the 144 benchmark records the
