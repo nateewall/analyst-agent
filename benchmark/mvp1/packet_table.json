@@ -3,6 +3,7 @@
  "versions": {
   "prompts": "0.3.1",
   "guard_policy": "placeholder-2",
+  "packet": "1",
   "weaknesses": "interim-0.3",
   "weakness_contract": "0.3.0",
   "engine": "owl-2026.11.19+adapter7+owl-2026.11.19+adapter7+replay4-v0hb0hr20261210",
@@ -13,7 +14,7 @@
  },
  "market_set": "loop-v0",
  "workers": 3,
- "total_s": 384.5,
+ "total_s": 364.3,
  "totals": {
   "records": 144,
   "answered": 144,

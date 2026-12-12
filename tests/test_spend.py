@@ -16,6 +16,7 @@ from analyst_agent.agent.spend import (
     SpendCapReached,
     SpendLedger,
     SpendLedgerCorrupt,
+    SpendLedgerUnusable,
     UnpricedUsage,
     cost_of,
     price_for,
@@ -272,6 +273,10 @@ def test_a_metered_run_records_its_cost_in_the_ledger_and_the_log(tmp_path, monk
     render = deps.log.of("render")[0].body
     assert render["cost_usd"] == pytest.approx(cost)
     assert policy.ledger.spent() == pytest.approx((cost, 0.0))
+    attempt = deps.log.of("reply_attempt")[0].body
+    assert (attempt["stop_reason"], attempt["calls"], attempt["error"]) == ("end_turn", 1, None)
+    assert attempt["cost_usd"] == pytest.approx(cost) and attempt["output_tokens"] == 400
+    assert attempt["text"] == response.text and attempt["sent"] == "model"
     entries = _entries(policy)
     assert [e["kind"] for e in entries] == ["reserve", "settle"]
     assert entries[1]["basis"] == "usage" and entries[1]["output_tokens"] == 400
@@ -303,11 +308,37 @@ def test_a_failed_call_is_charged_only_when_it_may_have_been_billed(
         raise error
 
     policy, calls = _policy(tmp_path, monkeypatch, fail)
-    with pytest.raises(type(error)):
-        Analyst(demo_deps(policy=policy)).run(job_loss_at_58())
+    deps = demo_deps(policy=policy)
+    response = Analyst(deps).run(job_loss_at_58())
+    # A call that fails after its retries sends the code-written reply.
+    assert response.status == "answered" and response.standard_reply_used
     settled, held = policy.ledger.spent()
     assert held == 0.0 and len(calls) == attempts
     assert (settled > 0) is charged
+    # Its error, attempts and cost reach the log.
+    attempt = deps.log.of("reply_attempt")[0].body
+    assert attempt["code_written_because"] == "call_failed" and attempt["text"] == ""
+    assert attempt["error"].startswith(type(error).__name__ + ": ")
+    assert attempt["calls"] == attempts and attempt["cost_usd"] == pytest.approx(settled)
+
+
+def _broken(error):
+    def step(*args, **detail):
+        raise error
+
+    return step
+
+
+@pytest.mark.parametrize("step", ["reserve", "settle"])
+def test_a_ledger_it_cannot_use_stops_the_run_and_is_not_a_failed_call(tmp_path, monkeypatch, step):
+    policy, calls = _policy(tmp_path, monkeypatch, _word)
+    monkeypatch.setattr(policy.ledger, step, _broken(PermissionError("read-only disk")))
+    deps = demo_deps(policy=policy)
+    with pytest.raises(SpendLedgerUnusable, match="read-only disk"):
+        Analyst(deps).run(job_loss_at_58())
+    # Not sent at all, or sent once and not retried; never a code-written reply.
+    assert len(calls) == (0 if step == "reserve" else 1)
+    assert deps.log.of("reply_attempt") == []
 
 
 def test_an_attempt_lost_to_a_timeout_is_charged_even_when_a_retry_succeeds(tmp_path, monkeypatch):
@@ -341,8 +372,10 @@ def test_a_timeout_before_a_refusal_is_still_charged(tmp_path, monkeypatch):
         monkeypatch,
         _sequence(anthropic.APITimeoutError(_request()), _api_error(400)),
     )
-    with pytest.raises(anthropic.APIStatusError):
-        Analyst(demo_deps(policy=policy)).run(job_loss_at_58())
+    deps = demo_deps(policy=policy)
+    assert Analyst(deps).run(job_loss_at_58()).standard_reply_used
+    attempt = deps.log.of("reply_attempt")[0].body
+    assert attempt["error"].startswith("APIStatusError: ") and attempt["calls"] == 2
     entries = _entries(policy)
     assert [e["usd"] for e in entries if e["kind"] == "settle"] == [entries[0]["usd"], 0.0]
     assert policy.ledger.spent() == pytest.approx((entries[0]["usd"], 0.0))
@@ -363,8 +396,9 @@ def test_the_policy_follows_the_sdk_retry_rule(tmp_path, monkeypatch):
     policy, calls = _policy(
         tmp_path, monkeypatch, _sequence(_api_error(500, **{"x-should-retry": "false"}))
     )
-    with pytest.raises(Exception, match="status 500"):
-        Analyst(demo_deps(policy=policy)).run(job_loss_at_58())
+    deps = demo_deps(policy=policy)
+    assert Analyst(deps).run(job_loss_at_58()).standard_reply_used
+    assert "status 500" in deps.log.of("reply_attempt")[0].body["error"]
     assert len(calls) == 1
 
 
@@ -451,3 +485,14 @@ def test_the_planning_date_and_cap_are_read_from_the_environment():
             Settings.from_env({"ANALYST_AGENT_SPEND_CAP_USD": bad})
         with pytest.raises(ValueError, match="finite"):
             Settings.from_env({"ANALYST_AGENT_PRICE_INPUT_PER_MTOK": bad})
+
+
+def test_the_request_timeout_is_a_finite_number_of_seconds_above_zero():
+    assert Settings.from_env({}).llm_timeout_s == 300.0
+    assert Settings.from_env({"ANALYST_AGENT_LLM_TIMEOUT_S": "45"}).llm_timeout_s == 45.0
+    for name in ("ANALYST_AGENT_LLM_TIMEOUT_S", "ANALYST_AGENT_LLM_GATEWAY_TIMEOUT_S"):
+        for bad in ("inf", "nan", "0", "-5"):
+            with pytest.raises(ValueError, match="finite number of seconds above zero"):
+                Settings.from_env({name: bad})
+        with pytest.raises(ValueError, match="number of seconds"):
+            Settings.from_env({name: "soon"})

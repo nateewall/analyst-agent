@@ -162,9 +162,10 @@ Then run a plan with the model wording the claims:
 uv run --env-file .env analyst-agent run path/to/plan.json --live --log
 ```
 
-The model makes one call per run. If it declines, or its wording fails the guard, the
-reader gets the code-written reply instead, and the log records why. Token counts and
-latency are on the `render` log record. The scaffold uses no tracing service; leave
+The model makes one call per run. If it declines, its wording fails the guard, or the
+call fails, the reader gets the code-written reply instead, and the log records why.
+Each wording is logged in full on the `reply_attempt` record: the packet, the text, every
+guard check, what was sent, tokens, cost and latency. The scaffold uses no tracing service; leave
 `LANGSMITH_TRACING` unset, since LangChain traces on its own when it is set.
 
 ## Owl as the engine
@@ -296,11 +297,12 @@ Not built:
 - **The guard's judge stage**, and the vocabulary table and must-say list from
   compliance. The guard checks status, direction and plan words with placeholder
   phrase lists, not meaning.
-- **Benchmark runner and scoring code over the run's logs.** Stage 2 of the prototype
-  plan. `benchmark/mvp1/` has the converter from the retiree benchmark records to Owl
-  cases, and reports over the 144 records, among them the interim weakness rules'
-  scores (`weakness_table.md`) and the explanation packet and guard on each record
-  (`packet_table.md`).
+- **Scoring code over the run's logs.** Stage 2 of the prototype plan. `benchmark/mvp1/`
+  has the converter from the retiree benchmark records to Owl cases, reports over the
+  144 records, among them the interim weakness rules' scores (`weakness_table.md`) and
+  the explanation packet and guard on each record (`packet_table.md`), and a runner
+  that runs the records into a log (`baseline.py`, logs in `logs/`, kept out of git)
+  with a reader that totals the guard's decisions from it (`baseline_report.py`).
 - **The counterfactual card inside the run.** The conditions are in
   [single-run-fit.md](docs/counterfactual-tools/single-run-fit.md).
 

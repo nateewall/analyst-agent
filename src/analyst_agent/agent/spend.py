@@ -85,12 +85,21 @@ KNOWN_PRICES: Mapping[str, Price] = {
 }
 
 
-class SpendCapReached(RuntimeError):
+class SpendStop(RuntimeError):
+    """The spend stop: no model call is sent, and the run stops."""
+
+
+class SpendCapReached(SpendStop):
     """The call was not sent: it could take the ledger past the cap."""
 
 
-class SpendLedgerCorrupt(RuntimeError):
+class SpendLedgerCorrupt(SpendStop):
     """A ledger line cannot be read, so the spend so far is unknown and nothing is sent."""
+
+
+class SpendLedgerUnusable(SpendStop):
+    """The ledger could not be read or written (a file error, or no file locks), so the
+    spend so far is not known and nothing more is sent."""
 
 
 class UnpricedUsage(ValueError):

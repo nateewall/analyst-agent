@@ -75,6 +75,7 @@ def test_every_record_carries_the_manifest_in_order(deps, analyst, plan):
         "comparison",
         "render",
         "guard_decision",
+        "reply_attempt",
         "final_output",
     ]
     manifest = deps.log.records[0].manifest

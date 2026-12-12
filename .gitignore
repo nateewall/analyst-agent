@@ -225,3 +225,6 @@ __marimo__/
 # LangGraph dev server state
 .langgraph_api/
 .idea
+# Run logs hold plans and the model's wording: they never go into the repository, from
+# whatever folder a run starts in.
+logs/

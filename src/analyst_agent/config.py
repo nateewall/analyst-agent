@@ -64,6 +64,17 @@ def _optional_float(name: str, text: str) -> float | None:
     return value
 
 
+def _seconds(name: str, text: str) -> float:
+    """A wait in seconds: a finite number above zero."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise ValueError(f"{name} {text!r} must be a number of seconds") from None
+    if not (math.isfinite(value) and value > 0):
+        raise ValueError(f"{name} {text!r} must be a finite number of seconds above zero")
+    return value
+
+
 @dataclass(frozen=True)
 class Settings:
     # The agent words the claims: "scripted" needs no model, "llm" uses the chat model.
@@ -77,6 +88,8 @@ class Settings:
     effort: str = "medium"
     max_tokens: int = 16_000
     llm_base_url: str | None = None
+    # Seconds before a request to the Anthropic API times out (each attempt).
+    llm_timeout_s: float = 300.0
     llm_gateway_url: str | None = None
     llm_gateway_timeout_s: float = 120.0
 
@@ -137,8 +150,14 @@ class Settings:
             effort=get("ANALYST_AGENT_EFFORT", "medium"),
             max_tokens=int(get("ANALYST_AGENT_MAX_TOKENS", "16000")),
             llm_base_url=get("ANALYST_AGENT_LLM_BASE_URL") or None,
+            llm_timeout_s=_seconds(
+                "ANALYST_AGENT_LLM_TIMEOUT_S", get("ANALYST_AGENT_LLM_TIMEOUT_S", "300")
+            ),
             llm_gateway_url=get("ANALYST_AGENT_LLM_GATEWAY_URL") or None,
-            llm_gateway_timeout_s=float(get("ANALYST_AGENT_LLM_GATEWAY_TIMEOUT_S", "120")),
+            llm_gateway_timeout_s=_seconds(
+                "ANALYST_AGENT_LLM_GATEWAY_TIMEOUT_S",
+                get("ANALYST_AGENT_LLM_GATEWAY_TIMEOUT_S", "120"),
+            ),
             engines=engines,
             weaknesses=get("ANALYST_AGENT_WEAKNESSES", "stub"),
             market_set=get("ANALYST_AGENT_MARKET_SET", "loop-v0"),

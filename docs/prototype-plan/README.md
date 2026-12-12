@@ -221,7 +221,8 @@ Work top to bottom. Each block ends with the check that says it is done.
       manifest, and re-run only the wording step for repeats and tuning.
 - [ ] Write a benchmark runner: load each plan as a `PlanDocument`, call
       `Analyst(build_deps(settings)).run(plan)` several times per plan, and write the
-      JSONL log.
+      JSONL log. For MVP1, `benchmark/mvp1/baseline.py` runs each retiree record once
+      into `logs/mvp1/<name>.jsonl`, and `benchmark/mvp1/baseline_report.py` totals it.
 - [ ] Fix the splits and repeats at the start: search, validation and test sets
       (proposed 150, 50, 50), several runs per plan (proposed 5).
 - [ ] Write the scoring code. It reads the log records and nothing else. It computes

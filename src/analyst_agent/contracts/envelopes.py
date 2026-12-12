@@ -23,6 +23,9 @@ class Manifest(Frozen):
     weaknesses: str
     weakness_contract: str
     guard_policy: str
+    # The version of the claims code writes into the packet; None on records written
+    # before it was kept.
+    packet: str | None = None
     # The date the engines treated as today, when it is pinned (YYYY-MM-DD); None when
     # the engines do not read the calendar or read the real date.
     planning_date: str | None = None

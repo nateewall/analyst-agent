@@ -4,6 +4,7 @@ from importlib.metadata import PackageNotFoundError, version
 
 from .agent.prompts import PROMPTS_VERSION
 from .contracts import Manifest
+from .explain.claims import PACKET_VERSION
 from .explain.guard import GUARD_POLICY_VERSION
 from .harness.deps import Deps
 
@@ -25,5 +26,6 @@ def build_manifest(deps: Deps) -> Manifest:
         weaknesses=deps.weaknesses.version,
         weakness_contract=deps.weaknesses.contract_version,
         guard_policy=GUARD_POLICY_VERSION,
+        packet=PACKET_VERSION,
         planning_date=deps.engines.planning_date,
     )

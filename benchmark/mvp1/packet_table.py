@@ -357,7 +357,8 @@ def _versions_line(versions: dict | None) -> str:
         f"(the manifest joins the two as its engine), scenario "
         f"library `{versions['library']}`, weakness "
         f"library `{versions['weaknesses']}` (contract {versions['weakness_contract']}), "
-        f"prompts {versions['prompts']}, guard policy `{versions['guard_policy']}`."
+        f"prompts {versions['prompts']}, guard policy `{versions['guard_policy']}`"
+        + (f", packet version {versions['packet']}." if versions.get("packet") else ".")
     )
 
 
@@ -513,14 +514,16 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
 
 
 def table_versions() -> dict:
-    """What the run records on its manifest (prompts, guard policy, weakness library and
-    contract, engine and engine contract), and the scenario library in use."""
+    """What the run records on its manifest (prompts, guard policy, packet version,
+    weakness library and contract, engine and engine contract), and the scenario library
+    in use."""
     from analyst_agent import Analyst
 
     manifest = Analyst(_deps()).manifest
     return {
         "prompts": manifest.prompts,
         "guard_policy": manifest.guard_policy,
+        "packet": manifest.packet,
         "weaknesses": manifest.weaknesses,
         "weakness_contract": manifest.weakness_contract,
         "engine": manifest.engine,

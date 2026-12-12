@@ -93,7 +93,7 @@ What it never does:
 | Tools | None |
 | State | None |
 | Input | A locked list of claims (the explanation packet) |
-| Output | Text. It must pass the output guard, or the code-written reply is sent instead. |
+| Output | Text. It must pass the output guard, or the code-written reply is sent instead. The code-written reply is also sent when the model declines or its call fails. |
 | Calls per run | One |
 
 ## The run
@@ -119,7 +119,7 @@ flowchart LR
 | 3 Simulate | Simulator | Runs the optimized strategy on the same market set and seed | The optimized plan's metrics and unfunded rate |
 | 4 Compare | Weakness library, code | Runs the same rules on the optimized plan. Compares every metric and every weakness with the base plan. | The comparison |
 | 5 Explain | Code, then the agent | Code turns the comparison into tagged claims. The agent words them. | Text for the guard |
-| 6 Guard | Code | Checks the wording. If it fails, sends the code-written reply. | The response |
+| 6 Guard | Code | Checks the wording. If it fails, or the model declined or its call failed, sends the code-written reply. Logs the wording in full. | The response |
 
 The harness makes every call and attaches the market set and seed. The caller cannot
 choose them, and the agent never sees them.
@@ -167,7 +167,7 @@ assumption.
 | `comparison` | Code | Every metric and weakness, base against optimized |
 | `claims` | Code | The explanation packet: the locked, tagged claims |
 | `text` | Agent, after the guard passes it | The explanation, or the code-written reply |
-| `standard_reply_used` | Guard | True when the agent's wording was blocked |
+| `standard_reply_used` | Guard | True when the code-written reply was sent: the agent's wording was blocked, the model declined, or its call failed |
 | `run_ids` | Harness | Every engine run and weakness evaluation behind the figures |
 
 ### Fixed outcomes when a full answer is not possible
@@ -181,6 +181,8 @@ assumption.
 | The simulator does not cover the plan (on Owl: for example a pension, or savings held by both spouses) | Handed to the advisor: `out_of_scope`, with a note naming what is not covered |
 | The model declines to word the claims | The code-written reply |
 | The model's wording fails the guard | The code-written reply |
+| The model call fails after its retries | The code-written reply; the log keeps the error |
+| The spend stop refuses a model call, or its ledger cannot be read or written | The run stops with an error (`SpendCapReached`, `SpendLedgerCorrupt`, `SpendLedgerUnusable`): a refused call is not a failed one |
 | A supplied component breaks its contract | The run fails with an error. This is a bug, not an answer. |
 
 ## Division of authority
@@ -830,19 +832,33 @@ the model are all reached inside it. The scaffold uses no tracing service. Leave
 ## Logging
 
 Every record carries the version manifest: model, serving, prompts, harness, engine
-build and contract version, weakness library version and contract version, and guard
-policy. A logged run can be rebuilt and re-run, and the scoring code reads these
-records and nothing else.
+build and contract version, weakness library version and contract version, guard
+policy, and the packet version (the claims code writes). A logged run can be rebuilt
+and re-run, and the scoring code reads these records and nothing else.
+
+`ANALYST_AGENT_LOG=jsonl` appends each record as a JSON line to `ANALYST_AGENT_LOG_PATH`
+(`logs/analyst-agent.jsonl`). The `logs/` folder is kept out of git: the logs hold
+plans and the model's wording. `benchmark/mvp1/baseline.py` runs the benchmark records
+into `logs/mvp1/<name>.jsonl` and lists each invocation in `<name>.run.json`; `--resume`
+skips the records the log answered and runs again those whose model call failed. Several
+writers can append to one log: each takes a file lock, and a last line a crash left
+unfinished is cut by the next write. `benchmark/mvp1/baseline_report.py` reads such a log
+and totals the replies (what was sent and why, strict and lenient pass rates, each
+check's failures by kind, by weakness and by spec, tokens, cost and seconds); it can run
+today's guard again on the logged wordings. It counts each plan once, by its last
+answered request: the attempts of a plan's earlier requests are listed as superseded
+and counted only in the usage, as they were paid for.
 
 | Record | Written at | Holds |
 | --- | --- | --- |
 | `request` | Entry point | Plan ID, schema version, render, market set, or the refusal code |
-| `input_snapshot` | Evaluate | Plan hash, schema version, market set |
+| `input_snapshot` | Evaluate | Plan hash, schema version, market set, and the plan in full |
 | `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, the empty-account shares by kind of draw (`empty_account_draws`, when the simulator reports them), the plan's years on its mean path (`yearly`, when the simulator reports them; logged only), objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
 | `weakness_evaluation` | Evaluate, Compare | Run ID, subject, library version, input hash, every measure, with its text when the library gives one |
 | `comparison` | Compare | Every metric change and weakness change |
-| `render` | Explain | Packet ID, model that served the call, declined or not, input and output tokens, seconds |
+| `render` | Explain | Packet ID, model that served the call, declined or not, the error of a call that failed, input and output tokens, seconds, cost |
 | `guard_decision` | Guard | Each failed check, policy version, whether the code-written reply was used |
+| `reply_attempt` | Guard | Each wording in full: the plan and packet IDs, the hashes of the system prompt and the claims payload the model was sent, the packet in full, the model's text (sent or not), declined or not, the error of a failed call, the stop reason, calls sent, tokens, cost, the model's, the wording's and the guard's seconds, the guard's strict and lenient decisions with every check and what it found, what was sent (`model` or `code_written`) and why (`blocked`, `declined`, `call_failed`), and the code-written reply's own guard decision |
 | `final_output` | Respond | Status, reason, hand-off detail (the response's `note`), the text sent |
 | `counterfactual_run` | Counterfactual tools, when run | One record per engine run the tools compute (a run reused from the cache writes none): scenario and library version, resolved-values hash, strategy and its form, solver status and gap, headline figures |
 | `held_out_evaluation`, `evaluation_record`, `expert_review` | Offline | Named only, for scoring and the expert panel |
@@ -958,6 +974,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-10 | The interim rule bridge to Social Security (`ss_bridge`) now measures what the owner calls the Social Security bridge: the spending savings carry before Social Security is paid in full, as a share of the savings at the start. A year with part of the household's benefit counts in part, and the value is before tax. It is present only when the plan also has shortfall risk, so it names a cause of that risk. Its value is still the same on both plans, but it can now be resolved or new, when shortfall risk is. Three options to explore are kept with the rule for the explanation from MVP1 step 5: an income annuity, an earlier claim, and more years of work. It replaces the test of an early claim by a claimant who lives to old age, which the benchmark table keeps as a diagnostic of the BR label. The bridge is no longer scored against a label. The library is version interim-0.2; the weakness contract keeps version 0.2.0, because its shape did not change |
 | 2026-12-11 | MVP1 step 5. The packet says the need both plans are judged at, and for a short plan that it cannot fund its stated need, with the most it can fund. The recommendation says what the optimizer solved for. Each weakness says what its value measures, in the library's words (`WeaknessMeasure.text`, weakness contract 0.3.0, interim-0.3). The bridge to Social Security says its share is the same on both plans; its options are one may-say claim beside a bridge still present or new, without the earlier claim where no claim still to come is at or after full retirement age. A metric is worse only when its figures show differently, and the claim says what the metric is. No yearly row reaches the packet. The unfunded rate stays out of the replay's packets; the empty-account shares are monitored in the logs. The guard (placeholder-1) checks status, direction and plan words, the options, a funded need called short and any stated line, and computes a lenient decision beside the enforced one. Prompts 0.3.0 |
 | 2026-12-11 | A weakness new under the optimized plan is never itself called still present, said to remain or to carry over, or listed with the weaknesses still present: that says the base plan had it too, when the optimized plan made it. The guard blocks the words when they give a status and are said of it directly: by name ("Income valley: still present", "Income valley got worse and is still present", "was a weakness under the base plan too"), by "it" in the sentences after one naming it alone, in one list ("X, Y and Income valley remain", "Still present: X, Y, Income valley", "X and Y remain, as does Income valley"), as a line under a "still present" heading or under a line that is only its label, or in a table row, and by a sentence that is only "Income valley too" or "So does Income valley" after a list. Contractions ("It's still a weakness"), asides ("Income valley, which counts low-tax years, remains a weakness") and more headings ("Ongoing weaknesses:") are read. Words that give no status ("it remains small", "persists for 6 years", "persists while the plan lives on savings"), are denied ("not carried over"), head their own list ("New: Income valley \| Still present: X, Y"), or come in a question say nothing of it, and neither does a label beside or set apart from the list ("in addition to", "all but", "unlike"). A label is in a list only while its figures and a list mark follow it: "X and Y remain; Income valley is the newcomer" and "X and Y remain: Income valley joins them" pass. Words said in the same breath as the label called new in other words, or the base plan's figure called too small to count, pass ("Income valley (new) is also flagged", "it exists in the base plan as a figure, but not as a weakness"); a text that says both, such as "carried over from the base plan, and it is new", passes too, and "new, but it is still present" does not. The words are read for a new weakness only, so every other weakness keeps the status the earlier rules give it. Blocked in the strict and lenient decisions; the render rules tell the model to call a new weakness new. On the 144 benchmark records this is the income valley on SR-5_r3, SR-5_r4 and SR-5_r7. Wording outside the phrase list still passes, such as "both plans have it", "the optimizer did not resolve it" or "Income valley survives the optimization"; a bare "Remaining:" heading over all the weaknesses is blocked, and "What's left:" is not. Guard policy placeholder-2, prompts 0.3.1 |
+| 2026-12-12 | MVP1 step 6. Each wording is logged in full on a `reply_attempt` record: the packet, the model's text whether sent or blocked, the guard's strict and lenient decisions with every check and what it found, what was sent and why, and the calls, tokens, cost and seconds. The plan is logged in full on `input_snapshot`, and the manifest names the packet version (1). A model call that fails after its retries sends the code-written reply and logs the error, where before it failed the run; the spend stop still stops it. Logs go to `logs/`, kept out of git. `benchmark/mvp1/baseline.py` runs the benchmark records into a log (offline with the scripted or faulty policy, or with the model in step 7), stopping at the spend stop or after calls fail on three records in a row, and `benchmark/mvp1/baseline_report.py` totals a log |
 
 ### Still open
 

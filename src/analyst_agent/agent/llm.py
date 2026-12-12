@@ -7,11 +7,16 @@ Calls to the Anthropic API are metered by a `SpendLedger` and stop at the cap in
 settings (spend.py), as are calls through any provider given prices in the settings.
 A chat model passed in directly is metered only if a ledger is passed with it. A metered
 model must not retry by itself: the policy retries, so the ledger sees every attempt.
+
+A call that still fails after its retries comes back as a wording with its error and no
+text, with what its attempts cost: the code-written reply is sent and the log keeps the
+error. The spend stop is raised instead, and stops the run.
 """
 
 import json
 import random
 import time
+from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 from typing import Any
 
@@ -21,9 +26,9 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from ..config import DEFAULT_MODEL, Settings
 from ..contracts import ExplanationPacket, Render
 from ..plugins import PluginError, is_import_string, load_factory
-from .policy import Wording
+from .policy import Wording, describe_error
 from .prompts import render_prompt
-from .spend import SpendLedger, UnpricedUsage, cost_of, worst_case
+from .spend import SpendLedger, SpendLedgerUnusable, SpendStop, UnpricedUsage, cost_of, worst_case
 
 __all__ = ["DEFAULT_MODEL", "LLMPolicy", "anthropic_chat_model", "chat_model"]
 
@@ -43,7 +48,8 @@ def anthropic_chat_model(settings: Settings, *, max_retries: int = MAX_RETRIES) 
 
     Reads ANTHROPIC_API_KEY from the environment. Thinking is adaptive by default on
     current models and is controlled through effort. No sampling parameters are set:
-    current models reject them.
+    current models reject them. Each request times out after ``llm_timeout_s``, so a
+    connection that stalls fails the attempt instead of waiting for ever.
     """
     from langchain_anthropic import ChatAnthropic
 
@@ -55,6 +61,7 @@ def anthropic_chat_model(settings: Settings, *, max_retries: int = MAX_RETRIES) 
         max_tokens=settings.max_tokens,
         effort=settings.effort,
         max_retries=max_retries,
+        default_request_timeout=settings.llm_timeout_s,
         **options,
     )
 
@@ -85,6 +92,17 @@ def chat_model(settings: Settings | None = None) -> BaseChatModel:
     if not isinstance(model, BaseChatModel):
         raise PluginError(f"LLM provider {provider!r} returned {type(model)}, not a BaseChatModel")
     return model
+
+
+@dataclass(frozen=True)
+class _Sent:
+    """What came of one wording call: the reply, or the error after the last attempt."""
+
+    reply: AIMessage | None
+    # USD over every attempt, when the ledger metered them.
+    cost: float | None
+    calls: int
+    error: Exception | None = None
 
 
 def _declined(reply: AIMessage) -> bool:
@@ -232,37 +250,65 @@ class LLMPolicy:
             or type(self.model).__name__
         )
 
-    def _invoke(self, messages: list) -> tuple[AIMessage, float | None]:
+    def _invoke(self, messages: list) -> _Sent:
         """Send the call through the ledger, if there is one. Each attempt is reserved,
-        sent and settled on its own; the cost is the sum over the attempts."""
+        sent and settled on its own; the cost is the sum over the attempts.
+
+        A call that fails after its retries comes back with its error, not raised, so its
+        cost and attempts reach the log. The spend stop (`SpendStop`: the cap reached, or a
+        ledger that cannot be read or written) is raised: it stops the run."""
         if self.ledger is None:
-            return self.model.invoke(messages), None
+            try:
+                return _Sent(self.model.invoke(messages), None, 1)
+            except Exception as error:
+                return _Sent(None, None, 1, error)
         prompt_bytes = sum(len(str(m.content).encode("utf-8")) for m in messages)
         hold = worst_case(prompt_bytes, self.max_tokens, 1, self.ledger.price)
         cost = 0.0
         for attempt in range(1, self.retries + 2):
-            key = self.ledger.reserve(
-                hold, model=self.model_id, prompt_bytes=prompt_bytes, attempt=attempt
+            key = self._ledger(
+                self.ledger.reserve,
+                hold,
+                model=self.model_id,
+                prompt_bytes=prompt_bytes,
+                attempt=attempt,
             )
             try:
                 reply = self.model.invoke(messages)
             except BaseException as error:
                 status = _status(error)
                 refused = status is not None and 400 <= status < 500
-                cost += self.ledger.settle(
+                cost += self._ledger(
+                    self.ledger.settle,
                     key,
                     0.0 if refused else hold,
                     error=type(error).__name__,
                     status=status,
                     basis="refused, not billed" if refused else "unknown, charged the reservation",
                 )
-                delay = _retry_delay(error, attempt - 1) if isinstance(error, Exception) else None
-                if delay is None or attempt > self.retries:
+                if not isinstance(error, Exception):
                     raise
+                delay = _retry_delay(error, attempt - 1)
+                if delay is None or attempt > self.retries:
+                    return _Sent(None, cost, attempt, error)
                 self._sleep(delay)
                 continue
-            return reply, cost + self._settle(key, reply, hold)
-        raise AssertionError("unreachable: the last attempt returns or raises")
+            return _Sent(reply, cost + self._ledger(self._settle, key, reply, hold), attempt)
+        raise AssertionError("unreachable: the last attempt returns")
+
+    def _ledger(self, step, *args, **detail):
+        """One step on the ledger. A ledger that cannot be read or written stops the run:
+        what was spent would no longer be known."""
+        try:
+            return step(*args, **detail)
+        except SpendStop:
+            raise
+        except Exception as error:
+            assert self.ledger is not None
+            raise SpendLedgerUnusable(
+                f"the spend ledger {self.ledger.path} could not be used "
+                f"({describe_error(error)}); no model call is sent until it can"
+            ) from error
 
     def _settle(self, key: str, reply: AIMessage, hold: float) -> float:
         assert self.ledger is not None
@@ -285,20 +331,36 @@ class LLMPolicy:
         )
 
     def word_claims(self, packet: ExplanationPacket, render: Render) -> Wording:
-        """Ask the model to word the claims. A declined request returns empty text; the
-        guard then blocks it and the code-written reply is sent."""
+        """Ask the model to word the claims. A declined request, or a call that failed,
+        returns empty text and the code-written reply is sent."""
         started = time.monotonic()
-        reply, cost = self._invoke(
+        sent = self._invoke(
             [SystemMessage(render_prompt(render)), HumanMessage(_claims_payload(packet))]
         )
+        seconds = round(time.monotonic() - started, 3)
+        reply = sent.reply
+        if reply is None:
+            assert sent.error is not None
+            return Wording(
+                text="",
+                model=self.model_id,
+                seconds=seconds,
+                cost_usd=sent.cost,
+                calls=sent.calls,
+                error=describe_error(sent.error),
+            )
         usage = reply.usage_metadata or {}
         declined = _declined(reply)
+        stop = reply.response_metadata.get("stop_reason")
         return Wording(
             text="" if declined else reply.text.strip(),
             declined=declined,
+            declined_text=(reply.text.strip() or None) if declined else None,
             model=str(reply.response_metadata.get("model_name") or self.model_id),
             input_tokens=usage.get("input_tokens"),
             output_tokens=usage.get("output_tokens"),
-            seconds=round(time.monotonic() - started, 3),
-            cost_usd=cost,
+            seconds=seconds,
+            cost_usd=sent.cost,
+            stop_reason=None if stop is None else str(stop),
+            calls=sent.calls,
         )

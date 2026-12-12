@@ -52,6 +52,11 @@ from ..formatting import pct, show, show_change
 from ..placeholders import MARKET_SETS, METRICS, PROTECTED_TERMS
 from .guard import output_guard
 
+# The version of the claims this module writes, on every record's manifest. Raise it
+# whenever the same comparison would give a different packet. 1 is the packet of MVP1
+# step 5.
+PACKET_VERSION = "1"
+
 # Decided 2026-11-25: a must-say claim whenever the rate is above zero.
 UNFUNDED_TAG: Tag = "must_say"
 # Costs on metrics the optimizer did not lead with are noted, whenever their two

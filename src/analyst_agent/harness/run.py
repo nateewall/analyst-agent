@@ -5,23 +5,30 @@
     3 Simulate   engine            run that strategy on the same market set
     4 Compare    library + code    find the optimized plan's weaknesses, compare the two plans
     5 Explain    code + agent      build the locked claims; the agent words them
-    6 Guard      code              check the wording; send the code-written reply if it fails
+    6 Guard      code              check the wording; send the code-written reply if it
+                                   fails, the model declined, or the call failed
 
 The harness attaches the market set and seed and makes every call. The agent acts
-only at step 5, and only to word claims that code wrote.
+only at step 5, and only to word claims that code wrote. Step 6 logs each wording in
+full (`reply_attempt`): the packet, the text, every guard check and what was sent.
 """
 
 import hashlib
 import json
+import time
 from typing import Any
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
+from ..agent.llm import _claims_payload
+from ..agent.policy import Wording, describe_error
+from ..agent.prompts import render_prompt
+from ..agent.spend import SpendStop
 from ..contracts import OptimizeResult, PlanResponse, RunRecord, SimulateResult, Subject
 from ..engines import CannotRepresent
 from ..explain.claims import build_packet
-from ..explain.guard import output_guard
+from ..explain.guard import GuardDecision, output_guard
 from ..explain.render import standard_honest_reply
 from ..placeholders import MARKET_SETS, METRICS
 from ..weaknesses import PlanSubject, compare
@@ -44,6 +51,29 @@ class HarnessError(RuntimeError):
 def input_hash(*parts: object) -> str:
     payload = json.dumps(parts, sort_keys=True, default=str)
     return hashlib.sha256(payload.encode()).hexdigest()[:16]
+
+
+def text_hash(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+# The spend stop stops the run: a call it refused is not a failed call, and a ledger
+# that cannot be read or written stops it too.
+SPEND_STOPS = (SpendStop,)
+
+
+def guard_record(decision: GuardDecision) -> dict[str, Any]:
+    """A guard decision as the logs keep it: both decisions and every check in full."""
+    return {
+        "policy_version": decision.policy_version,
+        "strict": decision.passed,
+        "lenient": decision.lenient_passed,
+        "failed": list(decision.failed()),
+        "lenient_failed": list(decision.lenient_failed()),
+        "rewrites": dict(decision.rewrites),
+        "text_chars": decision.text_chars,
+        "checks": [check.model_dump(mode="json") for check in decision.checks],
+    }
 
 
 class Harness:
@@ -174,6 +204,8 @@ class Harness:
             schema_version=plan.schema_version,
             plan_hash=input_hash(plan.model_dump(mode="json")),
             market_set=state.envelope.market_set,
+            # The plan in full, so a logged run can be run again from its log.
+            plan=plan.model_dump(mode="json"),
         )
         try:
             simulated, runs = self._simulate(state, "base", None)
@@ -249,8 +281,16 @@ class Harness:
             market_set=envelope.market_set,
             optimization=state.runs.get(state.optimization) if state.optimization else None,
         )
-        # The analyst agent words the explanation, with the agent persona.
-        wording = self.deps.policy.word_claims(packet, envelope.render)
+        # The analyst agent words the explanation, with the agent persona. A call that
+        # fails is a wording with its error and no text: the code-written reply is sent.
+        started = time.monotonic()
+        try:
+            wording = self.deps.policy.word_claims(packet, envelope.render)
+        except SPEND_STOPS:
+            raise
+        except Exception as error:
+            wording = Wording(text="", model=self.deps.policy.model_id, error=describe_error(error))
+        seconds = round(time.monotonic() - started, 3)
         self._log(
             state,
             "render",
@@ -258,32 +298,89 @@ class Harness:
             render=envelope.render,
             model=wording.model,
             declined=wording.declined,
+            error=wording.error,
             input_tokens=wording.input_tokens,
             output_tokens=wording.output_tokens,
             seconds=wording.seconds,
             cost_usd=wording.cost_usd,
         )
-        return {"packet": packet, "wording": wording, "text": wording.text, "route": "guard"}
+        return {
+            "packet": packet,
+            "wording": wording,
+            "wording_seconds": seconds,
+            "text": wording.text,
+            "route": "guard",
+        }
 
     def guard(self, state: RunState) -> dict[str, Any]:
         """Check the last text before a person reads it. Wording the strict decision
-        blocks is replaced by the code-written reply, which must pass it."""
-        decision = output_guard(state.text or "", state.packet)
-        text = state.text
-        if not decision.passed:
-            text = standard_honest_reply(state.packet)
-            fallback = output_guard(text, state.packet)
-            if not fallback.passed:
-                raise HarnessError(f"the standard reply failed the guard: {fallback.failed()}")
+        blocks, a declined request and a failed call are replaced by the code-written
+        reply, which must pass it."""
+        packet, wording = state.packet, state.wording
+        started = time.monotonic()
+        decision = output_guard(state.text or "", packet)
+        guard_seconds = round(time.monotonic() - started, 3)
+        because = (
+            "call_failed"
+            if wording.error is not None
+            else "declined"
+            if wording.declined
+            else "blocked"
+            if not decision.passed
+            else None
+        )
+        text, fallback = state.text, None
+        if because is not None:
+            text = standard_honest_reply(packet)
+            fallback = output_guard(text, packet)
         self._log(
             state,
             "guard_decision",
             passed=decision.passed,
             failed=decision.failed(),
             policy_version=decision.policy_version,
-            standard_reply_used=not decision.passed,
+            standard_reply_used=because is not None,
         )
-        return {"guard_decision": decision, "text": text}
+        render = state.envelope.render
+        self._log(
+            state,
+            "reply_attempt",
+            attempt=1,
+            plan_id=packet.plan_id,
+            packet_id=packet.packet_id,
+            render=render,
+            # What the model was sent: the system prompt for this render and the claims
+            # payload, by hash (the packet below rebuilds the payload).
+            prompt_hash=text_hash(render_prompt(render)),
+            payload_hash=text_hash(_claims_payload(packet)),
+            packet=packet.model_dump(mode="json"),
+            model=wording.model,
+            # The model's text in full, sent or not.
+            text=wording.text,
+            declined=wording.declined,
+            declined_text=wording.declined_text,
+            error=wording.error,
+            stop_reason=wording.stop_reason,
+            calls=wording.calls,
+            input_tokens=wording.input_tokens,
+            output_tokens=wording.output_tokens,
+            cost_usd=wording.cost_usd,
+            model_seconds=wording.seconds,
+            wording_seconds=state.wording_seconds,
+            guard_seconds=guard_seconds,
+            guard=guard_record(decision),
+            sent="model" if because is None else "code_written",
+            code_written_because=because,
+            code_written_guard=None if fallback is None else guard_record(fallback),
+        )
+        # Logged first: the wording the run failed on stays in the log.
+        if fallback is not None and not fallback.passed:
+            raise HarnessError(f"the standard reply failed the guard: {fallback.failed()}")
+        return {
+            "guard_decision": decision,
+            "text": text,
+            "standard_reply_used": because is not None,
+        }
 
     def respond(self, state: RunState) -> dict[str, Any]:
         envelope = state.envelope
@@ -304,7 +401,7 @@ class Harness:
                 comparison=state.comparison,
                 claims=state.packet,
                 text=state.text,
-                standard_reply_used=not state.guard_decision.passed,
+                standard_reply_used=state.standard_reply_used,
                 run_ids=tuple(state.runs),
             )
         self._log(

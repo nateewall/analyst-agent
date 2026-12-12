@@ -41,7 +41,7 @@ def _print(response: PlanResponse, args: argparse.Namespace, log: MemoryLog) -> 
             if change.status != "absent":
                 print(f"weakness     {change.status:9} {change.label}")
     if response.standard_reply_used:
-        print("wording      the model's wording failed the guard; code-written reply sent")
+        print(f"wording      {_why_code_written(log)}; code-written reply sent")
     if response.text:
         print(f"\n{response.text}")
     if args.log:
@@ -50,11 +50,30 @@ def _print(response: PlanResponse, args: argparse.Namespace, log: MemoryLog) -> 
             print(f"  {record.kind:20} {json.dumps(record.body, default=str)[:100]}")
 
 
+def _attempt(log: MemoryLog) -> dict:
+    attempts = log.of("reply_attempt")
+    return attempts[-1].body if attempts else {}
+
+
+def _why_code_written(log: MemoryLog) -> str:
+    """Why the code-written reply was sent, from the run's last wording."""
+    attempt = _attempt(log)
+    because = attempt.get("code_written_because")
+    if because == "call_failed":
+        return f"the model call failed ({attempt.get('error')})"
+    if because == "declined":
+        return "the model declined to word the claims"
+    failed = ", ".join(attempt.get("guard", {}).get("failed", ()))
+    return "the model's wording failed the guard" + (f" ({failed})" if failed else "")
+
+
 def _run_plan(args: argparse.Namespace, plan: PlanDocument) -> int:
     log = MemoryLog()
     deps = build_deps(_settings(args), log=log)
     response = Analyst(deps).run(plan)
     _print(response, args, log)
+    if _attempt(log).get("code_written_because") == "call_failed":
+        return 1  # the answer was sent, but the model could not be reached: say so
     return 0 if response.status == "answered" else 1
 
 

@@ -22,8 +22,12 @@ class RunState(BaseModel):
     comparison: Comparison | None = None
     packet: ExplanationPacket | None = None
     wording: Wording | None = None
+    # Seconds the harness waited for the wording, failed calls and retries included.
+    wording_seconds: float | None = None
     text: str | None = None
     guard_decision: GuardDecision | None = None
+    # The code-written reply was sent: the wording was blocked, declined or failed.
+    standard_reply_used: bool = False
 
     # The way out other than a full answer.
     handoff: str | None = None

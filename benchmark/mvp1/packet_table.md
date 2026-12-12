@@ -1,6 +1,6 @@
 # The explanation packet and the output guard on each MVP1 record
 
-Owl plans pinned to 2026-12-06; market set `loop-v0`; the interim weakness library; the scripted policy, so no model was called; written by `benchmark/mvp1/packet_table.py`. Optimizer `owl-2026.11.19+adapter7` and simulator `owl-2026.11.19+adapter7+replay4-v0hb0hr20261210` (the manifest joins the two as its engine), scenario library `owl-placeholder-1`, weakness library `interim-0.3` (contract 0.3.0), prompts 0.3.1, guard policy `placeholder-2`.
+Owl plans pinned to 2026-12-06; market set `loop-v0`; the interim weakness library; the scripted policy, so no model was called; written by `benchmark/mvp1/packet_table.py`. Optimizer `owl-2026.11.19+adapter7` and simulator `owl-2026.11.19+adapter7+replay4-v0hb0hr20261210` (the manifest joins the two as its engine), scenario library `owl-placeholder-1`, weakness library `interim-0.3` (contract 0.3.0), prompts 0.3.1, guard policy `placeholder-2`, packet version 1.
 
 How to read it:
 
