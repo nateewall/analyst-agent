@@ -849,6 +849,42 @@ today's guard again on the logged wordings. It counts each plan once, by its las
 answered request: the attempts of a plan's earlier requests are listed as superseded
 and counted only in the usage, as they were paid for.
 
+`benchmark/mvp1/log_view.py` writes one self-contained HTML page from such a log, to
+look at it plan by plan: a list of the plans (filter by what was sent, by spec, by the
+check that failed) and a page for each request. A page shows the model's wording beside
+the code-written reply, the guard's 13 checks in the strict and lenient decisions, and a
+card for each visual with the claims it covers: the success strip, the need, where the
+money came from, the tax timeline, shortfall risk, the bridge and its options, all six
+weaknesses on both plans, the other metrics, the paths disclosure and the protected
+terms. The model's sentence for each claim is found by matching, as no sentence-to-claim
+map is logged, and each match shows what it matched on: a sentence that reads as a
+statement goes to its claim, a sentence opening with a pronoun and holding no anchor or
+figure of its own to the claim before, and any other to the claim with the most evidence
+(its anchors and figures, its label, a run of words only its statement has that holds a
+word of its own, not plan boilerplate such as "for the base plan" nor a label, its
+required phrases), a tie going to a weakness over the list that names it, then to the
+closest wording. An options claim is said by naming an option. Each failed guard item
+sits on the claims it names and is marked in the model's text. Only the number,
+threshold and options checks log a place: such an item goes to its sentence's claim, or
+to another claim its clause holds an anchor, figure, label or statement words of, and
+its words are marked, or its whole clause where the words were rewritten (a number in
+words); it goes to the top of the page only when no claim speaks of its place. For the
+status, direction, plan-attribution and forbidden-phrase checks the words are found by
+running the guard's own check again with each candidate blanked out, so the marked words
+are the ones the check objects to (a status item with no such words marks its claim's
+sentences); banned words and protected terms are marked wherever they occur. Each claim
+says what became of it: sent, sent in passing (a may-say claim no sentence is mainly
+about, but one sentence holds its own words or a figure of it that the sentence's claim
+does not share), not said, blocked here, replaced or lost when the code-written reply
+went instead, no wording when the model gave none, or protected. The matching is a
+reading aid, not a measure: on wording far from the statements it can put an item on a
+neighbouring claim, and the evidence it shows is there to check it by. The years a rule
+counts come from the rule's own helpers run on the logged rows, and a card says so when
+they do not give the logged measure. The page is internal: it draws the lines the
+weakness rules judge against, which are protected values taken from the rule code at the
+version the log names (a log of another version is refused). It is written next to the
+log, in `logs/`, and never goes to a client or to the model.
+
 | Record | Written at | Holds |
 | --- | --- | --- |
 | `request` | Entry point | Plan ID, schema version, render, market set, or the refusal code |
@@ -975,6 +1011,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-11 | MVP1 step 5. The packet says the need both plans are judged at, and for a short plan that it cannot fund its stated need, with the most it can fund. The recommendation says what the optimizer solved for. Each weakness says what its value measures, in the library's words (`WeaknessMeasure.text`, weakness contract 0.3.0, interim-0.3). The bridge to Social Security says its share is the same on both plans; its options are one may-say claim beside a bridge still present or new, without the earlier claim where no claim still to come is at or after full retirement age. A metric is worse only when its figures show differently, and the claim says what the metric is. No yearly row reaches the packet. The unfunded rate stays out of the replay's packets; the empty-account shares are monitored in the logs. The guard (placeholder-1) checks status, direction and plan words, the options, a funded need called short and any stated line, and computes a lenient decision beside the enforced one. Prompts 0.3.0 |
 | 2026-12-11 | A weakness new under the optimized plan is never itself called still present, said to remain or to carry over, or listed with the weaknesses still present: that says the base plan had it too, when the optimized plan made it. The guard blocks the words when they give a status and are said of it directly: by name ("Income valley: still present", "Income valley got worse and is still present", "was a weakness under the base plan too"), by "it" in the sentences after one naming it alone, in one list ("X, Y and Income valley remain", "Still present: X, Y, Income valley", "X and Y remain, as does Income valley"), as a line under a "still present" heading or under a line that is only its label, or in a table row, and by a sentence that is only "Income valley too" or "So does Income valley" after a list. Contractions ("It's still a weakness"), asides ("Income valley, which counts low-tax years, remains a weakness") and more headings ("Ongoing weaknesses:") are read. Words that give no status ("it remains small", "persists for 6 years", "persists while the plan lives on savings"), are denied ("not carried over"), head their own list ("New: Income valley \| Still present: X, Y"), or come in a question say nothing of it, and neither does a label beside or set apart from the list ("in addition to", "all but", "unlike"). A label is in a list only while its figures and a list mark follow it: "X and Y remain; Income valley is the newcomer" and "X and Y remain: Income valley joins them" pass. Words said in the same breath as the label called new in other words, or the base plan's figure called too small to count, pass ("Income valley (new) is also flagged", "it exists in the base plan as a figure, but not as a weakness"); a text that says both, such as "carried over from the base plan, and it is new", passes too, and "new, but it is still present" does not. The words are read for a new weakness only, so every other weakness keeps the status the earlier rules give it. Blocked in the strict and lenient decisions; the render rules tell the model to call a new weakness new. On the 144 benchmark records this is the income valley on SR-5_r3, SR-5_r4 and SR-5_r7. Wording outside the phrase list still passes, such as "both plans have it", "the optimizer did not resolve it" or "Income valley survives the optimization"; a bare "Remaining:" heading over all the weaknesses is blocked, and "What's left:" is not. Guard policy placeholder-2, prompts 0.3.1 |
 | 2026-12-12 | MVP1 step 6. Each wording is logged in full on a `reply_attempt` record: the packet, the model's text whether sent or blocked, the guard's strict and lenient decisions with every check and what it found, what was sent and why, and the calls, tokens, cost and seconds. The plan is logged in full on `input_snapshot`, and the manifest names the packet version (1). A model call that fails after its retries sends the code-written reply and logs the error, where before it failed the run; the spend stop still stops it. Logs go to `logs/`, kept out of git. `benchmark/mvp1/baseline.py` runs the benchmark records into a log (offline with the scripted or faulty policy, or with the model in step 7), stopping at the spend stop or after calls fail on three records in a row, and `benchmark/mvp1/baseline_report.py` totals a log |
+| 2026-12-12 | A page to look at a log plan by plan, internal only (`benchmark/mvp1/log_view.py`): the model's wording beside the code-written reply, each guard check and item pinned to its claim and its words in the text (found by running the guard's own check again where no place is logged), and a visual per claim drawn from the logged rows. It draws the protected rule lines from the rule code at the version the log names and refuses a log of another version. It changes nothing in the run, the packet or the guard |
 
 ### Still open
 

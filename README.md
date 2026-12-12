@@ -302,7 +302,8 @@ Not built:
   144 records, among them the interim weakness rules' scores (`weakness_table.md`) and
   the explanation packet and guard on each record (`packet_table.md`), and a runner
   that runs the records into a log (`baseline.py`, logs in `logs/`, kept out of git)
-  with a reader that totals the guard's decisions from it (`baseline_report.py`).
+  with a reader that totals the guard's decisions from it (`baseline_report.py`), and
+  an internal page to look at a log plan by plan (`log_view.py`).
 - **The counterfactual card inside the run.** The conditions are in
   [single-run-fit.md](docs/counterfactual-tools/single-run-fit.md).
 

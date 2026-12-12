@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log viewer</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f0f0ee; --line: #dedede; --grid: #ececec;
+  --ink: #191919; --ink-2: #555555; --ink-3: #8a8a8a;
+  --base: #257de0; --opt: #f47230;
+  --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d;
+  --good-ink: #006c10; --warn-ink: #8a5a00; --crit-ink: #b3261e;
+  --red-bg: rgba(220, 60, 61, .16); --amber-bg: rgba(251, 179, 21, .30); --hl-bg: rgba(37, 125, 224, .12);
+  --s1: #00b894; --s2: #f2a600; --s3: #ee7fac; --s4: #008a17; --s5: #6a4ce2; --s6: #ec4647; --s0: #9c9c9c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111111; --surface: #191919; --surface-2: #222222; --line: #333333; --grid: #2a2a2a;
+    --ink: #efefef; --ink-2: #b0b0b0; --ink-3: #7c7c7c;
+    --base: #338ced; --opt: #e76624;
+    --good-ink: #5fd46f; --warn-ink: #fbc54a; --crit-ink: #ff8a80;
+    --red-bg: rgba(220, 60, 61, .30); --amber-bg: rgba(251, 179, 21, .28); --hl-bg: rgba(51, 140, 237, .22);
+    --s1: #00a888; --s2: #d28e05; --s3: #e24d8b; --s4: #0aac23; --s5: #9887ef; --s6: #eb6263; --s0: #7a7a7a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111; --surface: #191919; --surface-2: #222222; --line: #333333; --grid: #2a2a2a;
+  --ink: #efefef; --ink-2: #b0b0b0; --ink-3: #7c7c7c;
+  --base: #338ced; --opt: #e76624;
+  --good-ink: #5fd46f; --warn-ink: #fbc54a; --crit-ink: #ff8a80;
+  --red-bg: rgba(220, 60, 61, .30); --amber-bg: rgba(251, 179, 21, .28); --hl-bg: rgba(51, 140, 237, .22);
+  --s1: #00a888; --s2: #d28e05; --s3: #e24d8b; --s4: #0aac23; --s5: #9887ef; --s6: #eb6263; --s0: #7a7a7a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: inherit; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 15px; margin: 0; }
+.top .src { color: var(--ink-2); font-size: 13px; }
+.top .spacer { flex: 1; }
+.internal { font-size: 12px; color: var(--crit-ink); border: 1px solid var(--crit); border-radius: 4px; padding: 1px 6px; }
+button, select, input { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+button { cursor: pointer; }
+main { max-width: 1280px; margin: 0 auto; padding: 16px; }
+/* a long unbroken token (a URL in the model's text) breaks instead of scrolling the page; tables keep their columns */
+#app { overflow-wrap: anywhere; }
+#app table { overflow-wrap: break-word; }
+.muted { color: var(--ink-2); }
+.faint { color: var(--ink-3); }
+.small { font-size: 12px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface-2); font-size: 12px; max-width: 100%; }
+/* a chip wraps only when it cannot fit its row (a "wording:" chip can hold a run of the statement's words) */
+.chip .sw { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.chip.red { border-color: var(--crit); color: var(--crit-ink); }
+.chip.amber { border-color: var(--warn); color: var(--warn-ink); }
+.chip.green { border-color: var(--good); color: var(--good-ink); }
+.chip.strike { text-decoration: line-through; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; border: 1px solid var(--line); }
+.badge.red { background: var(--red-bg); color: var(--crit-ink); border-color: var(--crit); }
+.badge.amber { background: var(--amber-bg); color: var(--warn-ink); border-color: var(--warn); }
+.badge.green { color: var(--good-ink); border-color: var(--good); }
+.badge.grey { color: var(--ink-2); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.panel h2 { font-size: 15px; margin: 0 0 8px; }
+.panel h3 { font-size: 13px; margin: 10px 0 4px; color: var(--ink-2); font-weight: 600; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--grid); vertical-align: top; font-size: 13px; }
+th { color: var(--ink-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+tr.plan:hover { background: var(--hl-bg); cursor: pointer; }
+.scroll { overflow-x: auto; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+.cell { display: flex; gap: 6px; align-items: center; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); font-size: 12px; }
+.cell .ic { width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff; flex: none; }
+.cell.green .ic { background: var(--good); }
+.cell.amber .ic { background: var(--warn); color: #191919; }
+.cell.red .ic { background: var(--crit); }
+.cell.red { background: var(--red-bg); }
+.cell.amber { background: var(--amber-bg); }
+.texts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 860px) { .texts { grid-template-columns: 1fr; } }
+.text { white-space: pre-wrap; font-size: 13.5px; line-height: 1.6; }
+.text .sent { border-radius: 3px; cursor: pointer; }
+.text .sent:hover, .text .sent.lit { background: var(--hl-bg); }
+.text .mk-red { background: var(--red-bg); box-shadow: inset 0 -2px 0 var(--crit); }
+.text .mk-amber { background: var(--amber-bg); box-shadow: inset 0 -2px 0 var(--warn); }
+.text .nofit { color: var(--ink-3); }
+.cards { display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; scroll-margin-top: 60px; }
+.card > h2 { font-size: 15px; margin: 0 0 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.claim { border-left: 3px solid var(--line); padding: 6px 10px; margin: 8px 0; background: var(--surface-2); border-radius: 0 6px 6px 0; }
+.claim.f-blocked { border-left-color: var(--crit); }
+.claim.f-lost { border-left-color: var(--warn); }
+.claim .lbl { font-weight: 600; }
+.claim .said { margin: 4px 0; font-size: 13px; }
+.claim .said b { font-weight: 600; color: var(--ink-2); font-size: 12px; margin-right: 4px; }
+.diff .ins { background: var(--amber-bg); border-radius: 2px; }
+.diff .del { color: var(--ink-3); text-decoration: line-through; }
+.items { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+.items li.red::marker { color: var(--crit); }
+.items li.amber::marker { color: var(--warn-ink); }
+.viz { margin-top: 8px; }
+.viz svg { width: 100%; height: auto; display: block; overflow: visible; }
+.viz svg text { fill: var(--ink-2); font-size: 11px; font-family: inherit; }
+.viz svg text.ink { fill: var(--ink); }
+.viz svg text.strong { fill: var(--ink); font-weight: 600; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--line); stroke-width: 1; }
+.viz svg .rule { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.viz svg .top1 { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .valley { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ink-2); margin: 4px 0; }
+.legend .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 12px; }
+.cards > *, .grid2 > *, .texts > *, .checks > * { min-width: 0; }
+details > summary { cursor: pointer; color: var(--ink-2); font-size: 12px; margin-top: 6px; }
+/* the chart column keeps a floor and the text column wraps, so a long line text never squeezes the bars away */
+.gauge { display: grid; grid-template-columns: 170px minmax(140px, 1fr) minmax(0, 340px); gap: 8px; align-items: center; font-size: 12px; margin: 3px 0; }
+@media (max-width: 600px) { .gauge { grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 6px 0; } }
+#tip { position: fixed; z-index: 20; pointer-events: none; display: none; max-width: 360px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); white-space: pre-line; }
+.nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.toc a { text-decoration: none; }
+.warn-box { border: 1px solid var(--crit); background: var(--red-bg); border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 13px; }
+.note { font-size: 12px; color: var(--ink-2); margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Log viewer</h1>
+  <span class="src" id="src"></span>
+  <span class="internal" title="This page draws the weakness rules' protected lines. Never share it with a client or send it to the model.">Internal: shows protected rule lines</span>
+  <span class="spacer"></span>
+  <button id="theme" type="button" aria-label="Switch light or dark">Theme</button>
+</header>
+<main id="app"></main>
+<div id="tip" role="tooltip"></div>
+<script>const DATA = /*__DATA__*/null;</script>
+<script>
+'use strict';
+const D = DATA;
+const NS = 'http://www.w3.org/2000/svg';
+
+// ---------- small helpers ----------
+function H(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat(3)) {
+    if (k == null || k === false) continue;
+    el.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  }
+  return el;
+}
+function S(tag, attrs, ...kids) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'text') el.textContent = v; else el.setAttribute(k, v);
+  }
+  for (const k of kids.flat(3)) if (k) el.append(k);
+  return el;
+}
+function svg(w, h, ...kids) { return S('svg', { viewBox: `0 0 ${w} ${h}`, role: 'img' }, ...kids); }
+function lin(d0, d1, r0, r1) { const k = d1 === d0 ? 0 : (r1 - r0) / (d1 - d0); return v => r0 + (v - d0) * k; }
+function trim(x, dp) { return (Math.round(x * 10 ** dp) / 10 ** dp).toFixed(dp).replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1'); }
+const pct = v => v == null ? '–' : trim(v * 100, 1) + '%';
+const pts = v => v == null ? '–' : trim(v * 100, 1) + ' pts';
+const usd = v => v == null ? '–' : '$' + Math.round(v).toLocaleString('en-US');
+const kusd = v => v == null ? '–' : (Math.abs(v) >= 1e6 ? '$' + trim(v / 1e6, 1) + 'M' : '$' + Math.round(v / 1000) + 'k');
+function niceMax(v) { if (!(v > 0)) return 1; const p = 10 ** Math.floor(Math.log10(v)); for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p; return 10 * p; }
+function ticks(max, n) { const step = niceMax(max / n); const out = []; for (let v = 0; v <= max + 1e-9; v += step) out.push(v); return out; }
+const PLAN = { base: 'Base plan', optimized: 'Optimized plan' };
+const COLOR = { base: 'var(--base)', optimized: 'var(--opt)' };
+const FATE = {
+  'sent': ['green', 'sent: the model\'s wording reached the reader'],
+  'in passing': ['green', 'sent in passing: no sentence of the sent wording is mainly this claim\'s, but one mentions it (see "also mentioned")'],
+  'not said': ['amber', 'not said: the model\'s wording was sent, and no sentence of it speaks of this may-say claim'],
+  'blocked here': ['red', 'blocked here: the guard found a fault in this claim\'s wording'],
+  'replaced': ['grey', 'replaced, not wrong: no fault found here; the reader got the code-written statement'],
+  'lost': ['amber', 'replaced, not wrong: no fault found here, and the reader lost it (the code-written reply has no may-say claims)'],
+  'no wording': ['grey', 'no wording: the model declined or the call failed'],
+  'protected': ['grey', 'protected: never said'],
+};
+const STATE_ICON = { green: '✓', amber: '!', red: '✕' };
+const OUTCOME_CLASS = { 'model sent': 'green', 'blocked': 'red', 'declined': 'amber', 'call failed': 'amber', 'refused': 'grey', 'incomplete': 'grey' };
+function swatch(c) { return H('span', { class: 'sw', style: `background:${c}` }); }
+function legend(items) { return H('div', { class: 'legend' }, items.map(([c, t]) => H('span', {}, swatch(c), t))); }
+function sevChip(sev, text) { return H('span', { class: 'chip ' + sev }, (sev === 'red' ? '✕ ' : '! ') + text); }
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+// ---------- tooltip ----------
+const tip = document.getElementById('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.getAttribute('data-tip');
+  tip.style.display = 'block';
+  const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = Math.max(4, x) + 'px'; tip.style.top = Math.max(4, y) + 'px';
+});
+
+// ---------- theme ----------
+document.getElementById('theme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme')
+    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next); store('lv-theme', next);
+});
+{ const t = store('lv-theme'); if (t) document.documentElement.setAttribute('data-theme', t); }
+document.getElementById('src').textContent = D.source + ' · ' + D.list.length + ' requests · rules ' + D.lines.version;
+
+// ---------- list ----------
+const F = { outcome: '', spec: '', check: '', strictOnly: false, superseded: true, q: '' };
+{ // a filter stored by another page (or another log) applies only where this page offers it
+  const saved = store('lv-filter'); const offers = {
+    outcome: new Set(D.list.map(r => r.outcome)), spec: new Set(D.list.map(r => r.spec)),
+    check: new Set(D.list.flatMap(r => r.failed || [])) };
+  if (saved && typeof saved === 'object') for (const k of Object.keys(F)) {
+    const v = saved[k];
+    if (typeof v !== typeof F[k]) continue;
+    if (offers[k] && v && !offers[k].has(v)) continue;
+    F[k] = v;
+  }
+}
+function filtered() {
+  return D.list.filter(r =>
+    (!F.outcome || r.outcome === F.outcome) && (!F.spec || r.spec === F.spec)
+    && (!F.check || (r.failed || []).includes(F.check)) && (!F.strictOnly || r.strict_only)
+    && (F.superseded || !r.superseded) && (!F.q || (r.plan_id + ' ' + r.request_id).toLowerCase().includes(F.q.toLowerCase())));
+}
+function listPage() {
+  const counts = {}; for (const r of D.list) counts[r.outcome] = (counts[r.outcome] || 0) + 1;
+  const specs = [...new Set(D.list.map(r => r.spec))].sort();
+  const checks = [...new Set(D.list.flatMap(r => r.failed || []))].sort();
+  const sel = (key, opts, all) => H('select', { 'aria-label': all, onchange: e => { F[key] = e.target.value; store('lv-filter', F); route(); } },
+    H('option', { value: '' }, all), opts.map(o => H('option', { value: o, selected: F[key] === o }, o)));
+  const rows = filtered();
+  const body = rows.map(r => H('tr', { class: 'plan', onclick: () => { location.hash = encodeURIComponent(r.request_id); } },
+    H('td', {}, H('a', { href: '#' + encodeURIComponent(r.request_id) }, r.plan_id), r.superseded ? H('div', { class: 'small faint' }, 'superseded') : null),
+    H('td', {}, r.spec),
+    H('td', {}, H('span', { class: 'badge ' + (OUTCOME_CLASS[r.outcome] || 'grey') }, r.outcome)),
+    H('td', {}, r.strict == null ? '–' : (r.strict ? '✓' : '✕')),
+    H('td', {}, r.lenient == null ? '–' : (r.lenient ? '✓' : '✕'), r.strict_only ? H('span', { class: 'chip amber', 'data-tip': 'blocked by the strict decision alone' }, 'strict only') : null),
+    H('td', { class: 'small' }, (r.failed || []).join(', ')),
+    H('td', {}, (r.weaknesses || []).map(w => H('span', { class: 'chip' }, w.label + ': ' + w.status))),
+    H('td', {}, r.short ? H('span', { class: 'chip' }, 'short') : ''),
+    H('td', {}, r.lost ? H('span', { class: 'chip amber', 'data-tip': 'correct may-say claims the reader lost when the reply was replaced' }, r.lost) : ''),
+    H('td', {}, r.reproduced === false ? H('span', { class: 'chip red' }, 'marks differ') : '')));
+  return H('div', {},
+    H('div', { class: 'panel' },
+      H('div', { class: 'row' }, Object.entries(counts).map(([k, n]) => H('span', { class: 'badge ' + (OUTCOME_CLASS[k] || 'grey') }, `${k}: ${n}`)),
+        H('span', { class: 'muted small' }, `guard policy logged ${D.guard_policy_logged.join(', ')}; code ${D.guard_policy_code}`)),
+      D.guard_policy_logged.some(v => v !== D.guard_policy_code) ? H('div', { class: 'warn-box' }, 'The log names another guard policy than the code: sentences and positions are found with today\'s code and may be off.') : null,
+      H('div', { class: 'row', style: 'margin-top:8px' },
+        sel('outcome', ['model sent', 'blocked', 'declined', 'call failed', 'refused', 'incomplete'], 'every outcome'),
+        sel('spec', specs, 'every spec'), sel('check', checks, 'any failed check'),
+        H('label', { class: 'small' }, H('input', { type: 'checkbox', checked: F.strictOnly, onchange: e => { F.strictOnly = e.target.checked; store('lv-filter', F); route(); } }), ' blocked by strict alone'),
+        H('label', { class: 'small' }, H('input', { type: 'checkbox', checked: F.superseded, onchange: e => { F.superseded = e.target.checked; store('lv-filter', F); route(); } }), ' superseded requests'),
+        H('input', { type: 'search', placeholder: 'plan id', value: F.q, 'aria-label': 'search plan id', onchange: e => { F.q = e.target.value; store('lv-filter', F); route(); } }),
+        H('span', { class: 'muted small' }, `${rows.length} shown`))),
+    H('div', { class: 'panel scroll' }, H('table', {},
+      H('thead', {}, H('tr', {}, ['Plan', 'Spec', 'Reply', 'Strict', 'Lenient', 'Failed checks', 'Weaknesses claimed', 'Need', 'May-say lost', 'Marks'].map(t => H('th', {}, t)))),
+      H('tbody', {}, body))));
+}
+
+// ---------- plan page ----------
+function policyWarning(m) {
+  return m.guard_policy && m.guard_policy !== D.guard_policy_code
+    ? H('div', { class: 'warn-box' }, `This request was guarded under ${m.guard_policy}; the code is ${D.guard_policy_code}: sentences, marks and positions are found with today's code and may be off.`) : null;
+}
+function planPage(p) {
+  const order = filtered().map(r => r.request_id); const at = order.indexOf(p.request_id);
+  const go = id => () => { location.hash = encodeURIComponent(id); };
+  const nav = H('div', { class: 'nav' },
+    H('a', { href: '#' }, '← all plans'),
+    at > 0 ? H('button', { onclick: go(order[at - 1]) }, '← ' + D.plans[order[at - 1]].plan_id) : null,
+    at >= 0 && at < order.length - 1 ? H('button', { onclick: go(order[at + 1]) }, D.plans[order[at + 1]].plan_id + ' →') : null,
+    at >= 0 ? H('span', { class: 'muted small' }, `${at + 1} of ${order.length} in the list`) : null);
+  const m = p.manifest || {};
+  const head = H('div', { class: 'panel' },
+    H('div', { class: 'row' }, H('h2', { style: 'margin:0' }, p.plan_id),
+      H('span', { class: 'badge ' + (OUTCOME_CLASS[p.outcome] || 'grey') }, outcomeText(p)),
+      p.strict != null ? H('span', { class: 'chip ' + (p.strict ? 'green' : 'red') }, 'strict ' + (p.strict ? '✓' : '✕')) : null,
+      p.lenient != null ? H('span', { class: 'chip ' + (p.lenient ? 'green' : 'red') }, 'lenient ' + (p.lenient ? '✓' : '✕')) : null,
+      p.superseded ? H('span', { class: 'chip amber' }, 'superseded: the plan was run again') : null),
+    H('div', { class: 'small muted', style: 'margin-top:4px' },
+      `${p.request_id} · status ${p.status || '–'} · model ${m.model || '–'} · prompts ${m.prompts || '–'} · guard ${m.guard_policy || '–'} · packet ${m.packet || '–'} · weaknesses ${m.weaknesses || '–'} · planning date ${m.planning_date || '–'}`), policyWarning(m));
+  if (!p.claims) {
+    return H('div', {}, nav, head, H('div', { class: 'panel' }, p.refused ? `Refused: ${p.refused}` : 'Incomplete request. Missing records: ' + p.missing.join(', ')));
+  }
+  const cardsByKey = {};
+  for (const c of p.claims) (cardsByKey[c.card] = cardsByKey[c.card] || []).push(c);
+  const CARDS = [['headline', 'Headline: probability of success'], ['need', 'Need: stated and judged-at level, spending each year'],
+    ['recommendation', 'Recommendation: where the money came from'], ['tax', 'Tax timeline: income valley, bracket usage, RMD tax pressure'],
+    ['shortfall', 'Shortfall risk against its line'], ['bridge', 'Bridge to Social Security, and the options'],
+    ['board', 'Status board: every weakness on both plans'], ['metrics', 'The other metrics, base to optimized'],
+    ['disclosure', 'Paths disclosure'], ['protected', 'Protected terms'], ['other', 'Other claims']];
+  const toc = H('div', { class: 'toc' }, CARDS.filter(([k]) => k !== 'other' || cardsByKey.other).map(([k, t]) => {
+    const cl = cardsByKey[k] || []; const bad = cl.some(c => c.fate === 'blocked here') || (p.card_items[k] || []).length;
+    const lost = cl.some(c => c.fate === 'lost');
+    return H('a', { href: 'javascript:void 0', onclick: () => document.getElementById('card-' + k).scrollIntoView({ behavior: 'smooth' }) },
+      H('span', { class: 'chip ' + (bad ? 'red' : lost ? 'amber' : '') }, t.split(':')[0] + (cl.length ? ` (${cl.map(c => c.id).join(', ')})` : '')));
+  }));
+  const cards = H('div', { class: 'cards' }, CARDS.filter(([k]) => k !== 'other' || cardsByKey.other).map(([k, t]) => card(p, k, t, cardsByKey[k] || [])));
+  return H('div', {}, nav, head, checksPanel(p), bannerPanel(p), textsPanel(p), toc, cards);
+}
+function outcomeText(p) {
+  if (p.outcome === 'model sent') return 'model\'s wording sent';
+  if (p.outcome === 'blocked') return 'model\'s wording blocked · code-written reply sent';
+  if (p.outcome === 'declined') return 'model declined · code-written reply sent';
+  if (p.outcome === 'call failed') return 'model call failed · code-written reply sent';
+  return p.outcome;
+}
+function checksPanel(p) {
+  const cells = list => H('div', { class: 'checks' }, list.map(c => H('div', { class: 'cell ' + c.state, 'data-tip': `${c.name}: ${c.state === 'green' ? 'passed' : c.state === 'amber' ? 'failed on strict-only items: blocks the strict decision only' : 'failed: blocks both decisions'}${c.n ? ` (${c.n} item${c.n > 1 ? 's' : ''})` : ''}` },
+    H('span', { class: 'ic' }, STATE_ICON[c.state]), c.name.replace(/_/g, ' '))));
+  return H('div', { class: 'panel' },
+    H('h2', {}, 'Guard checks on the model\'s wording'),
+    p.empty ? H('div', { class: 'note' }, 'No wording: the guard ran on empty text, so every check that needs words fails. The cards say "no wording" instead of showing these items.') : null,
+    cells(p.checks),
+    legend([['var(--good)', '✓ passed'], ['var(--warn)', '! strict only (lenient passes)'], ['var(--crit)', '✕ blocks both']]),
+    p.code_guard ? H('div', { class: 'small muted' }, `Code-written reply: strict ${p.code_guard.strict ? '✓' : '✕'}, lenient ${p.code_guard.lenient ? '✓' : '✕'}`) :
+      H('div', { class: 'small faint' }, 'Code-written reply: not sent, so not guarded in the log (it passes by construction).'));
+}
+function bannerPanel(p) {
+  if (!p.banner.length && !(p.attempt.error || p.attempt.declined_text)) return null;
+  return H('div', { class: 'panel' }, H('h2', {}, 'Not tied to a claim'),
+    p.attempt.error ? H('div', { class: 'warn-box' }, 'Call failed: ' + p.attempt.error) : null,
+    p.attempt.declined_text ? H('div', { class: 'note' }, 'Declined, with text: ' + p.attempt.declined_text) : null,
+    p.banner.length ? H('ul', { class: 'items' }, p.banner.map(i => H('li', { class: i.sev }, H('b', {}, i.check + ': '), i.text))) : null);
+}
+let litSentence = null;
+function textsPanel(p) {
+  const modelBadge = p.sent === 'code_written'
+    ? H('span', { class: 'badge ' + (p.empty ? 'grey' : 'red') }, p.empty ? 'no wording' : 'blocked: not sent')
+    : H('span', { class: 'badge green' }, 'sent to the reader');
+  const codeBadge = p.sent === 'code_written' ? H('span', { class: 'badge green' }, 'sent to the reader') : H('span', { class: 'badge grey' }, 'not sent (rebuilt)');
+  let model;
+  if (p.empty) {
+    model = H('div', { class: 'text faint' }, p.because === 'declined' ? `The model declined (stop reason ${p.attempt.stop_reason || '–'}).` :
+      p.because === 'call_failed' ? 'The model call failed.' : 'Empty wording.');
+  } else {
+    model = H('div', { class: 'text' }, p.model_segments.map(([t, tags]) => {
+      const s = tags.find(x => x[0] === 's'); const ms = tags.filter(x => x[0] === 'm').map(x => p.marks[+x.slice(1)]);
+      let cls = s ? 'sent' : 'nofit'; let tipText = null;
+      if (s) {
+        const sv = p.sentences[+s.slice(1)];
+        tipText = sv.owners.length ? `claim ${sv.owners.join(', ')} (${sv.why})` + Object.entries(sv.evidence).map(([k, v]) => `\n${k}: ${v.join('; ')}`).join('') : 'no claim\'s evidence';
+      }
+      if (ms.length) { cls += ' mk-' + (ms.some(x => x.sev === 'red') ? 'red' : 'amber'); tipText = ms.map(x => `${x.check}: ${x.tip}`).join('\n') + (tipText ? '\n— ' + tipText : ''); }
+      const el = H('span', { class: cls, 'data-tip': tipText, 'data-s': s ? s.slice(1) : null }, t);
+      if (s) el.addEventListener('click', () => { const sv = p.sentences[+s.slice(1)]; if (sv.owners[0]) jump(p, sv.owners[0]); });
+      return el;
+    }));
+  }
+  const code = H('div', { class: 'text' }, p.code_segments.map(([t, tags]) => {
+    const c = tags.find(x => x.startsWith('c:'));
+    const el = H('span', { class: c ? 'sent' : 'nofit', 'data-tip': c ? 'claim ' + c.slice(2) : null }, t);
+    if (c) el.addEventListener('click', () => jump(p, c.slice(2)));
+    return el;
+  }));
+  return H('div', { class: 'texts' },
+    H('div', { class: 'panel' }, H('h2', {}, 'Model\'s wording ', modelBadge),
+      !p.empty ? H('div', { class: 'note' }, 'Hover a sentence for the claim it was matched to and why; click to go to its card. Red and amber marks are the guard\'s items.') : null, model),
+    H('div', { class: 'panel' }, H('h2', {}, 'Code-written reply ', codeBadge),
+      H('div', { class: 'note' }, `From ${p.code_from}${p.code_exact ? '; each must-say statement found exactly' : '; NOT an exact join of the statements'}${p.code_rebuild_matches ? '' : '; differs from the rebuild'}.`), code));
+}
+function jump(p, cid) {
+  const el = document.getElementById('claim-' + cid);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.animate([{ outline: '2px solid var(--base)' }, { outline: '2px solid transparent' }], { duration: 1600 }); }
+}
+
+// ---------- a card ----------
+function card(p, key, title, claims) {
+  const V = p.visuals;
+  const viz = { headline: headlineViz, need: needViz, recommendation: drawsViz, tax: taxViz, shortfall: shortfallViz,
+    bridge: bridgeViz, board: boardViz, metrics: metricsViz, disclosure: disclosureViz, protected: protectedViz }[key];
+  const extra = p.card_items[key] || [];
+  let drawn = null;
+  try { drawn = viz ? viz(p, V, claims) : null; } catch (e) { drawn = H('div', { class: 'warn-box' }, 'This visual failed to draw: ' + e.message); console.error(e); }
+  return H('section', { class: 'card', id: 'card-' + key },
+    H('h2', {}, title, claims.length ? null : H('span', { class: 'chip' }, 'no claim')),
+    claims.map(c => claimBlock(p, c)),
+    extra.length ? H('ul', { class: 'items' }, extra.map(i => H('li', { class: i.sev }, H('b', {}, i.check + ': '), i.text))) : null,
+    H('div', { class: 'viz' }, drawn));
+}
+function claimBlock(p, c) {
+  const [fcls, ftext] = FATE[c.fate] || ['grey', c.fate];
+  const fateClass = c.fate === 'blocked here' ? 'f-blocked' : c.fate === 'lost' ? 'f-lost' : '';
+  const tag = { must_say: 'must say', may_say: 'may say', never_say: 'never say' }[c.tag] || c.tag;
+  const ev = [...new Set(c.own.flatMap(i => p.sentences[i].evidence[c.id] || []))];
+  const whys = [...new Set(c.own.map(i => p.sentences[i].why))];
+  let said;
+  if (c.tag === 'never_say') said = null;
+  else if (p.empty) said = H('div', { class: 'said faint' }, H('b', {}, 'Model'), 'no wording');
+  else if (!c.own.length) said = H('div', { class: 'said' }, H('b', {}, 'Model'), H('span', { class: 'faint' }, 'no sentence matched this claim'));
+  else said = H('div', { class: 'said diff' }, H('b', {}, 'Model'),
+    c.diff.map(([op, t]) => op === '=' ? t + ' ' : H('span', { class: op === '+' ? 'ins' : 'del', 'data-tip': op === '+' ? 'the model\'s own words' : 'in the statement, not in the model\'s sentence' }, t + ' ')));
+  return H('div', { class: 'claim ' + fateClass, id: 'claim-' + c.id },
+    H('div', { class: 'row' }, H('span', { class: 'lbl' }, c.id + ' · ' + c.kind.replace(/_/g, ' ') + (c.label ? ': ' + c.label : '')),
+      H('span', { class: 'chip' }, tag), c.status ? H('span', { class: 'chip' }, 'status ' + c.status) : null,
+      c.direction ? H('span', { class: 'chip' }, c.direction) : null,
+      H('span', { class: 'badge ' + fcls, 'data-tip': ftext }, ftext.split(':')[0])),
+    c.tag !== 'never_say' ? H('div', { class: 'said' }, H('b', {}, 'Code'), c.in_code ? c.statement : H('span', { class: 'faint' }, (c.tag === 'may_say' ? 'not in the code-written reply (may say): ' : 'not found in the code-written reply: ') + c.statement)) : H('div', { class: 'said' }, c.statement),
+    said,
+    ev.length ? H('div', { class: 'row small' }, H('span', { class: 'faint' }, 'matched on'), ev.map(e => H('span', { class: 'chip' }, e)), H('span', { class: 'faint' }, whys.join('; '))) : null,
+    c.other.length ? H('details', {}, H('summary', {}, `also mentioned in ${c.other.length} other sentence${c.other.length > 1 ? 's' : ''}`),
+      c.other.map(i => H('div', { class: 'small muted' }, '· ' + p.model_text.slice(p.sentences[i].a, p.sentences[i].b).trim() + ` (owned by ${p.sentences[i].owners.join(', ') || 'no claim'})`))) : null,
+    c.items.length && !p.empty ? H('ul', { class: 'items' }, c.items.map(i => H('li', { class: i.sev }, H('b', {}, i.check + ': '), i.text))) : null,
+    c.fate === 'lost' ? H('div', { class: 'note' }, '▲ The reader lost this claim: the guard found no fault in it, but another fault replaced the whole reply.') : null);
+}
+
+// ---------- visuals ----------
+// An svg label's width in user units, measured off-screen with the cards' own text style (an estimate if it cannot be measured).
+let measureSvg = null;
+function textW(text, cls) {
+  try {
+    if (!measureSvg || !measureSvg.isConnected) {
+      measureSvg = S('svg', { 'aria-hidden': 'true', style: 'width:10px;height:10px' });
+      document.body.append(H('div', { class: 'viz', style: 'position:fixed;left:0;top:0;width:0;height:0;margin:0;overflow:hidden;visibility:hidden;pointer-events:none' }, measureSvg));
+    }
+    const t = S('text', { class: cls || null, text: String(text) }); measureSvg.append(t);
+    const w = t.getComputedTextLength(); t.remove();
+    if (w > 0) return w;
+  } catch (e) { /* fall back to the estimate */ }
+  return String(text).length * 6.5;
+}
+// Where a dot's label goes: { x, anchor, below }. right: right of the dot; left: anchored at its left; below: under the dot.
+const RIGHT = cx => ({ x: cx + 10, anchor: 'start' }), LEFT = cx => ({ x: cx - 10, anchor: 'end' });
+// On a strip that a dashed rule at ruleX splits, the label stays wholly on its own dot's side of the rule.
+// onRight: the dot is right of the rule (or on it); lo, hi: the room labels may use (row names sit left of lo).
+function sideSpot(cx, w, onRight, ruleX, lo, hi) {
+  if (onRight) {
+    if (cx + 10 + w <= hi) return RIGHT(cx);
+    if (cx - 10 - w > ruleX + 4) return LEFT(cx);
+    return { x: Math.max(ruleX + 4, Math.min(cx - w / 2, hi - w)), anchor: 'start', below: true };
+  }
+  if (cx + 10 + w < ruleX - 4) return RIGHT(cx);
+  if (cx - 10 - w >= lo) return LEFT(cx);
+  return { x: Math.max(lo, Math.min(cx - w / 2, ruleX - 4 - w)), anchor: 'start', below: true };
+}
+// Row y positions: `step` apart, with room for a label put under its dot (the last row has that room already).
+function rowYs(spots, y0, step) {
+  let y = y0; return spots.map((s, i) => { const at = y; y += step + (s && s.below && i < spots.length - 1 ? 14 : 0); return at; });
+}
+function stripRow(y, x, label, v, color, text, hollow, at) {
+  const spot = v == null ? null : at || RIGHT(x(v));
+  return [S('text', { x: 0, y: y + 4, class: 'ink', text: label }),
+    v == null ? null : S('circle', { cx: x(v), cy: y, r: 6, fill: hollow ? 'none' : color, stroke: hollow ? 'var(--crit)' : 'var(--surface)', 'stroke-width': 2, 'data-tip': `${label}: ${text}` }),
+    v == null ? null : S('text', { x: spot.x, y: y + (spot.below ? 19 : 4), class: 'strong', 'text-anchor': spot.anchor, text })];
+}
+function headlineViz(p, V) {
+  const m = V.metrics.find(r => r.primary); if (!m) return null;
+  const strays = V.strays.filter(s => s.in_headline && s.value != null);
+  const top = Math.max(1, ...strays.map(s => s.value));
+  const strayText = s => s.text + ' ✕ not in the packet';
+  // above 100%, a stray's label goes right of its dot without flipping: keep room for the widest one
+  const W = 720, L = 150, R = Math.max(80, ...strays.filter(s => s.value > 1).map(s => 14 + textW(strayText(s), 'strong')));
+  const x = lin(0, top, L, W - R); const ruleX = top > 1 ? x(1) : null;
+  const rows = [['Base plan', m.base, COLOR.base, m.base_display, false], ['Optimized plan', m.optimized, COLOR.optimized, m.opt_display, false],
+    ...strays.map(s => ['Model said', s.value, null, strayText(s), true])];
+  // with no 100% line, a label flips left past 60% of the width; with it, each label stays wholly on its dot's side of the line
+  const spots = rows.map(([l, v, , t]) => v == null ? null : ruleX == null ? (x(v) > 0.6 * W ? LEFT(x(v)) : RIGHT(x(v)))
+    : v > 1 ? RIGHT(x(v)) : sideSpot(x(v), textW(t, 'strong'), false, ruleX, textW(l, 'ink') + 8, W));
+  const ys = rowYs(spots, 28, 28); const h = ys[ys.length - 1] + 48;
+  const g = [];
+  const span = x(1) - x(0); // a far stray squeezes 0-100%: fewer tick labels then
+  for (const t of span >= 128 ? [0, .25, .5, .75, 1] : span >= 64 ? [0, .5, 1] : [0, 1]) g.push(S('line', { x1: x(t), x2: x(t), y1: 10, y2: h - 20, class: 'grid' }), S('text', { x: x(t), y: h - 4, 'text-anchor': 'middle', text: pct(t) }));
+  if (ruleX != null) {
+    const rt = '100%: right of this line is impossible'; const left = ruleX - 4 - textW(rt) >= textW(rows[0][0], 'ink') + 8;
+    g.push(S('line', { x1: ruleX, x2: ruleX, y1: 10, y2: h - 20, class: 'rule' }), S('text', { x: left ? ruleX - 4 : ruleX + 4, y: 18, 'text-anchor': left ? 'end' : 'start', text: rt }));
+  }
+  rows.forEach(([l, v, c, t, hollow], i) => g.push(hollow ? null : S('line', { x1: L, x2: W - R, y1: ys[i], y2: ys[i], class: 'axis' }), ...stripRow(ys[i], x, l, v, c, t, hollow, spots[i])));
+  const delta = m.optimized - m.base;
+  // the numbers not drawn here, by where they sit (a missing `on` reads as no claim)
+  const hid = (p.claims.find(c => c.kind === 'headline') || {}).id;
+  const rest = V.strays.filter(s => !s.in_headline); const on = s => s.on || [];
+  const groups = [['Not drawn (their clause also speaks of another claim): ', rest.filter(s => hid != null && on(s).includes(hid))],
+    ['Pinned to other claims (see their cards): ', rest.filter(s => on(s).length && !(hid != null && on(s).includes(hid)))],
+    ['Not tied to a claim (see the top of the page): ', rest.filter(s => !on(s).length)]];
+  return H('div', {}, svg(W, h, g),
+    H('div', { class: 'note' }, `Change ${delta >= 0 ? '+' : ''}${trim(delta * 100, 1)} points (${m.improvement > 0 ? 'better' : m.improvement < 0 ? 'worse' : 'the same'}). Success is the share of the 1,000 paths that fund the spending; only the summary figure is logged, not the paths.`),
+    groups.filter(([, l]) => l.length).map(([t, l]) => H('div', { class: 'note' }, t + l.map(s => s.text).join(', '))));
+}
+function needViz(p, V) {
+  const n = V.need; const W = 720, L = 150, R = 110;
+  const max = niceMax((n.stated || 1) * 1.05); const x = lin(0, max, L, W - R);
+  const bars = [['Stated need', n.stated, 'var(--ink-2)']];
+  if (n.short) bars.push(['Judged at (fundable)', n.judged_at, 'var(--ink-3)']);
+  const ladder = svg(W, 24 * bars.length + 24, bars.map(([l, v, c], i) => [
+    S('text', { x: 0, y: 18 + 24 * i, class: 'ink', text: l }),
+    S('rect', { x: L, y: 8 + 24 * i, width: Math.max(0, x(v) - L), height: 14, rx: 3, fill: c, 'data-tip': `${l}: ${usd(v)} a year` }),
+    S('text', { x: x(v) + 6, y: 19 + 24 * i, class: 'strong', text: usd(v) + (i === 1 ? ` (${trim((1 - v / n.stated) * 100, 1)}% lower)` : '') })]),
+    ticks(max, 4).map(t => S('text', { x: x(t), y: 24 * bars.length + 20, 'text-anchor': 'middle', text: kusd(t) })));
+  const strip = (sub, i) => {
+    const r = V.rows[sub]; const N = r.year.length; const x2 = lin(0, N, L, W - 10); const bw = (W - 10 - L) / N;
+    const y0 = 8 + 46 * i;
+    return [S('text', { x: 0, y: y0 + 22, class: 'ink', text: PLAN[sub] }),
+      r.year.map((yr, k) => { const f = r.need[k] ? Math.min(1.1, r.spend[k] / r.need[k]) : 1; const hh = 34 * f;
+        return S('rect', { x: x2(k) + 1, y: y0 + 34 - hh, width: Math.max(1, bw - 2), height: hh, rx: 2,
+          fill: r.funded[k] ? COLOR[sub] : 'var(--crit)', 'data-tip': `${PLAN[sub]} ${yr}: spending ${usd(r.spend[k])}, need ${usd(r.need[k])}${r.funded[k] ? '' : '\n✕ not funded'}` }); }),
+      S('line', { x1: L, x2: W - 10, y1: y0 + 34 - 34, y2: y0, class: 'grid' })];
+  };
+  const r0 = V.rows.base;
+  const yrs = svg(W, 110, strip('base', 0), strip('optimized', 1),
+    r0.year.map((yr, k) => (k % 5 === 0) ? S('text', { x: lin(0, r0.year.length, L, W - 10)(k) + 2, y: 106, text: yr }) : null));
+  const unf = s => V.rows[s].year.filter((_, k) => !V.rows[s].funded[k]);
+  return H('div', {}, ladder,
+    n.note ? H('div', { class: 'note' }, n.note) : null,
+    H('h3', {}, 'Spending each year against the need (bar top = need; red = not funded)'), yrs,
+    H('div', { class: 'note' }, ['base', 'optimized'].map(s => `${PLAN[s]}: ${unf(s).length ? 'not funded in ' + unf(s).join(', ') : 'every year funded'}`).join(' · ') + '. Rows are the plan\'s mean path (one path at average returns), not the 1,000 paths.'));
+}
+const SOURCES = [['ss', 'Social Security', 'var(--s1)'], ['other', 'Other income', 'var(--s0)'], ['rmd', 'RMD', 'var(--s2)'], ['beyond', 'Pre-tax beyond the RMD', 'var(--s3)'],
+  ['txw', 'Taxable', 'var(--s4)'], ['rw', 'Roth', 'var(--s5)'], ['hw', 'HSA', 'var(--s6)']];
+function drawsViz(p, V, claims) {
+  const subs = ['base', 'optimized'];
+  const used = SOURCES.filter(([k]) => subs.some(s => V.rows[s][k].some(v => v > 0)));
+  const tot = (r, k) => used.reduce((a, [f]) => a + (r[f][k] || 0), 0);
+  const uses = (r, k) => r.spend[k] + (r.tax[k] || 0) + (r.med[k] || 0);
+  const max = niceMax(Math.max(...subs.flatMap(s => V.rows[s].year.map((_, k) => Math.max(tot(V.rows[s], k), uses(V.rows[s], k))))));
+  const cmax = niceMax(Math.max(1, ...subs.flatMap(s => V.rows[s].conv)));
+  const chart = sub => {
+    const r = V.rows[sub]; const N = r.year.length; const W = 360, L = 44, T = 8, Hh = 170, B = 18;
+    const x = lin(0, N, L, W - 4), y = lin(0, max, T + Hh, T), bw = (W - 4 - L) / N;
+    const g = ticks(max, 4).map(t => [S('line', { x1: L, x2: W - 4, y1: y(t), y2: y(t), class: 'grid' }), S('text', { x: L - 4, y: y(t) + 4, 'text-anchor': 'end', text: kusd(t) })]);
+    r.year.forEach((yr, k) => {
+      let acc = 0;
+      for (const [f, name, c] of used) {
+        const v = r[f][k] || 0; if (v <= 0) continue;
+        g.push(S('rect', { x: x(k) + 0.5, y: y(acc + v), width: Math.max(1, bw - 1), height: Math.max(0.5, y(acc) - y(acc + v)), fill: c, stroke: 'var(--surface)', 'stroke-width': 0.6,
+          'data-tip': `${PLAN[sub]} ${yr}\nCame from:\n${used.map(([ff, nn]) => `  ${nn}: ${usd(r[ff][k])}`).join('\n')}\nWent to:\n  Spending: ${usd(r.spend[k])}\n  Total tax: ${usd(r.tax[k])}\n  Medicare premiums: ${usd(r.med[k])}\n  Put back into taxable: ${usd(r.dep[k])}` }));
+        acc += v;
+      }
+    });
+    g.push(S('path', { d: r.year.map((_, k) => `${k ? 'L' : 'M'}${x(k)},${y(uses(r, k))}H${x(k + 1)}`).join(''), fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
+    g.push(S('path', { d: r.year.map((_, k) => `${k ? 'L' : 'M'}${x(k)},${y(r.spend[k])}H${x(k + 1)}`).join(''), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 }));
+    r.year.forEach((yr, k) => { if (k % 5 === 0 && x(k) < W - 30) g.push(S('text', { x: x(k), y: T + Hh + 14, text: yr })); });
+    const cy = lin(0, cmax, 50, 6);
+    const conv = r.year.map((yr, k) => r.conv[k] > 0 ? S('rect', { x: x(k) + 0.5, y: cy(r.conv[k]), width: Math.max(1, bw - 1), height: 50 - cy(r.conv[k]), rx: 1, fill: 'var(--ink-2)', 'data-tip': `${PLAN[sub]} ${yr}: Roth conversion ${usd(r.conv[k])}` }) : null);
+    const total = r.conv.reduce((a, b) => a + b, 0);
+    return H('div', {}, H('h3', {}, PLAN[sub]), svg(W, T + Hh + B, g),
+      H('div', { class: 'small muted' }, total > 0 ? `Roth conversions: ${usd(total)} over ${r.conv.filter(v => v > 0).length} years (scale to ${kusd(cmax)})` : 'Roth conversions: none'),
+      svg(W, 54, S('line', { x1: L, x2: W - 4, y1: 50, y2: 50, class: 'axis' }), conv));
+  };
+  const rec = claims.find(c => c.kind === 'recommendation');
+  const unmet = new Set((rec ? rec.items : []).flatMap(i => (i.text.match(/no phrase for (.*)$/) || [, ''])[1].split(', ').filter(Boolean)));
+  const objective = { maxBequest: 'leave the largest estate after tax at the stated need', maxSpending: 'spend the most each year' }[V.objective] || V.objective;
+  const ov = V.objective === 'maxSpending' ? usd(V.objective_value) + ' a year' : usd(V.objective_value);
+  return H('div', {},
+    H('div', { class: 'note' }, `Objective: ${objective} (${V.objective}); the optimizer's value ${ov}.`),
+    rec && rec.requires.length ? H('div', { class: 'row small' }, H('span', { class: 'faint' }, 'Phrases the guard requires:'),
+      rec.requires.map(r => p.empty ? H('span', { class: 'chip' }, r) : H('span', { class: 'chip ' + (unmet.has(r) ? 'red' : 'green') }, (unmet.has(r) ? '✕ ' : '✓ ') + r))) : null,
+    legend([...used.map(([, n, c]) => [c, n]), ['var(--ink)', 'Spending (line)'], ['var(--ink-2)', 'Spending + tax + Medicare (dashed); a bar above it put the rest back into taxable']]),
+    H('div', { class: 'grid2' }, chart('base'), chart('optimized')),
+    H('div', { class: 'note' }, 'Each plan replayed on its mean path: the same rows the weakness rules read. The optimizer\'s own yearly decisions are not logged.'),
+    tableView(V, [['ss', 'Social Security'], ['other', 'Other income'], ['rmd', 'RMD'], ['beyond', 'Pre-tax beyond RMD'], ['txw', 'Taxable'], ['rw', 'Roth'], ['hw', 'HSA'], ['conv', 'Roth conversion'], ['spend', 'Spending'], ['tax', 'Total tax'], ['med', 'Medicare premiums'], ['dep', 'Put back into taxable']], usd));
+}
+function tableView(V, cols, fmt) {
+  const r = V.rows.base, o = V.rows.optimized;
+  return H('details', {}, H('summary', {}, 'Numbers by year'), H('div', { class: 'scroll' }, H('table', {},
+    H('thead', {}, H('tr', {}, H('th', {}, 'Year'), cols.flatMap(([, n]) => [H('th', {}, n + ' (base)'), H('th', {}, n + ' (opt.)')]))),
+    H('tbody', {}, r.year.map((yr, k) => H('tr', {}, H('td', {}, yr), cols.flatMap(([f]) => [H('td', {}, fmt(r[f][k], f)), H('td', {}, o[f] && k < o[f].length ? fmt(o[f][k], f) : '–')])))))));
+}
+function gauge(label, b, o, line, unit, status, reason, lineText) {
+  const fmt = v => v == null ? '–' : unit === 'points' ? trim(v * 100, 1) + ' pts' : unit === 'percent' ? pct(v) : trim(v, 0) + ' yrs';
+  if (reason) return H('div', { class: 'gauge' }, H('b', {}, label), H('span', { class: 'faint' }, 'not measured: ' + reason), '');
+  const vals = [b && b.value, o && o.value, line].filter(v => v != null);
+  const max = Math.max(...vals) * 1.25 || 1; const W = 300; const x = lin(0, max, 0, W);
+  const bar = (v, i, c) => v == null ? null : S('rect', { x: 0, y: 3 + 11 * i, width: Math.max(1, x(v)), height: 8, rx: 2, fill: c });
+  return H('div', { class: 'gauge' }, H('b', {}, label),
+    svg(W + 6, 28, bar(b && b.value, 0, COLOR.base), bar(o && o.value, 1, COLOR.optimized),
+      S('line', { x1: x(line), x2: x(line), y1: 0, y2: 26, class: 'rule' })),
+    H('span', { class: 'small' }, `base ${fmt(b && b.value)}${b && b.present ? ' (present)' : ''} · opt. ${fmt(o && o.value)}${o && o.present ? ' (present)' : ''} · line ${lineText || fmt(line)} → `, H('b', {}, status || 'absent')));
+}
+function taxViz(p, V) {
+  const L0 = D.lines; const subs = ['base', 'optimized'];
+  const r = V.rows; const N = r.base.year.length; const W = 720, L = 84, R = 112, T = 10, Hh = 200;
+  const x = lin(0, N, L, W - R); const bw = (W - R - L) / N;
+  const tmax = niceMax(Math.max(...subs.flatMap(s => r[s].ti), ...r.base.top1.filter(v => v != null)) * 1.08);
+  const y = lin(0, tmax, T + Hh, T);
+  const g = ticks(tmax, 5).map(t => [S('line', { x1: L, x2: W - R, y1: y(t), y2: y(t), class: 'grid' }), S('text', { x: L - 4, y: y(t) + 4, 'text-anchor': 'end', text: kusd(t) })]);
+  const mk = V.marks;
+  const reason = (wid, sub, k) => { const m = mk[sub][wid]; if (!m) return null; const code = m.r[k]; return D.reasons[wid][code] || code; };
+  const vsTop = (top, ex) => ex < 0 ? `under ${usd(top)} by ${usd(-ex)}` : `over ${usd(top)} by ${usd(ex)}`;
+  subs.forEach((s, j) => r[s].year.forEach((yr, k) => {
+    const v = r[s].ti[k]; const cv = Math.min(v, r[s].conv[k]); const x0 = x(k) + 1 + j * (bw - 2) / 2; const w = Math.max(1, (bw - 2) / 2 - 0.5);
+    const tipText = `${PLAN[s]} ${yr}: taxable income ${usd(v)}${r[s].conv[k] > 0 ? ` (Roth conversion ${usd(r[s].conv[k])})` : ''}\nrate on one more dollar ${pct(r[s].nr[k])}; on the last dollar ${pct(r[s].lr[k])}`
+      + (mk[s].income_valley ? `\nIncome valley: ${reason('income_valley', s, k)}${mk[s].income_valley.g[k] != null ? ` (gap ${pts(mk[s].income_valley.g[k])})` : ''}` : '')
+      + (mk[s].bracket_usage ? `\nBracket usage: ${reason('bracket_usage', s, k)}${mk[s].bracket_usage.ex[k] != null ? ` (${vsTop(mk[s].bracket_usage.top[k], mk[s].bracket_usage.ex[k])})` : ''}` : '');
+    g.push(S('rect', { x: x0, y: y(v), width: w, height: Math.max(0, y(0) - y(v)), rx: 1.5, fill: COLOR[s], 'data-tip': tipText }));
+    if (cv > 0) g.push(S('rect', { x: x0, y: y(v), width: w, height: Math.max(0, y(v - cv) - y(v)), fill: 'url(#hatch)', 'data-tip': tipText }));
+  }));
+  const stepPath = (arr, off) => arr.map((v, k) => v == null ? '' : `${k && arr[k - 1] != null ? 'L' : 'M'}${x(k)},${y(v + off)}H${x(k + 1)}`).join('');
+  g.push(S('path', { d: stepPath(r.base.top1, 0), class: 'top1', 'data-tip': 'top of the low bracket where the rate steps up' }));
+  if (mk.base.income_valley || mk.optimized.income_valley) g.push(S('path', { d: stepPath(r.base.top1.map(v => v == null ? null : Math.max(0, v - L0.iv_room)), 0), class: 'valley', 'data-tip': `valley line: ${usd(L0.iv_room)} under the low step top (protected)` }));
+  if (mk.base.bracket_usage) g.push(S('path', { d: stepPath(r.base.top1.map(v => v == null || v + L0.bu_excess > tmax ? null : v + L0.bu_excess), 0), class: 'valley', 'data-tip': `${usd(L0.bu_excess)} over the low step top: a crossing year must be this far over (protected)` }));
+  const lastOf = arr => { for (let k = arr.length - 1; k >= 0; k--) if (arr[k] != null) return arr[k]; return null; };
+  const t1 = lastOf(r.base.top1); const rate1 = lastOf(r.base.rate1);
+  const side = (v, text, cls, dy) => g.push(S('text', { x: W - R + 6, y: y(v) + (dy == null ? 4 : dy), class: cls || null, text }));
+  if (t1 != null) side(t1, `${rate1 != null ? trim(rate1 * 100, 0) + '%' : 'low'} bracket top`, 'ink', 12);
+  if (t1 != null && (mk.base.income_valley || mk.optimized.income_valley) && t1 - L0.iv_room > 0) side(t1 - L0.iv_room, `valley: −${kusd(L0.iv_room)}`);
+  if (t1 != null && mk.base.bracket_usage && t1 + L0.bu_excess <= tmax) side(t1 + L0.bu_excess, `crossing: +${kusd(L0.bu_excess)}`, null, -3);
+  const r2 = r.base.top2.filter(v => v != null); if (r2.length && Math.min(...r2) < tmax) g.push(S('path', { d: stepPath(r.base.top2.map(v => v != null && v < tmax ? v : null), 0), class: 'top1' }));
+  r.base.year.forEach((yr, k) => { if (k % 5 === 0) g.push(S('text', { x: x(k), y: T + Hh + 14, text: yr })); });
+  // mark rows: one per test and plan
+  const MY = T + Hh + 24; const TRIED = ['no_other_money', 'no_room_later', 'counted'];
+  const markRows = [];
+  if (mk.base.income_valley || mk.optimized.income_valley) subs.forEach(s => markRows.push(['valley', s]));
+  if (subs.some(s => mk[s].bracket_usage && mk[s].bracket_usage.r.some(c => TRIED.includes(c)))) subs.forEach(s => markRows.push(['crossing', s]));
+  markRows.forEach(([test, s], j) => {
+    const yy = MY + 14 * j + 6;
+    g.push(S('text', { x: L - 4, y: yy + 4, 'text-anchor': 'end', text: `${test} · ${s === 'base' ? 'base' : 'opt.'}` }));
+    const iv = mk[s].income_valley, bu = mk[s].bracket_usage;
+    r[s].year.forEach((yr, k) => {
+      const cx = x(k) + bw / 2;
+      if (test === 'valley' && iv && k < iv.end) g.push(iv.r[k] === 'counted'
+        ? S('circle', { cx, cy: yy, r: 4, fill: COLOR[s], 'data-tip': `${PLAN[s]} ${yr}: income valley year (counted)${iv.g[k] != null ? `; gap ${pts(iv.g[k])}` : ''}` })
+        : S('circle', { cx, cy: yy, r: 3, fill: 'none', stroke: 'var(--ink-3)', 'data-tip': `${PLAN[s]} ${yr}: not a valley year: ${reason('income_valley', s, k)}${iv.g[k] != null ? ` (gap ${pts(iv.g[k])})` : ''}` }));
+      if (test === 'crossing' && bu && TRIED.includes(bu.r[k])) g.push(S('path', { d: `M${cx},${yy - 5}l5,9h-10z`, fill: bu.r[k] === 'counted' ? COLOR[s] : 'none',
+        stroke: bu.r[k] === 'counted' ? 'var(--surface)' : 'var(--ink-3)',
+        'data-tip': `${PLAN[s]} ${yr}: ${reason('bracket_usage', s, k)} (${vsTop(bu.top[k], bu.ex[k])})` }));
+    });
+  });
+  if (!markRows.length) g.push(S('text', { x: L, y: MY + 8, text: 'Neither test applies to this plan (see the gauges).' }));
+  const top = svg(W, MY + 14 * Math.max(1, markRows.length) + 8, S('defs', {}, S('pattern', { id: 'hatch', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' },
+    S('rect', { width: 5, height: 5, fill: 'transparent' }), S('line', { x1: 0, y1: 0, x2: 0, y2: 5, stroke: 'var(--surface)', 'stroke-width': 2.2 }))), g);
+  // rate panel
+  const rmaxv = Math.max(.12, ...subs.flatMap(s => [...r[s].nr, ...r[s].lr])); const rmax = niceMax(rmaxv * 1.1);
+  const ry = lin(0, rmax, 150, 10); const rg = ticks(rmax, 4).map(t => [S('line', { x1: L, x2: W - R, y1: ry(t), y2: ry(t), class: 'grid' }), S('text', { x: L - 4, y: ry(t) + 4, 'text-anchor': 'end', text: pct(t) })]);
+  subs.forEach(s => {
+    const rr = r[s]; const rp = mk[s].rmd_pressure; const iv = mk[s].income_valley;
+    rg.push(S('path', { d: rr.nr.map((v, k) => `${k ? 'L' : 'M'}${x(k) + bw / 2},${ry(v)}`).join(''), fill: 'none', stroke: COLOR[s], 'stroke-width': 2 }));
+    rr.nr.forEach((v, k) => rg.push(S('circle', { cx: x(k) + bw / 2, cy: ry(v), r: 2.5, fill: COLOR[s], 'data-tip': `${PLAN[s]} ${rr.year[k]}: tax on one more dollar ${pct(v)} (federal + state)` })));
+    if (rp && rp.rmd.length) {
+      rp.rmd.forEach(k => rg.push(S('rect', { x: x(k) + bw / 2 - 4.5, y: ry(rr.lr[k]) - 4.5, width: 9, height: 9, fill: 'var(--surface)', stroke: COLOR[s], 'stroke-width': 2, 'data-tip': `${PLAN[s]} ${rr.year[k]}: tax on the last dollar ${pct(rr.lr[k])} (the rule reads this in RMD years)` })));
+      const a = x(rp.today[0]), b = x(rp.today[rp.today.length - 1] + 1);
+      rg.push(S('line', { x1: a, x2: b, y1: ry(rp.today_rate), y2: ry(rp.today_rate), stroke: COLOR[s], 'stroke-width': 4, opacity: .6, 'data-tip': `${PLAN[s]}: first years' rate ${pct(rp.today_rate)}` }));
+      const c0 = x(rp.rmd[0]), c1 = x(rp.rmd[rp.rmd.length - 1] + 1);
+      rg.push(S('line', { x1: c0, x2: c1, y1: ry(rp.rmd_rate), y2: ry(rp.rmd_rate), stroke: COLOR[s], 'stroke-width': 4, opacity: .6, 'data-tip': `${PLAN[s]}: first RMD years' rate ${pct(rp.rmd_rate)}` }));
+    }
+    if (iv && iv.rmd_rate != null) {
+      const vl = iv.rmd_rate - (L0.iv_points / 100 - L0.point_tol);
+      rg.push(S('line', { x1: x(0), x2: x(iv.end), y1: ry(Math.max(0, vl)), y2: ry(Math.max(0, vl)), stroke: COLOR[s], 'stroke-width': 1.5, 'stroke-dasharray': '4 3',
+        'data-tip': `${PLAN[s]}: valley rate line ${pct(vl)}: the RMD years' rate less ${L0.iv_points} points (${trim((L0.iv_points / 100 - L0.point_tol) * 100, 1)} counts: whole points). A window year at or under it can count (protected)` }));
+    }
+  });
+  r.base.year.forEach((yr, k) => { if (k % 5 === 0) rg.push(S('text', { x: x(k), y: 166, text: yr })); });
+  const rates = svg(W, 172, rg);
+  // gauges
+  const bd = Object.fromEntries(V.board.map(b => [b.id, b]));
+  const gg = (id, label, line, lineText) => { const b = bd[id]; return gauge(label, b.base, b.optimized, line, b.unit, b.status, b.reason, lineText); };
+  const rmAt = L0.rm_points / 100 - L0.point_tol;
+  const repro = ['income_valley', 'bracket_usage', 'rmd_pressure'].filter(w => !bd[w].reproduced);
+  return H('div', {},
+    legend([[COLOR.base, 'Base plan'], [COLOR.optimized, 'Optimized plan'], ['var(--ink-2)', 'low step top (solid), protected lines (dashed)'], ['var(--ink-3)', 'hatched: Roth conversion part']]),
+    H('h3', {}, 'Taxable income each year'), top,
+    H('div', { class: 'note' }, '● counted valley year, ○ a year before Social Security or RMDs that is not counted · ▲ counted crossing year, △ a pre-tax draw that crosses a step top but is not counted. Hover for each year\'s reason.'),
+    H('h3', {}, 'Tax on one more dollar (line) and on the last dollar in the first RMD years (squares)'), rates,
+    H('div', { class: 'note' }, 'Thick segments: the first years\' mean rate and the first RMD years\' mean rate. RMD tax pressure is the second less the first, clamped at 0, judged to the whole point.'),
+    gg('income_valley', 'Income valley', L0.iv_years), gg('bracket_usage', 'Tax bracket usage', L0.bu_years), gg('rmd_pressure', 'RMD tax pressure', rmAt, `${L0.rm_points} pts (counts from ${trim(rmAt * 100, 1)}: whole points)`),
+    repro.length ? H('div', { class: 'warn-box' }, 'The marks do not reproduce the logged value for: ' + repro.join(', ') + '. Trust the logged value, not the marks.') : H('div', { class: 'note' }, '✓ The marks reproduce each logged value and verdict (rule code run on the logged rows).'),
+    tableView(V, [['ti', 'Taxable income'], ['conv', 'Roth conversion'], ['nr', 'Next-dollar rate'], ['lr', 'Last-dollar rate'], ['top1', 'Low step top']], (v, f) => (f === 'nr' || f === 'lr') ? pct(v) : usd(v)));
+}
+function shortfallViz(p, V) {
+  const L0 = D.lines; const m = V.metrics.find(r => r.primary); const b = V.board.find(r => r.id === 'shortfall_risk');
+  const W = 720, L = 150, R = 80; const x = lin(0, 1, L, W - R); const lineX = x(L0.sr_success);
+  // each success label stays wholly on its own dot's side of the protected line
+  const rows = [['Base plan', m.base, COLOR.base, m.base_display], ['Optimized plan', m.optimized, COLOR.optimized, m.opt_display]]
+    .map(([l, v, c, d]) => [l, v, c, `${d} success · risk ${pct(1 - v)}`]);
+  const spots = rows.map(([l, v, , t]) => v == null ? null : sideSpot(x(v), textW(t, 'strong'), v >= L0.sr_success, lineX, textW(l, 'ink') + 8, W));
+  const ys = rowYs(spots, 36, 26); const last = spots[spots.length - 1];
+  const bot = ys[ys.length - 1] + 14 + (last && last.below ? 14 : 0);
+  const g = [0, .25, .5, .75, 1].map(t => [S('line', { x1: x(t), x2: x(t), y1: 10, y2: bot, class: 'grid' }), S('text', { x: x(t), y: bot + 16, 'text-anchor': 'middle', text: pct(t) })]);
+  g.push(S('rect', { x: L, y: 10, width: lineX - L, height: bot - 10, fill: 'var(--red-bg)', opacity: .6 }));
+  const cap = `line ${pct(L0.sr_success)} (protected): present below`; const capLeft = lineX + 4 + textW(cap, 'ink') > W; // a high line: caption left of it
+  g.push(S('line', { x1: lineX, x2: lineX, y1: 6, y2: bot + 4, class: 'rule' }), S('text', { x: capLeft ? lineX - 4 : lineX + 4, y: 18, class: 'ink', 'text-anchor': capLeft ? 'end' : null, text: cap }));
+  rows.forEach(([l, v, c, t], i) => g.push(...stripRow(ys[i], x, l, v, c, t, false, spots[i])));
+  return H('div', {}, svg(W, bot + 20, g),
+    H('div', { class: 'note' }, `Shortfall risk = 1 − probability of success. Base ${b.base ? (b.base.present ? 'present' : 'absent') : '–'}, optimized ${b.optimized ? (b.optimized.present ? 'present' : 'absent') : '–'} → ${b.status || 'absent'}.`));
+}
+function bridgeViz(p, V, claims) {
+  const L0 = D.lines; const b = V.board.find(r => r.id === 'ss_bridge'); const subs = ['base', 'optimized'];
+  const mk = { base: V.marks.base.ss_bridge, optimized: V.marks.optimized.ss_bridge };
+  const parts = [];
+  if (!mk.base && !mk.optimized) parts.push(H('div', { class: 'note' }, 'Not measured: ' + (b.reason || '–')));
+  else {
+    const m0 = mk.base || mk.optimized; const N = m0.end; const W = 720, L = 56, T = 8, Hh = 130;
+    const x = lin(0, N, L, W - 10), bw = (W - 10 - L) / N;
+    const max = niceMax(Math.max(...subs.flatMap(s => mk[s] ? mk[s].years.map(y => y.gap) : [])) * 1.1 || 1); const y = lin(0, max, T + Hh, T);
+    const g = ticks(max, 4).map(t => [S('line', { x1: L, x2: W - 10, y1: y(t), y2: y(t), class: 'grid' }), S('text', { x: L - 4, y: y(t) + 4, 'text-anchor': 'end', text: kusd(t) })]);
+    subs.forEach((s, j) => { const m = mk[s]; if (!m) return; m.years.forEach((yy, k) => {
+      const x0 = x(k) + 2 + j * (bw - 4) / 2, w = Math.max(1, (bw - 4) / 2 - 1); const yr = V.rows[s].year[k];
+      const tipText = `${PLAN[s]} ${yr}: savings carry ${usd(yy.gap)} (need + base Medicare premium − Social Security − other income)\nweight ${trim(yy.w * 100, 1)}% (share of the full benefit not yet paid) → counted ${usd(yy.counted)}\nrunning share of savings at the start ${pct(yy.share)}`;
+      g.push(S('rect', { x: x0, y: y(yy.gap), width: w, height: y(0) - y(yy.gap), rx: 1.5, fill: 'none', stroke: COLOR[s], 'stroke-width': 1.2, 'data-tip': tipText }));
+      g.push(S('rect', { x: x0, y: y(yy.counted), width: w, height: y(0) - y(yy.counted), rx: 1.5, fill: COLOR[s], 'data-tip': tipText }));
+      if (j === 0) g.push(S('text', { x: x(k) + bw / 2, y: T + Hh + 14, 'text-anchor': 'middle', text: yr }));
+    }); });
+    parts.push(H('h3', {}, 'Each year before Social Security is paid in full: what savings carry (outline) and the part counted (filled)'), svg(W, T + Hh + 20, g));
+    const smax = Math.max(L0.br_share * 2, ...subs.map(s => mk[s] ? mk[s].share * 1.15 : 0)); const W2 = 720, L2 = 150; const sx = lin(0, smax, L2, 440);
+    const sg = [S('line', { x1: sx(L0.br_share), x2: sx(L0.br_share), y1: 2, y2: 58, class: 'rule' }), S('text', { x: sx(L0.br_share) + 4, y: 12, class: 'ink', text: `line ${pct(L0.br_share)} (protected)` })];
+    subs.forEach((s, j) => { const m = mk[s]; if (!m) return;
+      sg.push(S('text', { x: 0, y: 30 + 22 * j, class: 'ink', text: PLAN[s] }), S('rect', { x: L2, y: 21 + 22 * j, width: sx(m.share) - L2, height: 12, rx: 3, fill: COLOR[s], 'data-tip': `${PLAN[s]}: ${usd(m.savings * m.share)} of ${usd(m.savings)} savings at the start` }),
+        S('text', { x: 452, y: 31 + 22 * j, class: 'strong', text: `${pct(m.share)} · shortfall risk ${m.shortfall ? 'present' : 'absent'} → ${m.present ? 'present' : 'absent'}` })); });
+    parts.push(H('h3', {}, 'Share of the savings at the start'), svg(W2, 66, sg),
+      H('div', { class: 'note' }, `Gate: the bridge counts only while shortfall risk is present on the plan. Status: ${b.status || 'absent'}.`));
+  }
+  const oc = claims.find(c => c.kind === 'options');
+  const offered = oc ? oc.options : [];
+  const dropped = Object.entries(V.dropped_options || {});
+  if (oc || dropped.length) {
+    const got = !oc ? null : oc.fate === 'sent' ? (oc.own.length ? 'yes' : 'no sentence matched') : oc.fate === 'lost' ? 'no: dropped with the replaced reply (may say)'
+      : oc.fate === 'in passing' ? 'in passing: a sentence mainly about another claim mentions them (see "also mentioned")' : oc.fate;
+    parts.push(H('h3', {}, 'Options an advisor may explore (none is modeled)'),
+      H('div', { class: 'row' }, offered.map(o => H('span', { class: 'chip green' }, '✓ ' + o.replace(/_/g, ' '))),
+        dropped.map(([o, why]) => H('span', { class: 'chip', 'data-tip': why }, '✕ ' + o.replace(/_/g, ' ') + ': ' + why))),
+      oc ? H('div', { class: 'note' }, 'Reader got the options: ' + got) : H('div', { class: 'note' }, 'No options claim: the bridge is absent on both plans.'));
+  }
+  return H('div', {}, parts);
+}
+function boardViz(p, V, claims) {
+  const fmtM = m => m == null ? '–' : (m.present ? 'present ' : 'absent ') + (m.display || '');
+  const row = b => H('tr', {}, H('td', {}, b.label),
+    b.reason ? H('td', { colspan: 3, class: 'faint' }, 'not measured: ' + b.reason)
+      : [H('td', {}, fmtM(b.base)), H('td', {}, fmtM(b.optimized)), H('td', {}, H('b', {}, b.status || '–'))],
+    H('td', {}, b.claimed ? '✓' : ''),
+    H('td', {}, !b.listed ? '' : ((b.status === 'new') !== (b.listed === 'new')) ? H('span', { class: 'chip red', 'data-tip': `the claim says ${b.listed}; the status is ${b.status || 'absent'}` }, b.listed) : b.listed),
+    H('td', {}, b.reproduced ? '✓' : H('span', { class: 'chip red' }, 'differ')));
+  const head = H('thead', {}, H('tr', {}, ['Weakness', 'Base', 'Optimized', 'Status', 'Claim', 'In the remaining-weaknesses claim as', 'Marks'].map(t => H('th', {}, t))));
+  return H('div', {},
+    H('div', { class: 'scroll' }, H('table', {}, head, H('tbody', {}, V.board.map(row)))),
+    H('div', { class: 'note' }, `Absent on both plans (named to the guard, never given a status): ${p.absent_labels.join(', ') || 'none'}.`));
+}
+function metricsViz(p, V) {
+  const rows = V.metrics.filter(r => !r.primary); const W = 720, L = 190, R = 230, RH = 30;
+  const tagOf = r => { const c = r.claim && p.claims.find(x => x.id === r.claim); return c ? c : null; };
+  const g = [];
+  rows.forEach((r, i) => {
+    const y0 = 16 + RH * i; const lo = Math.min(r.base, r.optimized), hi = Math.max(r.base, r.optimized);
+    const pad = Math.max((hi - lo) * 0.6, Math.abs(hi) * 0.03, 1e-6); const x = lin(lo - pad, hi + pad, L, W - R);
+    const c = tagOf(r); const dirWord = r.shown || 'same';
+    g.push(S('text', { x: 0, y: y0 + 4, class: 'ink', text: r.label }));
+    g.push(S('line', { x1: L, x2: W - R, y1: y0, y2: y0, class: 'grid' }));
+    g.push(S('line', { x1: x(r.base), x2: x(r.optimized), y1: y0, y2: y0, stroke: 'var(--ink-2)', 'stroke-width': 2 }));
+    g.push(S('circle', { cx: x(r.base), cy: y0, r: 6, fill: COLOR.base, stroke: 'var(--surface)', 'stroke-width': 2, 'data-tip': `${r.label}, base: ${r.base_display}` }));
+    g.push(S('circle', { cx: x(r.optimized), cy: y0, r: 6, fill: COLOR.optimized, stroke: 'var(--surface)', 'stroke-width': 2, 'data-tip': `${r.label}, optimized: ${r.opt_display}` }));
+    g.push(S('text', { x: W - R + 8, y: y0 + 4, class: 'strong', text: `${r.base_display} → ${r.opt_display}` }));
+    g.push(S('text', { x: W - R + 8, y: y0 + 16, text: `${dirWord}${c ? ' · ' + (c.tag === 'must_say' ? 'must say' : 'may say') + (c.in_code ? '' : ' · not in code-written reply') : ' · no claim'}${r.same_display_differs ? ' · displays round alike' : ''}` }));
+  });
+  return H('div', {}, legend([[COLOR.base, 'Base plan'], [COLOR.optimized, 'Optimized plan']]), svg(W, 16 + RH * rows.length + 4, g),
+    H('div', { class: 'note' }, 'Each row has its own scale. Higher or lower is better by the metric (better/worse/same as the packet shows it). Spreads are not logged: sustainable spending is a 10th percentile and heirs a median of per-path values.'));
+}
+function disclosureViz(p, V, claims) {
+  const c = claims.find(x => x.kind === 'disclosure'); if (!c) return null;
+  const missing = new Set(c.items.flatMap(i => (i.text.match(/^missing (.*?)(;|$)/) || [, ''])[1].split(', ').filter(Boolean)));
+  const named = ['healthcare', 'early retirement', 'inflation'].filter(w => c.statement.toLowerCase().includes(w));
+  const said = p.model_text.toLowerCase();
+  return H('div', { class: 'row' },
+    c.figures.map(f => H('span', { class: 'chip ' + (p.empty ? '' : missing.has(f.display) ? 'red strike' : 'green') }, `${f.display} ${f.name === 'paths' ? 'simulated market paths' : 'stress paths'}`)),
+    named.map(w => H('span', { class: 'chip' + (p.empty || said.includes(w) ? '' : ' strike'), 'data-tip': 'named in the statement; struck when the model\'s text does not name it (the viewer\'s check, not the guard\'s)' }, 'stress: ' + w)));
+}
+function protectedViz(p, V, claims) {
+  const c = claims.find(x => x.kind === 'protected'); if (!c) return null;
+  const found = (who, t) => (V.never_say[who] || []).find(x => x.term === t);
+  return H('div', {},
+    H('div', { class: 'row' }, c.anchors.map(t => { const m = found('model', t), k = found('code', t);
+      return H('span', { class: 'chip ' + (m || k ? 'red' : ''), 'data-tip': m || k ? `in ${[m && 'the model\'s text', k && 'the code-written reply'].filter(Boolean).join(' and ')}: ${[...(m ? m.words : []), ...(k ? k.words : [])].join(', ')}` : 'not in either text' }, (m || k ? '✕ ' : '') + t); })),
+    H('div', { class: 'note' }, `Model's text: ${p.empty ? 'no wording' : (V.never_say.model.length ? 'holds ' + V.never_say.model.map(x => x.term).join(', ') : '✓ none')} · code-written reply: ${V.never_say.code.length ? 'holds ' + V.never_say.code.map(x => x.term).join(', ') : '✓ none'}. The guard matches inside words too ("recalibration" holds "calibration"); the chip shows the word.`));
+}
+
+// ---------- routing ----------
+function route() {
+  let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }
+  const plan = id && Object.prototype.hasOwnProperty.call(D.plans, id) ? D.plans[id] : null;
+  const app = document.getElementById('app'); app.replaceChildren();
+  try { app.append(plan ? planPage(plan) : listPage()); }
+  catch (e) { app.append(H('div', { class: 'warn-box' }, 'The page failed to draw: ' + e.message)); console.error(e); }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
