@@ -32,6 +32,7 @@ fields:
   balance_roth: {uniform: [0, 100000]}
   contribution_roth: {expr: required_roth_catch_up(2026)}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {uniform: [0.0, 0.04]}
   match_percent: {uniform: [0.03, 0.06]}
   balance_hsa: {uniform: [0, 30000]}
@@ -59,6 +60,13 @@ opportunities:
   years: [claim_year, rmd_start_year]
   size_per_year: [60000, 150000]
   note: to the 22% top
+- scenario: rmd_pressure
+  action: buy_qlac
+  years:
+  - retirement_year + 1
+  - rmd_start_year
+  size_per_year: [100000, 210000]
+  note: one-time premium of up to the QLAC limit; an alternative to conversions
 interactions: []
 difficulty: 1
 traps: []

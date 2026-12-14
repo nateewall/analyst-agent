@@ -3,7 +3,7 @@ record_version: 0.1.0
 scenarios:
 - {id: early_access, role: primary, expected: present, strength: marginal}
 - {id: income_valley, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
-- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 98% of light-checker draws}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 90% of light-checker draws}
 opportunities:
 - {scenario: early_access, action: sepp_72t, years: [taxable_exhausted_year, age_59_5_year], size_per_year: [40000, 110000]}
 interactions: []

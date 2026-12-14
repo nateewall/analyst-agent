@@ -1,0 +1,20 @@
+plan_id_pattern: GI-5-{seed}
+record_version: 0.1.0
+scenarios:
+- id: income_floor_gap
+  role: primary
+  expected: present
+  strength: clear
+  note: state flip; size range changes
+- {id: shortfall_risk, role: secondary, expected: present, note: confirm with checker; fired in 96% of light-checker draws}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
+opportunities:
+- scenario: income_floor_gap
+  action: buy_income_annuity
+  years: [2026, 2026]
+  size_per_year: [6000, 25000]
+  note: inflation-adjusted income bought in the first retired year; claim Social Security at 70 first if claiming earlier
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

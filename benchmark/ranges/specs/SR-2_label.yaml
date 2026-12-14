@@ -2,8 +2,8 @@ plan_id_pattern: SR-2-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: shortfall_risk, role: primary, expected: present, strength: marginal}
-- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 90% of light-checker draws}
-- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 88% of light-checker draws}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 96% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 78% of light-checker draws}
 opportunities:
 - {scenario: shortfall_risk, action: reduce_spending, years: [2026, planning_year], size_per_year: [20000, 60000]}
 interactions: []

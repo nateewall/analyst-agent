@@ -76,3 +76,11 @@ BR-4,ss_bridge,P4,newly_retired_couple (flipped to single),ss_bridge,present,acc
 BR-5,ss_bridge,P5,newly_retired_couple,ss_bridge,present,accepted,1,6,pass
 BR-7,ss_bridge,P7,newly_retired_couple,ss_bridge + income_valley,present,accepted,2,8,pass
 BR-8,ss_bridge,P8,newly_retired_couple,ss_bridge,present,needs_data,3,6,pass
+GI-1,income_floor_gap,P1,single_retiree,income_floor_gap,present,accepted,1,4,pass
+GI-2,income_floor_gap,P2,single_retiree,income_floor_gap,present,marginal,2,4,pass
+GI-3,income_floor_gap,P3,single_retiree,income_floor_gap,absent,accepted,3,5,pass
+GI-4,income_floor_gap,P4,single_retiree (flipped to married),income_floor_gap,present,marginal,2,4,pass
+GI-5,income_floor_gap,P5,single_retiree,income_floor_gap,present,accepted,1,4,pass
+GI-6,income_floor_gap,P6,single_retiree,income_floor_gap,present,accepted,3,6,pass
+GI-7,income_floor_gap,P7,single_retiree,income_floor_gap + ss_bridge,present,accepted,2,6,pass
+GI-8,income_floor_gap,P8,single_retiree,income_floor_gap,present,needs_data,3,4,pass

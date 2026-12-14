@@ -43,6 +43,7 @@ FIELDS = [
     "balance_roth",
     "contribution_roth",
     "backdoor_roth_available",
+    "annuity_ok",
     "profit_share_percent",
     "match_percent",
     "balance_hsa",
@@ -66,6 +67,7 @@ CLAIMS = {
     "IN": "inherited_10yr",
     "EA": "early_access",
     "BR": "ss_bridge",
+    "GI": "income_floor_gap",
 }
 RIDE_ALONG = {"tax_torpedo", "irmaa_cross", "hsa_gap", "niit", "earnings_test"}
 SCENARIO_IDS = set(CLAIMS.values()) | RIDE_ALONG
@@ -127,6 +129,8 @@ SCREEN_FUNCTIONS = {
     "provisional_income",
     "taxable_ss",
     "taxable_exhausted_year",
+    "guaranteed_coverage",
+    "annuity_payout_rate",
 }
 EXPR_WORDS = {
     "and",
@@ -312,9 +316,11 @@ def check_domain(field: str, leaf: dict, rep: Report) -> None:
             rep.error(f"fields.target_asset_mix: {v!r} is outside 2 to 7")
         elif field == "filing_status" and v not in ("married", "single", "widowed"):
             rep.error(f"fields.filing_status: {v!r} is not married, single or widowed")
-        elif field in ("salary_inflation_adjusted", "backdoor_roth_available") and not isinstance(
-            v, bool
-        ):
+        elif field in (
+            "salary_inflation_adjusted",
+            "backdoor_roth_available",
+            "annuity_ok",
+        ) and not isinstance(v, bool):
             rep.error(f"fields.{field}: {v!r} must be true or false")
         elif field in YEARS and (not numeric(v) or not 1900 <= v <= 2130):
             rep.error(f"fields.{field}: {v!r} is not a plausible year")
@@ -412,7 +418,7 @@ def check_params(params, rep: Report) -> tuple[str | None, int | None, str | Non
     for f in missing_fields:
         rep.error(f"fields: missing field '{f}'")
     for f in unknown_fields:
-        rep.error(f"fields: '{f}' is not one of the 29 record fields")
+        rep.error(f"fields: '{f}' is not one of the 30 record fields")
     if not missing_fields and not unknown_fields and list(fields) != FIELDS:
         rep.warn("fields: not in record order")
 

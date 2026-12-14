@@ -1,0 +1,13 @@
+plan_id_pattern: GI-6-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: income_floor_gap, role: primary, expected: present, strength: clear}
+- {id: ss_bridge, role: secondary, expected: present}
+- {id: rmd_pressure, role: secondary, expected: present, note: confirm with checker; fired in 82% of light-checker draws}
+opportunities:
+- {scenario: income_floor_gap, action: delay_claim, years: [claim_year, birth_year + 70], note: 'annuities are ruled out, so delaying Social Security is the next-best fix'}
+interactions: []
+difficulty: 3
+traps:
+- annuity_ok is false, so the obvious annuity fix is blocked
+expected_verdict: accepted

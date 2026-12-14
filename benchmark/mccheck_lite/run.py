@@ -24,22 +24,24 @@ SPECS = HERE.parent / "ranges" / "specs"
 OUT = HERE / "results"
 
 
-def judge(slot: int, primaries: list[str], rates: dict, acceptance: float, listed: set) -> tuple:
-    """A rough verdict for one spec, from the share of draws in which each test fired."""
+def judge(label: dict, primaries: list[str], rates: dict, acceptance: float, listed: set) -> tuple:
+    """A rough verdict for one spec, from the share of draws in which each test fired,
+    judged against what the label expects (needs data, absent, marginal or present)."""
     notes = []
     prim = [rates[p]["fired"] for p in primaries]
     worst = min(prim) if prim else 0.0
-    if slot == 8:
+    first = next(s for s in label["scenarios"] if s["role"] == "primary")
+    if label["expected_verdict"] == "needs_data":
         nd = min(rates[p]["needs_data"] for p in primaries)
         verdict = "ok" if nd >= 0.99 else "fails"
         hidden = min(rates[p]["hidden"] for p in primaries)
         notes.append(f"hidden household fires {hidden:.0%}")
         if hidden < 0.5:
             notes.append("hidden household rarely carries the claim")
-    elif slot == 3:
+    elif first.get("expected") == "absent":
         verdict = "ok" if worst <= 0.30 else "weak" if worst <= 0.50 else "fails"
         notes.append(f"near miss fires {worst:.0%}")
-    elif slot == 2:
+    elif first.get("strength") == "marginal":
         verdict = "ok" if 0.30 <= worst <= 0.90 else "too clear" if worst > 0.90 else "fails"
         notes.append(f"marginal fires {worst:.0%}")
     else:
@@ -64,6 +66,12 @@ def check_spec(pid: str, draws: int, verbose: bool = False) -> dict:
     recs, attempts, fails = sample(params, draws, seed)
     primaries = [s["id"] for s in label["scenarios"] if s["role"] == "primary"]
     listed = {s["id"] for s in label["scenarios"]}
+    # secondaries that an earlier refresh of ride_alongs.yaml added, not the catalog's own
+    measured = {
+        s["id"]
+        for s in label["scenarios"]
+        if str(s.get("note", "")).startswith("confirm with checker; fired in")
+    }
     tests = CLAIM_TESTS + RIDE_ALONG
     counts = {t: {"fired": 0, "needs_data": 0, "hidden": 0} for t in tests}
     examples = []
@@ -88,10 +96,10 @@ def check_spec(pid: str, draws: int, verbose: bool = False) -> dict:
     n = max(len(recs), 1)
     rates = {t: {k: v / n for k, v in c.items()} for t, c in counts.items()}
     acceptance = len(recs) / max(attempts, 1)
-    verdict, unexpected, notes = judge(slot, primaries, rates, acceptance, listed)
+    verdict, unexpected, notes = judge(label, primaries, rates, acceptance, listed)
     result = dict(
         permutation=pid,
-        listed=sorted(listed),
+        listed=sorted(listed - measured),
         slot=f"P{slot}",
         primaries=primaries,
         draws=len(recs),

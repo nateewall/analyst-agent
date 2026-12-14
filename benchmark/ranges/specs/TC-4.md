@@ -36,6 +36,7 @@ fields:
   balance_roth: {uniform: [0.0, 96000.0]}
   contribution_roth: {fixed: 0}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {uniform: [0.0, 0.03]}
   match_percent: {uniform: [0.03, 0.06]}
   balance_hsa: {uniform: [0.0, 32000.0]}

@@ -35,6 +35,7 @@ fields:
   balance_roth: {uniform: [0, 60000]}
   contribution_roth: {fixed: 0}
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false], weights: [0.8, 0.2]}
   profit_share_percent: {uniform: [0.0, 0.03]}
   match_percent: {uniform: [0.03, 0.06]}
   balance_hsa: {uniform: [0, 20000]}
@@ -59,7 +60,7 @@ scenarios:
   expected: present
   strength: clear
   note: state flip; size range changes
-- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 86% of light-checker draws}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 78% of light-checker draws}
 opportunities:
 - {scenario: capacity_room, action: raise_deferral, years: [2026, retirement_year], size_per_year: [6000, 14000]}
 interactions: []

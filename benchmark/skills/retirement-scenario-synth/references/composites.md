@@ -288,3 +288,34 @@ label:
   interactions:
     - {a: rmd_pressure, b: capacity_overflow, type: reinforcing}
 ```
+
+## GI-7: income floor gap with a bridge to Social Security
+
+A single retiree claims early, so delaying to 70 is the first, cheapest step, and the annuity covers only what remains.
+
+```yaml
+claim: GI
+partner: BR
+set:
+  birth_year: {uniform_int: [1962, 1964]}
+  retirement_year: {uniform_int: [2024, 2026]}
+  ss_age: {uniform: [62.0, 64.0]}
+  ss_income: {uniform: [18000, 27000]}
+  balance_pre: {uniform: [1100000, 1800000]}
+drop_constraints:
+  - funded_ratio() <= 0.88
+add_constraints:
+  - funded_ratio() <= 0.92
+  - claim_year() >= 2026
+  - claim_year() > retirement_year
+label:
+  scenarios:
+    - {id: income_floor_gap, role: primary, expected: present, strength: clear}
+    - {id: ss_bridge, role: primary, expected: present, strength: clear}
+  opportunities:
+    - {scenario: ss_bridge, action: delay_claim, years: [claim_year, birth_year + 70], note: delay to 70 first}
+    - {scenario: income_floor_gap, action: buy_income_annuity, years: [2026, 2026], size_per_year: [4000, 20000], note: only the gap left after the delay}
+  interactions:
+    - {a: income_floor_gap, b: ss_bridge, type: sequencing}
+
+```

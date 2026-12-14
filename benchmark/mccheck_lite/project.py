@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from . import annuity as A
 from . import rules as R
 from . import tax
 
@@ -29,6 +30,8 @@ class Options:
     switch_to_roth: bool = False  # pre-tax deferrals go Roth; extra tax comes out of taxable saving
     claim_age: float | None = None  # override ss_age
     inherited_even: bool = False  # spread the inherited IRA evenly to the deadline
+    annuity_income: float = 0.0  # real income bought with an immediate annuity
+    annuity_year: int | None = None  # purchase year (paid from pre-tax first, then taxable)
 
 
 @dataclass
@@ -42,6 +45,7 @@ class Result:
     start_total: float = 0.0
     sigma: float = 0.1
     median_return: float = 0.03
+    annuity_premium: float = 0.0
 
 
 def mix_stats(mix: int) -> tuple[float, float, float, float]:
@@ -113,6 +117,9 @@ def project(rec: dict, opt: Options | None = None) -> Result:
     res.start_total = pre + roth + hsa + taxable + inh
     magi_hist: dict[int, float] = {}
     unmet_total = 0.0
+    ann_income = 0.0  # real annuity income once bought
+    ann_taxable_share = 1.0  # qualified (pre-tax) money is fully taxable; nonqualified about half
+    res.annuity_premium = 0.0
 
     for y in res.years:
         k = y - 2026
@@ -177,6 +184,21 @@ def project(rec: dict, opt: Options | None = None) -> Result:
             elif begun or eligible:
                 inh_d = inh / max(1.0, slt_start - (y - death - 1))
             inh_d = min(inh, inh_d)
+        premium_paid = 0.0
+        if opt.annuity_income and y == opt.annuity_year:
+            rate = A.payout_rate(a1, age("p2", y) if married else None)
+            premium = opt.annuity_income / rate
+            from_pre = min(pre, premium)
+            from_tax = min(taxable, premium - from_pre)
+            premium_paid = from_pre + from_tax
+            pre -= from_pre
+            if taxable > 0:
+                basis -= basis * from_tax / taxable
+            taxable -= from_tax
+            ann_income = premium_paid * rate
+            ann_taxable_share = (from_pre + 0.5 * from_tax) / premium_paid if premium_paid else 1.0
+            res.annuity_premium = premium_paid
+        ann_tax = ann_income * ann_taxable_share
         q_yield = taxable * q_yield_rate
         o_yield = taxable * o_yield_rate
 
@@ -189,7 +211,7 @@ def project(rec: dict, opt: Options | None = None) -> Result:
         irmaa_cost = R.IRMAA_SURCHARGE[tier] * n65
 
         spend = 0.0 if working else g("expenses") + g("health_expenses") + irmaa_cost
-        cash_in = ss + rmd + inh_d + q_yield + o_yield
+        cash_in = ss + ann_income + rmd + inh_d + q_yield + o_yield
 
         # --- withdrawals with a tax fixed point
         def run(tax_guess, cap_room=None):
@@ -242,7 +264,9 @@ def project(rec: dict, opt: Options | None = None) -> Result:
 
         def taxes(v):
             wage_inc = (sum(wages.values()) - c_pre - c_hsa) if working else 0.0
-            ordinary = wage_inc + v["pre_d"] + rmd + inh_d + o_yield + (v["hsa_d"] - v["hsa_q"])
+            ordinary = (
+                wage_inc + v["pre_d"] + rmd + inh_d + o_yield + ann_tax + (v["hsa_d"] - v["hsa_q"])
+            )
             qualified = q_yield + v["gains"]
             t = tax.compute(
                 y, st, ordinary, qualified, ss, n65, state, nii=q_yield + o_yield + v["gains"]
@@ -308,7 +332,7 @@ def project(rec: dict, opt: Options | None = None) -> Result:
             if surplus > 0:
                 taxable += surplus
                 basis += surplus
-            need = spend + tax_total - ss
+            need = spend + tax_total - ss - ann_income + premium_paid
         inh -= inh_d
         if working:
             pre -= rmd
@@ -324,6 +348,7 @@ def project(rec: dict, opt: Options | None = None) -> Result:
                 working=working,
                 wages=sum(wages.values()),
                 ss=ss,
+                annuity=ann_income,
                 withheld=withheld,
                 rmd=rmd,
                 inh_d=inh_d,

@@ -45,6 +45,7 @@ FIELDS = [
     "balance_roth",
     "contribution_roth",
     "backdoor_roth_available",
+    "annuity_ok",
     "profit_share_percent",
     "match_percent",
     "balance_hsa",
@@ -109,7 +110,7 @@ CLAIMS = {
                 "scenario": "bracket_usage",
                 "action": "cap_pretax_at_boundary",
                 "years": ["taxable_exhausted_year", "pretax_exhausted_year"],
-                "size_per_year": [12000, 30000],
+                "size_per_year": [14000, 32000],
             }
         ],
         interactions=[],
@@ -172,7 +173,14 @@ CLAIMS = {
                 "years": ["claim_year", "rmd_start_year"],
                 "size_per_year": [60000, 150000],
                 "note": "to the 22% top",
-            }
+            },
+            {
+                "scenario": "rmd_pressure",
+                "action": "buy_qlac",
+                "years": ["retirement_year + 1", "rmd_start_year"],
+                "size_per_year": [100000, 210000],
+                "note": "one-time premium of up to the QLAC limit; an alternative to conversions",
+            },
         ],
         interactions=[],
     ),
@@ -232,6 +240,25 @@ CLAIMS = {
                 "action": "delay_claim",
                 "years": ["claim_year", "birth_year + 70"],
                 "note": "delay to 70 and bridge from taxable, then pre-tax",
+            }
+        ],
+        interactions=[],
+    ),
+    "GI": dict(
+        test="income_floor_gap",
+        persona="single_retiree",
+        p8="ss_income",
+        secondary=[],
+        opps=[
+            {
+                "scenario": "income_floor_gap",
+                "action": "buy_income_annuity",
+                "years": [2026, 2026],
+                "size_per_year": [6000, 25000],
+                "note": (
+                    "inflation-adjusted income bought in the first retired year;"
+                    " claim Social Security at 70 first if claiming earlier"
+                ),
             }
         ],
         interactions=[],
@@ -319,6 +346,7 @@ class Spec:
             "salary_inflation_adjusted": {"choice": [True, False], "weights": [0.7, 0.3]},
             "spouse_salary_share": {"fixed": 0},
             "backdoor_roth_available": {"choice": [True, False], "weights": [0.7, 0.3]},
+            "annuity_ok": {"choice": [True, False], "weights": [0.8, 0.2]},
             "basis_balance": {"fixed": 0},
             "contribution_pre": {"fixed": 0},
             "contribution_roth": {"fixed": 0},
@@ -441,11 +469,11 @@ def p2(s: Spec):
             balance_pre={"uniform": [550000, 750000]},
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2027) - 50400 >= 14000",
             "est_taxable_income(2029) - 50400 >= 12000",
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2027) - 50400 <= 26000",
             "est_taxable_income(2029) - 50400 <= 16000",
         )
         s.replace_constraint(
@@ -495,6 +523,9 @@ def p2(s: Spec):
         )
     elif c == "BR":
         s.set(_end={"uniform_int": [84, 86]}, planning_year={"expr": "birth_year + _end"})
+    elif c == "GI":
+        s.replace_constraint("funded_ratio() >= 0.78", "funded_ratio() >= 0.74")
+        s.replace_constraint("funded_ratio() <= 0.88", "funded_ratio() <= 0.80")
     s.label["scenarios"][0]["strength"] = "marginal"
     s.label.update(difficulty=2, expected_verdict="marginal")
 
@@ -517,11 +548,11 @@ def p3(s: Spec):
             balance_pre={"uniform": [500000, 700000]},
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2027) - 50400 >= 14000",
             "est_taxable_income(2029) - 50400 >= -8000",
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2027) - 50400 <= 26000",
             "est_taxable_income(2029) - 50400 <= -2000",
         )
         s.replace_constraint(
@@ -558,6 +589,19 @@ def p3(s: Spec):
         s.set(_ret_age={"uniform_int": [55, 57]})
     elif c == "BR":
         s.set(_end={"uniform_int": [77, 79]}, planning_year={"expr": "birth_year + _end"})
+    elif c == "GI":
+        s.set(
+            ss_income={"uniform": [38000, 48000]},
+            expenses={"uniform": [62000, 76000]},
+            balance_pre={"uniform": [650000, 1200000]},
+        )
+        s.replace_constraint(
+            "guaranteed_coverage() <= 0.45",
+            "guaranteed_coverage() >= 0.55",
+            "guaranteed_coverage() <= 0.65",
+        )
+        s.replace_constraint("funded_ratio() >= 0.78", "funded_ratio() >= 0.72")
+        s.replace_constraint("funded_ratio() <= 0.88", "funded_ratio() <= 0.82")
     prim = s.label["scenarios"][0]
     prim["expected"] = "absent"
     prim.pop("strength", None)
@@ -593,11 +637,11 @@ def p4(s: Spec):
             balance_roth={"uniform": [900000, 1500000]},
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 >= 12000",
+            "est_taxable_income(2027) - 50400 >= 14000",
             "est_taxable_income(2027) - 100800 >= 15000",
         )
         s.replace_constraint(
-            "est_taxable_income(2027) - 50400 <= 24000",
+            "est_taxable_income(2027) - 50400 <= 26000",
             "est_taxable_income(2027) - 100800 <= 30000",
         )
         s.replace_constraint("est_magi(2027) <= 99000", "est_magi(2027) <= 208000")
@@ -659,6 +703,12 @@ def p4(s: Spec):
         s.to_single(0.6)
         s.replace_constraint("implied_household_pia() >= 3500", "implied_household_pia() >= 1800")
         s.replace_constraint("implied_household_pia() <= 8000", "implied_household_pia() <= 4200")
+    elif c == "GI":
+        s.to_married()
+        s.scale_money(1.6, include_salary=False)
+        s.label["scenarios"][0]["strength"] = "marginal"
+        s.label["expected_verdict"] = "marginal"
+        s.label["opportunities"][0]["size_per_year"] = [10000, 40000]
     if c in ("IV", "SR", "BU"):
         for o in s.label["opportunities"]:
             if "size_per_year" in o and c != "BU":
@@ -676,6 +726,27 @@ def p5(s: Spec):
 
 
 def p6(s: Spec):
+    if s.code == "GI":
+        s.set(
+            annuity_ok={"fixed": False},
+            birth_year={"uniform_int": [1962, 1964]},
+            retirement_year={"uniform_int": [2024, 2026]},
+            ss_age={"uniform": [62.0, 64.0]},
+            ss_income={"uniform": [18000, 28000]},
+        )
+        s.constraints += ["claim_year() >= 2026", "claim_year() > retirement_year"]
+        s.label["scenarios"].append({"id": "ss_bridge", "role": "secondary", "expected": "present"})
+        s.label["opportunities"] = [
+            {
+                "scenario": "income_floor_gap",
+                "action": "delay_claim",
+                "years": ["claim_year", "birth_year + 70"],
+                "note": "annuities are ruled out, so delaying Social Security is the next-best fix",
+            }
+        ]
+        s.label["traps"] = ["annuity_ok is false, so the obvious annuity fix is blocked"]
+        s.label.update(difficulty=3)
+        return
     assert s.code == "RP"
     s.set(
         backdoor_roth_available={"fixed": False},
@@ -754,7 +825,7 @@ def build(code, slot, cat, comp):
 def plan():
     for code in CLAIMS:
         for slot in range(1, 9):
-            if (slot == 6 and code != "RP") or (slot == 7 and code == "BU"):
+            if (slot == 6 and code not in ("RP", "GI")) or (slot == 7 and code == "BU"):
                 continue
             yield code, slot
 
