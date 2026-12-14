@@ -1473,6 +1473,8 @@ def view_plan(group: dict) -> dict:
                 "attempt",
                 "calls",
                 "stop_reason",
+                "stop_details",
+                "message_id",
                 "error",
                 "declined_text",
                 "input_tokens",

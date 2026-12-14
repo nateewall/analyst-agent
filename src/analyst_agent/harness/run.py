@@ -361,6 +361,8 @@ class Harness:
             declined_text=wording.declined_text,
             error=wording.error,
             stop_reason=wording.stop_reason,
+            stop_details=wording.stop_details,
+            message_id=wording.message_id,
             calls=wording.calls,
             input_tokens=wording.input_tokens,
             output_tokens=wording.output_tokens,

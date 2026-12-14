@@ -209,14 +209,14 @@ def _doctor(args: argparse.Namespace) -> int:
 
 def _spend_line(settings: Settings) -> str:
     from .agent.llm import is_metered
-    from .agent.spend import SpendLedger
+    from .agent.spend import SpendLedger, cap_text
 
     if settings.spend_cap_usd is None:
         return "the spend cap is off (ANALYST_AGENT_SPEND_CAP_USD=off)"
     if not is_metered(settings):
         return (
             f"provider {settings.llm_provider!r} is not metered, so the "
-            f"${settings.spend_cap_usd:,.2f} cap does not apply to it: set "
+            f"${cap_text(settings.spend_cap_usd)} cap does not apply to it: set "
             "ANALYST_AGENT_PRICE_INPUT_PER_MTOK and ANALYST_AGENT_PRICE_OUTPUT_PER_MTOK to cap it"
         )
     try:
@@ -230,7 +230,7 @@ def _spend_line(settings: Settings) -> str:
     left = ledger.cap_usd - settled - held
     return (
         f"${settled:,.4f} spent, ${held:,.4f} held, ${left:,.4f} left of the "
-        f"${ledger.cap_usd:,.2f} cap (ledger {ledger.path})"
+        f"${cap_text(ledger.cap_usd)} cap (ledger {ledger.path})"
     )
 
 

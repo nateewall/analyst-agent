@@ -123,7 +123,11 @@ year, so it is pinned: without the pin, the same plan gives different figures af
 
 The spend cap stops the model-backed policy (`ANALYST_AGENT_POLICY=llm`) before a call
 to the Anthropic API that could take the total past the cap. The total is kept in a
-ledger file that persists across runs; `analyst-agent spend` shows it. The policy makes
+ledger file that persists across runs; `analyst-agent spend` shows it. The cap is per
+ledger file and holds only while the file is kept: a new or lost ledger has spent
+nothing. The MVP1 baseline runner keeps its own ledger in its log folder, which is not
+in git (see below); to see it, point the command at it:
+`ANALYST_AGENT_SPEND_LEDGER=logs/mvp1/llm-spend.jsonl analyst-agent spend`. The policy makes
 its own retries, and each attempt holds its worst case first, then settles at the price
 of the tokens reported (a timeout or dropped connection is charged its hold), so the
 ledger overstates rather than understates. A ledger line it cannot read stops every

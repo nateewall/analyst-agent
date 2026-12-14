@@ -354,7 +354,8 @@ function textsPanel(p) {
   const codeBadge = p.sent === 'code_written' ? H('span', { class: 'badge green' }, 'sent to the reader') : H('span', { class: 'badge grey' }, 'not sent (rebuilt)');
   let model;
   if (p.empty) {
-    model = H('div', { class: 'text faint' }, p.because === 'declined' ? `The model declined (stop reason ${p.attempt.stop_reason || '–'}).` :
+    const category = (p.attempt.stop_details || {}).category;
+    model = H('div', { class: 'text faint' }, p.because === 'declined' ? `The model declined (stop reason ${p.attempt.stop_reason || '–'}${category ? ', category ' + category : ''}).` :
       p.because === 'call_failed' ? 'The model call failed.' : 'Empty wording.');
   } else {
     model = H('div', { class: 'text' }, p.model_segments.map(([t, tags]) => {
@@ -378,7 +379,8 @@ function textsPanel(p) {
   }));
   return H('div', { class: 'texts' },
     H('div', { class: 'panel' }, H('h2', {}, 'Model\'s wording ', modelBadge),
-      !p.empty ? H('div', { class: 'note' }, 'Hover a sentence for the claim it was matched to and why; click to go to its card. Red and amber marks are the guard\'s items.') : null, model),
+      !p.empty ? H('div', { class: 'note' }, 'Hover a sentence for the claim it was matched to and why; click to go to its card. Red and amber marks are the guard\'s items.') : null, model,
+      p.attempt.message_id ? H('div', { class: 'small faint' }, 'Reply id: ' + p.attempt.message_id) : null),
     H('div', { class: 'panel' }, H('h2', {}, 'Code-written reply ', codeBadge),
       H('div', { class: 'note' }, `From ${p.code_from}${p.code_exact ? '; each must-say statement found exactly' : '; NOT an exact join of the statements'}${p.code_rebuild_matches ? '' : '; differs from the rebuild'}.`), code));
 }

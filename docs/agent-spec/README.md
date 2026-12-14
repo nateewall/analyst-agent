@@ -839,8 +839,45 @@ and re-run, and the scoring code reads these records and nothing else.
 `ANALYST_AGENT_LOG=jsonl` appends each record as a JSON line to `ANALYST_AGENT_LOG_PATH`
 (`logs/analyst-agent.jsonl`). The `logs/` folder is kept out of git: the logs hold
 plans and the model's wording. `benchmark/mvp1/baseline.py` runs the benchmark records
-into `logs/mvp1/<name>.jsonl` and lists each invocation in `<name>.run.json`; `--resume`
-skips the records the log answered and runs again those whose model call failed. Several
+into `logs/mvp1/<name>.jsonl` and lists each invocation in `<name>.run.json` (with the
+model policy, also its effort, reply ceiling, timeout, endpoint host and the ledger
+entries written while it ran, metered or charged at their worst case; another process
+writing to the same ledger is counted too); `--resume` skips the records the log
+answered, runs again those whose model call failed, and refuses a log another policy or
+model wrote, or that the model policy sent to another endpoint or to one its history
+does not name (each invocation is listed, with its endpoint, before anything is sent,
+and its entry is replaced as it ends, so a runner killed outright still leaves one). With the model policy
+it keeps the spend ledger with the logs (`llm-spend.jsonl` in the log folder, unless
+`ANALYST_AGENT_SPEND_LEDGER` names one). With the spend cap on, it refuses to start
+without a key, with a key a request header cannot carry, or without a price, and it
+counts into the ledger any spend the folder's logs record that it does not hold, so a
+lost or new ledger does not reset the cap while the folder's logs are kept (a catch-up
+that is sound for a ledger one log folder uses). The cap is per ledger file: a fresh
+clone or a new cloud session has neither the ledger nor the logs, so the Anthropic
+Console's spend limit is the backstop. A run holds `<name>.lock` in the log folder, so
+a second invocation of the name is refused while one runs. An interrupt (Ctrl-C, or the
+SIGTERM or SIGHUP a tool's timeout or stop or a closed terminal sends; a SIGHUP ignored
+from the start, as under nohup, stays ignored) writes the history, then keeps each record
+already running as it finishes, for up to a minute, writing the history again after each
+(a record not yet at its model call still makes it, and is kept). With worker processes
+an interrupt is counted and acted on between records, so none is cut while it is kept.
+The model calls run in worker processes (one, with `--workers 1`), each in a process
+group of its own, ignoring Ctrl-C and dying with the runner, so Ctrl-C or a signal to the
+runner's process group stops only the runner. A worker keeps none of the runner's signal
+handlers, so when one dies (or a tree kill sends it SIGTERM) the pool stops the others,
+their records are listed as failed, and the run stops, saying so. Anything a record
+raises in its worker is that record's failure, never the runner's interrupt. Records
+still running after the wait, after a second interrupt, or when the run fails, are
+stopped and listed in the history as abandoned (an interrupt that comes before the runner
+has acted on the first, which it looks for every quarter second, counts with it, so a
+closed terminal's two SIGHUPs, a fraction of a millisecond apart, almost always count as
+one and its records are kept). An
+interrupt after another stop (the spend stop, calls failing) keeps that stop's reason in
+the history, and the exit status 2. A record that finished but could not be written to
+the log is listed as unkept. A runner killed outright (SIGKILL) leaves the
+history as it last wrote it. Calls cut in any of these ways may still be billed: the
+ledger counts each at its worst case, and `--resume` runs those records again. `--spread` takes
+one record of every spec first, so a small `--limit` samples every family of specs. Several
 writers can append to one log: each takes a file lock, and a last line a crash left
 unfinished is cut by the next write. `benchmark/mvp1/baseline_report.py` reads such a log
 and totals the replies (what was sent and why, strict and lenient pass rates, each
@@ -894,7 +931,7 @@ log, in `logs/`, and never goes to a client or to the model.
 | `comparison` | Compare | Every metric change and weakness change |
 | `render` | Explain | Packet ID, model that served the call, declined or not, the error of a call that failed, input and output tokens, seconds, cost |
 | `guard_decision` | Guard | Each failed check, policy version, whether the code-written reply was used |
-| `reply_attempt` | Guard | Each wording in full: the plan and packet IDs, the hashes of the system prompt and the claims payload the model was sent, the packet in full, the model's text (sent or not), declined or not, the error of a failed call, the stop reason, calls sent, tokens, cost, the model's, the wording's and the guard's seconds, the guard's strict and lenient decisions with every check and what it found, what was sent (`model` or `code_written`) and why (`blocked`, `declined`, `call_failed`), and the code-written reply's own guard decision |
+| `reply_attempt` | Guard | Each wording in full: the plan and packet IDs, the hashes of the system prompt and the claims payload the model was sent, the packet in full, the model's text (sent or not), declined or not, the error of a failed call, the stop reason and what the API said about it (a refusal's category), the API's id for the reply, calls sent, tokens, cost, the model's, the wording's and the guard's seconds, the guard's strict and lenient decisions with every check and what it found, what was sent (`model` or `code_written`) and why (`blocked`, `declined`, `call_failed`), and the code-written reply's own guard decision |
 | `final_output` | Respond | Status, reason, hand-off detail (the response's `note`), the text sent |
 | `counterfactual_run` | Counterfactual tools, when run | One record per engine run the tools compute (a run reused from the cache writes none): scenario and library version, resolved-values hash, strategy and its form, solver status and gap, headline figures |
 | `held_out_evaluation`, `evaluation_record`, `expert_review` | Offline | Named only, for scoring and the expert panel |
@@ -1012,6 +1049,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-11 | A weakness new under the optimized plan is never itself called still present, said to remain or to carry over, or listed with the weaknesses still present: that says the base plan had it too, when the optimized plan made it. The guard blocks the words when they give a status and are said of it directly: by name ("Income valley: still present", "Income valley got worse and is still present", "was a weakness under the base plan too"), by "it" in the sentences after one naming it alone, in one list ("X, Y and Income valley remain", "Still present: X, Y, Income valley", "X and Y remain, as does Income valley"), as a line under a "still present" heading or under a line that is only its label, or in a table row, and by a sentence that is only "Income valley too" or "So does Income valley" after a list. Contractions ("It's still a weakness"), asides ("Income valley, which counts low-tax years, remains a weakness") and more headings ("Ongoing weaknesses:") are read. Words that give no status ("it remains small", "persists for 6 years", "persists while the plan lives on savings"), are denied ("not carried over"), head their own list ("New: Income valley \| Still present: X, Y"), or come in a question say nothing of it, and neither does a label beside or set apart from the list ("in addition to", "all but", "unlike"). A label is in a list only while its figures and a list mark follow it: "X and Y remain; Income valley is the newcomer" and "X and Y remain: Income valley joins them" pass. Words said in the same breath as the label called new in other words, or the base plan's figure called too small to count, pass ("Income valley (new) is also flagged", "it exists in the base plan as a figure, but not as a weakness"); a text that says both, such as "carried over from the base plan, and it is new", passes too, and "new, but it is still present" does not. The words are read for a new weakness only, so every other weakness keeps the status the earlier rules give it. Blocked in the strict and lenient decisions; the render rules tell the model to call a new weakness new. On the 144 benchmark records this is the income valley on SR-5_r3, SR-5_r4 and SR-5_r7. Wording outside the phrase list still passes, such as "both plans have it", "the optimizer did not resolve it" or "Income valley survives the optimization"; a bare "Remaining:" heading over all the weaknesses is blocked, and "What's left:" is not. Guard policy placeholder-2, prompts 0.3.1 |
 | 2026-12-12 | MVP1 step 6. Each wording is logged in full on a `reply_attempt` record: the packet, the model's text whether sent or blocked, the guard's strict and lenient decisions with every check and what it found, what was sent and why, and the calls, tokens, cost and seconds. The plan is logged in full on `input_snapshot`, and the manifest names the packet version (1). A model call that fails after its retries sends the code-written reply and logs the error, where before it failed the run; the spend stop still stops it. Logs go to `logs/`, kept out of git. `benchmark/mvp1/baseline.py` runs the benchmark records into a log (offline with the scripted or faulty policy, or with the model in step 7), stopping at the spend stop or after calls fail on three records in a row, and `benchmark/mvp1/baseline_report.py` totals a log |
 | 2026-12-12 | A page to look at a log plan by plan, internal only (`benchmark/mvp1/log_view.py`): the model's wording beside the code-written reply, each guard check and item pinned to its claim and its words in the text (found by running the guard's own check again where no place is logged), and a visual per claim drawn from the logged rows. It draws the protected rule lines from the rule code at the version the log names and refuses a log of another version. It changes nothing in the run, the packet or the guard |
+| 2026-12-13 | Before the step 7 model run. A reply that came without usage, or text counted as no output tokens, is charged its worst case, as documented (LangChain had filled the usage with zeros, so it was charged nothing). The model policy refuses to start without an API key, or with one a request header cannot carry, where before each attempt failed as a connection error and was retried and charged; a request the client cannot build is not tried again, and is settled at nothing. Each hold in the ledger names its plan, and `reply_attempt` keeps the stop details and the reply's id (the report tallies refusal categories; the viewer shows them and the id). The baseline runner keeps the ledger with its logs and counts in spend they record that the ledger lacks, records the model's settings and the ledger entries of the run in `<name>.run.json`, refuses (before anything is counted or sent) to resume a log another policy or model wrote or that was sent to another endpoint or to one its history does not name, lists each invocation in the history before its first record, holds a lock so one name runs once at a time, and takes `--spread`. SIGTERM and SIGHUP stop it as an interrupt does: the history is written, each record already running is kept as it finishes for up to a minute, and those still running after are stopped and listed as abandoned; the model calls run in worker processes, each in a process group of its own, that ignore Ctrl-C, keep none of the runner's signal handlers (so a worker that dies stops the run instead of hanging it) and die with the runner. The calls go to the Anthropic API unless `ANALYST_AGENT_LLM_BASE_URL` names another endpoint: `ANTHROPIC_BASE_URL` and `ANTHROPIC_API_URL`, which a cloud session sets for its own calls, are no longer read, `ANTHROPIC_PROXY` is not read either, and the model policy refuses to start while `ANTHROPIC_CUSTOM_HEADERS` is set (the client would add those headers to every call) |
 
 ### Still open
 

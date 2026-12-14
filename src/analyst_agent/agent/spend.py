@@ -19,8 +19,10 @@ A reservation never settled (the process died mid-call) keeps counting, and a wr
 that did not finish is dropped (a reservation that could not be written was never sent;
 a settlement that could not be written leaves its reservation counting), so the ledger
 overstates rather than understates. A line it cannot read stops every call until it is
-fixed (`SpendLedgerCorrupt`). The cap is the ledger's; the Anthropic Console's own
-spend limit is the backstop for anything the ledger cannot see.
+fixed (`SpendLedgerCorrupt`). The cap is the ledger's, so it holds across runs only
+while the ledger file is kept: a new or lost ledger has spent nothing. A run that keeps
+its own log can count the log's spend back in (`SpendLedger.catch_up`). The Anthropic
+Console's own spend limit is the backstop for anything the ledger cannot see.
 
 Prices are per million tokens. The default model's list prices are built in (from the
 Claude API pricing table, cached 2026-11-03); any other model needs its prices set in
@@ -152,6 +154,12 @@ def worst_case(prompt_bytes: int, max_tokens: int, attempts: int, price: Price) 
     return attempts * WORST_GEO * (tokens_in * rate_in + max_tokens * rate_out) / 1_000_000
 
 
+def cap_text(usd: float) -> str:
+    """A cap as the messages show it: in cents, or to a hundredth of a cent when it is
+    not a whole number of cents."""
+    return f"{usd:,.2f}" if round(usd, 2) == usd else f"{usd:,.4f}"
+
+
 def _now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
@@ -234,13 +242,15 @@ class SpendLedger:
 
     def _write(self, decide) -> None:
         """Under the exclusive lock: read the ledger, let ``decide(entries)`` return the
-        entry to add (or raise), and append it."""
+        entry to add (or raise, or return None to add nothing), and append it."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.path, "a+b") as handle:
             _flock(handle, exclusive=True)
             try:
                 entries, unfinished = self._load(handle)
                 entry = decide(entries)
+                if entry is None:
+                    return
                 line = json.dumps(entry, sort_keys=True, allow_nan=False).encode() + b"\n"
                 if unfinished is not None:
                     size = os.fstat(handle.fileno()).st_size
@@ -270,6 +280,41 @@ class SpendLedger:
         """(settled, still reserved) in USD. A missing ledger has spent nothing."""
         return self._total(self._read())
 
+    def entries(self) -> list[dict]:
+        """Every entry, in order (a missing ledger has none)."""
+        return self._read()
+
+    def catch_up(self, recorded_usd: float, **detail: Any) -> float:
+        """Count spend recorded elsewhere (a run's log) that this ledger does not hold.
+
+        A ledger that is new, or was lost, has spent nothing, while the logs of earlier
+        runs show what they cost. If what the ledger has settled and holds is less than
+        ``recorded_usd``, the difference is settled now, so the cap counts it; otherwise
+        nothing is added. Returns the USD added."""
+        recorded_usd = _finite("recorded spend", recorded_usd)
+        added = 0.0
+        if recorded_usd <= 0:
+            return added
+
+        def decide(entries: list[dict]) -> dict | None:
+            nonlocal added
+            settled, held = self._total(entries)
+            missing = recorded_usd - settled - held
+            if missing <= 1e-9:
+                return None
+            added = missing
+            return {
+                "kind": "settle",
+                "id": uuid.uuid4().hex,
+                "usd": missing,
+                "at": _now(),
+                "basis": "spend recorded in a log that this ledger did not hold",
+                **detail,
+            }
+
+        self._write(decide)
+        return added
+
     def reserve(self, usd: float, **detail: Any) -> str:
         """Hold ``usd`` for one attempt, or raise `SpendCapReached` without holding it."""
         usd = _finite("a reservation", usd)
@@ -280,8 +325,8 @@ class SpendLedger:
             if settled + held + usd > self.cap_usd:
                 raise SpendCapReached(
                     f"the model call was not sent: ${settled:,.4f} spent and ${held:,.4f} held "
-                    f"of the ${self.cap_usd:,.2f} cap, and this attempt could cost ${usd:,.4f} "
-                    f"(ledger {self.path})"
+                    f"of the ${cap_text(self.cap_usd)} cap, and this attempt could cost "
+                    f"${usd:,.4f} (ledger {self.path})"
                 )
             return {"kind": "reserve", "id": key, "usd": usd, "at": _now(), **detail}
 

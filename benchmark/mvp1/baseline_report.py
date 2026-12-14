@@ -249,6 +249,14 @@ def summarize(records: list, reguard: bool = False) -> dict:
             "blocked_only_by_strict": strict_only,
             "code_written_reply_failed": fallback_failed,
             "stop_reasons": dict(Counter(str(a.get("stop_reason")) for a in attempts)),
+            "refusal_categories": dict(
+                Counter(
+                    str((a.get("stop_details") or {}).get("category"))
+                    for a in attempts
+                    if a.get("stop_reason") == "refusal"
+                    and (a.get("stop_details") or {}).get("category")
+                )
+            ),
             "errors": dict(Counter(a["error"].split(":")[0] for a in attempts if a.get("error"))),
             "superseded": {
                 "attempts": len(superseded),
@@ -388,7 +396,13 @@ def markdown(summary: dict, log: str) -> str:
         )
         + ".",
         "",
-        f"Stop reasons: {_counts(replies['stop_reasons'])}. Failed calls: "
+        f"Stop reasons: {_counts(replies['stop_reasons'])}"
+        + (
+            f" (refusal categories: {_counts(replies['refusal_categories'])})"
+            if replies.get("refusal_categories")
+            else ""
+        )
+        + ". Failed calls: "
         f"{_counts(replies['errors'])}. Code-written replies the guard blocked: "
         f"{_ids(replies['code_written_reply_failed']) or 'none'}.",
         "",

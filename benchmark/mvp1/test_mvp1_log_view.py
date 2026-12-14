@@ -961,3 +961,27 @@ def test_the_page_draws_its_lines_from_the_data_and_marks_only_tried_years(data,
     # a triangle for each year with a pre-tax draw that crosses, none for the others
     want = sum(r in tried for m in marks(other["plans"][over]) if m for r in m["r"])
     assert out["plans"][over]["triangles"] == want
+
+
+def test_a_refusals_category_and_the_reply_id_reach_the_report_and_the_page(faulty_log):
+    from benchmark.mvp1.baseline_report import markdown, summarize
+
+    said = {"stop_details": {"type": "refusal", "category": "cyber"}, "message_id": "msg_x"}
+    records = [
+        r.model_copy(update={"body": r.body | said})
+        if r.kind == "reply_attempt" and r.body.get("declined")
+        else r
+        for r in read_log(faulty_log)
+    ]
+    summary = summarize(records)
+    assert summary["replies"]["refusal_categories"] == {"cyber": 1}
+    assert "Stop reasons: " in markdown(summary, "x") and "(refusal categories: cyber 1)" in (
+        markdown(summary, "x")
+    )
+    [plan] = [p for p in V.view_log(records)["plans"].values() if p["because"] == "declined"]
+    assert plan["attempt"]["stop_details"]["category"] == "cyber"
+    assert plan["attempt"]["message_id"] == "msg_x"
+    # A log from before step 7 has neither: the report says nothing more.
+    before = summarize(list(read_log(faulty_log)))
+    assert before["replies"]["refusal_categories"] == {}
+    assert "refusal categories" not in markdown(before, "x")

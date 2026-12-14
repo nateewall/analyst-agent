@@ -496,3 +496,184 @@ def test_the_request_timeout_is_a_finite_number_of_seconds_above_zero():
                 Settings.from_env({name: bad})
         with pytest.raises(ValueError, match="number of seconds"):
             Settings.from_env({name: "soon"})
+
+
+# before a paid run (MVP1 step 7) ------------------------------------------------------
+
+
+def test_a_reply_that_came_without_usage_is_charged_its_worst_case(tmp_path, monkeypatch):
+    def no_usage(payload):
+        raw = _word(payload)
+        raw.message.usage = None
+        return raw
+
+    policy, _ = _policy(tmp_path, monkeypatch, no_usage)
+    deps = demo_deps(policy=policy)
+    assert Analyst(deps).run(job_loss_at_58()).status == "answered"
+    reserve, settle = _entries(policy)
+    # LangChain fills its own usage with zeros; the reply was not free.
+    assert settle["usd"] == reserve["usd"] > 0 and settle["basis"].startswith("no usage")
+    attempt = deps.log.of("reply_attempt")[0].body
+    assert attempt["cost_usd"] == reserve["usd"]
+    # Nor are its tokens known: the log does not say zero.
+    assert (attempt["input_tokens"], attempt["output_tokens"]) == (None, None)
+
+
+def test_usage_that_cannot_be_right_is_not_read():
+    from langchain_core.messages import AIMessage
+
+    zeros = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+    # An Anthropic reply whose usage is missing, and text counted as no output tokens.
+    assert _usage(AIMessage("hi", response_metadata={"usage": None}, usage_metadata=zeros)) is None
+    assert _usage(AIMessage("hi", usage_metadata=zeros)) is None
+    # No text and no output tokens can be right (an empty refusal).
+    assert _usage(AIMessage("", usage_metadata=zeros))["output_tokens"] == 0
+    # The same in Anthropic's own count, and a count with a side missing.
+    anthropic_zeros = {"usage": {"input_tokens": 0, "output_tokens": 0}}
+    assert _usage(AIMessage("hi", response_metadata=anthropic_zeros)) is None
+    assert _usage(AIMessage("", response_metadata=anthropic_zeros))["output_tokens"] == 0
+    no_input = {"usage": {"input_tokens": None, "output_tokens": 40}}
+    assert _usage(AIMessage("hi", response_metadata=no_input)) is None
+
+
+def test_another_providers_usage_field_does_not_hide_langchains():
+    from langchain_core.messages import AIMessage
+
+    reply = AIMessage(
+        "hi",
+        response_metadata={"usage": {"prompt_tokens": 3000, "completion_tokens": 40}},
+        usage_metadata={"input_tokens": 3000, "output_tokens": 40, "total_tokens": 3040},
+    )
+    assert _usage(reply)["output_tokens"] == 40
+
+
+@pytest.mark.parametrize("key", [None, "", "   "])
+def test_no_api_key_is_refused_before_anything_is_held(tmp_path, monkeypatch, key):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    if key is not None:
+        monkeypatch.setenv("ANTHROPIC_API_KEY", key)
+    ledger = tmp_path / "l.jsonl"
+    with pytest.raises(PluginError, match="no API key"):
+        LLMPolicy(settings=Settings(policy="llm", spend_ledger_path=str(ledger)))
+    assert not ledger.exists()
+
+
+def test_only_the_settings_move_the_endpoint(monkeypatch):
+    from analyst_agent.agent.llm import anthropic_chat_model
+
+    # A cloud session sets ANTHROPIC_BASE_URL for its own calls: these must not go there.
+    monkeypatch.setenv("ANTHROPIC_BASE_URL", "http://elsewhere.invalid")
+    monkeypatch.setenv("ANTHROPIC_API_URL", "http://elsewhere.invalid")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test-not-a-key")
+    model = anthropic_chat_model(Settings())
+    assert model.anthropic_api_url == "https://api.anthropic.com"
+    assert str(model._client.base_url).startswith("https://api.anthropic.com")
+    stand_in = anthropic_chat_model(Settings(llm_base_url="http://127.0.0.1:9"))
+    assert str(stand_in._client.base_url).startswith("http://127.0.0.1:9")
+
+
+def test_a_proxy_set_for_another_program_is_not_used(monkeypatch):
+    from analyst_agent.agent.llm import anthropic_chat_model
+
+    monkeypatch.setenv("ANTHROPIC_PROXY", "http://127.0.0.1:9")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test-not-a-key")
+    assert anthropic_chat_model(Settings()).anthropic_proxy is None
+
+
+def test_a_cap_is_shown_to_the_cent_or_finer_when_it_needs_it():
+    from analyst_agent.agent.spend import cap_text
+
+    assert (cap_text(25.0), cap_text(1.5), cap_text(0.0105)) == ("25.00", "1.50", "0.0105")
+
+
+def test_headers_set_for_another_program_are_refused_unshown(tmp_path, monkeypatch):
+    from analyst_agent.agent.llm import anthropic_chat_model
+
+    # The client would add these to every call: another credential among them.
+    monkeypatch.setenv("ANTHROPIC_CUSTOM_HEADERS", "x-api-key: placeholder-other")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test-not-a-key")
+    with pytest.raises(PluginError, match="ANTHROPIC_CUSTOM_HEADERS is set") as refused:
+        anthropic_chat_model(Settings())
+    assert "placeholder" not in str(refused.value)
+    ledger = tmp_path / "l.jsonl"
+    with pytest.raises(PluginError, match="ANTHROPIC_CUSTOM_HEADERS"):
+        LLMPolicy(settings=Settings(policy="llm", spend_ledger_path=str(ledger)))
+    assert not ledger.exists()
+    monkeypatch.setenv("ANTHROPIC_CUSTOM_HEADERS", " ")
+    assert anthropic_chat_model(Settings()).anthropic_api_url == "https://api.anthropic.com"
+
+
+@pytest.mark.parametrize("key", [" sk-test", "sk-test\n", "sk test", "sk-tést"])
+def test_a_key_a_header_cannot_carry_is_refused_unshown(tmp_path, monkeypatch, key):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", key)
+    ledger = tmp_path / "l.jsonl"
+    with pytest.raises(PluginError, match="cannot carry") as refused:
+        LLMPolicy(settings=Settings(policy="llm", spend_ledger_path=str(ledger)))
+    assert "sk" not in str(refused.value).replace("ANTHROPIC_API_KEY", "")
+    assert not ledger.exists()
+
+
+def test_a_request_the_client_could_not_build_is_not_tried_again(tmp_path, monkeypatch):
+    import anthropic
+    import h11
+
+    error = anthropic.APIConnectionError(request=_request())
+    error.__cause__ = h11.LocalProtocolError("Illegal header value b'Bearer '")
+    policy, calls = _policy(tmp_path, monkeypatch, _sequence(error, _word))
+    deps = demo_deps(policy=policy)
+    assert Analyst(deps).run(job_loss_at_58()).standard_reply_used
+    assert len(calls) == 1 and policy.waits == []
+    assert deps.log.of("reply_attempt")[0].body["calls"] == 1
+    # Nothing reached the API: nothing is charged.
+    _, settle = _entries(policy)
+    assert settle["usd"] == 0.0 and settle["basis"].startswith("never sent")
+
+
+def test_a_refusals_category_and_every_replys_id_reach_the_log(tmp_path, monkeypatch):
+    from anthropic.types import RefusalStopDetails
+
+    def refuse(payload):
+        raw = _word(payload)
+        raw.message.stop_reason = "refusal"
+        raw.message.content = []
+        raw.message.stop_details = RefusalStopDetails.model_construct(
+            type="refusal", category="general_harms"
+        )
+        return raw
+
+    policy, _ = _policy(tmp_path, monkeypatch, refuse)
+    deps = demo_deps(policy=policy)
+    assert Analyst(deps).run(job_loss_at_58()).standard_reply_used
+    attempt = deps.log.of("reply_attempt")[0].body
+    assert (attempt["declined"], attempt["message_id"]) == (True, "msg_test")
+    details = attempt["stop_details"]
+    assert (details["type"], details["category"]) == ("refusal", "general_harms")
+    policy, _ = _policy(tmp_path, monkeypatch, _word)
+    deps = demo_deps(policy=policy)
+    Analyst(deps).run(job_loss_at_58())
+    attempt = deps.log.of("reply_attempt")[0].body
+    assert (attempt["message_id"], attempt["stop_details"]) == ("msg_test", None)
+
+
+def test_each_hold_names_the_plan_it_was_for(tmp_path, monkeypatch):
+    policy, _ = _policy(tmp_path, monkeypatch, _word)
+    plan = job_loss_at_58()
+    Analyst(demo_deps(policy=policy)).run(plan)
+    reserve, _ = _entries(policy)
+    assert reserve["plan_id"] == plan.plan_id
+
+
+def test_a_new_ledger_counts_the_spend_a_log_records(tmp_path):
+    ledger = SpendLedger(tmp_path / "l.jsonl", 25.0, PRICE)
+    assert ledger.catch_up(0.0) == 0.0 and not ledger.path.exists()
+    assert ledger.catch_up(0.30, logs="x") == pytest.approx(0.30)
+    assert ledger.spent() == pytest.approx((0.30, 0.0))
+    [entry] = ledger.entries()
+    assert entry["basis"].startswith("spend recorded in a log") and entry["logs"] == "x"
+    # What it holds already counts: only what is missing is added.
+    assert ledger.catch_up(0.25) == 0.0
+    ledger.reserve(0.10)
+    assert ledger.catch_up(0.45) == pytest.approx(0.05)
+    assert sum(ledger.spent()) == pytest.approx(0.45)
+    with pytest.raises(ValueError, match="finite"):
+        ledger.catch_up(math.nan)
