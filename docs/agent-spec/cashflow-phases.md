@@ -160,7 +160,10 @@ and both plans enter with the same balance.
 Definitions that needed choosing:
 
 - **Decision and rule lines.** Conversions and the three account withdrawals are what
-  the optimizer chose. The RMD is set by law from the balance. The HSA lines follow the
+  the optimizer chose. A decision is always said against the base plan's withdrawal
+  order in the same years (the base plan makes no conversions and draws the RMD first,
+  then taxable, pre-tax and Roth accounts, the HSA last), so a reader sees what the
+  optimized plan departs from. The RMD is set by law from the balance. The HSA lines follow the
   two replay rules (the base plan draws its HSA last; the optimized plan's rule spends it
   down from 65), and the surplus is what a forced withdrawal leaves over. A rule line is
   printed and may be said. It is never the lead change of a phase, and it is worded as a
@@ -204,15 +207,16 @@ Definitions that needed choosing:
 
 ### Floors: what counts as changed
 
-A line has moved when the two plans differ by at least a floor. Floors are shares of the
-yearly need the plan is judged at, so they scale with the plan. They are display rules
-and may be disclosed; they are not weakness thresholds.
+A line has moved when the two plans differ by more than a floor. The owner set the
+dollar floors on 2026-12-15: a dollar line has changed when the plans differ by more
+than $500, for now. They are display rules and may be disclosed; they are not weakness
+thresholds.
 
 | Line | Floor |
 | --- | --- |
-| A decision or rule line, and taxable income (yearly average) | 2% of the yearly need |
-| Tax (yearly average), sustainable spending, the bracket allowance | 0.5% of the yearly need |
-| A total over several years (lifetime tax, the estate) | 2% of one year's need |
+| A decision or rule line, taxable income and tax (yearly averages) | $500 a year |
+| Sustainable spending | $500 a year |
+| A total over several years (lifetime tax, the estate) | $500 |
 | The effective tax rate | Half a point |
 | The bracket in most years | The bracket differs |
 | Paths funded through a phase | 0.5% of the paths |
@@ -221,7 +225,17 @@ and may be disclosed; they are not weakness thresholds.
 Direction is decided on the unrounded difference against the floor, then the figure is
 rounded for display: yearly averages to the nearest $100, totals and metrics as today.
 Under the floor a line reads "about the same" and both figures may still be shown. A
-flat dollar floor was rejected: $1,000 over a twelve-year phase is $83 a year.
+yearly line is compared as its yearly average, so a phase's length does not shrink the
+floor. The bracket allowance (a few dollars over a bracket's top do not move a year up a
+bracket) is not a change floor and stays a small share of the need.
+
+The counts on this page were measured with the floors of the approved outline, shares of
+the need (2% for decision lines and taxable income, 0.5% for tax and sustainable
+spending, 2% of one year's need for totals). The benchmark's needs run from $34,339 to
+$168,382 a year, so the old 2% floors were $687 to $3,368 and the $500 floor counts more
+decision lines as moved; the old 0.5% floors were $172 to $842, so for tax and
+sustainable spending the $500 floor is higher on 193 plans and lower on 59. Build step 2
+recounts every count that a floor decides.
 
 A phase has **changed** when a decision line moved. On the benchmark that is 936 of the
 1,055 phases (178 of 178, 103 of 124, 204 of 249, 213 of 252 and 238 of 252, in phase
@@ -581,7 +595,9 @@ median of 44 (90th percentile 55, most 64), which is why they are may-say. The s
 review, on an earlier list, counted a median of 55 for a whole reply. The build measures
 the code-written reply on all 252 plans and then the paid slice; if the model cannot
 hold the list, the phase sections are printed by code as well and the model words only
-the opening, the result, what reads worse and the weaknesses.
+the opening, the result, what reads worse and the weaknesses. The owner ruled that
+fallback out on 2026-12-15: the model words the whole packet, so a prose load the model
+cannot hold is met by changing what is must-say, not by code printing the sections.
 
 ### Reply order
 
@@ -814,6 +830,17 @@ Taken on 2026-12-15:
 - Include per-path tax detail, kept to the least data, and removable if speed becomes an
   issue. Explanations carry dollar amounts.
 
+Taken later on 2026-12-15, after the review of this page:
+
+- A dollar line has changed when the plans differ by more than $500, for now.
+- The base plan's withdrawal order is stated wherever the reply speaks of the decisions,
+  as what the optimized plan departs from. It is a key assumption the disclosure may
+  state.
+- The model may word anything in the explanation packet; code prints only the phase
+  table. Printing the phase sections by code is not a fallback.
+- The gate for the other 242 plans is the owner's own reading of the ten-plan slice:
+  whether the phase approach reads more logically than packet 1.
+
 ## What the reviews changed after the approval
 
 Two adversarial reviews (one of the spec and its safety, one of the data) ran on the
@@ -821,14 +848,16 @@ approved outline. Their findings are in the design above. The ones that changed 
 
 - Phases are cut at boundaries from both plans' rows, not by a yearly test or a plan's
   facts; a one-year partial-benefit phase is told with the next.
-- A change needs a floor that scales with the need; a bracket carries its year count and
-  ignores a sliver over a bracket top; a swap inside a phase is told in two spans.
+- A change needs a floor (the reviews proposed one that scales with the need; the owner
+  has since set $500); a bracket carries its year count and ignores a sliver over a
+  bracket top; a swap inside a phase is told in two spans.
 - Tags are placed inside the weakness library and by the side of a measure that moved;
   RMD tax pressure no longer earns a tag where the first-RMD-years side did not fall.
 - The per-path tax test is read at the first short year, where it separates the paths,
   and needs no second replay.
-- Sustainable spending gets a floor, which removes 33 of its 35 worse readings; a stress
-  reading is worse only when fewer paths are funded under the stress.
+- Sustainable spending gets a floor, which removed 33 of its 35 worse readings under the
+  outline's floor; a stress reading is worse only when fewer paths are funded under the
+  stress.
 - The guard reads the prose by phase section and gains five checks, each adopted only
   when measured.
 - In a phase the prose must give the lead decision with its figures and the impact by
@@ -839,24 +868,15 @@ approved outline. Their findings are in the design above. The ones that changed 
 
 ## Open, for the owner
 
-- **How much of a phase the model words.** The design keeps the approved split (code
-  prints the table, the model words the rest) and limits what the prose must say in a
-  phase to the lead decision with its figures and one impact by direction. Even so the
-  prose must hold about 40 exact figures on a median plan (today's 14 plus a median of 26
-  added). The spec review recommends starting with code printing the whole phase
-  sections. The build measures both on the code-written reply and the ten-plan slice
-  before the choice is final.
-- **The floors**, all placeholders. The floor on sustainable spending settles, for that
-  one metric, a point the README lists as open (whether a metric that got worse needs a
-  size before it is must-say); the other metrics keep today's rule.
+- **The floors other than dollars** (the effective rate's half point and the paths'
+  share), placeholders. The $500 floor on sustainable spending settles, for that one
+  metric, a point the README lists as open (whether a metric that got worse needs a size
+  before it is must-say); the other metrics keep today's rule.
 - **The residual under [What a reader could work out](#what-a-reader-could-work-out)**:
   accept it, or show taxable income only in untagged phases.
-- **Whether the heirs' tax rate and the base plan's withdrawal order are key
-  assumptions** that the disclosure may state. Until decided, the reply gives the heirs'
-  tax in dollars and not the rate, and words the base plan's order as a rule of the run.
+- **Whether the heirs' tax rate is a key assumption** that the disclosure may state.
+  Until decided, the reply gives the heirs' tax in dollars and not the rate.
 - **The order among the reserved phases.**
 - **RMD tax pressure's measure.** That it can read "resolved" while the first-RMD-years
   side is not lower is a property of the interim rule. This design reports it honestly;
   whether the rule should change is a question for the weakness library.
-- **The gate for the paid run**: what pass rate on the same ten plans lets the other 242
-  run.

@@ -282,8 +282,9 @@ Definitions to implement exactly as [the spec](cashflow-phases.md#phases) gives 
 markers from both plans, the earlier one; boundaries, not yearly tests; precedence; the
 one-year partial-benefit merge; the bracket of a year from the last dollar less the
 allowance; "most" only on a strict majority, and the tie rule; the effective rate's
-denominator; floors as shares of the need the plan is judged at
-(`OptimizeResult.need.judged_at`; when `need` is None, the first row's `need`, which
+denominator; the floors ($500 for every dollar line, compared on yearly averages for
+yearly lines; the bracket allowance as a share of the need the plan is judged at,
+`OptimizeResult.need.judged_at`, or, when `need` is None, the first row's `need`, which
 equals `judged_at` on all 252 benchmark plans); direction on the unrounded difference;
 the lead decision; the swap test and the year an account runs out; the print rule (a
 line is printed unless both plans' figures round to zero; no entering balance for the
@@ -324,8 +325,9 @@ step 3). Totals to print and compare with
 the lead decision; the direction table; brackets; swaps; lifetime tax, the estate, the
 running-tax year; and the three worked examples of the spec, figure for figure.
 
-**Done when** the identities hold on all 252, the worked examples match the spec, and
-the owner has confirmed or changed the floors.
+**Done when** the identities hold on all 252, the worked examples match the spec's
+figures (which do not depend on the floors), and the counts under the $500 floor are in
+the step report beside the design-time ones.
 
 ### Step 3: weakness placement and tags
 
@@ -432,7 +434,8 @@ the harness, the model client or the prompts do changes in this step.
 - `explain/claims.py`: packet 2 beside today's (a separate builder, or a version
   argument that defaults to 1): phase, roll-up and stress claims; the line shape
   "{Noun} is higher: {optimized}, against {base} under the base plan."; must-say per the
-  spec.
+  spec. Each phase claim states the base plan's withdrawal order for its years as what
+  the decision departs from.
 - `explain/table.py`: the phase table as Markdown. `explain/render.py`: the code-written
   reply for packet 2 in the spec's order.
 - With no phases (the stub engine) packet 2 is the plan-level packet and the reply has no
@@ -457,8 +460,8 @@ code-written texts; and how `placeholder-2` judges the code-written reply, by ch
 Failures there are the work list for step 6, not a reason to weaken the reply.
 `packet_table` and its committed numbers stay as they are.
 
-**Done when** the measured prose load is in the step report and the owner has chosen
-between the approved split and code printing the phase sections.
+**Done when** the measured prose load is in the step report. The model words the whole
+packet (the owner's decision of 2026-12-15); code prints only the table.
 
 ### Step 6: guard `placeholder-3`, and the switch to packet 2
 
@@ -536,8 +539,9 @@ Only after the owner approves each run.
    1; packet 2 sends more, so estimate a few cents. The cap stays at its default. Report
    the guard's pass rate by check, the scores, and a side-by-side with the packet-1 slice
    if its log is available.
-2. If the owner's gate is met, the other 242 with `--resume`. Estimated from the slice,
-   under a dollar.
+2. Only after the owner has read the ten replies and judged whether the phase approach
+   reads more logically, the other 242 with `--resume`. Estimated from the slice, under
+   a dollar.
 
 The model client reads `ANTHROPIC_API_KEY` from the environment, and `analyst-agent
 doctor` prints only whether a key is set. Never print the key, never ask for it in chat,
@@ -548,7 +552,10 @@ variable of this name; set it for the run's process only.
 ## Expected counts
 
 Measured at design time on the 252 plans (see [the spec](cashflow-phases.md)).
-Identities carry their tolerance and must hold; the rest are to be reconciled.
+Identities carry their tolerance and must hold; the rest are to be reconciled. Every count
+a floor decides (changed phases, must-say phases, directions, tags, readings that are
+worse) was measured with the outline's floors, shares of the need; step 2 recounts them
+under the $500 floor and reports both.
 
 | What | Expected |
 | --- | --- |
@@ -600,7 +607,7 @@ printed in full under the print rule), step 4's their links and path facts.
 
 | Risk | Sign | Fallback |
 | --- | --- | --- |
-| The model cannot hold the phase lines | The paid slice fails `number_provenance` or `must_say_present` on phase claims | Make the impact may-say as well; then print the phase sections by code and have the model word the opening, the result, what reads worse and the weaknesses |
+| The model cannot hold the phase lines | The paid slice fails `number_provenance` or `must_say_present` on phase claims | Make the impact may-say as well, then narrow what else is must-say, and report to the owner. Code does not print the phase sections (the owner's decision of 2026-12-15) |
 | The tax trace is slow or heavy | Step 1's timing | Turn the switch off; claims fall back to counts and the no-cause sentence |
 | A guard check cannot be both passed by correct text and failed by its seeds | Step 6's canaries | Leave it off, report it, and narrow what the model may say instead |
 | A tag sentence trips `status_words` | Step 5's table, judged by `placeholder-2` | Change the sentence, not the status rule; the forms in the spec are a design |
@@ -613,9 +620,13 @@ printed in full under the print rule), step 4's their links and path facts.
 | Decision | Needed by |
 | --- | --- |
 | Keep the tax-detail switch on, given its measured cost | End of step 1 |
-| The floors | End of step 2 |
+| The floors other than dollars (the effective rate, paths) | End of step 2 |
 | The residual route toward a protected line: accept, or hide taxable income in tagged phases | End of step 3 |
-| Whether the heirs' tax rate and the base plan's withdrawal order are key assumptions | Before step 5 |
-| How much of a phase the model words | End of step 5 |
+| Whether the heirs' tax rate is a key assumption | Before step 5 |
 | The order among the reserved phases | Before a plan reaches one |
-| The gate for the full paid run | Before step 8 |
+| Whether the other 242 plans run, after the owner reads the ten-plan slice | After step 8's first run |
+
+Taken on 2026-12-15, after the plan was written: a dollar line has changed when the plans
+differ by more than $500; the base plan's withdrawal order is said with the decisions
+(step 5's phase claims carry it); the model may word the whole packet, and code prints
+only the table; the owner reads the ten-plan slice before the other 242 run.
