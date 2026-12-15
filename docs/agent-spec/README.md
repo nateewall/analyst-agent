@@ -11,6 +11,13 @@ weakness changed, and which weaknesses remain. The engines do the math, a suppli
 weakness library measures the weaknesses, code compares the plans and writes the
 claims, and the model only words them.
 
+A redesign of the explanation, approved in outline and not yet built, organises it by
+cashflow phase: what the optimized plan changed in each phase, what that did to income,
+brackets, tax and the plan's cover, and weaknesses as tags on those changes. See
+[`cashflow-phases.md`](cashflow-phases.md) for the design and
+[`cashflow-phases-plan.md`](cashflow-phases-plan.md) for the build plan. Until it is
+built, this page describes what runs.
+
 ## Scope
 
 The prototype supports **one run** and nothing else, for **people already in

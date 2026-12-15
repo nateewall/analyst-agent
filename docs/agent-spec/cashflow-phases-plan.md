@@ -1,0 +1,621 @@
+# Cashflow phases: implementation plan
+
+As of 2026-12-15. This page is the build plan for
+[`cashflow-phases.md`](cashflow-phases.md), written so that a fresh session can build
+from the repository alone. Read that page first: it holds the design, the definitions and
+the evidence. This page holds the order of work, the files, the tests to write first, the
+tables to produce for review and the counts to reconcile.
+
+Nothing on this page is built. The branch is `claude/mvp1-cashflow-phase-packets`, cut
+from `claude/mvp1-experiment-owl-v0replay-retirees-pin20261206` at commit `19338bf`.
+
+## Working rules
+
+These hold for every step.
+
+- **Stop after each step.** Each step ends with its review table committed, the full
+  suite green and a short report to the owner: what was built, what the table shows, what
+  differs from the counts expected here, and what the next step is. Do not start the next
+  step until the owner has answered.
+- **No paid run without the owner's approval.** Steps 1 to 7 make no model call. Step 8
+  is the only one that spends, and it is approved separately each time.
+- **The repository is public.** Never commit a log, a page made from a log, or the spend
+  ledger; `logs/` is git-ignored and stays so. Do not quote a model's wording from a run
+  log in a doc, a test or a commit message. Do not commit secrets. Add no new model
+  identifier in code, comments, docs, commit messages or branch names; the existing ones
+  in `config.py`, `tests/test_plugins.py` and the top-level README stay. A test compares
+  with `config.DEFAULT_MODEL` and never writes the literal.
+- **Protected values stay in code.** The weakness thresholds (`weaknesses.interim.T`),
+  the number of years each rule reads, and the solver's settings and tolerances are never
+  written in a doc, a message, a committed table, a claim or a prompt. Treat the
+  full-benefit marker's rounding allowance the same way (today `BENEFIT_TOL` in
+  `weaknesses/interim.py`; the phases read it from `phases/rules.py`). The internal log
+  viewer may draw the thresholds; nothing a client or the model sees may. When a doc
+  needs a small number of years, write it in words.
+- **Tests first.** For each step, write the tests listed, see them fail for the right
+  reason, then build. Keep the proof (the failing run's summary line) for the step
+  report.
+- **Do not edit `benchmark/owl_replay/`.** It is the frozen replay study. Scope ruff to
+  `src tests benchmark/mvp1` and never run `ruff --fix` on the repository root.
+- **No pull request** unless the owner asks. Push only to this branch.
+- **Docs move with the code.** Each step updates `docs/agent-spec/README.md` (and the
+  top-level README where it names a setting) for what the step makes true, with a dated
+  row in its Decisions table. `cashflow-phases.md` stays the design; where the two
+  disagree, the README describes what runs.
+- **Wording in docs.** Plain sentences. Avoid "playbook" and "Part N".
+- **Reconcile, do not force.** The counts in [Expected counts](#expected-counts) were
+  measured at design time by scratch scripts that are not in the repository. A count the
+  build cannot reproduce is reported with the reason; a definition is not bent to hit it.
+  The identities must hold within the tolerances given there.
+
+## Setup and commands
+
+Python 3.13 or later, `uv`, and the Owl group (`owlplanner==2026.11.19`):
+
+```bash
+uv sync --group owl
+```
+
+The suite for this work (1,318 passed and 4 skipped at commit `19338bf`; about ten
+minutes). The `testpaths` in `pyproject.toml` also collect `benchmark/mccheck_lite` and
+`benchmark/ranges`, which this work does not touch; run them before a push.
+
+```bash
+OMP_NUM_THREADS=1 uv run --group owl pytest -p no:cacheprovider -o addopts="--ignore=benchmark/owl_replay" -o faulthandler_timeout=300 -q -W ignore::DeprecationWarning tests benchmark/mvp1
+```
+
+Lint and format, scoped:
+
+```bash
+uv run ruff check src tests benchmark/mvp1
+```
+
+```bash
+uv run ruff format --check src tests benchmark/mvp1
+```
+
+The 252 benchmark plans, offline, no spend, into `logs/mvp1/<name>.jsonl` (about eight
+minutes on four workers; `--draws 14` gives 252 records, the default `--draws 8` gives
+144):
+
+```bash
+OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.baseline <name> --policy scripted --draws 14 --workers 4
+```
+
+A table tool is run the same way and writes its `.json` and `.md` beside itself, for
+example:
+
+```bash
+OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.packet_table --workers 3
+```
+
+The planning date is pinned (`config.DEFAULT_PLANNING_DATE`); do not change it.
+
+## Where things are today
+
+| Concern | Where | What to know |
+| --- | --- | --- |
+| Yearly rows | `contracts/runs.py`: `TaxYear`, `SimulateResult.yearly` | One row a plan year on the mean path, today's dollars. `funded` is judged at the simulator's own precision, not the path tolerance |
+| Comparison | `contracts/weaknesses.py`: `Comparison`, `MetricChange`, `WeaknessChange`; `weaknesses/compare.py`: `compare` | Metrics and weakness changes only |
+| Weakness library | `weaknesses/base.py`: `WeaknessLibrary`, `PlanSubject`, `check_text`; `weaknesses/interim.py` | Each rule is a function of a plan's rows (`income_valley`, `bracket_usage`, `rmd_pressure`, `shortfall_risk`, `early_access`, `ss_bridge`). `check_text` refuses a digit, a number word or a protected term in library text. `Thresholds` (`T`) holds the protected values |
+| Packet | `contracts/claims.py`: `Claim`, `ExplanationPacket`, `ClaimKind`, `FigureRole`, `Tag`; `explain/claims.py`: `build_packet`, `_build` | `Tag` is the must-say, may-say, never-say literal, so the weakness-tag record needs another name |
+| Reply | `explain/render.py`: `standard_honest_reply`, `plain_render`; `agent/prompts.py`: `RENDER_RULES`; `agent/llm.py`: `_claims_payload`, `LLMPolicy.word_claims` | The payload is what the model is sent |
+| Guard | `explain/guard.py`: `output_guard` and thirteen checks | About 1,800 lines of regular expressions; change it in small, tested moves |
+| Harness | `harness/run.py`: `evaluate`, `optimize`, `simulate`, `compare`, `explain`, `guard`, `respond` | `_record` logs each engine run field by field, with its rows; `guard` falls back to the code-written reply and raises `HarnessError` if that reply fails the guard. `build_packet` reruns the guard on the code-written reply and drops the library's words when it is blocked |
+| Manifest | `contracts/envelopes.py`: `Manifest`; `manifest.py`: `build_manifest` | One version field per moving part |
+| Owl adapter | `engines/owl/__init__.py`: `OwlSimulator.simulate`, `ADAPTER_VERSION`, `REPLAY_VERSION`; `engines/owl/core.py`: `OwlCore.simulate`, `OwlCore.yearly`, `success_tolerance` | `OwlCore.simulate` returns the counterfactual package's `PathOutcomes`, a name already taken |
+| Replay | `engines/owl/replay/rule.py`: `replay_v`, `_funded`, `figures_v`, `Outcome`; `engines/owl/replay/__init__.py`: `simulate`, `yearly`, `_year_row` | `replay_v` computes each path's taxes every year and keeps only success, the first failing year and the estate. `Outcome` already holds per-path `success`, `rescued`, `first_fail`, `shortfall`, `heirs` and `stress_success` |
+| Stub engine | `engines/stub.py` | Reports neither rows nor paths |
+| Settings | `config.py`: `Settings.from_env` | Reads `ANALYST_AGENT_*` variables |
+| Benchmark tools | `benchmark/mvp1/`: `baseline.py`, `baseline_report.py`, `packet_table.py`, `weakness_table.py`, `replay_table.py`, `log_view.py`, `records.py`, `convert.py` | `packet_table` runs the harness in memory per record with worker processes; `replay_table` and `weakness_table` call the engines and the library directly. `log_view.py` calls about twenty of the guard's private functions and `standard_honest_reply` |
+
+Version strings are pinned by tests, so a bump means editing the test that names it:
+
+- `tests/test_owl.py`: the adapter and the replay.
+- `tests/test_plugins.py`: the published contract shapes, each by version and digest
+  (`PUBLISHED`), and the library version (twice, near line 90). A change to a published
+  shape fails the digest test until its version and digest are updated together. The
+  published weakness shape embeds `PlanSubject`, which carries `SimulateResult` and
+  `TaxYear`, so an engine contract change moves the weakness digest too.
+- `tests/test_interim.py`: the library.
+- `tests/test_guard.py`, and `tests/test_run.py` for the logged `policy_version`: the
+  guard policy.
+- `tests/test_llm_policy.py`: the prompts version and the payload's keys.
+- `benchmark/mvp1/test_mvp1_reports.py`: `weakness_table` and `packet_table` ran the
+  code's versions, and `packet_table`'s prompts, guard, library and weakness-contract
+  versions are also written out as literals.
+
+`need_table`, `tax_check` and `decision_effects` keep the versions they recorded and are
+not rerun: no figure they hold changes. The pins mean a bump forces reruns:
+
+| Bump | Committed tables to rerun, at `--draws 8` as today |
+| --- | --- |
+| Adapter, replay or engine contract | `replay_table` (about ten minutes), `weakness_table` (about seven), `packet_table` (about seven); the engine and weakness digests |
+| Interim library or weakness contract | `weakness_table`, `packet_table`; and `SUPPORTED_LIBRARY` in `log_view.py` with its test, which today uses `interim-0.4` as its example of an unsupported version |
+| Packet, guard policy or prompts | `packet_table` |
+
+`benchmark/mvp1/test_mvp1_reports.py` also reads the README's interim-library section
+and checks its counts against `weakness_table.json`. Do not move that section or change
+its counts except by rerunning the table.
+
+## Target shape
+
+New contracts, in a new `contracts/phases.py` unless noted. Names are proposals; keep
+them unless there is a reason.
+
+| Record | Holds |
+| --- | --- |
+| `Phase` | `phase_id`, `label`, `first_year`, `last_year`, `years`, `settled_by` (which plan's marker opened it, or both), `part_year` (the merged one-year partial-benefit year, if any), `differs` (both plans' marker years when they differ) |
+| `PhaseFigures` | For one phase and one plan: the sums of each row field the lines need, the year count, the bracket of each year with its counts, surcharge years, years short and the amount short, paths funded through the phase, the pre-tax balance entering, tax to date, savings held, and the year the pre-tax account runs out if inside the phase |
+| `PhaseChange` | For one phase: each line's two figures, its floor and how it moved (`higher`, `lower`, `same`), the lead decision, whether the phase changed, the swap spans if any |
+| `Link` | `link_id`, `grade` (`exact`, `pattern`, `none`), the terms read with their values, whether the test passed, and the sentence code wrote |
+| `WeaknessPlacement` (in `contracts/weaknesses.py`) | What the library returns: `weakness_id`, `acts_in` (phase ids), each side's direction for a two-sided measure, and a sentence in the library's words saying which side moved. No year and no value |
+| `WeaknessTag` (in `contracts/weaknesses.py`, beside the status it uses) | `weakness_id`, `label`, `status`, `relation` (`addresses`, `adds_to`), `phase_id`, the earning line's id. No figure |
+| `SimulatedPaths` (in `contracts/runs.py`) | Per path: the first short plan year (the main replay's `first_fail` as it is; None when the path counts as funded, including one funded only within the tolerance), the cut needed, funded under each stress on the stress paths. Not the tax trace, which stays on the simulator |
+| `PathEvidence` | One path test's result: the paths read, on how many the statement holds, the smallest, median and largest difference, what the other plan held, and the rows for the paths only the base plan funds |
+| `Line` (in `contracts/claims.py`) | A measure under a claim: noun, both figures with run ids, `moved`, group, must-say flag. Only the noun and the two displays are sent to the model |
+
+`Comparison` gains `phases`, `changes`, `rollup`, `links`, `tags`, `path_evidence` and
+`comparison_rules` (all empty or None by default, so the stub engine's comparison is
+today's). `Claim` gains `phase_id`, `span`, `lines`, `links` and `tags`; `ClaimKind`
+gains `phase`, `rollup` and `stress`. `SimulateResult` gains `paths` and the mean-path
+estate before and after heirs' tax, all optional. `TaxYear` gains
+`funded_within_tolerance` (default None, so the one construction in
+`engines/owl/core.py` and those in the tests need no change until they set it) and three
+optional fields for the reserved phases (`wages`, `contributions`,
+`pretax_penalty_applies`), which no engine fills yet. `Manifest` gains
+`comparison_rules: str | None = None`. `PlanResponse` gains `table`.
+
+Import layering. `contracts/runs.py` already imports `contracts/weaknesses.py`, which
+holds `Comparison`. So `contracts/phases.py` imports only `contracts/common.py` and keeps
+its records on plain numbers; a phase record that used `runs.Figure` would close a cycle.
+If that proves awkward, move `Comparison` to a new `contracts/comparison.py` that imports
+the others and is re-exported from `contracts`; decide at step 2 and say which.
+
+New code, in a new package `src/analyst_agent/phases/`:
+
+| Module | Does |
+| --- | --- |
+| `cut.py` | Markers from both plans' rows; the boundary cut; precedence; the one-year merge; the row agreement check |
+| `figures.py` | `PhaseFigures` from rows; the bracket of a year; floors; `PhaseChange`; the swap test; the roll-up |
+| `links.py` | The exact links and their tests |
+| `paths.py` | The path tests and `PathEvidence` |
+| `tags.py` | The three tag conditions, from placements, changes and links |
+| `rules.py` | `COMPARISON_RULES_VERSION` and every floor and display rule, in one place |
+
+and `explain/table.py` for the phase table printer.
+
+## Build steps
+
+### Step 1: the engine reports path outcomes and the tax trace
+
+**Goal.** `SimulateResult.paths` and the mean-path estate on the Owl engine, the
+funded-within-tolerance flag on the rows, the tax trace behind its switch, and every
+version change the engine contract needs, at once. No figure the engine reports today may
+change.
+
+**Build.**
+
+- `engines/owl/replay/rule.py`: give `replay_v` a `trace` argument. With it, keep two
+  arrays as the loop passes them: tax paid before each plan year and the four balances'
+  sum at the start of each year, both in today's dollars (the path's own price level,
+  `gamma`), shape (paths, years + 1). The tax of a year is the sum of the five parts the
+  rows' `total_tax` sums (see `_year_row`), not `T`, which also holds Medicare premiums.
+  Recording must change no figure, as `detail` does not. `_funded` and `figures_v` pass
+  the trace of the main replay through to `Outcome`; the rescue replay and the stress
+  replays do not trace.
+- `engines/owl/core.py` and `engines/owl/__init__.py`: build `SimulatedPaths` from
+  `Outcome` and attach it in `OwlSimulator.simulate`. `OwlCore.simulate` returns the
+  counterfactual `PathOutcomes`, which should not change; keep the replay's `Outcome`
+  beside it (for example in a small cache keyed by strategy, scenario and bank, since
+  `OwlCore.simulate` is also called by the counterfactual tools with other scenarios)
+  and read it from there. Record the trace only for the single run's base-scenario
+  call. A path's first short year is the main replay's
+  `first_fail` as it is; a path that is funded only within the tolerance (`rescued`) has
+  none.
+- The mean-path estate: report the estate before heirs' tax and the heirs' tax on it,
+  from the same mean-path run that gives the rows, so that the roll-up and the
+  `estate_parts` test read the engine's figures and the agent never holds the heirs'
+  rate.
+- `OwlCore.yearly`: set `funded_within_tolerance` on each row, from the row's spending
+  against its need and `success_tolerance()`. The agent never holds the tolerance.
+- `contracts/runs.py`: `SimulatedPaths`, the `TaxYear` fields, `SimulateResult.paths`
+  and the estate fields. The trace is not on the contract: it stays on the simulator,
+  and the comparison is handed a reader for the run. A test proves that neither the
+  `engine_run` log record nor a dumped `RunState` holds any of it.
+- `harness/run.py`: `_record` logs engine runs field by field; add the path outcomes and
+  the estate to the `engine_run` record.
+- `config.py`: `path_tax_detail` from `ANALYST_AGENT_PATH_TAX_DETAIL`, on by default.
+- `engines/base.py`: contract 0.5.0, with the docstring saying path outcomes are optional
+  and must reproduce the engine's own metrics by the definitions the engine states.
+- Versions: `ADAPTER_VERSION` 8, a new `REPLAY_VERSION` (replay5), engine contract
+  0.5.0, and weakness contract 0.4.0, because the published weakness shape embeds the
+  rows and the result. Update both digests in `tests/test_plugins.py` and the
+  `weakness_contract` literal in `benchmark/mvp1/test_mvp1_reports.py`. Rerun
+  `replay_table`, `weakness_table` and `packet_table`.
+
+**Tests first** (`tests/test_replay.py`, `tests/test_owl.py`, `tests/contract/`):
+
+- With `trace` on and off, every array `replay_v` returns today is bit-identical, on a
+  funded and a short benchmark record.
+- The seven metrics of both plans are unchanged from the committed `replay_table.json`
+  on every record the suite already solves.
+- Adapter equalities: the share of paths with no first short year is the probability of
+  success; the median cut over failing paths is the shortfall severity; each stress risk
+  is the unstressed funded share less the stressed one on the stress paths.
+- On the mean path (one path of `R.tau_exp`), the trace's tax before year n equals the
+  rows' `total_tax` summed over the years before n, within a cent a year; its savings at
+  year n equal row n-1's four end-of-year balances for n of 1 or more, and the replay's
+  own opening balance (`bal_n`) at year 0.
+- `funded_within_tolerance` is true wherever `funded` is, and on a row short by less
+  than the tolerance.
+- The reported estate before heirs' tax equals the last row's four balances, and the
+  estate after heirs' tax equals the replay's own `bequest_real` on the mean path.
+- The `engine_run` log record of a simulation holds the path outcomes and no trace, and
+  so does a dumped `RunState`; with the switch off the reader returns nothing.
+- The published shapes' digests in `tests/test_plugins.py` match the new versions.
+- The stub engine's `SimulateResult.paths` is None and the harness still answers.
+
+**Review table.** `benchmark/mvp1/path_table.py`, at `--draws 14`, in `replay_table`'s
+shape (it calls the engines directly): per record, paths funded by each plan, by both, by
+only one; first short years by phase are added at step 2. Totals: the three adapter
+equalities hold on every record; seconds and peak memory a record with the switch on and
+off; the size of the logged path outcomes (the spec expects about 12 to 14 KB a
+simulation).
+
+**Done when** the equalities hold on all 252, the metrics are unchanged, and the timing
+is in the step report. If the switch costs more than a few percent of a record's time,
+say so and ask whether to keep it on.
+
+### Step 2: phases, figures and changes
+
+**Goal.** `Comparison.phases`, `changes` and `rollup`, built from rows and path outcomes
+alone. No weakness, no claim, no wording.
+
+**Build.** `phases/cut.py`, `phases/figures.py`, `phases/rules.py`; `contracts/phases.py`;
+the harness's `compare` step calls them when both simulations have rows, logs them in the
+`comparison` record (sums and year counts, never averages), and raises `HarnessError`
+when the two plans' rows disagree on `year`, `ages` or `need`. `Manifest.comparison_rules`
+is `phases-0.1`.
+
+Definitions to implement exactly as [the spec](cashflow-phases.md#phases) gives them:
+markers from both plans, the earlier one; boundaries, not yearly tests; precedence; the
+one-year partial-benefit merge; the bracket of a year from the last dollar less the
+allowance; "most" only on a strict majority, and the tie rule; the effective rate's
+denominator; floors as shares of the need the plan is judged at
+(`OptimizeResult.need.judged_at`; when `need` is None, the first row's `need`, which
+equals `judged_at` on all 252 benchmark plans); direction on the unrounded difference;
+the lead decision; the swap test and the year an account runs out; the print rule (a
+line is printed unless both plans' figures round to zero; no entering balance for the
+first phase); the roll-up, with the running-tax year and the engine's reported estate,
+checked against the last row's balances.
+
+The reserved phases are built in `cut.py` behind their row fields: with the fields None
+(every engine today) they never open.
+
+**Tests first** (`tests/test_phases.py`, synthetic rows unless noted):
+
+- The cut on rows for: a single person already claiming; a couple claiming in different
+  years; a first benefit that starts in a part year (the merge, with its clause); a plan
+  whose full benefit starts in its first RMD year (no full-benefit phase); a base plan
+  whose pre-tax account empties before the last ten years (its years stay early RMD
+  years); a plan shorter than ten years.
+- Markers that differ between the plans open the phase at the earlier and are reported
+  in `differs`; rows that differ on `need` raise.
+- Reserved phases: synthetic rows with wages, with the penalty flag, and with one
+  spouse's age None, each alone and together, against the precedence order. With the
+  fields None nothing changes.
+- The bracket: a year a few dollars over a top reads in the bracket below; a year at
+  zero reads "no taxable income"; a tie names both brackets with counts.
+- Floors: a difference just under and just over each floor; display rounding never flips
+  a direction.
+- Identities on real records (two or three the suite already solves): taxable income is
+  ordinary income less the deduction, within a cent; total tax is its five parts within
+  0.0201 (each part is rounded to the cent); the phases' tax adds to lifetime tax; the
+  phases partition the plan's years.
+- The print rule: a line zero on both plans is absent; the first phase has no entering
+  balance.
+- The stub engine gives a comparison with no phases.
+
+**Review table.** `benchmark/mvp1/phase_table.py`, at `--draws 14`, in `packet_table`'s
+harness shape, since it needs the `Comparison`. It must not hold weakness counts (see
+step 3). Totals to print and compare with
+[Expected counts](#expected-counts): phases by kind and length; changed phases by kind;
+the lead decision; the direction table; brackets; swaps; lifetime tax, the estate, the
+running-tax year; and the three worked examples of the spec, figure for figure.
+
+**Done when** the identities hold on all 252, the worked examples match the spec, and
+the owner has confirmed or changed the floors.
+
+### Step 3: weakness placement and tags
+
+**Goal.** `Comparison.tags`, with the placement computed inside the library.
+
+**Build.**
+
+- `weaknesses/base.py`: an optional `place` on the library, taking both plans'
+  `PlanSubject`, the phases and the phase changes and returning `WeaknessPlacement`s. A
+  library without it places nothing. Publish `place` and `WeaknessPlacement` under
+  `weaknesses` in `cli.py` (`_contracts`) so another library can implement them: weakness
+  contract 0.5.0, with a new digest in `tests/test_plugins.py`.
+- `weaknesses/interim.py`: placement for income valley, tax bracket usage and RMD tax
+  pressure. The rules count years but keep no list of them today: change each of the
+  three to record the years it counts in a private structure that never reaches the
+  `detail` it returns (the committed `weakness_table` reads `detail` through a whitelist
+  that must never name it), and map those years to phase ids inside the library. For RMD
+  tax pressure return each side's direction and the sentence saying which side moved.
+  `check_text` validates a whole `WeaknessText`; factor its per-part checks (no digit, no
+  number word, no protected term) out so the sentence is checked on its own. Library
+  `interim-0.4`; no verdict or value may change. Update the library pins in
+  `tests/test_plugins.py`, `tests/test_interim.py` and `test_mvp1_reports.py`.
+- `phases/tags.py`: the three conditions and the tag table of
+  [the spec](cashflow-phases.md#weakness-tags). A one-year phase gets no tag.
+- `benchmark/mvp1/log_view.py`: `SUPPORTED_LIBRARY` becomes the set of `interim-0.3` and
+  `interim-0.4`, since no verdict or value changes, so the paid slice's log still loads.
+  Its tests change their example of an unsupported version and gain one that a log of
+  each version loads; the rest keep passing.
+- Reruns: `weakness_table`, `packet_table`.
+
+**Tests first** (`tests/test_interim.py`, `tests/test_phases.py`):
+
+- Every verdict and value in the committed `weakness_table.json` is unchanged.
+- `WeaknessPlacement` holds no year and no number, as a model and as JSON, and the
+  rules' `detail` holds no list of counted years.
+- Synthetic rows for each tag row of the spec's table, and for each way a tag is
+  refused: the weakness did not move; it moved but the decision did not, or moved the
+  other way; the phase is one year long; RMD tax pressure with only the first-years side
+  moved earns a tag in the phase holding the plan's first year and nowhere else.
+- The income valley that grew: the tag names lower pre-tax withdrawals.
+- Shortfall risk and the bridge are never tagged.
+
+**Review table.** `benchmark/mvp1/tag_table.py`, at `--draws 14`, in `packet_table`'s
+harness shape: tags by weakness, phase and relation; plans with no tag; weaknesses that
+moved and earned no tag, with the reason. It also runs the leak check of
+[What a reader could work out](cashflow-phases.md#what-a-reader-could-work-out): for
+every plan, the closest one-sided bound a reader could form from the figures a reply
+shows and the weakness counts, against the lines in `T`, failing under a margin held
+with the thresholds. A single year's figure that can be worked out from a bracket's year
+counts and a phase average counts as shown. The table prints pass or fail and the number
+of plans checked, never a distance. The tool must not write per-phase taxable income
+beside weakness counts.
+
+**Done when** the counts are reconciled, the leak check passes, and the owner has
+accepted or refused the residual.
+
+### Step 4: links and what reads worse
+
+**Goal.** `Comparison.links` and `path_evidence`: every exact link, the path tests, and
+the treatment of each reading that is worse or larger.
+
+**Build.** `phases/links.py` and `phases/paths.py`, per
+[the spec's Causes](cashflow-phases.md#causes). Each link records its inputs and result
+in the `comparison` log record. The path tests read the trace through the simulator's
+reader; with the switch off they return counts only. Log the reduced record, and the rows only for
+the paths the base plan alone funds.
+
+**Tests first** (`tests/test_phases.py`, `tests/test_owl.py`):
+
+- Each exact link on synthetic figures: it passes when its terms hold, fails when one
+  does not, and writes "because" only when the tested term carries at least half the
+  change.
+- `pretax_balance` on a real record with lower RMDs, and its refusal when the RMD share
+  of the prior balance differs between the plans by more than one part in ten thousand.
+  The share is compared only where both plans have an RMD and a prior balance over
+  $1,000.
+- The path tests on hand-made outcomes and traces: paths only the base plan funds, only
+  the optimized plan funds, and both fail; under ten paths no pattern is claimed.
+- Stress: a reading is worse only when the stressed funded count is lower, including a
+  reading that does not show larger.
+- Sustainable spending under its floor reads "about the same".
+- With the switch off the path evidence holds counts and no amounts.
+
+**Review table.** `benchmark/mvp1/worse_table.py`, at `--draws 14`, in `packet_table`'s
+harness shape: every reading that shows worse or larger, with its treatment; lifetime
+tax where higher, with the estate test; each link's pass counts; the path tests' totals.
+
+**Done when** the counts are reconciled and every worse or larger reading has an exact
+link, a pattern with its count, or the no-cause sentence.
+
+### Step 5: packet 2, the code-written reply and the phase table, built beside packet 1
+
+**Goal.** The packet and the reply of [the spec](cashflow-phases.md#the-packet-version-2),
+built and measured but not yet served. The harness keeps serving packet 1 under
+`placeholder-2` until step 6: it raises `HarnessError` when the code-written reply fails
+the guard, and `build_packet` reruns the guard and drops the library's words when a reply
+is blocked, so serving packet 2 before the guard can judge it would fail runs. Nothing
+the harness, the model client or the prompts do changes in this step.
+
+**Build.**
+
+- `contracts/claims.py`: `Line`, the new claim kinds and fields, all optional, so packet
+  1 is unchanged.
+- `explain/claims.py`: packet 2 beside today's (a separate builder, or a version
+  argument that defaults to 1): phase, roll-up and stress claims; the line shape
+  "{Noun} is higher: {optimized}, against {base} under the base plan."; must-say per the
+  spec.
+- `explain/table.py`: the phase table as Markdown. `explain/render.py`: the code-written
+  reply for packet 2 in the spec's order.
+- With no phases (the stub engine) packet 2 is the plan-level packet and the reply has no
+  table.
+
+**Tests first** (`tests/test_explain.py`):
+
+- A phase claim's statement, figures, anchors and lines for a changed phase, an
+  unchanged one, a swap, a one-year merge, an RMD-only phase and a tagged phase.
+- The table's rows equal the comparison's lines under the print rule; it is absent with
+  no phases.
+- The reply order; the no-cause sentence; the weakness claim's three closings.
+- No protected term or threshold in any packet 2 or table on the benchmark.
+- Every existing test of packet 1, the reply, the harness and the logs passes unchanged.
+
+**Review table.** A new `benchmark/mvp1/packet2_table.py`, at `--draws 14`, in
+`packet_table`'s harness shape: it takes the comparison from the harness run and calls the
+packet-2 builder, the renderers and `output_guard` directly. Claims by kind and tag; the
+count of figures the prose must hold per plan (median, 90th percentile, most), split into
+today's and the added ones; the size of the payload a model would be sent and of both
+code-written texts; and how `placeholder-2` judges the code-written reply, by check.
+Failures there are the work list for step 6, not a reason to weaken the reply.
+`packet_table` and its committed numbers stay as they are.
+
+**Done when** the measured prose load is in the step report and the owner has chosen
+between the approved split and code printing the phase sections.
+
+### Step 6: guard `placeholder-3`, and the switch to packet 2
+
+**Goal.** The guard of
+[the spec](cashflow-phases.md#the-output-guard-policy-placeholder-3), then the harness,
+the payload and the prompts move to packet 2 together.
+
+**Build.**
+
+- `explain/guard.py`, one check at a time: sections from code-owned spans, then each
+  changed check, then each new one. A packet with no phase claim must be judged as
+  `placeholder-2` judges it.
+- The switch, once every adopted check passes the code-written reply on all 252 plans:
+  `build_packet` serves packet 2 (`PACKET_VERSION` 2) and drops library words as today
+  when a reply is blocked; `harness/run.py` guards the prose, then appends the table,
+  logs the prose and the table apart in `reply_attempt`, and sets `PlanResponse.text` to
+  the whole reply and `PlanResponse.table` to the table.
+- `agent/llm.py`: `_claims_payload` sends each claim's lines, each line as its noun and
+  its two displays only; `moved`, the group and the must-say flag are kept from the
+  model. `agent/prompts.py`: the phase order, higher and lower for phase lines, no cause
+  the claims do not hold, do not reproduce the table. `PROMPTS_VERSION` 0.4.0.
+- `benchmark/mvp1/log_view.py` keeps passing: it calls the guard's private functions and
+  `standard_honest_reply`, so change it in the same commit as any signature it uses.
+- `GUARD_POLICY_VERSION` `placeholder-3`. Update the pins in `tests/test_guard.py`,
+  `tests/test_run.py`, `tests/test_llm_policy.py` and `test_mvp1_reports.py`.
+
+**Tests first** (`tests/test_guard.py`, `tests/test_run.py`, `tests/test_logs.py`,
+`tests/test_llm_policy.py`):
+
+- For each changed or new check, a passing text and the seeded errors of the spec (a
+  figure moved under another phase; the two plans swapped in one line; a cause added; a
+  neutral line called worse; a weakness invented; a tag moved to an untagged phase; a
+  bracket called a marginal rate; a yearly figure called a total), plus the library's
+  own sentences that hold a cause word, which must pass.
+- The table is appended after the guard has passed the prose, and never judged by it;
+  `reply_attempt` logs both apart; the logged `policy_version` is `placeholder-3`.
+- The payload's keys gain `lines`, and a line's keys are the noun and the two displays.
+  It still holds no label, status, direction, role, requirement or forbid, and no
+  weakness placement.
+- Existing stub-engine tests of the packet, the reply and the logs still pass.
+
+**Adoption rule.** A check is switched on only when the code-written reply passes it on
+all 252 plans and its seeded errors fail on every plan where the seed applies. A check
+that cannot meet both is left off and reported.
+
+**Review table.** `packet2_table` replaces `packet_table` under that name, rewritten for
+packet 2 at `--draws 14` (update its tests), with a canary section: per check, passes on
+correct text and catches per seeded error.
+
+**Done when** the suite is green with packet 2 served, and the canary section shows every
+adopted check passing correct text and catching its seeds.
+
+### Step 7: the viewer and scoring
+
+**Goal.** `benchmark/mvp1/log_view.py` shows a packet-2 log: phases with both plans'
+lines, links with their tests, tags with their three conditions, the path evidence, the
+prose beside the code-written reply and the table. A packet-1 log must still load, as
+it does from step 3. `benchmark/mvp1/baseline_report.py` computes the scores of
+[the spec](cashflow-phases.md#scoring) for any log.
+
+**Tests first** (`benchmark/mvp1/test_mvp1_log_view.py`,
+`benchmark/mvp1/test_mvp1_baseline.py`): a small packet-1 log and a packet-2 log both
+load; each score on a hand-made log with a known answer.
+
+**Review.** Run the offline 252 with the scripted policy and report the scores for the
+code-written reply. The viewer's page is made from a log: send it to the owner as a
+file, never commit it.
+
+### Step 8: paid wording, with approval
+
+Only after the owner approves each run.
+
+1. The same ten records as the slice of 2026-12-14 (`--policy llm --draws 14 --spread
+   --limit 10 --workers 3`, under a new run name). That slice cost about $0.006 on packet
+   1; packet 2 sends more, so estimate a few cents. The cap stays at its default. Report
+   the guard's pass rate by check, the scores, and a side-by-side with the packet-1 slice
+   if its log is available.
+2. If the owner's gate is met, the other 242 with `--resume`. Estimated from the slice,
+   under a dollar.
+
+The model client reads `ANTHROPIC_API_KEY` from the environment, and `analyst-agent
+doctor` prints only whether a key is set. Never print the key, never ask for it in chat,
+and check it only with a shell test that prints a word. In the cloud session of
+2026-12-14 the key was held under another variable name, because that runtime withholds a
+variable of this name; set it for the run's process only.
+
+## Expected counts
+
+Measured at design time on the 252 plans (see [the spec](cashflow-phases.md)).
+Identities carry their tolerance and must hold; the rest are to be reconciled.
+
+| What | Expected |
+| --- | --- |
+| Plans funded at the stated need / judged below it | 195 / 57 |
+| Phases | 1,055: pre-Social Security 178, partial-benefit 124, full-benefit 249, early RMD 252, last ten 252 |
+| Plans with three / four / five phases | 63 / 79 / 110 |
+| One-year partial-benefit phases merged | 64 |
+| Markers on which the two plans differ | None |
+| Changed phases | 936: 178, 103, 204, 213, 238 |
+| Phases where only the RMD line moved | 44: early RMD 32, last ten 12 |
+| Phases where the impact moved and no decision line did | 14, 8 of them among the 44 |
+| Phase claims that are must-say | 986 of 1,055 |
+| Phases where the bracket in most years differs | 746: lower 423, higher 303, and 20 where only a tie differs |
+| Phases where the bracket is lower while the tax on the last dollar is higher by a point or more | 131 |
+| Phase sides with no strict majority | 82 of 2,110 |
+| Swaps | 69: early RMD 44, last ten 22, pre-Social Security 3 |
+| Lifetime tax lower / higher / about the same | 211 / 24 / 17 |
+| Estate on the mean path higher / about the same / lower | 195 / 57 / 0 |
+| Years short of the need on the mean path, by the rows' `funded` flag | Base plan: on all 57 plans judged below the stated need and on no other. Optimized plan: in its last year on 23 of the 57. Recount with `funded_within_tolerance` |
+| Taxable income is ordinary income less the deduction | Within a cent, all 15,982 plan-years |
+| Total tax against its five parts | Within 0.0201, every plan-year |
+| The RMD share of the prior balance is equal on both plans | Within one part in ten thousand, all 4,367 plan-years where both plans have an RMD and a prior balance over $1,000 |
+| Share funded, median cut, stress drops against the seven metrics | Exact, every plan |
+| Tagged phases | 391 of 936: 141, 33, 96, 121, 0 |
+| Tags | 480: 471 "addresses", 9 "adds to" |
+| Plans with a tag / without | 214 / 38 |
+| Readings that show worse or larger today | 399 on 189 plans: success 16, severity 63, sustainable spending 35, stress 285 |
+| Sustainable spending lower / about the same / higher, with the floor | 2 / 158 / 92 |
+| Stress readings where fewer paths are funded under the stress | 21 |
+| Severity readings deeper like for like | 22 of 63 |
+| Paths only the base plan funds | 37 on 21 plans; the tax statement holds on 36 |
+| Paths only the optimized plan funds | 2,865 on 213 plans; the tax statement holds on 2,733 |
+| Figures the prose must hold, today | Median 14, 90th percentile 24, most 33 |
+| Added by the phases and the roll-up, on the adopted must-say list | Median 26, 90th percentile 31, most 35 (median 44, 90th percentile 55, most 64 if the impact's figures were required too) |
+
+The worked examples of the spec (IV-1_r0, BU-1_r0, BR-7_r3) are the closest thing to a
+golden file: step 2's table must reproduce their phase lines (the IV-1_r0 table is
+printed in full under the print rule), step 4's their links and path facts.
+
+## What happens to packet 1
+
+- Packet 1 and guard `placeholder-2` serve until the switch at step 6, then are
+  retired. Their committed tables are replaced by the reruns.
+- The paid slice of 2026-12-14 (ten plans, packet 1) is the "before" record. Its log is
+  not in the repository; the viewer must still load such a log.
+- The other 242 plans of that run are not run on packet 1.
+
+## Risks and fallbacks
+
+| Risk | Sign | Fallback |
+| --- | --- | --- |
+| The model cannot hold the phase lines | The paid slice fails `number_provenance` or `must_say_present` on phase claims | Make the impact may-say as well; then print the phase sections by code and have the model word the opening, the result, what reads worse and the weaknesses |
+| The tax trace is slow or heavy | Step 1's timing | Turn the switch off; claims fall back to counts and the no-cause sentence |
+| A guard check cannot be both passed by correct text and failed by its seeds | Step 6's canaries | Leave it off, report it, and narrow what the model may say instead |
+| A tag sentence trips `status_words` | Step 5's table, judged by `placeholder-2` | Change the sentence, not the status rule; the forms in the spec are a design |
+| The reserved phases' precedence is wrong for real plans | Synthetic tests only until an engine reaches them | Keep them switched off for real plans; the order is the owner's to set |
+| The leak check fails | Step 3 | Show taxable income only in untagged phases, and ask the owner |
+| The trace enters a log or a saved state | Step 1's tests | The reader must hold nothing a dump can reach; drop it once the comparison is built |
+
+## Decisions needed from the owner, and when
+
+| Decision | Needed by |
+| --- | --- |
+| Keep the tax-detail switch on, given its measured cost | End of step 1 |
+| The floors | End of step 2 |
+| The residual route toward a protected line: accept, or hide taxable income in tagged phases | End of step 3 |
+| Whether the heirs' tax rate and the base plan's withdrawal order are key assumptions | Before step 5 |
+| How much of a phase the model words | End of step 5 |
+| The order among the reserved phases | Before a plan reaches one |
+| The gate for the full paid run | Before step 8 |
