@@ -132,7 +132,9 @@ def _a_year(**values) -> TaxYear:
 
 def test_the_yearly_rows_reach_neither_the_packet_nor_the_model():
     # SimulateResult.yearly is logged, not reported (MVP1 step 3): the same run with and
-    # without rows sends the model the same messages and says the same thing.
+    # without rows sends the model the same messages and says the same thing. Since
+    # build step 2 the comparison also holds the phases built from the rows; nothing in
+    # the packet reads them yet.
     class WithYears(StubEngine):
         def simulate(self, plan, solution, market_set):
             result = super().simulate(plan, solution, market_set)
@@ -147,15 +149,21 @@ def test_the_yearly_rows_reach_neither_the_packet_nor_the_model():
     (plain, plain_model, before), (deps, model, after) = runs["without"], runs["with"]
     assert after.status == "answered" and not after.standard_reply_used
     assert after.claims.claims == before.claims.claims
-    assert after.comparison == before.comparison
+    phase_fields = {"phases", "changes", "rollup", "comparison_rules"}
+    assert after.comparison.model_dump(exclude=phase_fields) == before.comparison.model_dump(
+        exclude=phase_fields
+    )
+    assert after.comparison.phases and after.comparison.comparison_rules == "phases-0.1"
+    assert not before.comparison.phases and before.comparison.comparison_rules is None
     assert after.text == before.text
     assert [m.content for m in model.seen[0]] == [m.content for m in plain_model.seen[0]]
     assert "1234.56" not in json.dumps([m.content for m in model.seen[0]])
-    # The rows are on each simulation's engine_run record, and nowhere else.
+    # The rows are on each simulation's engine_run record, and, as the phases' sums, on
+    # the comparison record; nowhere else.
     simulated = [r.body for r in deps.log.of("engine_run") if r.body["run_kind"] == "simulate"]
     assert [len(r["yearly"]) for r in simulated] == [2, 2]
     assert simulated[0]["yearly"][1]["bracket_tops"][-1] is None
-    others = [r for r in deps.log.records if r.kind != "engine_run"]
+    others = [r for r in deps.log.records if r.kind not in ("engine_run", "comparison")]
     assert "1234.56" not in json.dumps([r.body for r in others], default=str)
     blank = [r.body for r in plain.log.of("engine_run") if r.body["run_kind"] == "simulate"]
     assert [r["yearly"] for r in blank] == [[], []]

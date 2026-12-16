@@ -3,6 +3,19 @@
 from .claims import Claim, ClaimKind, ExplanationPacket, FigureRole, Requirement, Tag
 from .common import Frozen
 from .envelopes import Manifest, PlanRequest, PlanResponse, Render, RunEnvelope, Status
+from .phases import (
+    BracketChange,
+    BracketReading,
+    BracketYears,
+    LineChange,
+    MarkerYears,
+    Phase,
+    PhaseChange,
+    PhaseFigures,
+    Rollup,
+    Span,
+    Swap,
+)
 from .plans import PlanDocument
 from .runs import (
     Figure,
@@ -31,6 +44,9 @@ from .weaknesses import (
 
 __all__ = [
     "Better",
+    "BracketChange",
+    "BracketReading",
+    "BracketYears",
     "Claim",
     "ClaimKind",
     "Comparison",
@@ -39,22 +55,30 @@ __all__ = [
     "Figure",
     "FigureRole",
     "Frozen",
+    "LineChange",
     "Manifest",
+    "MarkerYears",
     "MeanPathEstate",
     "MetricChange",
     "OptimizeResult",
-    "SpendingNeed",
+    "Phase",
+    "PhaseChange",
+    "PhaseFigures",
     "PlanDocument",
     "PlanRequest",
     "PlanResponse",
     "Render",
     "Requirement",
+    "Rollup",
     "RunEnvelope",
     "RunRecord",
     "SimulateResult",
     "SimulatedPaths",
+    "Span",
+    "SpendingNeed",
     "Status",
     "Subject",
+    "Swap",
     "Tag",
     "TaxYear",
     "Unit",

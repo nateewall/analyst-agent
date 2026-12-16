@@ -1,5 +1,5 @@
 """The MVP1 reports (need_table, replay_table, tax_check, decision_effects,
-weakness_table, packet_table, path_table) against the code that writes them.
+weakness_table, packet_table, path_table, phase_table) against the code that writes them.
 
 Each report's markdown is written again from its committed JSON and compared with the
 committed markdown. tax_check is solved again on two records, and decision_effects'
@@ -26,6 +26,7 @@ from benchmark.mvp1 import (
     need_table,
     packet_table,
     path_table,
+    phase_table,
     replay_table,
     study,
     tax_check,
@@ -37,6 +38,7 @@ TABLES = {
     "need_table": need_table,
     "packet_table": packet_table,
     "path_table": path_table,
+    "phase_table": phase_table,
     "replay_table": replay_table,
     "tax_check": tax_check,
     "weakness_table": weakness_table,
@@ -565,3 +567,60 @@ def test_the_path_table_has_the_replay_tables_figures():
             for subject in ("base", "optimized"):
                 assert r[subject]["metrics"] == other[subject]["metrics"], r["record_id"]
     assert shared
+
+
+# phase_table ---------------------------------------------------------------------------
+
+
+def test_the_phase_table_ran_the_codes_engine_and_rules_on_every_record(pinned):
+    from benchmark.mvp1 import records
+
+    saved = _saved("phase_table")
+    assert saved["versions"] == phase_table.table_versions()
+    assert saved["versions"]["comparison_rules"] == "phases-0.1"
+    assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
+    assert saved["draws"] == 14
+
+
+def test_the_phase_tables_totals_are_its_rows():
+    saved = _saved("phase_table")
+    assert saved["totals"] == phase_table.totals(saved["rows"])
+
+
+def test_the_phase_table_holds_its_identities_and_the_designs_counts():
+    rows = _saved("phase_table")["rows"]
+    answered = [r for r in rows if r["status"] == "answered"]
+    assert len(answered) == 252
+    for r in answered:
+        assert r["identities"]["partition"], r["record_id"]
+        for key, tol in phase_table.TOL.items():
+            assert r["identities"][key] <= tol, (r["record_id"], key)
+    # Every count no floor decides is the design's.
+    assert phase_table.problems(rows) == []
+
+
+def test_the_phase_table_ends_at_the_path_tables_paths_funded():
+    # Paths funded through the last phase are the paths the plan funds: the probability
+    # of success, as a count.
+    funded = {r["record_id"]: r["funded"] for r in _saved("path_table")["rows"]}
+    for r in _saved("phase_table")["rows"]:
+        if r["status"] != "answered":
+            continue
+        last = r["phases"][-1]
+        for subject in ("base", "optimized"):
+            assert last[subject]["paths_funded"] == funded[r["record_id"]][subject], r["record_id"]
+
+
+def test_the_phase_table_prints_the_specs_worked_example():
+    row = next(r for r in _saved("phase_table")["rows"] if r["record_id"] == "IV-1_r0")
+    first, last = row["table"][0], row["table"][-1]
+    assert (first["first"], first["last"], last["first"], last["last"]) == (2026, 2032, 2050, 2059)
+    lines = {line[0]: line[1:3] for line in first["lines"]}
+    assert lines["roth_conversion"] == ["$84,100", "$0"]
+    assert lines["bracket"] == ["12% (7 of 7)", "No taxable income (6 of 7)"]
+    lines = {line[0]: line[1:3] for line in last["lines"]}
+    assert lines["tax_paid_to_date"] == ["$280,981", "$353,805"]
+    assert lines["savings_held"] == ["$1,727,256", "$1,700,669"]
+    # No protected term reaches the table.
+    text = (HERE / "phase_table.md").read_text().lower()
+    assert not any(term in text for term in PROTECTED_TERMS)

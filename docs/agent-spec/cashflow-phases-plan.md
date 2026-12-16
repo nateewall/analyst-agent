@@ -6,7 +6,7 @@ from the repository alone. Read that page first: it holds the design, the defini
 the evidence. This page holds the order of work, the files, the tests to write first, the
 tables to produce for review and the counts to reconcile.
 
-Step 1 is built (2026-12-16); nothing after it is. The branch is
+Steps 1 and 2 are built (2026-12-16); nothing after them is. The branch is
 `claude/mvp1-cashflow-phase-packets`, cut
 from `claude/mvp1-experiment-owl-v0replay-retirees-pin20261206` at commit `19338bf`.
 
@@ -171,7 +171,9 @@ Import layering. `contracts/runs.py` already imports `contracts/weaknesses.py`, 
 holds `Comparison`. So `contracts/phases.py` imports only `contracts/common.py` and keeps
 its records on plain numbers; a phase record that used `runs.Figure` would close a cycle.
 If that proves awkward, move `Comparison` to a new `contracts/comparison.py` that imports
-the others and is re-exported from `contracts`; decide at step 2 and say which.
+the others and is re-exported from `contracts`; decide at step 2 and say which. Decided at
+step 2: `Comparison` stays in `contracts/weaknesses.py`, which imports `contracts/phases.py`;
+no cycle arose.
 
 New code, in a new package `src/analyst_agent/phases/`:
 
@@ -331,6 +333,29 @@ running-tax year; and the three worked examples of the spec, figure for figure.
 **Done when** the identities hold on all 252, the worked examples match the spec's
 figures (which do not depend on the floors), and the counts under the $500 floor are in
 the step report beside the design-time ones.
+
+**Built 2026-12-16.** Done on all three counts; the recount is under
+[Step 2's recount](#step-2s-recount). Choices the definitions left open, made in the code
+and pinned by `tests/test_phases.py`:
+
+- A line has moved when the difference is strictly more than its floor; at the floor it
+  reads "about the same".
+- The impact is taxable income, tax, the effective rate and the bracket. Years with a
+  Medicare surcharge are a figure of the phase, not an impact.
+- A bracket reading that differs only in a tie (the same direction, different rates) is
+  counted apart and does not make the impact move.
+- The reserved markers are read from both plans: the earlier first year and the later
+  last year.
+- The one-year partial-benefit merge applies only to a phase that opens at the first
+  benefit; a partial-benefit phase cut short by a reserved phase stays its own phase.
+- The running-tax year is the last year the optimized plan's running tax is not below
+  the base plan's; from the year after, it is below for good.
+- A pre-tax account runs out in the first year its balance is nil after a year that held
+  money, or after a year that drew on it or converted from it.
+- Years short of the need are read from `funded_within_tolerance`, and from `funded`
+  where an engine gives no tolerance flag.
+- The two plans' rows must also agree on the plan-year order; the harness's
+  `HarnessError` names what differs.
 
 ### Step 3: weakness placement and tags
 
@@ -598,6 +623,36 @@ The worked examples of the spec (IV-1_r0, BU-1_r0, BR-7_r3) are the closest thin
 golden file: step 2's table must reproduce their phase lines (the IV-1_r0 table is
 printed in full under the print rule), step 4's their links and path facts.
 
+### Step 2's recount
+
+Built 2026-12-16, `benchmark/mvp1/phase_table.md`, through the harness on all 252
+records. Every count no floor decides is the design's, and the table's `problems` check
+fails the run otherwise: the need split, the phases and their lengths, the merge, the
+markers, the brackets in most years (lower on 423 phases, higher on 303, only a tie
+differs on 20; 82 of 2,110 phase sides with no strict majority), the swaps and the share
+of converted dollars by phase. The three identities hold on every record. The counts a
+floor decides, under the $500 floor:
+
+| What | Outline's floors | $500 floor |
+| --- | --- | --- |
+| Changed phases | 936: 178, 103, 204, 213, 238 | 965: 178, 104, 213, 224, 246; at least one on every plan |
+| Phases where only the RMD line moved | 44: early RMD 32, last ten 12 | 33: early RMD 27, last ten 6 |
+| Phases where the impact moved and no decision line did | 14, 8 of them among the 44 | 3, all three with the RMD line moved |
+| Phases told in the prose | 986 of 1,055 | 998 of 1,055 |
+| Lifetime tax lower / higher / about the same | 211 / 24 / 17 | 216 / 35 / 1 |
+| Where lifetime tax is higher, the lifetime rate | About the same on all 24 | About the same on all 35 |
+| Estate after heirs' tax higher / about the same / lower | 195 / 57 / 0 | 195 / 57 / 0 |
+| Plans with a running-tax year | 167 | 188 |
+| Lead decision, by phase (conversions / pre-tax / taxable / Roth) | pre-SS 164/14/0/0; partial 55/47/1/0; full 88/114/0/2; early RMD 1/212/0/0; last ten 0/229/0/9 | pre-SS 164/14/0/0; partial 55/48/1/0; full 96/115/0/2; early RMD 3/221/0/0; last ten 0/236/0/10 |
+| Phase lines where paths funded moved / differ at all | Not measured | 258 / 467 |
+
+Years short of the need, read from `funded_within_tolerance`: the base plan on all 57
+plans judged below the stated need and on no other, the optimized plan on 19 of them, as
+step 1's `path_table.md` found.
+
+The $500 floor on a total moves 11 plans' lifetime tax from "about the same" to
+"higher", by $608 to $2,912 over the plan, each under 2% of that plan's lifetime tax.
+
 ## What happens to packet 1
 
 - Packet 1 and guard `placeholder-2` serve until the switch at step 6, then are
@@ -622,7 +677,6 @@ printed in full under the print rule), step 4's their links and path facts.
 
 | Decision | Needed by |
 | --- | --- |
-| Keep the tax-detail switch on, given its measured cost | End of step 1 |
 | The floors other than dollars (the effective rate, paths) | End of step 2 |
 | The residual route toward a protected line: accept, or hide taxable income in tagged phases | End of step 3 |
 | Whether the heirs' tax rate is a key assumption | Before step 5 |
@@ -633,9 +687,10 @@ Taken on 2026-12-15, after the plan was written: a dollar line has changed when 
 differ by more than $500; the base plan's withdrawal order is said with the decisions
 (step 5's phase claims carry it); the model may word the whole packet, and code prints
 only the table; the owner reads the ten-plan slice before the other 242 run.
+Taken on 2026-12-16: keep the tax-detail switch on.
 
 Step 1 was built on 2026-12-16. Over the 252 records the switch changed no result and no
 time beyond the run-to-run noise (in all, the switch on took 0.4% less). Its peak memory
 was measured on each spec's first record only (36 simulations of 18 records), because the
 allocation tracer slows the simulation it measures: about 0.5 MB more with the switch on.
-Keeping it on is the owner's decision.
+The owner kept it on (2026-12-16).

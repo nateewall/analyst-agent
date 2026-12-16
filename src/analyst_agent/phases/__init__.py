@@ -1,0 +1,111 @@
+"""Cashflow phases: what the optimized plan changed, by phase, against the base plan.
+
+Code cuts both plans' years into phases at events no strategy moves (`cut`), sums each
+plan's rows over each phase (`figures`), decides how each line moved against its floor
+(`rules`) and adds the phases up. Built from the yearly rows on the mean path, the path
+outcomes and the engine's mean-path estate alone: no weakness, no claim, no wording.
+The harness's compare step calls `from_runs` and puts the result on the `Comparison`.
+"""
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+
+from ..contracts import MeanPathEstate, RunRecord, SimulatedPaths, TaxYear
+from ..contracts.phases import MarkerYears, Phase, PhaseChange, Rollup
+from . import cut, figures, rules
+from .cut import PhaseInputError
+
+__all__ = [
+    "PhaseInputError",
+    "PhaseSet",
+    "Side",
+    "build",
+    "cut",
+    "figures",
+    "from_runs",
+    "rules",
+]
+
+
+@dataclass(frozen=True)
+class Side:
+    """One plan as the phases read it: its simulation's run id, yearly rows on the mean
+    path, and, when the simulator reports them, its path outcomes and estate."""
+
+    run_id: str
+    rows: Sequence[TaxYear]
+    paths: SimulatedPaths | None = None
+    estate: MeanPathEstate | None = None
+
+
+@dataclass(frozen=True)
+class PhaseSet:
+    phases: tuple[Phase, ...]
+    changes: tuple[PhaseChange, ...]
+    rollup: Rollup
+
+
+def build(base: Side, optimized: Side, need: float) -> PhaseSet:
+    """The phases of the two plans, how each moved, and the roll-up. ``need`` is the
+    yearly need the plans are judged at; the bracket allowance is a share of it. Raises
+    `PhaseInputError` when the rows, path outcomes or estates do not fit together."""
+    if not need > 0.0:
+        raise PhaseInputError(f"the need judged at must be above zero, not {need!r}")
+    b_rows, o_rows = list(base.rows), list(optimized.rows)
+    cut.check_agree(b_rows, o_rows)
+    n = len(b_rows)
+    figures.check_paths(base.paths, optimized.paths, n)
+    figures.check_estate("base", base.estate, b_rows)
+    figures.check_estate("optimized", optimized.estate, o_rows)
+
+    spans = cut.cut(b_rows, o_rows)
+    differs = cut.differs(b_rows, o_rows, spans)
+    allowance = rules.bracket_allowance(need)
+    phases = []
+    for k, span in enumerate(spans):
+        sides = {
+            subject: figures.phase_figures(
+                subject, side.run_id, rows, span, allowance=allowance, paths=side.paths
+            )
+            for subject, side, rows in (("base", base, b_rows), ("optimized", optimized, o_rows))
+        }
+        phases.append(
+            Phase(
+                phase_id=span.phase_id,
+                label=rules.LABELS[span.phase_id],
+                first_year=b_rows[span.start].year,
+                last_year=b_rows[span.stop - 1].year,
+                first_plan_year=span.start,
+                years=span.stop - span.start,
+                settled_by=span.settled_by,
+                part_year=None if span.part_year is None else b_rows[span.part_year].year,
+                differs=tuple(
+                    MarkerYears(marker=m, base=yb, optimized=yo) for m, yb, yo in differs.get(k, [])
+                ),
+                **sides,
+            )
+        )
+    paths = base.paths or optimized.paths
+    count = len(paths.first_short_plan_year) if paths is not None else None
+    changes = tuple(
+        figures.phase_change(phase, b_rows, o_rows, need=need, paths=count) for phase in phases
+    )
+    first_rmd = cut.combined(cut.markers(b_rows), cut.markers(o_rows)).first_rmd
+    rollup = figures.rollup(
+        phases, b_rows, o_rows, first_rmd=first_rmd, estates=(base.estate, optimized.estate)
+    )
+    return PhaseSet(phases=tuple(phases), changes=changes, rollup=rollup)
+
+
+def from_runs(
+    base_sim: RunRecord, optimized_sim: RunRecord, need: float | None = None
+) -> PhaseSet | None:
+    """The phases of two simulate runs, or None when either has no yearly rows (an
+    engine that does not compute them). ``need`` defaults to the first row's need."""
+    sides = []
+    for record in (base_sim, optimized_sim):
+        result = record.simulate
+        if result is None or not result.yearly:
+            return None
+        sides.append(Side(record.run_id, result.yearly, result.paths, result.estate))
+    return build(*sides, need if need is not None else sides[0].rows[0].need)

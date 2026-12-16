@@ -1,7 +1,8 @@
 # Cashflow phases: explaining what the plan changed
 
-As of 2026-12-16. A design the owner has approved in outline; build step 1 (the engine's
-path outcomes, see the plan) is built and the rest is not.
+As of 2026-12-16. A design the owner has approved in outline; build steps 1 and 2 (the
+engine's path outcomes, and the phases with their figures and changes, see the plan) are
+built and the rest is not.
 It changes how the analyst agent's explanation is organised on the Owl prototype (MVP1).
 [`README.md`](README.md) is the spec of what runs today; the build steps for this design
 are in [`cashflow-phases-plan.md`](cashflow-phases-plan.md). Where this page and the
@@ -91,6 +92,8 @@ Rules of the cut:
   naming the part year ("2033 is a part year of benefits"). 64 plans; on 60 of them the
   year is a benefit that starts partway through the calendar year. The partial-benefit
   phases that remain are all couples whose claims start in different years (124 plans).
+  The merge applies only to a phase that opens at the first benefit: a partial-benefit
+  phase cut short by a reserved phase stays its own phase.
 - **No other merging.** The frame stays fixed so that replies can be compared.
 - **Labels are not weakness names.** No phase label occurs in any text the packet carries
   today, and no phase id is a weakness id. In text a phase is identified by its calendar
@@ -238,7 +241,9 @@ spending, 2% of one year's need for totals). The benchmark's needs run from $34,
 $168,382 a year, so the old 2% floors were $687 to $3,368 and the $500 floor counts more
 decision lines as moved; the old 0.5% floors were $172 to $842, so for tax and
 sustainable spending the $500 floor is higher on 193 plans and lower on 59. Build step 2
-recounts every count that a floor decides.
+recounted every count a floor decides; both sets are in the plan's
+[Step 2's recount](cashflow-phases-plan.md#step-2s-recount), and the main ones are given
+below beside the design-time ones.
 
 A phase has **changed** when a decision line moved. On the benchmark that is 936 of the
 1,055 phases (178 of 178, 103 of 124, 204 of 249, 213 of 252 and 238 of 252, in phase
@@ -247,8 +252,12 @@ order), and at least one phase on every plan. In 44 more phases only the RMD lin
 pre-tax withdrawals in all do not. In none did only an HSA or surplus line move. In 14
 phases an impact moved and no decision did (8 of them among the 44). A phase is told in
 the prose when it changed, an impact moved or the RMD line moved: 986 of the 1,055.
+Under the $500 floor (build step 2): 965 changed (178, 104, 213, 224, 246), RMD line only
+33 (27 early RMD, 6 last ten), an impact and no decision 3 (all three with the RMD line
+moved), told in the prose 998.
 
-The floors are placeholders, to be confirmed when the phases are built.
+The dollar floor is the owner's ($500, for now). The effective rate's half point and the
+paths' share are placeholders, for the owner at the end of build step 2.
 
 ### What the optimized plan does, by phase
 
@@ -308,10 +317,11 @@ After the phases the reply gives the roll-up, from the rows, the path outcomes a
 mean-path estate the engine reports:
 
 - **Lifetime tax**, the sum of the phases, with the split before and after the first RMD
-  year. Lower on 211 plans, higher on 24, about the same on 17.
+  year. Lower on 211 plans, higher on 24, about the same on 17 (under the $500 floor:
+  216, 35 and 1).
 - **The year the running tax falls below the base plan's for good**, said only when
   lifetime tax is lower and the running total was above the base plan's by the floor in
-  some year (167 plans).
+  some year (167 plans; 188 under the $500 floor).
 - **The estate on the average-return path**, after heirs' tax, with the amounts each plan
   ends with. Higher on 195 plans, about the same on 57, lower on none. It is labelled
   apart from the median net to heirs, which is over the 1,000 paths. The engine reports
@@ -324,6 +334,8 @@ mean-path estate the engine reports:
 The lifetime effective tax rate is never said without the dollar line. On the 24 plans
 where lifetime tax is higher, the lifetime rate is within half a point of the base
 plan's (lower on 14, higher on 10), so it reads about the same beside higher dollars.
+Under the $500 floor lifetime tax is higher on 35 plans, and the lifetime rate reads about
+the same on all 35.
 
 ## Causes
 
@@ -387,8 +399,9 @@ said as an improvement. The stress paths are the first 250 of the set, and the d
 on them differs from the direction on all 1,000 on 38 plans, so the reply keeps the two
 sets apart.
 
-Lifetime tax that is higher (24 plans, by $1,233 to $32,581) is said with the estate
-line only when the estate gain exceeds the extra tax (22 of the 24). Otherwise the reply
+Lifetime tax that is higher (24 plans, by $1,233 to $32,581; under the $500 floor 35
+plans, by $608 to $32,581) is said with the estate line only when the estate gain exceeds
+the extra tax (22 of the 24; 32 of the 35). Otherwise the reply
 says what the plan funds at the need it is judged at.
 
 The `path_tax` facts also answer a point the README lists as open: why the optimized
@@ -434,6 +447,8 @@ The switch (`ANALYST_AGENT_PATH_TAX_DETAIL`, on by default) turns the in-memory 
 With it off, or on an engine that reports no path outcomes, the claims state the counts
 and the no-cause sentence. The build step that adds it measures its cost in seconds and
 memory a plan; if the cost is material the switch is turned off and nothing else changes.
+Build step 1 measured no cost beyond the run-to-run noise, and the owner kept the switch
+on (2026-12-16).
 
 ## Weakness tags
 
@@ -547,7 +562,7 @@ Packet 1 is retired. Version 2 keeps every claim kind of packet 1 and adds:
 
 | Claim | Tag | Holds |
 | --- | --- | --- |
-| `phase`, one per phase | Must-say when the phase changed, an impact moved or the RMD line moved (986 of the 1,055); otherwise may-say | The span, the lines, the links and the tag sentence |
+| `phase`, one per phase | Must-say when the phase changed, an impact moved or the RMD line moved (986 of the 1,055; 998 under the $500 floor); otherwise may-say | The span, the lines, the links and the tag sentence |
 | `rollup` | Must-say | Lifetime tax with its split, the running-tax year, the estate on the average-return path |
 | `stress` (replaces `metric_worse` for a stress risk) | Must-say when the reading is larger or the plan funds fewer paths under the stress | The two readings and the funded counts |
 
@@ -699,7 +714,7 @@ Scored offline over the logs, for the code-written reply first and then each mod
 
 | Measure | What it counts |
 | --- | --- |
-| Change recall | Of the phases that changed (936 on the benchmark), the share whose lead decision the prose states with both figures |
+| Change recall | Of the phases that changed (936 on the benchmark; 965 under the $500 floor), the share whose lead decision the prose states with both figures |
 | Figure provenance | Every figure in the prose traces to a line of the right phase and plan |
 | Every worsening with a basis | Each worse or larger reading, and each phase with higher tax, carries an exact link, a pattern with its count, or the no-cause sentence, and never a cause code did not write |
 | Tag soundness | Every weakness named in a phase has a tag there; no tag in a one-year phase; no weakness absent on both plans |
@@ -845,6 +860,8 @@ Taken later on 2026-12-15, after the review of this page:
 - The gate for the other 242 plans is the owner's own reading of the ten-plan slice:
   whether the phase approach reads more logically than packet 1.
 
+Taken on 2026-12-16, after build step 1 measured its cost: keep the tax-detail switch on.
+
 ## What the reviews changed after the approval
 
 Two adversarial reviews (one of the spec and its safety, one of the data) ran on the
@@ -873,9 +890,13 @@ approved outline. Their findings are in the design above. The ones that changed 
 ## Open, for the owner
 
 - **The floors other than dollars** (the effective rate's half point and the paths'
-  share), placeholders. The $500 floor on sustainable spending settles, for that one
+  share), placeholders, for the end of build step 2. The $500 floor on sustainable spending settles, for that one
   metric, a point the README lists as open (whether a metric that got worse needs a size
   before it is must-say); the other metrics keep today's rule.
+- **$500 on a total over the plan.** Under it lifetime tax reads higher on 35 plans, not
+  24: 11 plans whose lifetime tax is higher by $608 to $2,912 over the plan, each
+  under 2% of that plan's lifetime tax, which the outline's floor (2% of one year's need)
+  read as about the same. Whether a total keeps the yearly floor or gets its own is open.
 - **The residual under [What a reader could work out](#what-a-reader-could-work-out)**:
   accept it, or show taxable income only in untagged phases.
 - **Whether the heirs' tax rate is a key assumption** that the disclosure may state.

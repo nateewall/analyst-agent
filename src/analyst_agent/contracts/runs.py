@@ -244,11 +244,13 @@ class SimulateResult(Frozen):
     ``yearly`` is the plan's years on its mean path (the average-return path the plan
     was solved at; see `TaxYear`), from a simulator that computes them (the Owl replay),
     one row a year from the plan's first; empty otherwise. They do not depend on the
-    market set. They are logged, not reported: nothing in the explanation packet or
-    the model's prompt reads them yet.
+    market set.
     ``paths`` is what each simulated path did (`SimulatedPaths`) and ``estate`` the
     estate on the mean path (`MeanPathEstate`), from a simulator that reports them (the
-    Owl replay); None otherwise. Both are logged; nothing reads them yet.
+    Owl replay); None otherwise.
+    All three are logged, and the comparison's cashflow phases are built from them
+    (`analyst_agent.phases`); nothing in the explanation packet or the model's prompt
+    reads them yet.
     """
 
     plan_id: str

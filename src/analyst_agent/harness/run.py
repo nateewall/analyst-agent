@@ -4,6 +4,7 @@
     2 Optimize   engine            solve for the best strategy for the base plan
     3 Simulate   engine            run that strategy on the same market set
     4 Compare    library + code    find the optimized plan's weaknesses, compare the two plans
+                                   and, from their yearly rows, cut them into phases
     5 Explain    code + agent      build the locked claims; the agent words them
     6 Guard      code              check the wording; send the code-written reply if it
                                    fails, the model declined, or the call failed
@@ -30,6 +31,8 @@ from ..engines import CannotRepresent
 from ..explain.claims import build_packet
 from ..explain.guard import GuardDecision, output_guard
 from ..explain.render import standard_honest_reply
+from ..phases import PhaseInputError, from_runs
+from ..phases.rules import COMPARISON_RULES_VERSION
 from ..placeholders import MARKET_SETS, METRICS
 from ..weaknesses import PlanSubject, compare
 from .deps import Deps
@@ -118,7 +121,7 @@ class Harness:
                 empty_account_draws=(
                     record.simulate.empty_account_draws if record.simulate else None
                 ),
-                # The plan's years on its mean path: logged, not reported (MVP1 step 3).
+                # The plan's years on its mean path (MVP1 step 3), which the phases read.
                 yearly=(
                     [year.model_dump(mode="json") for year in record.simulate.yearly]
                     if record.simulate
@@ -273,6 +276,26 @@ class Harness:
             base_weaknesses=runs[state.base_weaknesses],
             optimized_weaknesses=found,
         )
+        # The phases, when both simulations have yearly rows: judged at the need the
+        # optimizer judged the plans at, else the first row's.
+        try:
+            phases = from_runs(
+                runs[state.base_simulation],
+                simulated,
+                need=solution.need.judged_at if solution.need is not None else None,
+            )
+        except PhaseInputError as error:
+            raise HarnessError(f"the phases cannot be built: {error}") from error
+        if phases is not None:
+            comparison = comparison.model_copy(
+                update={
+                    "phases": phases.phases,
+                    "changes": phases.changes,
+                    "rollup": phases.rollup,
+                    "comparison_rules": COMPARISON_RULES_VERSION,
+                }
+            )
+        # Sums and year counts, never averages.
         self._log(state, "comparison", **comparison.model_dump(mode="json"))
         return {
             "runs": runs,

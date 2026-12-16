@@ -310,7 +310,9 @@ Not built:
 - **Scoring code over the run's logs.** Stage 2 of the prototype plan. `benchmark/mvp1/`
   has the converter from the retiree benchmark records to Owl cases, reports over the
   144 records, among them the interim weakness rules' scores (`weakness_table.md`) and
-  the explanation packet and guard on each record (`packet_table.md`), and a runner
+  the explanation packet and guard on each record (`packet_table.md`), over the 252
+  records the path outcomes (`path_table.md`) and the cashflow phases of each record
+  (`phase_table.md`), and a runner
   that runs the records into a log (`baseline.py`, logs in `logs/`, kept out of git)
   with a reader that totals the guard's decisions from it (`baseline_report.py`), and
   an internal page to look at a log plan by plan (`log_view.py`).

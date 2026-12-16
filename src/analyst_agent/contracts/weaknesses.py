@@ -3,6 +3,7 @@
 from typing import Literal
 
 from .common import Frozen
+from .phases import Phase, PhaseChange, Rollup
 
 Unit = Literal["percent", "points", "dollars", "dollars_per_year", "years", "count", "ratio"]
 Better = Literal["lower", "higher"]
@@ -101,7 +102,15 @@ class MetricChange(Frozen):
 
 
 class Comparison(Frozen):
-    """The optimized plan against the base plan, on the same market paths."""
+    """The optimized plan against the base plan, on the same market paths.
+
+    ``phases``, ``changes`` and ``rollup`` are the cashflow phases (`contracts.phases`):
+    each plan's figures by phase, how each line moved, and how the phases add up. Code
+    builds them from both simulations' yearly rows when the simulator computes them
+    (`analyst_agent.phases`), under the rules named by ``comparison_rules``; they are
+    empty, and ``comparison_rules`` None, otherwise. They are logged; nothing in the
+    explanation packet or the model's prompt reads them yet.
+    """
 
     plan_id: str
     primary_metric: str
@@ -109,6 +118,10 @@ class Comparison(Frozen):
     weaknesses: tuple[WeaknessChange, ...]
     unfunded_rate: float
     unfunded_run_id: str
+    phases: tuple[Phase, ...] = ()
+    changes: tuple[PhaseChange, ...] = ()
+    rollup: Rollup | None = None
+    comparison_rules: str | None = None
 
     def metric(self, name: str) -> MetricChange:
         return next(m for m in self.metrics if m.metric == name)

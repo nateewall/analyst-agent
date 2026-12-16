@@ -500,7 +500,9 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
     assert any(y["roth_conversion"] > 0 for y in years[1])
 
     # ... and reach nothing else: the same run on a simulator that drops them compares
-    # and says the same (with Owl's figures, an unfunded rate of zero among them).
+    # and says the same (with Owl's figures, an unfunded rate of zero among them). The
+    # comparison's phases, built from the rows since build step 2, are the exception;
+    # nothing in the packet reads them yet.
     class WithoutYears:
         def __init__(self, inner):
             self.inner, self.version = inner, inner.version
@@ -513,7 +515,11 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
     plain_deps = build_deps(settings, engines=engines, log=MemoryLog())
     plain = Analyst(plain_deps).run(job_loss_at_58_owl())
     assert plain.status == "answered"
-    assert plain.comparison == response.comparison
+    phase_fields = {"phases", "changes", "rollup", "comparison_rules"}
+    assert plain.comparison.model_dump(exclude=phase_fields) == response.comparison.model_dump(
+        exclude=phase_fields
+    )
+    assert response.comparison.phases and not plain.comparison.phases
     ids = {"request_id", "packet_id"}  # each run's own
     assert plain.claims.model_dump(exclude=ids) == response.claims.model_dump(exclude=ids)
     assert plain.text == response.text

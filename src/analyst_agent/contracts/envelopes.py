@@ -29,6 +29,9 @@ class Manifest(Frozen):
     # The date the engines treated as today, when it is pinned (YYYY-MM-DD); None when
     # the engines do not read the calendar or read the real date.
     planning_date: str | None = None
+    # The version of the rules code compares the two plans' phases by (the cut, the
+    # floors, the display rules); None on records written before it was kept.
+    comparison_rules: str | None = None
 
 
 class PlanRequest(Frozen):

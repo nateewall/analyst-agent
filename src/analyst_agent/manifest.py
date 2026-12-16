@@ -7,6 +7,7 @@ from .contracts import Manifest
 from .explain.claims import PACKET_VERSION
 from .explain.guard import GUARD_POLICY_VERSION
 from .harness.deps import Deps
+from .phases.rules import COMPARISON_RULES_VERSION
 
 try:
     HARNESS_VERSION = version("analyst-agent")
@@ -28,4 +29,5 @@ def build_manifest(deps: Deps) -> Manifest:
         guard_policy=GUARD_POLICY_VERSION,
         packet=PACKET_VERSION,
         planning_date=deps.engines.planning_date,
+        comparison_rules=COMPARISON_RULES_VERSION,
     )

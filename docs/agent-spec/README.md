@@ -11,7 +11,8 @@ weakness changed, and which weaknesses remain. The engines do the math, a suppli
 weakness library measures the weaknesses, code compares the plans and writes the
 claims, and the model only words them.
 
-A redesign of the explanation, approved in outline and not yet built, organises it by
+A redesign of the explanation, approved in outline and partly built (the engine's path
+outcomes and the phases themselves, which nothing in the packet reads yet), organises it by
 cashflow phase: what the optimized plan changed in each phase, what that did to income,
 brackets, tax and the plan's cover, and weaknesses as tags on those changes. See
 [`cashflow-phases.md`](cashflow-phases.md) for the design and
@@ -149,6 +150,23 @@ The improvement is the change in the rule's measure, in its unit and direction, 
 the relative improvement is that change as a share of the base value. A rule must
 measure both plans the same way; if it does not, the run fails as a bug.
 
+When both simulations have yearly rows (on Owl, since cashflow phases build step 2), the
+comparison also holds the plans' cashflow phases, built by code from the rows, the path
+outcomes and the mean-path estate alone (`analyst_agent.phases`, contracts in
+`contracts.phases`): `phases` (each phase's years, and each plan's sums and counts in it,
+never yearly averages), `changes` (each line on both plans, its floor and whether it moved
+higher, lower or not, the bracket in most years, the lead decision, any swap) and
+`rollup` (lifetime tax split at the first RMD year; `running_tax_below_after`, the last
+year the optimized plan's running tax is not below the base plan's, after which it is
+below for good; the estate before and after heirs' tax). `comparison_rules`
+names the rules they were built by (`phases-0.1`); with no rows, as on the stub, the
+three are empty and it is None. The two plans' rows must agree on the year, the ages and
+the need in every year, the path outcomes must cover the same paths, and the estate must
+be the last row's balances to the cent; if not, the run fails as a bug (`HarnessError`).
+They are logged on the `comparison` record; nothing in the explanation packet or the
+model's prompt reads them yet. The cut, the lines and the floors are in
+[`cashflow-phases.md`](cashflow-phases.md).
+
 ## Inputs and outputs
 
 ### Request
@@ -171,7 +189,7 @@ assumption.
 | `status` | Code | Answered, handed to advisor, or refused |
 | `reason_code` | Code | Why it was handed off or refused |
 | `note` | Engine, on a hand-off | What the engine could not do, for the advisor: for example "The fast simulator does not yet cover pension income, so this plan needs an advisor's review." |
-| `comparison` | Code | Every metric and weakness, base against optimized |
+| `comparison` | Code | Every metric and weakness, base against optimized, and the cashflow phases when the simulator gives yearly rows |
 | `claims` | Code | The explanation packet: the locked, tagged claims |
 | `text` | Agent, after the guard passes it | The explanation, or the code-written reply |
 | `standard_reply_used` | Guard | True when the code-written reply was sent: the agent's wording was blocked, the model declined, or its call failed |
@@ -295,8 +313,9 @@ phase that is being built:
   design reserves; no simulator fills them yet.
 
 All are optional: None from a simulator that does not report them, as the stub
-does. The run logs `paths` and `estate` on each simulation's `engine_run` record;
-nothing reads them yet. A simulator may also keep, for the simulations it ran last,
+does. The run logs `paths` and `estate` on each simulation's `engine_run` record, and
+since build step 2 the comparison's phases read them with the rows (see
+[Comparing the two plans](#comparing-the-two-plans)). A simulator may also keep, for the simulations it ran last,
 each path's tax paid to date and savings held at the start of every year
 (`engines.base.PathTrace`), read back by its `path_trace` (see `path_trace_of`). Owl
 keeps its last four simulations, so a run finds its own two unless other runs have
@@ -884,7 +903,8 @@ the model are all reached inside it. The scaffold uses no tracing service. Leave
 
 Every record carries the version manifest: model, serving, prompts, harness, engine
 build and contract version, weakness library version and contract version, guard
-policy, and the packet version (the claims code writes). A logged run can be rebuilt
+policy, the packet version (the claims code writes) and the comparison rules (the cut,
+floors and display rules the cashflow phases are built by). A logged run can be rebuilt
 and re-run, and the scoring code reads these records and nothing else.
 
 `ANALYST_AGENT_LOG=jsonl` appends each record as a JSON line to `ANALYST_AGENT_LOG_PATH`
@@ -1102,6 +1122,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-12 | A page to look at a log plan by plan, internal only (`benchmark/mvp1/log_view.py`): the model's wording beside the code-written reply, each guard check and item pinned to its claim and its words in the text (found by running the guard's own check again where no place is logged), and a visual per claim drawn from the logged rows. It draws the protected rule lines from the rule code at the version the log names and refuses a log of another version. It changes nothing in the run, the packet or the guard |
 | 2026-12-13 | Before the step 7 model run. A reply that came without usage, or text counted as no output tokens, is charged its worst case, as documented (LangChain had filled the usage with zeros, so it was charged nothing). The model policy refuses to start without an API key, or with one a request header cannot carry, where before each attempt failed as a connection error and was retried and charged; a request the client cannot build is not tried again, and is settled at nothing. Each hold in the ledger names its plan, and `reply_attempt` keeps the stop details and the reply's id (the report tallies refusal categories; the viewer shows them and the id). The baseline runner keeps the ledger with its logs and counts in spend they record that the ledger lacks, records the model's settings and the ledger entries of the run in `<name>.run.json`, refuses (before anything is counted or sent) to resume a log another policy or model wrote or that was sent to another endpoint or to one its history does not name, lists each invocation in the history before its first record, holds a lock so one name runs once at a time, and takes `--spread`. SIGTERM and SIGHUP stop it as an interrupt does: the history is written, each record already running is kept as it finishes for up to a minute, and those still running after are stopped and listed as abandoned; the model calls run in worker processes, each in a process group of its own, that ignore Ctrl-C, keep none of the runner's signal handlers (so a worker that dies stops the run instead of hanging it) and die with the runner. The calls go to the Anthropic API unless `ANALYST_AGENT_LLM_BASE_URL` names another endpoint: `ANTHROPIC_BASE_URL` and `ANTHROPIC_API_URL`, which a cloud session sets for its own calls, are no longer read, `ANTHROPIC_PROXY` is not read either, and the model policy refuses to start while `ANTHROPIC_CUSTOM_HEADERS` is set (the client would add those headers to every call) |
 | 2026-12-16 | Cashflow phases, build step 1. A simulation now returns each path's outcome (`SimulateResult.paths`: the plan year the path first falls short, none on a path counted as funded, including one funded only within the success tolerance; the cut it would need; whether it is funded under each stress) and the estate on the mean path before and after heirs' tax (`SimulateResult.estate`: the sum of the last row's balances to the cent, and that less the heirs' tax rounded to the cent, so equal when heirs owe nothing); both are optional and logged on `engine_run`. Each yearly row says whether its year is funded within the success tolerance (`TaxYear.funded_within_tolerance`) and reserves `wages`, `contributions` and `pretax_penalty_applies` for later steps. While `ANALYST_AGENT_PATH_TAX_DETAIL` is on (the default), the Owl simulator keeps each path's tax paid to date and savings at the start of each year, in today's dollars, in memory only (`PathTrace`, read with `path_trace_of`); it is never logged or put in the run state. Engine contract 0.5.0, weakness contract 0.4.0, Owl adapter 8 with replay5. No figure changed: the replay table's 288 plans are as committed before, and the new path table's 504 match the figures the design was measured on (a run of the same records kept outside the repository; the 288 plans the two tables share are also checked by `benchmark/mvp1/test_mvp1_reports.py`). `benchmark/mvp1/path_table.py` over the 252 records: the path outcomes reproduce success, shortfall severity and the three stress risks exactly for both plans of every record; the result is the same with the switch on and off; a simulation takes the same time either way (in all, 0.4% less with it on, within the run-to-run noise); on each spec's first record (36 simulations) the switch adds about 0.5 MB to a simulation's peak memory; the logged path outcomes take 16 to 26 KB a simulation (median about 20 KB), more than the spec's first estimate |
+| 2026-12-16 | Cashflow phases, build step 2. The comparison holds the two plans' cashflow phases when both simulations have yearly rows (`Comparison.phases`, `changes`, `rollup`, under `comparison_rules` `phases-0.1`, also on the manifest), built by code from the rows, the path outcomes and the mean-path estate (`analyst_agent.phases`: `cut`, `figures`, `rules`); nothing in the packet reads them yet. The harness fails the run when the plans' rows disagree on the year, the ages or the need. A dollar line has moved when the plans differ by more than $500 (a yearly line on its yearly average), the effective rate by more than half a point and paths funded by more than 0.5% of the paths, the last two placeholders. `benchmark/mvp1/phase_table.py` over the 252 records: the identities hold on every record (taxable income within a cent, total tax within 0.0201 of its parts, the phases' tax within a cent of lifetime tax, the phases partition the years); every count no floor decides is the design's (1,055 phases, 64 merged one-year partial-benefit phases, no marker that differs, 69 swaps); the spec's three worked examples are reproduced figure for figure. Under the $500 floor 965 phases changed (936 under the outline's floors) and 998 are told in the prose (986); lifetime tax is lower on 216 plans, higher on 35 and about the same on 1 (211, 24 and 17); the estate after heirs' tax is higher on 195 and about the same on 57, as before. The owner kept the tax-detail switch on |
 
 ### Still open
 
