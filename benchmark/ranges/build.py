@@ -3,9 +3,11 @@
 
 Reads the P1 dials and constraints from references/claims.md and the P7 blocks from
 references/composites.md, applies each slot's settings (as the catalog's slot notes
-describe them), writes one Markdown file per permutation with the skill's three YAML
-blocks, plus separate record_params and label YAML files, and validates each with
-scripts/check_output.py.
+describe them), and builds the five shortfall drivers per household cell from
+references/shortfall.md (P1, P2, P3 and P8 for every cell, P5 on one cell per claim, P7
+where a composite names the cell). It writes one Markdown file per permutation with the
+skill's three YAML blocks, plus separate record_params and label YAML files, and
+validates each with scripts/check_output.py.
 
 Usage: python build.py [--skill PATH] [--out DIR]
 """
@@ -265,6 +267,22 @@ CLAIMS = {
     ),
 }
 WORKING = {"CU", "TC", "CC", "RM", "RP", "IN", "EA"}
+
+# The five shortfall drivers, built per household cell from references/shortfall.md.
+# Opportunities live in each cell's catalog block; P5 runs on one cell per claim.
+_SHORTFALL_SECONDARY = [
+    {"id": "median_shortfall", "role": "secondary", "expected": "present"},
+    {"id": "shortfall_risk", "role": "secondary", "expected": "present"},
+]
+SHORTFALL = {
+    "LS": dict(test="low_savings_rate", p8="contribution_pre", p5="WS"),
+    "ES": dict(test="elevated_spending", p8="health_expenses", p5="WS"),
+    "LB": dict(test="low_balance", p8="balance_pre", p5="WS"),
+    "UB": dict(test="underfunded_bridge", p8="ss_age", p5="PS"),
+    "UE": dict(test="underfunded_early_retirement", p8="balance_taxable", p5="WS"),
+}
+for _m in SHORTFALL.values():
+    _m.update(secondary=_SHORTFALL_SECONDARY, opps=[], interactions=[])
 MONEY_SCALE = [
     "salary",
     "ss_income",
@@ -300,6 +318,14 @@ def load_catalog(skill: Path):
         d = yaml.safe_load(b)
         if isinstance(d, dict) and "claim" in d:
             comp[d["claim"]] = d
+    path = skill / "references" / "shortfall.md"
+    if path.exists():
+        for b in re.findall(r"```yaml\n(.*?)```", path.read_text(), re.S):
+            d = yaml.safe_load(b)
+            if isinstance(d, dict) and "claim" in d and "partner" in d:
+                comp[d["claim"]] = d
+            elif isinstance(d, dict) and "cell" in d:
+                out[(d["code"], d["cell"])] = d
     return out, comp
 
 
@@ -307,16 +333,22 @@ def load_catalog(skill: Path):
 
 
 class Spec:
-    def __init__(self, code, slot, cat):
-        self.code, self.slot = code, slot
-        self.meta = CLAIMS[code]
-        self.persona = self.meta["persona"]
-        self.helpers = copy.deepcopy(cat["helpers"])
-        self.fields = copy.deepcopy(cat["fields"])
-        self.constraints = list(cat["constraints"])
-        self.assumptions = [
-            f"Built from the {code} P1 dials in references/claims.md, then the P{slot} settings."
-        ]
+    def __init__(self, code, slot, cat, cell=None):
+        self.code, self.slot, self.cell = code, slot, cell
+        if cell:
+            self.meta = SHORTFALL[code]
+            self.persona = cat["persona"]
+            base = cat["p1"]
+            where = f"the {code} {cell} P1 dials in references/shortfall.md"
+        else:
+            self.meta = CLAIMS[code]
+            self.persona = self.meta["persona"]
+            base = cat
+            where = f"the {code} P1 dials in references/claims.md"
+        self.helpers = copy.deepcopy(base.get("helpers") or {})
+        self.fields = copy.deepcopy(base["fields"])
+        self.constraints = list(base["constraints"])
+        self.assumptions = [f"Built from {where}, then the P{slot} settings."]
         self.label = dict(
             scenarios=[
                 {
@@ -327,7 +359,7 @@ class Spec:
                 }
             ]
             + copy.deepcopy(self.meta["secondary"]),
-            opportunities=copy.deepcopy(self.meta["opps"]),
+            opportunities=copy.deepcopy(base.get("opportunities") or self.meta["opps"]),
             interactions=copy.deepcopy(self.meta["interactions"]),
             difficulty=1,
             traps=[],
@@ -433,7 +465,7 @@ class Spec:
         for h in list(self.helpers):
             if h not in names_used:
                 del self.helpers[h]
-        perm = f"{self.code}-{self.slot}"
+        perm = f"{self.code}-{self.slot}" + (f"-{self.cell}" if self.cell else "")
         params = {
             "permutation": perm,
             "claim": self.meta["test"],
@@ -803,7 +835,44 @@ def p8(s: Spec):
     s.label.update(opportunities=[], difficulty=3, expected_verdict="needs_data")
 
 
-def build(code, slot, cat, comp):
+def apply_cell_slot(s: Spec, block: dict):
+    """P2 or P3 for a shortfall-driver cell: the catalog gives the dials that move."""
+    for k, v in (block.get("set") or {}).items():
+        s.set(**{k: copy.deepcopy(v)})
+    if "constraints" in block:
+        s.constraints = list(block["constraints"])
+    prim = s.label["scenarios"][0]
+    if s.slot == 2:
+        prim["strength"] = "marginal"
+        if "opportunities" in block:
+            s.label["opportunities"] = copy.deepcopy(block["opportunities"])
+        s.label.update(difficulty=2, expected_verdict="marginal")
+    else:
+        prim["expected"] = "absent"
+        prim.pop("strength", None)
+        s.label["scenarios"] = [prim] + copy.deepcopy(block.get("secondary") or [])
+        s.label.update(opportunities=[], difficulty=3, expected_verdict="accepted")
+    if block.get("note"):
+        s.assumptions.append(f"P{s.slot}: {block['note']}")
+
+
+def build_cell(code, slot, cell, cat, comp):
+    block = cat[(code, cell)]
+    s = Spec(code, slot, block, cell)
+    if slot in (2, 3):
+        apply_cell_slot(s, block[f"p{slot}"])
+    elif slot == 5:
+        p5(s)
+    elif slot == 7:
+        p7(s, comp)
+    elif slot == 8:
+        p8(s)
+    return s
+
+
+def build(code, slot, cat, comp, cell=None):
+    if cell:
+        return build_cell(code, slot, cell, cat, comp)
     s = Spec(code, slot, cat[code])
     if slot == 2:
         p2(s)
@@ -822,12 +891,22 @@ def build(code, slot, cat, comp):
     return s
 
 
-def plan():
+def plan(cat, comp):
     for code in CLAIMS:
         for slot in range(1, 9):
             if (slot == 6 and code not in ("RP", "GI")) or (slot == 7 and code == "BU"):
                 continue
-            yield code, slot
+            yield code, slot, None
+    for code, meta in SHORTFALL.items():
+        cells = [cell for (c, cell) in cat if c == code]
+        for cell in cells:
+            for slot in (1, 2, 3):
+                yield code, slot, cell
+            if cell == meta["p5"]:
+                yield code, 5, cell
+            if comp.get(code, {}).get("cell") == cell:
+                yield code, 7, cell
+            yield code, 8, cell
 
 
 class Dumper(yaml.SafeDumper):
@@ -890,8 +969,8 @@ def main():
     ride = load_ride_alongs(Path(__file__).resolve().parent / "ride_alongs.yaml")
     check = skill / "scripts" / "check_output.py"
     rows, failures = [], 0
-    for code, slot in plan():
-        s = build(code, slot, cat, comp)
+    for code, slot, cell in plan(cat, comp):
+        s = build(code, slot, cat, comp, cell)
         params, label = s.finish()
         perm = params["permutation"]
         add_ride_alongs(label, ride.get(perm, []))

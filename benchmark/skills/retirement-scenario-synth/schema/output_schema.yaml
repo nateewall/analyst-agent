@@ -17,7 +17,7 @@ output_blocks:
     type: mapping
     required: true
     top_level_keys:
-      permutation:    {type: string, pattern: "^(IV|CU|BU|TC|CC|SR|RM|RP|IN|EA|BR|GI)-[1-8]$"}
+      permutation:    {type: string, pattern: "^(IV|CU|BU|TC|CC|SR|RM|RP|IN|EA|BR|GI|LS|ES|LB|UB|UE)-[1-8](-(WS|WM|PS|PM)(-H)?)?$"}
       claim:          {type: string, note: "test id matching the code"}
       persona:        {type: string}
       as_of:          {type: string, fixed: "2026-01"}

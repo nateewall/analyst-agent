@@ -225,6 +225,7 @@ class Screen:
             pre -= rmd
             gains = pre_d = 0.0
             wages_net = 0.0
+            unmet = 0.0
             if working:
                 pre += (
                     f("contribution_pre") + (f("match_percent") + f("profit_share_percent")) * sal
@@ -251,7 +252,10 @@ class Screen:
                     roth -= d
                     rem -= d
                 if rem > 0:
-                    hsa -= min(hsa, rem)
+                    d = min(hsa, rem)
+                    hsa -= d
+                    rem -= d
+                unmet = max(0.0, rem)
             ss = f("ss_income") if y >= self.claim_year() else 0.0
             other = wages_net + pre_d + rmd + inh_d + yield_ + gains
             tss, prov = tax.taxable_social_security(other, ss, self.status(), 1.0)
@@ -276,6 +280,7 @@ class Screen:
                 prov=prov,
                 inh_d=inh_d,
                 rmd=rmd,
+                unmet=unmet,
             )
             pre, roth, taxable, hsa, inh = (x * (1 + G) for x in (pre, roth, taxable, hsa, inh))
         return rows
@@ -372,6 +377,66 @@ class Screen:
 
         sp = self.spouse_age(y) if self.married() else None
         return A.payout_rate(self.age(y), sp)
+
+    # ------------------------------------------------------------ shortfall drivers
+    def savings_rate(self):
+        """All yearly saving, employer money included, as a share of salary (0 if retired)."""
+        if self.f("retirement_year") < 2026 or not self.f("salary"):
+            return 0.0
+        sal = self.f("salary")
+        employee = (
+            self.f("contribution_pre")
+            + self.f("contribution_roth")
+            + self.f("contribution_hsa")
+            + self.f("contributions_taxable")
+        )
+        employer = (self.f("match_percent") + self.f("profit_share_percent")) * sal
+        return (employee + employer) / sal
+
+    def multiple_target(self, a):
+        """Savings-to-salary guideline: 1x at 30, 3x at 40, 6x at 50, 8x at 60, 10x at 67."""
+        pts = [(22, 0.0), (30, 1.0), (40, 3.0), (50, 6.0), (60, 8.0), (67, 10.0)]
+        if a <= pts[0][0]:
+            return 0.0
+        for (a0, m0), (a1, m1) in zip(pts, pts[1:], strict=False):
+            if a <= a1:
+                return m0 + (m1 - m0) * (a - a0) / (a1 - a0)
+        return 10.0
+
+    def salary_multiple(self):
+        sal = self.f("salary") or 1.0
+        bal = (
+            self.f("balance_pre")
+            + self.f("balance_roth")
+            + self.f("balance_taxable")
+            + self.f("balance_hsa")
+        )
+        return bal / sal
+
+    def balance_ratio(self):
+        """salary_multiple() against the guideline for age in 2026."""
+        target = self.multiple_target(self.age(2026))
+        return self.salary_multiple() / target if target else 9.99
+
+    def spending_ratio(self):
+        return (self.f("expenses") + self.f("health_expenses")) / (self.f("salary") or 1.0)
+
+    def savings_need_ratio(self):
+        need = self.f("expenses") + self.f("health_expenses") - self.f("ss_income")
+        return need / (self.f("salary") or 1.0)
+
+    def bridge_years(self):
+        return max(0, self.claim_year() - self.first_retired_year())
+
+    def retirement_age(self):
+        return self.f("retirement_year") - self.f("birth_year")
+
+    def median_depletion_year(self):
+        """First year the screen projection cannot meet spending (planning_year + 1 if none)."""
+        for y, r in self.proj.items():
+            if r["unmet"] > 1:
+                return y
+        return self.f("planning_year") + 1
 
     def penalty_free_years(self):
         s = self._row(self.first_retired_year())["start"]

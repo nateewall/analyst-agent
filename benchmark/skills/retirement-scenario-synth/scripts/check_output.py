@@ -68,8 +68,13 @@ CLAIMS = {
     "EA": "early_access",
     "BR": "ss_bridge",
     "GI": "income_floor_gap",
+    "LS": "low_savings_rate",
+    "ES": "elevated_spending",
+    "LB": "low_balance",
+    "UB": "underfunded_bridge",
+    "UE": "underfunded_early_retirement",
 }
-RIDE_ALONG = {"tax_torpedo", "irmaa_cross", "hsa_gap", "niit", "earnings_test"}
+RIDE_ALONG = {"tax_torpedo", "irmaa_cross", "hsa_gap", "niit", "earnings_test", "median_shortfall"}
 SCENARIO_IDS = set(CLAIMS.values()) | RIDE_ALONG
 YEAR_SYMBOLS = {
     "retirement_year",
@@ -131,6 +136,15 @@ SCREEN_FUNCTIONS = {
     "taxable_exhausted_year",
     "guaranteed_coverage",
     "annuity_payout_rate",
+    "savings_rate",
+    "multiple_target",
+    "salary_multiple",
+    "balance_ratio",
+    "spending_ratio",
+    "savings_need_ratio",
+    "bridge_years",
+    "retirement_age",
+    "median_depletion_year",
 }
 EXPR_WORDS = {
     "and",
@@ -389,7 +403,8 @@ def check_params(params, rep: Report) -> tuple[str | None, int | None, str | Non
         rep.error("record_params.as_of: must be 2026-01")
 
     perm = str(params.get("permutation", ""))
-    m = re.fullmatch(r"([A-Z]{2})-([1-8])", perm)
+    # CODE-slot, or CODE-slot-CELL for the household-cell specs (CELL: WS, WM, PS, PM, PS-H ...)
+    m = re.fullmatch(r"([A-Z]{2})-([1-8])(?:-(?:WS|WM|PS|PM)(?:-H)?)?", perm)
     code = slot = None
     if not m or m.group(1) not in CLAIMS:
         rep.error(

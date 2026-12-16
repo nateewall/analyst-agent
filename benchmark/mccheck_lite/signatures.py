@@ -131,6 +131,61 @@ FIELDS_READ = {
         "planning_year",
         "annuity_ok",
     ],
+    "median_shortfall": [
+        "salary",
+        "retirement_year",
+        "birth_year",
+        "ss_income",
+        "ss_age",
+        "expenses",
+        "health_expenses",
+        "balance_pre",
+        "balance_roth",
+        "balance_taxable",
+        "balance_hsa",
+        "contribution_pre",
+        "contributions_taxable",
+        "planning_year",
+    ],
+    "low_savings_rate": [
+        "salary",
+        "retirement_year",
+        "contribution_pre",
+        "contribution_roth",
+        "contribution_hsa",
+        "contributions_taxable",
+        "match_percent",
+        "profit_share_percent",
+    ],
+    "elevated_spending": ["retirement_year", "expenses", "health_expenses", "salary", "ss_income"],
+    "low_balance": [
+        "retirement_year",
+        "birth_year",
+        "salary",
+        "balance_pre",
+        "balance_roth",
+        "balance_taxable",
+        "balance_hsa",
+    ],
+    "underfunded_bridge": [
+        "retirement_year",
+        "ss_age",
+        "birth_year",
+        "balance_pre",
+        "balance_roth",
+        "balance_taxable",
+        "expenses",
+        "health_expenses",
+    ],
+    "underfunded_early_retirement": [
+        "retirement_year",
+        "birth_year",
+        "balance_taxable",
+        "balance_hsa",
+        "balance_pre",
+        "expenses",
+        "health_expenses",
+    ],
     "ss_bridge": [
         "ss_age",
         "ss_income",
@@ -371,6 +426,141 @@ def income_floor_gap(c: Ctx):
     return after >= c.success + 0.05, (
         f"coverage {coverage:.0%}, success {c.success:.2f}->{after:.2f}, "
         f"premium {fix.annuity_premium:,.0f}"
+    )
+
+
+# ---------------------------------------------------------------- shortfall drivers
+SAVINGS_LINE = 0.15  # total saving, employer money included, as a share of salary
+SPENDING_LINE = 0.80  # Fidelity standard replacement target
+SAVINGS_NEED_LINE = 0.45  # share of income savings must replace at the standard target
+BALANCE_LINE = 0.75  # share of the age multiple (1x at 30 ... 10x at 67)
+FIX_SHARE = 0.5  # a fix "works" when it at least halves the median-path shortfall
+
+
+def depletion_year(res, planning_year):
+    for r in res.rows:
+        if r["unmet"] > 1 and r["year"] < planning_year:
+            return r["year"]
+    return None
+
+
+def _fix_works(c: Ctx, *fixes):
+    base = c.res.shortfall
+    best = min(f.shortfall for f in fixes)
+    return best <= FIX_SHARE * base, best
+
+
+def median_shortfall(c: Ctx):
+    y = depletion_year(c.res, c.rec["planning_year"])
+    if y is None:
+        return False, "lasts to the planning year"
+    return True, f"runs out in {y} (age {y - c.rec['birth_year']})"
+
+
+def _shortfall_gate(c: Ctx):
+    y = depletion_year(c.res, c.rec["planning_year"])
+    return y, (f"runs out at {y - c.rec['birth_year']}" if y else "no median shortfall")
+
+
+# The five cause tests diagnose households still working in 2026 (retirement_year is the
+# last year with wages); a retiree's spending against a last salary is shortfall_risk's job.
+def _retired(c: Ctx):
+    return c.rec["retirement_year"] < 2026
+
+
+def low_savings_rate(c: Ctx):
+    rec = c.rec
+    if _retired(c):
+        return False, "retired"
+    rate = c.screen.savings_rate()
+    if rate >= SAVINGS_LINE:
+        return False, f"saving {rate:.0%}"
+    y, why = _shortfall_gate(c)
+    if y is None:
+        return False, f"saving {rate:.0%}, {why}"
+    fix = project(rec, Options(extra_taxable_saving=(SAVINGS_LINE - rate) * rec["salary"]))
+    ok, left = _fix_works(c, fix)
+    return ok, f"saving {rate:.0%}, {why}, fix leaves {left:,.0f} of {c.res.shortfall:,.0f}"
+
+
+def elevated_spending(c: Ctx):
+    rec = c.rec
+    if _retired(c):
+        return False, "retired"
+    ratio, need = c.screen.spending_ratio(), c.screen.savings_need_ratio()
+    if ratio <= SPENDING_LINE or need <= SAVINGS_NEED_LINE:
+        return False, f"spending {ratio:.0%} of salary, savings must cover {need:.0%}"
+    y, why = _shortfall_gate(c)
+    if y is None:
+        return False, f"spending {ratio:.0%}, {why}"
+    spend = rec["expenses"] + rec["health_expenses"]
+    target = min(
+        spend,
+        SPENDING_LINE * rec["salary"],
+        rec["ss_income"] + SAVINGS_NEED_LINE * rec["salary"],
+    )
+    fix = project(rec, Options(spend_override=target))
+    ok, left = _fix_works(c, fix)
+    return ok, f"spending {ratio:.0%}, {why}, fix leaves {left:,.0f} of {c.res.shortfall:,.0f}"
+
+
+def low_balance(c: Ctx):
+    rec = c.rec
+    if _retired(c):
+        return False, "retired"
+    ratio = c.screen.balance_ratio()
+    if ratio >= BALANCE_LINE:
+        return False, f"balance {ratio:.0%} of the age multiple"
+    y, why = _shortfall_gate(c)
+    if y is None:
+        return False, f"balance {ratio:.0%}, {why}"
+    fixes = [
+        project(rec, Options(extra_taxable_saving=0.05 * rec["salary"])),
+        project(rec, Options(retire_later=2)),
+    ]
+    ok, left = _fix_works(c, *fixes)
+    return ok, f"balance {ratio:.0%}, {why}, fix leaves {left:,.0f} of {c.res.shortfall:,.0f}"
+
+
+def underfunded_bridge(c: Ctx):
+    rec, s = c.rec, c.screen
+    if _retired(c):
+        return False, "retired"
+    bridge = s.bridge_years()
+    if bridge < 3:
+        return False, f"{bridge} bridge years"
+    y, why = _shortfall_gate(c)
+    if y is None:
+        return False, f"{bridge} bridge years, {why}"
+    if y > s.claim_year() + 5:
+        return False, f"{bridge} bridge years, but runs out well after claiming ({y})"
+    first_age = s.first_retired_year() - rec["birth_year"]
+    fixes = [
+        project(rec, Options(retire_later=min(bridge, 3))),
+        project(rec, Options(claim_age=float(max(62, first_age)))),
+    ]
+    ok, left = _fix_works(c, *fixes)
+    return ok, f"{bridge} bridge years, {why}, fix leaves {left:,.0f} of {c.res.shortfall:,.0f}"
+
+
+def underfunded_early_retirement(c: Ctx):
+    rec, s = c.rec, c.screen
+    if _retired(c):
+        return False, "retired"
+    ret_age = s.retirement_age()
+    first_age = s.first_retired_year() - rec["birth_year"]
+    if ret_age >= 55 or first_age >= 59.5:
+        return False, f"separates at {ret_age}"
+    penalised = [r for r in c.rows(True) if r["age"] < 59.5 and r["penalty"] > 0]
+    if not penalised:
+        return False, f"separates at {ret_age}, no penalized years"
+    y, why = _shortfall_gate(c)
+    if y is None:
+        return False, f"{len(penalised)} penalized years, {why}"
+    fix = project(rec, Options(retire_later=55 - ret_age))
+    ok, left = _fix_works(c, fix)
+    return ok, (
+        f"{len(penalised)} penalized years, {why}, fix leaves {left:,.0f} of {c.res.shortfall:,.0f}"
     )
 
 
