@@ -91,7 +91,11 @@ class TaxYear(Frozen):
     - Spending: ``need`` (what the year must fund), ``spending`` (what it funded) and
       ``funded`` (whether spending met the need, within the simulator's own precision;
       not the looser tolerance a simulated path is judged by, so a year can show as
-      unfunded on a path that counts as funded).
+      unfunded on a path that counts as funded). ``funded_within_tolerance`` says
+      whether the year's spending reached the need less that tolerance. It is the
+      row's own test, not the path's: a path is judged on a replay of its own at the
+      lowered need. It is true wherever ``funded`` is, and None from a simulator that
+      does not judge it.
     - Income and draws: gross ``social_security``, ``other_income`` (other income the
       plan states, such as royalties; the Owl replay hands off plans with pensions or
       annuities), the year's required minimum distribution (``rmd``),
@@ -138,6 +142,10 @@ class TaxYear(Frozen):
       59 1/2 it also pays the 10% penalty, and a state may treat the two differently.
     - Balances at the end of the year: ``taxable_balance``, ``tax_deferred_balance``,
       ``roth_balance`` and ``hsa_balance``.
+    - For years with someone still working, which no simulator fills yet (None):
+      ``wages`` and ``contributions`` (to the plan's accounts, all kinds), and
+      ``pretax_penalty_applies`` (whether a pre-tax withdrawal that year would pay the
+      early-withdrawal penalty).
     """
 
     year: int
@@ -185,6 +193,44 @@ class TaxYear(Frozen):
     tax_deferred_balance: float
     roth_balance: float
     hsa_balance: float
+    funded_within_tolerance: bool | None = None
+    wages: float | None = None
+    contributions: float | None = None
+    pretax_penalty_applies: bool | None = None
+
+
+class SimulatedPaths(Frozen):
+    """What each simulated path did, in the market set's path order.
+
+    ``first_short_plan_year`` is the plan year (0 for the first) in which the path first
+    fell short of the need, or None when the path counts as funded, including a path
+    funded only within the simulator's tolerance. ``shortfall`` is the share of the need
+    the path would have to cut to be funded (0 on a funded path). On the first
+    ``stress_paths`` paths, ``stress_funded`` says whether the path is funded under each
+    stress the simulator applies (for Owl: ``healthcare``, ``early`` and ``inflation``).
+
+    They reproduce the simulator's own metrics by the definitions it states: for Owl,
+    the probability of success is the share of paths with no short year, the shortfall
+    severity is the median ``shortfall`` over failing paths, and each stress risk is the
+    unstressed funded share on the stress paths less the stressed one.
+    """
+
+    first_short_plan_year: tuple[int | None, ...]
+    shortfall: tuple[float, ...]
+    stress_paths: int = 0
+    stress_funded: dict[str, tuple[bool, ...]] = Field(default_factory=dict)
+
+
+class MeanPathEstate(Frozen):
+    """The estate a plan ends with on its mean path, in today's dollars to the cent:
+    ``before_heirs_tax`` (the balances after the last year, the same as the last
+    `TaxYear`'s four) and ``after_heirs_tax`` (what heirs keep once the simulator has
+    taxed the balances heirs pay income tax on). The two differ by the heirs' tax to the
+    cent: never is ``after_heirs_tax`` the larger, and they are equal when heirs owe
+    nothing."""
+
+    before_heirs_tax: float
+    after_heirs_tax: float
 
 
 class SimulateResult(Frozen):
@@ -200,6 +246,9 @@ class SimulateResult(Frozen):
     one row a year from the plan's first; empty otherwise. They do not depend on the
     market set. They are logged, not reported: nothing in the explanation packet or
     the model's prompt reads them yet.
+    ``paths`` is what each simulated path did (`SimulatedPaths`) and ``estate`` the
+    estate on the mean path (`MeanPathEstate`), from a simulator that reports them (the
+    Owl replay); None otherwise. Both are logged; nothing reads them yet.
     """
 
     plan_id: str
@@ -209,6 +258,8 @@ class SimulateResult(Frozen):
     unfunded_rate: float = 0.0
     empty_account_draws: dict[str, float] = Field(default_factory=dict)
     yearly: tuple[TaxYear, ...] = ()
+    paths: SimulatedPaths | None = None
+    estate: MeanPathEstate | None = None
 
 
 class RunRecord(Frozen):

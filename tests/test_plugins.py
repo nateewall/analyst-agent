@@ -79,6 +79,16 @@ def test_the_market_set_is_the_run_set_on_owl_too():
     assert Settings.from_env(chosen).market_set == "owl-mc-v0"
 
 
+def test_the_path_tax_detail_switch_is_on_unless_turned_off():
+    assert Settings.from_env({}).path_tax_detail is True
+    assert Settings.from_env({"ANALYST_AGENT_PATH_TAX_DETAIL": ""}).path_tax_detail is True
+    for text, value in (("on", True), ("TRUE", True), ("1", True), ("off", False), ("0", False)):
+        env = {"ANALYST_AGENT_PATH_TAX_DETAIL": text}
+        assert Settings.from_env(env).path_tax_detail is value, text
+    with pytest.raises(ValueError, match="ANALYST_AGENT_PATH_TAX_DETAIL"):
+        Settings.from_env({"ANALYST_AGENT_PATH_TAX_DETAIL": "maybe"})
+
+
 def test_blank_variables_mean_the_default():
     settings = Settings.from_env({"ANALYST_AGENT_POLICY": "", "ANALYST_AGENT_MAX_TOKENS": " "})
     assert (settings.policy, settings.max_tokens) == ("scripted", 16_000)
@@ -155,8 +165,8 @@ def test_the_serving_label_goes_on_the_manifest():
 # without its descriptions). A shape that changes without a new version fails here:
 # give the contract a new version and record the new digest.
 PUBLISHED = {
-    "engines": ("0.4.0", "81ff7d24870b0ab0"),
-    "weaknesses": ("0.3.0", "e256fbfe6c8a7d3b"),
+    "engines": ("0.5.0", "8e35beedb34f8710"),
+    "weaknesses": ("0.4.0", "3517329be9a13233"),
     "llm_gateway": ("draft-1", "ff0755e615597242"),
 }
 
@@ -176,7 +186,8 @@ def _shape(schema):
 
 def test_a_published_contract_changes_shape_only_with_its_version(capsys):
     # A supplied weakness library reads PlanSubject, the simulation included: the rows
-    # added to SimulateResult in engine contract 0.4.0 also made weakness contract 0.2.0.
+    # added to SimulateResult in engine contract 0.4.0 also made weakness contract 0.2.0,
+    # and the path outcomes and estate of engine contract 0.5.0 made weakness 0.4.0.
     assert main(["contracts"]) == 0
     published = json.loads(capsys.readouterr().out)
     for name, expected in PUBLISHED.items():

@@ -18,7 +18,10 @@ which runs against whatever ``ANALYST_AGENT_WEAKNESSES`` selects):
    are on the run's market set. Since contract 0.2.0 (engine contract 0.4.0) it may
    also carry the plan's years on its mean path (`SimulateResult.yearly`, see
    `contracts.TaxYear`): they do not depend on the market set, and they are empty when
-   the simulator does not compute them.
+   the simulator does not compute them. Since contract 0.4.0 (engine contract 0.5.0)
+   it may also carry what each path did (`SimulateResult.paths`) and the estate on the
+   mean path (`SimulateResult.estate`); both are None when the simulator does not
+   report them.
 5. Keep its threshold to itself. ``present`` is its verdict; the threshold is a
    protected assumption and never appears in a measure.
 6. Optionally give the measure words with no figure (``text``, a `WeaknessText`, since
@@ -45,7 +48,7 @@ from ..contracts import (
 )
 from ..placeholders import PROTECTED_TERMS
 
-WEAKNESS_CONTRACT_VERSION = "0.3.0"
+WEAKNESS_CONTRACT_VERSION = "0.4.0"
 _DIGIT = re.compile(r"\d")
 # A number or a fraction in words. "One" alone is a word ("one more dollar"); before a
 # unit or a fraction it is a number.

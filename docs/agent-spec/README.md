@@ -1,6 +1,6 @@
 # Analyst agent spec
 
-As of 2026-12-11. This is the spec the scaffold in this repository is built from. It
+As of 2026-12-16. This is the spec the scaffold in this repository is built from. It
 stands on its own. The plan to run and tune the agent is in
 [`docs/prototype-plan`](../prototype-plan/README.md).
 
@@ -225,7 +225,7 @@ factory. Every implementation must:
 
 `tests/contract/test_engine_contract.py` checks these against whichever engines are
 configured, with no figures named, so it passes unchanged on the stub, Owl and the
-supplied engines. The engine contract is version 0.4.0. A simulator may also report
+supplied engines. The engine contract is version 0.5.0. A simulator may also report
 `SimulateResult.empty_account_draws` (see Owl below); it is optional and logged only.
 
 Since contract 0.4.0 a simulator may also report `SimulateResult.yearly`: the plan's
@@ -269,6 +269,44 @@ contract's version changes with its shape (`tests/test_plugins.py`). The engine'
 version names the rule (`REPLAY_VERSION`, replay3-v0hb0hr20261209). On 2026-12-10 V0h's
 top-up changed (below) and the contract did not, so only the engine's version moved
 (replay4-v0hb0hr20261210).
+
+Since contract 0.5.0 (cashflow phases, build step 1) a simulator may also report what
+each simulated path did and the estate on the mean path, for the comparison by cashflow
+phase that is being built:
+
+- `SimulateResult.paths` (`SimulatedPaths`), in the market set's path order: the plan
+  year in which each path first fell short of the need (none on a path that counts as
+  funded, including one funded only within the simulator's tolerance), the share of
+  the need it would have to cut, and, on the stress paths, whether it is funded under
+  each stress. They must reproduce the simulator's own metrics by the definitions it
+  states: on Owl the share of paths with no short year is the probability of success,
+  the median cut over failing paths is the shortfall severity, and each stress risk is
+  the unstressed funded share on the stress paths less the stressed one.
+- `SimulateResult.estate` (`MeanPathEstate`): the estate on the mean path, before
+  heirs' tax (the last row's four balances) and after it (what heirs keep once the
+  simulator has taxed what heirs pay income tax on), so no other part of the agent
+  holds the heirs' rate. The two differ by the heirs' tax to the cent, so what heirs keep
+  is never the larger, and the two are equal when heirs owe nothing.
+- `TaxYear.funded_within_tolerance`: whether the year's spending reached the need
+  less the tolerance a simulated path is judged by. It is the row's own test, not the
+  path's: a path is judged on a replay of its own at the lowered need. It is true
+  wherever `funded` is. Three more fields, `wages`,
+  `contributions` and `pretax_penalty_applies`, are for the working-years phases the
+  design reserves; no simulator fills them yet.
+
+All are optional: None from a simulator that does not report them, as the stub
+does. The run logs `paths` and `estate` on each simulation's `engine_run` record;
+nothing reads them yet. A simulator may also keep, for the simulations it ran last,
+each path's tax paid to date and savings held at the start of every year
+(`engines.base.PathTrace`), read back by its `path_trace` (see `path_trace_of`). Owl
+keeps its last four simulations, so a run finds its own two unless other runs have
+simulated more than two plans since; the reader then returns None.
+That trace is never on a result, so it is never logged and never in the run's state.
+On Owl it is kept behind `ANALYST_AGENT_PATH_TAX_DETAIL` (on by default; off changes no
+figure). The weakness contract moved with it (0.4.0), because the subject a weakness
+library reads embeds the simulation. The engine's version is
+owl-2026.11.19+adapter8+replay5-v0hb0hr20261210: neither rule changed, and every
+figure is the same as before.
 
 An engine package that supports scenarios also sets `Engines.counterfactual`, so one
 plug-in serves the counterfactual tools too. Its base scenario must reproduce
@@ -555,7 +593,11 @@ both; `uv sync --group owl` installs Owl. The adapter is `src/analyst_agent/engi
     need. The floor beyond later medical costs keeps back what those years will use: on
     the mean path no year from 65, on any record, draws less from the HSA than Owl
     planned, and SR-5_r0's last year draws Owl's $12,068 and funds 98.9% of the need.
-    `tax_check.md` compares the three floors (beyond medical costs, even, none).
+    `tax_check.md` compares the three floors (beyond medical costs, even, none). Since
+    replay5 each row also says whether its year is funded within the tolerance a path
+    is judged by (`funded_within_tolerance`), and the same replay gives the estate the
+    plan ends with on the mean path, before and after heirs' tax
+    (`SimulateResult.estate`).
   - **Checked against Owl** over the 144 benchmark records
     (`benchmark/mvp1/tax_check.py`, which writes `tax_check.md`). On Owl's own flows,
     with the values Owl's last solve charged held fixed (taxable Social Security, the
@@ -634,10 +676,12 @@ Every rule must:
    explore. The library refuses a text with a digit or a protected term.
 
 `tests/contract/test_weakness_contract.py` checks these against whichever library is
-configured. The weakness contract is version 0.3.0. Since 0.2.0 the simulation in the
+configured. The weakness contract is version 0.4.0. Since 0.2.0 the simulation in the
 subject may carry the plan's years on its mean path (`SimulateResult.yearly`, engine
 contract 0.4.0; see Engines). They do not depend on the market set, and they are empty
 when the simulator does not compute them. Since 0.3.0 a measure may carry its text.
+Since 0.4.0 the simulation may also carry what each path did and the estate on the
+mean path (engine contract 0.5.0); no rule reads them yet.
 `analyst-agent contracts` prints each contract's version and schema, and a test fails
 when a schema changes shape without a new version.
 
@@ -933,7 +977,7 @@ log, in `logs/`, and never goes to a client or to the model.
 | --- | --- | --- |
 | `request` | Entry point | Plan ID, schema version, render, market set, or the refusal code |
 | `input_snapshot` | Evaluate | Plan hash, schema version, market set, and the plan in full |
-| `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, the empty-account shares by kind of draw (`empty_account_draws`, when the simulator reports them), the plan's years on its mean path (`yearly`, when the simulator reports them; logged only), objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
+| `engine_run` | Evaluate, Optimize, Simulate | Run ID, kind, subject (base or optimized), engine version, input hash, market set and seed, metrics, unfunded rate, the empty-account shares by kind of draw (`empty_account_draws`, when the simulator reports them), the plan's years on its mean path (`yearly`, when the simulator reports them; logged only), what each simulated path did (`paths`: its first short plan year, the cut it would need and whether each stress funds it) and the estate on the mean path before and after heirs' tax (`estate`), when the simulator reports them, logged only (the simulator's per-path tax trace is never logged), objective value, the objective solved for, the spending need (stated, judged at, short, fundable, note) |
 | `weakness_evaluation` | Evaluate, Compare | Run ID, subject, library version, input hash, every measure, with its text when the library gives one |
 | `comparison` | Compare | Every metric change and weakness change |
 | `render` | Explain | Packet ID, model that served the call, declined or not, the error of a call that failed, input and output tokens, seconds, cost |
@@ -1057,6 +1101,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-12 | MVP1 step 6. Each wording is logged in full on a `reply_attempt` record: the packet, the model's text whether sent or blocked, the guard's strict and lenient decisions with every check and what it found, what was sent and why, and the calls, tokens, cost and seconds. The plan is logged in full on `input_snapshot`, and the manifest names the packet version (1). A model call that fails after its retries sends the code-written reply and logs the error, where before it failed the run; the spend stop still stops it. Logs go to `logs/`, kept out of git. `benchmark/mvp1/baseline.py` runs the benchmark records into a log (offline with the scripted or faulty policy, or with the model in step 7), stopping at the spend stop or after calls fail on three records in a row, and `benchmark/mvp1/baseline_report.py` totals a log |
 | 2026-12-12 | A page to look at a log plan by plan, internal only (`benchmark/mvp1/log_view.py`): the model's wording beside the code-written reply, each guard check and item pinned to its claim and its words in the text (found by running the guard's own check again where no place is logged), and a visual per claim drawn from the logged rows. It draws the protected rule lines from the rule code at the version the log names and refuses a log of another version. It changes nothing in the run, the packet or the guard |
 | 2026-12-13 | Before the step 7 model run. A reply that came without usage, or text counted as no output tokens, is charged its worst case, as documented (LangChain had filled the usage with zeros, so it was charged nothing). The model policy refuses to start without an API key, or with one a request header cannot carry, where before each attempt failed as a connection error and was retried and charged; a request the client cannot build is not tried again, and is settled at nothing. Each hold in the ledger names its plan, and `reply_attempt` keeps the stop details and the reply's id (the report tallies refusal categories; the viewer shows them and the id). The baseline runner keeps the ledger with its logs and counts in spend they record that the ledger lacks, records the model's settings and the ledger entries of the run in `<name>.run.json`, refuses (before anything is counted or sent) to resume a log another policy or model wrote or that was sent to another endpoint or to one its history does not name, lists each invocation in the history before its first record, holds a lock so one name runs once at a time, and takes `--spread`. SIGTERM and SIGHUP stop it as an interrupt does: the history is written, each record already running is kept as it finishes for up to a minute, and those still running after are stopped and listed as abandoned; the model calls run in worker processes, each in a process group of its own, that ignore Ctrl-C, keep none of the runner's signal handlers (so a worker that dies stops the run instead of hanging it) and die with the runner. The calls go to the Anthropic API unless `ANALYST_AGENT_LLM_BASE_URL` names another endpoint: `ANTHROPIC_BASE_URL` and `ANTHROPIC_API_URL`, which a cloud session sets for its own calls, are no longer read, `ANTHROPIC_PROXY` is not read either, and the model policy refuses to start while `ANTHROPIC_CUSTOM_HEADERS` is set (the client would add those headers to every call) |
+| 2026-12-16 | Cashflow phases, build step 1. A simulation now returns each path's outcome (`SimulateResult.paths`: the plan year the path first falls short, none on a path counted as funded, including one funded only within the success tolerance; the cut it would need; whether it is funded under each stress) and the estate on the mean path before and after heirs' tax (`SimulateResult.estate`: the sum of the last row's balances to the cent, and that less the heirs' tax rounded to the cent, so equal when heirs owe nothing); both are optional and logged on `engine_run`. Each yearly row says whether its year is funded within the success tolerance (`TaxYear.funded_within_tolerance`) and reserves `wages`, `contributions` and `pretax_penalty_applies` for later steps. While `ANALYST_AGENT_PATH_TAX_DETAIL` is on (the default), the Owl simulator keeps each path's tax paid to date and savings at the start of each year, in today's dollars, in memory only (`PathTrace`, read with `path_trace_of`); it is never logged or put in the run state. Engine contract 0.5.0, weakness contract 0.4.0, Owl adapter 8 with replay5. No figure changed: the replay table's 288 plans are as committed before, and the new path table's 504 match the figures the design was measured on (a run of the same records kept outside the repository; the 288 plans the two tables share are also checked by `benchmark/mvp1/test_mvp1_reports.py`). `benchmark/mvp1/path_table.py` over the 252 records: the path outcomes reproduce success, shortfall severity and the three stress risks exactly for both plans of every record; the result is the same with the switch on and off; a simulation takes the same time either way (in all, 0.4% less with it on, within the run-to-run noise); on each spec's first record (36 simulations) the switch adds about 0.5 MB to a simulation's peak memory; the logged path outcomes take 16 to 26 KB a simulation (median about 20 KB), more than the spec's first estimate |
 
 ### Still open
 

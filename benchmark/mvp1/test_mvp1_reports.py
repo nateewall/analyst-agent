@@ -1,5 +1,5 @@
 """The MVP1 reports (need_table, replay_table, tax_check, decision_effects,
-weakness_table, packet_table) against the code that writes them.
+weakness_table, packet_table, path_table) against the code that writes them.
 
 Each report's markdown is written again from its committed JSON and compared with the
 committed markdown. tax_check is solved again on two records, and decision_effects'
@@ -25,6 +25,7 @@ from benchmark.mvp1 import (
     decision_effects,
     need_table,
     packet_table,
+    path_table,
     replay_table,
     study,
     tax_check,
@@ -35,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 TABLES = {
     "need_table": need_table,
     "packet_table": packet_table,
+    "path_table": path_table,
     "replay_table": replay_table,
     "tax_check": tax_check,
     "weakness_table": weakness_table,
@@ -511,4 +513,55 @@ def test_the_packet_table_ran_the_codes_versions(pinned):
         "placeholder-2",
         "interim-0.3",
     )
-    assert versions["weakness_contract"] == "0.3.0"
+    assert versions["weakness_contract"] == "0.4.0"
+
+
+# path_table ----------------------------------------------------------------------------
+
+
+def test_the_path_table_ran_the_codes_engine_on_every_record(pinned):
+    from benchmark.mvp1 import records
+
+    saved = _saved("path_table")
+    assert saved["versions"] == replay_table.engine_versions()
+    assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
+    assert saved["draws"] == 14
+
+
+def test_the_path_table_holds_its_equalities_on_every_record():
+    answered = [r for r in _saved("path_table")["rows"] if r["status"] == "answered"]
+    assert answered
+    for r in answered:
+        funded = r["funded"]
+        assert (
+            funded["both"] + funded["only_base"] + funded["only_optimized"] + funded["neither"]
+            == 1000
+        ), r["record_id"]
+        for subject in ("base", "optimized"):
+            s = r[subject]
+            assert all(s["equalities"].values()), (r["record_id"], subject)
+            assert s["same_on_and_off"] and s["trace_ok"], (r["record_id"], subject)
+            # The funded count is the probability of success, as a count of 1,000.
+            assert funded[subject] == round(1000 * s["metrics"]["probability_of_success"])
+            # A year short within the tolerance is short at the simulator's precision.
+            assert s["short_years_within_tolerance"] <= s["short_years"]
+            estate = s["estate"]
+            assert estate["after_heirs_tax"] <= estate["before_heirs_tax"]
+
+
+def test_the_path_table_has_the_replay_tables_figures():
+    # The records both tables ran have the same metrics: the two committed tables agree.
+    # (That step 1 changed no figure shows in replay_table.json's history: its metrics
+    # are as committed before the step.)
+    replayed = {r["record_id"]: r for r in _saved("replay_table")["rows"]}
+    shared = 0
+    for r in _saved("path_table")["rows"]:
+        other = replayed.get(r["record_id"])
+        if other is None:
+            continue
+        assert r["status"] == other["status"], r["record_id"]
+        if r["status"] == "answered":
+            shared += 1
+            for subject in ("base", "optimized"):
+                assert r[subject]["metrics"] == other[subject]["metrics"], r["record_id"]
+    assert shared

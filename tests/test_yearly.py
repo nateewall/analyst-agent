@@ -439,7 +439,8 @@ def test_where_the_tax_cuts_expire_the_brackets_switch_in_2032(rid):
     for subject in ("base", "optimized"):
         R = replay.rule_inputs(case, r.plans[subject], r.target)
         variant = replay.variant_for(r.plans[subject])
-        rows = [TaxYear(**row) for row in replay.yearly_rows(case, R, variant)]
+        tolerance = r.core.success_tolerance()
+        rows = [TaxYear(**row) for row in replay.yearly_rows(case, R, variant, tolerance=tolerance)]
         assert rows[0].year < SWITCH <= rows[-1].year
         _check_brackets(r, rows, SWITCH)
         # Before 2032 the years are the base's.

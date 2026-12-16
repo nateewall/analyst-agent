@@ -1,12 +1,13 @@
 # Cashflow phases: implementation plan
 
-As of 2026-12-15. This page is the build plan for
+As of 2026-12-16. This page is the build plan for
 [`cashflow-phases.md`](cashflow-phases.md), written so that a fresh session can build
 from the repository alone. Read that page first: it holds the design, the definitions and
 the evidence. This page holds the order of work, the files, the tests to write first, the
 tables to produce for review and the counts to reconcile.
 
-Nothing on this page is built. The branch is `claude/mvp1-cashflow-phase-packets`, cut
+Step 1 is built (2026-12-16); nothing after it is. The branch is
+`claude/mvp1-cashflow-phase-packets`, cut
 from `claude/mvp1-experiment-owl-v0replay-retirees-pin20261206` at commit `19338bf`.
 
 ## Working rules
@@ -250,7 +251,9 @@ change.
 - `funded_within_tolerance` is true wherever `funded` is, and on a row short by less
   than the tolerance.
 - The reported estate before heirs' tax equals the last row's four balances, and the
-  estate after heirs' tax equals the replay's own `bequest_real` on the mean path.
+  estate after heirs' tax is that less the heirs' tax rounded to the cent: within a few
+  cents of the replay's own `bequest_real` on the mean path, never above the estate, and
+  equal to it when heirs owe nothing.
 - The `engine_run` log record of a simulation holds the path outcomes and no trace, and
   so does a dumped `RunState`; with the switch off the reader returns nothing.
 - The published shapes' digests in `tests/test_plugins.py` match the new versions.
@@ -260,8 +263,8 @@ change.
 shape (it calls the engines directly): per record, paths funded by each plan, by both, by
 only one; first short years by phase are added at step 2. Totals: the three adapter
 equalities hold on every record; seconds and peak memory a record with the switch on and
-off; the size of the logged path outcomes (the spec expects about 12 to 14 KB a
-simulation).
+off; the size of the logged path outcomes (the spec first estimated about 12 to 14 KB a
+simulation; step 1 measured 16 to 26 KB, median about 20 KB).
 
 **Done when** the equalities hold on all 252, the metrics are unchanged, and the timing
 is in the step report. If the switch costs more than a few percent of a record's time,
@@ -574,7 +577,7 @@ under the $500 floor and reports both.
 | Swaps | 69: early RMD 44, last ten 22, pre-Social Security 3 |
 | Lifetime tax lower / higher / about the same | 211 / 24 / 17 |
 | Estate on the mean path higher / about the same / lower | 195 / 57 / 0 |
-| Years short of the need on the mean path, by the rows' `funded` flag | Base plan: on all 57 plans judged below the stated need and on no other. Optimized plan: in its last year on 23 of the 57. Recount with `funded_within_tolerance` |
+| Years short of the need on the mean path, by the rows' `funded` flag | Base plan: on all 57 plans judged below the stated need and on no other. Optimized plan: in its last year on 23 of the 57. Recount with `funded_within_tolerance` (step 1, `path_table.md`: the base plan on all 57 and on no other; the optimized plan on 19 of the 57) |
 | Taxable income is ordinary income less the deduction | Within a cent, all 15,982 plan-years |
 | Total tax against its five parts | Within 0.0201, every plan-year |
 | The RMD share of the prior balance is equal on both plans | Within one part in ten thousand, all 4,367 plan-years where both plans have an RMD and a prior balance over $1,000 |
@@ -630,3 +633,9 @@ Taken on 2026-12-15, after the plan was written: a dollar line has changed when 
 differ by more than $500; the base plan's withdrawal order is said with the decisions
 (step 5's phase claims carry it); the model may word the whole packet, and code prints
 only the table; the owner reads the ten-plan slice before the other 242 run.
+
+Step 1 was built on 2026-12-16. Over the 252 records the switch changed no result and no
+time beyond the run-to-run noise (in all, the switch on took 0.4% less). Its peak memory
+was measured on each spec's first record only (36 simulations of 18 records), because the
+allocation tracer slows the simulation it measures: about 0.5 MB more with the switch on.
+Keeping it on is the owner's decision.

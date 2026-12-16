@@ -116,10 +116,16 @@ factory is called with the `Settings` and returns the component.
 | Log | `ANALYST_AGENT_LOG` | `memory` | A `LogSink` (or use `jsonl`) | `logs.py` |
 | Planning date | `ANALYST_AGENT_PLANNING_DATE` | `2026-12-06`; `today` for the real date | | `engines/owl/clock.py` |
 | Spend cap | `ANALYST_AGENT_SPEND_CAP_USD`, `ANALYST_AGENT_SPEND_LEDGER` | `25`, `~/.analyst-agent/llm-spend.jsonl`; `off` | | `agent/spend.py` |
+| Path tax detail | `ANALYST_AGENT_PATH_TAX_DETAIL` | `on`; `off` | | `engines/base.py` (`PathTrace`) |
 
 The planning date is the day the engines treat as today. Owl starts every plan in that
 year, so it is pinned: without the pin, the same plan gives different figures after
 1 January. It is recorded on every log record's manifest.
+
+The path tax detail switch says whether the simulator keeps each simulated path's tax
+paid to date and savings held, for the comparison by cashflow phase that is being built
+(see `docs/agent-spec/cashflow-phases.md`). It is never logged, and turning it off
+changes no figure.
 
 The spend cap stops the model-backed policy (`ANALYST_AGENT_POLICY=llm`) before a call
 to the Anthropic API that could take the total past the cap. The total is kept in a

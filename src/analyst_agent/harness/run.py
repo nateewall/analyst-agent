@@ -124,6 +124,18 @@ class Harness:
                     if record.simulate
                     else None
                 ),
+                # What each path did and the estate on the mean path (cashflow phases,
+                # step 1). The simulator's per-path tax trace is never on the result.
+                paths=(
+                    record.simulate.paths.model_dump(mode="json")
+                    if record.simulate and record.simulate.paths
+                    else None
+                ),
+                estate=(
+                    record.simulate.estate.model_dump(mode="json")
+                    if record.simulate and record.simulate.estate
+                    else None
+                ),
                 objective_value=record.optimize.objective_value if record.optimize else None,
                 objective=record.optimize.objective if record.optimize else None,
                 need=(

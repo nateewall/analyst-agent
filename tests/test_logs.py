@@ -12,13 +12,18 @@ from analyst_agent.agent import Wording
 from analyst_agent.agent.llm import _claims_payload
 from analyst_agent.agent.prompts import render_prompt
 from analyst_agent.agent.spend import SpendCapReached
+from analyst_agent.bootstrap import build_deps
+from analyst_agent.config import Settings
 from analyst_agent.contracts import ExplanationPacket, PlanDocument
+from analyst_agent.engines.base import path_trace_of
+from analyst_agent.engines.stub import stub_engines
 from analyst_agent.explain.claims import PACKET_VERSION, VERDICT
 from analyst_agent.explain.guard import GUARD_POLICY_VERSION, output_guard
 from analyst_agent.explain.render import plain_render, standard_honest_reply
 from analyst_agent.fixtures import demo_deps, job_loss_at_58
 from analyst_agent.harness.run import input_hash, text_hash
 from analyst_agent.logs import JsonlLog, LogUnreadable, MemoryLog, read_log
+from analyst_agent.placeholders import MARKET_SETS
 
 
 class _Says:
@@ -322,3 +327,17 @@ def test_a_log_removed_before_the_write_is_created_again(tmp_path, monkeypatch):
     JsonlLog(path).append(written[0])
     monkeypatch.undo()
     assert _json(read_log(path)) == _json([written[0]])
+
+
+def test_the_stub_engine_reports_no_paths_and_still_answers():
+    # Path outcomes, the mean-path estate and the trace are optional (engine contract
+    # 0.5.0): the stub reports none of them, its engine_run records say so, and the run
+    # still answers.
+    log = MemoryLog()
+    engines = stub_engines()
+    response = Analyst(build_deps(Settings(), engines=engines, log=log)).run(job_loss_at_58())
+    assert response.status == "answered"
+    simulations = [e.body for e in log.of("engine_run") if e.body["run_kind"] == "simulate"]
+    assert simulations and all(b["paths"] is None and b["estate"] is None for b in simulations)
+    market = MARKET_SETS[Settings().market_set]
+    assert path_trace_of(engines.simulator, job_loss_at_58(), None, market) is None

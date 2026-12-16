@@ -20,6 +20,13 @@ Two settings hold an experiment still:
                                  2026-12-06), or "today" for the real date
     ANALYST_AGENT_SPEND_CAP_USD  the most the model-backed policy may spend on the
                                  Anthropic API, across runs (default 25), or "off"
+
+One switch keeps per-path detail in memory:
+
+    ANALYST_AGENT_PATH_TAX_DETAIL  on | off (default on): whether the simulator keeps
+                                   each path's tax paid to date and savings held, for
+                                   the comparison's path tests. Never logged; off
+                                   changes no figure.
 """
 
 import math
@@ -64,6 +71,16 @@ def _optional_float(name: str, text: str) -> float | None:
     return value
 
 
+def _switch(name: str, text: str) -> bool:
+    """On or off: on, off, true, false, 1 or 0, in any case."""
+    value = text.strip().lower()
+    if value in ("on", "true", "1"):
+        return True
+    if value in ("off", "false", "0"):
+        return False
+    raise ValueError(f"{name} {text!r} must be on or off")
+
+
 def _seconds(name: str, text: str) -> float:
     """A wait in seconds: a finite number above zero."""
     try:
@@ -101,6 +118,9 @@ class Settings:
     # The market set every run simulates on. Chosen here, never by the caller. Owl runs
     # on loop-v0 too: its simulator is the replay, a few seconds a plan on 1,000 paths.
     market_set: str = "loop-v0"
+    # Whether the simulator keeps each path's tax paid to date and savings held (the
+    # Owl replay's trace; `engines.base.PathTrace`). Never logged; off changes no figure.
+    path_tax_detail: bool = True
 
     # The log sink.
     log: str = "memory"
@@ -161,6 +181,9 @@ class Settings:
             engines=engines,
             weaknesses=get("ANALYST_AGENT_WEAKNESSES", "stub"),
             market_set=get("ANALYST_AGENT_MARKET_SET", "loop-v0"),
+            path_tax_detail=_switch(
+                "ANALYST_AGENT_PATH_TAX_DETAIL", get("ANALYST_AGENT_PATH_TAX_DETAIL", "on")
+            ),
             log=get("ANALYST_AGENT_LOG", "memory"),
             log_path=get("ANALYST_AGENT_LOG_PATH", "logs/analyst-agent.jsonl"),
             planning_date=_checked_date(get("ANALYST_AGENT_PLANNING_DATE", DEFAULT_PLANNING_DATE)),

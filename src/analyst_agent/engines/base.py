@@ -18,7 +18,16 @@ which runs against whatever ``ANALYST_AGENT_ENGINES`` selects):
    paths or seed. It may also return ``yearly``, the plan's years on its mean path
    (`TaxYear`: spending, draws, conversions, income, taxes, brackets and balances,
    one row a year); these do not depend on the market set. Optional (since 0.4.0):
-   empty means the simulator does not compute them.
+   empty means the simulator does not compute them. It may also return ``paths``,
+   what each simulated path did (`SimulatedPaths`), and ``estate``, the estate on the
+   mean path before and after heirs' tax (`MeanPathEstate`). Optional (since 0.5.0):
+   None means the simulator does not report them. When present they must reproduce the
+   simulator's own metrics by the definitions it states (for Owl, `SimulatedPaths`
+   says which), and the estate before heirs' tax must equal the last row's balances
+   and be no less than the estate after it.
+   A simulator may also keep, for the simulations it ran last, each path's tax paid to
+   date and savings held (`PathTrace`), read back by ``path_trace`` (see
+   `path_trace_of`); it is never on a result, so it is never logged.
 3. Both are deterministic: the same plan, strategy, market set and seed give the same
    figures, so a logged run re-runs to the same answer.
 4. Anything the engine cannot represent raises `CannotRepresent`, and the run is handed
@@ -35,13 +44,15 @@ exactly on the same market set (Part 9's stage-0 check, in tests/contract).
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
+import numpy as np
+
 from ..contracts import OptimizeResult, PlanDocument, SimulateResult
 from ..placeholders import MarketSet
 
 if TYPE_CHECKING:
     from ..counterfactual.engines import CounterfactualEngines
 
-ENGINE_CONTRACT_VERSION = "0.4.0"
+ENGINE_CONTRACT_VERSION = "0.5.0"
 
 
 class CannotRepresent(Exception):
@@ -76,6 +87,32 @@ class Simulator(Protocol):
     ) -> SimulateResult:
         """Run the plan as it stands (``solution=None``) or the optimizer's strategy."""
         ...
+
+
+@dataclass(frozen=True, eq=False)
+class PathTrace:
+    """Each simulated path's tax paid before each plan year and savings held at its
+    start, in today's dollars, shape (paths, plan years + 1): column n is before year
+    n, and the last column is after the last year. Tax is the income taxes (federal,
+    capital gains, NIIT, the early-withdrawal penalty and state), not Medicare
+    premiums. Kept by the simulator behind its tax-detail switch, never on a contract
+    or in a log."""
+
+    tax_to_date: np.ndarray
+    savings: np.ndarray
+
+
+def path_trace_of(
+    simulator: "Simulator",
+    plan: PlanDocument,
+    solution: OptimizeResult | None,
+    market_set: MarketSet,
+) -> PathTrace | None:
+    """The trace the simulator kept when it simulated this plan and strategy on this
+    market set, or None: when it keeps none (the switch is off, or the simulator has no
+    ``path_trace``), has not simulated them, or no longer holds that trace."""
+    reader = getattr(simulator, "path_trace", None)
+    return None if reader is None else reader(plan, solution, market_set)
 
 
 @dataclass(frozen=True)

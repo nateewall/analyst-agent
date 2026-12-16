@@ -33,7 +33,12 @@ clock: the planning year is the plan's own first year.
 `yearly(case, plan, target=...)` gives one plan's years on its mean path, the single
 path of the constant rates the plan was solved at, replayed by the same rule: what it
 spends, draws, converts and pays in tax each year (since MVP1 step 3). No market set
-enters, and recording them changes no figure.
+enters, and recording them changes no figure. `mean_path` gives the same rows with the
+estate the plan ends with there, before and after heirs' tax (since replay5).
+
+With ``trace=True``, `simulate` also keeps each path's tax paid to date and savings held
+at the start of every year (`Outcome.trace`, since replay5), for the comparison's path
+tests; recording them changes no figure.
 
 Where the study read a case differently from Owl's solve, the replay follows Owl (since
 MVP1 step 2): balances entered after 1 January are taken back to 1 January
@@ -44,6 +49,8 @@ Owl's limit (`rule.roth_room`). None of these touches a case the study covered (
 holder 59 1/2 or older, a 1 January start, no wages before the plan), so its figures
 are the study's.
 """
+
+import dataclasses
 
 import numpy as np
 
@@ -93,12 +100,14 @@ __all__ = [
     "V0",
     "V0H",
     "CaseInputs",
+    "MeanPath",
     "Outcome",
     "PlanInputs",
     "RuleParams",
     "Settings",
     "Variant",
     "case_inputs",
+    "mean_path",
     "plan_inputs",
     "replay",
     "rule_inputs",
@@ -152,6 +161,7 @@ def simulate(
     tolerance: float = 0.0,
     variant: Variant | None = None,
     settings: Settings = PRIMARY,
+    trace: bool = False,
 ) -> Outcome:
     """One plan on a set of market paths.
 
@@ -160,12 +170,13 @@ def simulate(
     do for the goldens). ``target`` is first-year spending in today's dollars. ``rates`` is
     (paths, years, 4): S&P 500, Baa bonds, T-notes, inflation, as `market.paths` gives.
     ``tolerance`` is the share of the target a path may miss and still count as funded
-    (0 reproduces the study; see `rule.figures_v`)."""
+    (0 reproduces the study; see `rule.figures_v`). With ``trace`` the outcome keeps each
+    path's tax to date and savings (`Outcome.trace`)."""
     variant = _rule_for(plan, variant)
     if rates.ndim != 3 or rates.shape[1] < case.N or rates.shape[2] != 4:
         raise ValueError(f"rates must be (paths, at least {case.N} years, 4), not {rates.shape}")
     R = rule_inputs(case, plan, target)
-    return figures_v(R, rates, variant, settings, tolerance=float(tolerance))
+    return figures_v(R, rates, variant, settings, tolerance=float(tolerance), trace=trace)
 
 
 def _rule_for(plan: PlanInputs | None, variant: Variant | None) -> Variant:
@@ -179,6 +190,60 @@ def _rule_for(plan: PlanInputs | None, variant: Variant | None) -> Variant:
     return variant
 
 
+@dataclasses.dataclass(frozen=True)
+class MeanPath:
+    """One plan on its mean path: its rows (`yearly`) and the estate it ends with, in
+    today's dollars to the cent: the four balances after the last year, and what heirs
+    keep once the pre-tax and HSA balances are taxed at the heirs' rate (the replay's
+    own estate on that path, taken as the estate less the heirs' tax rounded to the cent,
+    so the two differ by exactly that tax, and never below nothing)."""
+
+    rows: tuple[dict, ...]
+    estate_before_heirs_tax: float
+    estate_after_heirs_tax: float
+
+
+def mean_path(
+    case: CaseInputs,
+    plan: PlanInputs | None,
+    *,
+    target: float,
+    tolerance: float | None = None,
+    variant: Variant | None = None,
+    settings: Settings = PRIMARY,
+) -> MeanPath:
+    """`yearly`'s rows and the estate on the same replay of the mean path. With
+    ``tolerance`` each row also says whether its year is funded within it."""
+    variant = _rule_for(plan, variant)
+    return mean_path_of(case, rule_inputs(case, plan, target), variant, settings, tolerance)
+
+
+def mean_path_of(
+    case: CaseInputs,
+    R: RuleParams,
+    variant: Variant,
+    settings: Settings = PRIMARY,
+    tolerance: float | None = None,
+) -> MeanPath:
+    """`mean_path` from rule inputs already built (`rule_inputs`)."""
+    out = replay_v(R, R.tau_exp[None], variant, settings, detail=True)
+    rows = tuple(_year_row(case, R, out, n, tolerance) for n in range(case.N))
+    end, g_end = out["bal_n"][0, :, case.N], float(out["gamma"][0, case.N])
+    # The sum of the last row's four balances as the row rounds them, so the two agree to
+    # the cent.
+    before = _cents(sum(_cents(v / g_end) for v in end))
+    # The heirs' tax is what the replay's estate takes off the four balances, rounded
+    # once: what heirs keep is then the estate less that tax, never more than the estate
+    # and equal to it when heirs owe nothing (rounding the replay's estate on its own
+    # could put it a cent above), and never below nothing.
+    heirs_tax = max(0.0, float(end.sum()) / g_end - float(out["bequest_real"][0]))
+    return MeanPath(
+        rows=rows,
+        estate_before_heirs_tax=before,
+        estate_after_heirs_tax=_cents(max(0.0, before - _cents(heirs_tax))),
+    )
+
+
 def yearly(
     case: CaseInputs,
     plan: PlanInputs | None,
@@ -186,6 +251,7 @@ def yearly(
     target: float,
     variant: Variant | None = None,
     settings: Settings = PRIMARY,
+    tolerance: float | None = None,
 ) -> tuple[dict, ...]:
     """One plan's years on its mean path: a row a year, as plain dicts with the fields of
     `analyst_agent.contracts.TaxYear` (which defines each).
@@ -197,19 +263,26 @@ def yearly(
     dollars), from the case's inputs. Dollar amounts are in today's dollars, rounded to
     the cent: a year's flows over the path's price level that year (``price_index``),
     end-of-year balances over the next year's. Rates and the price index are kept
-    whole."""
+    whole.
+
+    ``tolerance`` is the share of the need a simulated path may miss in a year and still
+    count as funded; with it each row's ``funded_within_tolerance`` says whether the
+    year's spending reached the need less that share. Without it the field is None."""
     variant = _rule_for(plan, variant)
-    return yearly_rows(case, rule_inputs(case, plan, target), variant, settings)
+    return yearly_rows(case, rule_inputs(case, plan, target), variant, settings, tolerance)
 
 
 def yearly_rows(
-    case: CaseInputs, R: RuleParams, variant: Variant, settings: Settings = PRIMARY
+    case: CaseInputs,
+    R: RuleParams,
+    variant: Variant,
+    settings: Settings = PRIMARY,
+    tolerance: float | None = None,
 ) -> tuple[dict, ...]:
     """`yearly`'s rows from rule inputs already built (`rule_inputs`): ``variant``
     replayed on the mean path of ``R`` (``R.tau_exp``). For a caller that changes the
     inputs first, such as a test; `yearly` checks that the rule fits the plan."""
-    out = replay_v(R, R.tau_exp[None], variant, settings, detail=True)
-    return tuple(_year_row(case, R, out, n) for n in range(case.N))
+    return mean_path_of(case, R, variant, settings, tolerance).rows
 
 
 def _cents(value) -> float:
@@ -273,8 +346,11 @@ def _conversion_to(R: RuleParams, out: dict, n: int, top: float) -> float:
     return hi
 
 
-def _year_row(case: CaseInputs, R: RuleParams, out: dict, n: int) -> dict:
-    """Year n of the mean path (path 0 of ``out``, `rule.replay_v` with ``detail``)."""
+def _year_row(
+    case: CaseInputs, R: RuleParams, out: dict, n: int, tolerance: float | None = None
+) -> dict:
+    """Year n of the mean path (path 0 of ``out``, `rule.replay_v` with ``detail``).
+    ``tolerance``: see `yearly`."""
     P = R.P
     g, g_end = float(out["gamma"][0, n]), float(out["gamma"][0, n + 1])
     tax = {key: float(values[0, n]) for key, values in out["taxes_n"].items()}
@@ -293,6 +369,12 @@ def _year_row(case: CaseInputs, R: RuleParams, out: dict, n: int) -> dict:
     # What the next dollar of income costs, and how much of it fits in the bracket.
     effective, state = _next_dollar(R, out, n, g)
     room = None if open_top else _cents(_conversion_to(R, out, n, tops[k] * g) / g)
+    funded = bool(out["funded_n"][0, n])
+    if tolerance is None:
+        within = None
+    else:
+        need_real = float(out["need_n"][0, n]) / g
+        within = funded or float(out["spend_real"][0, n]) >= need_real * (1 - tolerance)
     return {
         "year": year,
         "plan_year": n,
@@ -303,7 +385,8 @@ def _year_row(case: CaseInputs, R: RuleParams, out: dict, n: int) -> dict:
         "price_index": g,
         "need": _cents(out["need_n"][0, n] / g),
         "spending": _cents(out["spend_real"][0, n]),
-        "funded": bool(out["funded_n"][0, n]),
+        "funded": funded,
+        "funded_within_tolerance": within,
         "social_security": _cents(out["ss_n"][0, n] / g),
         "other_income": _cents(P.other_inc[n] / g),
         "rmd": _cents(out["rmd_n"][0, n] / g),

@@ -607,7 +607,13 @@ def roth_room(
 
 
 def replay_v(
-    R: RuleParams, rates: np.ndarray, V: Variant, S: Settings, need_real=None, detail=False
+    R: RuleParams,
+    rates: np.ndarray,
+    V: Variant,
+    S: Settings,
+    need_real=None,
+    detail=False,
+    trace=False,
 ):
     """A rule on every path. ``rates`` is (paths, years, 4): S&P, Baa, T-notes, inflation.
     ``need_real`` overrides the target (a number, or one per path). Returns success,
@@ -626,7 +632,14 @@ def replay_v(
     the year's cash used, and recording them changes no figure. With them, the rest of
     what that evaluation passed `params.year_taxes`, so a caller can evaluate the year
     again with one flow changed: the taxable account's interest yield ``fak_n``, the
-    capital-gain rate ``cgr_n`` and MAGI two years back ``magi2_n``."""
+    capital-gain rate ``cgr_n`` and MAGI two years back ``magi2_n``.
+
+    With ``trace``, also two arrays (paths, N + 1) in today's dollars (each year over the
+    path's own price level): ``tax_to_date``, the tax paid before each plan year (column
+    N is the plan's whole tax), and ``savings``, the four balances held at the start of
+    each year (column N at the plan's end). A year's tax is the five parts the yearly
+    rows' ``total_tax`` sums (federal, capital gains, NIIT, penalty, state), not ``T``,
+    which also holds Medicare premiums. Recording them changes no figure."""
     P = R.P
     Pn, N = rates.shape[0], P.N
     tau = rates[:, :N, :]
@@ -671,6 +684,9 @@ def replay_v(
         ss_n = np.zeros((Pn, N))
         taxes_n = {key: np.zeros((Pn, N)) for key in TAX_DETAIL}
         magi2_n = np.zeros((Pn, N))
+    if trace:
+        tax_to_date = np.zeros((Pn, N + 1))
+        savings = np.zeros((Pn, N + 1))
     for n in range(N):
         g = gamma[:, n]
         need = need0 * g * P.xi[n] / P.xi[0]
@@ -718,6 +734,10 @@ def replay_v(
         evals += Y.evals
         roth_drawn = roth_drawn + w[:, 2]
         converted[:, n] = x
+        if trace:
+            paid = (parts[0] + parts[1] + parts[2] + parts[3] + parts[4]) / g
+            tax_to_date[:, n + 1] = tax_to_date[:, n] + paid
+            savings[:, n] = b.sum(axis=1) / g
         if detail:
             x_n[:, n], w_n[:, :, n], d_n[:, n] = x, w, d
             spend_real[:, n] = spend / g
@@ -749,6 +769,8 @@ def replay_v(
         if detail:
             bal_n[:, :, n + 1] = b
     estate = b[:, 0] + b[:, 1] * (1 - P.nu) + b[:, 2] + b[:, 3] * (1 - P.nu)
+    if trace:
+        savings[:, N] = b.sum(axis=1) / gamma[:, N]
     out = {
         "success": ok,
         "first_fail": first_fail,
@@ -765,6 +787,8 @@ def replay_v(
             need_n=need_n, funded_n=funded_n, rmd_n=rmd_n, ss_n=ss_n, taxes_n=taxes_n,
             fak_n=fak, cgr_n=cgr, magi2_n=magi2_n,
         )  # fmt: skip
+    if trace:
+        out.update(tax_to_date=tax_to_date, savings=savings)
     return out
 
 
@@ -845,13 +869,17 @@ class Outcome:
     empty_account_draws: dict[str, float]  # share of paths, by kind of draw and "any"
     stress_paths: int  # the first k paths carry the stresses
     stress_success: dict[str, np.ndarray]  # (k,) funded under "healthcare", "early", "inflation"
+    # With ``trace``, the main replay's ``tax_to_date`` and ``savings`` (`replay_v`),
+    # (paths, N + 1), today's dollars; None otherwise. Never logged.
+    trace: dict[str, np.ndarray] | None = None
 
 
-def _funded(R, rates, V, S, tolerance):
+def _funded(R, rates, V, S, tolerance, trace=False):
     """Which paths are funded: the replay at the target, then, for the paths it fails, a
     second replay at the target less the tolerance. Returns (success, rescued, heirs,
-    main); heirs come from the replay that funded the path, and are 0 on a failing one."""
-    main = replay_v(R, rates, V, S)
+    main); heirs come from the replay that funded the path, and are 0 on a failing one.
+    With ``trace`` the main replay keeps each path's tax to date and savings."""
+    main = replay_v(R, rates, V, S, trace=trace)
     success = main["success"].copy()
     heirs = np.where(success, main["bequest_real"], 0.0)
     rescued = np.zeros_like(success)
@@ -864,7 +892,14 @@ def _funded(R, rates, V, S, tolerance):
     return success, rescued, heirs, main
 
 
-def figures_v(R: RuleParams, rates, V: Variant, S: Settings = PRIMARY, tolerance: float = 0.0):
+def figures_v(
+    R: RuleParams,
+    rates,
+    V: Variant,
+    S: Settings = PRIMARY,
+    tolerance: float = 0.0,
+    trace: bool = False,
+):
     """The seven figures of a rule on a set of paths, as the study's figures_v.
 
     With ``tolerance`` above 0, a path the rule fails at the target is still funded when
@@ -872,9 +907,12 @@ def figures_v(R: RuleParams, rates, V: Variant, S: Settings = PRIMARY, tolerance
     a shortfall within the solve's precision counts as funded. A rescued path is not
     failing, so its spending is the target and its shortfall 0; its heirs come from the
     rescue replay. The three stresses use the same test. At 0 the figures are the
-    study's."""
+    study's.
+
+    With ``trace``, the outcome keeps the main replay's tax to date and savings on every
+    path (`Outcome.trace`); the rescue and stress replays keep none."""
     target = R.P.need_real
-    success, rescued, heirs, main = _funded(R, rates, V, S, tolerance)
+    success, rescued, heirs, main = _funded(R, rates, V, S, tolerance, trace=trace)
     spending = spending_v(R, rates, V, S, success)
     failing = ~success
     shortfall = np.where(success, 0.0, np.clip((target - spending) / target, 0.0, 1.0))
@@ -906,4 +944,5 @@ def figures_v(R: RuleParams, rates, V: Variant, S: Settings = PRIMARY, tolerance
         empty_account_draws=shares,
         stress_paths=int(k),
         stress_success={"healthcare": hc, "early": ea, "inflation": inf_},
+        trace=({"tax_to_date": main["tax_to_date"], "savings": main["savings"]} if trace else None),
     )

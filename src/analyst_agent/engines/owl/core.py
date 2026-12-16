@@ -100,8 +100,10 @@ How Owl is used, and what that means for the figures:
   the end-of-year balances. They are the replay's figures, not Owl's: on the mean path
   the replay's draws and income cap can differ from Owl's plan, and its taxes are the
   exact formulas on the replay's own flows, where Owl's are its last linear program's
-  (``benchmark/mvp1/tax_check.md`` measures both). The counterfactual tools' results
-  carry no rows.
+  (``benchmark/mvp1/tax_check.md`` measures both). Each row also says whether its
+  year is funded within the success tolerance (see Success, above), and the same replay gives the
+  estate the plan ends with there, before and after heirs' tax (`OwlCore.mean_path`,
+  since replay5). The counterfactual tools' results carry no rows.
 - **Pins.** A strategy pinned whole (the plan as it stands, or a schedule) holds no
   conversion in years beyond the plan it was built for, such as the extra years of a
   longer-life scenario. A person ``noRothConversions`` excludes is never pinned: Owl
@@ -114,7 +116,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ...contracts import TaxYear
+from ...contracts import MeanPathEstate, TaxYear
 from ...counterfactual import (
     BASE,
     Carry,
@@ -145,6 +147,14 @@ OWL_GAP = 1e-4
 # error bar (oscillationRel): a cycle, stagnation or the iteration cap. These two have
 # no error bar: an iteration could not be solved, or the loop never ran.
 UNSETTLED = ("unsolvable iterate", "undefined", "")
+
+
+@dataclass(frozen=True)
+class MeanPathResult:
+    """A strategy on its mean path: its years and the estate it ends with there."""
+
+    rows: tuple[TaxYear, ...]
+    estate: MeanPathEstate
 
 
 class NotSettled(SolveFailed):
@@ -222,8 +232,9 @@ class OwlCore:
         # The replay's inputs: the case under each scenario, the plan of each strategy.
         self._cases: dict[tuple, replay.CaseInputs] = {}
         self._plans: dict[str, replay.PlanInputs] = {}
-        # Each strategy's years on its mean path (`yearly`), by fingerprint.
-        self._yearly: dict[str, tuple[TaxYear, ...]] = {}
+        # Each strategy's years and estate on its mean path (`mean_path`), by
+        # fingerprint.
+        self._mean_paths: dict[str, MeanPathResult] = {}
 
     # building and solving ----------------------------------------------------
 
@@ -590,6 +601,21 @@ class OwlCore:
         """The strategy replayed on every path of the bank under the scenario (see
         "Simulate"). ``carry`` must be the rule form: the replay carries a strategy as
         its rule, not as a schedule or a commitment."""
+        outcome = self.outcome(strategy, scenario, bank, carry)
+        return self.path_outcomes(outcome, strategy, scenario, bank)
+
+    def outcome(
+        self,
+        strategy: Strategy,
+        scenario: ResolvedScenario,
+        bank: ShockBank,
+        carry: Carry,
+        *,
+        trace: bool = False,
+    ) -> replay.Outcome:
+        """`simulate`'s replay outcome itself: the figures and each path's results. With
+        ``trace`` it also keeps each path's tax to date and savings (`replay.Outcome`),
+        which change no figure."""
         if carry.form is not StrategyForm.RULE:
             raise ValueError(f"the replay carries a strategy as a rule, not as {carry.key}")
         self.check_first_year(strategy)
@@ -600,9 +626,18 @@ class OwlCore:
         tolerance = self.success_tolerance()
         plan = self.plan_inputs(strategy)
         rates = market.paths(scenario, bank, case.N)
-        outcome = replay.simulate(case, plan, target=target, rates=rates, tolerance=tolerance)
+        outcome = replay.simulate(
+            case, plan, target=target, rates=rates, tolerance=tolerance, trace=trace
+        )
         missing = set(METRICS) - set(outcome.figures)
         assert not missing, missing
+        return outcome
+
+    @staticmethod
+    def path_outcomes(
+        outcome: replay.Outcome, strategy: Strategy, scenario: ResolvedScenario, bank: ShockBank
+    ) -> PathOutcomes:
+        """The counterfactual tools' `PathOutcomes` of a replay outcome."""
         return PathOutcomes(
             scenario_id=scenario.scenario_id,
             strategy_fingerprint=strategy.fingerprint,
@@ -625,13 +660,26 @@ class OwlCore:
     def yearly(self, strategy: Strategy) -> tuple[TaxYear, ...]:
         """The strategy's years on its mean path (see "Yearly rows"): replayed by its own
         rule under the base assumptions, at the target, on the single path of the rates
-        the plan was solved at. Kept by strategy: they do not depend on the market set."""
-        rows = self._yearly.get(strategy.fingerprint)
-        if rows is None:
+        the plan was solved at. Kept by strategy: they do not depend on the market set.
+        Each row says whether its year is funded within the success tolerance."""
+        return self.mean_path(strategy).rows
+
+    def mean_path(self, strategy: Strategy) -> MeanPathResult:
+        """`yearly`'s rows and the estate the strategy ends with on the same mean path,
+        before and after heirs' tax (since replay5). Kept by strategy."""
+        found = self._mean_paths.get(strategy.fingerprint)
+        if found is None:
             self.check_first_year(strategy)
             case = self.case_inputs(market.replay_library().resolve(BASE))
             target = self.target()
             plan = self.plan_inputs(strategy)
-            rows = tuple(TaxYear(**row) for row in replay.yearly(case, plan, target=target))
-            self._yearly[strategy.fingerprint] = rows
-        return rows
+            mean = replay.mean_path(case, plan, target=target, tolerance=self.success_tolerance())
+            found = MeanPathResult(
+                rows=tuple(TaxYear(**row) for row in mean.rows),
+                estate=MeanPathEstate(
+                    before_heirs_tax=mean.estate_before_heirs_tax,
+                    after_heirs_tax=mean.estate_after_heirs_tax,
+                ),
+            )
+            self._mean_paths[strategy.fingerprint] = found
+        return found

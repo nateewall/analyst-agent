@@ -32,6 +32,7 @@ from collections import OrderedDict
 from ...contracts import (
     OptimizeResult,
     PlanDocument,
+    SimulatedPaths,
     SimulateResult,
     SpendingNeed,
     YearCashflow,
@@ -51,7 +52,7 @@ from ...counterfactual import (
 )
 from ...counterfactual.records import plan_version
 from ...placeholders import MarketSet
-from ..base import ENGINE_CONTRACT_VERSION, CannotRepresent, Engines
+from ..base import ENGINE_CONTRACT_VERSION, CannotRepresent, Engines, PathTrace
 from . import clock, market
 from .case import OWL_SCHEMA, OwlCase
 from .core import NotSettled, OwlCore
@@ -67,7 +68,11 @@ OWL_VERSION_PIN = "2026.11.19"
 # 7 (2026-12-09): Owl solves under the 2025 tax law with no end date (scenario library 1,
 # market.py), and the replay holds a strategy's ordinary income to the exact ordinary
 # income of its own flows, not to Owl's charged value (replay.params.plan_inputs).
-ADAPTER_VERSION = "7"
+# 8 (cashflow phases, step 1): a simulation also reports what each path did
+# (SimulatedPaths) and the estate on the mean path, each yearly row says whether its year
+# is funded within the success tolerance, and the simulator keeps each path's tax to date
+# and savings behind the tax-detail switch (path_trace). No figure changes.
+ADAPTER_VERSION = "8"
 # The replay's own version, on the simulator's: the rules revision (replay.RULE_REVISION),
 # with the base plan's fixed order and the rescue of a path within the solve's precision.
 # replay2 (MVP1 step 2b): a strategy is replayed by V0h, V0 with the HSA for any use from
@@ -77,7 +82,10 @@ ADAPTER_VERSION = "7"
 # use from 65 and no spend-down.
 # replay4 (2026-12-10): V0h's top-up draws the HSA beyond the year's medical costs only
 # after Roth; the base plan's B0h is unchanged.
-REPLAY_VERSION = "replay4-v0hb0hr20261210"
+# replay5 (cashflow phases, step 1): the replay also reports, when asked, each path's tax
+# to date and savings; the mean path gives the estate before and after heirs' tax and
+# judges each year against the tolerance. Both rules are unchanged.
+REPLAY_VERSION = "replay5-v0hb0hr20261210"
 
 __all__ = ["OWL_SCHEMA", "OwlCore", "OwlCase", "owl_engines", "owl_library"]
 
@@ -168,35 +176,96 @@ class OwlOptimizer:
 
 
 class OwlSimulator:
-    def __init__(self, cores: _Cores, version: str) -> None:
+    """The single run's simulator. With ``path_tax_detail`` (the settings' switch, on by
+    default) it also keeps, for the last few simulations, each path's tax paid to date
+    and savings held (`PathTrace`), read back by `path_trace`; never on the result. A
+    run simulates both its plans once, so it finds its own traces unless other runs on
+    the same simulator have since simulated more than two plans, and then
+    `path_trace` returns None."""
+
+    # Simulations whose trace is kept: a run simulates both plans once.
+    TRACES = 4
+
+    def __init__(self, cores: _Cores, version: str, path_tax_detail: bool = True) -> None:
         self._cores, self.version = cores, version
+        self.path_tax_detail = path_tax_detail
+        self._traces: OrderedDict[tuple, PathTrace] = OrderedDict()
+        self._lock = threading.Lock()
+
+    def _strategy(self, core: OwlCore, solution: OptimizeResult | None):
+        return core.as_it_stands() if solution is None else strategy_from_optimize(solution)
 
     def simulate(
         self, plan: PlanDocument, solution: OptimizeResult | None, market_set: MarketSet
     ) -> SimulateResult:
         """The base plan (``solution=None``) replayed by the fixed order, or the
         optimizer's strategy replayed by its own rule, on the market set's paths, with
-        the plan's years on its mean path (`core.OwlCore.yearly`)."""
+        what each path did (`SimulatedPaths`), and the plan's years and estate on its
+        mean path (`core.OwlCore.mean_path`)."""
         core = self._cores.get(plan)
-        if solution is None:
-            strategy = core.as_it_stands()
-        else:
-            strategy = strategy_from_optimize(solution)
+        strategy = self._strategy(core, solution)
         bank = market.bank_for(market_set, core.horizon())
         scenario = market.replay_library().resolve(BASE)
         try:
-            outcomes = core.simulate(strategy, scenario, bank, REPLAY_CARRY)
-            yearly = core.yearly(strategy)
+            outcome = core.outcome(
+                strategy, scenario, bank, REPLAY_CARRY, trace=self.path_tax_detail
+            )
+            outcomes = core.path_outcomes(outcome, strategy, scenario, bank)
+            mean = core.mean_path(strategy)
         except SolveFailed as error:
             raise CannotRepresent(str(error)) from None
+        if outcome.trace is not None:
+            key = (plan_version(plan), strategy.fingerprint, bank.fingerprint)
+            trace = PathTrace(
+                tax_to_date=outcome.trace["tax_to_date"], savings=outcome.trace["savings"]
+            )
+            with self._lock:
+                self._traces[key] = trace
+                self._traces.move_to_end(key)
+                while len(self._traces) > self.TRACES:
+                    self._traces.popitem(last=False)
         return SimulateResult(
             plan_id=plan.plan_id,
             strategy_id=solution.strategy_id if solution else None,
             metrics=dict(outcomes.figures),
             unfunded_rate=outcomes.unfunded_rate,
             empty_account_draws=dict(outcomes.empty_account_draws),
-            yearly=yearly,
+            yearly=mean.rows,
+            paths=_simulated_paths(outcome),
+            estate=mean.estate,
         )
+
+    def path_trace(
+        self, plan: PlanDocument, solution: OptimizeResult | None, market_set: MarketSet
+    ) -> PathTrace | None:
+        """The trace kept when this plan and strategy were last simulated on this market
+        set; None when the switch is off or they have not been (or have dropped out)."""
+        if not self.path_tax_detail:
+            return None
+        core = self._cores.get(plan)
+        strategy = self._strategy(core, solution)
+        bank = market.bank_for(market_set, core.horizon())
+        with self._lock:
+            return self._traces.get((plan_version(plan), strategy.fingerprint, bank.fingerprint))
+
+
+def _simulated_paths(outcome) -> SimulatedPaths:
+    """What each path did, from the replay's outcome: the main replay's first failing
+    year on a path that is not funded (a path funded only within the tolerance has none),
+    the cut it would need, and whether each stress funds it on the stress paths."""
+    first = [
+        None if funded else int(year)
+        for funded, year in zip(outcome.success.tolist(), outcome.first_fail.tolist(), strict=True)
+    ]
+    return SimulatedPaths(
+        first_short_plan_year=tuple(first),
+        shortfall=tuple(float(v) for v in outcome.shortfall),
+        stress_paths=int(outcome.stress_paths),
+        stress_funded={
+            stress: tuple(bool(v) for v in funded)
+            for stress, funded in outcome.stress_success.items()
+        },
+    )
 
 
 # the counterfactual tools -------------------------------------------------------
@@ -343,12 +412,13 @@ def owl_engines(settings: object | None = None) -> Engines:
             "ANALYST_AGENT_ENGINES=owl needs owlplanner: uv sync --group owl"
         ) from error
     simulator_version = f"{version}+{REPLAY_VERSION}"
-    day = (settings if isinstance(settings, Settings) else Settings()).planning_day
+    settings = settings if isinstance(settings, Settings) else Settings()
+    day = settings.planning_day
     clock.pin(day)
     cores = _Cores(version)
     return Engines(
         optimizer=OwlOptimizer(cores, version),
-        simulator=OwlSimulator(cores, simulator_version),
+        simulator=OwlSimulator(cores, simulator_version, settings.path_tax_detail),
         contract_version=ENGINE_CONTRACT_VERSION,
         counterfactual=OwlCounterfactualEngines(cores, version, simulator_version),
         planning_date=day.isoformat() if day else None,

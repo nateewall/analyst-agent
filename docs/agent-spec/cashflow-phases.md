@@ -1,6 +1,7 @@
 # Cashflow phases: explaining what the plan changed
 
-As of 2026-12-15. A design the owner has approved in outline and that is not yet built.
+As of 2026-12-16. A design the owner has approved in outline; build step 1 (the engine's
+path outcomes, see the plan) is built and the rest is not.
 It changes how the analyst agent's explanation is organised on the Owl prototype (MVP1).
 [`README.md`](README.md) is the spec of what runs today; the build steps for this design
 are in [`cashflow-phases-plan.md`](cashflow-phases-plan.md). Where this page and the
@@ -198,12 +199,14 @@ Definitions that needed choosing:
 - **Years short of the need** uses the same tolerance by which a simulated path counts as
   funded, so a year inside it is not told as a shortfall. On a plan judged below its
   stated need the line opens with the level from the need claim ("At {judged need} a
-  year, the base plan is short in {k} of these years, the optimized plan in {j}"). The
-  rows do not carry that test yet. By the rows' own flag, which is stricter, the base
-  plan has short years on the mean path on all 57 such plans and on no other, and the
-  optimized plan is short in its last year on 23 of the 57; the build recounts both under
-  the path tolerance. That the base plan is short follows from judging both plans at what
-  the optimized plan can fund, and the line is a fact with no cause.
+  year, the base plan is short in {k} of these years, the optimized plan in {j}"). Since
+  build step 1 the rows carry that test (`funded_within_tolerance`). By the rows'
+  `funded` flag, which is stricter, the base plan has short years on the mean path on all
+  57 such plans and on no other, and the optimized plan is short in its last year on 23
+  of the 57; within the path tolerance (recounted at step 1) the base plan is still short
+  on all 57 and the optimized plan on 19. That the base plan is short follows from
+  judging both plans at what the optimized plan can fund, and the line is a fact with no
+  cause.
 
 ### Floors: what counts as changed
 
@@ -399,7 +402,8 @@ discards. The design keeps the least of it:
 - **Always kept, and logged.** For every path: the first year it falls short (the year
   the replay first finds it short at the target; none on a path that counts as funded,
   including one funded only within the tolerance), the cut it would need, and whether it
-  is funded under each stress. About 12 to 14 KB a simulation.
+  is funded under each stress. About 16 to 26 KB a simulation as JSON (median about
+  20 KB), measured over the 252 records at build step 1.
 - **Kept in memory behind a switch, never logged.** For every path and year: tax paid to
   date and savings held at the start of the year, in today's dollars. Two values for
   1,000 paths over the plan's 26 to 36 years, for each plan. No second replay is run; the values
@@ -682,7 +686,7 @@ metrics by the definitions the engine states. That the share of funded paths is 
 probability of success, the median cut is the severity and a stress drop is the
 difference of two counts are tests of the Owl adapter, not of the contract.
 
-Logs grow by the path outcomes (about 12 to 14 KB a simulation), each phase's figures as
+Logs grow by the path outcomes (about 16 to 26 KB a simulation), each phase's figures as
 sums with the year count, each link with its test's inputs and result, each tag with its
 three conditions, and the path rows a test read. A log written with packet 1 and the
 earlier library version must still load in the viewer, which today refuses a log of

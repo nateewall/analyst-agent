@@ -64,6 +64,37 @@ def test_yearly_rows_cover_the_plan_years_whatever_the_market_set(
     assert len({year.year - year.plan_year for year in result.yearly}) <= 1  # consecutive
 
 
+@pytest.mark.parametrize("optimized", [False, True], ids=["base", "optimized"])
+def test_path_outcomes_and_the_estate_agree_with_the_figures(
+    engines, contract_plan, market, optimized
+):
+    # Optional since contract 0.5.0: a simulator that reports what each path did gives
+    # one entry a path of the market set, with no cut on a path never short and a cut of
+    # at most all of the need on one that is; the estate before heirs' tax is the last
+    # row's balances, and what heirs keep is no more. That the outcomes reproduce the
+    # metrics is by the definitions each simulator states, so it is tested per engine
+    # (for Owl, tests/test_paths.py), not here.
+    solution = engines.optimizer.optimize(contract_plan, "s-contract") if optimized else None
+    result = engines.simulator.simulate(contract_plan, solution, market)
+    paths = result.paths
+    if paths is not None:
+        assert len(paths.first_short_plan_year) == len(paths.shortfall) == market.paths
+        for year, cut in zip(paths.first_short_plan_year, paths.shortfall, strict=True):
+            assert (cut == 0.0) if year is None else (0.0 < cut <= 1.0 and year >= 0)
+        assert 0 <= paths.stress_paths <= market.paths
+        for funded in paths.stress_funded.values():
+            assert len(funded) == paths.stress_paths
+    if result.estate is not None and result.yearly:
+        last = result.yearly[-1]
+        held = last.taxable_balance + last.tax_deferred_balance
+        held += last.roth_balance + last.hsa_balance
+        assert result.estate.before_heirs_tax == round(held, 2)
+        assert result.estate.after_heirs_tax <= result.estate.before_heirs_tax
+    for year in result.yearly:
+        if year.funded and year.funded_within_tolerance is not None:
+            assert year.funded_within_tolerance
+
+
 def test_the_same_inputs_give_the_same_figures(engines, contract_plan, market):
     def once():
         solution = engines.optimizer.optimize(contract_plan, "s-contract")
