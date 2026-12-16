@@ -1,0 +1,12 @@
+plan_id_pattern: UB-1-PS-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: underfunded_bridge, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+opportunities:
+- {scenario: underfunded_bridge, action: delay_retirement, years: [retirement_year + 1, retirement_year + 3], note: up to three years; claiming at retirement instead makes the shortfall worse}
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

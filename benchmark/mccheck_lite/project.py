@@ -327,8 +327,10 @@ def project(rec: dict, opt: Options | None = None) -> Result:
                 ).total
                 tax_delta = t.total - base_t
             deposit = c_tax - tax_delta
-            taxable += max(0.0, deposit) + q_yield + o_yield
-            basis += max(0.0, deposit) + q_yield + o_yield
+            # Social Security claimed while still working (after any earnings-test withholding)
+            # is saved: wages already cover the year's spending.
+            taxable += max(0.0, deposit) + q_yield + o_yield + ss
+            basis += max(0.0, deposit) + q_yield + o_yield + ss
             need = 0.0
         else:
             if taxable > 0:

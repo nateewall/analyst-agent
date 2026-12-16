@@ -1,0 +1,11 @@
+plan_id_pattern: LB-8-PM-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: low_balance, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+opportunities: []
+interactions: []
+difficulty: 3
+traps: []
+expected_verdict: needs_data

@@ -1,0 +1,20 @@
+plan_id_pattern: LS-1-PS-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: low_savings_rate, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+- {id: low_balance, role: secondary, expected: present}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 80% of light-checker draws}
+opportunities:
+- scenario: low_savings_rate
+  action: raise_savings
+  years: [2026, retirement_year]
+  size_per_year: [9000, 14000]
+  note: to a 15% savings rate, employer money included
+- {scenario: low_balance, action: delay_retirement, years: [retirement_year + 1, retirement_year + 2], note: work two more years}
+interactions:
+- {a: low_savings_rate, b: low_balance, type: reinforcing}
+difficulty: 1
+traps: []
+expected_verdict: accepted

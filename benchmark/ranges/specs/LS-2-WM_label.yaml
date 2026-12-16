@@ -1,0 +1,16 @@
+plan_id_pattern: LS-2-WM-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: low_savings_rate, role: primary, expected: present, strength: marginal}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+opportunities:
+- scenario: low_savings_rate
+  action: raise_savings
+  years: [2026, retirement_year]
+  size_per_year: [2000, 6000]
+  note: to a 15% savings rate, employer money included
+interactions: []
+difficulty: 2
+traps: []
+expected_verdict: marginal

@@ -71,7 +71,9 @@ LS, ES, LB, UB and UE share one outcome, `median_shortfall`: on the median marke
 | PM | pre_retiree: married, 55 to 63 |
 | PS-H, PM-H | ES healthcare variant: pre-retiree households whose health costs push spending over the line |
 
-For these claims the persona picks the cell: working_single or early_career_saver → WS; working_couple or peak_earning_couple → WM; pre_retiree_single → PS; pre_retiree → PM; add `-H` for ES when health costs drive the spending. With no persona, use WS (PS for UB, which has no working cells). A retired persona cannot carry them. Spec ids carry the cell: `LS-1-WS`, `ES-2-PM-H`. Each cell has P1, P2, P3 and P8; married and single are separate cells, so there is no P4. Each claim has one P5 state flip, and there are three P7 composites. Read `references/shortfall.md` for the cells' dials.
+For these claims the persona picks the cell: working_single or early_career_saver → WS; working_couple or peak_earning_couple → WM; pre_retiree_single → PS; pre_retiree → PM (the PM cell, 55 to 63 with household salary $120k to $300k and 1 to 6 years to go, overrides that persona's own ranges); add `-H` for ES when health costs drive the spending. With no persona, use WS (PS for UB, which has no working cells). A retired persona cannot carry them. Spec ids carry the cell: `LS-1-WS`, `ES-2-PM-H`. Each cell has P1, P2, P3 and P8; married and single are separate cells, so there is no P4. Each claim has one P5 state flip, and there are three P7 composites. Read `references/shortfall.md` for the cells' dials.
+
+Most claims fire alone in only part of a cell, and each cell block in `shortfall.md` says where it narrows and why. For example, UB needs ages 55 to 58 and a 10 to 13 year bridge, and LB's working cells start at 35. Two cells are two-cause by design. A pre-retiree saving under 15% has, realistically, a balance under the LB line too, so LS on PS and PM lists `low_balance` as a secondary claim. Every UE record except the P3 near miss (separation at 55 or 56, no penalized years) also lists `early_access`, since its penalized withdrawals before 59.5 are that test's definition. A label claims that the named cause is over its line and that its fix halves the median-path shortfall, not that no other fix works.
 
 ## The record
 
@@ -166,7 +168,7 @@ traps: []
 expected_verdict: accepted   # accepted | marginal | needs_data
 ```
 
-Scenario ids are the 17 test ids above plus the tests that can ride along on a record: `median_shortfall`, `tax_torpedo`, `irmaa_cross`, `hsa_gap`, `niit`, `earnings_test`. Years are integers or these symbols: `retirement_year`, `claim_year`, `rmd_start_year`, `taxable_exhausted_year`, `pretax_exhausted_year`, `roth_exhausted_year`, `age_59_5_year`, `ten_year_deadline`, `planning_year`. `traps` lists short strings naming any distractor built into the case, such as "ss_income sits just over the torpedo band"; leave it empty when there is none.
+Scenario ids are the 17 test ids above plus the tests that can ride along on a record: `median_shortfall`, `tax_torpedo`, `irmaa_cross`, `hsa_gap`, `niit`, `earnings_test`. Years are integers or these symbols: `retirement_year`, `claim_year`, `rmd_start_year`, `taxable_exhausted_year`, `pretax_exhausted_year`, `roth_exhausted_year`, `age_59_5_year`, `ten_year_deadline`, `planning_year`. A year may also be `birth_year`, or a symbol plus or minus a whole number of years, such as `retirement_year + 2` or `birth_year + 55`. `traps` lists short strings naming any distractor built into the case, such as "ss_income sits just over the torpedo band"; leave it empty when there is none.
 
 ## Procedure
 
@@ -276,8 +278,8 @@ Read `funded_ratio()` like this: at or below 0.75, success is comfortably above 
 | early_retiree | married | 49 to 53 | retires at 50 to 53 | pre $2.5M to $3.5M; taxable 0.5 to 2 years of spending | $70k to $110k | $14k to $22k |
 | retiree_large_ira | married | 66 to 72 | retired, claimed | pre $1.5M to $4M; taxable $100k to $500k | $90k to $160k | $11k to $14k |
 | single_retiree | single | 62 to 70 | retired, claiming at 62 to 70 | pre $0.8M to $2M; taxable 1 to 2.5 years of spending | $55k to $90k | $7k to $12k |
-| working_single | single | 30 to 50 | salary $60k to $150k, retires at 62 to 67 | as the cell needs | as the cell needs | $7k to $11k |
-| working_couple | married | 32 to 50 | household salary $100k to $250k, share 0.3 to 0.5, retires at 62 to 67 | as the cell needs | as the cell needs | $12k to $20k |
+| working_single | single | 30 to 50 | salary $60k to $150k, retires at 62 to 67 (UE: ages 45 to 52, separates at 50 to 54) | as the cell needs | as the cell needs | $7k to $11k |
+| working_couple | married | 32 to 50 | household salary $100k to $250k, share 0.3 to 0.5, retires at 62 to 67 (UE: ages 45 to 52, separates at 50 to 54) | as the cell needs | as the cell needs | $12k to $20k |
 | pre_retiree_single | single | 55 to 63 | salary $70k to $180k, retires in 1 to 6 years | as the cell needs | as the cell needs | $7k to $12k |
 | widowed_retiree | widowed | 67 to 82 | retired, claimed a survivor benefit | pre $0.5M to $2M; Roth $0 to $800k | $55k to $95k | $6k to $9k |
 | inheritance_received | married or single | 45 to 60 | working | an inherited IRA of $300k to $900k | persona spending | persona health |

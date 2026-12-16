@@ -2,6 +2,7 @@ plan_id_pattern: SR-1-{seed}
 record_version: 0.1.0
 scenarios:
 - {id: shortfall_risk, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
 opportunities:
 - {scenario: shortfall_risk, action: reduce_spending, years: [2026, planning_year], size_per_year: [20000, 60000]}
 interactions: []

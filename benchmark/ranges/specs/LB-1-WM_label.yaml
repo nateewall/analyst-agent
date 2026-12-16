@@ -1,0 +1,17 @@
+plan_id_pattern: LB-1-WM-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: low_balance, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+opportunities:
+- scenario: low_balance
+  action: raise_savings
+  years: [2026, retirement_year]
+  size_per_year: [7000, 12000]
+  note: 5% of salary more
+- {scenario: low_balance, action: delay_retirement, years: [retirement_year + 1, retirement_year + 2], note: 'an alternative: work two more years'}
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

@@ -76,6 +76,7 @@ CLAIMS = {
 }
 RIDE_ALONG = {"tax_torpedo", "irmaa_cross", "hsa_gap", "niit", "earnings_test", "median_shortfall"}
 SCENARIO_IDS = set(CLAIMS.values()) | RIDE_ALONG
+CELL_CLAIMS = {"LS", "ES", "LB", "UB", "UE"}  # the shortfall drivers: specs carry a household cell
 YEAR_SYMBOLS = {
     "retirement_year",
     "claim_year",
@@ -404,14 +405,23 @@ def check_params(params, rep: Report) -> tuple[str | None, int | None, str | Non
 
     perm = str(params.get("permutation", ""))
     # CODE-slot, or CODE-slot-CELL for the household-cell specs (CELL: WS, WM, PS, PM, PS-H ...)
-    m = re.fullmatch(r"([A-Z]{2})-([1-8])(?:-(?:WS|WM|PS|PM)(?:-H)?)?", perm)
+    m = re.fullmatch(r"([A-Z]{2})-([1-8])(?:-(WS|WM|PS|PM)(-H)?)?", perm)
     code = slot = None
     if not m or m.group(1) not in CLAIMS:
         rep.error(
             f"record_params.permutation: '{perm}' must be a claim code and slot, such as BU-1"
         )
     else:
-        code, slot = m.group(1), int(m.group(2))
+        code, slot, cell, healthy = m.group(1), int(m.group(2)), m.group(3), m.group(4)
+        if code in CELL_CLAIMS:
+            if not cell:
+                rep.error(f"record_params.permutation: '{perm}' needs a cell, such as {code}-1-WS")
+            elif slot in (4, 6):
+                rep.error(f"record_params.permutation: {code} has no P{slot} spec")
+            elif healthy and not (code == "ES" and cell in ("PS", "PM")):
+                rep.error(f"record_params.permutation: '-H' is for ES on PS or PM only: '{perm}'")
+        elif cell:
+            rep.error(f"record_params.permutation: {code} specs carry no cell: '{perm}'")
         if params.get("claim") != CLAIMS[code]:
             rep.error(
                 f"record_params.claim: '{params.get('claim')}'"
@@ -562,10 +572,11 @@ def check_label(
             for y in years:
                 if isinstance(y, int):
                     continue
-                base = str(y).split("+")[0].split("-")[0].strip()
-                if base not in YEAR_SYMBOLS and base != "birth_year":
+                ym = re.fullmatch(r"([a-z_0-9]+)(?:\s*[+-]\s*\d+)?", str(y).strip())
+                if not ym or (ym.group(1) not in YEAR_SYMBOLS and ym.group(1) != "birth_year"):
                     rep.error(
-                        f"label.opportunities[{i}].years: '{y}' is not a year or known symbol"
+                        f"label.opportunities[{i}].years: '{y}' is not a year, a known symbol"
+                        " or a symbol plus or minus a whole number of years"
                     )
         size = o.get("size_per_year")
         if size is not None and not (

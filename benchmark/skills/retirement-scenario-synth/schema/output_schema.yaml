@@ -17,7 +17,7 @@ output_blocks:
     type: mapping
     required: true
     top_level_keys:
-      permutation:    {type: string, pattern: "^(IV|CU|BU|TC|CC|SR|RM|RP|IN|EA|BR|GI|LS|ES|LB|UB|UE)-[1-8](-(WS|WM|PS|PM)(-H)?)?$"}
+      permutation:    {type: string, pattern: "^(IV|CU|BU|TC|CC|SR|RM|RP|IN|EA|BR|GI|LS|ES|LB|UB|UE)-[1-8](-(WS|WM|PS|PM)(-H)?)?$", note: "LS, ES, LB, UB and UE specs need the cell suffix and have no P4 or P6; -H is ES on PS or PM only; check_output.py applies these rules, the pattern alone does not"}
       claim:          {type: string, note: "test id matching the code"}
       persona:        {type: string}
       as_of:          {type: string, fixed: "2026-01"}
@@ -38,7 +38,9 @@ output_blocks:
           id:       {type: enum, values: [income_valley, catch_up_gap, bracket_usage, capacity_room,
                                           capacity_overflow, shortfall_risk, rmd_pressure, roth_phaseout,
                                           inherited_10yr, early_access, ss_bridge, income_floor_gap, tax_torpedo,
-                                          irmaa_cross, hsa_gap, niit, earnings_test]}
+                                          irmaa_cross, hsa_gap, niit, earnings_test, median_shortfall,
+                                          low_savings_rate, elevated_spending, low_balance,
+                                          underfunded_bridge, underfunded_early_retirement]}
           role:     {type: enum, values: [primary, secondary]}
           expected: {type: enum, values: [present, absent]}
           strength: {type: enum, values: [clear, marginal], optional: true}

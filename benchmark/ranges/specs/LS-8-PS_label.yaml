@@ -1,0 +1,14 @@
+plan_id_pattern: LS-8-PS-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: low_savings_rate, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+- {id: low_balance, role: secondary, expected: present}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 76% of light-checker draws}
+opportunities: []
+interactions:
+- {a: low_savings_rate, b: low_balance, type: reinforcing}
+difficulty: 3
+traps: []
+expected_verdict: needs_data

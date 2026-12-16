@@ -57,6 +57,7 @@ scenarios:
   expected: present
   strength: clear
   note: state flip; size range changes
+- {id: median_shortfall, role: secondary, expected: present, note: confirm with checker; fired in 100% of light-checker draws}
 opportunities:
 - {scenario: shortfall_risk, action: reduce_spending, years: [2026, planning_year], size_per_year: [20000, 60000]}
 interactions: []

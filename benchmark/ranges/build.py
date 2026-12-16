@@ -276,7 +276,12 @@ _SHORTFALL_SECONDARY = [
 ]
 SHORTFALL = {
     "LS": dict(test="low_savings_rate", p8="contribution_pre", p5="WS"),
-    "ES": dict(test="elevated_spending", p8="health_expenses", p5="WS"),
+    "ES": dict(
+        test="elevated_spending",
+        p8="expenses",
+        p5="WS",
+        p8_cell={"PS-H": "health_expenses", "PM-H": "health_expenses"},
+    ),
     "LB": dict(test="low_balance", p8="balance_pre", p5="WS"),
     "UB": dict(test="underfunded_bridge", p8="ss_age", p5="PS"),
     "UE": dict(test="underfunded_early_retirement", p8="balance_taxable", p5="WS"),
@@ -358,9 +363,10 @@ class Spec:
                     "strength": "clear",
                 }
             ]
-            + copy.deepcopy(self.meta["secondary"]),
+            + copy.deepcopy(self.meta["secondary"])
+            + copy.deepcopy((cat.get("secondary") or []) if cell else []),
             opportunities=copy.deepcopy(base.get("opportunities") or self.meta["opps"]),
-            interactions=copy.deepcopy(self.meta["interactions"]),
+            interactions=copy.deepcopy(base.get("interactions") or self.meta["interactions"]),
             difficulty=1,
             traps=[],
             expected_verdict="accepted",
@@ -450,18 +456,29 @@ class Spec:
         self.assumptions.append("P4: flipped to married.")
 
     def finish(self):
-        # drop helpers nothing reads
+        # drop helpers nothing reads, including those only read by other dropped helpers
+        def reads(leaf):
+            out = set()
+            if isinstance(leaf, dict):
+                if "expr" in leaf:
+                    out |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", leaf["expr"]))
+                if "from" in leaf:
+                    out.add(leaf["from"])
+            return out
+
         names_used = {
             "_" + k for k, v in self.fields.items() if isinstance(v, dict) and v.get("missing")
         }
-        for leaf in list(self.fields.values()) + list(self.helpers.values()):
-            if isinstance(leaf, dict):
-                if "expr" in leaf:
-                    names_used |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", leaf["expr"]))
-                if "from" in leaf:
-                    names_used.add(leaf["from"])
+        for leaf in self.fields.values():
+            names_used |= reads(leaf)
         for c in self.constraints:
             names_used |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", c))
+        todo = [h for h in self.helpers if h in names_used]
+        while todo:
+            for name in reads(self.helpers[todo.pop()]):
+                if name in self.helpers and name not in names_used:
+                    names_used.add(name)
+                    todo.append(name)
         for h in list(self.helpers):
             if h not in names_used:
                 del self.helpers[h]
@@ -751,6 +768,13 @@ def p4(s: Spec):
 
 def p5(s: Spec):
     s.set(state={"choice": list(HIGH_TAX_STATES)})
+    if s.cell:
+        s.assumptions.append(
+            "P5: high-tax state; state tax deepens the shortfall, so the claim stays present"
+            " and the fix sizes do not change."
+        )
+        s.label["scenarios"][0]["note"] = "state flip; state tax deepens the shortfall"
+        return
     s.assumptions.append(
         "P5: high-tax state; the claim stays present and state tax changes the opportunity's size."
     )
@@ -813,11 +837,12 @@ def p7(s: Spec, comp: dict):
     s.constraints += block.get("add_constraints") or []
     s.label.update(copy.deepcopy(block["label"]))
     s.label.update(difficulty=2, expected_verdict="accepted")
-    s.assumptions.append(f"P7: composite with {block['partner']} from references/composites.md.")
+    src = "shortfall.md" if s.cell else "composites.md"
+    s.assumptions.append(f"P7: composite with {block['partner']} from references/{src}.")
 
 
 def p8(s: Spec):
-    field = s.meta["p8"]
+    field = (s.meta.get("p8_cell") or {}).get(s.cell) or s.meta["p8"]
     leaf = s.fields[field]
     s.helpers["_" + field] = leaf
     s.fields[field] = {"missing": True}
@@ -844,6 +869,10 @@ def apply_cell_slot(s: Spec, block: dict):
     prim = s.label["scenarios"][0]
     if s.slot == 2:
         prim["strength"] = "marginal"
+        if block.get("outcome_marginal", True):
+            for sc in s.label["scenarios"]:
+                if sc["id"] == "median_shortfall":
+                    sc["strength"] = "marginal"
         if "opportunities" in block:
             s.label["opportunities"] = copy.deepcopy(block["opportunities"])
         s.label.update(difficulty=2, expected_verdict="marginal")
@@ -851,7 +880,7 @@ def apply_cell_slot(s: Spec, block: dict):
         prim["expected"] = "absent"
         prim.pop("strength", None)
         s.label["scenarios"] = [prim] + copy.deepcopy(block.get("secondary") or [])
-        s.label.update(opportunities=[], difficulty=3, expected_verdict="accepted")
+        s.label.update(opportunities=[], interactions=[], difficulty=3, expected_verdict="accepted")
     if block.get("note"):
         s.assumptions.append(f"P{s.slot}: {block['note']}")
 
@@ -898,7 +927,7 @@ def plan(cat, comp):
                 continue
             yield code, slot, None
     for code, meta in SHORTFALL.items():
-        cells = [cell for (c, cell) in cat if c == code]
+        cells = [k[1] for k in cat if isinstance(k, tuple) and k[0] == code]
         for cell in cells:
             for slot in (1, 2, 3):
                 yield code, slot, cell
