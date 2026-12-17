@@ -1,8 +1,10 @@
 # Cashflow phases: explaining what the plan changed
 
-As of 2026-12-17. A design the owner has approved in outline; build steps 1 to 3 (the
-engine's path outcomes, the phases with their figures and changes, and the weakness
-tags, see the plan) are built and the rest is not.
+As of 2026-12-17. A design the owner has approved in outline; build steps 1 to 5 (the
+engine's path outcomes, the phases with their figures and changes, the weakness tags,
+the links and what reads worse, and packet 2 with its phase table and code-written
+reply, built beside packet 1 and not yet served; see the plan) are built and the rest is
+not.
 It changes how the analyst agent's explanation is organised on the Owl prototype (MVP1).
 [`README.md`](README.md) is the spec of what runs today; the build steps for this design
 are in [`cashflow-phases-plan.md`](cashflow-phases-plan.md). Where this page and the
@@ -666,6 +668,17 @@ the opening, the result, what reads worse and the weaknesses. The owner ruled th
 fallback out on 2026-12-15: the model words the whole packet, so a prose load the model
 cannot hold is met by changing what is must-say, not by code printing the sections.
 
+Built in step 5 beside packet 1, and not served
+([`packet2_table.md`](../../benchmark/mvp1/packet2_table.md)), counting each number in a
+must-say claim's anchors and in the text its required phrases must sit beside, which the
+guard requires: packet 1 holds a median of 11 (90th percentile 16, most 22); the phases
+and the roll-up add a median of 28 (35, 40), a little more than designed; packet 2's plan-level claims hold 14 (29, 34), because each stress claim
+requires its funded counts and the count of stress paths (11, 16, 20 without them); 43
+(62, 72) in all. 1,001 phase claims are must-say, the 998 above and three where only
+years short of the need or paths funded moved. The code-written prose passes
+`placeholder-2` on 251 of the 252 plans; the one it fails is a value coincidence that
+the section-keyed checks of `placeholder-3` are meant to remove.
+
 ### Reply order
 
 1. The headline: the probability of success, both plans.
@@ -836,19 +849,19 @@ never a phase's lead change.
 What the code-written prose says about it, in outline:
 
 - **2026 to 2032.** Roth conversions are higher: $84,100 a year, against $0 under the
-  base plan. These years are in the 12% bracket in 7 of 7 years, against no taxable
-  income in 6 of 7. Ordinary income is $636,827 higher over these years: $589,048 of
+  base plan. The bracket is higher: 12% in 7 of 7 years, against no taxable income in 6
+  of 7. Ordinary income is $636,827 higher over these years: $589,048 of
   conversions and $49,700 more pre-tax withdrawals, less $1,921 of interest. Weakness
   resolved with the higher conversions here: Income valley, RMD tax pressure.
 - **2033 to 2038.** Roth conversions are higher: $31,200 a year, against $0. The
   effective tax rate is higher: 8.0%, against 6.2%. The bracket is the same.
 - **2039 to 2049.** Pre-tax withdrawals are lower: $51,800 a year, against $86,900. RMDs
   are lower in these years because the pre-tax balance entering them is lower: $884,730,
-  against $1,945,182 under the base plan. These years are in the 12% bracket in 11 of 11
-  years, against the 22% bracket in 6 of 11. The base plan must withdraw more than it
+  against $1,945,182 under the base plan. The bracket is lower: 12% in 11 of 11 years,
+  against 22% in 6 of 11. The base plan must withdraw more than it
   spends and reinvests $30,100 a year.
-- **2050 to 2059.** Pre-tax withdrawals are lower: $51,500 a year, against $96,400. These
-  years are in the 12% bracket in 10 of 10 years, against the 22% bracket in 10 of 10.
+- **2050 to 2059.** Pre-tax withdrawals are lower: $51,500 a year, against $96,400. The
+  bracket is lower: 12% in 10 of 10 years, against 22% in 10 of 10.
 - **Roll-up.** Lifetime tax is lower: $280,981, against $353,805. The optimized plan pays
   $80,721 more before the first RMD year and $153,544 less after; its running total is
   below the base plan's for good after 2051. On the average-return path it ends with
@@ -915,6 +928,11 @@ floors for those lines, for now.
 Taken on 2026-12-17, after build step 3: accept the residual under
 [What a reader could work out](#what-a-reader-could-work-out). Taxable income stays in
 every phase, tagged or not.
+
+Taken on 2026-12-17, after build step 4: keep RMD tax pressure's tag on the phase
+holding the first RMD year only where the `pretax_balance` link passes there, so a phase
+whose RMDs are not lower carries no such tag (the 16 tags the design's looser link gave
+stay off).
 
 ## What the reviews changed after the approval
 

@@ -1,9 +1,13 @@
 """The claims contract: the locked list the model may word but not change."""
 
-from typing import Literal
+from typing import Any, Literal
+
+from pydantic import model_serializer
 
 from .common import Frozen
+from .phases import LineGroup, Link, Moved, PhaseId
 from .runs import Figure
+from .weaknesses import WeaknessTag
 
 Tag = Literal["must_say", "may_say", "never_say"]
 ClaimKind = Literal[
@@ -18,6 +22,14 @@ ClaimKind = Literal[
     "unfunded",
     "disclosure",
     "protected",
+    # Packet 2 (cashflow phases): one claim per phase, the roll-up, a stress reading, a
+    # reading said as neither better nor worse, and the paths only the optimized plan
+    # funds.
+    "phase",
+    "rollup",
+    "stress",
+    "metric_same",
+    "paths",
 ]
 # Which plan, or what, each figure of a claim stands for.
 FigureRole = Literal["optimized", "base", "change", "stated", "judged", "count"]
@@ -43,6 +55,23 @@ class Requirement(Frozen):
     next_if: str | None = None
 
 
+class Line(Frozen):
+    """One line of a phase, the roll-up or a stress reading, beneath its claim: the
+    measure (a `phases.rules.LINES` id, ``bracket``, a swap's span as
+    ``"{line}@{first year}"``, a roll-up or stress id), its noun as code says it at the
+    start of a sentence, both plans' figures with their run ids, how it moved, its group
+    and whether the prose must give it. The guard reads it; the model is sent only the
+    figures' displays."""
+
+    line_id: str
+    noun: str
+    optimized: Figure
+    base: Figure
+    moved: Moved
+    group: LineGroup
+    must_say: bool = False
+
+
 class Claim(Frozen):
     claim_id: str
     kind: ClaimKind
@@ -66,6 +95,28 @@ class Claim(Frozen):
     # On a claim that lists several metrics (the better list): each figure pair's label,
     # in the order of the pairs.
     labels: tuple[str, ...] = ()
+    # Packet 2: a phase claim's phase and span as code says it ("2026 to 2032"); the
+    # lines beneath a phase, roll-up or stress claim; the links code wrote a sentence
+    # from (each with that sentence) and the weakness tags a phase carries.
+    phase_id: PhaseId | None = None
+    span: str | None = None
+    lines: tuple[Line, ...] = ()
+    links: tuple[Link, ...] = ()
+    tags: tuple[WeaknessTag, ...] = ()
+
+    @model_serializer(mode="wrap")
+    def _without_unset_packet2_fields(self, handler) -> dict[str, Any]:
+        """Packet 2's fields are left out where unset, so packet 1 serializes as it did
+        before they existed."""
+        data = handler(self)
+        for key in PACKET2_FIELDS:
+            if key in data and data[key] in (None, (), []):
+                del data[key]
+        return data
+
+
+# The claim fields packet 2 added; unset, a claim serializes without them.
+PACKET2_FIELDS = ("phase_id", "span", "lines", "links", "tags")
 
 
 class ExplanationPacket(Frozen):

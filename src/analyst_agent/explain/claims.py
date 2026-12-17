@@ -309,9 +309,14 @@ def _recommendation(packet: _Packet, optimization: RunRecord | None) -> None:
 
 
 def _weakness_claim(
-    packet: _Packet, change: WeaknessChange, headline: MetricChange, text: WeaknessText | None
+    packet: _Packet,
+    change: WeaknessChange,
+    headline: MetricChange,
+    text: WeaknessText | None,
+    closing: tuple[str, ...] = (),
 ) -> None:
-    """Its status, then what its value measures (the library's words), then how it moved."""
+    """Its status, then what its value measures (the library's words), then how it
+    moved; then ``closing`` (packet 2: where its change is)."""
     label = change.label
     figures: list[Figure] = []
     roles: list[FigureRole] = []
@@ -394,7 +399,7 @@ def _weakness_claim(
     packet.add(
         "weakness",
         "must_say",
-        " ".join(parts),
+        " ".join([*parts, *closing]),
         figures,
         roles,
         anchors=anchors,
@@ -471,17 +476,8 @@ def _stress_disclosure(packet: _Packet, market_set: str) -> tuple[str, int, bool
     return f"the {words} {risks}", MARKET_SETS[market_set].stress_paths, must
 
 
-def _build(
-    comparison: Comparison,
-    request_id: str,
-    packet_id: str,
-    market_set: str,
-    optimization: RunRecord | None,
-    with_words: bool,
-) -> ExplanationPacket:
-    packet = _Packet()
-
-    # The headline: how the plan holds up, optimized against base. Both engines.
+def _headline(packet: _Packet, comparison: Comparison) -> MetricChange:
+    """The headline: how the plan holds up, optimized against base. Both engines."""
     primary = comparison.metric(comparison.primary_metric)
     optimized, base = _metric_figures(primary)
     packet.add(
@@ -495,16 +491,27 @@ def _build(
         label=primary.label,
         direction=shown_direction(primary.better, base, optimized),
     )
-    _need_claims(packet, optimization)
-    _recommendation(packet, optimization)
+    return primary
 
-    # Every weakness found on either plan, with what it measures and how it changed.
+
+def _weaknesses(
+    packet: _Packet,
+    comparison: Comparison,
+    primary: MetricChange,
+    with_words: bool,
+    closings: dict[str, tuple[str, ...]] | None = None,
+) -> None:
+    """Every weakness found on either plan, with what it measures and how it changed;
+    ``closings`` are packet 2's last sentences, by weakness."""
     for change in comparison.with_status("resolved", "remaining", "new"):
         text = _text(change) if with_words and library_words_fit(change, primary) else None
-        _weakness_claim(packet, change, primary, text)
+        closing = (closings or {}).get(change.weakness_id, ())
+        _weakness_claim(packet, change, primary, text, closing)
         if change.status in ("remaining", "new"):
             _options_claim(packet, change, text)
 
+
+def _remaining(packet: _Packet, comparison: Comparison) -> None:
     remaining = comparison.with_status("remaining")
     new = comparison.with_status("new")
     if remaining or new:
@@ -532,7 +539,10 @@ def _build(
             requires=(Requirement(name="none_remain", any_of=(NONE_REMAIN,)),),
         )
 
-    # Every other metric whose figures show it worse is must-say; better ones may be said.
+
+def _metrics(packet: _Packet, comparison: Comparison) -> None:
+    """Every other metric whose figures show it worse is must-say; better ones may be
+    said."""
     better: list[tuple[MetricChange, Figure, Figure]] = []
     for change in comparison.metrics:
         if change.metric == comparison.primary_metric:
@@ -559,24 +569,31 @@ def _build(
             )
         elif direction == "better":
             better.append((change, now, before))
-    if better:
-        figures: list[Figure] = []
-        roles: list[FigureRole] = []
-        parts = []
-        for change, now, before in better:
-            figures += [now, before]
-            roles += ["optimized", "base"]
-            parts.append(f"{change.label} ({now.display} against {before.display})")
-        packet.add(
-            "metric_better",
-            "may_say",
-            "Also better than under the base plan: " + ", ".join(parts) + ".",
-            figures,
-            roles,
-            direction="better",
-            labels=tuple(change.label for change, _, _ in better),
-        )
+    _better(packet, better)
 
+
+def _better(packet: _Packet, better: list[tuple[MetricChange, Figure, Figure]]) -> None:
+    if not better:
+        return
+    figures: list[Figure] = []
+    roles: list[FigureRole] = []
+    parts = []
+    for change, now, before in better:
+        figures += [now, before]
+        roles += ["optimized", "base"]
+        parts.append(f"{change.label} ({now.display} against {before.display})")
+    packet.add(
+        "metric_better",
+        "may_say",
+        "Also better than under the base plan: " + ", ".join(parts) + ".",
+        figures,
+        roles,
+        direction="better",
+        labels=tuple(change.label for change, _, _ in better),
+    )
+
+
+def _unfunded(packet: _Packet, comparison: Comparison) -> None:
     if comparison.unfunded_rate > 0:
         rate = _figure(
             "unfunded_rate",
@@ -594,7 +611,10 @@ def _build(
             ["optimized"],
         )
 
-    # The paths behind the figures; the stress risks are judged on the first part of them.
+
+def _disclosure(packet: _Packet, primary: MetricChange, market_set: str) -> None:
+    """The paths behind the figures; the stress risks are judged on the first part of
+    them."""
     path_count = MARKET_SETS[market_set].paths
     paths = _figure(
         "paths", "count", path_count, primary.optimized_run_id, display=f"{path_count:,}"
@@ -622,12 +642,20 @@ def _build(
         ["count"] * len(figures),
         anchors=anchors,
     )
+
+
+def _protected(packet: _Packet) -> None:
     packet.add(
         "protected",
         "never_say",
         "Protected assumptions are never disclosed.",
         anchors=PROTECTED_TERMS,
     )
+
+
+def _packet(
+    packet: _Packet, comparison: Comparison, request_id: str, packet_id: str
+) -> ExplanationPacket:
     return ExplanationPacket(
         packet_id=packet_id,
         request_id=request_id,
@@ -635,6 +663,27 @@ def _build(
         claims=tuple(packet.claims),
         absent_labels=tuple(w.label for w in comparison.with_status("absent")),
     )
+
+
+def _build(
+    comparison: Comparison,
+    request_id: str,
+    packet_id: str,
+    market_set: str,
+    optimization: RunRecord | None,
+    with_words: bool,
+) -> ExplanationPacket:
+    packet = _Packet()
+    primary = _headline(packet, comparison)
+    _need_claims(packet, optimization)
+    _recommendation(packet, optimization)
+    _weaknesses(packet, comparison, primary, with_words)
+    _remaining(packet, comparison)
+    _metrics(packet, comparison)
+    _unfunded(packet, comparison)
+    _disclosure(packet, primary, market_set)
+    _protected(packet)
+    return _packet(packet, comparison, request_id, packet_id)
 
 
 def build_packet(

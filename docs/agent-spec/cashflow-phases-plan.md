@@ -6,7 +6,7 @@ from the repository alone. Read that page first: it holds the design, the defini
 the evidence. This page holds the order of work, the files, the tests to write first, the
 tables to produce for review and the counts to reconcile.
 
-Steps 1 and 2 are built (2026-12-16), and steps 3 and 4 (2026-12-17); nothing after them
+Steps 1 and 2 are built (2026-12-16), and steps 3 to 5 (2026-12-17); nothing after them
 is. The branch is
 `claude/mvp1-cashflow-phase-packets`, cut
 from `claude/mvp1-experiment-owl-v0replay-retirees-pin20261206` at commit `19338bf`.
@@ -584,6 +584,97 @@ Failures there are the work list for step 6, not a reason to weaken the reply.
 **Done when** the measured prose load is in the step report. The model words the whole
 packet (the owner's decision of 2026-12-15); code prints only the table.
 
+**Built 2026-12-17.** The prose load is measured under
+[Step 5's recount](#step-5s-recount). Packet 2 is `explain/packet2.py` (`build_packet2`),
+with the line shape in `explain/lines.py`, the table in `explain/table.py` and the reply
+in `render.code_written_reply`; packet 1's builder was cut into helpers the two share,
+and packet 1 is unchanged on every record. The tests are in `tests/test_packet2.py`.
+Choices the spec left open, made in the code and pinned by those tests:
+
+- The base plan's order and the HSA rule are words of the engine's replay rules
+  (`RuleWords`; the Owl replay's are `OWL_REPLAY`, the RMD drawn first where the base
+  plan has one). A comparison with phases and no rule words is refused, since the order
+  is the owner's requirement and cannot be read from the comparison. Step 6 should take
+  them from the simulator.
+- A phase is also must-say when a line it covers, years short of the need or paths
+  funded, is printed and moved: 1,001 must-say phases against the spec's 998.
+- In a tagged phase no single year's figure is printed: a swap with a one-year span is
+  told by its counts of years, with no span line and no span row; where a plan is short
+  in one year its years short are given without the amount; and the year a plan's
+  pre-tax account runs empty is left out ("in these years ... runs empty") where it
+  would leave one year on either side.
+- A one-year phase is said as one year: "In 2030" for the phase's sums, and the bracket
+  with no count of years ("12%") and no "in most years".
+- The tag sentence is a required phrase (its status words and the line that earned it,
+  near the weakness's label). A resolved tag whose relation is "adds to" is left unsaid
+  (none of the 252 plans has one).
+- A stress claim is directed "worse" only when fewer paths are funded under the stress;
+  a larger severity and a larger stress that funds as many paths or more carry no
+  direction and forbid both "worse" and "better" (and "improved") near their label. A
+  smaller stress that funds no more paths is a may-say claim, said "smaller" and never
+  better. A forbidden word counts in the label's sentence and in the next one when it
+  starts by pointing back ("It is worse."), and not when negated ("not worse", "no
+  better"). The stress claim requires its four funded counts and the count of stress
+  paths.
+- The counts each plan alone funds (lower success, severity's mix, the roll-up's paths
+  funded) and each stress reading's funded counts are figures with the plan's role, each
+  pair its own group, so a reply that swaps the two plans in them is caught; the count
+  of stress paths, the same on both plans, stays a count.
+- A link that passed without "because" has its terms said side by side with no cause
+  word; a tax link that failed gets the no-cause sentence. Where a lower impact's test
+  failed and no income parts are said (taxable income about the same), the failed
+  test's terms are said side by side, not recorded as a link said; with no test at all,
+  the no-cause sentence. The RMD line says "because" of the lower balance entering it
+  only where the `pretax_balance` link says because; else the balance is given beside
+  it. The conversions are given as the reason only where tax is higher and the rate
+  lower.
+- The impact's required phrase takes its name before or after how it moved ("a higher
+  bracket", "the bracket is higher", "less tax"), across a figure with a decimal point.
+  The base plan's order is required on the first must-say phase, and its order with the
+  RMD drawn first on the first must-say phase where the base plan has an RMD.
+- The short-years sentence's level both plans are judged at is the phase claim's own
+  figure (role "judged") and anchor, not only the need claim's.
+- The path facts: on the paths only the base plan funds, the range of the extra tax and
+  what the base plan still held, over the paths where the statement holds, and when they
+  first fall short; on the paths both plans fail, the count only; on the paths only the
+  optimized plan funds, a may-say claim with the amounts only where the statement holds
+  on every path (the evidence's amounts are over all the paths read). With the path
+  detail off, the counts and the no-cause sentence.
+- The weakness closing: the single-year closing whenever a weakness has no tag and was
+  refused in a one-year phase, whatever its other refusals; RMD tax pressure's sides in
+  the library's words where they fit, else in code's words from which side moved.
+  Packet 2 has no second pass that drops the library's words; that waits for step 6's
+  guard.
+- Under `placeholder-2`, each line's pair of figures is its own group (`Claim.labels`),
+  so a figure equal to one on another line is not read as that line's. The estate on the
+  average-return path is labelled apart from the median net to heirs, and heirs' tax on
+  that estate is its own pair of dollar figures, with no rate, while the owner's
+  decision on its rate is open.
+- Packet 1's claims serialize without packet 2's fields where they are unset, so its
+  logged JSON is byte for byte what it was.
+
+**Reviewed 2026-12-17.** An adversarial review (truth, safety, the review table), each
+finding verified, found 23 issues, all confirmed. 19 are fixed above and in the review
+table, and 2 in part; what is left is step 6's, since it needs the guard or is its
+seeds:
+
+- A phase's required phrases (its impact, its tag sentence, the base plan's order) are
+  met anywhere in the text under `placeholder-2`, by another phase, the roll-up or the
+  weakness claims. Step 6 judges each phase claim's `requires` inside its own section
+  (`Claim.span` starts it), and adds each dropped sentence as a seed.
+- The pair labels ("pre_ss#0") are owners to `placeholder-2`'s label check, so a weakness
+  named beside its line's figure, in one sentence, is blocked though true. Step 6 reads
+  the pairs apart from the claims' labels.
+- Swaps of the two plans that still pass: the bracket's pair (read after the labelled
+  pairs, since its display is no single figure) and the amounts on the path facts (the
+  extra tax, what a plan still held). They join the seeded errors.
+- Packet 2 prints exact phase sums and differences of taxable income in tagged phases
+  (the terms and the income parts), finer than the table's averages `tag_table`'s bound
+  check assumes. Rerun at that precision on 41 records in review, it still passes,
+  closest margin unchanged; step 6 runs the bound check on what packet 2 prints.
+- IV-5_r4 (`direction_words` on a value coincidence), and the rule words taken from the
+  simulator rather than passed in.
+
 ### Step 6: guard `placeholder-3`, and the switch to packet 2
 
 **Goal.** The guard of
@@ -783,7 +874,7 @@ Every difference is one of two:
   pressure (in the pre-Social Security, partial-benefit and full-benefit years).
 
 So the early RMD years lose 16 tagged phases and gain one, and the partial-benefit and
-full-benefit years gain one each.
+full-benefit years gain one each. The owner kept the stricter link on 2026-12-17, after step 4.
 The `pretax_balance` link was tested on the 251 phases with lower RMDs and passed on all
 of them. On the 162 plans where RMD tax pressure moved, the phase holding the first RMD
 year has lower RMDs on 122 (the link passes there) and not on 40.
@@ -828,6 +919,38 @@ Medicare premiums and the engine takes without them):
 | `severity_mix` | 41 of the 63 not deeper | 41, each passing with "because"; "because" on 59 of the 245 plans tested |
 | `stress_arithmetic`, `success_paths`, `lifetime_parts`, `estate_parts` | Every reading or plan | The same |
 
+### Step 5's recount
+
+Built 2026-12-17, `benchmark/mvp1/packet2_table.md`, through the harness on all 252
+records: the harness built, guarded and sent packet 1 as before, and the table built
+packet 2 beside it from the same comparison and optimize run, with the Owl replay's rule
+words. A number the prose must hold is a number in a must-say claim's anchors, or in the
+text one of its required phrases must sit beside, which the guard's `must_say_present`
+requires (a span "2026 to 2032" holds two); the design's
+count of today's load was taken another way and does not reproduce. Median / 90th
+percentile / most, per plan:
+
+| What | Design | Build |
+| --- | --- | --- |
+| Phase claims that are must-say | 986 (outline's floors); 998 under the $500 floor | 1,001; 54 may-say. The three more are phases where only years short or paths funded moved |
+| What reads worse or larger, said must-say | 368 (step 4) | 368: 80 worse-reading claims and 288 stress claims |
+| Paths only the optimized plan funds, a may-say claim | 213 plans | 213 |
+| Numbers the prose must hold, packet 1 | 14 / 24 / 33 | 11 / 16 / 22 |
+| Added by the phases and the roll-up | 26 / 31 / 35 | 28 / 35 / 40 |
+| Packet 2's plan-level claims | — | 14 / 29 / 34; 11 / 16 / 20 without the stress claims' funded counts and count of stress paths |
+| Packet 2, all | A median of 55 (the spec review, on an earlier list) | 43 / 62 / 72 |
+| Phrases the must-say claims require | — | 17 / 22 / 27 |
+| Claims payload a model would be sent, characters | — | Packet 1: median 2,500, most 4,950. Packet 2: median 11,138, from 7,119 to 14,685 |
+| Code-written prose, phase table, code-written reply, characters (median) | — | 7,272; 2,298; 9,589 (the reply at most 12,659) |
+| `placeholder-2` on the code-written prose and on the plain prose | 233 of 252 (a draft packet) | 251 of 252, strict and lenient. IV-5_r4 fails `direction_words`: "about the same" stands beside a percentage equal to one in the list of what reads better, which a check keyed by value alone cannot tell apart |
+| Leak scan of the prose, the table and the reply | — | No protected term, no rule's line, no single-year figure on the 9 tagged phases that had one to show (a one-year span, the amount short in one year, the year an account runs empty). Apart: in 32 tagged phases a reader could work out one year's taxable income from the bracket line and the average, which `tag_table`'s bound check covers |
+| Packet 1 | Unchanged | The same sizes and fields (claims by kind and tag, the need, the options, what reads worse, each weakness's status and direction) as the committed `packet_table.json` on all 144 records it holds; its logged JSON byte for byte as built before the change on all 252 |
+
+The phases add a little more than the design expected, since the numbers a required
+phrase must sit beside are counted too. The plan-level claims grow because each
+stress claim requires its funded counts: that is where a narrower must-say list would
+save most, if the paid slice shows the model cannot hold the load.
+
 ## What happens to packet 1
 
 - Packet 1 and guard `placeholder-2` serve until the switch at step 6, then are
@@ -852,7 +975,7 @@ Medicare premiums and the engine takes without them):
 
 | Decision | Needed by |
 | --- | --- |
-| Whether the heirs' tax rate is a key assumption | Before step 5 |
+| Whether the heirs' tax rate is a key assumption | Before step 5; still open after it, so packet 2 gives heirs' tax in dollars only |
 | The order among the reserved phases | Before a plan reaches one |
 | Whether the other 242 plans run, after the owner reads the ten-plan slice | After step 8's first run |
 
@@ -863,7 +986,8 @@ only the table; the owner reads the ten-plan slice before the other 242 run.
 Taken on 2026-12-16: keep the tax-detail switch on; after step 2, keep the effective
 rate's half point and the paths' 0.5% share as their floors, for now.
 Taken on 2026-12-17, after step 3: accept the residual route toward a protected line;
-taxable income stays in tagged phases.
+taxable income stays in tagged phases. After step 4: keep the stricter `pretax_balance`
+link on the phase holding the first RMD year.
 
 Step 1 was built on 2026-12-16. Over the 252 records the switch changed no result and no
 time beyond the run-to-run noise (in all, the switch on took 0.4% less). Its peak memory

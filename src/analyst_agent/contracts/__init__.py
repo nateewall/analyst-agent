@@ -1,6 +1,6 @@
 """Typed contracts shared by the harness, the engines, the weakness library and the agent."""
 
-from .claims import Claim, ClaimKind, ExplanationPacket, FigureRole, Requirement, Tag
+from .claims import Claim, ClaimKind, ExplanationPacket, FigureRole, Line, Requirement, Tag
 from .common import Frozen
 from .envelopes import Manifest, PlanRequest, PlanResponse, Render, RunEnvelope, Status
 from .phases import (
@@ -62,6 +62,7 @@ __all__ = [
     "Figure",
     "FigureRole",
     "Frozen",
+    "Line",
     "LineChange",
     "Link",
     "Manifest",

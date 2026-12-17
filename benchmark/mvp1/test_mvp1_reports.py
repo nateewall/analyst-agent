@@ -1,6 +1,6 @@
 """The MVP1 reports (need_table, replay_table, tax_check, decision_effects,
-weakness_table, packet_table, path_table, phase_table, tag_table, worse_table) against the
-code that writes them.
+weakness_table, packet_table, path_table, phase_table, tag_table, worse_table,
+packet2_table) against the code that writes them.
 
 Each report's markdown is written again from its committed JSON and compared with the
 committed markdown. tax_check is solved again on two records, and decision_effects'
@@ -25,6 +25,7 @@ from analyst_agent.weaknesses.interim import Facts, RowsError
 from benchmark.mvp1 import (
     decision_effects,
     need_table,
+    packet2_table,
     packet_table,
     path_table,
     phase_table,
@@ -39,6 +40,7 @@ from benchmark.mvp1 import (
 HERE = Path(__file__).resolve().parent
 TABLES = {
     "need_table": need_table,
+    "packet2_table": packet2_table,
     "packet_table": packet_table,
     "path_table": path_table,
     "phase_table": phase_table,
@@ -903,3 +905,57 @@ def test_the_worse_table_holds_no_trace_and_no_protected_term():
     assert '"tax_to_date"' not in text and '"savings"' not in text
     md = (HERE / "worse_table.md").read_text().lower()
     assert not any(term in md for term in PROTECTED_TERMS)
+
+
+# packet2_table -------------------------------------------------------------------------
+
+
+def test_the_packet2_table_ran_the_codes_engine_and_rules_on_every_record(pinned):
+    from benchmark.mvp1 import records
+
+    saved = _saved("packet2_table")
+    assert saved["versions"] == packet2_table.table_versions()
+    # The harness still serves packet 1 under guard placeholder-2.
+    assert (saved["versions"]["packet"], saved["versions"]["guard_policy"]) == (
+        "1",
+        "placeholder-2",
+    )
+    assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
+    assert saved["draws"] == 14
+    assert saved["path_tax_detail"] is True
+
+
+def test_the_packet2_tables_totals_are_its_rows():
+    saved = _saved("packet2_table")
+    assert saved["totals"] == packet2_table.totals(saved["rows"])
+
+
+def test_packet_2_leaks_nothing_and_leaves_packet_1_as_committed():
+    saved = _saved("packet2_table")
+    totals = saved["totals"]
+    assert totals["leaks"] == {"protected": 0, "rule_line": 0, "single_year": 0}
+    # The single-year scan had phases to read.
+    assert totals["single_year_checked"] > 0
+    # Packet 1's sizes and fields as the committed packet table holds them, on every
+    # record it holds, each still answered.
+    p1 = totals["packet_1"]
+    assert p1["equal"] == p1["compared"] == p1["committed"] == 144
+    assert packet2_table.problems(saved["rows"]) == []
+    for row in saved["rows"]:
+        if row["status"] != "answered":
+            continue
+        # The load comes only from claims that are must-say.
+        must = {k.split(":")[0] for k in row["claims"]["by_kind_tag"] if k.endswith(":must_say")}
+        assert set(row["load"]["by_kind"]) <= must
+    md = (HERE / "packet2_table.md").read_text().lower()
+    assert not any(term in md for term in PROTECTED_TERMS)
+
+
+def test_placeholder_2_passes_packet_2s_code_written_texts_but_for_step_6s_work_list():
+    # The one failure is a value coincidence placeholder-2 cannot key apart: "the same"
+    # next to a figure equal to one in the list of what reads better. Step 6's guard
+    # keys figures by section and measure.
+    guard = _saved("packet2_table")["totals"]["guard"]
+    for text in packet2_table.TEXTS:
+        assert guard[text]["records"] == ["IV-5_r4"], text
+        assert guard[text]["failed"] == {"direction_words": 1}, text
