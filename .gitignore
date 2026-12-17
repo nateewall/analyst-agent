@@ -225,3 +225,6 @@ __marimo__/
 # LangGraph dev server state
 .langgraph_api/
 .idea
+
+# scenario_kit workspace (candidates, notes and reports while a scenario is built)
+benchmark/work/

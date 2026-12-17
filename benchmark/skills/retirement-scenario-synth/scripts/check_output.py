@@ -9,11 +9,18 @@ OUTPUT.md holds the skill's three fenced YAML blocks (assumptions, record_params
 label). The script checks structure, the range language, field domains, references
 and the label's slot rules. It does not check whether the claim fires: mccheck does.
 Exit code 0 means no errors; warnings are printed but do not fail.
+
+Claim codes are the hard-coded CLAIMS below, plus any scenario defined in
+benchmark/scenarios/<CODE>.yaml (or the folder --scenarios DIR or $SCENARIO_KIT_SCENARIOS
+names) whose code is not hard-coded: its id, its cells and the claim order (after the
+hard-coded claims, by code) come from the definition file, read as plain YAML. The
+hard-coded entries stay authoritative. Without the folder the script works on its own.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -68,9 +75,15 @@ CLAIMS = {
     "EA": "early_access",
     "BR": "ss_bridge",
     "GI": "income_floor_gap",
+    "LS": "low_savings_rate",
+    "ES": "elevated_spending",
+    "LB": "low_balance",
+    "UB": "underfunded_bridge",
+    "UE": "underfunded_early_retirement",
 }
-RIDE_ALONG = {"tax_torpedo", "irmaa_cross", "hsa_gap", "niit", "earnings_test"}
+RIDE_ALONG = {"tax_torpedo", "irmaa_cross", "hsa_gap", "niit", "earnings_test", "median_shortfall"}
 SCENARIO_IDS = set(CLAIMS.values()) | RIDE_ALONG
+CELL_CLAIMS = {"LS", "ES", "LB", "UB", "UE"}  # the shortfall drivers: specs carry a household cell
 YEAR_SYMBOLS = {
     "retirement_year",
     "claim_year",
@@ -131,6 +144,15 @@ SCREEN_FUNCTIONS = {
     "taxable_exhausted_year",
     "guaranteed_coverage",
     "annuity_payout_rate",
+    "savings_rate",
+    "multiple_target",
+    "salary_multiple",
+    "balance_ratio",
+    "spending_ratio",
+    "savings_need_ratio",
+    "bridge_years",
+    "retirement_age",
+    "median_depletion_year",
 }
 EXPR_WORDS = {
     "and",
@@ -184,6 +206,99 @@ EXTRA_KEYS = {"choice": {"weights"}, "from": {"times", "plus"}}
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 STRINGS = re.compile(r"'[^']*'|\"[^\"]*\"")
+
+
+# ---------------------------------------------------------------- scenario definitions
+# A scenario defined in benchmark/scenarios/<CODE>.yaml (scenario_kit) whose code is not
+# hard-coded in CLAIMS is accepted from its definition file: CLAIMS gets "code: id" after the
+# hard-coded claims (in code order), CELL_CLAIMS the code and DEFINED_CELLS its cells. A
+# definition that gives a hard-coded code another id, or a hard-coded id another code, is
+# ignored here (scenario_kit's lint reports it as an error). The files are read as plain YAML,
+# never through the benchmark package, so the script runs on its own; without the folder only
+# the hard-coded claims are known.
+
+SCENARIOS_ENV = "SCENARIO_KIT_SCENARIOS"
+PERSONA_CELL = {
+    "working_single": "WS",
+    "early_career_saver": "WS",
+    "working_couple": "WM",
+    "peak_earning_couple": "WM",
+    "pre_retiree_single": "PS",
+    "pre_retiree": "PM",
+}
+HARD_CLAIMS = dict(CLAIMS)
+HARD_CELL_CLAIMS = frozenset(CELL_CLAIMS)
+DEFINED_CELLS: dict[str, list[str]] = {}  # code -> cells, for the codes taken from definitions
+
+
+def scenarios_dir(folder: str | None = None) -> Path | None:
+    """The definitions folder: ``folder``, else $SCENARIO_KIT_SCENARIOS, else
+    benchmark/scenarios next to this skill (None when this file sits elsewhere)."""
+    if folder:
+        return Path(folder)
+    env = os.environ.get(SCENARIOS_ENV, "").strip()
+    if env:
+        return Path(env)
+    parents = Path(__file__).resolve().parents
+    return parents[3] / "scenarios" if len(parents) > 3 else None
+
+
+def read_definitions(folder: Path | None) -> dict[str, dict]:
+    """code -> {"id", "cells"} of each definition file in the folder, in file-name order (the
+    first file wins a code). A file that does not parse, or has no two-letter code and id, is
+    skipped; cells default to the personas' cells."""
+    out: dict[str, dict] = {}
+    if folder is None or not folder.is_dir():
+        return out
+    for path in sorted(folder.glob("*.yaml")):
+        try:
+            data = yaml.safe_load(path.read_text())
+        except (OSError, yaml.YAMLError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        code, sid = data.get("code"), data.get("id")
+        if not (isinstance(code, str) and re.fullmatch(r"[A-Z]{2}", code)):
+            continue
+        if not (isinstance(sid, str) and sid):
+            continue
+        cells = data.get("cells")
+        if not isinstance(cells, list) or not cells:
+            cells = []
+            for persona in data.get("personas") or []:
+                cell = PERSONA_CELL.get(persona)
+                if cell and cell not in cells:
+                    cells.append(cell)
+        out.setdefault(code, {"id": sid, "cells": [str(c) for c in cells]})
+    return out
+
+
+def use_definitions(folder: Path | None = None) -> list[str]:
+    """Reset CLAIMS, CELL_CLAIMS, SCENARIO_IDS and DEFINED_CELLS to the hard-coded lists, then
+    add each definition in ``folder`` (default ``scenarios_dir()``) whose code and id are not
+    hard-coded. Returns the codes added, in claim order."""
+    CLAIMS.clear()
+    CLAIMS.update(HARD_CLAIMS)
+    CELL_CLAIMS.clear()
+    CELL_CLAIMS.update(HARD_CELL_CLAIMS)
+    DEFINED_CELLS.clear()
+    taken = set(HARD_CLAIMS.values()) | RIDE_ALONG
+    added = []
+    defined = read_definitions(scenarios_dir() if folder is None else folder)
+    for code, d in sorted(defined.items()):
+        if code in HARD_CLAIMS or d["id"] in taken:
+            continue
+        CLAIMS[code] = d["id"]
+        CELL_CLAIMS.add(code)
+        DEFINED_CELLS[code] = d["cells"]
+        taken.add(d["id"])
+        added.append(code)
+    SCENARIO_IDS.clear()
+    SCENARIO_IDS.update(set(CLAIMS.values()) | RIDE_ALONG)
+    return added
+
+
+use_definitions()
 
 
 class Report:
@@ -389,14 +504,36 @@ def check_params(params, rep: Report) -> tuple[str | None, int | None, str | Non
         rep.error("record_params.as_of: must be 2026-01")
 
     perm = str(params.get("permutation", ""))
-    m = re.fullmatch(r"([A-Z]{2})-([1-8])", perm)
+    # CODE-slot, or CODE-slot-CELL for the household-cell specs (CELL: WS, WM, PS, PM, PS-H ...;
+    # a code taken from a definition may use any variant its cells list, such as PS-X)
+    m = re.fullmatch(r"([A-Z]{2})-([1-8])(?:-(WS|WM|PS|PM)(-[A-Z]+)?)?", perm)
     code = slot = None
-    if not m or m.group(1) not in CLAIMS:
+    if (
+        not m
+        or m.group(1) not in CLAIMS
+        or (m.group(4) not in (None, "-H") and m.group(1) not in DEFINED_CELLS)
+    ):
         rep.error(
             f"record_params.permutation: '{perm}' must be a claim code and slot, such as BU-1"
         )
     else:
-        code, slot = m.group(1), int(m.group(2))
+        code, slot, cell, variant = m.group(1), int(m.group(2)), m.group(3), m.group(4)
+        if code in CELL_CLAIMS:
+            if not cell:
+                rep.error(f"record_params.permutation: '{perm}' needs a cell, such as {code}-1-WS")
+            elif slot in (4, 6):
+                rep.error(f"record_params.permutation: {code} has no P{slot} spec")
+            elif code in DEFINED_CELLS:
+                if cell + (variant or "") not in DEFINED_CELLS[code]:
+                    cells = ", ".join(DEFINED_CELLS[code]) or "none"
+                    rep.error(
+                        f"record_params.permutation: {code} has no cell {cell}{variant or ''}"
+                        f" (its definition lists {cells})"
+                    )
+            elif variant and not (code == "ES" and cell in ("PS", "PM")):
+                rep.error(f"record_params.permutation: '-H' is for ES on PS or PM only: '{perm}'")
+        elif cell:
+            rep.error(f"record_params.permutation: {code} specs carry no cell: '{perm}'")
         if params.get("claim") != CLAIMS[code]:
             rep.error(
                 f"record_params.claim: '{params.get('claim')}'"
@@ -547,10 +684,11 @@ def check_label(
             for y in years:
                 if isinstance(y, int):
                     continue
-                base = str(y).split("+")[0].split("-")[0].strip()
-                if base not in YEAR_SYMBOLS and base != "birth_year":
+                ym = re.fullmatch(r"([a-z_0-9]+)(?:\s*[+-]\s*\d+)?", str(y).strip())
+                if not ym or (ym.group(1) not in YEAR_SYMBOLS and ym.group(1) != "birth_year"):
                     rep.error(
-                        f"label.opportunities[{i}].years: '{y}' is not a year or known symbol"
+                        f"label.opportunities[{i}].years: '{y}' is not a year, a known symbol"
+                        " or a symbol plus or minus a whole number of years"
                     )
         size = o.get("size_per_year")
         if size is not None and not (
@@ -607,7 +745,15 @@ def main() -> int:
     ap.add_argument("output", nargs="?", help="markdown file with the three YAML blocks")
     ap.add_argument("--params", help="record_params YAML file")
     ap.add_argument("--label", help="label YAML file")
+    ap.add_argument(
+        "--scenarios",
+        metavar="DIR",
+        help="scenario definitions for codes CLAIMS does not hard-code (default "
+        "$SCENARIO_KIT_SCENARIOS, else benchmark/scenarios)",
+    )
     args = ap.parse_args()
+    if args.scenarios:
+        use_definitions(Path(args.scenarios))
     rep = Report()
 
     try:

@@ -47,6 +47,18 @@ def judge(label: dict, primaries: list[str], rates: dict, acceptance: float, lis
     else:
         verdict = "ok" if worst >= 0.80 else "weak" if worst >= 0.50 else "fails"
         notes.append(f"fires {worst:.0%}")
+    if label["expected_verdict"] != "needs_data":
+        for sc in label["scenarios"]:
+            r = rates.get(sc["id"], {}).get("fired")
+            if sc["role"] != "secondary" or r is None:
+                continue
+            marginal = sc.get("strength") == "marginal"
+            if sc["expected"] == "present" and not marginal and r < 0.50:
+                notes.append(f"label lists {sc['id']}, which fires {r:.0%}")
+            elif sc["expected"] == "present" and marginal and not 0.30 <= r <= 0.90:
+                notes.append(f"label marks {sc['id']} marginal, which fires {r:.0%}")
+            elif sc["expected"] == "absent" and r > 0.30:
+                notes.append(f"label rules out {sc['id']}, which fires {r:.0%}")
     unexpected = [
         t for t in CLAIM_TESTS + RIDE_ALONG if t not in listed and rates[t]["fired"] >= 0.30
     ]

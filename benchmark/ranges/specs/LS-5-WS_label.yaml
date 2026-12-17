@@ -1,0 +1,20 @@
+plan_id_pattern: LS-5-WS-{seed}
+record_version: 0.1.0
+scenarios:
+- id: low_savings_rate
+  role: primary
+  expected: present
+  strength: clear
+  note: state flip; state tax deepens the shortfall
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+opportunities:
+- scenario: low_savings_rate
+  action: raise_savings
+  years: [2026, retirement_year]
+  size_per_year: [7000, 14000]
+  note: to a 15% savings rate, employer money included
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

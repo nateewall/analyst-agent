@@ -14,18 +14,18 @@ BU-5,P5,bracket_usage,ok,0.355,50,"fires 96%; unexpected: rmd_pressure 36%, inco
 BU-8,P8,bracket_usage,ok,0.321,50,hidden household fires 96%
 CC-1,P1,capacity_overflow,ok,0.746,50,fires 100%; unexpected: niit 30%
 CC-2,P2,capacity_overflow,too clear,0.82,50,marginal fires 100%; unexpected: rmd_pressure 44%
-CC-3,P3,capacity_overflow,ok,0.714,50,"near miss fires 0%; unexpected: rmd_pressure 34%, tax_torpedo 40%"
+CC-3,P3,capacity_overflow,ok,0.714,50,"near miss fires 0%; unexpected: rmd_pressure 34%, tax_torpedo 44%"
 CC-4,P4,capacity_overflow,ok,0.61,50,fires 100%
 CC-5,P5,capacity_overflow,ok,0.725,50,fires 100%
 CC-7,P7,capacity_overflow + roth_phaseout,ok,0.391,50,fires 100%
 CC-8,P8,capacity_overflow,ok,0.649,50,hidden household fires 100%; unexpected: niit 40%
-CU-1,P1,catch_up_gap,ok,0.617,50,fires 100%; unexpected: tax_torpedo 58%
+CU-1,P1,catch_up_gap,ok,0.617,50,fires 100%; unexpected: tax_torpedo 60%
 CU-2,P2,catch_up_gap,too clear,0.704,50,marginal fires 100%; unexpected: tax_torpedo 54%
-CU-3,P3,catch_up_gap,ok,0.735,50,near miss fires 0%; unexpected: tax_torpedo 60%
-CU-4,P4,catch_up_gap,ok,0.568,50,fires 100%; unexpected: tax_torpedo 62%
+CU-3,P3,catch_up_gap,ok,0.735,50,near miss fires 0%; unexpected: tax_torpedo 56%
+CU-4,P4,catch_up_gap,ok,0.568,50,fires 100%; unexpected: tax_torpedo 58%
 CU-5,P5,catch_up_gap,ok,0.595,50,fires 100%
-CU-7,P7,catch_up_gap + roth_phaseout,ok,0.216,50,fires 100%; unexpected: tax_torpedo 38%
-CU-8,P8,catch_up_gap,ok,0.758,50,hidden household fires 100%; unexpected: tax_torpedo 64%
+CU-7,P7,catch_up_gap + roth_phaseout,ok,0.216,50,fires 100%; unexpected: tax_torpedo 34%
+CU-8,P8,catch_up_gap,ok,0.758,50,hidden household fires 100%; unexpected: tax_torpedo 66%
 EA-1,P1,early_access,ok,0.877,50,"fires 100%; unexpected: rmd_pressure 68%, tax_torpedo 54%"
 EA-2,P2,early_access,too clear,0.201,50,marginal fires 100%; unexpected: tax_torpedo 52%
 EA-3,P3,early_access,ok,0.244,50,near miss fires 0%; unexpected: tax_torpedo 60%
@@ -33,6 +33,32 @@ EA-4,P4,early_access,ok,0.862,50,fires 100%
 EA-5,P5,early_access,ok,0.862,50,fires 100%; unexpected: rmd_pressure 38%
 EA-7,P7,early_access + income_valley,ok,0.758,50,fires 100%; unexpected: tax_torpedo 64%
 EA-8,P8,early_access,ok,0.833,50,"hidden household fires 100%; unexpected: rmd_pressure 64%, tax_torpedo 60%"
+ES-1-PM,P1,elevated_spending,ok,0.82,50,fires 100%; unexpected: rmd_pressure 50%
+ES-1-PM-H,P1,elevated_spending,ok,0.258,50,fires 100%
+ES-1-PS,P1,elevated_spending,ok,0.781,50,fires 100%
+ES-1-PS-H,P1,elevated_spending,ok,0.325,50,fires 100%; unexpected: rmd_pressure 48%
+ES-1-WM,P1,elevated_spending,ok,0.667,50,"fires 94%; unexpected: rmd_pressure 42%, niit 38%"
+ES-1-WS,P1,elevated_spending,ok,0.877,50,fires 92%; unexpected: rmd_pressure 68%
+ES-2-PM,P2,elevated_spending,ok,0.769,50,marginal fires 58%
+ES-2-PM-H,P2,elevated_spending,ok,0.781,50,"marginal fires 66%; unexpected: income_floor_gap 30%, tax_torpedo 32%"
+ES-2-PS,P2,elevated_spending,ok,0.746,50,"marginal fires 84%; unexpected: rmd_pressure 44%, tax_torpedo 30%"
+ES-2-PS-H,P2,elevated_spending,ok,0.746,50,"marginal fires 72%; unexpected: rmd_pressure 32%, tax_torpedo 44%"
+ES-2-WM,P2,elevated_spending,ok,0.909,50,marginal fires 40%; unexpected: niit 34%
+ES-2-WS,P2,elevated_spending,ok,0.98,50,marginal fires 52%; unexpected: rmd_pressure 38%
+ES-3-PM,P3,elevated_spending,ok,0.769,50,near miss fires 0%; unexpected: tax_torpedo 44%
+ES-3-PM-H,P3,elevated_spending,ok,0.685,50,near miss fires 0%; unexpected: tax_torpedo 52%
+ES-3-PS,P3,elevated_spending,ok,0.833,50,near miss fires 0%; unexpected: tax_torpedo 44%
+ES-3-PS-H,P3,elevated_spending,ok,0.694,50,near miss fires 0%
+ES-3-WM,P3,elevated_spending,ok,1.0,50,near miss fires 0%; unexpected: tax_torpedo 30%
+ES-3-WS,P3,elevated_spending,ok,1.0,50,near miss fires 0%; unexpected: tax_torpedo 36%
+ES-5-WS,P5,elevated_spending,ok,0.862,50,fires 92%; unexpected: niit 32%
+ES-7-PS,P7,elevated_spending + underfunded_bridge,ok,0.862,50,fires 100%
+ES-8-PM,P8,elevated_spending,ok,0.704,50,hidden household fires 100%
+ES-8-PM-H,P8,elevated_spending,ok,0.269,50,hidden household fires 100%
+ES-8-PS,P8,elevated_spending,ok,0.714,50,hidden household fires 100%
+ES-8-PS-H,P8,elevated_spending,ok,0.397,50,hidden household fires 100%; unexpected: rmd_pressure 48%
+ES-8-WM,P8,elevated_spending,ok,0.676,50,hidden household fires 94%; unexpected: niit 34%
+ES-8-WS,P8,elevated_spending,ok,0.82,50,hidden household fires 84%
 GI-1,P1,income_floor_gap,ok,0.214,50,fires 84%; unexpected: shortfall_risk 44%
 GI-2,P2,income_floor_gap,ok,0.094,50,marginal fires 46%; narrow: 9% of draws pass the constraints
 GI-3,P3,income_floor_gap,ok,0.095,50,near miss fires 0%; narrow: 9% of draws pass the constraints
@@ -49,12 +75,47 @@ IN-5,P5,inherited_10yr,ok,0.526,50,fires 80%
 IN-7,P7,inherited_10yr + income_valley,ok,0.794,50,fires 96%; unexpected: tax_torpedo 62%
 IN-8,P8,inherited_10yr,ok,0.417,50,hidden household fires 94%
 IV-1,P1,income_valley,ok,0.769,50,fires 100%
-IV-2,P2,income_valley,ok,0.926,50,marginal fires 48%
-IV-3,P3,income_valley,ok,0.909,50,near miss fires 0%
+IV-2,P2,income_valley,ok,0.926,50,"marginal fires 48%; label lists tax_torpedo, which fires 8%"
+IV-3,P3,income_valley,ok,0.909,50,"near miss fires 0%; label lists tax_torpedo, which fires 26%"
 IV-4,P4,income_valley,ok,0.182,50,fires 100%; narrow: 18% of draws pass the constraints
 IV-5,P5,income_valley,ok,0.746,50,fires 100%
 IV-7,P7,income_valley + rmd_pressure,ok,0.962,50,fires 100%
 IV-8,P8,income_valley,ok,0.833,50,hidden household fires 100%
+LB-1-PM,P1,low_balance,ok,0.205,50,fires 100%; unexpected: tax_torpedo 54%
+LB-1-PS,P1,low_balance,ok,0.221,50,fires 88%
+LB-1-WM,P1,low_balance,ok,0.202,50,fires 98%
+LB-1-WS,P1,low_balance,ok,0.211,50,fires 90%
+LB-2-PM,P2,low_balance,ok,0.345,50,marginal fires 72%; unexpected: tax_torpedo 62%
+LB-2-PS,P2,low_balance,ok,0.379,50,marginal fires 58%
+LB-2-WM,P2,low_balance,ok,0.189,50,marginal fires 56%; narrow: 19% of draws pass the constraints
+LB-2-WS,P2,low_balance,ok,0.204,50,marginal fires 44%
+LB-3-PM,P3,low_balance,ok,0.649,50,"near miss fires 0%; unexpected: shortfall_risk 34%, tax_torpedo 48%"
+LB-3-PS,P3,low_balance,ok,0.556,50,near miss fires 0%; unexpected: shortfall_risk 30%
+LB-3-WM,P3,low_balance,ok,0.746,50,near miss fires 0%; unexpected: shortfall_risk 40%
+LB-3-WS,P3,low_balance,ok,0.649,50,near miss fires 0%; unexpected: shortfall_risk 34%
+LB-5-WS,P5,low_balance,ok,0.312,50,fires 100%
+LB-8-PM,P8,low_balance,ok,0.178,50,hidden household fires 96%; unexpected: tax_torpedo 68%; narrow: 18% of draws pass the constraints
+LB-8-PS,P8,low_balance,ok,0.175,50,hidden household fires 98%; narrow: 18% of draws pass the constraints
+LB-8-WM,P8,low_balance,ok,0.42,50,hidden household fires 98%
+LB-8-WS,P8,low_balance,ok,0.209,50,hidden household fires 92%
+LS-1-PM,P1,low_savings_rate,ok,0.279,50,fires 92%; unexpected: tax_torpedo 48%
+LS-1-PS,P1,low_savings_rate,ok,0.224,50,fires 96%
+LS-1-WM,P1,low_savings_rate,ok,0.23,50,fires 100%
+LS-1-WS,P1,low_savings_rate,ok,0.208,50,fires 100%
+LS-2-PM,P2,low_savings_rate,ok,0.362,50,marginal fires 46%; unexpected: tax_torpedo 42%
+LS-2-PS,P2,low_savings_rate,ok,0.231,50,marginal fires 54%; unexpected: tax_torpedo 66%
+LS-2-WM,P2,low_savings_rate,ok,0.188,50,marginal fires 58%; unexpected: bracket_usage 54%; narrow: 19% of draws pass the constraints
+LS-2-WS,P2,low_savings_rate,ok,0.23,50,"marginal fires 54%; unexpected: bracket_usage 50%, rmd_pressure 40%, income_floor_gap 32%"
+LS-3-PM,P3,low_savings_rate,ok,0.201,50,near miss fires 0%; unexpected: tax_torpedo 36%
+LS-3-PS,P3,low_savings_rate,ok,0.323,50,near miss fires 0%; unexpected: tax_torpedo 40%
+LS-3-WM,P3,low_savings_rate,ok,1.0,50,near miss fires 0%; unexpected: shortfall_risk 42%
+LS-3-WS,P3,low_savings_rate,ok,1.0,50,near miss fires 0%; unexpected: shortfall_risk 44%
+LS-5-WS,P5,low_savings_rate,ok,0.185,50,fires 100%; narrow: 19% of draws pass the constraints
+LS-7-WS,P7,low_savings_rate + low_balance,ok,0.174,50,fires 98%; narrow: 17% of draws pass the constraints
+LS-8-PM,P8,low_savings_rate,ok,0.355,50,hidden household fires 100%; unexpected: tax_torpedo 58%
+LS-8-PS,P8,low_savings_rate,ok,0.194,50,hidden household fires 94%; narrow: 19% of draws pass the constraints
+LS-8-WM,P8,low_savings_rate,ok,0.213,50,hidden household fires 98%
+LS-8-WS,P8,low_savings_rate,ok,0.225,50,hidden household fires 100%
 RM-1,P1,rmd_pressure,ok,0.476,50,fires 100%
 RM-2,P2,rmd_pressure,too clear,0.067,50,marginal fires 100%; unexpected: tax_torpedo 38%; narrow: 7% of draws pass the constraints
 RM-3,P3,rmd_pressure,ok,0.543,50,near miss fires 0%; unexpected: tax_torpedo 30%
@@ -79,8 +140,27 @@ SR-7,P7,shortfall_risk + ss_bridge,ok,0.833,50,fires 84%
 SR-8,P8,shortfall_risk,ok,0.98,50,hidden household fires 100%
 TC-1,P1,capacity_room,ok,1.0,50,fires 100%; unexpected: rmd_pressure 62%
 TC-2,P2,capacity_room,too clear,0.962,50,"marginal fires 100%; unexpected: rmd_pressure 68%, tax_torpedo 68%"
-TC-3,P3,capacity_room,ok,0.98,50,near miss fires 0%; unexpected: tax_torpedo 60%
-TC-4,P4,capacity_room,ok,0.794,50,"fires 100%; unexpected: rmd_pressure 64%, tax_torpedo 34%"
+TC-3,P3,capacity_room,ok,0.98,50,near miss fires 0%; unexpected: tax_torpedo 64%
+TC-4,P4,capacity_room,ok,0.794,50,"fires 100%; unexpected: rmd_pressure 66%, tax_torpedo 34%"
 TC-5,P5,capacity_room,ok,1.0,50,fires 100%; unexpected: rmd_pressure 64%
 TC-7,P7,capacity_room + catch_up_gap,ok,0.909,50,fires 100%
 TC-8,P8,capacity_room,ok,1.0,50,hidden household fires 100%; unexpected: rmd_pressure 68%
+UB-1-PM,P1,underfunded_bridge,ok,0.219,50,fires 100%
+UB-1-PS,P1,underfunded_bridge,ok,0.224,50,fires 100%
+UB-2-PM,P2,underfunded_bridge,ok,0.186,50,marginal fires 76%; narrow: 19% of draws pass the constraints
+UB-2-PS,P2,underfunded_bridge,ok,0.189,50,marginal fires 74%; narrow: 19% of draws pass the constraints
+UB-3-PM,P3,underfunded_bridge,ok,0.245,50,near miss fires 0%
+UB-3-PS,P3,underfunded_bridge,ok,0.219,50,near miss fires 0%
+UB-5-PS,P5,underfunded_bridge,ok,0.182,50,fires 98%; narrow: 18% of draws pass the constraints
+UB-8-PM,P8,underfunded_bridge,ok,0.244,50,hidden household fires 100%
+UB-8-PS,P8,underfunded_bridge,ok,0.258,50,hidden household fires 100%
+UE-1-WM,P1,underfunded_early_retirement,ok,0.735,50,fires 100%; unexpected: tax_torpedo 66%
+UE-1-WS,P1,underfunded_early_retirement,ok,0.704,50,fires 100%
+UE-2-WM,P2,underfunded_early_retirement,ok,0.694,50,marginal fires 46%
+UE-2-WS,P2,underfunded_early_retirement,ok,0.543,50,marginal fires 42%
+UE-3-WM,P3,underfunded_early_retirement,ok,0.781,50,near miss fires 0%; unexpected: shortfall_risk 56%
+UE-3-WS,P3,underfunded_early_retirement,ok,0.806,50,near miss fires 0%; unexpected: shortfall_risk 62%
+UE-5-WS,P5,underfunded_early_retirement,ok,0.769,50,"fires 100%; unexpected: bracket_usage 32%, tax_torpedo 62%"
+UE-7-WS,P7,underfunded_early_retirement + low_savings_rate,ok,0.207,50,fires 100%
+UE-8-WM,P8,underfunded_early_retirement,ok,0.833,50,hidden household fires 100%
+UE-8-WS,P8,underfunded_early_retirement,ok,0.667,50,hidden household fires 100%; unexpected: tax_torpedo 68%

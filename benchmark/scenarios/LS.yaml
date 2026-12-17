@@ -1,0 +1,64 @@
+# LS: low_savings_rate. Ported from the light checker's hand-coded test (signatures.py), the
+# range builder's SHORTFALL settings (ranges/build.py) and the catalog generator's cell metadata
+# and opportunities; the prose is references/shortfall.md's. See scenario_kit/DESIGN.md.
+code: LS
+id: low_savings_rate
+title: Low savings rate
+summary: >-
+  The household saves under 15% of pay, counting the employer match and HSA; on the median path
+  it runs out, and saving 15% for the remaining working years halves the shortfall.
+cause_text: Saves too little
+line_text: "`savings_rate()` under 0.15, employer match, profit share and HSA included"
+fix_text: save up to 15% of salary for the remaining working years
+catalog: shortfall.md             # references/ file that holds its blocks (default <id>.md)
+personas: [working_single, working_couple, pre_retiree_single, pre_retiree]
+cells: [WS, WM, PS, PM]
+gate: working
+cause:
+  - "savings_rate() < 0.15"
+conditions: []
+outcome: median_shortfall
+fixes:
+  - {kind: extra_taxable_saving, amount: "(0.15 - savings_rate()) * salary"}
+fix_share: 0.5
+key_dial:
+  expr: "savings_rate()"
+  line: 0.15
+  bad_side: below
+  healthy: 0.165          # 10% past the line
+  near_miss: [0.165, 0.195]
+  # _sr draws savings_rate() itself (match and HSA included) in every cell's P1
+  helper: {WS: _sr, WM: _sr, PS: _sr, PM: _sr}
+isolation: "savings_rate() >= 0.165"
+opportunities:
+  - action: raise_savings
+    years: [2026, retirement_year]
+    size: "(0.15 - savings_rate()) * salary"
+    note: to a 15% savings rate, employer money included
+secondary:
+  - {id: median_shortfall, expected: present}
+  - {id: shortfall_risk, expected: present}
+p3_secondary:
+  - {id: median_shortfall, expected: absent}
+# On P2 the outcome is clear; the borderline part is the cause test or its fix.
+outcome_marginal: false
+slots: {P5: WS, P8: contribution_pre}
+cell_options:
+  # Pre-retiree cells are two-cause: years of low saving left the balance under LB's line too.
+  PS:
+    secondary:
+      - {id: low_balance, expected: present}
+    partner: LB
+    p3_secondary:
+      - {id: low_balance, expected: present}
+      - {id: median_shortfall, expected: present}
+  PM:
+    secondary:
+      - {id: low_balance, expected: present}
+    partner: LB
+    p3_secondary:
+      - {id: low_balance, expected: present}
+      - {id: median_shortfall, expected: present}
+composites:
+  - {partner: LB, cell: WS}
+heir_rate: 0.24

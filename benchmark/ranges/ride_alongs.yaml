@@ -44,7 +44,7 @@ CC-8:
   rate: 0.86
 CU-5:
 - id: tax_torpedo
-  rate: 0.74
+  rate: 0.76
 EA-2:
 - id: income_valley
   rate: 1.0
@@ -61,6 +61,12 @@ EA-4:
 EA-5:
 - id: tax_torpedo
   rate: 0.82
+ES-1-PS:
+- id: rmd_pressure
+  rate: 0.7
+ES-5-WS:
+- id: rmd_pressure
+  rate: 0.76
 GI-1:
 - id: rmd_pressure
   rate: 1.0
@@ -114,6 +120,30 @@ IN-8:
   rate: 0.86
 - id: tax_torpedo
   rate: 0.92
+LB-1-PS:
+- id: tax_torpedo
+  rate: 0.78
+LB-2-PS:
+- id: tax_torpedo
+  rate: 0.72
+LB-3-PS:
+- id: tax_torpedo
+  rate: 0.84
+LB-8-PS:
+- id: tax_torpedo
+  rate: 0.78
+LS-1-PS:
+- id: tax_torpedo
+  rate: 0.8
+LS-3-PM:
+- id: shortfall_risk
+  rate: 1.0
+LS-3-PS:
+- id: shortfall_risk
+  rate: 1.0
+LS-8-PS:
+- id: tax_torpedo
+  rate: 0.76
 RP-1:
 - id: rmd_pressure
   rate: 0.86
@@ -149,6 +179,9 @@ RP-8:
   rate: 0.92
 - id: tax_torpedo
   rate: 0.92
+SR-1:
+- id: median_shortfall
+  rate: 1.0
 SR-2:
 - id: rmd_pressure
   rate: 0.96
@@ -156,6 +189,15 @@ SR-2:
   rate: 0.78
 SR-3:
 - id: rmd_pressure
+  rate: 1.0
+SR-4:
+- id: median_shortfall
+  rate: 1.0
+SR-5:
+- id: median_shortfall
+  rate: 1.0
+SR-7:
+- id: median_shortfall
   rate: 1.0
 TC-1:
 - id: tax_torpedo
@@ -171,4 +213,31 @@ TC-7:
   rate: 0.86
 TC-8:
 - id: tax_torpedo
-  rate: 0.7
+  rate: 0.72
+UB-3-PM:
+- id: tax_torpedo
+  rate: 0.94
+UB-3-PS:
+- id: tax_torpedo
+  rate: 0.96
+UE-1-WS:
+- id: tax_torpedo
+  rate: 0.78
+UE-2-WM:
+- id: tax_torpedo
+  rate: 0.78
+UE-2-WS:
+- id: tax_torpedo
+  rate: 0.84
+UE-3-WM:
+- id: tax_torpedo
+  rate: 0.86
+UE-3-WS:
+- id: tax_torpedo
+  rate: 0.86
+UE-7-WS:
+- id: tax_torpedo
+  rate: 0.94
+UE-8-WM:
+- id: tax_torpedo
+  rate: 0.74

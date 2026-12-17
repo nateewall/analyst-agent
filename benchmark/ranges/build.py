@@ -2,12 +2,21 @@
 """Build every expressible benchmark range spec from the retirement-scenario-synth catalog.
 
 Reads the P1 dials and constraints from references/claims.md and the P7 blocks from
-references/composites.md, applies each slot's settings (as the catalog's slot notes
-describe them), writes one Markdown file per permutation with the skill's three YAML
-blocks, plus separate record_params and label YAML files, and validates each with
-scripts/check_output.py.
+references/composites.md and applies each slot's settings (as the catalog's slot notes
+describe them). The definition-driven scenarios (benchmark/scenarios/<CODE>.yaml, such as the
+five shortfall drivers) are built per household cell from the cell blocks and composite blocks
+in the other references/*.md files (shortfall.md for those five): P1, P2, P3 and P8 for every
+cell of the definition that has a block, P5 on the definition's P5 cell, and P7 where the
+definition lists a composite on the cell. The test id, P5 cell, P8 field (and its per-cell
+overrides) and the label's secondary scenarios come from the definition. It writes one Markdown
+file per permutation with the skill's three YAML blocks, plus separate record_params and label
+YAML files, and validates each with scripts/check_output.py.
 
-Usage: python build.py [--skill PATH] [--out DIR]
+Usage: python build.py [--skill PATH] [--out DIR] [--only CODE]
+
+--only CODE builds one code's specs (a claims.md claim such as IV, or a defined scenario such as
+LB) and updates only that code's rows of manifest.csv; every other spec file and row stays as it
+is. build_specs() is the same run for callers in Python (scenario_kit's build tool).
 """
 
 from __future__ import annotations
@@ -23,6 +32,13 @@ from pathlib import Path
 import yaml
 
 sys.dont_write_bytecode = True
+# Run as a script, this file's folder comes first on sys.path; the scenario definitions are
+# read through the benchmark package at the repository root.
+_REPO = Path(__file__).resolve().parents[2]
+if str(_REPO) not in sys.path:
+    sys.path.insert(0, str(_REPO))
+
+from benchmark.scenario_kit import definition as scenario_definition  # noqa: E402
 
 FIELDS = [
     "retirement_year",
@@ -265,6 +281,41 @@ CLAIMS = {
     ),
 }
 WORKING = {"CU", "TC", "CC", "RM", "RP", "IN", "EA"}
+
+
+# The definition-driven scenarios (benchmark/scenarios/), built per household cell from the
+# cell blocks of references/*.md. Opportunities and interactions live in each cell's catalog
+# block; the rest of a cell spec's settings come from its definition. Ordered as
+# scripts/check_output.py's CLAIMS, then any other by code (the five shortfall drivers: LS, ES,
+# LB, UB, UE).
+def load_definitions():
+    """``(DEFINITIONS, DEFINED, SHORTFALL)`` from the scenario definitions as they are now:
+    code -> definition, the definitions in build order, and each one's build settings."""
+    definitions = scenario_definition.load_all()
+    claim_order = list(scenario_definition.validator_claims())
+    defined = sorted(
+        definitions.values(),
+        key=lambda d: (
+            claim_order.index(d.code) if d.code in claim_order else len(claim_order),
+            d.code,
+        ),
+    )
+    shortfall = {
+        d.code: dict(
+            test=d.id,
+            p8=d.slots.P8,
+            p5=d.slots.P5,
+            p8_cell={cell: o.p8 for cell, o in d.cell_options.items() if o.p8},
+            secondary=[s.label() for s in d.secondary],
+            opps=[],
+            interactions=[],
+        )
+        for d in defined
+    }
+    return definitions, defined, shortfall
+
+
+DEFINITIONS, DEFINED, SHORTFALL = load_definitions()
 MONEY_SCALE = [
     "salary",
     "ss_income",
@@ -283,6 +334,9 @@ MONEY_SCALE = [
 
 
 def load_catalog(skill: Path):
+    """The catalog: claims.md's P1 dials by code and the cell blocks of the other references
+    files by (code, cell); and the P7 blocks, composites.md's by claim code and the other files'
+    composite blocks by (code, cell)."""
     text = (skill / "references" / "claims.md").read_text()
     out = {}
     for sec in re.split(r"\n## ", text)[1:]:
@@ -300,6 +354,27 @@ def load_catalog(skill: Path):
         d = yaml.safe_load(b)
         if isinstance(d, dict) and "claim" in d:
             comp[d["claim"]] = d
+    seen = {}
+    for path in sorted((skill / "references").glob("*.md")):
+        if path.name in ("claims.md", "composites.md"):
+            continue
+        for b in re.findall(r"```yaml\n(.*?)```", path.read_text(), re.S):
+            try:
+                d = yaml.safe_load(b)
+            except yaml.YAMLError as e:
+                raise ValueError(f"{path}: a yaml block does not parse ({e})") from e
+            if isinstance(d, dict) and "claim" in d and "partner" in d and "cell" in d:
+                key, where = (d["claim"], d["cell"]), comp
+            elif isinstance(d, dict) and "code" in d and "cell" in d:
+                key, where = (d["code"], d["cell"]), out
+            else:
+                continue
+            kind = "composite" if where is comp else "cell block"
+            if (kind, key) in seen:
+                raise ValueError(f"{path}: {kind} {key} is also in {seen[(kind, key)]}")
+            seen[(kind, key)] = path.name
+            d["_file"] = path.name  # for the assumptions; no top-level block key starts with _
+            where[key] = d
     return out, comp
 
 
@@ -307,16 +382,22 @@ def load_catalog(skill: Path):
 
 
 class Spec:
-    def __init__(self, code, slot, cat):
-        self.code, self.slot = code, slot
-        self.meta = CLAIMS[code]
-        self.persona = self.meta["persona"]
-        self.helpers = copy.deepcopy(cat["helpers"])
-        self.fields = copy.deepcopy(cat["fields"])
-        self.constraints = list(cat["constraints"])
-        self.assumptions = [
-            f"Built from the {code} P1 dials in references/claims.md, then the P{slot} settings."
-        ]
+    def __init__(self, code, slot, cat, cell=None):
+        self.code, self.slot, self.cell = code, slot, cell
+        if cell:
+            self.meta = SHORTFALL[code]
+            self.persona = cat["persona"]
+            base = cat["p1"]
+            where = f"the {code} {cell} P1 dials in references/{cat['_file']}"
+        else:
+            self.meta = CLAIMS[code]
+            self.persona = self.meta["persona"]
+            base = cat
+            where = f"the {code} P1 dials in references/claims.md"
+        self.helpers = copy.deepcopy(base.get("helpers") or {})
+        self.fields = copy.deepcopy(base["fields"])
+        self.constraints = list(base["constraints"])
+        self.assumptions = [f"Built from {where}, then the P{slot} settings."]
         self.label = dict(
             scenarios=[
                 {
@@ -326,9 +407,10 @@ class Spec:
                     "strength": "clear",
                 }
             ]
-            + copy.deepcopy(self.meta["secondary"]),
-            opportunities=copy.deepcopy(self.meta["opps"]),
-            interactions=copy.deepcopy(self.meta["interactions"]),
+            + copy.deepcopy(self.meta["secondary"])
+            + copy.deepcopy((cat.get("secondary") or []) if cell else []),
+            opportunities=copy.deepcopy(base.get("opportunities") or self.meta["opps"]),
+            interactions=copy.deepcopy(base.get("interactions") or self.meta["interactions"]),
             difficulty=1,
             traps=[],
             expected_verdict="accepted",
@@ -418,22 +500,33 @@ class Spec:
         self.assumptions.append("P4: flipped to married.")
 
     def finish(self):
-        # drop helpers nothing reads
+        # drop helpers nothing reads, including those only read by other dropped helpers
+        def reads(leaf):
+            out = set()
+            if isinstance(leaf, dict):
+                if "expr" in leaf:
+                    out |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", leaf["expr"]))
+                if "from" in leaf:
+                    out.add(leaf["from"])
+            return out
+
         names_used = {
             "_" + k for k, v in self.fields.items() if isinstance(v, dict) and v.get("missing")
         }
-        for leaf in list(self.fields.values()) + list(self.helpers.values()):
-            if isinstance(leaf, dict):
-                if "expr" in leaf:
-                    names_used |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", leaf["expr"]))
-                if "from" in leaf:
-                    names_used.add(leaf["from"])
+        for leaf in self.fields.values():
+            names_used |= reads(leaf)
         for c in self.constraints:
             names_used |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", c))
+        todo = [h for h in self.helpers if h in names_used]
+        while todo:
+            for name in reads(self.helpers[todo.pop()]):
+                if name in self.helpers and name not in names_used:
+                    names_used.add(name)
+                    todo.append(name)
         for h in list(self.helpers):
             if h not in names_used:
                 del self.helpers[h]
-        perm = f"{self.code}-{self.slot}"
+        perm = f"{self.code}-{self.slot}" + (f"-{self.cell}" if self.cell else "")
         params = {
             "permutation": perm,
             "claim": self.meta["test"],
@@ -719,6 +812,13 @@ def p4(s: Spec):
 
 def p5(s: Spec):
     s.set(state={"choice": list(HIGH_TAX_STATES)})
+    if s.cell:
+        s.assumptions.append(
+            "P5: high-tax state; state tax deepens the shortfall, so the claim stays present"
+            " and the fix sizes do not change."
+        )
+        s.label["scenarios"][0]["note"] = "state flip; state tax deepens the shortfall"
+        return
     s.assumptions.append(
         "P5: high-tax state; the claim stays present and state tax changes the opportunity's size."
     )
@@ -773,7 +873,7 @@ def p6(s: Spec):
 
 
 def p7(s: Spec, comp: dict):
-    block = comp[s.code]
+    block = comp[(s.code, s.cell)] if s.cell else comp[s.code]
     for k, v in (block.get("set") or {}).items():
         s.set(**{k: v})
     for c in block.get("drop_constraints") or []:
@@ -781,11 +881,12 @@ def p7(s: Spec, comp: dict):
     s.constraints += block.get("add_constraints") or []
     s.label.update(copy.deepcopy(block["label"]))
     s.label.update(difficulty=2, expected_verdict="accepted")
-    s.assumptions.append(f"P7: composite with {block['partner']} from references/composites.md.")
+    src = block.get("_file", "composites.md")
+    s.assumptions.append(f"P7: composite with {block['partner']} from references/{src}.")
 
 
 def p8(s: Spec):
-    field = s.meta["p8"]
+    field = (s.meta.get("p8_cell") or {}).get(s.cell) or s.meta["p8"]
     leaf = s.fields[field]
     s.helpers["_" + field] = leaf
     s.fields[field] = {"missing": True}
@@ -803,7 +904,48 @@ def p8(s: Spec):
     s.label.update(opportunities=[], difficulty=3, expected_verdict="needs_data")
 
 
-def build(code, slot, cat, comp):
+def apply_cell_slot(s: Spec, block: dict):
+    """P2 or P3 for a shortfall-driver cell: the catalog gives the dials that move."""
+    for k, v in (block.get("set") or {}).items():
+        s.set(**{k: copy.deepcopy(v)})
+    if "constraints" in block:
+        s.constraints = list(block["constraints"])
+    prim = s.label["scenarios"][0]
+    if s.slot == 2:
+        prim["strength"] = "marginal"
+        if block.get("outcome_marginal", True):
+            for sc in s.label["scenarios"]:
+                if sc["id"] == "median_shortfall":
+                    sc["strength"] = "marginal"
+        if "opportunities" in block:
+            s.label["opportunities"] = copy.deepcopy(block["opportunities"])
+        s.label.update(difficulty=2, expected_verdict="marginal")
+    else:
+        prim["expected"] = "absent"
+        prim.pop("strength", None)
+        s.label["scenarios"] = [prim] + copy.deepcopy(block.get("secondary") or [])
+        s.label.update(opportunities=[], interactions=[], difficulty=3, expected_verdict="accepted")
+    if block.get("note"):
+        s.assumptions.append(f"P{s.slot}: {block['note']}")
+
+
+def build_cell(code, slot, cell, cat, comp):
+    block = cat[(code, cell)]
+    s = Spec(code, slot, block, cell)
+    if slot in (2, 3):
+        apply_cell_slot(s, block[f"p{slot}"])
+    elif slot == 5:
+        p5(s)
+    elif slot == 7:
+        p7(s, comp)
+    elif slot == 8:
+        p8(s)
+    return s
+
+
+def build(code, slot, cat, comp, cell=None):
+    if cell:
+        return build_cell(code, slot, cell, cat, comp)
     s = Spec(code, slot, cat[code])
     if slot == 2:
         p2(s)
@@ -822,12 +964,32 @@ def build(code, slot, cat, comp):
     return s
 
 
-def plan():
+def plan(cat, comp):
     for code in CLAIMS:
         for slot in range(1, 9):
             if (slot == 6 and code not in ("RP", "GI")) or (slot == 7 and code == "BU"):
                 continue
-            yield code, slot
+            yield code, slot, None
+    for d in DEFINED:
+        for cell in d.cells:
+            if (d.code, cell) not in cat:
+                continue
+            for slot in (1, 2, 3):
+                yield d.code, slot, cell
+            if cell == d.slots.P5:
+                yield d.code, 5, cell
+            if any(c.cell == cell for c in d.composites) and (d.code, cell) in comp:
+                yield d.code, 7, cell
+            yield d.code, 8, cell
+
+
+def unbuilt(cat, comp) -> list[str]:
+    """Definition cells and composites with no catalog block, which plan() skips."""
+    out = []
+    for d in DEFINED:
+        out += [f"{d.code} {cell}" for cell in d.cells if (d.code, cell) not in cat]
+        out += [f"{d.code} P7 {c.cell}" for c in d.composites if (d.code, c.cell) not in comp]
+    return out
 
 
 class Dumper(yaml.SafeDumper):
@@ -878,20 +1040,69 @@ def add_ride_alongs(label: dict, extra: list) -> None:
             )
 
 
-def main():
-    ap = argparse.ArgumentParser()
+def _code_of(permutation: str) -> str:
+    return permutation.split("-")[0]
+
+
+def _write_manifest(path: Path, rows: list[dict], only: str | None) -> None:
+    """The manifest: every row when ``only`` is None; else the old file with only that code's
+    rows replaced (in place, or after the codes that come before it in build order)."""
+    if only is None or not path.exists():
+        old, fields = [], list(rows[0])
+    else:
+        with open(path, newline="") as fh:
+            reader = csv.DictReader(fh)
+            old, fields = list(reader), list(reader.fieldnames or rows[0])
+        order = list(CLAIMS) + [d.code for d in DEFINED]
+
+        def rank(code):
+            return order.index(code) if code in order else len(order)
+
+        first = next((i for i, r in enumerate(old) if _code_of(r["permutation"]) == only), None)
+        old = [r for r in old if _code_of(r["permutation"]) != only]
+        if first is None:
+            first = max(
+                (i + 1 for i, r in enumerate(old) if rank(_code_of(r["permutation"])) < rank(only)),
+                default=0,
+            )
+        rows = old[:first] + rows + old[first:]
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def build_specs(only=None, skill=None, out=None, echo=print) -> dict:
+    """Build and validate specs, as main() does; the entry point for callers in Python.
+
+    ``only`` is a code (a claims.md claim, or a defined scenario): only its specs are built and
+    only its rows of manifest.csv change. ``skill`` and ``out`` default to the skill folder and
+    ``ranges/specs``; the manifest goes next to ``out``. The scenario definitions are read
+    afresh on every call. ``echo`` gets each line main() prints. Returns ``{"rows": manifest
+    rows of the specs built, "failures": count, "skipped": definition cells and composites with
+    no catalog block, "output": {permutation: check_output.py stdout} for each spec that failed
+    or warned}``. Raises ValueError for an unknown ``only``."""
+    global DEFINITIONS, DEFINED, SHORTFALL
+    DEFINITIONS, DEFINED, SHORTFALL = load_definitions()
     here = Path(__file__).resolve().parent
-    ap.add_argument("--skill", default=str(here.parent / "skills" / "retirement-scenario-synth"))
-    ap.add_argument("--out", default=str(here / "specs"))
-    args = ap.parse_args()
-    skill, out = Path(args.skill), Path(args.out)
+    skill = Path(skill or here.parent / "skills" / "retirement-scenario-synth")
+    out = Path(out or here / "specs")
+    if only is not None and only not in CLAIMS and only not in DEFINITIONS:
+        known = ", ".join(list(CLAIMS) + [d.code for d in DEFINED])
+        raise ValueError(f"--only {only}: not a claim code or a defined scenario ({known})")
     out.mkdir(parents=True, exist_ok=True)
     cat, comp = load_catalog(skill)
-    ride = load_ride_alongs(Path(__file__).resolve().parent / "ride_alongs.yaml")
+    missing = [m for m in unbuilt(cat, comp) if only is None or m.split()[0] == only]
+    if missing:
+        echo("no catalog block, skipped: " + ", ".join(missing))
+    ride = load_ride_alongs(here / "ride_alongs.yaml")
     check = skill / "scripts" / "check_output.py"
-    rows, failures = [], 0
-    for code, slot in plan():
-        s = build(code, slot, cat, comp)
+    scenarios = str(scenario_definition.SCENARIO_DIR)
+    rows, failures, output = [], 0, {}
+    for code, slot, cell in plan(cat, comp):
+        if only is not None and code != only:
+            continue
+        s = build(code, slot, cat, comp, cell)
         params, label = s.finish()
         perm = params["permutation"]
         add_ride_alongs(label, ride.get(perm, []))
@@ -907,8 +1118,10 @@ def main():
         (out / f"{perm}.md").write_text(md)
         (out / f"{perm}_record_params.yaml").write_text(dump(params))
         (out / f"{perm}_label.yaml").write_text(dump(label))
+        # the validator reads the same definitions folder as the builder (for the codes its
+        # CLAIMS does not hard-code), whatever $SCENARIO_KIT_SCENARIOS or --skill says
         r = subprocess.run(
-            [sys.executable, "-B", str(check), str(out / f"{perm}.md")],
+            [sys.executable, "-B", str(check), str(out / f"{perm}.md"), "--scenarios", scenarios],
             capture_output=True,
             text=True,
         )
@@ -916,7 +1129,8 @@ def main():
         failures += not ok
         warns = [line for line in r.stdout.splitlines() if line.startswith("WARN")]
         if not ok or warns:
-            print(f"{perm}: {'FAIL' if not ok else 'warn'}\n" + r.stdout)
+            echo(f"{perm}: {'FAIL' if not ok else 'warn'}\n" + r.stdout)
+            output[perm] = r.stdout
         prim = [x["id"] for x in label["scenarios"] if x["role"] == "primary"]
         rows.append(
             dict(
@@ -932,12 +1146,28 @@ def main():
                 validator="pass" if ok else "fail",
             )
         )
-    with open(out.parent / "manifest.csv", "w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
-    print(f"{len(rows)} specs written, {failures} failed validation")
-    return 1 if failures else 0
+    if rows:
+        _write_manifest(out.parent / "manifest.csv", rows, only)
+    echo(f"{len(rows)} specs written, {failures} failed validation")
+    return {"rows": rows, "failures": failures, "skipped": missing, "output": output}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    here = Path(__file__).resolve().parent
+    ap.add_argument("--skill", default=str(here.parent / "skills" / "retirement-scenario-synth"))
+    ap.add_argument("--out", default=str(here / "specs"))
+    ap.add_argument(
+        "--only",
+        metavar="CODE",
+        help="build one code's specs (IV, LB, ...) and update only its manifest rows",
+    )
+    args = ap.parse_args(argv)
+    try:
+        result = build_specs(args.only, Path(args.skill), Path(args.out))
+    except ValueError as e:
+        ap.error(str(e))
+    return 1 if result["failures"] else 0
 
 
 if __name__ == "__main__":

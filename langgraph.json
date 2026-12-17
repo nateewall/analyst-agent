@@ -1,7 +1,8 @@
 {
   "dependencies": ["."],
   "graphs": {
-    "analyst_agent": "analyst_agent.graph:graph"
+    "analyst_agent": "analyst_agent.graph:graph",
+    "spec_agent": "benchmark.spec_agent:make_graph"
   },
   "python_version": "3.13"
 }

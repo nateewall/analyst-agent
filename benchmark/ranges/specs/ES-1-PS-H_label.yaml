@@ -1,0 +1,18 @@
+plan_id_pattern: ES-1-PS-H-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: elevated_spending, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+opportunities:
+- scenario: elevated_spending
+  action: reduce_spending
+  years:
+  - retirement_year + 1
+  - planning_year
+  size_per_year: [12000, 23000]
+  note: to 80% of salary, or to Social Security plus 45% of salary if that is lower
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted

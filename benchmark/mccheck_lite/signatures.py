@@ -1,16 +1,60 @@
-"""Rough signature tests for the 11 record claims and the ride-along tests.
+"""Rough signature tests for the record claims and the ride-along tests.
 
 Each test reads one median-path projection (and, where a test needs it, the Monte Carlo
 success probability or a simple fix run on the same record). Thresholds follow the
 Benchmark record tab of Part 3; "in X% of paths" conditions are read off the median path,
 which is the main simplification against the real mccheck.
+
+The tests of the scenarios defined in ``benchmark/scenarios/<CODE>.yaml`` (the five shortfall
+drivers low_savings_rate, elevated_spending, low_balance, underfunded_bridge and
+underfunded_early_retirement, and any later definition) are not written here: they are built
+from the definitions and run by ``scenario_kit.rules.evaluate`` on the mccheck_lite engine, so
+each such test lives only in its definition (see ``benchmark/scenario_kit/DESIGN.md``).
 """
 
 from __future__ import annotations
 
+from functools import cache
+
+from benchmark.scenario_kit import definition as scenario_definition
+from benchmark.scenario_kit import rules as scenario_rules
+from benchmark.scenario_kit.engine import Evaluation
+from benchmark.scenario_kit.engines.mccheck_lite import make_engine
+
 from . import rules as R
 from .project import Options, project, success_probability
 from .sampler import Screen
+
+# Every field project() reads (checked by instrumenting it on records from each shortfall cell).
+PROJECTION_FIELDS = [
+    "balance_hsa",
+    "balance_pre",
+    "balance_roth",
+    "balance_taxable",
+    "birth_year",
+    "contribution_hsa",
+    "contribution_pre",
+    "contribution_roth",
+    "contributions_taxable",
+    "expenses",
+    "filing_status",
+    "health_expenses",
+    "inherited_ira_balance",
+    "match_percent",
+    "original_owner_birth_year",
+    "original_owner_deceased_year",
+    "planning_year",
+    "profit_share_percent",
+    "retirement_year",
+    "salary",
+    "salary_inflation_adjusted",
+    "spouse_birth_year",
+    "spouse_salary_share",
+    "ss_age",
+    "ss_income",
+    "state",
+    "target_asset_mix",
+]
 
 FIELDS_READ = {
     "income_valley": [
@@ -131,6 +175,8 @@ FIELDS_READ = {
         "planning_year",
         "annuity_ok",
     ],
+    # The shortfall test passes through the median projection, so it reads what that reads.
+    "median_shortfall": PROJECTION_FIELDS,
     "ss_bridge": [
         "ss_age",
         "ss_income",
@@ -143,8 +189,46 @@ FIELDS_READ = {
         "planning_year",
     ],
 }
-CLAIM_TESTS = list(FIELDS_READ)
 RIDE_ALONG = ["tax_torpedo", "irmaa_cross", "niit", "hsa_gap", "earnings_test"]
+
+# ---------------------------------------------------------------- definition-driven tests
+# Every scenario in benchmark/scenarios/, in scripts/check_output.py's claim order (then any
+# other by code), listed right after median_shortfall, the outcome the shortfall drivers share.
+DEFINITIONS = scenario_definition.load_all()
+_CLAIM_ORDER = list(scenario_definition.validator_claims())
+DEFINED = sorted(
+    DEFINITIONS.values(),
+    key=lambda d: (
+        _CLAIM_ORDER.index(d.code) if d.code in _CLAIM_ORDER else len(_CLAIM_ORDER),
+        d.code,
+    ),
+)
+
+
+def definition_fields(defn) -> list[str]:
+    """The fields a definition-driven test reads: PROJECTION_FIELDS (the mccheck_lite engine's
+    ``fields_read``), then any other record field its expressions name. As a set this is
+    ``scenario_kit.rules.fields_read(defn, engine)``; it is computed without building the
+    engine, which itself imports this module."""
+    extra = scenario_rules.expression_fields(defn) - set(PROJECTION_FIELDS)
+    return PROJECTION_FIELDS + sorted(extra)
+
+
+def _with_definitions(fields_read: dict) -> dict:
+    """The hand-coded tests' fields with every definition's inserted after median_shortfall."""
+    for d in DEFINED:
+        if d.id in fields_read or d.id in RIDE_ALONG:
+            raise ValueError(f"{d.source}: test id {d.id} is already a hand-coded test")
+    out = {}
+    for name, fields in fields_read.items():
+        out[name] = fields
+        if name == "median_shortfall":
+            out.update((d.id, definition_fields(d)) for d in DEFINED)
+    return out
+
+
+FIELDS_READ = _with_definitions(FIELDS_READ)
+CLAIM_TESTS = list(FIELDS_READ)
 
 
 class Ctx:
@@ -158,12 +242,28 @@ class Ctx:
         self.res = project(self.rec)
         self.screen = Screen(self.rec, {}, set())
         self._success = None
+        self._evaluation = None
 
     @property
     def success(self):
         if self._success is None:
             self._success = success_probability(self.res)
         return self._success
+
+    @property
+    def evaluation(self) -> Evaluation:
+        """The median projection as a scenario_kit Evaluation, the base the definition-driven
+        tests read (the same rows and shortfall as ``res``, so nothing is projected twice)."""
+        if self._evaluation is None:
+            engine = scenario_engine()
+            self._evaluation = Evaluation(
+                rows=self.res.rows,
+                shortfall=self.res.shortfall,
+                depletion_year=depletion_year(self.res, self.rec["planning_year"]),
+                end_balances=dict(self.res.end_balances),
+                engine=f"{engine.name} {engine.version}",
+            )
+        return self._evaluation
 
     def rows(self, retired_only=False):
         return [r for r in self.res.rows if not (retired_only and r["working"])]
@@ -372,6 +472,68 @@ def income_floor_gap(c: Ctx):
         f"coverage {coverage:.0%}, success {c.success:.2f}->{after:.2f}, "
         f"premium {fix.annuity_premium:,.0f}"
     )
+
+
+# ---------------------------------------------------------------- shortfall drivers
+FIX_SHARE = 0.5  # a fix "works" when it at least halves the median-path shortfall
+
+
+def _cause_line(code: str, name: str) -> float:
+    line = DEFINITIONS[code].cause_line(name) if code in DEFINITIONS else None
+    if line is None:
+        raise ValueError(f"no {code} definition with a cause on {name}() in benchmark/scenarios")
+    return line
+
+
+# The cause lines, read from the definitions (kept for scripts that size the fixes).
+SAVINGS_LINE = _cause_line("LS", "savings_rate")  # total saving / salary, employer money in
+SPENDING_LINE = _cause_line("ES", "spending_ratio")  # Fidelity standard replacement target
+SAVINGS_NEED_LINE = _cause_line("ES", "savings_need_ratio")  # share savings replace at it
+BALANCE_LINE = _cause_line("LB", "balance_ratio")  # share of the age multiple (1x at 30 ...)
+
+
+def depletion_year(res, planning_year):
+    for r in res.rows:
+        if r["unmet"] > 1 and r["year"] < planning_year:
+            return r["year"]
+    return None
+
+
+def _fix_works(c: Ctx, *fixes):
+    base = c.res.shortfall
+    best = min(f.shortfall for f in fixes)
+    return best <= FIX_SHARE * base, best
+
+
+def median_shortfall(c: Ctx):
+    y = depletion_year(c.res, c.rec["planning_year"])
+    if y is None:
+        return False, "lasts to the planning year"
+    return True, f"runs out in {y} (age {y - c.rec['birth_year']})"
+
+
+@cache
+def scenario_engine():
+    """The engine the definition-driven tests run on: scenario_kit's mccheck_lite adapter,
+    built on first use (its constructor imports this module)."""
+    return make_engine()
+
+
+def definition_test(defn):
+    """The checker test for one definition: ``scenario_kit.rules.evaluate`` on the record with
+    hidden values filled in, from the Ctx's own median projection. ``run_all`` reports
+    needs_data from ``FIELDS_READ`` first, as for every other test."""
+
+    def test(c: Ctx):
+        return scenario_rules.evaluate(defn, c.rec, {}, scenario_engine(), base=c.evaluation)
+
+    test.__name__ = test.__qualname__ = defn.id
+    test.__doc__ = f"{defn.code} {defn.title}: the generic test of {defn.source}."
+    return test
+
+
+DEFINITION_TESTS = {d.id: definition_test(d) for d in DEFINED}
+globals().update(DEFINITION_TESTS)  # signatures.low_savings_rate(c) etc. keep working
 
 
 def tax_torpedo(c: Ctx):

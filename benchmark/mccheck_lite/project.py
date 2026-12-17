@@ -32,6 +32,9 @@ class Options:
     inherited_even: bool = False  # spread the inherited IRA evenly to the deadline
     annuity_income: float = 0.0  # real income bought with an immediate annuity
     annuity_year: int | None = None  # purchase year (paid from pre-tax first, then taxable)
+    extra_taxable_saving: float = 0.0  # new saving a year while working, added to taxable
+    retire_later: int = 0  # work this many more years
+    spend_override: float | None = None  # total retirement spending (expenses + health)
 
 
 @dataclass
@@ -46,6 +49,8 @@ class Result:
     sigma: float = 0.1
     median_return: float = 0.03
     annuity_premium: float = 0.0
+    # balances after the last plan year's growth: pre, roth, taxable, hsa, inherited
+    end_balances: dict = field(default_factory=dict)
 
 
 def mix_stats(mix: int) -> tuple[float, float, float, float]:
@@ -79,7 +84,7 @@ def project(rec: dict, opt: Options | None = None) -> Result:
     b1 = g("birth_year")
     b2 = g("spouse_birth_year") if married else None
     end = g("planning_year")
-    ret_year = g("retirement_year")
+    ret_year = g("retirement_year") + opt.retire_later
     share = g("spouse_salary_share") or 0.0
     r_med, sigma, q_yield_rate, o_yield_rate = mix_stats(g("target_asset_mix"))
     state = g("state")
@@ -153,6 +158,7 @@ def project(rec: dict, opt: Options | None = None) -> Result:
                 0.0,
                 g("contributions_taxable") - opt.extra_pretax_deferral - opt.extra_roth_deferral,
             )
+            c_tax += opt.extra_taxable_saving
             if opt.switch_to_roth:
                 c_roth, c_pre = min(c_roth + c_pre, all_cap), 0.0
             employer = (g("match_percent") + g("profit_share_percent")) * sal
@@ -210,7 +216,12 @@ def project(rec: dict, opt: Options | None = None) -> Result:
         tier = sum(1 for t in R.IRMAA_TIERS[st] if look > t)
         irmaa_cost = R.IRMAA_SURCHARGE[tier] * n65
 
-        spend = 0.0 if working else g("expenses") + g("health_expenses") + irmaa_cost
+        base_spend = (
+            opt.spend_override
+            if opt.spend_override is not None
+            else g("expenses") + g("health_expenses")
+        )
+        spend = 0.0 if working else base_spend + irmaa_cost
         cash_in = ss + ann_income + rmd + inh_d + q_yield + o_yield
 
         # --- withdrawals with a tax fixed point
@@ -318,8 +329,10 @@ def project(rec: dict, opt: Options | None = None) -> Result:
                 ).total
                 tax_delta = t.total - base_t
             deposit = c_tax - tax_delta
-            taxable += max(0.0, deposit) + q_yield + o_yield
-            basis += max(0.0, deposit) + q_yield + o_yield
+            # Social Security claimed while still working (after any earnings-test withholding)
+            # is saved: wages already cover the year's spending.
+            taxable += max(0.0, deposit) + q_yield + o_yield + ss
+            basis += max(0.0, deposit) + q_yield + o_yield + ss
             need = 0.0
         else:
             if taxable > 0:
@@ -382,6 +395,7 @@ def project(rec: dict, opt: Options | None = None) -> Result:
         pre, roth, hsa, inh = (max(0.0, x) * (1 + r_med) for x in (pre, roth, hsa, inh))
         taxable = max(0.0, taxable) * (1 + r_med - q_yield_rate - o_yield_rate)
 
+    res.end_balances = dict(pre=pre, roth=roth, taxable=taxable, hsa=hsa, inherited=inh)
     res.shortfall = unmet_total
     res.objective = (taxable + roth + hsa + (1 - HEIRS_RATE) * (pre + inh)) - unmet_total
     return res

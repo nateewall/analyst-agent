@@ -1,0 +1,19 @@
+plan_id_pattern: LS-7-WS-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: low_savings_rate, role: primary, expected: present, strength: clear}
+- {id: low_balance, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+opportunities:
+- scenario: low_savings_rate
+  action: raise_savings
+  years: [2026, retirement_year]
+  size_per_year: [6000, 9000]
+  note: to a 15% savings rate, employer money included
+- {scenario: low_balance, action: delay_retirement, years: [retirement_year + 1, retirement_year + 2], note: work two more years}
+interactions:
+- {a: low_savings_rate, b: low_balance, type: reinforcing}
+difficulty: 2
+traps: []
+expected_verdict: accepted

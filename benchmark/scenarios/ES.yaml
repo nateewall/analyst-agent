@@ -1,0 +1,63 @@
+# ES: elevated_spending. Ported from the light checker's hand-coded test (signatures.py), the
+# range builder's SHORTFALL settings (ranges/build.py) and the catalog generator's cell metadata
+# and opportunities; the prose is references/shortfall.md's. See scenario_kit/DESIGN.md.
+code: ES
+id: elevated_spending
+title: Elevated spending
+summary: >-
+  The household plans to spend more than 80% of salary in retirement, and more than 45% of salary
+  has to come from savings; on the median path it runs out, and cutting spending to the line
+  halves the shortfall.
+cause_text: Plans to spend too much
+line_text: "`spending_ratio()` over 0.80 and `savings_need_ratio()` over 0.45"
+fix_text: cut spending to the lower of 80% of salary and Social Security plus 45% of salary
+catalog: shortfall.md             # references/ file that holds its blocks (default <id>.md)
+personas: [working_single, working_couple, pre_retiree_single, pre_retiree]
+cells: [WS, WM, PS, PM, PS-H, PM-H]
+gate: working
+cause:
+  - "spending_ratio() > 0.80"       # Fidelity's standard replacement target
+  - "savings_need_ratio() > 0.45"   # the share of income savings replace at that target
+conditions: []
+outcome: median_shortfall
+fixes:
+  - kind: spend_override
+    amount: "min(expenses + health_expenses, 0.80 * salary, ss_income + 0.45 * salary)"
+fix_share: 0.5
+key_dial:
+  expr: "spending_ratio()"
+  line: 0.80
+  bad_side: above
+  healthy: 0.76
+  near_miss: [0.60, 0.72]
+  note: >-
+    The cause also needs savings_need_ratio() over 0.45 (isolation holds it at 0.42 or less).
+    P2 dials spending 0.5% to 12% over the binding line, max(0.80 x salary, Social Security +
+    0.45 x salary), which keeps the P2 salary spread the same as P1's.
+  # _spend draws spending_ratio() itself in the WS, WM, PS and PM P1s. PS-H and PM-H are left
+  # out: their P1s draw _over, the share over the binding line, so spending_ratio() is derived.
+  helper: {WS: _spend, WM: _spend, PS: _spend, PM: _spend}
+isolation:
+  - "spending_ratio() <= 0.76"
+  - "savings_need_ratio() <= 0.42"
+opportunities:
+  - action: reduce_spending
+    years: [retirement_year + 1, planning_year]
+    size: >-
+      expenses + health_expenses
+      - min(expenses + health_expenses, 0.80 * salary, ss_income + 0.45 * salary)
+    note: to 80% of salary, or to Social Security plus 45% of salary if that is lower
+secondary:
+  - {id: median_shortfall, expected: present}
+  - {id: shortfall_risk, expected: present}
+p3_secondary:
+  - {id: median_shortfall, expected: absent}
+outcome_marginal: true
+slots: {P5: WS, P8: expenses}
+cell_options:
+  # Health costs carry spending over the line in the -H cells, so P8 hides them instead.
+  PS-H: {p8: health_expenses}
+  PM-H: {p8: health_expenses}
+composites:
+  - {partner: UB, cell: PS}
+heir_rate: 0.24

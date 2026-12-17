@@ -1,0 +1,62 @@
+# UE: underfunded_early_retirement. Ported from the light checker's hand-coded test
+# (signatures.py), the range builder's SHORTFALL settings (ranges/build.py) and the catalog
+# generator's cell metadata and opportunities; the prose is references/shortfall.md's. See
+# scenario_kit/DESIGN.md.
+code: UE
+id: underfunded_early_retirement
+title: Underfunded early retirement
+summary: >-
+  The household leaves work before 55, before the Rule of 55, and pays the 10% penalty on 401(k)
+  withdrawals before 59.5; on the median path it runs out, and working to 55 halves the
+  shortfall.
+cause_text: Leaves work before 55 and pays penalties
+line_text: "`retirement_age()` under 55, penalized withdrawals before 59.5"
+fix_text: keep working to 55, when the Rule of 55 lets the 401(k) pay out without the penalty
+catalog: shortfall.md             # references/ file that holds its blocks (default <id>.md)
+personas: [working_single, working_couple]
+cells: [WS, WM]
+gate: working
+cause:
+  - "retirement_age() < 55"
+  - "first_retired_year() - birth_year < 59.5"
+conditions:
+  - "penalized_years > 0"   # retired years before 59.5 that pay the early-withdrawal penalty
+outcome: median_shortfall
+fixes:
+  - {kind: retire_later, amount: "55 - retirement_age()"}
+fix_share: 0.5
+key_dial:
+  expr: "retirement_age()"
+  line: 55
+  bad_side: below
+  healthy: 55
+  near_miss: [55, 56]
+  note: P3 separates at 55 or 56, so the Rule of 55 leaves no penalized years.
+  # _ret_age draws retirement_age() itself in both cells' P1 (P3 draws it as _sep)
+  helper: {WS: _ret_age, WM: _ret_age}
+isolation: "retirement_age() >= 55"
+opportunities:
+  - action: delay_retirement
+    years: [retirement_year + 1, birth_year + 55]
+    note: work to 55, when the Rule of 55 lets the 401(k) pay out without the penalty
+secondary:
+  - {id: median_shortfall, expected: present}
+  - {id: shortfall_risk, expected: present}
+p3_secondary:
+  - {id: median_shortfall, expected: absent}
+outcome_marginal: true
+slots: {P5: WS, P8: balance_taxable}
+cell_options:
+  # Every UE record but the P3 near miss pays the pre-59.5 penalty, early_access's definition.
+  WS:
+    secondary:
+      - {id: early_access, expected: present, note: every UE record pays the pre-59.5 penalty}
+  WM:
+    secondary:
+      - {id: early_access, expected: present, note: every UE record pays the pre-59.5 penalty}
+composites:
+  - partner: LS
+    cell: WS
+    secondary:
+      - {id: early_access, expected: present, note: every UE record pays the pre-59.5 penalty}
+heir_rate: 0.24

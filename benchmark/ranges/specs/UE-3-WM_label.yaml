@@ -1,0 +1,11 @@
+plan_id_pattern: UE-3-WM-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: underfunded_early_retirement, role: primary, expected: absent}
+- {id: median_shortfall, role: secondary, expected: absent}
+- {id: tax_torpedo, role: secondary, expected: present, note: confirm with checker; fired in 86% of light-checker draws}
+opportunities: []
+interactions: []
+difficulty: 3
+traps: []
+expected_verdict: accepted

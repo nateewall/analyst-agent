@@ -6,7 +6,7 @@ A rough first checker for the benchmark range specs. It draws records from each 
 python3 -m benchmark.mccheck_lite.run IV-1 BU-3           # a few specs, with example details
 python3 -m benchmark.mccheck_lite.run --all --draws 50    # every spec; writes results/
 python3 -m benchmark.mccheck_lite.run --all --draws 50 --write-ride-alongs  # also refresh ranges/ride_alongs.yaml
-python3 -m pytest benchmark/mccheck_lite/test_tax.py -q   # hand-worked tax checks
+python3 -m pytest benchmark/mccheck_lite -q              # hand-worked tax checks and the shortfall screens
 ```
 
 | File | What it does |
@@ -15,9 +15,10 @@ python3 -m pytest benchmark/mccheck_lite/test_tax.py -q   # hand-worked tax chec
 | `tax.py` | Federal tax with the stacked effects (benefit taxation, gains stacking, senior deduction phase-out, NIIT), a flat state rate, and the marginal rate on $1,000 more |
 | `annuity.py` | Placeholder pricing for an inflation-adjusted immediate annuity from Gompertz mortality, a real pricing rate and a load: about 5.4% a year at 65 single life, 4.2% joint (approx) |
 | `sampler.py` | The range language and the screen functions from the skill's `SKILL.md`; redraws until every constraint holds |
-| `project.py` | One median-return path in 2026 dollars: contributions, Social Security with claiming factors and the earnings test, RMDs, inherited IRA rules, IRMAA, the withdrawal order, penalties and a tax fixed point each year; plus a 400-path Monte Carlo for success probability |
-| `signatures.py` | Rough tests for the 11 claims and five ride-along tests, including the simple fixes they compare against |
-| `run.py` | Runs specs and writes `results/report.md`, `results.csv` and `results.json` |
+| `project.py` | One median-return path in 2026 dollars: contributions, Social Security with claiming factors and the earnings test, RMDs, inherited IRA rules, IRMAA, the withdrawal order, penalties and a tax fixed point each year; plus a 400-path Monte Carlo for success probability. Options replay the path with a fix: deferral changes, a claiming age, an annuity, extra taxable saving, retiring later or a new spending level |
+| `signatures.py` | Rough tests for the 17 claims, `median_shortfall` and five ride-along tests, including the simple fixes they compare against |
+| `run.py` | Runs specs and writes `results/report.md`, `results.csv` and `results.json`. A note flags a listed secondary (not marked marginal) that fires in under 50% of draws, one marked marginal that fires outside 30% to 90%, or one ruled out that fires in over 30%; needs_data (P8) specs skip this check |
+| `test_tax.py`, `test_shortfall.py` | Hand-worked tax checks; the savings rate, balance multiple, spending ratios, fix options, the halving line, a hand-built household where each cause test fires, the hidden-field gate and the retired gate behind the shortfall drivers |
 
 ## Simplifications against mccheck
 
@@ -28,4 +29,6 @@ python3 -m pytest benchmark/mccheck_lite/test_tax.py -q   # hand-worked tax chec
 - `irmaa_cross` counts only lumpy crossings, where MAGI rises $10,000 or more on the year.
 - The `capacity_room` fix fills the room with whichever deferral type, pre-tax or Roth, does better; both fixes credit or charge the year's tax change to the taxable saving.
 - Every household lives to `planning_year`. An annuity priced on pooled mortality therefore pays for longer than its pricing assumed, which flatters the `income_floor_gap` fix somewhat.
-- Pre-retirement spending is not modeled: wages pay for taxes and living costs, and only the record's contributions are saved.
+- Pre-retirement spending is not modeled: wages pay for taxes and living costs, and only the record's contributions are saved; Social Security claimed while still working (after any earnings-test withholding) is saved too.
+- The five shortfall-driver tests read only households still working in 2026; a retiree running short is `shortfall_risk`. Each fires when its cause is over its line and its own fix at least halves the median-path shortfall. Other fixes may halve it too.
+- The screen functions' `median_depletion_year()` uses a flat 2.6% real return, while the projection uses the asset mix's median return, so the two can disagree by a few years.

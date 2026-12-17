@@ -1,0 +1,51 @@
+# WORKED EXAMPLE ONLY. EX (early_exit) is a made-up scenario that shows the definition format
+# on one small case. It is not a benchmark claim and never goes in this repository's
+# benchmark/scenarios/, the only folder build, check_output.py and the light checker read. To
+# try the skill on it, copy it into scratch folders (see examples/README.md).
+code: EX
+id: early_exit
+title: Early exit
+summary: >-
+  The household plans to stop work before 62 on savings sized for a normal retirement age; on
+  the median path it runs out, and working to 65 halves the shortfall.
+cause_text: Stops work early on a normal saver's plan
+line_text: "`retirement_age()` under 62, the earliest Social Security claim"
+fix_text: keep working to 65
+catalog: early_exit.md            # references/ file assemble would write (the default <id>.md)
+personas: [working_single, working_couple]
+cells: [WS, WM]                   # what the personas give; written out for the reader
+gate: working
+cause:
+  - "retirement_age() < 62"       # last working age 61 or less
+conditions: []
+outcome: median_shortfall
+fixes:
+  - {kind: retire_later, amount: "65 - retirement_age()"}   # whole years, as the engine needs
+fix_share: 0.5
+key_dial:
+  expr: "retirement_age()"
+  line: 62
+  bad_side: below
+  healthy: 63
+  near_miss: [62, 63]             # an age line: the near miss crosses the boundary (as UE's 55-56)
+  helper: _dial_ret_age           # the cell templates' last-working-age dial; derive moves it
+  note: >-
+    The claim stays at 66 or later, so an exit before 62 also opens a bridge of 4+ years;
+    UB stays quiet only while the money lasts past claim_year() + 5.
+isolation: "retirement_age() >= 62"
+opportunities:
+  - action: delay_retirement
+    years: [retirement_year + 1, birth_year + 65]
+    note: work to 65
+secondary:                        # every median-path shortfall carries these two
+  - {id: median_shortfall, expected: present}
+  - {id: shortfall_risk, expected: present}
+p3_secondary:
+  - {id: median_shortfall, expected: absent}
+outcome_marginal: true
+slots: {P5: WS, P8: retirement_year}   # without the retirement year the exit age is unknown
+cell_options: {}
+composites: []
+targets: {}
+levels: []
+heir_rate: 0.24

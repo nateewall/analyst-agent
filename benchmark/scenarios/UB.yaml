@@ -1,0 +1,56 @@
+# UB: underfunded_bridge. Ported from the light checker's hand-coded test (signatures.py), the
+# range builder's SHORTFALL settings (ranges/build.py) and the catalog generator's cell metadata
+# and opportunities; the prose is references/shortfall.md's. See scenario_kit/DESIGN.md.
+code: UB
+id: underfunded_bridge
+title: Underfunded bridge
+summary: >-
+  The household plans 3+ years between its last paycheck and its Social Security claim, and the
+  money runs out by claim_year() + 5; retiring up to three years later halves the shortfall.
+cause_text: Too little to reach the Social Security claim
+line_text: "3+ years retired before `claim_year()`, money gone by `claim_year()` + 5"
+fix_text: >-
+  the better of retiring up to three years later, or claiming at retirement (62 at the
+  earliest)
+catalog: shortfall.md             # references/ file that holds its blocks (default <id>.md)
+personas: [pre_retiree_single, pre_retiree]
+cells: [PS, PM]
+gate: working
+cause:
+  - "bridge_years() >= 3"
+conditions:
+  - "depletion_year <= claim_year() + 5"   # runs out during the bridge or soon after the claim
+outcome: median_shortfall
+fixes:
+  - {kind: retire_later, amount: "min(bridge_years(), 3)"}
+  - {kind: claim_age, amount: "max(62, first_retired_age)"}
+fix_share: 0.5
+key_dial:
+  expr: "bridge_years()"
+  line: 3
+  bad_side: above
+  line_is_bad: true        # a bridge of 3 years or more
+  healthy: 1
+  near_miss: [2, 2]
+  note: >-
+    The catalog's cells hold a 10 to 13 year bridge and dial bridge funding instead: _fund,
+    savings at retirement over bridge years times spending, with its line near 0.985 single
+    and 0.975 married (P3 at 1.09-1.28 single, 1.08-1.19 married).
+  # No helper: bridge_years() is derived from _ret_age and ss_age in both cells, so no single
+  # drawn helper is in its units; the harness infers one per candidate (key_helper).
+isolation: "bridge_years() <= 1"
+opportunities:
+  - action: delay_retirement
+    years: [retirement_year + 1, retirement_year + 3]
+    note: up to three years; claiming at retirement instead makes the shortfall worse
+secondary:
+  - {id: median_shortfall, expected: present}
+  - {id: shortfall_risk, expected: present}
+p3_secondary:
+  - {id: median_shortfall, expected: absent}
+# On P2 the outcome is clear; the borderline part is the cause test or its fix.
+outcome_marginal: false
+slots: {P5: PS, P8: ss_age}
+cell_options: {}
+composites: []
+heir_rate: 0.24

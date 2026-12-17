@@ -1,6 +1,6 @@
 ---
 name: retirement-scenario-synth
-description: "Turn one of the 12 benchmark claims (income valley, catch-up contribution usage, tax bracket usage, tax-advantaged contribution capacity, compounded capacity, shortfall risk, RMD tax pressure, IRA phase-out pressure, inherited IRA RMDs, early-retirement income gap, bridge to Social Security, guaranteed income floor gap) plus a persona and a permutation slot (P1 to P8) into a sampling-range YAML for the 30-field benchmark record and a hidden label YAML for the mccheck Monte Carlo checker. Use it whenever someone asks for benchmark ranges, synthetic retirement households, permutations or near misses of a claim, data-gap variants, or label files for mccheck, even if they don't name the skill."
+description: "Turn one of the 17 benchmark claims (income valley, catch-up contribution usage, tax bracket usage, tax-advantaged contribution capacity, compounded capacity, shortfall risk, RMD tax pressure, IRA phase-out pressure, inherited IRA RMDs, early-retirement income gap, bridge to Social Security, guaranteed income floor gap, and the five shortfall drivers: low savings rate, elevated spending, low balance, underfunded Social Security bridge, underfunded early retirement) plus a persona or household cell and a permutation slot (P1 to P8) into a sampling-range YAML for the 30-field benchmark record and a hidden label YAML for the mccheck Monte Carlo checker. Use it whenever someone asks for benchmark ranges, synthetic retirement households, permutations or near misses of a claim, data-gap variants, or label files for mccheck, even if they don't name the skill."
 ---
 
 # Retirement scenario synthesizer
@@ -25,13 +25,13 @@ Figures in a free-text request ("about $200k", "$3M-ish") narrow the claim's dia
 
 Stop with one line explaining why, and output nothing else, when:
 
-- the claim is not one of the 12;
+- the claim is not one of the 17;
 - the persona cannot carry the claim (a 30-year-old cannot have RMD pressure in 2026; a retiree cannot have a catch-up gap);
 - the slot is marked "not expressible" for that claim in `references/claims.md`. Say what the record would need, for example "P6 needs a plan-without-Roth flag, which the record does not have".
 
 ## The claims
 
-Read only the requested claim's section in `references/claims.md` (and, for P7, its row in `references/composites.md`). Each section gives its dials, constraints, avoid list, ride-along claims, opportunity, and the settings for P2, P3, P6 and P8.
+Read only the requested claim's section in `references/claims.md` (and, for P7, its row in `references/composites.md`). For the five shortfall drivers (LS, ES, LB, UB, UE), read their section in `references/shortfall.md` instead. Each section gives its dials, constraints, avoid list, ride-along claims, opportunity, and the settings for P2, P3, P6 and P8.
 
 | Code | Claim | Test id | Default persona |
 | --- | --- | --- | --- |
@@ -47,12 +47,33 @@ Read only the requested claim's section in `references/claims.md` (and, for P7, 
 | EA | Early-retirement income gap | `early_access` | early_retiree |
 | BR | Bridge to Social Security | `ss_bridge` | newly_retired_couple |
 | GI | Guaranteed income floor gap | `income_floor_gap` | single_retiree |
+| LS | Low savings rate | `low_savings_rate` | household cells (see below) |
+| ES | Elevated spending | `elevated_spending` | household cells |
+| LB | Low balance | `low_balance` | household cells |
+| UB | Underfunded Social Security bridge | `underfunded_bridge` | household cells |
+| UE | Underfunded early retirement | `underfunded_early_retirement` | household cells |
 
 The three capacity claims split one idea three ways, and each record should show at most one of them unless it is a P7 composite:
 
 - `catch_up_gap`: the base limit is filled, but the age-50+ catch-up is not.
 - `capacity_room`: deferrals sit $5,000 or more below the base limit while money goes to a brokerage account.
 - `capacity_overflow`: all pre-tax deferrals sit at the full limit and money still goes to a brokerage account. Switching to Roth deferrals under the same limit, and paying the tax from the brokerage saving, shelters more money from tax drag.
+
+### The shortfall drivers
+
+LS, ES, LB, UB and UE share one outcome, `median_shortfall`: on the median market path the household runs out of money before `planning_year`. Each adds a cause diagnostic, and fires only when its own simple fix at least halves the median-path shortfall, so a spec tests whether the agent names the right cause. They apply to households still working or close to retiring, and their specs come in household cells rather than personas:
+
+| Cell | Persona and age in 2026 |
+| --- | --- |
+| WS | working_single: 30 to 50 (45 to 52 for UE) |
+| WM | working_couple: 32 to 50 (45 to 52 for UE) |
+| PS | pre_retiree_single: 55 to 63 |
+| PM | pre_retiree: married, 55 to 63 |
+| PS-H, PM-H | ES healthcare variant: pre-retiree households whose health costs push spending over the line |
+
+For these claims the persona picks the cell: working_single or early_career_saver → WS; working_couple or peak_earning_couple → WM; pre_retiree_single → PS; pre_retiree → PM (the PM cell, 55 to 63 with household salary $120k to $300k and 1 to 6 years to go, overrides that persona's own ranges); add `-H` for ES when health costs drive the spending. With no persona, use WS (PS for UB, which has no working cells). A retired persona cannot carry them. Spec ids carry the cell: `LS-1-WS`, `ES-2-PM-H`. Each cell has P1, P2, P3 and P8; married and single are separate cells, so there is no P4. Each claim has one P5 state flip, and there are three P7 composites. Read `references/shortfall.md` for the cells' dials.
+
+Most claims fire alone in only part of a cell, and each cell block in `shortfall.md` says where it narrows and why. For example, UB needs ages 55 to 58 and a 10 to 13 year bridge, and LB's working cells start at 35. Two cells are two-cause by design. A pre-retiree saving under 15% has, realistically, a balance under the LB line too, so LS on PS and PM lists `low_balance` as a secondary claim. Every UE record except the P3 near miss (separation at 55 or 56, no penalized years) also lists `early_access`, since its penalized withdrawals before 59.5 are that test's definition. A label claims that the named cause is over its line and that its fix halves the median-path shortfall, not that no other fix works.
 
 ## The record
 
@@ -147,7 +168,7 @@ traps: []
 expected_verdict: accepted   # accepted | marginal | needs_data
 ```
 
-Scenario ids are the 12 test ids above plus the Part 3 tests that can ride along on a record: `tax_torpedo`, `irmaa_cross`, `hsa_gap`, `niit`, `earnings_test`. Years are integers or these symbols: `retirement_year`, `claim_year`, `rmd_start_year`, `taxable_exhausted_year`, `pretax_exhausted_year`, `roth_exhausted_year`, `age_59_5_year`, `ten_year_deadline`, `planning_year`. `traps` lists short strings naming any distractor built into the case, such as "ss_income sits just over the torpedo band"; leave it empty when there is none.
+Scenario ids are the 17 test ids above plus the tests that can ride along on a record: `median_shortfall`, `tax_torpedo`, `irmaa_cross`, `hsa_gap`, `niit`, `earnings_test`. Years are integers or these symbols: `retirement_year`, `claim_year`, `rmd_start_year`, `taxable_exhausted_year`, `pretax_exhausted_year`, `roth_exhausted_year`, `age_59_5_year`, `ten_year_deadline`, `planning_year`. A year may also be `birth_year`, or a symbol plus or minus a whole number of years, such as `retirement_year + 2` or `birth_year + 55`. `traps` lists short strings naming any distractor built into the case, such as "ss_income sits just over the torpedo band"; leave it empty when there is none.
 
 ## Procedure
 
@@ -207,6 +228,15 @@ These are cheap estimates for constraints and for your arithmetic check. The sam
 | `funded_ratio()` | `withdrawal_rate()` ÷ `sustainable_rate(planning_year − first_retired_year() + 1)` |
 | `guaranteed_coverage()` | `ss_income` ÷ (`expenses` + `health_expenses`): the share of spending that lifetime income covers once claimed |
 | `annuity_payout_rate(y)` | Inflation-adjusted annuity income per dollar of premium for a purchase in year y: single life, or joint and 100% survivor for a married record (see the 2026 rules) |
+| `savings_rate()` | (`contribution_pre` + `contribution_roth` + `contribution_hsa` + `contributions_taxable` + (`match_percent` + `profit_share_percent`) × `salary`) ÷ `salary`; 0 once retired |
+| `multiple_target(a)` | Savings-to-salary guideline: 1× at 30, 3× at 40, 6× at 50, 8× at 60, 10× at 67, straight lines between (0 at 22) |
+| `salary_multiple()` | (`balance_pre` + `balance_roth` + `balance_taxable` + `balance_hsa`) ÷ `salary` |
+| `balance_ratio()` | `salary_multiple()` ÷ `multiple_target(age(2026))` |
+| `spending_ratio()` | (`expenses` + `health_expenses`) ÷ `salary` |
+| `savings_need_ratio()` | (`expenses` + `health_expenses` − `ss_income`) ÷ `salary`: the share of income savings must replace |
+| `bridge_years()` | max(0, `claim_year()` − `first_retired_year()`) |
+| `retirement_age()` | `retirement_year` − `birth_year` |
+| `median_depletion_year()` | First year the screen projection cannot meet spending; `planning_year` + 1 if it never runs out |
 | `hsa_limit()` | $8,750 married or $4,400 single, plus $1,000 per person aged 55+ in 2026 |
 | `age_59_5_year()` | `birth_year` + 59 |
 | `penalty_free_years()` | (taxable at `first_retired_year()` + the HSA, up to that year's `health_expenses`) ÷ (`expenses` + `health_expenses`) |
@@ -248,6 +278,9 @@ Read `funded_ratio()` like this: at or below 0.75, success is comfortably above 
 | early_retiree | married | 49 to 53 | retires at 50 to 53 | pre $2.5M to $3.5M; taxable 0.5 to 2 years of spending | $70k to $110k | $14k to $22k |
 | retiree_large_ira | married | 66 to 72 | retired, claimed | pre $1.5M to $4M; taxable $100k to $500k | $90k to $160k | $11k to $14k |
 | single_retiree | single | 62 to 70 | retired, claiming at 62 to 70 | pre $0.8M to $2M; taxable 1 to 2.5 years of spending | $55k to $90k | $7k to $12k |
+| working_single | single | 30 to 50 | salary $60k to $150k, retires at 62 to 67 (UE: ages 45 to 52, separates at 50 to 54) | as the cell needs | as the cell needs | $7k to $11k |
+| working_couple | married | 32 to 50 | household salary $100k to $250k, share 0.3 to 0.5, retires at 62 to 67 (UE: ages 45 to 52, separates at 50 to 54) | as the cell needs | as the cell needs | $12k to $20k |
+| pre_retiree_single | single | 55 to 63 | salary $70k to $180k, retires in 1 to 6 years | as the cell needs | as the cell needs | $7k to $12k |
 | widowed_retiree | widowed | 67 to 82 | retired, claimed a survivor benefit | pre $0.5M to $2M; Roth $0 to $800k | $55k to $95k | $6k to $9k |
 | inheritance_received | married or single | 45 to 60 | working | an inherited IRA of $300k to $900k | persona spending | persona health |
 | job_loss | married | 50 to 60 | wages stop in 2025 or 2026 | pre $0.5M to $1.5M | $80k to $130k | $14k to $22k |
@@ -282,6 +315,7 @@ These keep claims you did not ask for from firing. Break one only when the claim
 - **`income_valley`:** `valley_years()` ≤ 2.
 - **`inherited_10yr`:** no inherited IRA.
 - **`niit`:** in any year with taxable money left, keep `est_magi` $10,000 or more under the NIIT threshold ($250,000; $200,000 single).
+- **The shortfall drivers and `median_shortfall`:** the shortfall rule above (`funded_ratio()` ≤ 0.75) keeps them quiet in other claims' specs. Specs for one driver hold the other four causes healthy with their own constraints (see `references/shortfall.md`).
 - **`income_floor_gap`:** `guaranteed_coverage()` of 0.50 or more, or `funded_ratio()` of 0.75 or less (success stays above the target, so the claim cannot fire). The shortfall rule above usually covers it.
 - **`irmaa_cross`:** at ages 63 and over (the look-back year for Medicare at 65), keep `est_magi` $10,000 or more away from the first IRMAA tier. Unless the claim is RM, keep `rmd_year_magi()` $10,000 or more away from it too.
 - `asset_location` is excluded on records, because one mix covers every account. Never list it.

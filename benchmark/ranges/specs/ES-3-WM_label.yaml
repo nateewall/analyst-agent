@@ -1,0 +1,10 @@
+plan_id_pattern: ES-3-WM-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: elevated_spending, role: primary, expected: absent}
+- {id: median_shortfall, role: secondary, expected: absent}
+opportunities: []
+interactions: []
+difficulty: 3
+traps: []
+expected_verdict: accepted

@@ -1,0 +1,13 @@
+plan_id_pattern: UE-1-WM-{seed}
+record_version: 0.1.0
+scenarios:
+- {id: underfunded_early_retirement, role: primary, expected: present, strength: clear}
+- {id: median_shortfall, role: secondary, expected: present}
+- {id: shortfall_risk, role: secondary, expected: present}
+- {id: early_access, role: secondary, expected: present, note: every UE record pays the pre-59.5 penalty}
+opportunities:
+- {scenario: underfunded_early_retirement, action: delay_retirement, years: [retirement_year + 1, birth_year + 55], note: 'work to 55, when the Rule of 55 lets the 401(k) pay out without the penalty'}
+interactions: []
+difficulty: 1
+traps: []
+expected_verdict: accepted
