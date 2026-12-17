@@ -23,7 +23,7 @@ The five shortfall drivers (LS, ES, LB, UB, UE) are built per household cell: WS
 - `specs/<ID>_record_params.yaml` and `specs/<ID>_label.yaml`: the same blocks as separate files for the sampler and mccheck.
 - `ride_alongs.yaml`: side claims the light checker saw fire in 70%+ of a spec's draws. `build.py` adds them to that spec's label as secondary, with a note to confirm with mccheck.
 - `manifest.csv`: one row per spec with its claim, slot, primary claims, expected verdict, difficulty and constraint count.
-- `build.py`: rebuilds every spec from the skill's `references/claims.md`, `references/composites.md` and `references/shortfall.md`, then runs the skill's `scripts/check_output.py` on each.
+- `build.py`: rebuilds every spec, then runs the skill's `scripts/check_output.py` on each. The first 12 claims come from the skill's `references/claims.md` and `references/composites.md`. The definition-driven scenarios come from their definitions in `benchmark/scenarios/<CODE>.yaml` (test id, P5 cell, P8 field, label secondaries) and from their cell and composite blocks in the other `references/*.md` files (`shortfall.md` for the five shortfall drivers). `--only CODE` rebuilds one code's specs and updates only its rows of `manifest.csv`.
 
 ## Rebuild
 
@@ -33,7 +33,11 @@ From the repository root:
 python3 benchmark/ranges/build.py
 ```
 
-It reads `benchmark/skills/retirement-scenario-synth/` and rewrites `benchmark/ranges/specs/` and `manifest.csv`.
+It reads `benchmark/skills/retirement-scenario-synth/` and `benchmark/scenarios/`, and rewrites `benchmark/ranges/specs/` and `manifest.csv`. To rebuild one code only (other specs and manifest rows stay as they are):
+
+```bash
+python3 benchmark/ranges/build.py --only LB
+```
 
 ## What has and has not been checked
 

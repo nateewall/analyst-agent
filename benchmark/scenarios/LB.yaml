@@ -1,0 +1,71 @@
+# LB: low_balance. Ported from the light checker's hand-coded test (signatures.py), the range
+# builder's SHORTFALL settings (ranges/build.py) and the catalog generator's cell metadata and
+# opportunities; the prose is references/shortfall.md's. See scenario_kit/DESIGN.md.
+code: LB
+id: low_balance
+title: Low balance
+summary: >-
+  The household holds under 75% of the savings-to-salary multiple for its age; on the median
+  path it runs out, and saving 5% of salary more or working two more years halves the shortfall.
+cause_text: Has saved too little so far
+line_text: "`balance_ratio()` under 0.75 of the savings-to-salary multiple"
+fix_text: the better of saving 5% of salary more, or working two more years
+catalog: shortfall.md             # references/ file that holds its blocks (default <id>.md)
+personas: [working_single, working_couple, pre_retiree_single, pre_retiree]
+cells: [WS, WM, PS, PM]
+gate: working
+cause:
+  - "balance_ratio() < 0.75"   # 1x salary at 30, 3x at 40, 6x at 50, 8x at 60, 10x at 67
+conditions: []
+outcome: median_shortfall
+fixes:
+  - {kind: extra_taxable_saving, amount: "0.05 * salary"}
+  - {kind: retire_later, amount: 2}
+fix_share: 0.5
+key_dial:
+  expr: "balance_ratio()"
+  line: 0.75
+  bad_side: below
+  healthy: 0.80
+  near_miss: [0.83, 0.97]
+isolation: "balance_ratio() >= 0.80"
+opportunities:
+  - action: raise_savings
+    years: [2026, retirement_year]
+    size: "0.05 * salary"
+    note: 5% of salary more
+  - action: delay_retirement
+    years: [retirement_year + 1, retirement_year + 2]
+    note: "an alternative: work two more years"
+# As the second cause of a two-cause cell or composite, LB's own lever is working two more
+# years: its save-5% fix is inside the LS fix, and halves few of those shortfalls.
+partner_opportunities:
+  - action: delay_retirement
+    years: [retirement_year + 1, retirement_year + 2]
+    note: work two more years
+secondary:
+  - {id: median_shortfall, expected: present}
+  - {id: shortfall_risk, expected: present}
+p3_secondary:
+  - {id: median_shortfall, expected: absent}
+outcome_marginal: true
+slots: {P5: WS, P8: balance_pre}
+cell_options:
+  # Saving 5% more halves only a quarter to a half of the pre-retiree shortfalls, so their
+  # labels name the lever that does.
+  PS:
+    opportunities:
+      - action: delay_retirement
+        years: [retirement_year + 1, retirement_year + 2]
+        note: >-
+          work two more years; saving 5% more halves only about a quarter to a half of these
+          shortfalls
+  PM:
+    opportunities:
+      - action: delay_retirement
+        years: [retirement_year + 1, retirement_year + 2]
+        note: >-
+          work two more years; saving 5% more halves only about a quarter to a half of these
+          shortfalls
+composites: []
+heir_rate: 0.24

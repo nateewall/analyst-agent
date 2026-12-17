@@ -41,3 +41,9 @@ dev = [
 studio = [
     "langgraph-cli[inmem]>=0.4.43",
 ]
+spec-agent = [
+    "deepagents>=0.7.40,<0.8",
+    "langgraph-checkpoint-sqlite>=3.0",
+    "numpy>=2.0",
+    "pyyaml>=6.0",
+]

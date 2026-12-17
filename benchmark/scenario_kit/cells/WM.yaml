@@ -1,0 +1,120 @@
+# TEMPLATE-WM  base household for the working-couple cell (persona working_couple).
+# Married, 32-50 in 2026 with the spouse 0-2 years younger, household salary 100k-250k (the
+# cell's range), both earn (spouse share 0.3-0.5), works to 64-67 and both claim Social
+# Security 0-0.9 years after the first retired age, never before 66 nor after 70, so
+# bridge_years() <= 1 and the ss_bridge avoid rule (ss_age 66 or later) both hold.
+# Healthy by default: every dial is drawn from its healthy band (table below), so no shortfall
+# cause fires and the median path lasts to the planning year in nearly every draw.
+# Measured (light checker, 300 draws x seeds 1-3): acceptance 0.98-1.00; LS, ES, LB, UB, UE
+# and median_shortfall 0%; tax_torpedo 32-38%, niit 8-11%, shortfall_risk 8-9%, rmd_pressure
+# 3-7%, income_floor_gap 2-4%, bracket_usage at most 1%, the other claim tests 0%.
+# Dial checks (300 draws, seed 1; one override, its guards dropped by make_candidate):
+# - _dial_save 0.03-0.09: LS 22%; adding median_depletion_year() <= birth_year + 90, LS 99%
+#   (acceptance 14%).
+# - _dial_spend 0.93-1.00: ES 65%.
+# - _dial_bal 0.05-0.45: LB 25%; adding median_depletion_year() at birth_year + 85 to 92, LB 97%
+#   (acceptance 15%).
+# - _dial_ret_age 50-54: median_shortfall 100% but UE only 8% (UB 12%): a household on track for
+#   64-67 runs out too early for working to 55 to halve the shortfall. With the UE catalog's
+#   heavy saver as well (_dial_bal 1.2-1.8, _dial_spend 0.50-0.66), UE 69%.
+# Household construction (shortfall.md, "Household construction shared by the cells"):
+# - Saving is one total, _dial_save (employer match and HSA included), split the way plans
+#   work: a full HSA only when it is at most half the saving; the employer match from a real
+#   formula (100% up to 3% or 4% of pay, or 50% up to 6%), so it never exceeds the employee's
+#   own deferral; deferrals capped at the pre-tax limit in 2026 and in the retirement year
+#   (the catch-up is 11,250 at 60-63 and 8,000 from 64; Roth above the pre-tax limit), and any
+#   saving above the deferral limits goes to taxable, so savings_rate() equals _dial_save.
+# - Social Security: a bend-point PIA per earner (2026 bend points 1,286 / 7,749, wages capped
+#   at 15,375 a month) on 78-95% of today's pay; own benefits take claim_factor(ss_age), the
+#   spousal top-up max(0, 0.5 * PIA1 - PIA2) takes the spousal reduction before 67 (_spf) and
+#   no delayed credits.
+# - Balance: _dial_bal times the age multiple times salary, split 5-15% taxable, 0-6% Roth,
+#   1-4% HSA when the HSA is used and the rest pre-tax, so balance_ratio() equals _dial_bal.
+# - Retirement spending: _dial_spend times salary, health included, so spending_ratio()
+#   equals _dial_spend.
+# Avoid rules: magi_2026() <= 222000 (Roth phase-out), valley_years() <= 2, deferrals within
+# the household limits; annuity_ok has equal odds (the global 0.8/0.2 raises income_floor_gap).
+# Constraints tagged "guard <dial>" hold that dial's metric on the healthy side (isolation, with
+# the margins of shortfall.md); a candidate that overrides the dial drops them and brings its
+# own cause constraint and outcome selector.
+#
+# Dials:
+#   dial            | controls                                  | healthy default | moves (scenario: key metric, line)
+#   _dial_save      | total saving / salary, match and HSA in   | 0.165-0.20      | LS: savings_rate() < 0.15
+#   _dial_spend     | retirement spending / salary, health in   | 0.64-0.74       | ES: spending_ratio() > 0.80 and savings_need_ratio() > 0.45
+#   _dial_bal       | balance / age multiple                    | 0.85-1.00       | LB: balance_ratio() < 0.75
+#   _dial_ret_age   | last working age                          | 64-67           | UE: retirement_age() < 55 (the claim stays at 66+, so an early exit also opens UB's bridge_years() >= 3)
+permutation: TEMPLATE-WM
+claim: template
+persona: working_couple
+as_of: 2026-01
+record_version: 0.1.0
+helpers:
+  _age: {uniform_int: [32, 50]}                # age in 2026
+  _spouse_gap: {uniform_int: [0, 2]}           # spouse 0-2 years younger
+  _dial_ret_age: {uniform_int: [64, 67]}       # last working age (UE line: separation before 55)
+  _ss_off: {uniform: [0.0, 0.9]}               # claims 0-0.9 years after the first retired age, within 66-70
+  _career: {uniform: [0.78, 0.95]}             # career-average earnings against today's pay
+  _aime1: {expr: "min(salary * (1 - spouse_salary_share) * _career / 12, 15375)"}
+  _aime2: {expr: "min(salary * spouse_salary_share * _career / 12, 15375)"}
+  _pia1: {expr: "12 * (0.9 * min(_aime1, 1286) + 0.32 * max(0, min(_aime1, 7749) - 1286) + 0.15 * max(0, _aime1 - 7749))"}
+  _pia2: {expr: "12 * (0.9 * min(_aime2, 1286) + 0.32 * max(0, min(_aime2, 7749) - 1286) + 0.15 * max(0, _aime2 - 7749))"}
+  _spm: {expr: "max(0, (67 - ss_age) * 12)"}   # months the spouse claims before 67
+  _spf: {expr: "1.0 if ss_age >= 67 else 1 - (25 / 3600) * min(36, _spm) - (5 / 1200) * max(0, _spm - 36)"}   # spousal reduction; the top-up earns no delayed credits
+  _dial_spend: {uniform: [0.64, 0.74]}         # retirement spending / salary, health included (ES lines 0.80 and need 0.45)
+  _dial_save: {uniform: [0.165, 0.2]}          # total saving / salary, match and HSA included (LS line 0.15)
+  _dial_bal: {uniform: [0.85, 1.0]}            # balance against the age multiple (LB line 0.75)
+  _tb: {expr: "_dial_bal * multiple_target(_age) * salary"}   # total balance today
+  _tax_sh: {uniform: [0.05, 0.15]}             # taxable share of the balance
+  _roth_sh: {uniform: [0.0, 0.06]}             # Roth share of the balance
+  _hsa_on: {choice: [0, 1]}
+  _hsa_sh: {uniform: [0.01, 0.04]}             # HSA share of the balance when the HSA is used
+  _formula: {choice: [0, 1, 2]}                # employer match: 100% up to 3%, 100% up to 4%, or 50% up to 6% of pay
+  _mrate: {expr: "1.0 if _formula < 2 else 0.5"}
+  _mlim: {expr: "0.03 if _formula == 0 else (0.04 if _formula == 1 else 0.06)"}
+  _hsa_r: {expr: "hsa_limit() / salary if (_hsa_on == 1 and hsa_limit() <= 0.5 * _dial_save * salary) else 0.0"}   # a full HSA only when it is at most half the saving
+  _r: {expr: "_dial_save - _hsa_r"}            # employee deferral + match, as a share of pay
+  _d: {expr: "_r / (1 + _mrate) if _r / (1 + _mrate) <= _mlim else _r - _mrate * _mlim"}   # employee saving rate; the match never exceeds it
+  _cap: {expr: "min(household_deferral_limit(2026), household_deferral_limit(retirement_year))"}   # deferral limit in 2026 and in the retirement year
+fields:
+  retirement_year: {expr: "birth_year + _dial_ret_age"}
+  planning_year: {expr: "birth_year + 95"}
+  birth_year: {expr: "2026 - _age"}
+  spouse_birth_year: {expr: "birth_year + _spouse_gap"}
+  ss_age: {expr: "min(70.0, max(66.0, _dial_ret_age + 1 + _ss_off))"}
+  state: {choice: [TX, FL, NV, WA, TN]}
+  filing_status: {fixed: married}
+  target_asset_mix: {uniform_int: [3, 5]}
+  salary: {uniform: [100000, 250000]}
+  salary_inflation_adjusted: {choice: [true, false], weights: [0.7, 0.3]}
+  spouse_salary_share: {uniform: [0.3, 0.5]}
+  ss_income: {expr: "(_pia1 + _pia2) * claim_factor(ss_age) + max(0, 0.5 * _pia1 - _pia2) * _spf"}   # own benefits with delayed credits; spousal top-up without
+  expenses: {expr: "_dial_spend * salary - health_expenses"}
+  health_expenses: {uniform: [12000, 20000]}
+  balance_pre: {expr: "_tb - balance_roth - balance_taxable - balance_hsa"}
+  basis_balance: {fixed: 0}
+  contribution_pre: {expr: "min(_d * salary, pretax_limit(2026), pretax_limit(retirement_year))"}
+  balance_roth: {expr: "_roth_sh * _tb"}
+  contribution_roth: {expr: "min(_d * salary, _cap) - contribution_pre"}   # the part the pre-tax limit (or the Roth catch-up rule) will not take
+  backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
+  annuity_ok: {choice: [true, false]}          # equal odds (global default 0.8/0.2) keeps income_floor_gap low
+  profit_share_percent: {fixed: 0}
+  match_percent: {expr: "_r - _d"}
+  balance_hsa: {expr: "_hsa_on * _hsa_sh * _tb"}
+  contribution_hsa: {expr: "_hsa_r * salary"}
+  balance_taxable: {expr: "_tax_sh * _tb"}
+  contributions_taxable: {expr: "_d * salary - contribution_pre - contribution_roth"}   # saving above the deferral limits
+  inherited_ira_balance: {fixed: 0}
+  original_owner_birth_year: {fixed: null}
+  original_owner_deceased_year: {fixed: null}
+constraints:
+  - "savings_rate() >= 0.165"                  # guard _dial_save: not LS (line 0.15)
+  - "spending_ratio() <= 0.76"                 # guard _dial_spend: not ES (line 0.80)
+  - "savings_need_ratio() <= 0.42"             # guard _dial_spend: not ES (need line 0.45)
+  - "balance_ratio() >= 0.80"                  # guard _dial_bal: not LB (line 0.75)
+  - "bridge_years() <= 1"                      # guard _dial_ret_age: not UB (line 3)
+  - "retirement_age() >= 55"                   # guard _dial_ret_age: not UE (line 55)
+  - "retirement_year >= 2026"
+  - "valley_years() <= 2"
+  - "contribution_pre + contribution_roth <= min(household_deferral_limit(2026), household_deferral_limit(retirement_year))"
+  - "magi_2026() <= 222000"

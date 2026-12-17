@@ -49,6 +49,8 @@ class Result:
     sigma: float = 0.1
     median_return: float = 0.03
     annuity_premium: float = 0.0
+    # balances after the last plan year's growth: pre, roth, taxable, hsa, inherited
+    end_balances: dict = field(default_factory=dict)
 
 
 def mix_stats(mix: int) -> tuple[float, float, float, float]:
@@ -393,6 +395,7 @@ def project(rec: dict, opt: Options | None = None) -> Result:
         pre, roth, hsa, inh = (max(0.0, x) * (1 + r_med) for x in (pre, roth, hsa, inh))
         taxable = max(0.0, taxable) * (1 + r_med - q_yield_rate - o_yield_rate)
 
+    res.end_balances = dict(pre=pre, roth=roth, taxable=taxable, hsa=hsa, inherited=inh)
     res.shortfall = unmet_total
     res.objective = (taxable + roth + hsa + (1 - HEIRS_RATE) * (pre + inh)) - unmet_total
     return res

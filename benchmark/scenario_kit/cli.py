@@ -1,0 +1,66 @@
+"""Command line for the typed tools: ``python3 -B -m benchmark.scenario_kit <tool> [args]``.
+
+Each tool in ``tools.TOOLS`` is a subcommand (``lint_definition`` may also be written
+``lint-definition``). Arguments without a default are positional, in the function's order;
+the others are options: ``--draws 40``, ``--work DIR``, a flag for a boolean that defaults to
+false (``--overwrite``) and ``--no-<name>`` for one that defaults to true (``--no-write``).
+The result is printed as JSON; the exit status is 1 when its ``ok`` is false.
+
+    python3 -B -m benchmark.scenario_kit lint_definition LB
+    python3 -B -m benchmark.scenario_kit unpack LB
+    python3 -B -m benchmark.scenario_kit measure LB/WS_P1.yaml --draws 40
+    python3 -B -m benchmark.scenario_kit derive LB WS P3
+    python3 -B -m benchmark.scenario_kit assemble LB --no-write
+"""
+
+from __future__ import annotations
+
+import argparse
+import inspect
+import json
+import sys
+
+from . import tools
+
+
+def _summary(fn) -> str:
+    doc = inspect.getdoc(fn) or ""
+    return doc.split("\n\n")[0].replace("\n", " ")
+
+
+def parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(
+        prog="python3 -B -m benchmark.scenario_kit",
+        description="Typed scenario_kit tools; each prints its result as JSON.",
+    )
+    sub = ap.add_subparsers(dest="tool", required=True, metavar="TOOL")
+    for name, fn in tools.TOOLS.items():
+        aliases = [name.replace("_", "-")] if "_" in name else []
+        p = sub.add_parser(name, aliases=aliases, help=_summary(fn), description=_summary(fn))
+        p.set_defaults(fn=fn)
+        for param in inspect.signature(fn).parameters.values():
+            default = param.default
+            if default is inspect.Parameter.empty:
+                p.add_argument(param.name)
+            elif isinstance(default, bool):
+                flag = f"--{param.name}" if not default else f"--no-{param.name}"
+                action = "store_true" if not default else "store_false"
+                p.add_argument(flag, dest=param.name, action=action)
+            elif isinstance(default, int):
+                p.add_argument(f"--{param.name}", type=int, default=default)
+            else:
+                p.add_argument(f"--{param.name}", default=default)
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = vars(parser().parse_args(argv))
+    fn = args.pop("fn")
+    args.pop("tool")
+    result = fn(**args)
+    print(json.dumps(result, indent=1))
+    return 0 if result.get("ok") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
