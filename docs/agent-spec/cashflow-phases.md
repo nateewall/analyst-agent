@@ -4,7 +4,10 @@ As of 2026-12-17. A design the owner has approved in outline; build steps 1 to 5
 engine's path outcomes, the phases with their figures and changes, the weakness tags,
 the links and what reads worse, and packet 2 with its phase table and code-written
 reply, built beside packet 1 and not yet served; see the plan) are built and the rest is
-not.
+not. The owner's three additions of 2026-12-17 (a most impactful label in each phase, the
+change that costs heirs the most in the strongest markets, and savings by account at each
+phase end) are designed under [Labels](#labels-the-most-impactful-change-the-strongest-markets-savings-by-account)
+as build steps 5b and 5c, and are not built.
 It changes how the analyst agent's explanation is organised on the Owl prototype (MVP1).
 [`README.md`](README.md) is the spec of what runs today; the build steps for this design
 are in [`cashflow-phases-plan.md`](cashflow-phases-plan.md). Where this page and the
@@ -352,12 +355,21 @@ bracket and the effective rate are "higher", "lower" or "about the same". A high
 before Social Security is the strategy working, not a cost. "Better" and "worse" are kept
 for the seven metrics and the weaknesses, as today.
 
-**Two grades of cause.**
+**Two grades of cause, and a third for the labels.**
 
 - `exact`: an identity or arithmetic on figures the packet holds. Code may write
   "because" or "made up of", and the model may keep it.
 - `pattern`: a tested fact about named paths. The two facts are set side by side with
   the count of paths, and no cause word is used.
+- `replay` (designed for steps 5b and 5c, under
+  [Labels](#labels-the-most-impactful-change-the-strongest-markets-savings-by-account)):
+  a figure code computed by replaying the optimized plan with one named change taken out
+  of a named span and every other year left to the plan's rules, on a named path or group
+  of paths. It is valid only after the replay with nothing taken out has reproduced the
+  run's own figure. Code writes it as a conditional ("would"), with the path it was read
+  on. The model may keep it but not strengthen it. It never takes a cause word, a share
+  of the plan's gain or a sum across phases, since effects do not add, and it takes a
+  superlative only for the ranking code did.
 
 Where no test passes, the claim ends: "The run does not show which change in the plan
 leads to this." The model may not add a cause to any claim.
@@ -606,15 +618,492 @@ well under the low step top); on the other 125 they add nothing to it. Tax brack
 usage's line stays far from every bound. The check forms one-sided bounds only; the
 design found no reliable two-sided one.
 
+## Labels: the most impactful change, the strongest markets, savings by account
+
+On 2026-12-17 the owner asked for three additions:
+
+1. in each phase, label the optimized plan's **most impactful** change;
+2. highlight the **highest-risk** change, where the optimized plan does worse in much
+   better or much worse markets;
+3. give the **tax status of the savings held** at the end of each phase (pre-tax,
+   taxable, Roth, HSA).
+
+This section is the design for all three. It came from three independent proposals, a
+judge's merge, an adversarial review and a second measurement on the 252 plans. It is
+build steps 5b and 5c of the plan, before step 6. Nothing in it is built. The owner's
+decisions it needs are listed [at its end](#decisions-these-additions-need).
+
+In short:
+
+- **Most impactful** is a replay. In each changed phase, the optimized plan's
+  conversions, or its withdrawal mix, are taken out of that phase's years, and the plan is
+  replayed by its own rules. The change whose removal lowers the plan's goal the most, by
+  more than $500, is labelled. That labels 644 of the 965 changed phases. The label is a
+  second statement beside today's lead decision, which stays as built.
+- **The highest-risk change** is said as the change that **costs heirs the most in the
+  strongest markets**, and never as a risk. On 75 plans the optimized plan leaves heirs
+  less, path by path, on the 100 of the 1,000 paths with the highest returns. The claim says so, and on
+  64 of them it names the change behind it. In the weakest markets the base plan never
+  funds more than 5 more of the 100 paths, so that side is built and tested but fires on
+  no plan of the benchmark.
+- **Savings by account** is four rows under Savings held at each phase end, exact to the
+  cent. They wait for the owner's ruling on the heirs' tax rate, because the split lets a
+  reader work that rate out.
+
+**Where the counts come from.** A scratch measurement of the 252 plans on 2026-12-17, on
+this branch at `5d1e91c` with market set `loop-v0`, under the owner's floors ($500 for a
+total, $500 a year, 0.5% of the paths). It replays the optimized plan's rule with one
+change taken out, through the replay the engine already has, which is unchanged. Every
+figure is on the average-return path unless a group of paths is named. The build
+recounts them in `benchmark/mvp1/label_table.py`.
+
+### The most impactful change in each phase
+
+| Item | Rule |
+| --- | --- |
+| Where | Each changed phase: a decision line moved by more than $500 a year (965 of the 1,055 phases). A phase where only the RMD moved, or nothing did, gets no label |
+| The changes tested | At most two a phase. **Roth conversions**, when the conversions line moved. **The withdrawal mix**, when the pre-tax, taxable or Roth withdrawal line moved; the three are taken out together. The RMD, HSA and surplus lines follow rules, not choices, and are never tested |
+| Taking a change out | The optimized plan is replayed by its own rule, with the change's shares set to nothing in the phase's years only. Without its conversions, the plan converts nothing in those years. Without its withdrawal mix, the RMD is drawn first and the rest of the need comes from the optimized plan's fallback order: taxable, then pre-tax, then the HSA within medical costs, then Roth, then the HSA beyond them. The HSA's planned share stays, but the fallback order can still draw the HSA, so its withdrawals in those years can change: they did in 102 of the 950 tested withdrawal mixes (by more than $500 on 97), all in the early RMD years or the last ten, and by more than $500 a year under 21 labels. The in-span HSA change is logged in the link's terms |
+| Later years | Every other year is set by the optimized plan's rule, as in the plan itself. Each year's conversions and withdrawals are shares of what each account then holds, within the income the plan targets that year. So taking a change out of some years can change what later years convert or draw, and the figure includes that. The later years' dollars are logged with the figure |
+| Path | The average-return path, the path of every phase figure |
+| Yardstick | The plan's own goal. On the 195 plans judged at their need, it is the **estate after heirs' tax**. On the 57 judged at the most they can spend, it is **what the average-return path can spend a year**, found by bisecting that path's yearly spending between $0 and twice the need with the replay's own bisection |
+| Effect | The optimized plan's goal less the goal with the change taken out. A positive effect means the change adds to the goal. It is decided on the unrounded figure and shown to the dollar |
+| Label | The change with the largest positive effect above $500 (or $500 a year): the change that **adds the most** to the goal |
+| Near tie | Both changes are above the floor and within $500 of each other. Both are named "about the same", with no "most". This happens in one phase on the benchmark: IV-1_r6's partial-benefit years, at $1,234 and $767 |
+| None | No change adds more than the floor. The table row says so, and the phase sentence is may-say. The plan gets one must-say disclosure sentence |
+| A mix that takes nothing out | A withdrawal mix whose replay draws what the plan draws in those years, within $1 a year on each account, and moves the goal by under $1. Its test is empty, so it is never called an effect. On the benchmark: 92 of the 950 tested mixes, the only test of 24 phases with no label, and the lead's own change in 25 phases the conversions label. Code says so in those phases (below), and `label_table` counts them |
+| A change that lowers the goal | Logged in the link's terms and never said. On the benchmark 31 withdrawal mixes lower it by more than $500, 22 of them before Social Security. To say that one of the optimizer's choices lowers its own goal would invite undoing one part of a plan solved as a whole, which this replay cannot judge |
+| Self-check | Before any effect is used, the replay with nothing taken out (`replay.mean_path_of`) must reproduce the comparison's estate after heirs' tax on the average-return path to the cent; the build reads both from the same replay in the same run. (The scratch measurement compared against figures cached from an earlier run, and 11 plans differed there by more than a cent.) On a spending plan the effect is the difference of two searches by the same replay, so the plan's own search figure is never set beside the need. If the check fails, the status is `missing` and nothing is said |
+| Not tested | The switch is off, the engine holds no replay inputs, or the engine is the stub. There is then no row and no sentence, and "none" is said only of a tested phase |
+| Spending plans, a quicker test | Search once for the optimized plan's own figure. Replay each change at that figure less $500 and at that figure plus $500. Run a full search only for a change whose first replay falls short (it adds more than $500 a year) or whose second funds (it lowers spending by more than $500 a year). Otherwise the effect is known to be within $500 a year either way and is not computed: a negative effect inside that band is neither computed nor logged (50 tested changes on the benchmark) |
+
+**Effects do not add.** Across a plan, the effects of taking each phase's changes out add
+to a median 1.2 times the plan's whole gain on the 195 need plans (the first measurement,
+with whole phases taken out). Code ranks effects and never writes a share, "most of",
+"accounts for" or a sum across phases.
+
+**Counts.**
+
+| Phase | Changed | Labelled (conversions / withdrawal mix) | Same as the lead / differs | None (need plans / spending plans) |
+| --- | ---: | --- | --- | --- |
+| Pre-Social Security | 178 | 151 (150 / 1) | 150 / 1 | 27 (0 / 27) |
+| Partial benefit | 104 | 68 (55 / 13) | 66 / 2 | 36 (9 / 27) |
+| Full benefit | 213 | 165 (87 / 78) | 163 / 2 | 48 (2 / 46) |
+| Early RMD | 224 | 151 (67 / 84) | 86 / 65 | 73 (29 / 44) |
+| Last ten | 246 | 109 (45 / 64) | 64 / 45 | 137 (80 / 57) |
+| **All** | **965** | **644 (404 / 240)** | **529 / 115** | **321 (120 / 201)** |
+
+- **By plan.** 601 labels are on need plans and 43 on spending plans. 226 plans carry at
+  least one label: 1 on 54 plans, 2 on 26, 3 on 76, 4 on 40 and 5 on 30. The other 26
+  plans are all spending plans, so 31 of the 57 spending plans carry a label. 140 plans
+  have at least one changed phase with no label.
+- **Spending plans.** One change moves what the plan can spend by more than $500 a year
+  in only 43 of their 316 tested changes.
+- **Against the lead.** All 115 labels that differ from the lead are conversions where the
+  lead is a withdrawal line: pre-tax on 114 and taxable on 1. By phase that is 1 before
+  Social Security, 2 in partial benefit, 2 in full benefit, 65 in the early RMD years and
+  45 in the last ten. In 73 of them, taking the lead's own change out moves the goal by
+  $500 or less. In 71 of those 73 the RMD is lower, which the `pretax_balance` link
+  already explains.
+- **Size.** On need plans the label's effect is a median $33,843 (10th percentile
+  $6,629, 90th $185,835). On spending plans it is a median $619 a year (10th percentile
+  $521, 90th $972). 19 spending-plan labels are at $600 a year or less, just above the
+  floor.
+- **A change taken out, and later years.** Taking a phase's conversions out removes a
+  median 59% of the conversions the plan makes in later years, and all of them on 59 of
+  the 262 labels that have later conversions (over 99.9% on 60). Taking a withdrawal mix out moves later
+  withdrawals by a median 38% of their total. IV-1_r0's conversions before Social
+  Security are worth $232,163 by the rule. Taking them out also removes all $217,228 of
+  the plan's later conversions: the pre-tax account is then larger, its withdrawals
+  (shares of what it holds) are larger, and they fill the income the plan targets each
+  year, leaving no room under it to convert. Held at
+  the optimized plan's dollars in later years, they are worth $198,410. The sentences
+  therefore say that every other year is left to the plan's rules, and never that the
+  rest of the plan is kept.
+- **How robust the label is.** Replayed instead with every later year's conversions and
+  withdrawals, the HSA's included, held at the optimized plan's dollars, with the income
+  cap lifted in those years, the outcome is the same in 951 of the
+  965 changed phases. That is 637 labels the same and 314 phases with no label in both.
+  One label moves to the other change, 6 labels become none and 7 phases with no label
+  gain one. The figure moves more: it is within 10% on 373 of the 644 labels (a median
+  ratio of 1.0; 10th percentile 0.72, 90th 1.12). `label_table` reports this, and it is
+  never said.
+- **The average-return path only.** On need plans, the label's effect on heirs over the
+  1,000 paths, as a median path by path on the paths both versions fund, is above $500
+  on 393 of the 601 labels and below −$500 on 51. By phase, it is above $500 on 125 of
+  125 before Social Security, 47 of 60 in partial benefit, 113 of 159 in full benefit, 99
+  of 148 in the early RMD years and 9 of 109 in the last ten (exactly $0 on 50). So "on
+  the average-return path" is a required phrase. The all-path figure is logged and shown
+  in the review table, and never said.
+
+**What is said.** Code writes these sentences, under grade `replay`. The label part sits
+after the phase's decision sentences and the base plan's order, and before the impact.
+
+- `{goal}` is "the estate after heirs' tax on the average-return path" on a need plan,
+  and "what the plan can spend a year on the average-return path" on a spending plan.
+- `{withdrawal phrase}` is written from what taking the mix out removes: the optimized
+  plan's draws against the replay's, by account, summed over the span, with the
+  $500-a-year floor. For example, "drawing less from pre-tax accounts and more from Roth
+  accounts than its fallback order would". Where no account moves by the floor, it is
+  "the withdrawal mix". It is not read from the lines against the base plan: on 9 of the
+  240 withdrawal-mix labels the two disagree, and on 6 they point opposite ways (for
+  example BU-4_r1's early RMD years, where the plan draws more pre-tax than the base plan
+  but less than its fallback order would).
+
+| Case | Sentence | Tag |
+| --- | --- | --- |
+| Label, conversions | "Of the changes in these years, the Roth conversions add the most to {goal}: with no conversions in these years, and every other year left to the optimized plan's rules, that estate would be {E} lower." On a spending plan: "…, it would be able to spend {E} a year less." | Must-say. Anchor: {E}. Required phrase: the change's noun with "the most" (or "most impactful") and "average-return path", in the phase's section |
+| Label, withdrawal mix | "Of the changes in these years, {withdrawal phrase} adds the most to {goal}: with these years' withdrawals taken in the optimized plan's fallback order instead (the RMD first, then taxable, then pre-tax, then the HSA for medical costs, then Roth, then the rest of the HSA), and every other year left to its rules, that estate would be {E} lower." | As above |
+| Label, not the lead (115 phases) | First the labelled line, in the line shape: "Roth conversions are higher: {o} a year, against {b} under the base plan." Then the label sentence. Where taking the lead's own change out moves the goal by $500 or less (73), code adds: "Taking these years' withdrawal mix out instead would change it by $500 or less." Where that mix takes nothing out (25 of the 73), it adds instead: "These years' withdrawals already follow the optimized plan's fallback order." | The line's two figures are must-say. The added sentence is may-say |
+| Near tie (1) | "Each taken out of these years, with every other year left to the optimized plan's rules, the Roth conversions and {withdrawal phrase} would lower {goal} by about the same: {E1} and {E2}." | Must-say, both anchored |
+| None, in the phase (321) | "No single change taken out of these years would lower {goal} by more than $500{ a year}." Where the phase's only test is a mix that takes nothing out (24): "These years' withdrawals already follow the optimized plan's fallback order." | May-say |
+| None, once per plan (140 plans) | "Where a phase names no change that adds the most, no single change taken out of its years would lower {goal} by more than $500{ a year}." | Must-say once. Number: "$500" |
+| Method, once per reply with a label | "To size a change, the optimized plan is replayed with that change taken out of those years and every other year left to its rules, which set each year's conversions and withdrawals as shares of what each account holds. Taking a change out can also change later years. The effects of separate changes do not add up." | May-say. The table's legend carries it too |
+
+**IV-1_r0** (a need plan). The estate after heirs' tax on the average-return path is
+$1,727,256, against $1,471,017. The spans and lines are those of [the worked
+example](#a-worked-example).
+
+| Span | Lead (as today) | Effects: conversions / withdrawal mix | Code writes |
+| --- | --- | --- | --- |
+| 2026 to 2032 | Roth conversions, $84,100 a year against $0 | $232,163 / $3,398 | "Of the changes in these years, the Roth conversions add the most to the estate after heirs' tax on the average-return path: with no conversions in these years, and every other year left to the optimized plan's rules, that estate would be $232,163 lower." |
+| 2033 to 2038 | Roth conversions, $31,200 against $0 | $61,709 / $0 | The same form, $61,709 |
+| 2039 to 2049 | Pre-tax withdrawals, $51,800 against $86,900 | $9,549 / $0 | "Roth conversions are higher: $2,700 a year, against $0 under the base plan." Then the same form, $9,549, and, since the withdrawal mix there takes nothing out, "These years' withdrawals already follow the optimized plan's fallback order." |
+| 2050 to 2059 | Pre-tax withdrawals, $51,500 against $96,400 | (not tested) / $0 | None: the withdrawal mix takes nothing out, and the may-say sentence says the withdrawals already follow the fallback order. Once in the disclosures: "Where a phase names no change that adds the most, no single change taken out of its years would lower the estate after heirs' tax on the average-return path by more than $500." |
+
+**BU-1_r0** (a need plan, $681,552 against $615,282). Every changed phase is labelled,
+so there is no disclosure.
+
+| Span | Lead (as today) | Effects: conversions / withdrawal mix | Label |
+| --- | --- | --- | --- |
+| 2026 to 2030 | Pre-tax withdrawals, $38,700 against $52,200 | $2,057 / $14,969 | Withdrawal mix, "drawing less from pre-tax accounts and more from Roth accounts than its fallback order would", $14,969 |
+| 2031 to 2043 | Pre-tax withdrawals, $36,000 against $57,200 | (not tested) / $37,089 | Withdrawal mix, $37,089 |
+| 2044 to 2053 | Pre-tax withdrawals, $46,900 against $0 | (not tested) / $4,070 | Withdrawal mix, "drawing more from pre-tax accounts and less from Roth accounts than its fallback order would", $4,070 |
+
+**SR-5_r10** (a spending plan, judged at $71,291 a year). Before Social Security (2026 to
+2030) the withdrawal mix adds $516 a year, against $180 for the conversions: "…, it would be
+able to spend $516 a year less." The other four phases have no label. Their changes are worth
+$211, $91, $30 and $95 a year; those are full searches made for this page, and the build
+learns only that each is below the floor. The disclosure takes its spending form, "…
+by more than $500 a year."
+
+**The phase table.** Code prints one row first in each tested changed phase. The cell is
+text, so the figure is never read as the optimized plan's own:
+
+| | Optimized | Base |
+| --- | ---: | ---: |
+| **2039 to 2049, early RMD years (11 years)** | | |
+| Most impactful, average-return path | Roth conversions: adds $9,549 | |
+| Roth conversions | $2,700 | $0 |
+| Pre-tax withdrawals | $51,800 | $86,900 |
+| … | | |
+| **2050 to 2059, last ten years (10 years)** | | |
+| Most impactful, average-return path | None: withdrawals already in the fallback order | |
+| Pre-tax withdrawals | $51,500 | $96,400 |
+
+On a spending plan the cell reads "Withdrawal mix: adds $516 a year". A withdrawal label
+names the withdrawal mix, and the lines below it show which accounts moved. An untested
+phase has no row. The legend, printed by code:
+
+> Most impactful: of the plan's changes in a phase, the one that adds the most to the
+> estate after heirs' tax on the average-return path (on a plan judged at the most it can
+> spend, to what it can spend a year). The figure is how much lower that would be with
+> the change taken out of those years and every other year left to the optimized plan's
+> rules. The effects of separate changes do not add up.
+
+### The change that costs heirs the most in the strongest markets
+
+The owner asked for the highest-risk change. The design says "costs heirs the most in
+the strongest markets" instead, for two reasons. "Risk" is already the word of four
+labels: Shortfall risk and the three stress risks. And every change it names funds as
+many of the 1,000 paths as its removal would, or more (more by more than 5 paths on 39 of
+the 64). So what it shows is a trade-off seen in one group of markets, not a risk.
+
+| Item | Rule |
+| --- | --- |
+| Market reading | Per path: the average yearly return after inflation, over the plan's years (geometric), of one stock and bond mix for both plans: each account's mix weighted by the client's balances today, so a group never depends on either plan's decisions. On the benchmark every account holds one mix, so the reading uses that stock share, and a test pins the two equal; another test gives two accounts different mixes and checks that both plans get the same group. It is read per plan, since path *i* is a different market in plans of different length |
+| Groups | **Strongest markets**: the 100 of the 1,000 paths with the highest reading. **Weakest markets**: the 100 with the lowest. Ties go by path index. These are not the stress paths, and the stress readings are untouched |
+| Strongest test (`pattern`) | Take the group's paths that both plans fund. Path by path, take the optimized plan's heirs less the base plan's. The median must be below −$500, and also below −$500 in each half of the group (even and odd path index) on its own. Funded is the published per-path figure (`SimulatedPaths`). Heirs on the group come from the handle's replay of both plans, which must first reproduce each plan's published median net to heirs over the 1,000 paths to the cent; otherwise the status is `missing` and no claim is made |
+| Weakest test (`pattern`) | The base plan funds more than 5 more of the group's paths than the optimized plan (the owner's 0.5% of the 1,000, strict). Or the strongest test's heirs rule holds on the weakest 100, read only on the paths both plans fund |
+| Named change (`replay`) | Run only where a test fires. Each tested change of each phase, as for the most impactful label, is taken out alone and replayed on the group's paths. A change is named when all five hold: (1) it has the most negative median effect on heirs, path by path, on the group's paths both versions fund; (2) that effect is below −$500; (3) it is the costliest in each half, each below −$500; (4) it carries at least half the plan's gap; (5) it has a measured upside: taking it out lowers the plan's goal on the average-return path by more than $500 (or $500 a year), or the plan funds more than 5 more of the 1,000 paths with it than without it. On the weakest side, the change named is the one whose removal funds the most more of the group's paths, by more than 5. Otherwise the claim ends with the no-cause sentence |
+| Trade-off (`replay`) | The named change is also replayed on all 1,000 paths, and both funded counts are said. "More" or "fewer" is said only beyond 5 paths |
+| Scope | At most one finding per plan for each group |
+| Beside the label | A separate yardstick: heirs on a named group of paths, not the goal on the average-return path. The named change is its phase's most impactful label on 62 of the 64, and sits in a phase with no label on 2 (SR-1_r4 and SR-4_r0). The two statements are both true and are said apart |
+
+The upside condition (5) is the most impactful rule's own: a change is never singled out
+as only costing, since that would invite undoing one part of a plan solved as a whole.
+
+**Why the median is taken path by path.** The median of the differences is not the
+difference of the medians. On 3 of the 75 plans the optimized plan's median heirs is the
+higher of the two (on BU-1_r0 by $204), and on 74 the difference of the medians is off
+from the path-by-path median by more than $500. So the claim gives the path-by-path
+figure with the count of paths behind it, and never the two medians.
+
+**Counts.**
+
+| Strongest markets | Plans |
+| --- | ---: |
+| The median gap is below −$500 | 76 |
+| … and in both halves: **the claim is said** | **75** (66 need plans, 9 spending plans) |
+| … with a change named | **64** (62 need, 2 spending): the early-RMD withdrawal mix 62, the partial-benefit withdrawal mix 1, the pre-Social Security withdrawal mix 1 |
+| … with no change named | 11 (4 need, 7 spending). The halves disagree on the change on 3 (BU-5_r1, BU-5_r4, BU-5_r8). There is no measured upside on 7: 6 spending plans, and one need plan (SR-2_r13), where taking the change out would raise the estate on the average-return path by $3,465 and the plan would fund 2 more paths. On 1 (SR-5_r12) the costliest change carries $2,632 of a $61,635 gap |
+| The named change over all 1,000 paths, with it against without it | Funds more by more than 5 paths: 39. More by 1 to 5: 24. As many: 1. Fewer: 0 |
+| Its effect on heirs over all 1,000 paths is above $500 | 59 of 64 |
+| The share of the both-funded paths where heirs get less | a median 79% (least 51%, most 98%) |
+| The plan's gap, path by path | a median $71,242 less (90th percentile of the shortfall $190,813, 10th $20,123; the largest $295,116) |
+| The gap as a share of the base plan's median heirs there | a median 2.8% (largest 10.2%); at least 1% on 66 plans |
+
+| Weakest markets | Plans |
+| --- | ---: |
+| The base plan funds more of the 100 | 14: by 1 path on 9, 2 on 3, 3 on 1 and 4 on 1 (in both halves on 3) |
+| … by more than 5: **the claim is said** | **0** |
+| Heirs less on the paths both fund (−$500, both halves) | 0 |
+
+**What is said.**
+
+| Part | Where | Sentence | Tag |
+| --- | --- | --- | --- |
+| The finding | A new claim kind, `markets`, in reply item 6 | "On the 100 of the 1,000 paths with the highest average return after inflation on this plan's mix of stocks and bonds, the optimized plan leaves heirs less than the base plan on {j} of the {k} paths both plans fund: path by path, a median {G} less." | Must-say when it fires (75). Anchors: {G}, {j}, {k}, 100 and 1,000. Required phrase: "highest" with "return", and "heirs" with "less". It holds no span, so it opens no phase section |
+| Pointer, named | The same claim | "The change that costs heirs the most on those paths is named in its years above." | Must-say (64), as a required phrase |
+| Not named | The same claim | "The run does not show which change in the plan leads to this." | Must-say (11) |
+| The named change | The named phase's claim, after its label part | "On the 100 paths with the highest returns, {change phrase} in these years costs heirs more than any other change tested in the plan: heirs would get a median {C} more there without it, path by path. Over all 1,000 paths, the optimized plan funds {a} with it and would fund {b} without it{, {n} more with it}." | Must-say (64). Anchors: {a}, {b}. Required phrase: the change's noun with "costs heirs more than any other change tested" and "highest returns". {C} is may-say |
+| Weakest markets | `markets`, item 6 | "On the 100 of the 1,000 paths with the lowest average return after inflation on this plan's mix of stocks and bonds, the base plan funds {b} and the optimized plan {o}." Then the named change, by paths, in its phase, or the no-cause sentence | Must-say when it fires (none on the benchmark) |
+
+The words never include "worse", "risk", "riskier" or "highest risk". The weakest side
+avoids "poor", which the early retirement risk's definition uses ("poor returns").
+
+**BU-1_r0** (fires, named):
+
+- The `markets` claim: "On the 100 of the 1,000 paths with the highest average return
+  after inflation on this plan's mix of stocks and bonds, the optimized plan leaves heirs
+  less than the base plan on 61 of the 100 paths both plans fund: path by path, a median
+  $23,225 less. The change that costs heirs the most on those paths is named in its years
+  above."
+- In 2031 to 2043, after the label part ($37,089): "On the 100 paths with the highest
+  returns, drawing less from pre-tax accounts and more from Roth accounts than its fallback
+  order would, in these years, costs heirs more than any other change tested in the plan:
+  heirs would get a median $48,857 more there without it, path by path. Over all 1,000 paths, the optimized plan funds 638
+  with it and would fund 635 without it."
+- Logged, never said: the plan's halves (−$12,978 and −$36,163), the change's halves
+  (−$41,543 and −$51,142), and that it carries more than half the gap. The 3 more paths
+  it funds are within the floor, so no "more" is said. The gap is 0.8% of the base
+  plan's median heirs there, so a floor of 1% (a decision below) would drop this plan.
+
+**Three more.** IV-1_r0 does not fire: on its strongest 100 paths the optimized plan
+leaves heirs a median $916,541 more, and of the weakest 100 it funds 8 against the base
+plan's 6. SR-5_r10 fires with no change named: heirs get less on 55 of the 90 paths both
+fund, a median $4,364 less. Its costliest change, the partial-benefit withdrawal mix,
+lowers spending by only $211 a year when taken out and funds 4 more paths (413 against
+409), so it has no measured upside and the claim ends with the no-cause sentence.
+SR-1_r4 is named on its paths alone ($235 a year, under the floor): "… funds 389 with it
+and would fund 383 without it, 6 more with it."
+
+**The phase table.** One row in the named change's phase, after the most impactful row.
+BU-1_r0:
+
+| | Optimized | Base |
+| --- | ---: | ---: |
+| **2031 to 2043, early RMD years** | | |
+| Most impactful, average-return path | Withdrawal mix: adds $37,089 | |
+| Costs heirs the most, strongest markets | Withdrawal mix: heirs a median $48,857 less with it | |
+| Pre-tax withdrawals | $36,000 | $57,200 |
+| … | | |
+
+The two rows show the trade-off at a glance: the same change adds on the average-return
+path and costs heirs in the strongest markets. The legend:
+
+> Strongest markets: the 100 of the 1,000 paths with the highest average return after
+> inflation on this plan's mix of stocks and bonds. The figure is the median, path by
+> path, of what heirs get there with that change against with it taken out of those years
+> and every other year left to the optimized plan's rules, on the paths both fund.
+
+### Savings by account at each phase end
+
+| Item | Rule |
+| --- | --- |
+| What | Four running lines under Savings held: **pre-tax**, **taxable**, **Roth** and **HSA**. Each is the plan's balance at the end of the phase's last year on the average-return path, in today's dollars, for both plans |
+| Built where | `phases.figures.phase_change`, as four lines in `PhaseChange.lines` (group `running`, not per year). There is no new field |
+| Row names | "Of which pre-tax", "Of which taxable (market value)", "Of which Roth" and "Of which HSA". "(market value)" because the engine keeps no cost basis |
+| Identity | The four add to Savings held at every phase end, on both plans, on all 252 plans. Code checks it to the cent and fails the run otherwise. Grade `exact` |
+| Print rule | A line has moved when the plans differ by more than $500. It is printed unless both plans round to $0, and it is never must-say |
+| Rounding | Each line is rounded on its own, and a legend note says the parts may not add to Savings held because of rounding |
+| The heirs' tax rate | The lines are shown only once the owner rules the heirs' tax rate a key assumption the disclosure may state (`ACCOUNT_SPLIT_SHOWN` in `phases/rules.py`, False until then). Until then they are built and checked in tests, and the comparison does not carry them |
+| Tax status words | One code-written sentence with no number, may-say: "Pre-tax savings are taxed as income when withdrawn; Roth savings are not taxed when withdrawn under the rules the plan follows; HSA savings are not taxed when spent on medical costs; the taxable account is shown at market value, and tax falls on its income and gains." No status that depends on age |
+| Continuity | The pre-tax line at a phase end equals the next phase's "Pre-tax balance entering". Both rows stay, since the `pretax_balance` link points at that continuity |
+
+**Why the ruling comes first.** Step 5 prints the heirs' tax on the average-return
+path's estate in dollars, and heirs pay income tax on the pre-tax and HSA money left at
+the end. So any figure that fixes that money at the end gives the rate. Withholding only
+the last phase's split does not close it. The base plan ends with more than $500 of
+pre-tax or HSA money on 194 plans, and the optimized plan on 1 (for any amount, 195 and
+114). Measured with ratios only, never the rate:
+
+- On 73 of those plans the base plan's pre-tax account is empty at the end. On 70 of
+  them, the HSA balance at the second-to-last phase end, rolled forward at the growth two
+  printed HSA balances show where nothing was drawn between them, gives the rate within
+  0.1%.
+- On the other 121 the pre-tax account still holds money at the end. The growth can be
+  read on 117, and rolling the pre-tax account forward as well gives the rate within
+  0.5% on 112.
+- **Today, without the split, the rate can already be worked out within 0.5% on about
+  38 plans.** On 21 of the 73, the reader starts from the client's HSA balance today,
+  which every reader of a reply knows (it is in the benchmark record). On 17 of the 121,
+  the reader takes the growth from the pre-tax account's own printed entering balances
+  and outflows. The two groups do not overlap.
+
+So the four lines print at every phase end, the last included, once the owner rules the
+rate disclosable. Without that ruling they print nowhere, and the 38 plans open in packet
+2 as built stay open: a residual the owner accepts or asks to close (decision L1).
+`label_table`'s reader check models three readers: growth from two printed HSA balances;
+growth from the pre-tax account's own entering balances and outflows; and, with the split
+shown, the last phase's growth from Savings held at its end. With the split off it must
+find no plan beyond those 38.
+
+**Counts**, with every phase end shown (1,055 ends):
+
+| Phase end | Taxable prints / moved | Pre-tax prints / moved | Roth prints / moved | HSA prints / moved |
+| --- | --- | --- | --- | --- |
+| Pre-Social Security (178) | 62 / 61 | 178 / 178 | 178 / 178 | 178 / 48 |
+| Partial benefit (124) | 70 / 30 | 124 / 124 | 124 / 124 | 124 / 39 |
+| Full benefit (249) | 150 / 24 | 249 / 248 | 249 / 249 | 249 / 75 |
+| Early RMD (252) | 215 / 109 | 252 / 251 | 252 / 252 | 252 / 98 |
+| Last ten (252) | 192 / 99 | 195 / 122 | 195 / 195 | 195 / 191 |
+
+- **Rows per plan.** A median 15 (90th percentile 19, most 20, least 8).
+- **Rounding.** On 652 of the 2,110 plan sides, the four rounded lines add to the printed
+  Savings held only within $1 or $2. SR-1_r4's base plan at 2030 is one: $440,045 +
+  $109,272 + $12,418 makes $561,735, against $561,734 printed.
+- **Small balances.** 373 taxable rows, 73 pre-tax rows and 29 HSA rows under $1,000
+  still print under today's rule, for example SR-1_r4 at 2035, "Of which taxable (market
+  value) | $4 | $0".
+- **Where the plans differ most.** The pre-tax account is the line with the largest
+  difference at most phase ends through the early RMD years (139 of 178, 97 of 124, 205
+  of 249 and 139 of 252), and Roth at most last-ten ends (191 of 252).
+- **Age.** 84 phase ends fall before 65, and 82 of them hold HSA money over $500. At 5
+  pre-Social Security ends the youngest person is under 60. The lines use plain account
+  names (a decision below).
+
+**Filled**, from SR-1_r4, a spending plan on which neither plan leaves pre-tax or HSA
+money at the end, so no figure here bears on the heirs' tax rate. Until decision L1, every
+example on this page and in the plan is drawn from such plans; a docs test checks it
+against `path_table.md` (optimized / base; "—" means both are $0 and the row is not
+printed):
+
+| End of | Savings held | Of which pre-tax | Of which taxable (market value) | Of which Roth | Of which HSA |
+| --- | --- | --- | --- | --- | --- |
+| 2030, pre-Social Security | $572,069 / $561,734 | $495,985 / $440,045 | — | $63,666 / $109,272 | $12,418 / $12,418 |
+| 2035, partial benefit | $408,688 / $383,356 | $394,748 / $246,782 | $4 / $0 | $0 / $122,637 | $13,937 / $13,937 |
+| 2047, early RMD years | $212,727 / $179,467 | $194,344 / $0 | — | $0 / $161,083 | $18,383 / $18,383 |
+| 2057, last ten years | $0 / $0 | — | — | — | — |
+
+The legend:
+
+> Savings held, of which: what each kind of account holds at the end of the phase's last
+> year; the taxable account at market value. The parts may not add to Savings held
+> because of rounding.
+
+### What a reader could work out, with these additions
+
+| Route | Status | Control |
+| --- | --- | --- |
+| The heirs' tax rate, from the account lines | Open to within 0.5% on 182 of the 194 plans above, once any phase end's split prints (on 5 more the estimate is further off, and 7 could not be evaluated). About 38 of them are open today, without the split | The lines print only after the owner's ruling. `label_table`'s reader check models the three readers. Examples come only from plans with no heirs' tax |
+| The heirs' tax rate, from a change's effect | An undone plan's estate before heirs' tax would give it exactly; the effects are after heirs' tax only. Approximate routes through last-ten conversions need growth and the conversion's own tax, like today's | No undone figure before heirs' tax is held in any claim, link or log, and a test scans the claims for it. The rest closes with the ruling |
+| One year's figure in a tagged phase | A reader can solve one year's pre-tax outflow in a two-year tagged phase from the printed pre-tax balances entering it and the next phase, with a growth rate taken from other printed figures. Today, without the split, the growth comes from Savings held less the next phase's pre-tax entering, across a phase with no other flows: 17 of the 34 plan sides in such phases, to a median $3,432 (within $1,000 on 4). With the split, the growth also comes from printed HSA balances: 29 sides, a median $3,298 (within $1,000 on 4). So the route exists in packet 2 as built | Under this page's rule a year that can be worked out counts as shown. `tag_table`'s reader check gains this route in step 5b, with the growth taken both ways, with or without the split. Its test is whether the solved year brings a reader's bound on a rule's line inside the reader check's margin. Where it does, that phase is treated like a one-year phase: it carries no tag |
+| Tax bracket usage's dollar line, from what the taxable and Roth accounts open a year with | Exists today in a looser form: Savings held less the next phase's pre-tax entering gives taxable plus Roth plus HSA. The split tightens it by the HSA. On 56 plans (64 years) none comes inside the reader check's margin | `tag_table`'s reader check gains this bound, both forms, the tighter taken, at packet 2's precision. It is built in step 5b whether or not the split prints |
+| Market-set seeds and calibration | Never read or said. The groups are named by rank and count ("the 100 of the 1,000"), never by a return level, a cut-off, a path index or the group's average return | No reading value, path index or return level in any claim, link, log or table |
+| Stress shock sizes | The groups are chosen by realized return and are never described as, or compared with, the stress paths | — |
+| Path tolerance and search settings | The rescue counts as funded, as in the published figures; no tolerance is stated. On spending plans only differences of two searches are printed | Kept in code and tests |
+| Weakness rule lines | No effect or market reading reads a rule input | — |
+
+### Cost, load and versions
+
+**Seconds**, measured on one thread at design time:
+
+- the most impactful test takes about 0.3 s on a need plan, and about 2 s on a spending
+  plan with the quicker test (7 s with a full search for each change), measured with its
+  lower bound only; the upper bound adds one replay a change, not timed;
+- the strongest markets test adds about 0.1 s on a need plan and 0.3 s on a spending
+  plan, and the naming another 0.7 s where it fires on a need plan or 1.5 s on a spending
+  plan;
+- the weakest markets test was not timed. Its heirs rule reads the paths both plans fund
+  on every plan, so it costs about what the strongest test does.
+
+The naming's seconds were timed on three plans in the build proposal, with an earlier
+form of the withdrawal-mix replay.
+
+That is about 5 minutes over the 252 plans, against about 9 s a plan for today's
+optimization and both simulations.
+
+**Prose load**, as `packet2_table` counts it (numbers the prose must hold per plan):
+
+| | Median | 90th percentile | Most |
+| --- | ---: | ---: | ---: |
+| Packet 2 today | 43 | 62 | 72 |
+| Added, most impactful | 3 | 9 | 11 |
+| Added, strongest markets | 0 | 7 | 7 |
+| Added, savings by account | 0 | 0 | 0 |
+| Added, all | 6 | 10 | 12 |
+| **After** | **49** | **65** | **77** |
+
+Required phrases go from 17 / 22 / 27 to 21 / 26 / 32. That counts one for each
+labelled phase (a near tie as one), one for the plan's disclosure, two for a `markets`
+finding ("highest" with "return", and "heirs" with "less") and one more where it names a
+change (the named part, with its pointer). If the paid slice shows the model cannot hold this, the levers come in this
+order; code never prints the sentences
+instead (the owner's rule):
+
+1. The labelled line's figures, where the label is not the lead, become may-say (49 /
+   65 / 77 becomes 48 / 65 / 77).
+2. "100" and "1,000" in the `markets` claim become may-say.
+3. The disclosure's "$500" becomes a phrase only.
+
+**Versions.**
+
+| What | From | To | Why, and what it forces |
+| --- | --- | --- | --- |
+| Engine contract | 0.5.0 | 0.6.0 | A new optional reader, `undo_replays_of`. The shapes and digest are unchanged; the pin pair in `tests/test_plugins.py` moves, and every committed table that records the engine contract reruns for the version string (its numbers unchanged) |
+| Owl adapter, replay | 8, replay5 | unchanged | `simulate` and every figure it reports are unchanged. The reader's own version (`undo-1`) is recorded on the comparison (`Comparison.undo`) and in the review tables' versions |
+| Weakness contract, interim library | 0.5.0, interim-0.4 | unchanged | No published shape changes; a test pins the digest |
+| Comparison rules | `phases-0.2` | `phases-0.3` | The labels, the market groups and the account lines. The phase, tag, worse and packet2 tables rerun |
+| `LinkGrade` | `exact`, `pattern`, `none` | adds `replay` | A figure from a replay with one change taken out |
+| `ClaimKind` | | adds `markets` | The strongest and weakest markets claims |
+| `FigureRole` | | adds `effect` and `without` | A label's effect belongs to neither plan; "funds {b} without it" is neither plan's own count |
+| `Comparison` | | adds `undo: str \| None` | The reader's version, `"off"` or `"missing"`. Not published; old logs load |
+| Guard policy | `placeholder-3` at step 6 | the same | Adds `label_words`, the sixth new check, and extends six others |
+| Prompts | 0.4.0 at step 6 | the same | One more rule |
+
+The reruns take about 65 minutes in all.
+
+### Decisions these additions need
+
+| # | Decision | Options | Recommendation |
+| --- | --- | --- | --- |
+| L1 | The heirs' tax rate | (a) Rule it a key assumption the disclosure may state: the four account lines print at every phase end, the last included. (b) Keep it open: the lines are built and checked, and printed nowhere. The about 38 plans on which packet 2 as built already lets a reader work the rate out stay open, as a residual the owner accepts or asks to close | **(a)**. The end of the plan is where tax status matters most to heirs, withholding less than all of the split does not keep the rate, and it settles today's residual too |
+| L2 | The `replay` grade | (a) Adopt it, worded as a replay that leaves every other year to the plan's rules. (b) Adopt it with later years held at the optimized plan's dollars. (c) Do not adopt it: no label and no named change | **(a)**. It is the plan's own rule and the replay every figure comes from. Held dollars give the same label in 951 of the 965 phases, but no plan the optimizer would make |
+| L3 | The most impactful yardstick | (a) The plan's goal: 644 labels on 226 plans. (b) The same, with lifetime tax on spending plans: 753 on 251. (c) Lifetime tax for every plan: 416 on 212 | **(a)**: one meaning per plan, the optimizer's own aim. Lifetime tax misses IV-1_r0's full-benefit conversions, which raise lifetime tax and add $61,709 to the estate |
+| L4 | The words | (a) The table says "Most impactful"; the prose says "adds the most to {goal}". (b) "Most impactful" everywhere. (c) "Largest effect" | **(a)**: the owner's word in the label, the exact claim in the sentence |
+| L5 | Which paths | (a) The average-return path, said as such. (b) Also require the 1,000 paths to agree: 393 of the 601 need-plan labels | **(a)**, with (b) shown in the review table |
+| L6 | A changed phase with no label | (a) A table row and one disclosure per plan (140 plans). (b) Must-say in each phase (321). (c) Nothing | **(a)** |
+| L7 | The labelled line's figures where the label is not the lead (115 phases on 69 plans) | Must-say; may-say | **Must-say**, and the first lever if the slice shows overload |
+| L8 | The strongest markets words | (a) "Costs heirs the most in the strongest markets", never "risk". (b) "Strong-market trade-off". (c) "Highest risk" | **(a)** |
+| L9 | Which markets, and how large | (a) The plan's mix, a tenth of the paths, the whole plan, $500 in both halves: 75 plans. Others: also a gap of at least 1% of the base plan's median heirs there (66); an S&P 500 reading (65 in both halves); a fifth of the paths (60 in both halves); the first ten years (78 in both halves) | **(a)** |
+| L10 | When to name a change | (a) All five conditions: 64 named. (b) Without the upside condition: 71. (c) Costliest and in both halves only: 72 | **(a)**. The 7 that (b) adds are 6 spending plans, where the change adds $500 a year or less to spending, and one need plan (SR-2_r13), where taking it out would raise the estate. On none does the change fund more than 5 more paths, so (b) would name a change the run shows only as a cost |
+| L11 | The weakest markets floor | (a) More than 5 of the 1,000 paths: none fire. (b) Any path: 14 plans, 3 in both halves | **(a)**: the owner's paths floor. Differences of 1 to 4 paths are within it |
+| L12 | Spending plans in the markets claim | Include (9 fire, 2 named); leave out | **Include**. Heirs are the only outcome that differs on a path both plans fund |
+| L13 | Savings by account, detail | Plain account names or names qualified by age; today's print rule or hiding rows under $500 on both plans; may-say in prose or must-say for the account that differs most (+2 a phase) | **Plain names, today's print rule, may-say** |
+| L14 | Versions | (a) Engine contract 0.6.0 with the adapter and replay unchanged: about 65 minutes of reruns. (b) Adapter 9 as well: about 3 hours | **(a)**. No figure `simulate` reports changes |
+| L15 | Build order | Step 5b (most impactful, savings by account), then step 5c (strongest markets) as a separate stop; or defer 5c | **5b, then 5c**, each a stop |
+
 ## The packet, version 2
 
 Packet 1 is retired. Version 2 keeps every claim kind of packet 1 and adds:
 
 | Claim | Tag | Holds |
 | --- | --- | --- |
-| `phase`, one per phase | Must-say when the phase changed, an impact moved or the RMD line moved (986 of the 1,055; 998 under the $500 floor); otherwise may-say | The span, the lines, the links and the tag sentence |
+| `phase`, one per phase | Must-say when the phase changed, an impact moved or the RMD line moved (986 of the 1,055; 998 under the $500 floor); otherwise may-say | The span, the lines, the links and the tag sentence; the label part from step 5b, and the named part from step 5c |
 | `rollup` | Must-say | Lifetime tax with its split, the running-tax year, the estate on the average-return path |
 | `stress` (replaces `metric_worse` for a stress risk) | Must-say when the reading is larger or the plan funds fewer paths under the stress | The two readings and the funded counts |
+| `markets` (designed, step 5c) | Must-say when the strongest or weakest markets test fires | The group, the count of paths both plans fund, the path-by-path gap or the funded counts, and the pointer to the named change or the no-cause sentence |
 
 A claim gains records beneath it, which the guard reads. The model is sent what it is
 sent today: each claim's statement and the displays of its figures, which for a phase
@@ -623,8 +1112,8 @@ sent.
 
 - **Line**: a measure, its noun, both plans' figures with their run ids, how it moved
   (`higher`, `lower`, `same`), its group and whether it is must-say.
-- **Link**: a cause, with its grade (`exact`, `pattern` or `none`), the test's name, the
-  terms it read and the sentence code wrote.
+- **Link**: a cause, with its grade (`exact`, `pattern` or `none`; `replay` from step
+  5b), the test's name, the terms it read and the sentence code wrote.
 - **WeaknessTag**: the weakness, its status, the relation (`addresses`, `adds_to`) and
   the line that earned it. No figure.
 
@@ -650,7 +1139,9 @@ The model words the rest, from the claims. In a phase the prose must say:
   said;
 - a line a tag names, with both figures;
 - years short of the need and paths funded, when they differ by their floors;
-- the tag sentence.
+- the tag sentence;
+- from step 5b, the label part with its figure and required phrase, and the labelled
+  line where it is not the lead; from step 5c, the named part with its counts.
 
 Every other line may be said. Nothing is left out of the reply as a whole, because the
 table holds every line.
@@ -684,12 +1175,17 @@ the section-keyed checks of `placeholder-3` are meant to remove.
 1. The headline: the probability of success, both plans.
 2. The need both plans are judged at.
 3. What the optimizer re-solved, and what for.
-4. The phases, in time order.
+4. The phases, in time order, each with its most impactful label and, where one is
+   named, the change that costs heirs the most in the strongest markets (from steps 5b
+   and 5c).
 5. The roll-up: lifetime tax and the estate.
-6. What reads worse or larger, each with its cause or the no-cause sentence.
+6. What reads worse or larger, each with its cause or the no-cause sentence; and the
+   strongest or weakest markets claim where it fires (step 5c).
 7. The weaknesses, each with its claim and where its change is; which remain.
 8. The disclosures: the paths behind the figures, the average-return path, that income
-   means income tax is charged on, and the two replay rules for the HSA.
+   means income tax is charged on, and the two replay rules for the HSA. From step 5b,
+   where a phase has no label, the one sentence that says so, and may-say, how a change
+   is sized.
 9. The phase table, printed by code.
 
 ### The code-written reply
@@ -720,6 +1216,7 @@ figure inside a section is judged against that phase's claim alone.
 | `valence_words` | "better", "worse", "improves", "saves", "hurts" and their family sit in a sentence with a neutral line's noun or figure | A phase's tax or bracket called better or worse. Phase labels, "Social Security benefit", "living costs" and "early-withdrawal penalty" are masked first |
 | `tag_scope` | A weakness label appears in a phase section with no tag for it, or a weakness name the library does not have appears anywhere | An invented or misplaced weakness |
 | `measure_binding` | A percent sits beside the wrong noun (bracket, effective rate, probability, severity); a bracket is called a marginal rate or the tax on the next dollar; a yearly figure loses "a year" or a total gains it | A bracket confused with a rate |
+| `label_words` (for the labels of steps 5b and 5c) | A rank, market or share word sits where no claim's code-written statement holds it (the three families below) | A label moved, invented or turned into a share, and a market finding said where none fired |
 
 Two more rules of adoption:
 
@@ -731,6 +1228,48 @@ Two more rules of adoption:
 - **The bridge label is masked inside a phase section.** A pre-Social Security section
   names the bridge naturally, and today's guard would block any "higher" beside a
   weakness whose value is the same on both plans.
+
+**The label words.** `label_words` is keyed by section like `cause_words`, and its
+three word lists are closed:
+
+| Family | Words | Passes only where |
+| --- | --- | --- |
+| Rank | "most impactful", "most impact", "add(s) the most", "do(es) the most", "costs heirs the most", "costs heirs more than any other", "costliest", "matters most", "most important"; and a pattern: "most", "largest", "biggest", "greatest", "main", "key", "primary", "chief" or "top" next to "change", "effect", "impact", "driver", "decision" or "difference" | In the section of a claim whose code-written statement holds that rank, in a sentence naming that claim's change, with no other decision as its subject. Code's own fixed phrases are masked first: those holding "most" ("in most years", "the most it can spend"), the no-label disclosure and the `markets` pointer, which hold a rank but name no change |
+| Market | "strong", "strongest", "weak", "weakest", "best", "worst", "good", "bad", "bull", "bear" or "poor" with "market(s)"; "highest" or "lowest" return(s); "high-return", "low-return", "boom", "downturn", "crash", "rally" | Only in a `markets` claim's sentences, or the named part of a phase claim, for that side. Beside "worse" or "better" it always fails. The metric definitions are masked first |
+| Share | "most of", "the bulk of", "accounts for", "responsible for", "share of", "{N}% of" | Never in a sentence holding a rank word, a market word or a `replay` figure, and never followed by gain, effect, difference or gap |
+
+`BANNED_WORDS` gains "risky", "riskier", "riskiest", "highest risk", "high-risk",
+"higher risk" and "most risk". "Risk" alone passes only inside the labels that hold it
+(Shortfall risk, the three stress risks and the weakness labels), which are masked first.
+The existing checks extend:
+
+- `must_say_present`: the anchors and required phrases of the label part, the `markets`
+  claim and the named part.
+- `cause_words`: adds "since", "because of", "thereby", "thanks to", "responsible for",
+  "drives", "the reason" and "comes from". Any cause word in a `replay` sentence fails.
+- `measure_binding`: a spending effect needs "a year" and an estate effect must not have
+  it; an effect beside "median net to heirs", "sustainable spending" or "probability"
+  fails; a `replay` figure's sentence must keep "would".
+- `phase_scope`: a label's effect, a named change's counts and its cost belong to their
+  phase's section, and an account line to its phase end's. The pre-tax end balance is
+  owned by both claims that hold it.
+- `plan_attribution`: learns `effect` and `without`, reads "funds {a} with it and would
+  fund {b} without it" as two roles and never as the optimized plan against the base, and reads
+  each account pair as its own group.
+- `forbidden_phrases`: "worse" and "better" near the `markets` claim's "heirs".
+
+Their seeded errors join the canary: for the label, the label moved to the other change,
+moved to another phase, said of the lead where it differs, invented in a phase with
+none, given a "because", stripped of "on the average-return path", turned into a share or
+a sum, called median net to heirs or sustainable spending, or given or stripped of "a
+year" wrongly; for the strongest markets, one of "the highest-risk change", "riskiest"
+or "riskier" beside a stress label or Shortfall risk, the claim said of the weakest paths
+where nothing fired (for example "in weak markets the optimized plan does worse"), "worse" said of the
+gap, the with and without counts swapped or given to the base plan, {j} and {k} swapped,
+the named change moved to another phase, the no-cause sentence dropped, and "because"
+added; for savings by account, a balance under another phase, the taxable and Roth
+figures swapped, a balance said while the split is withheld, and a percent beside
+"heirs' tax". That is 21 seeds.
 
 Measured at design time on a draft of this packet, today's guard passed 233 of 252
 correct code-written replies, and missed every seeded figure under the wrong phase,
@@ -749,6 +1288,11 @@ added cause, neutral line called worse and invented weakness. That is the case f
 | Packet | 1 | 2 | Phase claims, lines, links and tags |
 | Guard policy | placeholder-2 | placeholder-3 | Sections, changed checks, five new checks |
 | Prompts | 0.3.1 | 0.4.0 | The phase order, neutral wording, no added cause, the table is code's |
+
+Steps 5b and 5c change these further (engine contract 0.6.0 for an optional reader,
+comparison rules `phases-0.3`, a `replay` grade, a `markets` claim, two figure roles, and
+`label_words`, a sixth new check, in `placeholder-3`);
+see [their versions](#cost-load-and-versions).
 
 New records: `Phase`, `PhaseFigures`, `PhaseChange`, `Line`, `Link`, `WeaknessTag`,
 `WeaknessPlacement`, `SimulatedPaths` and `PathEvidence`. The comparison gains the
@@ -781,6 +1325,7 @@ Scored offline over the logs, for the code-written reply first and then each mod
 | Tag soundness | Every weakness named in a phase has a tag there; no tag in a one-year phase; no weakness absent on both plans |
 | No disclosure | No protected value, no counted year, no single-year figure in a tagged phase |
 | Label opportunities | Reported, not gated: for each benchmark label, whether the change its scenario was built to invite is among the phase changes |
+| Label fidelity (from step 5b) | Each most impactful label stated with its change and effect in its own section; each named change with its counts in its phase; no rank or market word anywhere else |
 
 ## A worked example
 
@@ -969,7 +1514,11 @@ approved outline. Their findings are in the design above. The ones that changed 
   under 2% of that plan's lifetime tax, which the outline's floor (2% of one year's need)
   read as about the same. Whether a total keeps the yearly floor or gets its own is open.
 - **Whether the heirs' tax rate is a key assumption** that the disclosure may state.
-  Until decided, the reply gives the heirs' tax in dollars and not the rate.
+  Until decided, the reply gives the heirs' tax in dollars and not the rate, and savings
+  by account prints nowhere (decision L1, recommended: rule it a key assumption).
+- **The decisions the three additions need**, under
+  [Labels](#decisions-these-additions-need): L1 to L7, L13 and L14 before step 5b; L8 to
+  L12 and L15 before step 5c.
 - **The order among the reserved phases.**
 - **RMD tax pressure's measure.** That it can read "resolved" while the first-RMD-years
   side is not lower is a property of the interim rule. This design reports it honestly;

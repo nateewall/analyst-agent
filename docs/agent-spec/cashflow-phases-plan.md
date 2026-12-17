@@ -7,7 +7,8 @@ the evidence. This page holds the order of work, the files, the tests to write f
 tables to produce for review and the counts to reconcile.
 
 Steps 1 and 2 are built (2026-12-16), and steps 3 to 5 (2026-12-17); nothing after them
-is. The branch is
+is. Steps 5b and 5c, the owner's three additions of 2026-12-17, are designed and wait for
+the owner's decisions. The branch is
 `claude/mvp1-cashflow-phase-packets`, cut
 from `claude/mvp1-experiment-owl-v0replay-retirees-pin20261206` at commit `19338bf`.
 
@@ -675,6 +676,220 @@ seeds:
 - IV-5_r4 (`direction_words` on a value coincidence), and the rule words taken from the
   simulator rather than passed in.
 
+### Step 5b: the most impactful label and savings by account
+
+**Goal.** The first and third of the owner's additions of 2026-12-17, as
+[the spec](cashflow-phases.md#labels-the-most-impactful-change-the-strongest-markets-savings-by-account)
+designs them: in each changed phase, the change that adds the most to the plan's goal,
+sized by a replay with that change taken out; and four account lines under Savings held
+at each phase end. Built into packet 2 beside packet 1, still not served. Step 6 builds
+`placeholder-3` and switches to packet 2, so the label's sentences must exist before it;
+step 6 adds their guard check and seeds.
+
+**Before building, the owner answers** decisions L1 to L7, L13 and L14 of the spec. The
+account lines are built whatever L1 says; L1 only sets `ACCOUNT_SPLIT_SHOWN`.
+
+**Build.**
+
+| Where | What |
+| --- | --- |
+| `engines/base.py` | An `UndoReplays` protocol, read through `undo_replays_of(simulator, plan, solution, market_set)`, in the pattern of `path_trace_of`. It is None for the stub and for a simulator without the reader. The handle exposes primitives only: `mean_goal(undo)`, `mean_funds_at(undo, need)`, `mean_estate(undo)` (the estate after heirs' tax on the average-return path, for the self-check on both kinds of plan), `later_dollars(undo, first_year)` (each later year's conversions and withdrawals, by account, for the knock-on), `span_draws(undo, first_year, years)` (the span's draws by account, the HSA's included), `goal` and `version`, and from step 5c `reading()` and `on_paths(paths, plan, undo)`. `undo` is `(first_plan_year, years, "conversions" \| "withdrawals")` or None |
+| `engines/owl/undo.py` (new), `engines/owl/__init__.py` | Rebuilds both plans' `RuleParams` from the core's caches. Taking a change out is `dataclasses.replace(R, fx=…)` (the conversion shares set to 0 in the span) or `fw=…` (the taxable, pre-tax and Roth shares set to 0 in the span, the HSA's kept), then `replay.mean_path_of` for the goal and the rows. On a spending plan the goal is a bisection of the average-return path's yearly spending between $0 and twice the need, with the replay's own bisection steps (`rule.spending_v` cannot be used: it stops at the need on a funded path). No edit to `replay/rule.py` or `replay/__init__.py`. A core that has left the cache is rebuilt (one solve) |
+| `phases/effects.py` (new); constants beside the floors in `phases/rules.py` | Which changes are tested, from `PhaseChange.lines`; the self-check; the ranking, the floor, the near tie and none; a withdrawal mix that takes nothing out; the withdrawal phrase, from the plan's span draws against the replay's; the quicker test for spending plans, bounded on both sides; the knock-on dollars of later years and the span's HSA change |
+| `phases/figures.py`, `phases/rules.py` | The four account lines (group `running`, not per year) and the identity check, added to `PhaseChange.lines` only while `ACCOUNT_SPLIT_SHOWN` is True |
+| `harness/run.py` (compare step) | Calls the reader after `phases.from_runs`. Adds one `Link` of grade `replay` per tested changed phase (`undo_effect`, about the phase; `terms` keyed by change, `conversions` and `withdrawals`, with the goal, the floor and the later years' dollars of each; `passed` when a label stands). `Comparison.undo` holds the reader's version, `"off"` or `"missing"`. The handle is dropped after the compare step |
+| `contracts/` | `LinkGrade` adds `replay`; `FigureRole` adds `effect`; `Comparison` adds `undo: str \| None = None`. Engine contract 0.6.0 (the shapes and digest unchanged) |
+| `explain/packet2.py`, `explain/lines.py`, `explain/table.py` | The label part, the not-the-lead form, the near tie and the none sentences in the phase claim; the plan's disclosure; the method sentence; the table row (a text cell) and its legend; the account rows, the tax status sentence and their legend |
+| `config.py` | `ANALYST_AGENT_UNDO_REPLAYS`, on by default. With it off there are no labels and no markets claim; the account lines are unaffected |
+
+`Link.terms` stays `dict[str, float]`: the keys name the change ("conversions",
+"withdrawals", "conversions_later_with", …) and never a year.
+
+**Logged.** The replay links: each change's effect, the outcome, the later years'
+dollars, and the self-check. About 1 to 2 KB a plan. Never logged: an undone plan's rows
+or balances, or its estate before heirs' tax.
+
+**Tests first.**
+
+`tests/test_undo.py` (Owl):
+
+- `undo_replays_of` is None for the stub and for a simulator without the reader. With the
+  switch off, `comparison.undo == "off"` and there are no replay links.
+- The self-check: with nothing taken out, `mean_path_of` reproduces the comparison's
+  estate after heirs' tax on the average-return path to the cent, both read in the same
+  run; a synthetic mismatch gives `"missing"` and no sentence.
+- Taking the conversions out zeroes them in the span only: rows before the span are
+  identical to the cent, and every `RuleParams` field but `fx` is identical. The same for
+  the withdrawal mix with `fw`, with the HSA's planned shares unchanged; a synthetic case
+  where the fallback order draws the HSA shows its dollars may move.
+- Taking the withdrawal mix out draws the RMD first, then taxable, pre-tax, the HSA within
+  medical costs, Roth and the HSA beyond them.
+- The quicker spending test agrees with a full search for each change, above and below
+  the floor on both sides: a synthetic effect of −$600 a year is found and logged, one of
+  +$300 is known to be within the band. The spending goal's bisection agrees with a
+  full search. Two calls give the same figures.
+- `simulate` and every reported figure are unchanged. The engine digest is unchanged, and
+  the contract is "0.6.0".
+
+`tests/test_phases.py` (synthetic effects and rows):
+
+- The changes tested follow the lines that moved; a rule line is never tested; an
+  RMD-only or unchanged phase is never tested.
+- The withdrawal phrase follows the replay, not the base plan: a synthetic phase where the
+  plan draws more pre-tax than the base plan but less than its fallback order would says
+  "less from pre-tax accounts". A mix that takes nothing out is never an effect, and its
+  phase says the withdrawals already follow the fallback order.
+- The largest positive effect above $500 labels. A negative effect never labels and is
+  logged. A near tie names both. "None" appears only in a tested phase, and an untested
+  phase has no row and no sentence.
+- The goal follows the objective. The link's grade is `replay`, with terms keyed by
+  change. `comparison_rules == "phases-0.3"`.
+- The four account lines add to Savings held within a cent at every phase end, on both
+  plans, and a synthetic mismatch fails the run. The pre-tax line equals the next phase's
+  pre-tax entering. With `ACCOUNT_SPLIT_SHOWN` False they are in no line.
+
+`tests/test_packet2.py`:
+
+- Each form: conversions; the withdrawal mix with its directions; a spending plan; not
+  the lead, with the labelled line and the added sentence; the near tie.
+- The anchors, the required phrases ("average-return path", the change's noun) and the
+  must-say flags. The per-phase "none" sentence is may-say, and the disclosure appears
+  only with an unlabelled tested changed phase. A `replay` sentence holds "would".
+- The table row comes first in a tested changed phase as a text cell naming the path;
+  "None adds more than $500" stands otherwise; there is no row in an untested phase. The
+  legend is printed. "A year" appears only on spending effects.
+- The account rows print by today's rule and are never must-say, rounded each on its own,
+  with the legend's note; the tax status sentence is may-say and holds no number.
+- Packet 1 is unchanged byte for byte. No undone figure before heirs' tax appears in any
+  claim. The weakness digest is unchanged.
+- Each code-written sentence passes the guard checks it will meet at step 6: a `replay`
+  sentence keeps "would", and the method sentence holds no cause word.
+
+A docs test: while `ACCOUNT_SPLIT_SHOWN` is False, every plan whose account lines the
+spec or this plan prints has the same estate before and after heirs' tax, on both plans,
+in `path_table.md`.
+
+Goldens: IV-1_r0, BU-1_r0 and SR-5_r10 reproduce the spec's label sentences and table
+rows, and SR-1_r4 its account rows (the switch set inside the test).
+
+**Review table.** A new `benchmark/mvp1/label_table.py`, at `--draws 14`, in
+`packet2_table`'s harness shape. For the label, by phase: changed and labelled phases
+(conversions / withdrawal mix); the same as the lead or not; none, by plan type and by
+reason (below the floor, or the self-check failed); near ties; negative effects, logged;
+the effect's percentiles, and counts at $600 and $1,000 or less; the label's agreement
+under later years held at the optimized plan's dollars (computed here, not in the
+harness, by wrapping the replay's yearly step in the table's own code as the design
+measurement did, with the HSA held too and the income cap lifted in those years;
+`replay/rule.py` is not edited); the later years' dollars; and, on need plans, the all-path agreement. Per plan:
+the replay's seconds (median and most, by goal); the withdrawal phrase's agreement with
+the lines against the base plan; mixes that take nothing out; the span's HSA change;
+conversion labels whose later conversions fall because the income cap fills rather than
+because the balance is smaller; the prose load and required phrases,
+before and after; `placeholder-2` on the code-written reply, by check; the leak scan. For
+the account lines: phase ends shown; rows per plan; small rows; plan sides off by
+rounding; reconcile failures; the largest difference by account; and the reader check
+below.
+
+**The reader checks.** `tag_table`'s reader check gains two routes, reporting pass or
+fail and never a distance. The first is tax bracket usage's dollar line from what the
+taxable and Roth accounts open a year with, in today's form and with the split, taking
+the tighter. The second is one year's pre-tax outflow in a two-year tagged phase, solved
+from the boundary pre-tax balances. Its growth is taken both ways: from today's lines
+(Savings held less the next phase's pre-tax entering, across a phase with no other
+flows), and, with the split, from printed HSA balances. The route exists in packet 2 as
+built, so this part is built whatever L1 says. Its test is whether the solved year brings
+a reader's bound on a rule's line inside the reader check's margin; where it does, that
+phase carries no tag, as a one-year phase. `label_table` models three readers of the
+heirs' tax rate: growth from two printed HSA balances; growth from the pre-tax account's
+own entering balances and outflows; and, with the split, the last phase's growth from
+Savings held at its end. It counts the plans where the rate comes within 0.5%. With the
+split off it must count no plan beyond today's 38 (21 by the HSA, 17 by the pre-tax
+account).
+
+**Reruns.** The engine contract's version string moves in every committed table that
+records it, and `phases-0.3` reruns the phase, tag, worse and packet2 tables: about 65
+minutes in all. Their numbers must not move except where these additions add lines; a
+moved number is a bug until explained. `packet_table`'s numbers stay as committed; only
+its versions change. The undo reader's version (`undo-1`) joins `table_versions`.
+
+**Done when:**
+
+- the suite is green;
+- `label_table` is committed and reconciles with
+  [the counts below](#steps-5b-and-5cs-counts), or each difference has its reason;
+- the code-written reply still passes `placeholder-2` on at least the 251 plans it passes
+  today;
+- the seconds and the prose load are in the step report.
+
+### Step 5c: the change that costs heirs the most in the strongest markets
+
+**Goal.** The second addition: where the optimized plan leaves heirs less on the 100 of
+the 1,000 paths with the highest returns on its own mix, a `markets` claim says so with
+the path-by-path figure, and names the change behind it in its phase where all five of
+the spec's conditions hold. The weakest-markets side is built the same way. A separate
+stop: it costs the most and is the least robust, and the owner may defer it after step
+5b.
+
+**Before building, the owner answers** decisions L8 to L12 and L15.
+
+**Build.**
+
+- The handle's `reading()` (each path's reading, from the paths it already draws, with
+  one mix for both plans: each account's mix weighted by the client's balances today) and `on_paths(paths, plan, undo)` (heirs
+  and funded on a subset of paths, the rescue included). Paths do not interact, so a
+  replay on the group's 100 paths equals the 1,000-path run on those paths.
+- `phases/markets.py` (new): the groups; the self-check that the handle's funded flags on
+  the group equal `SimulatedPaths`', and that its heirs over the 1,000 paths give each
+  plan's published median net to heirs to the cent (heirs on the group come only from
+  the handle); the strongest test (path by path, both halves); the
+  weakest test (funded counts from `SimulatedPaths`, then heirs only on the paths both
+  plans fund); the naming, with its five conditions, only where a test fires; the
+  trade-off on all 1,000 paths only where a change is named.
+- `harness/run.py`: two links per side that fires, `market_gap` (grade `pattern`: the
+  group's size, the both-funded count {k}, the count where heirs get less {j}, the gap and
+  its halves) and `market_cost` (grade `replay`, about the phase and change: the cost, its
+  halves, with and without).
+- `ClaimKind` adds `markets` and `FigureRole` adds `without`. `explain/packet2.py` and
+  `explain/table.py`: the claim in item 6, the named part of the phase claim, the row and
+  the legend.
+
+**Never logged:** the per-path arrays, the readings, the group's path indices and their
+return levels. All of it is computed in memory in the compare step and dropped with the
+handle.
+
+**Tests first** (`tests/test_undo.py`, `tests/test_phases.py`, `tests/test_packet2.py`):
+
+- The reading ranks a synthetic higher-return path higher, and equals the stock share
+  reading where every account holds one mix. With two accounts holding different mixes,
+  both plans get the same group. A group is a tenth of the paths, with ties by index.
+- The subset identity, and both self-checks (funded flags, and the median net to heirs):
+  a mismatch gives `missing` and no claim.
+- The strongest test needs −$500 overall and in each half; one half alone does not fire.
+  {j} counts the both-funded paths where heirs get less, and the claim never holds either
+  plan's median.
+- Naming needs all five conditions; with any one missing the no-cause sentence is used.
+  The upside condition reads the named change's own effect on the goal (whether or not it
+  labels its phase) and the funded counts; a synthetic named change in a phase with no
+  label is named.
+- The trade-off uses "more" or "fewer" only beyond 5 paths. The weakest side fires at
+  more than 5 paths (synthetic).
+- `markets` is must-say only when it fires, holds no span and sits in item 6. The named
+  phase holds the named part and the table row. A plan where nothing fires gets nothing.
+- No reading value, path index or return level appears in any claim, link, log or table.
+
+Goldens: BU-1_r0 and SR-1_r4 named, SR-5_r10 and SR-5_r12 with the no-cause sentence,
+IV-1_r0 with no claim.
+
+**Review table.** `label_table` gains: fires overall and in both halves; named, by phase
+and change; not named, by the condition that failed; {j} over {k}; the trade-off by the
+floor; the all-path heirs agreement; the gap as a share of the base plan's median heirs
+there (median and largest); the weakest side at 1 and at more than 5 paths; the seconds
+where it fires; and the added load.
+
+**Done when** as in step 5b. Step 6 then adds the market family, the risk forms and their
+seeds. The ten-plan slice of step 8 holds three plans where it fires (BU-1_r0, BU-2_r0 and
+BU-4_r0), all named.
+
 ### Step 6: guard `placeholder-3`, and the switch to packet 2
 
 **Goal.** The guard of
@@ -697,6 +912,12 @@ the payload and the prompts move to packet 2 together.
   the claims do not hold, do not reproduce the table. `PROMPTS_VERSION` 0.4.0.
 - `benchmark/mvp1/log_view.py` keeps passing: it calls the guard's private functions and
   `standard_honest_reply`, so change it in the same commit as any signature it uses.
+- From steps 5b and 5c: `label_words`, the risk forms in `BANNED_WORDS` and the
+  extensions to six checks, as
+  [the spec's guard section](cashflow-phases.md#the-output-guard-policy-placeholder-3)
+  lists them, and their 21 seeds in the canary section. The prompts gain one rule: say
+  that a change adds the most, or costs heirs the most in the strongest markets, only
+  where a claim does and in its words; keep "would"; add no cause and no share.
 - `GUARD_POLICY_VERSION` `placeholder-3`. Update the pins in `tests/test_guard.py`,
   `tests/test_run.py`, `tests/test_llm_policy.py` and `test_mvp1_reports.py`.
 
@@ -730,8 +951,9 @@ adopted check passing correct text and catching its seeds.
 
 **Goal.** `benchmark/mvp1/log_view.py` shows a packet-2 log: phases with both plans'
 lines, links with their tests, tags with their three conditions, the path evidence, the
-prose beside the code-written reply and the table. A packet-1 log must still load, as
-it does from step 3. `benchmark/mvp1/baseline_report.py` computes the scores of
+prose beside the code-written reply and the table; from steps 5b and 5c, each phase's
+replay effects and the markets links. A packet-1 log must still load, as it does from
+step 3. `benchmark/mvp1/baseline_report.py` computes the scores of
 [the spec](cashflow-phases.md#scoring) for any log.
 
 **Tests first** (`benchmark/mvp1/test_mvp1_log_view.py`,
@@ -750,7 +972,8 @@ Only after the owner approves each run.
    --limit 10 --workers 3`, under a new run name). That slice cost about $0.006 on packet
    1; packet 2 sends more, so estimate a few cents. The cap stays at its default. Report
    the guard's pass rate by check, the scores, and a side-by-side with the packet-1 slice
-   if its log is available.
+   if its log is available. The slice already holds the labels of step 5b and, if step
+   5c is built, its markets claims (the spec's counts), so they need no separate run.
 2. Only after the owner has read the ten replies and judged whether the phase approach
    reads more logically, the other 242 with `--resume`. Estimated from the slice, under
    a dollar.
@@ -951,6 +1174,41 @@ phrase must sit beside are counted too. The plan-level claims grow because each
 stress claim requires its funded counts: that is where a narrower must-say list would
 save most, if the paid slice shows the model cannot hold the load.
 
+### Steps 5b and 5c's counts
+
+Measured at design time on 2026-12-17 by scratch scripts at `5d1e91c`, on all 252
+records, with the replay the engine already has. The build reconciles against these.
+
+| What | Expected |
+| --- | --- |
+| Changed phases tested | 965 |
+| Labelled (conversions / withdrawal mix) | 644 (404 / 240); by phase 151, 68, 165, 151 and 109 |
+| The same as the lead / differs | 529 / 115; all 115 conversions where the lead is a withdrawal line |
+| None (need plans / spending plans) | 321 (120 / 201) |
+| Near ties | 1 (IV-1_r6, partial benefit) |
+| Negative effects beyond −$500, logged | 31, all withdrawal mixes |
+| Withdrawal mixes that take nothing out | 92 of the 950 tested; the only test of 24 phases with no label; the lead's own change in 25 phases the conversions label |
+| The withdrawal phrase against the lines against the base plan | Agrees on 231 of the 240 withdrawal-mix labels; opposite on an account on 6 |
+| Withdrawal mixes that move the span's HSA draws | 102 of 950 (97 by more than $500); 21 labels by more than $500 a year |
+| Self-check failures | None expected: the build reads both figures from the same run. The scratch measurement, against figures cached from an earlier run, found 11 plans more than a cent apart |
+| Plans with the disclosure | 140 |
+| Plans with a label | 226 (31 of the 57 spending plans) |
+| The label the same with later years held at the optimized plan's dollars | 951 of 965 phases |
+| Need-plan labels whose all-path effect is above $500 | 393 of 601 |
+| The account lines add to Savings held | Every phase end, both plans |
+| Account rows per plan, every end shown | 15 / 19 / 20, least 8 |
+| Plan sides off by $1 or $2 from rounding | 652 of 2,110 |
+| Small rows (under $1,000) | 373 taxable, 73 pre-tax, 29 HSA |
+| The heirs' tax rate within 0.5% from rolled-forward balances, split off | About 38 plans, today's residual: 21 by the HSA, 17 by the pre-tax account |
+| Strongest markets: the claim fires | 75 (66 need, 9 spending) |
+| … a change named | 64: 62 early-RMD withdrawal mixes, 1 partial benefit, 1 pre-Social Security |
+| … not named | 11 (4 need, 7 spending): halves 3, no upside 7 (6 spending, 1 need: SR-2_r13), under half the gap 1 |
+| The named change with against without it, over 1,000 paths | more by more than 5: 39; by 1 to 5: 24; as many: 1; fewer: 0 |
+| Weakest markets: fires | 0 (the base plan funds more on 14, by 4 paths at most) |
+| Numbers the prose must hold | 43 / 62 / 72 becomes 49 / 65 / 77 (the label adds 3 / 9 / 11, the markets claim 0 / 7 / 7) |
+| Required phrases | 17 / 22 / 27 becomes 21 / 26 / 32, by the spec's count |
+| The ten-plan slice | 24 labels, 14 phases with none, 3 labels that differ from the lead, 3 plans where the markets claim fires |
+
 ## What happens to packet 1
 
 - Packet 1 and guard `placeholder-2` serve until the switch at step 6, then are
@@ -970,12 +1228,18 @@ save most, if the paid slice shows the model cannot hold the load.
 | The reserved phases' precedence is wrong for real plans | Synthetic tests only until an engine reaches them | Keep them switched off for real plans; the order is the owner's to set |
 | The leak check fails | Step 3 | Show taxable income only in untagged phases, and ask the owner |
 | The trace enters a log or a saved state | Step 1's tests | The reader must hold nothing a dump can reach; drop it once the comparison is built |
+| A label reads as "the rest of the plan kept" | Step 6's seeds, the paid slice | The sentence names the rule ("every other year left to the optimized plan's rules"); the later years' dollars are logged, and `label_table` shows the label under held dollars |
+| The replay seconds on spending plans | Step 5b's table | The quicker test; if still slow, turn `ANALYST_AGENT_UNDO_REPLAYS` off, which removes the labels and the markets claim and nothing else |
+| The prose cannot hold the added numbers | The paid slice | The spec's three levers, in order; code never prints the sentences |
+| A reader works out the heirs' tax rate from the account lines | `label_table`'s reader check | The lines print only after the owner's ruling |
 
 ## Decisions needed from the owner, and when
 
 | Decision | Needed by |
 | --- | --- |
-| Whether the heirs' tax rate is a key assumption | Before step 5; still open after it, so packet 2 gives heirs' tax in dollars only |
+| Whether the heirs' tax rate is a key assumption | Before step 5; still open after it, so packet 2 gives heirs' tax in dollars only. Savings by account prints only once it is ruled (the spec's decision L1) |
+| The three additions' decisions L1 to L7, L13 and L14 | Before step 5b |
+| Decisions L8 to L12 and L15, and whether to build step 5c at all | Before step 5c |
 | The order among the reserved phases | Before a plan reaches one |
 | Whether the other 242 plans run, after the owner reads the ten-plan slice | After step 8's first run |
 
