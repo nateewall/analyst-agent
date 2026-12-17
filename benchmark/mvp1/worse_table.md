@@ -2,7 +2,7 @@
 
 Owl plans pinned to 2026-12-06; market set `loop-v0`; the interim weakness library; the scripted policy, so no model was called; written by `benchmark/mvp1/worse_table.py` (see its docstring).
 
-Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Comparison rules `phases-0.2`.
+Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Comparison rules `phases-0.3`.
 
 A reading shows better, worse or the same by its two figures as the packet shows them. What the reply says it as differs by metric: probability of success and median net to heirs read as they show; shortfall severity reads larger or smaller, never worse; sustainable spending reads lower or higher only by more than $500 a year, else about the same; a stress reads larger or smaller as it shows, and is worse only when the optimized plan funds fewer of the stress paths under the stress, whatever it shows. The stress paths are the first 250 of the 1,000.
 
@@ -152,6 +152,7 @@ Higher on 35, lower on 216, the same on 1; higher by $608 to $32,581. The estate
 | `stress_arithmetic:healthcare_risk` | 252 | 252 | 252 | 252 |
 | `stress_arithmetic:inflation_risk` | 252 | 252 | 252 | 252 |
 | `success_paths` | 252 | 252 | 252 | 252 |
+| `undo_effect` | 965 | 643 | 0 | 252 |
 
 Phase links are counted once per phase, plan links once per plan; a key's second part is the way the link reads (taxable income or the impact) or what it is about.
 

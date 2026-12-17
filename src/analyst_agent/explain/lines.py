@@ -31,6 +31,10 @@ NOUNS = {
     "pretax_entering": "The pre-tax balance entering these years",
     "tax_paid_to_date": "Tax paid to date",
     "savings_held": "Savings held",
+    "held_pretax": "Pre-tax savings",
+    "held_taxable": "Taxable savings at market value",
+    "held_roth": "Roth savings",
+    "held_hsa": "HSA savings",
 }
 # The surplus said in prose, with what it is.
 SURPLUS = "Surplus reinvested, what a required withdrawal leaves over after spending,"
@@ -41,6 +45,10 @@ TABLE_NOUNS = {
     "effective_rate": "Effective tax rate",
     "short_years": "Years short",
     "pretax_entering": "Pre-tax balance entering",
+    "held_pretax": "Of which pre-tax",
+    "held_taxable": "Of which taxable (market value)",
+    "held_roth": "Of which Roth",
+    "held_hsa": "Of which HSA",
 }
 PLURAL = {
     "roth_conversion",
@@ -53,6 +61,10 @@ PLURAL = {
     "short_years",
     "paths_funded",
     "savings_held",
+    "held_pretax",
+    "held_taxable",
+    "held_roth",
+    "held_hsa",
 }
 # The two decisions a tag sentence names, by the line that earned the tag.
 TAGGED = {"roth_conversion": "conversions", "pretax_withdrawal": "pre-tax withdrawals"}

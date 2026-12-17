@@ -15,7 +15,13 @@ keeps every claim kind of packet 1 and adds, from the comparison's phases:
   figures, lower sustainable spending, lower net to heirs, each with its cause or the
   no-cause sentence; and a ``stress`` claim for a stress reading that is larger or funds
   fewer paths under the stress;
-- each weakness claim's closing: where its change is.
+- each weakness claim's closing: where its change is;
+- in each changed phase the optimized plan's replay tested, its most impactful change
+  (`phases.effects`): the change that adds the most to the plan's goal on the
+  average-return path, sized with that change taken out of the phase's years and every
+  other year left to the plan's rules, said with "would" and no cause word; once per
+  plan, where a tested phase names none, a disclosure that says so; and the method and
+  the savings' tax status among the disclosures.
 
 Every line is said in one shape ("{Noun} is higher: {optimized}, against {base} under
 the base plan.", `lines`). A cause is written only from a link that passed, "because"
@@ -43,7 +49,7 @@ from ..contracts import (
     RunRecord,
     WeaknessTag,
 )
-from ..phases import readings, rules, tags
+from ..phases import effects, readings, rules, tags
 from . import lines as L
 from .claims import (
     METRIC_MEANINGS,
@@ -65,10 +71,12 @@ from .claims import (
     build_packet,
     library_words_fit,
 )
+from .guard import _anchor_pattern
 
 # The version of packet 2's claims. Raise it whenever the same comparison would give a
 # different packet 2.
-PACKET2_VERSION = "2"
+# 3 (step 5b): the most impactful label, its disclosure and method, and the account lines.
+PACKET2_VERSION = "3"
 
 NO_CAUSE = "The run does not show which change in the plan leads to this."
 AVERAGE_PATH = (
@@ -89,6 +97,9 @@ class RuleWords:
     base_order_rmd: str
     hsa: str
     hsa_clause: str
+    # The optimized plan's fallback order: how it meets a year with its planned taxable,
+    # pre-tax and Roth withdrawals taken out (the most impactful label's replay).
+    fallback_order: str
 
 
 # The Owl replay: the base plan is B0h, the optimized plan's HSA rule spends it down.
@@ -109,6 +120,10 @@ OWL_REPLAY = RuleWords(
     hsa_clause=(
         "as the plans' HSA rules differ: the optimized plan's rule spends it down from age 65, "
         "and the base plan draws it last"
+    ),
+    fallback_order=(
+        "the RMD first, then taxable, then pre-tax, then the HSA for medical costs, then "
+        "Roth, then the rest of the HSA"
     ),
 )
 # What says the base plan's order, in any wording that names the plan and its order.
@@ -531,6 +546,190 @@ def _tag_sentences(built: _Phase, phase_tags: list[WeaknessTag]) -> list[str]:
     return out
 
 
+# The most impactful label (`phases.effects`). The goal a phase's changes are sized on.
+GOALS = {
+    False: "the estate after heirs' tax on the average-return path",
+    True: "what the plan can spend a year on the average-return path",
+}
+ALREADY_IN_ORDER = "These years' withdrawals already follow the optimized plan's fallback order."
+METHOD = (
+    "To size a change, the optimized plan is replayed with that change taken out of those "
+    "years and every other year left to its rules, which set each year's conversions and "
+    "withdrawals as shares of what each account holds. Taking a change out can also change "
+    "later years. The effects of separate changes do not add up."
+)
+TAX_STATUS = (
+    "Pre-tax savings are taxed as income when withdrawn; Roth savings are not taxed when "
+    "withdrawn under the rules the plan follows; HSA savings are not taxed when spent on "
+    "medical costs; the taxable account is shown at market value, and tax falls on its "
+    "income and gains."
+)
+# What keeps a label in a reworded reply: within two sentences in a row, one holding its
+# figure or its rank, the figure, the change named as what ranks first, and the path.
+# "Fallback order" names the withdrawal mix too: the phrase "drawing more from taxable
+# accounts, less from ... than its fallback order would" ends with it.
+CHANGE_SAID = {
+    "conversions": r"\bconver(?:sions?|ts?|ting|ted)\b",
+    "withdrawals": r"\b(?:withdraw\w*|draw\w*|fallback order)\b",
+}
+MOST_SAID = r"(?:\b(?:adds?|do(?:es)?) the most\b|\bmost impact(?:ful)?\b)"
+NEGATION = r"(?:\b(?:not|never|no|neither|nor)\b|n't\b)"
+AVERAGE_SAID = r"\baverage-return path\b"
+SAME_SAID = r"(?:\babout the same\b|\bsimilar\w*)"
+NONE_SAID = (r"\bno (?:single |one )?change\b", r"\bnone of (?:the|its) changes\b")
+# The disclosure said the other way round: every change, or each, by more than $500.
+EVERY_SAID = (r"\b(?:every|each|all(?: of)?(?: the| its)?) changes?\b[^.;:]{0,120}?more than\b",)
+
+
+def _all_of(*patterns: str) -> str:
+    """Every pattern, in any order, in the text searched: tried from its start only, which
+    sees the whole text, so a text without them fails at once."""
+    return r"\A" + "".join(rf"(?=[\s\S]*{p})" for p in patterns)
+
+
+def _named_most(change: str) -> str:
+    """The change named as what ranks first: its noun, then its rank ("the Roth
+    conversions add the most"); or the rank, a verb that names what holds it, then the
+    noun ("the change that adds the most here is the Roth conversions"). Between them no
+    full stop, colon, semicolon or comma, no negation and no noun of the other change: so
+    a reply that ranks the other change first, mentions this one only after it, or
+    denies the rank does not pass."""
+    other = next(p for p in CHANGE_SAID.values() if p != change)
+    gap = rf"(?:(?!{other}|{NEGATION})[^.;:,]){{0,160}}?"
+    holds = r"\b(?:is|are|was|were|comes? from|came from)\b"
+    return rf"(?:{change}{gap}{MOST_SAID}|{MOST_SAID}{gap}{holds}{gap}{change})"
+
+
+def _figure_said(figure: Figure) -> str:
+    """A figure's display as the guard matches it in canonical text."""
+    return _anchor_pattern(anchor_of(figure)).pattern
+
+
+def _effect(built: _Phase, change: str, value: float, spending: bool) -> Figure:
+    """A change's effect: how much lower the goal would be with it taken out. Neither
+    plan's own figure; kept unlabelled, after the plans' pairs."""
+    figure = Figure(
+        name=f"{built.prefix}.effect_{change}",
+        value=value,
+        unit="dollars_per_year" if spending else "dollars",
+        display=_dollars(value) + (" a year" if spending else ""),
+        run_id=built.runs["optimized"],
+    )
+    built.extra.append((figure, "effect"))
+    built.anchors.append(anchor_of(figure))
+    return figure
+
+
+def labelled_lines(change: PhaseChange, result: effects.Outcome | None) -> tuple[str, ...]:
+    """The decision lines of a label that is not the phase's lead: said, must-say, just
+    before the label sentence."""
+    if result is None or result.kind != "label" or result.label[0] == effects.lead_change(change):
+        return ()
+    if result.label[0] == "conversions":
+        return ("roth_conversion",)
+    return tuple(
+        k
+        for k in rules.DECISION
+        if k in effects.WITHDRAWAL_LINES and change.line(k).moved != "same"
+    )
+
+
+def _label(
+    built: _Phase, link: Link, result: effects.Outcome, rule_words: RuleWords
+) -> tuple[list[Requirement], list[Requirement]]:
+    """The label part of a phase claim, after its decisions and the base plan's order:
+    the label sentence (must-say), the near tie (must-say), or the no-label sentence
+    (may-say); and, where the label is not the lead, what taking the lead's own change
+    out would do (may-say). Returns what the claim requires and what it forbids: a near
+    tie forbids a rank beside its figures."""
+    if result.kind == "short":
+        return [], []
+    spending = result.spending
+    goal = GOALS[spending]
+    a_year = " a year" if spending else ""
+    phrase = effects.withdrawal_phrase(link, built.phase)
+    if result.kind == "none":
+        said = []
+        if result.tested != ("withdrawals",) or not result.nothing_out:
+            said.append(
+                f"No single change taken out of these years would lower {goal} by more than "
+                f"$500{a_year}."
+            )
+        if result.nothing_out:
+            said.append(ALREADY_IN_ORDER)
+        built.parts.extend(said)
+        built.link_said(link, " ".join(said))
+        return [], []
+    if result.kind == "tie":
+        e1 = _effect(built, "conversions", result.effects["conversions"], spending)
+        e2 = _effect(built, "withdrawals", result.effects["withdrawals"], spending)
+        sentence = (
+            "Each taken out of these years, with every other year left to the optimized "
+            f"plan's rules, the Roth conversions and {effects.WITHDRAWAL_MIX} would lower "
+            f"{goal} by about the same: {e1.display} and {e2.display}."
+        )
+        built.parts.append(sentence)
+        built.link_said(link, sentence)
+        pattern = _all_of(
+            CHANGE_SAID["conversions"], CHANGE_SAID["withdrawals"], SAME_SAID, AVERAGE_SAID
+        )
+        figures = rf"(?:{_figure_said(e1)}|{_figure_said(e2)})"
+        ranked = UNNEGATED + MOST_SAID
+        return [
+            Requirement(name=f"label:{built.prefix}", any_of=(pattern,), near=(anchor_of(e1),))
+        ], [
+            Requirement(
+                name=f"tie_most:{built.prefix}",
+                any_of=(_all_of(ranked, figures),),
+                near=(anchor_of(e1), anchor_of(e2)),
+                near_any_of=(ranked,),
+            )
+        ]
+    c = result.label[0]
+    e = _effect(built, c, result.effects[c], spending)
+    if c == "conversions":
+        head = (
+            f"Of the changes in these years, the Roth conversions add the most to {goal}: "
+            "with no conversions in these years, and every other year left to the optimized "
+            "plan's rules, "
+        )
+    else:
+        head = (
+            f"Of the changes in these years, {phrase} adds the most to {goal}: with these "
+            "years' withdrawals taken in the optimized plan's fallback order instead "
+            f"({rule_words.fallback_order}), and every other year left to its rules, "
+        )
+    tail = (
+        f"it would be able to spend {e.display} less."
+        if spending
+        else f"that estate would be {e.display} lower."
+    )
+    said = [head + tail]
+    lead = effects.lead_change(built.change)
+    if lead is not None and lead != c and lead in result.tested:
+        if lead == "withdrawals" and result.nothing_out:
+            said.append(ALREADY_IN_ORDER)
+        elif effects.small(result, lead):
+            noun = "withdrawal mix" if lead == "withdrawals" else "Roth conversions"
+            # "No more than": "by $500" alone would read as the change's size, and a
+            # plan's own line can be $500 too.
+            said.append(
+                f"Taking these years' {noun} out instead would change it by no more than "
+                f"$500{a_year}."
+            )
+    built.parts.extend(said)
+    built.link_said(link, " ".join(said))
+    named = _named_most(CHANGE_SAID[c])
+    return [
+        Requirement(
+            name=f"label:{built.prefix}",
+            any_of=(_all_of(named, AVERAGE_SAID, _figure_said(e)),),
+            near=(anchor_of(e),),
+            near_any_of=(named,),
+        )
+    ], []
+
+
 def _phase_claim(
     packet: _Packet,
     comparison: Comparison,
@@ -560,6 +759,10 @@ def _phase_claim(
     must = change.changed or change.impact_moved or rmd.moved != "same" or covers
     need = optimization.optimize.need if optimization and optimization.optimize else None
     swaps = {s.line_id: s for s in change.swaps}
+    # The most impactful label, where the optimized plan's replay tested this phase.
+    undo_link = effects.link_of(comparison.links, phase.phase_id)
+    result = None if undo_link is None else effects.outcome(undo_link, phase)
+    labelled = labelled_lines(change, result)
 
     # The lines, in the table's order: the bracket after taxable income, a swap's spans
     # after its line.
@@ -572,7 +775,7 @@ def _phase_claim(
         noun = None
         if c.line_id == "paths_funded":
             noun = L.NOUNS["paths_funded"].format(year=phase.last_year)
-        must_line = c.line_id == lead or c.line_id in tagged
+        must_line = c.line_id == lead or c.line_id in tagged or c.line_id in labelled
         if c.line_id in ("short_years", "paths_funded") and c.moved != "same":
             must_line = True
         item = L.line(built.prefix, c, built.runs, noun=noun, must_say=must_line)
@@ -618,7 +821,7 @@ def _phase_claim(
     base_rmd = (rmd.base or 0.0) > 0.0
     built.parts.append(rule_words.base_order_rmd if base_rmd else rule_words.base_order)
     for line_id in rules.DECISION:
-        if line_id == lead or line_id not in items:
+        if line_id == lead or line_id not in items or line_id in labelled:
             continue
         if items[line_id].moved != "same" or line_id in swaps:
             decision(line_id)
@@ -642,6 +845,14 @@ def _phase_claim(
                 )
             built.parts.append(said)
             built.link_said(link, said)
+    label_requires: list[Requirement] = []
+    label_forbids: list[Requirement] = []
+    if result is not None:
+        # A label that is not the lead: its own line first, then the label.
+        for line_id in labelled:
+            if line_id in items:
+                decision(line_id)
+        label_requires, label_forbids = _label(built, undo_link, result, rule_words)
     requirement = _impact(built, items, links)
     parts_said = _income_parts(built, links.get(("income_parts", None)))
     if built.bare and not built.based and not parts_said:
@@ -703,7 +914,7 @@ def _phase_claim(
     for figure, role in built.extra:
         figures.append(figure)
         roles.append(role)
-    requires = [*requirement, *_tag_requirements(built, phase_tags)]
+    requires = [*requirement, *label_requires, *_tag_requirements(built, phase_tags)]
     if must and "order" not in told:
         requires.append(Requirement(name="base_order", any_of=ORDER_SAID))
         told.add("order")
@@ -736,6 +947,7 @@ def _phase_claim(
         links=tuple(built.said),
         tags=tuple(phase_tags),
         requires=tuple(requires),
+        forbids=tuple(label_forbids),
     )
 
 
@@ -1484,10 +1696,38 @@ def _build2(
     _weaknesses(packet, comparison, primary, True, _closings(comparison, primary))
     _remaining(packet, comparison)
     _disclosure(packet, primary, market_set)
+    outcomes = [
+        effects.outcome(link, phase)
+        for phase in comparison.phases
+        if (link := effects.link_of(comparison.links, phase.phase_id)) is not None
+    ]
     added = [AVERAGE_PATH, INCOME]
     if hsa:
         added.append(rule_words.hsa)
     packet.add("disclosure", "must_say", " ".join(added))
+    if any(o.kind == "none" for o in outcomes):
+        # Once per plan: a tested phase that names no change.
+        spending = outcomes[0].spending
+        packet.add(
+            "disclosure",
+            "must_say",
+            "Where a phase names no change that adds the most, no single change taken out "
+            f"of its years would lower {GOALS[spending]} by more than "
+            f"$500{' a year' if spending else ''}.",
+            anchors=["$500"],
+            requires=(Requirement(name="label_none", any_of=NONE_SAID, near=("$500",)),),
+            forbids=(Requirement(name="label_none_every", any_of=EVERY_SAID, near=("$500",)),),
+        )
+    # May-say, after the must-say disclosures: how a change is sized, and the savings'
+    # tax status.
+    if any(o.kind in ("label", "tie") for o in outcomes):
+        packet.add("disclosure", "may_say", METHOD)
+    if any(
+        line.printed and line.line_id in rules.ACCOUNT_LINES
+        for change in comparison.changes
+        for line in change.lines
+    ):
+        packet.add("disclosure", "may_say", TAX_STATUS)
     _protected(packet)
     return _packet(packet, comparison, request_id, packet_id)
 

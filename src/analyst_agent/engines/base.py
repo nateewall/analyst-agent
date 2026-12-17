@@ -28,6 +28,9 @@ which runs against whatever ``ANALYST_AGENT_ENGINES`` selects):
    A simulator may also keep, for the simulations it ran last, each path's tax paid to
    date and savings held (`PathTrace`), read back by ``path_trace`` (see
    `path_trace_of`); it is never on a result, so it is never logged.
+   And it may replay the optimized plan with one of its changes taken out of some
+   years (`UndoReplays`), read through ``undo_reader`` (see `undo_replays_of`). Optional
+   (since 0.6.0): a simulator without it is never asked, and no published shape changed.
 3. Both are deterministic: the same plan, strategy, market set and seed give the same
    figures, so a logged run re-runs to the same answer.
 4. Anything the engine cannot represent raises `CannotRepresent`, and the run is handed
@@ -42,7 +45,7 @@ exactly on the same market set (Part 9's stage-0 check, in tests/contract).
 """
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Protocol
+from typing import TYPE_CHECKING, Literal, Protocol
 
 import numpy as np
 
@@ -52,7 +55,7 @@ from ..placeholders import MarketSet
 if TYPE_CHECKING:
     from ..counterfactual.engines import CounterfactualEngines
 
-ENGINE_CONTRACT_VERSION = "0.5.0"
+ENGINE_CONTRACT_VERSION = "0.6.0"
 
 
 class CannotRepresent(Exception):
@@ -112,6 +115,67 @@ def path_trace_of(
     market set, or None: when it keeps none (the switch is off, or the simulator has no
     ``path_trace``), has not simulated them, or no longer holds that trace."""
     reader = getattr(simulator, "path_trace", None)
+    return None if reader is None else reader(plan, solution, market_set)
+
+
+# One change taken out of some years of the optimized plan: (first plan year, number of
+# years, which change). None is the plan itself.
+Change = Literal["conversions", "withdrawals"]
+Undo = tuple[int, int, Change] | None
+
+
+class UndoReplays(Protocol):
+    """The optimized plan replayed on its average-return path with one change taken out
+    of some years, every other year left to its own rules. Held by the harness for one
+    comparison and dropped after it; nothing it returns is on a result.
+
+    Taking ``"conversions"`` out sets the plan's conversions to nothing in those years;
+    taking ``"withdrawals"`` out sets its planned taxable, pre-tax and Roth withdrawals
+    to nothing there, so the year is met by the rule's own fallback order (the HSA's
+    planned share stays). ``goal`` is what the plan was judged on: ``"estate"``, the
+    estate after heirs' tax, or ``"spending"``, what the path can spend a year. Every
+    amount is in today's dollars, unrounded."""
+
+    version: str
+    goal: Literal["estate", "spending"]
+
+    def mean_goal(self, undo: Undo) -> float:
+        """The goal on the average-return path: the estate after heirs' tax, or the
+        most it can spend a year, found by bisecting between nothing and twice the
+        need."""
+        ...
+
+    def mean_funds_at(self, undo: Undo, need: float | None = None) -> bool:
+        """Whether the average-return path funds every year's need at ``need`` a year
+        (the plan's own need when None)."""
+        ...
+
+    def mean_estate(self, undo: Undo) -> float:
+        """The estate after heirs' tax on the average-return path, to the cent, as the
+        simulator reports it: the self-check against the published figure."""
+        ...
+
+    def span_draws(self, undo: Undo, first_year: int, years: int) -> dict[str, float]:
+        """The withdrawals summed over ``years`` plan years from ``first_year``, by
+        account: ``taxable``, ``pretax``, ``roth`` and ``hsa``."""
+        ...
+
+    def later_dollars(self, undo: Undo, first_year: int) -> dict[str, float]:
+        """The conversions (``conversions``) and withdrawals by account summed over the
+        plan years from ``first_year`` to the end."""
+        ...
+
+
+def undo_replays_of(
+    simulator: "Simulator",
+    plan: PlanDocument,
+    solution: OptimizeResult,
+    market_set: MarketSet,
+) -> UndoReplays | None:
+    """The simulator's undo replays of this optimized plan, or None: when it has none
+    (no ``undo_reader``, as for the stub), its switch is off, or it cannot replay this
+    strategy."""
+    reader = getattr(simulator, "undo_reader", None)
     return None if reader is None else reader(plan, solution, market_set)
 
 

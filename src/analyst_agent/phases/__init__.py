@@ -3,9 +3,11 @@
 Code cuts both plans' years into phases at events no strategy moves (`cut`), sums each
 plan's rows over each phase (`figures`), decides how each line moved against its floor
 (`rules`), tests causes on the rows (`links`) and on the path outcomes (`paths`), and
-adds the phases up. Built from the yearly rows on the mean path, the path outcomes, the
-metrics, the engine's mean-path estate and, where the simulator kept it, each path's tax
-and savings: no weakness, no claim, no wording. The harness's compare step calls
+adds the phases up; `effects` sizes each changed phase's most impactful change from the
+simulator's undo replays, which the compare step passes it. Built from the yearly rows
+on the mean path, the path outcomes, the metrics, the engine's mean-path estate and,
+where the simulator kept it, each path's tax and savings: no weakness, no claim, no
+wording. The harness's compare step calls
 `from_runs` and puts the result on the `Comparison`; then it asks the weakness library
 to place its weaknesses among the phases and names them in a phase where `tags` allows.
 `readings` says what each metric reading is said as.
@@ -17,7 +19,7 @@ from typing import TYPE_CHECKING
 
 from ..contracts import MeanPathEstate, PathEvidence, RunRecord, SimulatedPaths, TaxYear
 from ..contracts.phases import Link, MarkerYears, Phase, PhaseChange, Rollup
-from . import cut, figures, links, paths, readings, rules, tags
+from . import cut, effects, figures, links, paths, readings, rules, tags
 from .cut import PhaseInputError
 
 if TYPE_CHECKING:
@@ -29,6 +31,7 @@ __all__ = [
     "Side",
     "build",
     "cut",
+    "effects",
     "figures",
     "from_runs",
     "links",

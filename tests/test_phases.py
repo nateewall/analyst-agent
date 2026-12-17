@@ -2323,6 +2323,353 @@ def test_a_library_without_a_placer_places_nothing_and_no_tag_is_made():
     assert comparison.phases and comparison.placements == () and comparison.tags == ()
 
 
+# the most impactful change (build step 5b) ---------------------------------------------
+
+import re  # noqa: E402
+
+from analyst_agent.phases import effects  # noqa: E402
+
+ZERO_DRAWS = {k: 0.0 for k in effects.ACCOUNTS}
+
+
+class FakeUndo:
+    """`engines.base.UndoReplays` with each change's effect set by the test: ``effect``
+    maps (first plan year, change) to how much lower the goal is with it taken out;
+    ``short`` holds the undone replays that do not fund the need; ``draws`` maps (first
+    plan year, change), or None for the plan itself, to its span's draws by account."""
+
+    version = "undo-test"
+
+    def __init__(
+        self,
+        goal="estate",
+        own=1_000_000.0,
+        effect=None,
+        short=(),
+        draws=None,
+        estate=None,
+        funded=True,
+    ):
+        self.goal, self.own = goal, own
+        self.effect = effect or {}
+        self.short = set(short)
+        self.draws = draws or {}
+        self.estate = own if estate is None else estate
+        self.funded = funded
+        self.searched = []
+
+    def _key(self, undo):
+        return None if undo is None else (undo[0], undo[2])
+
+    def _goal(self, undo):
+        return self.own - self.effect.get(self._key(undo), 0.0)
+
+    def mean_goal(self, undo):
+        if undo is not None:
+            self.searched.append(undo)
+        return self._goal(undo)
+
+    def mean_funds_at(self, undo, need=None):
+        if need is not None:
+            return need <= self._goal(undo)
+        return self.funded if undo is None else self._key(undo) not in self.short
+
+    def mean_estate(self, undo):
+        return self.estate
+
+    def span_draws(self, undo, first_year, years):
+        return dict(self.draws.get(self._key(undo), self.draws.get(None, ZERO_DRAWS)))
+
+    def later_dollars(self, undo, first_year):
+        return {"conversions": 0.0, **ZERO_DRAWS}
+
+
+def _mixed():
+    """The optimized plan converts $40,000 a year and draws $20,000 a year less from
+    pre-tax accounts and $20,000 more from Roth in the first five years (pre-Social
+    Security); nothing else differs."""
+    base = _thirty(pretax_withdrawal=_first(40_000.0))
+    optimized = _thirty(
+        roth_conversion=_first(40_000.0),
+        pretax_withdrawal=_first(20_000.0),
+        roth_withdrawal=_first(20_000.0),
+    )
+    return _build(base, optimized)
+
+
+def _undo(phase_set, handle, estate_after=None):
+    estate = handle.estate if estate_after is None else estate_after
+    return effects.undo_links(phase_set.phases, phase_set.changes, handle, estate_after=estate)
+
+
+def _outcome(phase_set, handle, phase_id="pre_ss"):
+    links, status = _undo(phase_set, handle)
+    assert status == handle.version
+    phase = next(p for p in phase_set.phases if p.phase_id == phase_id)
+    link = effects.link_of(links, phase_id)
+    return link, effects.outcome(link, phase)
+
+
+def test_the_comparison_rules_are_phases_0_3():
+    assert rules.COMPARISON_RULES_VERSION == "phases-0.3"
+
+
+def test_a_phase_tests_the_changes_whose_decision_lines_moved():
+    phase_set = _mixed()
+    by_id = dict(zip((p.phase_id for p in phase_set.phases), phase_set.changes, strict=True))
+    assert effects.tested(by_id["pre_ss"]) == ("conversions", "withdrawals")
+    assert all(effects.tested(c) == () for k, c in by_id.items() if k != "pre_ss")
+    links, _ = _undo(phase_set, FakeUndo())
+    assert [k.phase_id for k in links] == ["pre_ss"]
+    assert links[0].link_id == "undo_effect" and links[0].grade == "replay"
+
+
+def test_a_phase_where_only_a_rule_line_moved_tests_nothing():
+    base = _thirty(hsa_withdrawal=0.0)
+    optimized = _thirty(hsa_withdrawal=_first(5_000.0))
+    phase_set = _build(base, optimized)
+    assert all(effects.tested(c) == () for c in phase_set.changes)
+    assert _undo(phase_set, FakeUndo()) == ((), "undo-test")
+
+
+def test_a_phase_where_only_the_rmd_moved_tests_nothing():
+    """The RMD is a rule line: the plans' RMDs differ while their pre-tax withdrawals do
+    not, and no phase is tested or labelled."""
+    rows = {
+        rmd: plan(
+            30,
+            social_security=steps(30, (5, 30_000.0)),
+            rmd=steps(30, (15, rmd)),
+            pretax_withdrawal=steps(30, (15, 30_000.0)),
+        )
+        for rmd in (10_000.0, 30_000.0)
+    }
+    phase_set = _build(rows[10_000.0], rows[30_000.0])
+    assert any(c.line("rmd").moved != "same" for c in phase_set.changes)
+    assert all(c.line("pretax_withdrawal").moved == "same" for c in phase_set.changes)
+    assert all(effects.tested(c) == () for c in phase_set.changes)
+    assert _undo(phase_set, FakeUndo()) == ((), "undo-test")
+
+
+@pytest.mark.parametrize(
+    ("conversions", "withdrawals", "kind", "label"),
+    [
+        (10_000.0, 3_000.0, "label", ("conversions",)),
+        (3_000.0, 10_000.0, "label", ("withdrawals",)),
+        (500.0, 500.0, "none", ()),
+        (-5_000.0, 200.0, "none", ()),
+        (10_000.0, 10_500.0, "tie", ("conversions", "withdrawals")),
+        (10_000.0, 10_501.0, "label", ("withdrawals",)),
+        (501.0, -20_000.0, "label", ("conversions",)),
+    ],
+)
+def test_the_label_is_the_largest_effect_above_the_floor(conversions, withdrawals, kind, label):
+    handle = FakeUndo(
+        effect={(0, "conversions"): conversions, (0, "withdrawals"): withdrawals},
+        draws={None: ZERO_DRAWS, (0, "withdrawals"): {**ZERO_DRAWS, "pretax": 100_000.0}},
+    )
+    link, result = _outcome(_mixed(), handle)
+    assert (result.kind, result.label) == (kind, label)
+    assert link.passed is (kind in ("label", "tie"))
+    assert result.effects == {"conversions": conversions, "withdrawals": withdrawals}
+
+
+def test_a_mix_that_takes_nothing_out_is_never_the_label():
+    handle = FakeUndo(effect={(0, "conversions"): 2_000.0, (0, "withdrawals"): 0.4})
+    link, result = _outcome(_mixed(), handle)
+    assert result.nothing_out and (result.kind, result.label) == ("label", ("conversions",))
+    assert link.terms["withdrawals_nothing_out"] == 1.0
+    # Draws that move by more than a dollar a year are a mix that takes something out.
+    moved = {**ZERO_DRAWS, "roth": -6.0}
+    handle = FakeUndo(
+        effect={(0, "conversions"): 2_000.0, (0, "withdrawals"): 0.4},
+        draws={(0, "withdrawals"): moved},
+    )
+    assert not _outcome(_mixed(), handle)[1].nothing_out
+
+
+def test_a_change_whose_removal_leaves_the_need_unfunded_says_nothing():
+    handle = FakeUndo(effect={(0, "withdrawals"): 9_000.0}, short={(0, "conversions")})
+    link, result = _outcome(_mixed(), handle)
+    assert result.kind == "short" and not link.passed
+    assert "conversions" not in link.terms and link.terms["conversions_short"] == 1.0
+
+
+@pytest.mark.parametrize("case", ["no reader", "no estate", "self-check", "own path short"])
+def test_the_label_is_missing_where_the_replay_cannot_be_trusted(case):
+    phase_set = _mixed()
+    handle = None if case == "no reader" else FakeUndo(funded=case != "own path short")
+    estate = {"no estate": None, "self-check": 1_000_000.02}.get(case, 1_000_000.0)
+    out = effects.undo_links(phase_set.phases, phase_set.changes, handle, estate_after=estate)
+    assert out == ((), "missing")
+
+
+def test_rounding_to_the_cent_still_passes_the_self_check():
+    handle = FakeUndo(effect={(0, "conversions"): 9_000.0})
+    links, status = _undo(_mixed(), handle, estate_after=1_000_000.004)
+    assert status == "undo-test" and links[0].terms["self_check"] == pytest.approx(0.004)
+
+
+def test_a_spending_plan_searches_only_where_the_quicker_test_finds_an_effect():
+    handle = FakeUndo(
+        goal="spending",
+        own=60_000.0,
+        effect={(0, "conversions"): 300.0, (0, "withdrawals"): 700.0},
+        draws={(0, "withdrawals"): {**ZERO_DRAWS, "pretax": 50_000.0}},
+    )
+    link, result = _outcome(_mixed(), handle)
+    assert (result.kind, result.label, result.spending) == ("label", ("withdrawals",), True)
+    assert result.within == {"conversions"} and "conversions" not in result.effects
+    assert link.terms["conversions_within_floor"] == 1.0
+    assert handle.searched == [(0, 5, "withdrawals")]
+
+
+def test_a_spending_plans_negative_effect_is_found_and_never_labels():
+    handle = FakeUndo(
+        goal="spending",
+        own=60_000.0,
+        effect={(0, "conversions"): -600.0, (0, "withdrawals"): 300.0},
+        draws={(0, "withdrawals"): {**ZERO_DRAWS, "pretax": 50_000.0}},
+    )
+    link, result = _outcome(_mixed(), handle)
+    assert link.terms["conversions"] == -600.0 and result.kind == "none"
+    assert link.terms["withdrawals_within_floor"] == 1.0
+    assert handle.searched == [(0, 5, "conversions")]
+
+
+def test_the_withdrawal_phrase_follows_the_replay_not_the_base_plan():
+    """The plan draws more pre-tax than the base plan, but less than its fallback order
+    would: the phrase says less."""
+    base = _thirty(pretax_withdrawal=_first(10_000.0), roth_withdrawal=_first(30_000.0))
+    optimized = _thirty(pretax_withdrawal=_first(20_000.0), roth_withdrawal=_first(20_000.0))
+    phase_set = _build(base, optimized)
+    assert phase_set.changes[0].line("pretax_withdrawal").moved == "higher"
+    undone = {**ZERO_DRAWS, "pretax": 200_000.0}
+    own = {**ZERO_DRAWS, "pretax": 100_000.0, "roth": 100_000.0}
+    handle = FakeUndo(
+        effect={(0, "withdrawals"): 5_000.0}, draws={None: own, (0, "withdrawals"): undone}
+    )
+    link, _ = _outcome(phase_set, handle)
+    assert effects.withdrawal_phrase(link, phase_set.phases[0]) == (
+        "drawing less from pre-tax accounts and more from Roth accounts than its fallback "
+        "order would"
+    )
+
+
+def test_a_spending_plans_mix_with_the_same_draws_is_searched_to_tell_nothing_out():
+    handle = FakeUndo(goal="spending", own=60_000.0, effect={(0, "withdrawals"): 0.0})
+    link, result = _outcome(_mixed(), handle)
+    assert (0, 5, "withdrawals") in handle.searched
+    assert result.nothing_out and result.kind == "none"
+
+
+@pytest.mark.parametrize(
+    ("drawn", "phrase"),
+    [
+        (
+            {"pretax": -25_000.0, "roth": 25_000.0},
+            "drawing less from pre-tax accounts and more from Roth accounts than its "
+            "fallback order would",
+        ),
+        (
+            {"pretax": 25_000.0, "taxable": -2_600.0, "roth": -22_400.0},
+            "drawing more from pre-tax accounts, less from taxable accounts and less from "
+            "Roth accounts than its fallback order would",
+        ),
+        ({"pretax": 2_500.0, "roth": -2_500.0, "hsa": 90_000.0}, "the withdrawal mix"),
+    ],
+)
+def test_the_withdrawal_phrase_is_read_from_what_the_mix_takes_out(drawn, phrase):
+    # The plan's draws less the replay's, over five years: the floor is $2,500 in all.
+    undone = {k: -drawn.get(k, 0.0) for k in effects.ACCOUNTS}
+    handle = FakeUndo(effect={(0, "withdrawals"): 5_000.0}, draws={(0, "withdrawals"): undone})
+    link, _ = _outcome(_mixed(), handle)
+    phase = _mixed().phases[0]
+    assert effects.withdrawal_phrase(link, phase) == phrase
+
+
+def test_the_links_hold_no_balance_and_no_estate():
+    handle = FakeUndo(effect={(0, "conversions"): 9_000.0, (0, "withdrawals"): 1_000.0})
+    links, _ = _undo(_mixed(), handle)
+    allowed = re.compile(
+        r"^(spending|floor|self_check|later_\w+|conversions|withdrawals|"
+        r"(conversions|withdrawals)_(within_floor|short|later_\w+)|conversions_hsa_moved|"
+        r"withdrawals_\w+_drawn|withdrawals_nothing_out)$"
+    )
+    for link in links:
+        assert all(allowed.match(t) for t in link.terms), sorted(link.terms)
+
+
+# savings by account at each phase end ------------------------------------------------
+
+
+def _held_rows():
+    """Balances that change each year, on both plans."""
+
+    def balances(scale):
+        return dict(
+            taxable_balance=[scale * 1_000.0 * i for i in range(30)],
+            tax_deferred_balance=[scale * (500_000.0 - 10_000.0 * i) for i in range(30)],
+            roth_balance=[scale * 2_000.0 * i for i in range(30)],
+            hsa_balance=[scale * 100.0 * i for i in range(30)],
+        )
+
+    base = _thirty(pretax_withdrawal=_first(40_000.0), **balances(1.0))
+    optimized = _thirty(roth_conversion=_first(40_000.0), **balances(1.1))
+    return base, optimized
+
+
+def test_the_account_lines_are_each_accounts_balance_at_the_phase_end():
+    base, optimized = _held_rows()
+    phase_set = _build(base, optimized)
+    for phase, change in zip(phase_set.phases, phase_set.changes, strict=True):
+        held = [line for line in change.lines if line.line_id in rules.ACCOUNT_LINES]
+        assert [line.line_id for line in held] == list(rules.ACCOUNT_LINES)
+        last = phase.first_plan_year + phase.years - 1
+        for line_id, field in rules.ACCOUNT_BALANCES:
+            line = change.line(line_id)
+            assert line.group == "running" and not line.per_year
+            assert (line.base, line.optimized) == (
+                getattr(base[last], field),
+                getattr(optimized[last], field),
+            )
+        for subject in ("base", "optimized"):
+            parts = sum(getattr(change.line(k), subject) for k in rules.ACCOUNT_LINES)
+            assert abs(parts - getattr(phase, subject).savings_held) <= rules.CENT, subject
+
+
+def test_the_pre_tax_line_at_a_phase_end_is_the_next_phases_balance_entering():
+    phase_set = _build(*_held_rows())
+    for change, after in zip(phase_set.changes, phase_set.changes[1:], strict=False):
+        held, entering = change.line("held_pretax"), after.line("pretax_entering")
+        assert (held.base, held.optimized) == (entering.base, entering.optimized)
+
+
+def test_the_accounts_must_add_to_savings_held():
+    phase = _build(*_held_rows()).phases[0]
+    lines = [
+        rules.line(k, "running", "dollars", 1.0, 1.0, phase.years, per_year=False, floor=0.0)
+        for k in rules.ACCOUNT_LINES
+    ]
+    with pytest.raises(
+        PhaseInputError, match="the optimized plan's accounts .* do not add to its savings held"
+    ):
+        figures.check_accounts(phase, lines, held=(4.0, 4.02))
+    with pytest.raises(
+        PhaseInputError, match="the base plan's accounts .* do not add to its savings held"
+    ):
+        figures.check_accounts(phase, lines, held=(4.02, 4.0))
+    figures.check_accounts(phase, lines, held=(4.004, 3.996))
+
+
+def test_with_the_split_switched_off_no_account_line_is_carried(monkeypatch):
+    monkeypatch.setattr(rules, "ACCOUNT_SPLIT_SHOWN", False)
+    phase_set = _build(*_held_rows())
+    assert not [
+        line for c in phase_set.changes for line in c.lines if line.line_id in rules.ACCOUNT_LINES
+    ]
+
+
 # real records ---------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -2410,6 +2757,10 @@ IV1 = {
         "paths_funded": ("1,000", "1,000"),
         "tax_paid_to_date": ("$54,234", "$2,768"),
         "savings_held": ("$1,935,011", "$1,992,048"),
+        # Savings by account at the phase end (build step 5b); taxable is $0 on both.
+        "held_pretax": ("$1,256,861", "$1,966,225"),
+        "held_roth": ("$678,149", "$19,860"),
+        "held_hsa": ("$0", "$5,963"),
     },
     (2033, 2038): {
         "roth_conversion": ("$31,200", "$0"),
@@ -2422,6 +2773,9 @@ IV1 = {
         "pretax_entering": ("$1,256,861", "$1,966,225"),
         "tax_paid_to_date": ("$123,834", "$43,113"),
         "savings_held": ("$1,876,988", "$1,975,180"),
+        "held_pretax": ("$884,730", "$1,945,182"),
+        "held_roth": ("$992,258", "$23,071"),
+        "held_hsa": ("$0", "$6,927"),
     },
     (2039, 2049): {
         "roth_conversion": ("$2,700", "$0"),
@@ -2436,6 +2790,10 @@ IV1 = {
         "pretax_entering": ("$884,730", "$1,945,182"),
         "tax_paid_to_date": ("$207,698", "$182,168"),
         "savings_held": ("$1,806,553", "$1,873,532"),
+        "held_pretax": ("$461,056", "$1,451,277"),
+        "held_taxable": ("$0", "$382,771"),
+        "held_roth": ("$1,345,498", "$30,367"),
+        "held_hsa": ("$0", "$9,117"),
     },
     (2050, 2059): {
         "pretax_withdrawal": ("$51,500", "$96,400"),
@@ -2449,6 +2807,10 @@ IV1 = {
         "pretax_entering": ("$461,056", "$1,451,277"),
         "tax_paid_to_date": ("$280,981", "$353,805"),
         "savings_held": ("$1,727,256", "$1,700,669"),
+        "held_pretax": ("$0", "$753,802"),
+        "held_taxable": ("$0", "$896,181"),
+        "held_roth": ("$1,727,256", "$38,983"),
+        "held_hsa": ("$0", "$11,703"),
     },
 }
 
@@ -2566,3 +2928,73 @@ def test_the_worked_example_br_7_r3_lower_success_and_spending(owl_runs):
     spending = read["sustainable_spending"]
     assert (spending.reads, spending.must_say, spending.cause) == ("lower", True, "none")
     assert read["early_retirement_risk"].worse and read["inflation_risk"].worse
+
+
+# The spec's most impactful labels ("The most impactful change in each phase"):
+# (phase, outcome, label, the label's effect, the withdrawal mix's effect).
+LABELS = {
+    "IV-1_r0": [
+        ("pre_ss", "label", ("conversions",), "$232,163", "$3,398"),
+        ("full_benefit", "label", ("conversions",), "$61,709", "$0"),
+        ("early_rmd", "label", ("conversions",), "$9,549", "$0"),
+        ("last_ten", "none", (), None, "$0"),
+    ],
+    "BU-1_r0": [
+        ("full_benefit", "label", ("withdrawals",), "$14,969", "$14,969"),
+        ("early_rmd", "label", ("withdrawals",), "$37,089", "$37,089"),
+        ("last_ten", "label", ("withdrawals",), "$4,070", "$4,070"),
+    ],
+}
+
+
+@pytest.mark.parametrize("rid", sorted(LABELS))
+def test_the_worked_example_labels(owl_runs, rid):
+    comparison, _ = owl_runs[rid]
+    assert comparison.undo == "undo-1"
+    got = []
+    for phase in comparison.phases:
+        link = effects.link_of(comparison.links, phase.phase_id)
+        if link is None:
+            continue
+        result = effects.outcome(link, phase)
+        shown = result.effects.get(result.label[0]) if result.label else None
+        got.append(
+            (
+                phase.phase_id,
+                result.kind,
+                result.label,
+                None if shown is None else rules.show_dollars(shown),
+                rules.show_dollars(result.effects["withdrawals"]),
+            )
+        )
+    assert got == LABELS[rid]
+
+
+def test_the_worked_example_label_details(owl_runs):
+    iv1, _ = owl_runs["IV-1_r0"]
+    by_phase = {p.phase_id: (p, effects.link_of(iv1.links, p.phase_id)) for p in iv1.phases}
+    # The early RMD years' and last ten years' withdrawal mixes take nothing out.
+    for phase_id in ("early_rmd", "last_ten"):
+        phase, link = by_phase[phase_id]
+        assert effects.outcome(link, phase).nothing_out
+    assert effects.outcome(*reversed(by_phase["early_rmd"])).tested == (
+        "conversions",
+        "withdrawals",
+    )
+    assert effects.outcome(*reversed(by_phase["last_ten"])).tested == ("withdrawals",)
+    # The conversions before Social Security take out all the plan's later conversions.
+    terms = by_phase["pre_ss"][1].terms
+    assert rules.show_dollars(terms["later_conversions"]) == "$217,228"
+    assert terms["conversions_later_conversions"] <= rules.CENT
+    bu1, _ = owl_runs["BU-1_r0"]
+    phrases = [
+        effects.withdrawal_phrase(effects.link_of(bu1.links, p.phase_id), p) for p in bu1.phases
+    ]
+    assert phrases[0] == (
+        "drawing less from pre-tax accounts and more from Roth accounts than its fallback "
+        "order would"
+    )
+    assert phrases[-1] == (
+        "drawing more from pre-tax accounts and less from Roth accounts than its fallback "
+        "order would"
+    )

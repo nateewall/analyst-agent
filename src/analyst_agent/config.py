@@ -21,7 +21,7 @@ Two settings hold an experiment still:
     ANALYST_AGENT_SPEND_CAP_USD  the most the model-backed policy may spend on the
                                  Anthropic API, across runs (default 25), or "off"
 
-One switch keeps per-path detail in memory:
+Two switches add detail the comparison reads:
 
     ANALYST_AGENT_PATH_TAX_DETAIL  on | off (default on): whether the simulator keeps
                                    each path's tax paid to date and savings held, for
@@ -29,6 +29,12 @@ One switch keeps per-path detail in memory:
                                    never logged; off changes no engine figure, but
                                    the path tests then hold counts only, and the
                                    logged comparison says so (path_traces "off").
+    ANALYST_AGENT_UNDO_REPLAYS     on | off (default on): whether the simulator
+                                   replays the optimized plan with one change taken
+                                   out of a phase's years, for each phase's most
+                                   impactful label. Off changes no engine figure; the
+                                   phases then carry no label, and the logged
+                                   comparison says so (undo "off").
 """
 
 import math
@@ -125,6 +131,10 @@ class Settings:
     # changes no engine figure, but the comparison's path tests then hold counts only,
     # and the comparison records it (`path_traces` "off").
     path_tax_detail: bool = True
+    # Whether the simulator replays the optimized plan with one change taken out of a
+    # phase's years (`engines.base.UndoReplays`), for the most impactful label. Off
+    # changes no engine figure; the comparison then carries no label (`undo` "off").
+    undo_replays: bool = True
 
     # The log sink.
     log: str = "memory"
@@ -187,6 +197,9 @@ class Settings:
             market_set=get("ANALYST_AGENT_MARKET_SET", "loop-v0"),
             path_tax_detail=_switch(
                 "ANALYST_AGENT_PATH_TAX_DETAIL", get("ANALYST_AGENT_PATH_TAX_DETAIL", "on")
+            ),
+            undo_replays=_switch(
+                "ANALYST_AGENT_UNDO_REPLAYS", get("ANALYST_AGENT_UNDO_REPLAYS", "on")
             ),
             log=get("ANALYST_AGENT_LOG", "memory"),
             log_path=get("ANALYST_AGENT_LOG_PATH", "logs/analyst-agent.jsonl"),

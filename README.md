@@ -117,6 +117,7 @@ factory is called with the `Settings` and returns the component.
 | Planning date | `ANALYST_AGENT_PLANNING_DATE` | `2026-12-06`; `today` for the real date | | `engines/owl/clock.py` |
 | Spend cap | `ANALYST_AGENT_SPEND_CAP_USD`, `ANALYST_AGENT_SPEND_LEDGER` | `25`, `~/.analyst-agent/llm-spend.jsonl`; `off` | | `agent/spend.py` |
 | Path tax detail | `ANALYST_AGENT_PATH_TAX_DETAIL` | `on`; `off` | | `engines/base.py` (`PathTrace`) |
+| Undo replays | `ANALYST_AGENT_UNDO_REPLAYS` | `on`; `off` | | `engines/base.py` (`UndoReplays`) |
 
 The planning date is the day the engines treat as today. Owl starts every plan in that
 year, so it is pinned: without the pin, the same plan gives different figures after

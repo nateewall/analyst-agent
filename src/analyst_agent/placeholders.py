@@ -124,6 +124,7 @@ KEY_ASSUMPTIONS: tuple[str, ...] = (
     "Healthcare cost growth",
     "Plan end age",
     "Market set name and path count",
+    "Heirs' tax rate on pre-tax and HSA money left at the end",
 )
 PROTECTED_ASSUMPTIONS: tuple[str, ...] = (
     "Optimizer formulation and objective weights",

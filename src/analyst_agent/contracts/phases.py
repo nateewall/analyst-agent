@@ -38,7 +38,7 @@ SettledBy = Literal["base", "optimized", "both"]
 Moved = Literal["higher", "lower", "same"]
 LineGroup = Literal["decision", "rule", "impact", "cover", "running", "total"]
 LineUnit = Literal["dollars", "rate", "years", "paths"]
-LinkGrade = Literal["exact", "pattern", "none"]
+LinkGrade = Literal["exact", "pattern", "replay", "none"]
 
 
 class MarkerYears(Frozen):
@@ -241,7 +241,11 @@ class Link(Frozen):
 
     ``grade`` is ``exact`` for an identity or arithmetic on figures the comparison
     holds, ``pattern`` for a tested fact about named paths, which is said beside the
-    count of paths and never with a cause word. ``about`` names what the link is about
+    count of paths and never with a cause word, and ``replay`` for a figure from
+    replaying the optimized plan with one change taken out of a phase's years, every
+    other year left to its rules (`phases.effects`), which is said with "would" and
+    never with a cause word (a replay that gives no figure, a withdrawal mix that takes
+    nothing out, is said without one). ``about`` names what the link is about
     where one test runs more than once in a place: the plan (``base``, ``optimized``),
     the stress risk, the impact line or the group of paths. ``terms`` holds each figure
     the test read, by name, and ``passed`` whether it held. ``because`` says whether code

@@ -1,6 +1,6 @@
 # The cashflow phases of each MVP1 record
 
-Owl plans pinned to 2026-12-06; market set `loop-v0`; comparison rules `phases-0.2`; written by `benchmark/mvp1/phase_table.py`. Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`.
+Owl plans pinned to 2026-12-06; market set `loop-v0`; comparison rules `phases-0.3`; written by `benchmark/mvp1/phase_table.py`. Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`.
 
 A phase is a run of consecutive plan years cut at events no strategy moves: pre-Social Security (pre-SS), partial-benefit (partial), full-benefit (full), early RMD and last ten years. A line has moved when the plans differ by more than its floor: $500 a year for a yearly dollar line (compared as its yearly average), the same amount for a total, half a point for the effective rate, a share of the paths for paths funded, any difference for a count of years. A phase has changed when a decision line moved (conversions, pre-tax, taxable-account or Roth withdrawals); its lead is the decision line with the largest change. Figures are on the average-return path, in today's dollars, optimized plan first.
 
@@ -88,6 +88,10 @@ The spec's three worked examples, each printed line as the phase table shows it.
 | Paths funded through the phase | 1,000 | 1,000 | same |
 | Tax paid to date | $22,956 | $0 | higher |
 | Savings held | $1,431,820 | $1,455,888 | lower |
+| Of which pre-tax | $1,004,013 | $1,309,889 | lower |
+| Of which taxable (market value) | $98,384 | $122,452 | lower |
+| Of which Roth | $319,251 | $13,375 | higher |
+| Of which HSA | $10,172 | $10,172 | same |
 
 **Partial-benefit years, 2029–2032**
 
@@ -105,6 +109,9 @@ The spec's three worked examples, each printed line as the phase table shows it.
 | Pre-tax balance entering | $1,004,013 | $1,309,889 | lower |
 | Tax paid to date | $66,466 | $1,285 | higher |
 | Savings held | $1,358,681 | $1,429,760 | lower |
+| Of which pre-tax | $700,548 | $1,403,935 | lower |
+| Of which Roth | $658,133 | $14,668 | higher |
+| Of which HSA | $0 | $11,156 | lower |
 
 **Full-benefit years, 2033–2039**
 
@@ -120,6 +127,10 @@ The spec's three worked examples, each printed line as the phase table shows it.
 | Pre-tax balance entering | $700,548 | $1,403,935 | lower |
 | Tax paid to date | $106,565 | $1,286 | higher |
 | Savings held | $1,427,665 | $1,556,507 | lower |
+| Of which pre-tax | $450,146 | $1,526,155 | lower |
+| Of which taxable (market value) | $130 | $0 | same |
+| Of which Roth | $977,389 | $17,240 | higher |
+| Of which HSA | $0 | $13,112 | lower |
 
 **Early RMD years, 2040–2050**
 
@@ -137,6 +148,10 @@ The spec's three worked examples, each printed line as the phase table shows it.
 | Pre-tax balance entering | $450,146 | $1,526,155 | lower |
 | Tax paid to date | $133,844 | $118,920 | higher |
 | Savings held | $1,604,563 | $1,667,517 | lower |
+| Of which pre-tax | $227,874 | $1,115,104 | lower |
+| Of which taxable (market value) | $189 | $513,290 | lower |
+| Of which Roth | $1,376,500 | $22,222 | higher |
+| Of which HSA | $0 | $16,901 | lower |
 
 **Last ten years, 2051–2060**
 
@@ -154,6 +169,10 @@ The spec's three worked examples, each printed line as the phase table shows it.
 | Pre-tax balance entering | $227,874 | $1,115,104 | lower |
 | Tax paid to date | $158,672 | $268,962 | lower |
 | Savings held | $1,809,350 | $1,746,847 | higher |
+| Of which pre-tax | $0 | $568,295 | lower |
+| Of which taxable (market value) | $12,063 | $1,129,273 | lower |
+| Of which Roth | $1,797,287 | $27,991 | higher |
+| Of which HSA | $0 | $21,289 | lower |
 
 Lifetime tax $158,672 against $268,962 (lower); the running tax is below the base plan's for good after 2051.
 Estate after heirs' tax $1,809,350 against $1,569,972 (higher).
@@ -175,6 +194,10 @@ Estate after heirs' tax $1,809,350 against $1,569,972 (higher).
 | Paths funded through the phase | 1,000 | 1,000 | same |
 | Tax paid to date | $29,079 | $50,140 | lower |
 | Savings held | $1,321,224 | $1,299,047 | higher |
+| Of which pre-tax | $704,990 | $644,043 | higher |
+| Of which taxable (market value) | $3 | $0 | same |
+| Of which Roth | $602,713 | $641,487 | lower |
+| Of which HSA | $13,518 | $13,518 | same |
 
 **Early RMD years, 2031–2043**
 
@@ -191,6 +214,10 @@ Estate after heirs' tax $1,809,350 against $1,569,972 (higher).
 | Pre-tax balance entering | $704,990 | $644,043 | higher |
 | Tax paid to date | $104,467 | $207,684 | lower |
 | Savings held | $1,025,062 | $895,595 | higher |
+| Of which pre-tax | $414,223 | $0 | higher |
+| Of which taxable (market value) | $16 | $0 | same |
+| Of which Roth | $592,119 | $876,892 | lower |
+| Of which HSA | $18,704 | $18,704 | same |
 
 **Last ten years, 2044–2053**
 
@@ -208,6 +235,10 @@ Estate after heirs' tax $1,809,350 against $1,569,972 (higher).
 | Pre-tax balance entering | $414,223 | $0 | higher |
 | Tax paid to date | $199,423 | $207,684 | lower |
 | Savings held | $681,555 | $622,486 | higher |
+| Of which pre-tax | $7 | $0 | same |
+| Of which taxable (market value) | $38 | $0 | same |
+| Of which Roth | $681,509 | $598,475 | higher |
+| Of which HSA | $0 | $24,010 | lower |
 
 Lifetime tax $199,423 against $207,684 (lower); the running tax is below the base plan's for good after 2026.
 Estate after heirs' tax $681,552 against $615,282 (higher).
@@ -229,6 +260,9 @@ Estate after heirs' tax $681,552 against $615,282 (higher).
 | Paths funded through the phase | 1,000 | 1,000 | same |
 | Tax paid to date | $54,234 | $2,768 | higher |
 | Savings held | $1,935,011 | $1,992,048 | lower |
+| Of which pre-tax | $1,256,861 | $1,966,225 | lower |
+| Of which Roth | $678,149 | $19,860 | higher |
+| Of which HSA | $0 | $5,963 | lower |
 
 **Full-benefit years, 2033–2038; 2033 is a part year of benefits**
 
@@ -244,6 +278,9 @@ Estate after heirs' tax $681,552 against $615,282 (higher).
 | Pre-tax balance entering | $1,256,861 | $1,966,225 | lower |
 | Tax paid to date | $123,834 | $43,113 | higher |
 | Savings held | $1,876,988 | $1,975,180 | lower |
+| Of which pre-tax | $884,730 | $1,945,182 | lower |
+| Of which Roth | $992,258 | $23,071 | higher |
+| Of which HSA | $0 | $6,927 | lower |
 
 **Early RMD years, 2039–2049**
 
@@ -261,6 +298,10 @@ Estate after heirs' tax $681,552 against $615,282 (higher).
 | Pre-tax balance entering | $884,730 | $1,945,182 | lower |
 | Tax paid to date | $207,698 | $182,168 | higher |
 | Savings held | $1,806,553 | $1,873,532 | lower |
+| Of which pre-tax | $461,056 | $1,451,277 | lower |
+| Of which taxable (market value) | $0 | $382,771 | lower |
+| Of which Roth | $1,345,498 | $30,367 | higher |
+| Of which HSA | $0 | $9,117 | lower |
 
 **Last ten years, 2050–2059**
 
@@ -277,6 +318,10 @@ Estate after heirs' tax $681,552 against $615,282 (higher).
 | Pre-tax balance entering | $461,056 | $1,451,277 | lower |
 | Tax paid to date | $280,981 | $353,805 | lower |
 | Savings held | $1,727,256 | $1,700,669 | higher |
+| Of which pre-tax | $0 | $753,802 | lower |
+| Of which taxable (market value) | $0 | $896,181 | lower |
+| Of which Roth | $1,727,256 | $38,983 | higher |
+| Of which HSA | $0 | $11,703 | lower |
 
 Lifetime tax $280,981 against $353,805 (lower); the running tax is below the base plan's for good after 2051.
 Estate after heirs' tax $1,727,256 against $1,471,017 (higher).

@@ -525,6 +525,7 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
         "placements",
         "tags",
         "comparison_rules",
+        "undo",
     }
     assert plain.comparison.model_dump(exclude=phase_fields) == response.comparison.model_dump(
         exclude=phase_fields

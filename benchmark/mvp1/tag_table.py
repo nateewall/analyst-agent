@@ -23,6 +23,22 @@ comes within the protected margin (`weaknesses.interim.READER_MARGIN`, a share o
 line). The table prints whether it passed and how many plans it checked, never a
 distance, and holds no per-phase taxable income beside a weakness count.
 
+Two routes join the check in build step 5b, each reported the same way (`READER_ROUTES`).
+The balance route bounds tax bracket usage's dollar line from what the taxable and Roth
+accounts open a phase with: the rule counts a year only when that money covers the
+year's excess over the top it crosses, so a counted year gives a bound. A reader reads
+it for a year that opens a phase: today from Savings held at the phase before's end,
+which holds it; with the account split (`phases.rules.ACCOUNT_SPLIT_SHOWN`) from the
+taxable and Roth lines there, the tighter; and for the plan's first year, from the
+client's own balances. The two-year route solves one year's pre-tax outflow in a
+two-year tagged phase from the pre-tax balance entering it and at its end, the phase's
+average outflow as shown and a growth taken from other printed figures: today, Savings
+held less the next phase's pre-tax entering, across a phase that shows no other flow;
+with the split, two printed HSA balances with no HSA withdrawal between. Where a rule
+counted that year, the solved year (the reader assumed to know every other part of its
+taxable income) gives an estimate of the rule's line, which must stay outside the
+margin on either side.
+
 The totals are printed beside the counts measured when the tags were designed, with the
 outline's floors (shares of the need), a looser `pretax_balance` link and a first-years
 tag that any higher decision earned; every count here is decided by a floor or one of
@@ -82,6 +98,23 @@ REASON_NAMES = {
 }
 # The dollar lines a counting rule is judged against, which phase figures can bound.
 READER_LINES = ("iv_room", "bu_excess")
+# The reader check's routes: the phase table's averages, brackets and counts (step 3),
+# and the two added in step 5b.
+READER_ROUTES = ("table", "balance", "two_year")
+ROUTE_NAMES = {
+    "table": "The phase table's averages, brackets and counts",
+    "balance": "Tax bracket usage from what the taxable and Roth accounts open a phase with",
+    "two_year": "One year's pre-tax outflow in a two-year tagged phase",
+}
+# Flows a phase table row shows that move the taxable, Roth or HSA accounts: their
+# withdrawals, the surplus deposited and the conversions into Roth.
+OTHER_FLOWS = (
+    "taxable_withdrawal",
+    "roth_withdrawal",
+    "hsa_withdrawal",
+    "taxable_deposit",
+    "roth_conversion",
+)
 
 # The counts measured when the tags were designed (docs/agent-spec/cashflow-phases.md,
 # "Weakness tags"), on the same 252 records with the outline's floors.
@@ -341,6 +374,175 @@ def rules_bracket(row, allowance: float) -> float:
     return bracket_of(row, allowance)
 
 
+def _held(row) -> float:
+    return row.taxable_balance + row.tax_deferred_balance + row.roth_balance + row.hsa_balance
+
+
+def _shown_average(rows, years, field: str) -> float:
+    """A yearly average over ``years`` as a phase table row shows it."""
+    from analyst_agent.phases import rules
+
+    return rules.rounded_yearly(sum(getattr(rows[i], field) for i in years) / len(years))
+
+
+def _span(phase) -> list[int]:
+    return list(range(phase.first_plan_year, phase.first_plan_year + phase.years))
+
+
+def growth_today(rows, phases) -> float | None:
+    """A yearly growth a reader can take from today's lines: Savings held less the next
+    phase's pre-tax entering, at both ends of a phase (not the first, not the last) whose
+    taxable, Roth and HSA withdrawal lines, surplus line and conversions line all show
+    $0."""
+    for k in range(1, len(phases) - 1):
+        years = _span(phases[k])
+        if any(_shown_average(rows, years, f) != 0 for f in OTHER_FLOWS):
+            continue
+        a, b = years[0], years[-1] + 1
+        s0 = round(_held(rows[a - 1])) - round(rows[a - 1].tax_deferred_balance)
+        s1 = round(_held(rows[b - 1])) - round(rows[b - 1].tax_deferred_balance)
+        if s0 > 1000 and s1 > 0:
+            return (s1 / s0) ** (1 / (b - a))
+    return None
+
+
+def growth_hsa(rows, phases) -> float | None:
+    """A yearly growth a reader can take from two printed HSA balances (the account
+    split), at both ends of a phase (not the first) with no HSA withdrawal shown."""
+    for k in range(1, len(phases)):
+        years = _span(phases[k])
+        if _shown_average(rows, years, "hsa_withdrawal") != 0:
+            continue
+        a, b = years[0], years[-1] + 1
+        h0, h1 = round(rows[a - 1].hsa_balance), round(rows[b - 1].hsa_balance)
+        if h0 > 1000 and h1 > 0:
+            return (h1 / h0) ** (1 / (b - a))
+    return None
+
+
+def balance_bounds(comparison, rows_by_subject: dict) -> list[tuple[str, float]]:
+    """The balance route: every bound a reader could form on tax bracket usage's dollar
+    line from what the taxable and Roth accounts open a phase with, as (line, distance).
+    The rule counts a year only when that money is at least the year's excess over the
+    top it crosses, and the excess at least the line, so each counted year gives line <=
+    its opening taxable and Roth money. A reader reads it only for a year that opens a
+    phase (today from Savings held at the phase before's end, with the split from the
+    taxable and Roth lines there, the tighter) or the plan's first (the client's own
+    balances). Where the reader knows only that ``c`` of some years were counted, the
+    bound is the ``c``-th largest they can read, which holds whichever years they were;
+    the unions read are those of the step-3 check. Kept in memory: never written."""
+    from analyst_agent.phases import rules
+    from analyst_agent.weaknesses import interim as I
+
+    phases = comparison.phases
+    tagged = [t.phase_id for t in comparison.tags if t.weakness_id == "bracket_usage"]
+    span = {p.phase_id: _span(p) for p in phases}
+    line = I.T.bu_excess
+    out: list[tuple[str, float]] = []
+    for subject in SUBJECTS:
+        rows = rows_by_subject[subject]
+        counted = I._crossing_years(rows, I.T)
+        if not counted:
+            continue
+        readable: dict[int, float] = {}
+        for p in phases:
+            i = p.first_plan_year
+            if i == 0:
+                readable[0] = I._opening_other(rows, 0)
+                continue
+            prev = rows[i - 1]
+            # Today's form: Savings held less the next phase's pre-tax entering, which is
+            # taxable, Roth and HSA together.
+            today = float(round(_held(prev)) - round(prev.tax_deferred_balance))
+            split = float(round(prev.taxable_balance) + round(prev.roth_balance))
+            readable[i] = min(today, split) if rules.ACCOUNT_SPLIT_SHOWN else today
+        c = len(counted)
+        for union in [[p.phase_id for p in phases], tagged, *([p] for p in tagged)]:
+            years = [i for p in union for i in span[p]]
+            if not years or not set(counted) <= set(years):
+                continue
+            n = len(years)
+            parts = [union, *([p] for p in union)] if len(union) > 1 else [union]
+            for part in parts:
+                p_years = [i for p in part for i in span[p]]
+                c_part = c - (n - len(p_years))
+                if c_part < 1:
+                    continue
+                best = _best([readable.get(i, float("inf")) for i in p_years], c_part)
+                if best < float("inf"):
+                    out.append(("bu_excess", best - line))
+    return out
+
+
+def two_year_bounds(comparison, rows_by_subject: dict) -> list[tuple[str, float]]:
+    """The two-year route, as (line, distance): in a two-year phase tagged with income
+    valley or tax bracket usage, a reader solves the first year's pre-tax outflow
+    (withdrawals and conversions) from the pre-tax balance entering the phase and at its
+    end (the next phase's pre-tax entering; with the split, the phase's own pre-tax line,
+    so the last phase too), the phase's average outflow as shown, and a growth from
+    `growth_today` or, with the split, `growth_hsa`; the second year is the rest. Each
+    year the rule counted then gives an estimate of its line: its taxable income, off by
+    the solve's error alone (the reader is assumed to know every other part of it), from
+    the low step top for income valley, over the top it crossed for tax bracket usage.
+    An estimate is not a bound, so the distance is how far it lies from the line on
+    either side. Kept in memory: never written."""
+    from analyst_agent.phases import rules
+    from analyst_agent.weaknesses import interim as I
+
+    phases = comparison.phases
+    split = rules.ACCOUNT_SPLIT_SHOWN
+    tagged = {(t.weakness_id, t.phase_id) for t in comparison.tags}
+    out: list[tuple[str, float]] = []
+    for subject in SUBJECTS:
+        rows = rows_by_subject[subject]
+        growths = [
+            g
+            for g in (growth_today(rows, phases), growth_hsa(rows, phases) if split else None)
+            if g is not None and abs(g * g - g) > 1e-12
+        ]
+        if not growths:
+            continue
+        counted = {
+            "income_valley": set(I._valley_years(rows, I.T) or ()),
+            "bracket_usage": set(I._crossing_years(rows, I.T) or ()),
+        }
+        tops = [(s[0][0] if (s := I.step_tops(r, I.T)) else None) for r in rows]
+        for k, phase in enumerate(phases):
+            a = phase.first_plan_year
+            if phase.years != 2 or a == 0 or (k == len(phases) - 1 and not split):
+                continue
+
+            def outflow(i: int, rows=rows) -> float:
+                return rows[i].pretax_withdrawal + rows[i].roth_conversion
+
+            p0 = round(rows[a - 1].tax_deferred_balance)
+            p2 = round(rows[a + 1].tax_deferred_balance)
+            total = 2 * _shown_average(rows, [a, a + 1], "pretax_withdrawal") + 2 * (
+                _shown_average(rows, [a, a + 1], "roth_conversion")
+            )
+            for wid, line_name in (("income_valley", "iv_room"), ("bracket_usage", "bu_excess")):
+                years = [i for i in (a, a + 1) if i in counted[wid]]
+                if (wid, phase.phase_id) not in tagged or not years:
+                    continue
+                line = getattr(I.T, line_name)
+                crossed = (
+                    {i: _crossed_top(rows, i) for i in years} if wid == "bracket_usage" else {}
+                )
+                for g in growths:
+                    first = (p0 * g * g - total * g - p2) / (g * g - g)
+                    error = {a: first - outflow(a), a + 1: (total - first) - outflow(a + 1)}
+                    for i in years:
+                        income = rows[i].taxable_income + error[i]
+                        if wid == "income_valley":
+                            if tops[i] is None:
+                                continue
+                            estimate = tops[i] - income
+                        else:
+                            estimate = income - crossed[i]
+                        out.append((line_name, abs(estimate - line)))
+    return out
+
+
 def reader_check(distances: list[tuple[str, float]]) -> bool:
     """Whether every bound stays at least the margin from its line."""
     from analyst_agent.weaknesses.interim import READER_MARGIN, T
@@ -442,7 +644,12 @@ def _one(rid: str, keep_distances: bool = False) -> dict:
     ]
     placed = sorted(p.weakness_id for p in comparison.placements)
     rmd = next((p for p in comparison.placements if p.weakness_id == "rmd_pressure"), None)
-    distances = reader_bounds(comparison, sims, rules.bracket_allowance(need))
+    routes = {
+        "table": reader_bounds(comparison, sims, rules.bracket_allowance(need)),
+        "balance": balance_bounds(comparison, sims),
+        "two_year": two_year_bounds(comparison, sims),
+    }
+    distances = [d for name in READER_ROUTES for d in routes[name]]
     row |= {
         "status": "answered",
         "phases": [[p.phase_id, p.years, change_by[p.phase_id].changed] for p in comparison.phases],
@@ -472,7 +679,14 @@ def _one(rid: str, keep_distances: bool = False) -> dict:
         ),
         "converts": any(c.line("roth_conversion").moved != "same" for c in comparison.changes),
         "broken": broken,
-        "reader": {"bounds": len(distances) > 0, "pass": reader_check(distances)},
+        "reader": {
+            "bounds": len(distances) > 0,
+            "pass": reader_check(distances),
+            "routes": {
+                name: {"bounds": len(routes[name]) > 0, "pass": reader_check(routes[name])}
+                for name in READER_ROUTES
+            },
+        },
     }
     if keep_distances:
         row["_distances"] = distances
@@ -559,6 +773,13 @@ def totals(rows: list[dict]) -> dict:
         "reader": {
             "plans": sum(1 for r in answered if r["reader"]["bounds"]),
             "pass": all(r["reader"]["pass"] for r in answered),
+            "routes": {
+                name: {
+                    "plans": sum(1 for r in answered if r["reader"]["routes"][name]["bounds"]),
+                    "pass": all(r["reader"]["routes"][name]["pass"] for r in answered),
+                }
+                for name in READER_ROUTES
+            },
         },
     }
 
@@ -691,6 +912,14 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "reader could form on a counting rule's dollar line, from the phase table's figures, "
         "the weakness counts and the tags, stays outside the protected margin from that line "
         f"on every plan. Plans with a bound to check: {t['reader']['plans']}.",
+        "",
+        "| Route | Plans with a bound or estimate | Stays outside the margin |",
+        "| --- | --- | --- |",
+        *(
+            f"| {ROUTE_NAMES[name]} | {t['reader']['routes'][name]['plans']} | "
+            f"{'pass' if t['reader']['routes'][name]['pass'] else 'FAIL'} |"
+            for name in READER_ROUTES
+        ),
         "",
         "## Tags by plan",
         "",

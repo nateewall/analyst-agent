@@ -9,7 +9,7 @@
   "engine": "owl-2026.11.19+adapter8+owl-2026.11.19+adapter8+replay5-v0hb0hr20261210",
   "optimizer": "owl-2026.11.19+adapter8",
   "simulator": "owl-2026.11.19+adapter8+replay5-v0hb0hr20261210",
-  "engine_contract": "0.5.0",
+  "engine_contract": "0.6.0",
   "library": "owl-placeholder-1"
  },
  "market_set": "loop-v0",

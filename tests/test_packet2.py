@@ -119,7 +119,7 @@ def test_without_phases_packet_two_is_packet_one_and_there_is_no_table():
     assert phase_table(comparison) is None
     packet = packet2(comparison)
     assert code_written_reply(packet, None) == code_written_prose(packet)
-    assert PACKET2_VERSION == "2"
+    assert PACKET2_VERSION == "3"
 
 
 # the phase claim ------------------------------------------------------------------------
@@ -154,6 +154,7 @@ def test_a_phase_claim_holds_its_lines_links_anchors_and_impact():
         "effective_rate",
         "tax_paid_to_date",
         "savings_held",
+        "held_pretax",
     ]
     lead = first.lines[0]
     assert isinstance(lead, Line)
@@ -1483,7 +1484,7 @@ def test_each_phase_sections_rows_are_its_printed_lines(rows):
     from analyst_agent.explain import lines as L
 
     comparison = phased(*rows())
-    table = phase_table(comparison)
+    table = phase_table(comparison).split("\n\n")[0]  # the legends follow a blank line
     sections = table.split("| **")[1:]
     assert len(sections) == len(comparison.phases)
     for phase, change, section in zip(comparison.phases, comparison.changes, sections, strict=True):
@@ -1555,10 +1556,465 @@ def test_the_tagged_prose_passes_the_guard():
     assert verdict.passed, [c for c in verdict.checks if not c.passed]
 
 
+# the most impactful change and savings by account (build step 5b) --------------------
+
+from analyst_agent.explain.claims import build_packet as build_packet_1  # noqa: E402
+from analyst_agent.explain.packet2 import ALREADY_IN_ORDER, METHOD, TAX_STATUS  # noqa: E402
+from analyst_agent.explain.table import ACCOUNT_LEGEND, LABEL_LEGEND, LABEL_ROW  # noqa: E402
+from analyst_agent.phases import effects, rules  # noqa: E402
+from test_phases import ZERO_DRAWS, FakeUndo, _first, _thirty  # noqa: E402
+
+# The plan's draws less the replay's over the five years: less pre-tax, more Roth.
+MIX = {(0, "withdrawals"): {**ZERO_DRAWS, "pretax": 100_000.0, "roth": -100_000.0}}
+GOAL = "the estate after heirs' tax on the average-return path"
+SPEND = "what the plan can spend a year on the average-return path"
+MIX_PHRASE = (
+    "drawing less from pre-tax accounts and more from Roth accounts than its fallback order would"
+)
+
+
+def _mixed_rows(**balances):
+    """The optimized plan converts $40,000 a year and draws $20,000 a year less from
+    pre-tax accounts and $20,000 more from Roth in its first five years; the lead is the
+    conversions."""
+    base = _thirty(pretax_withdrawal=_first(40_000.0), **balances)
+    optimized = _thirty(
+        roth_conversion=_first(40_000.0),
+        pretax_withdrawal=_first(20_000.0),
+        roth_withdrawal=_first(20_000.0),
+        **balances,
+    )
+    return base, optimized
+
+
+def undone(handle, rows=None):
+    """The phased comparison with the undo links ``handle`` gives."""
+    comparison = phased(*(rows or _mixed_rows()))
+    links, status = effects.undo_links(
+        comparison.phases, comparison.changes, handle, estate_after=handle.estate
+    )
+    return comparison.model_copy(update={"links": comparison.links + links, "undo": status})
+
+
+def _handle(conversions, withdrawals, **kwargs):
+    return FakeUndo(
+        effect={(0, "conversions"): conversions, (0, "withdrawals"): withdrawals},
+        draws=MIX,
+        **kwargs,
+    )
+
+
+def _effects_of(claim):
+    return [
+        (f.name, f.display)
+        for f, r in zip(claim.figures, claim.roles, strict=True)
+        if r == "effect"
+    ]
+
+
+def _guarded(packet):
+    verdict = output_guard(code_written_prose(packet), packet)
+    assert verdict.passed, [c for c in verdict.checks if not c.passed]
+    return verdict
+
+
+def test_packet_two_is_version_3():
+    assert PACKET2_VERSION == "3"
+
+
+def test_the_conversions_label_is_said_after_the_decisions_with_its_effect():
+    packet = packet2(undone(_handle(9_000.0, 2_000.0)))
+    claim = phase_claim(packet, "pre_ss")
+    label = (
+        f"Of the changes in these years, the Roth conversions add the most to {GOAL}: with "
+        "no conversions in these years, and every other year left to the optimized plan's "
+        "rules, that estate would be $9,000 lower."
+    )
+    assert claim.statement.endswith(
+        "Roth withdrawals are higher: $20,000 a year, against $0 under the base plan. " + label
+    )
+    assert _effects_of(claim) == [("pre_ss.effect_conversions", "$9,000")]
+    # The effect is neither plan's own figure: it is an anchor, never a line's side.
+    assert "$9,000" in claim.anchors
+    assert all(line.optimized.display != "$9,000" for line in claim.lines)
+    (requirement,) = [r for r in claim.requires if r.name == "label:pre_ss"]
+    assert requirement.near == ("$9,000",)
+    _guarded(packet)
+
+
+def test_a_withdrawal_label_on_a_spending_plan_names_what_the_mix_takes_out():
+    handle = _handle(100.0, 700.0, goal="spending", own=60_000.0)
+    packet = packet2(undone(handle))
+    claim = phase_claim(packet, "pre_ss")
+    assert (
+        f"Of the changes in these years, {MIX_PHRASE} adds the most to {SPEND}: with these "
+        "years' withdrawals taken in the optimized plan's fallback order instead (the RMD "
+        "first, then taxable, then pre-tax, then the HSA for medical costs, then Roth, then "
+        "the rest of the HSA), and every other year left to its rules, it would be able to "
+        "spend $700 a year less."
+    ) in claim.statement
+    # The lead, the conversions, moves spending by $500 a year or less: said, may-say.
+    assert claim.statement.endswith(
+        "Taking these years' Roth conversions out instead would change it by no more than "
+        "$500 a year."
+    )
+    assert _effects_of(claim) == [("pre_ss.effect_withdrawals", "$700 a year")]
+    _guarded(packet)
+
+
+def test_a_label_that_is_not_the_lead_says_its_own_line_first():
+    """Here the lead is the conversions and the label the withdrawal mix: the mix's
+    lines are must-say and sit just before the label sentence."""
+    packet = packet2(undone(_handle(200.0, 7_000.0)))
+    claim = phase_claim(packet, "pre_ss")
+    must = [line.line_id for line in claim.lines if line.must_say]
+    assert must[:3] == ["roth_conversion", "pretax_withdrawal", "roth_withdrawal"]
+    assert re.search(
+        r"Pre-tax withdrawals are lower: \$20,000 a year, against \$40,000 under the base "
+        r"plan\. Roth withdrawals are higher: \$20,000 a year, against \$0 under the base plan\. "
+        r"Of the changes in these years, drawing less",
+        claim.statement,
+    )
+    assert (
+        "Taking these years' Roth conversions out instead would change it by no more than "
+        "$500." in claim.statement
+    )
+    # Never "by $500": the guard reads "by" and a figure as a change's size, and a plan's
+    # own line can be $500 too (five plans read so before the wording changed).
+    assert not re.search(r"\bby \$500\b", claim.statement)
+
+
+def test_a_near_tie_names_both_changes_and_both_figures():
+    packet = packet2(undone(_handle(9_000.0, 9_300.0)))
+    claim = phase_claim(packet, "pre_ss")
+    assert claim.statement.endswith(
+        "Each taken out of these years, with every other year left to the optimized plan's "
+        f"rules, the Roth conversions and the withdrawal mix would lower {GOAL} by about the "
+        "same: $9,000 and $9,300."
+    )
+    assert _effects_of(claim) == [
+        ("pre_ss.effect_conversions", "$9,000"),
+        ("pre_ss.effect_withdrawals", "$9,300"),
+    ]
+    _guarded(packet)
+
+
+def test_no_label_is_said_in_the_phase_may_say_and_once_in_the_disclosures():
+    packet = packet2(undone(_handle(400.0, -2_000.0)))
+    claim = phase_claim(packet, "pre_ss")
+    sentence = f"No single change taken out of these years would lower {GOAL} by more than $500."
+    assert claim.statement.endswith(sentence)
+    assert not _effects_of(claim) and not [r for r in claim.requires if r.name.startswith("label")]
+    disclosures = of_kind(packet, "disclosure")
+    (once,) = [c for c in disclosures if c.statement.startswith("Where a phase names no change")]
+    assert once.tag == "must_say" and once.anchors == ("$500",)
+    assert once.statement == (
+        "Where a phase names no change that adds the most, no single change taken out of its "
+        f"years would lower {GOAL} by more than $500."
+    )
+    assert [r.name for r in once.requires] == ["label_none"]
+    # No label, so the method is not said.
+    assert METHOD not in " ".join(c.statement for c in disclosures)
+    _guarded(packet)
+
+
+def test_a_mix_that_takes_nothing_out_says_the_withdrawals_follow_the_fallback_order():
+    base = _thirty(pretax_withdrawal=_first(40_000.0))
+    optimized = _thirty(pretax_withdrawal=_first(20_000.0), roth_withdrawal=_first(20_000.0))
+    handle = FakeUndo(effect={(0, "withdrawals"): 0.2})
+    comparison = undone(handle, (base, optimized))
+    packet = packet2(comparison)
+    claim = phase_claim(packet, "pre_ss")
+    assert claim.statement.endswith(ALREADY_IN_ORDER)
+    assert "No single change" not in claim.statement
+    assert (
+        f"| {LABEL_ROW} | None: withdrawals already in the fallback order | |"
+        in phase_table(comparison).splitlines()
+    )
+
+
+def test_every_tested_phase_labelled_means_no_none_disclosure_and_the_method_is_said():
+    packet = packet2(undone(_handle(9_000.0, 2_000.0)))
+    said = [c.statement for c in of_kind(packet, "disclosure")]
+    assert not [s for s in said if s.startswith("Where a phase names no change")]
+    (method,) = [c for c in of_kind(packet, "disclosure") if c.statement == METHOD]
+    # May-say, as the spec has it: the model may say it, the code-written prose does not.
+    assert method.tag == "may_say"
+    assert METHOD not in code_written_prose(packet)
+
+
+def test_the_disclosures_come_in_the_spec_order_with_the_may_say_ones_last():
+    """The paths and the average-return path first, then the once-per-plan no-label
+    sentence, then the may-say method and tax status."""
+    balances = dict(
+        tax_deferred_balance=[600_000.0 - 1_000.0 * i for i in range(30)],
+        roth_balance=[100_000.0 + 2_000.0 * i for i in range(30)],
+        taxable_balance=4.0,
+        hsa_balance=0.0,
+    )
+    # The conversions label the first five years; the next five, where only the mix
+    # moved, name no change.
+    base = _thirty(pretax_withdrawal=[40_000.0] * 5 + [20_000.0] * 5 + [0.0] * 20, **balances)
+    optimized = _thirty(
+        roth_conversion=_first(40_000.0),
+        pretax_withdrawal=_first(20_000.0),
+        roth_withdrawal=_first(20_000.0, years=10),
+        **balances,
+    )
+    handle = FakeUndo(
+        effect={
+            (0, "conversions"): 9_000.0,
+            (0, "withdrawals"): 2_000.0,
+            (5, "withdrawals"): -2_000.0,
+        },
+        draws={**MIX, (5, "withdrawals"): MIX[(0, "withdrawals")]},
+    )
+    comparison = undone(handle, (base, optimized))
+    kinds = [
+        effects.outcome(effects.link_of(comparison.links, p.phase_id), p).kind
+        for p in comparison.phases[:2]
+    ]
+    assert kinds == ["label", "none"]
+    packet = packet2(comparison)
+    disclosures = of_kind(packet, "disclosure")
+    order = [c.statement for c in disclosures]
+    average = next(i for i, s in enumerate(order) if "average-return path" in s and "$500" not in s)
+    none = next(i for i, s in enumerate(order) if s.startswith("Where a phase names no change"))
+    assert average < none < order.index(METHOD) < order.index(TAX_STATUS) == len(order) - 1
+    assert [c.tag for c in disclosures[-2:]] == ["may_say", "may_say"]
+    prose = code_written_prose(packet)
+    assert METHOD not in prose and TAX_STATUS not in prose
+    assert prose.index("average-return path") < prose.index("Where a phase names no change")
+    _guarded(packet)
+
+
+def test_a_change_whose_removal_leaves_the_need_unfunded_is_not_said_or_shown():
+    handle = FakeUndo(effect={(0, "withdrawals"): 9_000.0}, short={(0, "conversions")}, draws=MIX)
+    comparison = undone(handle)
+    packet = packet2(comparison)
+    claim = phase_claim(packet, "pre_ss")
+    assert "the most" not in claim.statement and "No single change" not in claim.statement
+    assert LABEL_ROW not in phase_table(comparison)
+    assert not [c for c in of_kind(packet, "disclosure") if "names no change" in c.statement]
+
+
+def test_the_table_opens_a_tested_phase_with_its_label_and_explains_it_below():
+    comparison = undone(_handle(9_000.0, 2_000.0))
+    lines = phase_table(comparison).splitlines()
+    assert lines[2:4] == [
+        "| **2026 to 2030, pre-Social Security years (5 years)** | | |",
+        f"| {LABEL_ROW} | Roth conversions: adds $9,000 | |",
+    ]
+    # An untested phase has no row.
+    assert sum(LABEL_ROW in line for line in lines) == 1
+    assert lines[-1] == LABEL_LEGEND and lines[-2] == ""
+    spending = undone(_handle(100.0, 700.0, goal="spending", own=60_000.0))
+    assert f"| {LABEL_ROW} | Withdrawal mix: adds $700 a year | |" in phase_table(spending)
+    tie = undone(_handle(9_000.0, 9_300.0))
+    assert (
+        f"| {LABEL_ROW} | About the same: Roth conversions $9,000, withdrawal mix $9,300 | |"
+        in phase_table(tie)
+    )
+    none = undone(_handle(400.0, -2_000.0, goal="spending", own=60_000.0))
+    assert f"| {LABEL_ROW} | None adds more than $500 a year | |" in phase_table(none)
+
+
+def test_without_undo_links_nothing_is_labelled():
+    comparison = phased(*_mixed_rows())
+    assert comparison.undo is None
+    packet = packet2(comparison)
+    assert "the most" not in phase_claim(packet, "pre_ss").statement
+    assert LABEL_ROW not in phase_table(comparison)
+    assert METHOD not in " ".join(c.statement for c in of_kind(packet, "disclosure"))
+
+
+def test_packet_one_is_unchanged_by_the_undo_links():
+    plain = phased(*_mixed_rows())
+    labelled = undone(_handle(9_000.0, 2_000.0))
+    one = build_packet_1(plain, request_id="r", packet_id="p", market_set="loop-v0")
+    other = build_packet_1(labelled, request_id="r", packet_id="p", market_set="loop-v0")
+    assert one == other
+
+
+def test_a_reply_that_drops_the_label_or_its_path_is_caught():
+    packet = packet2(undone(_handle(9_000.0, 2_000.0)))
+    prose = code_written_prose(packet)
+    said = (
+        "the Roth conversions add the most to the estate after heirs' tax on the "
+        "average-return path"
+    )
+    assert said in prose
+    sentence = (
+        f"the Roth conversions add the most to {GOAL}: with no conversions in these years, and "
+        "every other year left to the optimized plan's rules, that estate would be $9,000 lower."
+    )
+    assert sentence in prose
+    for reworded in (
+        prose.replace("on the average-return path: with no conversions", ": with no conversions"),
+        prose.replace("the Roth conversions add the most", "the withdrawal mix adds the most"),
+        # The rank said of the other change, this one named after it across a comma.
+        prose.replace(
+            sentence,
+            f"the withdrawal mix adds the most to {GOAL}, more than the Roth conversions, "
+            "which would leave that estate $9,000 lower if taken out.",
+        ),
+        # The rank denied.
+        prose.replace(
+            sentence,
+            f"the Roth conversions do not add the most to {GOAL}; taken out, that estate would "
+            "be $9,000 lower.",
+        ),
+        # The path far from the rank and the figure.
+        prose.replace(
+            sentence, "the Roth conversions add the most. That estate would be $9,000 lower."
+        ),
+    ):
+        verdict = output_guard(reworded, packet)
+        assert not verdict.passed
+        assert any("label:pre_ss" in str(c) for c in verdict.checks if not c.passed)
+
+
+def test_a_label_split_into_two_sentences_still_passes():
+    """The rank in one sentence and the figure in the next, either way round."""
+    packet = packet2(undone(_handle(9_000.0, 2_000.0)))
+    prose = code_written_prose(packet)
+    rank = f"the Roth conversions add the most to {GOAL}"
+    rest = (
+        "with no conversions in these years, and every other year left to the optimized "
+        "plan's rules, that estate would be $9,000 lower."
+    )
+    assert f"{rank}: {rest}" in prose
+    for reworded in (
+        prose.replace(f"{rank}: {rest}", f"{rank}. With {rest[len('with ') :]}"),
+        prose.replace(
+            f"Of the changes in these years, {rank}: {rest}",
+            f"With {rest[len('with ') :]} Of the changes in these years, {rank}.",
+        ),
+        prose.replace(
+            rank, "the most impactful change is the Roth conversions, on the average-return path"
+        ),
+    ):
+        verdict = output_guard(reworded, packet)
+        assert verdict.passed, [c for c in verdict.checks if not c.passed]
+
+
+def test_a_near_tie_said_with_a_rank_is_caught():
+    packet = packet2(undone(_handle(9_000.0, 9_300.0)))
+    prose = code_written_prose(packet)
+    tie = (
+        "Each taken out of these years, with every other year left to the optimized plan's "
+        f"rules, the Roth conversions and the withdrawal mix would lower {GOAL} by about the "
+        "same: $9,000 and $9,300."
+    )
+    assert tie in prose
+    for reworded in (
+        prose.replace(
+            tie,
+            f"The Roth conversions add the most to {GOAL}: $9,000, with the withdrawal mix a "
+            "similar $9,300.",
+        ),
+        prose.replace(tie, "The Roth conversions add the most here. " + tie),
+    ):
+        verdict = output_guard(reworded, packet)
+        assert not verdict.passed
+        assert any("tie_most:pre_ss" in str(c) for c in verdict.checks if not c.passed)
+    # "Neither adds the most" is no rank.
+    assert output_guard(
+        prose.replace(tie, tie + " Neither adds the most on its own."), packet
+    ).passed
+
+
+def test_the_no_label_disclosure_said_the_other_way_round_is_caught():
+    packet = packet2(undone(_handle(400.0, -2_000.0)))
+    prose = code_written_prose(packet)
+    said = (
+        "Where a phase names no change that adds the most, no single change taken out of its "
+        f"years would lower {GOAL} by more than $500."
+    )
+    assert said in prose
+    inverted = prose.replace(
+        said,
+        "In these years, every change taken out would lower the estate by more than $500, and "
+        "no change is shown.",
+    )
+    verdict = output_guard(inverted, packet)
+    assert not verdict.passed
+    assert any("label_none_every" in str(c) for c in verdict.checks if not c.passed)
+
+
+def test_the_account_lines_print_under_savings_held_and_are_never_must_say():
+    balances = dict(
+        tax_deferred_balance=[600_000.0 - 1_000.0 * i for i in range(30)],
+        roth_balance=[100_000.0 + 2_000.0 * i for i in range(30)],
+        taxable_balance=4.0,
+        hsa_balance=0.0,
+    )
+    comparison = phased(*_mixed_rows(**balances))
+    packet = packet2(comparison)
+    for claim in of_kind(packet, "phase"):
+        held = [line for line in claim.lines if line.line_id in rules.ACCOUNT_LINES]
+        assert held and not [line for line in held if line.must_say]
+    lines = phase_table(comparison).splitlines()
+    at = lines.index("| Savings held | $704,004 | $704,004 |")
+    assert lines[at + 1 : at + 4] == [
+        "| Of which pre-tax | $596,000 | $596,000 |",
+        "| Of which taxable (market value) | $4 | $4 |",
+        "| Of which Roth | $108,000 | $108,000 |",
+    ]
+    # Both plans hold no HSA money: no row.
+    assert "| Of which HSA |" not in "\n".join(lines)
+    assert lines[-1] == ACCOUNT_LEGEND
+    (status,) = [c for c in of_kind(packet, "disclosure") if c.statement == TAX_STATUS]
+    assert status.tag == "may_say" and TAX_STATUS not in code_written_prose(packet)
+    _guarded(packet)
+
+
+def test_the_code_words_hold_no_number_and_no_cause_word_and_replays_say_would():
+    assert not re.search(r"\d", TAX_STATUS) and not re.search(r"\d", METHOD)
+    for words in (TAX_STATUS, METHOD):
+        assert not re.search(r"\b(?:so|because|since|therefore|thus|hence|due to)\b", words, re.I)
+    for handle in (
+        _handle(9_000.0, 2_000.0),
+        _handle(100.0, 700.0, goal="spending", own=60_000.0),
+        _handle(9_000.0, 9_300.0),
+        _handle(400.0, -2_000.0),
+    ):
+        claim = phase_claim(packet2(undone(handle)), "pre_ss")
+        (link,) = [k for k in claim.links if k.link_id == effects.LINK_ID]
+        assert "would" in link.sentence
+        # "A year" only on a spending plan's effect.
+        assert (" a year less" in link.sentence) is (handle.goal == "spending")
+    # The one replay sentence without "would": a mix that takes nothing out, the phase's
+    # only test, says no figure, as the spec words it.
+    base = _thirty(pretax_withdrawal=_first(40_000.0))
+    optimized = _thirty(pretax_withdrawal=_first(20_000.0), roth_withdrawal=_first(20_000.0))
+    claim = phase_claim(
+        packet2(undone(FakeUndo(effect={(0, "withdrawals"): 0.2}), (base, optimized))), "pre_ss"
+    )
+    (link,) = [k for k in claim.links if k.link_id == effects.LINK_ID]
+    assert link.sentence == ALREADY_IN_ORDER and not re.search(r"\d", link.sentence)
+
+
+def test_the_effect_figures_are_after_heirs_tax_and_nothing_undone_is_before_it():
+    comparison = undone(_handle(9_000.0, 9_300.0))
+    packet = packet2(comparison)
+    (link,) = [k for k in comparison.links if k.link_id == effects.LINK_ID]
+    for claim in packet.claims:
+        for figure, role in zip(claim.figures, claim.roles, strict=True):
+            if role == "effect":
+                change = figure.name.rsplit("effect_", 1)[1]
+                assert figure.value == link.terms[change]
+            assert (
+                "undone" not in figure.name
+                and "before" not in figure.name.split(".")[-1]
+                or (claim.kind == "rollup")
+            )
+
+
 # real records ------------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent.parent
-RECORDS = ("IV-1_r0", "BU-1_r0", "BR-7_r3")
+RECORDS = ("IV-1_r0", "BU-1_r0", "BR-7_r3", "SR-1_r4", "SR-5_r10")
 
 
 @pytest.fixture(scope="module")
@@ -1672,3 +2128,107 @@ def test_the_worked_example_table(owl_packets):
         "Lifetime tax is lower: $280,981, against $353,805 under the base plan"
     )
     assert "for good after 2051" in rollup.statement
+
+
+def test_the_worked_example_labels_are_said_and_shown(owl_packets):
+    comparison, packet, _ = owl_packets["IV-1_r0"]
+    goal = "the estate after heirs' tax on the average-return path"
+    assert (
+        f"Of the changes in these years, the Roth conversions add the most to {goal}: with no "
+        "conversions in these years, and every other year left to the optimized plan's rules, "
+        "that estate would be $232,163 lower."
+    ) in phase_claim(packet, "pre_ss").statement
+    early = phase_claim(packet, "early_rmd").statement
+    assert re.search(
+        r"Roth conversions are higher: \$2,700 a year, against \$0 under the base plan\. Of the "
+        r"changes in these years, the Roth conversions add the most .* that estate would be "
+        r"\$9,549 lower\. These years' withdrawals already follow the optimized plan's "
+        r"fallback order\.",
+        early,
+    )
+    assert phase_claim(packet, "last_ten").statement.count(ALREADY_IN_ORDER) == 1
+    (once,) = [c for c in of_kind(packet, "disclosure") if "names no change" in c.statement]
+    assert once.statement == (
+        "Where a phase names no change that adds the most, no single change taken out of its "
+        f"years would lower {goal} by more than $500."
+    )
+    lines = phase_table(comparison).splitlines()
+    for row in (
+        f"| {LABEL_ROW} | Roth conversions: adds $232,163 | |",
+        f"| {LABEL_ROW} | Roth conversions: adds $9,549 | |",
+        f"| {LABEL_ROW} | None: withdrawals already in the fallback order | |",
+    ):
+        assert row in lines, row
+    comparison, packet, _ = owl_packets["BU-1_r0"]
+    assert not [c for c in of_kind(packet, "disclosure") if "names no change" in c.statement]
+    assert (
+        "Of the changes in these years, drawing more from pre-tax accounts and less from Roth "
+        "accounts than its fallback order would adds the most"
+    ) in phase_claim(packet, "last_ten").statement
+    assert f"| {LABEL_ROW} | Withdrawal mix: adds $37,089 | |" in phase_table(comparison)
+
+
+def test_the_worked_example_spending_label(owl_packets):
+    """SR-5_r10 (cashflow-phases.md), a plan judged at the most it can spend: before
+    Social Security the withdrawal mix adds $516 a year; the other four tested phases
+    name no change, and the disclosure takes its spending form."""
+    comparison, packet, _ = owl_packets["SR-5_r10"]
+    assert comparison.undo == "undo-1"
+    linked = [k.phase_id for k in comparison.links if k.link_id == effects.LINK_ID]
+    assert linked == [
+        p.phase_id
+        for p, c in zip(comparison.phases, comparison.changes, strict=True)
+        if effects.tested(c)
+    ]
+    assert len(linked) == 5
+    spend = "what the plan can spend a year on the average-return path"
+    first = phase_claim(packet, "pre_ss").statement
+    assert re.search(
+        rf"Of the changes in these years, [^.:]*adds the most to {re.escape(spend)}: with these "
+        r"years' withdrawals taken in the optimized plan's fallback order instead \(the RMD "
+        r"first, [^)]*\), and every other year left to its rules, it would be able to spend "
+        r"\$516 a year less\.",
+        first,
+    )
+    lines = phase_table(comparison).splitlines()
+    assert f"| {LABEL_ROW} | Withdrawal mix: adds $516 a year | |" in lines
+    assert lines.count(f"| {LABEL_ROW} | None adds more than $500 a year | |") == 4
+    (once,) = [c for c in of_kind(packet, "disclosure") if "names no change" in c.statement]
+    assert once.statement.endswith(f"would lower {spend} by more than $500 a year.")
+
+
+def test_the_worked_example_savings_by_account(owl_packets):
+    """SR-1_r4 (cashflow-phases.md, "Savings by account at each phase end")."""
+    comparison, _, _ = owl_packets["SR-1_r4"]
+    sections = {
+        re.match(r"(?:\d{4} to )?(\d{4})", s).group(1): s.splitlines()
+        for s in phase_table(comparison).split("| **")[1:]
+    }
+    want = {
+        "2030": [
+            "| Savings held | $572,069 | $561,734 |",
+            "| Of which pre-tax | $495,985 | $440,045 |",
+            "| Of which Roth | $63,666 | $109,272 |",
+            "| Of which HSA | $12,418 | $12,418 |",
+        ],
+        "2035": [
+            "| Savings held | $408,688 | $383,356 |",
+            "| Of which pre-tax | $394,748 | $246,782 |",
+            "| Of which taxable (market value) | $4 | $0 |",
+            "| Of which Roth | $0 | $122,637 |",
+            "| Of which HSA | $13,937 | $13,937 |",
+        ],
+        "2047": [
+            "| Savings held | $212,727 | $179,467 |",
+            "| Of which pre-tax | $194,344 | $0 |",
+            "| Of which Roth | $0 | $161,083 |",
+            "| Of which HSA | $18,383 | $18,383 |",
+        ],
+    }
+    for span, rows in want.items():
+        lines = sections[span]
+        at = lines.index(rows[0])
+        assert lines[at : at + len(rows)] == rows, span
+        assert not [r for r in lines[at + len(rows) :] if r.startswith("| Of which ")], span
+    # Both plans hold nothing at the end: no account row.
+    assert not [r for r in sections["2057"] if r.startswith("| Of which ") and "RMD" not in r]

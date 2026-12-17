@@ -604,8 +604,8 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
 
 def table_versions() -> dict:
     """What the run's manifest names (prompts, guard policy, packet version, weakness
-    library and contract, engine and its contract, comparison rules), and the scenario
-    library."""
+    library and contract, engine and its contract, comparison rules), the undo replays'
+    version and the scenario library."""
     from analyst_agent import Analyst
 
     manifest = Analyst(_deps()).manifest
@@ -620,8 +620,16 @@ def table_versions() -> dict:
         "simulator": _engines().simulator.version,
         "engine_contract": manifest.engine_contract,
         "comparison_rules": manifest.comparison_rules,
+        "undo": _undo_version(),
         "library": engine_versions()["library"],
     }
+
+
+def _undo_version() -> str:
+    """The undo replays' version (`Comparison.undo`), or ``off`` with the switch off."""
+    from analyst_agent.engines.owl.undo import UNDO_VERSION
+
+    return UNDO_VERSION if _engines().simulator.undo_replays else "off"
 
 
 def main(argv: list[str] | None = None) -> int:

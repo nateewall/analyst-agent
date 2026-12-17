@@ -164,8 +164,12 @@ class Comparison(Frozen):
     did not), and ``path_traces`` whether that detail was ``read``, ``off`` (the switch)
     or ``missing`` (the simulator keeps none, or no longer held it; None without path
     outcomes); ``placements`` where the weakness library places each weakness among the
-    phases; ``tags`` the weaknesses named in a phase. They are logged; nothing in the
-    explanation packet or the model's prompt reads them yet.
+    phases; ``tags`` the weaknesses named in a phase. ``undo`` is whether each changed
+    phase's most impactful change was sized by replaying the optimized plan with that
+    change taken out (the `replay` links): the undo reader's version where it was,
+    ``off`` (the switch) or ``missing`` (the simulator has no reader, could not replay
+    the plan, or its replay did not reproduce the published estate); None without
+    phases. They are logged; packet 2 reads them.
     """
 
     plan_id: str
@@ -183,6 +187,8 @@ class Comparison(Frozen):
     placements: tuple[WeaknessPlacement, ...] = ()
     tags: tuple[WeaknessTag, ...] = ()
     comparison_rules: str | None = None
+    # Not in any published shape; a log written before step 5b loads with None.
+    undo: str | None = None
 
     def metric(self, name: str) -> MetricChange:
         return next(m for m in self.metrics if m.metric == name)

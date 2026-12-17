@@ -159,11 +159,12 @@ def test_the_yearly_rows_reach_neither_the_packet_nor_the_model():
         "placements",
         "tags",
         "comparison_rules",
+        "undo",
     }
     assert after.comparison.model_dump(exclude=phase_fields) == before.comparison.model_dump(
         exclude=phase_fields
     )
-    assert after.comparison.phases and after.comparison.comparison_rules == "phases-0.2"
+    assert after.comparison.phases and after.comparison.comparison_rules == "phases-0.3"
     assert not before.comparison.phases and before.comparison.comparison_rules is None
     assert after.text == before.text
     assert [m.content for m in model.seen[0]] == [m.content for m in plain_model.seen[0]]

@@ -14,7 +14,9 @@ from .. import formatting
 from ..contracts import Better, Unit
 from ..contracts.phases import BracketReading, LineChange, LineGroup, LineUnit, Moved
 
-COMPARISON_RULES_VERSION = "phases-0.2"
+# phases-0.3 (step 5b): the most impactful label in each changed phase (`effects`) and the
+# four account lines under Savings held at each phase end.
+COMPARISON_RULES_VERSION = "phases-0.3"
 
 LABELS = {
     "pre_ss": "Pre-Social Security years",
@@ -55,6 +57,29 @@ ESTATE_TOL = 0.01
 # balance before of more than a thousand dollars.
 SHARE_TOL = 1e-4
 SHARE_BALANCE = 1_000.0
+
+# The most impactful label (`effects`). A change labels a phase when taking it out of the
+# phase's years would lower the plan's goal by more than the dollar floor (a year, on a
+# plan judged at the most it can spend); two changes above it within the floor of each
+# other are about the same. A withdrawal mix whose replay draws within a dollar a year of
+# the plan on each account, and moves the goal by under a dollar, takes nothing out.
+EFFECT_FLOOR = DOLLAR_FLOOR
+NEAR_TIE = DOLLAR_FLOOR
+NOTHING_OUT = 1.0
+
+# Savings by account at each phase end, under Savings held: shown since the owner ruled
+# the heirs' tax rate a key assumption the disclosure may state (2026-12-17). With False
+# they are built and checked in tests only, and no phase carries them.
+ACCOUNT_SPLIT_SHOWN = True
+# (line id, the row's end-of-year balance), in the order Savings held adds them.
+ACCOUNT_BALANCES = (
+    ("held_taxable", "taxable_balance"),
+    ("held_pretax", "tax_deferred_balance"),
+    ("held_roth", "roth_balance"),
+    ("held_hsa", "hsa_balance"),
+)
+# Their display order, under Savings held.
+ACCOUNT_LINES = ("held_pretax", "held_taxable", "held_roth", "held_hsa")
 
 # Links. Ordinary income is the sum of these parts, each rounded to the cent like the
 # total, so a year's parts add to it within half a cent for each of the seven values;

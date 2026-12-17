@@ -191,6 +191,8 @@ def phase_change(
         )
         for line_id, group, unit in rules.LINES
     )
+    if rules.ACCOUNT_SPLIT_SHOWN:
+        lines += account_lines(phase, base_rows, optimized_rows)
     by_id = {line.line_id: line for line in lines}
     bracket = bracket_change(b, o)
     decided = [by_id[k] for k in rules.DECISION if by_id[k].moved != "same"]
@@ -205,6 +207,44 @@ def phase_change(
         impact_moved=bracket.moved != "same" or any(by_id[k].moved != "same" for k in rules.IMPACT),
         swaps=swaps(phase, base_rows, optimized_rows, need=need),
     )
+
+
+def account_lines(
+    phase: Phase, base_rows: Sequence[TaxYear], optimized_rows: Sequence[TaxYear]
+) -> tuple[LineChange, ...]:
+    """What each kind of account holds at the end of the phase's last year, on both plans
+    (group ``running``, like Savings held), in display order. They add to Savings held
+    to the cent at every phase end, on both plans (`check_accounts`)."""
+    last = phase.first_plan_year + phase.years - 1
+    b, o = base_rows[last], optimized_rows[last]
+    by_id = {
+        line_id: rules.line(
+            line_id,
+            "running",
+            "dollars",
+            getattr(b, field),
+            getattr(o, field),
+            phase.years,
+            per_year=False,
+            floor=rules.floor_of("running", "dollars"),
+        )
+        for line_id, field in rules.ACCOUNT_BALANCES
+    }
+    lines = tuple(by_id[line_id] for line_id in rules.ACCOUNT_LINES)
+    check_accounts(phase, lines, held=(phase.base.savings_held, phase.optimized.savings_held))
+    return lines
+
+
+def check_accounts(phase: Phase, lines: Sequence[LineChange], *, held: tuple[float, float]) -> None:
+    """The account lines add to Savings held within a cent on both plans."""
+    by_id = {line.line_id: line for line in lines}
+    for subject, total in zip(("base", "optimized"), held, strict=True):
+        parts = sum(getattr(by_id[line_id], subject) for line_id, _ in rules.ACCOUNT_BALANCES)
+        if abs(parts - total) > rules.CENT:
+            raise PhaseInputError(
+                f"the {subject} plan's accounts at the end of {phase.last_year} "
+                f"({parts:.2f}) do not add to its savings held ({total:.2f})"
+            )
 
 
 def swaps(

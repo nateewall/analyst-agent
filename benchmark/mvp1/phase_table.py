@@ -72,6 +72,10 @@ LINE_NAMES = {
     "pretax_entering": "Pre-tax balance entering",
     "tax_paid_to_date": "Tax paid to date",
     "savings_held": "Savings held",
+    "held_pretax": "Of which pre-tax",
+    "held_taxable": "Of which taxable (market value)",
+    "held_roth": "Of which Roth",
+    "held_hsa": "Of which HSA",
 }
 # The spec's worked examples, printed figure for figure.
 EXAMPLES = ("IV-1_r0", "BU-1_r0", "BR-7_r3")

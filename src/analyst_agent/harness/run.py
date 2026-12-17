@@ -28,11 +28,11 @@ from ..agent.prompts import render_prompt
 from ..agent.spend import SpendStop
 from ..contracts import OptimizeResult, PlanResponse, RunRecord, SimulateResult, Subject
 from ..engines import CannotRepresent
-from ..engines.base import path_trace_of
+from ..engines.base import path_trace_of, undo_replays_of
 from ..explain.claims import build_packet
 from ..explain.guard import GuardDecision, output_guard
 from ..explain.render import standard_honest_reply
-from ..phases import PhaseInputError, from_runs, tags
+from ..phases import PhaseInputError, effects, from_runs, tags
 from ..phases.rules import COMPARISON_RULES_VERSION
 from ..placeholders import MARKET_SETS, METRICS
 from ..weaknesses import PlanSubject, compare
@@ -51,6 +51,25 @@ def _path_traces(simulator, traces, base_sim: RunRecord, optimized_sim: RunRecor
     if all(t is not None for t in traces):
         return "read"
     return "off" if getattr(simulator, "path_tax_detail", None) is False else "missing"
+
+
+def _undo(
+    simulator, plan, solution: OptimizeResult, market, phases, optimized_sim: RunRecord
+) -> tuple[tuple, str]:
+    """The most impactful label's ``replay`` links and the comparison's ``undo``:
+    ``off`` with no link where the simulator's switch is off; otherwise the links
+    `phases.effects.undo_links` makes from the simulator's undo replays (``missing``
+    where it has none). The replays are held for this call only."""
+    if getattr(simulator, "undo_replays", None) is False:
+        return (), "off"
+    handle = undo_replays_of(simulator, plan, solution, market)
+    estate = optimized_sim.simulate.estate
+    return effects.undo_links(
+        phases.phases,
+        phases.changes,
+        handle,
+        estate_after=None if estate is None else estate.after_heirs_tax,
+    )
 
 
 def _handoff(error: CannotRepresent) -> dict[str, Any]:
@@ -327,12 +346,15 @@ class Harness:
             tagged = tags.judge(
                 comparison.weaknesses, placements, phases.phases, phases.changes, phases.links
             )
+            # Each changed phase's most impactful change, sized by replaying the
+            # optimized plan with it taken out of the phase's years.
+            replays, undo = _undo(simulator, plan, solution, market, phases, simulated)
             comparison = comparison.model_copy(
                 update={
                     "phases": phases.phases,
                     "changes": phases.changes,
                     "rollup": phases.rollup,
-                    "links": phases.links,
+                    "links": phases.links + replays,
                     "path_evidence": phases.path_evidence,
                     "path_traces": _path_traces(
                         simulator, traces, runs[state.base_simulation], simulated
@@ -340,6 +362,7 @@ class Harness:
                     "placements": placements,
                     "tags": tagged.tags,
                     "comparison_rules": COMPARISON_RULES_VERSION,
+                    "undo": undo,
                 }
             )
         # Sums and year counts, never averages.

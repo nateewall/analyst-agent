@@ -165,7 +165,7 @@ def test_the_serving_label_goes_on_the_manifest():
 # without its descriptions). A shape that changes without a new version fails here:
 # give the contract a new version and record the new digest.
 PUBLISHED = {
-    "engines": ("0.5.0", "8e35beedb34f8710"),
+    "engines": ("0.6.0", "8e35beedb34f8710"),
     "weaknesses": ("0.5.0", "dda77903a6c5d36e"),
     "llm_gateway": ("draft-1", "ff0755e615597242"),
 }
@@ -188,7 +188,9 @@ def test_a_published_contract_changes_shape_only_with_its_version(capsys):
     # A supplied weakness library reads PlanSubject, the simulation included: the rows
     # added to SimulateResult in engine contract 0.4.0 also made weakness contract 0.2.0,
     # and the path outcomes and estate of engine contract 0.5.0 made weakness 0.4.0. The
-    # optional placement among the cashflow phases made weakness 0.5.0.
+    # optional placement among the cashflow phases made weakness 0.5.0. Engine contract
+    # 0.6.0 adds the simulator's optional undo reader, a method and not a shape, so its
+    # digest is unchanged.
     assert main(["contracts"]) == 0
     published = json.loads(capsys.readouterr().out)
     for name, expected in PUBLISHED.items():

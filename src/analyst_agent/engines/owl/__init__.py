@@ -56,6 +56,7 @@ from ..base import ENGINE_CONTRACT_VERSION, CannotRepresent, Engines, PathTrace
 from . import clock, market
 from .case import OWL_SCHEMA, OwlCase
 from .core import NotSettled, OwlCore
+from .undo import OwlUndo
 
 OWL_VERSION_PIN = "2026.11.19"
 # The adapter's own version: it decides how Owl's output becomes figures, so a change
@@ -72,6 +73,9 @@ OWL_VERSION_PIN = "2026.11.19"
 # (SimulatedPaths) and the estate on the mean path, each yearly row says whether its year
 # is funded within the success tolerance, and the simulator keeps each path's tax to date
 # and savings behind the tax-detail switch (path_trace). No figure changes.
+# (Cashflow phases, step 5b: the simulator also replays the optimized plan with one change
+# taken out of some years, behind its own switch (undo_reader, undo.py, version
+# undo.UNDO_VERSION). No figure changes, so the adapter's version stays.)
 ADAPTER_VERSION = "8"
 # The replay's own version, on the simulator's: the rules revision (replay.RULE_REVISION),
 # with the base plan's fixed order and the rescue of a path within the solve's precision.
@@ -186,9 +190,16 @@ class OwlSimulator:
     # Simulations whose trace is kept: a run simulates both plans once.
     TRACES = 4
 
-    def __init__(self, cores: _Cores, version: str, path_tax_detail: bool = True) -> None:
+    def __init__(
+        self,
+        cores: _Cores,
+        version: str,
+        path_tax_detail: bool = True,
+        undo_replays: bool = True,
+    ) -> None:
         self._cores, self.version = cores, version
         self.path_tax_detail = path_tax_detail
+        self.undo_replays = undo_replays
         self._traces: OrderedDict[tuple, PathTrace] = OrderedDict()
         self._lock = threading.Lock()
 
@@ -247,6 +258,22 @@ class OwlSimulator:
         bank = market.bank_for(market_set, core.horizon())
         with self._lock:
             return self._traces.get((plan_version(plan), strategy.fingerprint, bank.fingerprint))
+
+    def undo_reader(
+        self, plan: PlanDocument, solution: OptimizeResult, market_set: MarketSet
+    ) -> OwlUndo | None:
+        """The optimized plan's undo replays (`undo.OwlUndo`); None when the switch is
+        off or the replay cannot carry this strategy. ``market_set`` is not read: the
+        replays are on the average-return path."""
+        if not self.undo_replays:
+            return None
+        core = self._cores.get(plan)
+        try:
+            strategy = self._strategy(core, solution)
+            core.check_first_year(strategy)
+            return OwlUndo(core, strategy, solution.objective)
+        except (CannotRepresent, SolveFailed):
+            return None
 
 
 def _simulated_paths(outcome) -> SimulatedPaths:
@@ -418,7 +445,9 @@ def owl_engines(settings: object | None = None) -> Engines:
     cores = _Cores(version)
     return Engines(
         optimizer=OwlOptimizer(cores, version),
-        simulator=OwlSimulator(cores, simulator_version, settings.path_tax_detail),
+        simulator=OwlSimulator(
+            cores, simulator_version, settings.path_tax_detail, settings.undo_replays
+        ),
         contract_version=ENGINE_CONTRACT_VERSION,
         counterfactual=OwlCounterfactualEngines(cores, version, simulator_version),
         planning_date=day.isoformat() if day else None,

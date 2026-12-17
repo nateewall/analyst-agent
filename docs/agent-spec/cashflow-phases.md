@@ -7,7 +7,8 @@ reply, built beside packet 1 and not yet served; see the plan) are built and the
 not. The owner's three additions of 2026-12-17 (a most impactful label in each phase, the
 change that costs heirs the most in the strongest markets, and savings by account at each
 phase end) are designed under [Labels](#labels-the-most-impactful-change-the-strongest-markets-savings-by-account)
-as build steps 5b and 5c, and are not built.
+as build steps 5b and 5c. Step 5b, the label and savings by account, is built into packet
+2; step 5c, the strongest markets, is not.
 It changes how the analyst agent's explanation is organised on the Owl prototype (MVP1).
 [`README.md`](README.md) is the spec of what runs today; the build steps for this design
 are in [`cashflow-phases-plan.md`](cashflow-phases-plan.md). Where this page and the
@@ -630,8 +631,10 @@ On 2026-12-17 the owner asked for three additions:
 
 This section is the design for all three. It came from three independent proposals, a
 judge's merge, an adversarial review and a second measurement on the 252 plans. It is
-build steps 5b and 5c of the plan, before step 6. Nothing in it is built. The owner's
-decisions it needs are listed [at its end](#decisions-these-additions-need).
+build steps 5b and 5c of the plan, before step 6. Step 5b, the label and savings by
+account, is built (2026-12-17) into packet 2, beside packet 1 and not served; step 5c,
+the strongest markets, is not. The owner's decisions it needs are listed
+[at its end](#decisions-these-additions-need).
 
 In short:
 
@@ -755,8 +758,8 @@ after the phase's decision sentences and the base plan's order, and before the i
 | --- | --- | --- |
 | Label, conversions | "Of the changes in these years, the Roth conversions add the most to {goal}: with no conversions in these years, and every other year left to the optimized plan's rules, that estate would be {E} lower." On a spending plan: "…, it would be able to spend {E} a year less." | Must-say. Anchor: {E}. Required phrase: the change's noun with "the most" (or "most impactful") and "average-return path", in the phase's section |
 | Label, withdrawal mix | "Of the changes in these years, {withdrawal phrase} adds the most to {goal}: with these years' withdrawals taken in the optimized plan's fallback order instead (the RMD first, then taxable, then pre-tax, then the HSA for medical costs, then Roth, then the rest of the HSA), and every other year left to its rules, that estate would be {E} lower." | As above |
-| Label, not the lead (115 phases) | First the labelled line, in the line shape: "Roth conversions are higher: {o} a year, against {b} under the base plan." Then the label sentence. Where taking the lead's own change out moves the goal by $500 or less (73), code adds: "Taking these years' withdrawal mix out instead would change it by $500 or less." Where that mix takes nothing out (25 of the 73), it adds instead: "These years' withdrawals already follow the optimized plan's fallback order." | The line's two figures are must-say. The added sentence is may-say |
-| Near tie (1) | "Each taken out of these years, with every other year left to the optimized plan's rules, the Roth conversions and {withdrawal phrase} would lower {goal} by about the same: {E1} and {E2}." | Must-say, both anchored |
+| Label, not the lead (115 phases) | First the labelled line, in the line shape: "Roth conversions are higher: {o} a year, against {b} under the base plan." Then the label sentence. Where taking the lead's own change out moves the goal by $500 or less (73), code adds: "Taking these years' withdrawal mix out instead would change it by no more than $500." Where that mix takes nothing out (25 of the 73), it adds instead: "These years' withdrawals already follow the optimized plan's fallback order." | The line's two figures are must-say. The added sentence is may-say |
+| Near tie (1) | "Each taken out of these years, with every other year left to the optimized plan's rules, the Roth conversions and the withdrawal mix would lower {goal} by about the same: {E1} and {E2}." The tie names "the withdrawal mix", not the withdrawal phrase, whose own "would" would run into the sentence's | Must-say, both anchored |
 | None, in the phase (321) | "No single change taken out of these years would lower {goal} by more than $500{ a year}." Where the phase's only test is a mix that takes nothing out (24): "These years' withdrawals already follow the optimized plan's fallback order." | May-say |
 | None, once per plan (140 plans) | "Where a phase names no change that adds the most, no single change taken out of its years would lower {goal} by more than $500{ a year}." | Must-say once. Number: "$500" |
 | Method, once per reply with a label | "To size a change, the optimized plan is replayed with that change taken out of those years and every other year left to its rules, which set each year's conversions and withdrawals as shares of what each account holds. Taking a change out can also change later years. The effects of separate changes do not add up." | May-say. The table's legend carries it too |
@@ -811,6 +814,51 @@ phase has no row. The legend, printed by code:
 > spend, to what it can spend a year). The figure is how much lower that would be with
 > the change taken out of those years and every other year left to the optimized plan's
 > rules. The effects of separate changes do not add up.
+
+**As built in step 5b.**
+
+- The reader is `engines.base.UndoReplays`, reached through `undo_replays_of`; Owl's is
+  `engines/owl/undo.py`, version `undo-1`, and the stub has none. The switch is
+  `ANALYST_AGENT_UNDO_REPLAYS` (`Settings.undo_replays`), on by default. The compare step
+  adds one link a tested phase, `undo_effect`, of grade `replay`, whose terms are keyed
+  by change and never by a year; `phases.effects.outcome` reads the label back from
+  them, so the packet and the table read the same thing. `Comparison.undo` holds
+  `undo-1`, `off` or `missing`.
+- `missing`, with no link and nothing said: no reader, no estate from the engine, the
+  self-check off by more than the cent's rounding (`phases.rules.CENT`), or a plan judged
+  at its need that the replay with nothing taken out does not fund.
+- A fifth outcome, **short**: on a plan judged at its need, taking a change out leaves
+  the average-return path short of the need, so the two estates do not compare. Nothing
+  is said and the table prints no row; the phase is not counted as none.
+- The required phrase names the change as what ranks first: its noun and then "adds the
+  most" (or "most impactful"), or the rank, "is" and then the noun, in one clause with no
+  comma, no negation and no noun of the other change between them. So a reply that ranks
+  the other change, names this one only after the rank across a comma, or denies the rank
+  fails it. With it, "average-return path" and the effect's figure, all within two
+  sentences in a row, one of which holds the figure or the rank: a reply may split the
+  label sentence in two either way round. A near tie forbids a rank beside its figures
+  ("neither adds the most" is no rank), and the once-per-plan disclosure forbids "every
+  change … more than $500".
+- The method and the tax status sentences are may-say claims of their own, after the
+  must-say disclosures, so the code-written reply does not say them; the method stays in
+  the table's legend.
+- The not-the-lead sentence says "would change it by no more than $500". "By $500 or
+  less" read to `placeholder-2` as the size of a change, and where a plan's own line is
+  $500 too (five plans) it failed `plan_attribution`.
+- The table's label row keeps its text under the Optimized column, as above.
+  `placeholder-2` reads a table's cells as the plans' own figures. Where a plan's own
+  line is $500, it reads the "$500" of "None adds more than $500" as the optimized
+  plan's; on the near tie it reads the row's name beside the two figures as a rank. The
+  code-written reply with the table fails it on 105 plans, against 97 at step 5's
+  commit: of the 8 new, 7 are the "$500" and one, IV-1_r6, the near tie. Of the 97, 94
+  are a figure in one plan's column, a count such as a bracket's years, a rate or a
+  dollar figure, that the guard also finds given to the other plan (`plan_attribution`);
+  the rest are three `number_provenance` failures and IV-5_r4's `direction_words`. The
+  guard of step 6 reads a table by section and measure, which is where these are
+  closed.
+- Counted on the 252 plans in [the plan's recount](cashflow-phases-plan.md#step-5bs-recount):
+  643 labelled phases, the near tie among them, against the 644 designed; the one
+  fewer is a spending plan's effect at the floor itself.
 
 ### The change that costs heirs the most in the strongest markets
 
@@ -1004,14 +1052,22 @@ The legend:
 > year; the taxable account at market value. The parts may not add to Savings held
 > because of rounding.
 
+**As built in step 5b.** The lines and their counts are as above, cell for cell, on all
+252 plans, and the four parts add to Savings held to the cent at every phase end. The
+rounded parts miss the printed Savings held by $1 or $2 on 655 plan sides: the table
+rounds halves up, where the count above rounded them to even. The readers of the heirs'
+tax rate in `label_table` find, without the split, the same 38 plans on the base plan's
+side (21 by the HSA, 17 by the pre-tax account), and one optimized plan's side, BU-5_r3's,
+which the count above did not read; with it, 193 base plan sides.
+
 ### What a reader could work out, with these additions
 
 | Route | Status | Control |
 | --- | --- | --- |
 | The heirs' tax rate, from the account lines | Open to within 0.5% on 182 of the 194 plans above, once any phase end's split prints (on 5 more the estimate is further off, and 7 could not be evaluated). About 38 of them are open today, without the split | Ruled disclosable (decision L1, 2026-12-17), so the lines print. `label_table`'s reader check still models the three readers and reports them |
 | The heirs' tax rate, from a change's effect | An undone plan's estate before heirs' tax would give it exactly; the effects are after heirs' tax only. Approximate routes through last-ten conversions need growth and the conversion's own tax, like today's | No undone figure before heirs' tax is held in any claim, link or log, and a test scans the claims for it. The rest closes with the ruling |
-| One year's figure in a tagged phase | A reader can solve one year's pre-tax outflow in a two-year tagged phase from the printed pre-tax balances entering it and the next phase, with a growth rate taken from other printed figures. Today, without the split, the growth comes from Savings held less the next phase's pre-tax entering, across a phase with no other flows: 17 of the 34 plan sides in such phases, to a median $3,432 (within $1,000 on 4). With the split, the growth also comes from printed HSA balances: 29 sides, a median $3,298 (within $1,000 on 4). So the route exists in packet 2 as built | Under this page's rule a year that can be worked out counts as shown. `tag_table`'s reader check gains this route in step 5b, with the growth taken both ways, with or without the split. Its test is whether the solved year brings a reader's bound on a rule's line inside the reader check's margin. Where it does, that phase is treated like a one-year phase: it carries no tag |
-| Tax bracket usage's dollar line, from what the taxable and Roth accounts open a year with | Exists today in a looser form: Savings held less the next phase's pre-tax entering gives taxable plus Roth plus HSA. The split tightens it by the HSA. On 56 plans (64 years) none comes inside the reader check's margin | `tag_table`'s reader check gains this bound, both forms, the tighter taken, at packet 2's precision. It is built in step 5b whether or not the split prints |
+| One year's figure in a tagged phase | A reader can solve one year's pre-tax outflow in a two-year tagged phase from the printed pre-tax balances entering it and the next phase, with a growth rate taken from other printed figures. Today, without the split, the growth comes from Savings held less the next phase's pre-tax entering, across a phase with no other flows: 17 of the 34 plan sides in such phases, to a median $3,432 (within $1,000 on 4). With the split, the growth also comes from printed HSA balances: 29 sides, a median $3,298 (within $1,000 on 4). So the route exists in packet 2 as built | Under this page's rule a year that can be worked out counts as shown. `tag_table`'s reader check gains this route in step 5b, with the growth taken both ways, with or without the split. Its test is whether the solved year brings a reader's bound on a rule's line inside the reader check's margin. Where it does, that phase is treated like a one-year phase: it carries no tag. Built: it passes; a reader can solve a year on 3 plans |
+| Tax bracket usage's dollar line, from what the taxable and Roth accounts open a year with | Exists today in a looser form: Savings held less the next phase's pre-tax entering gives taxable plus Roth plus HSA. The split tightens it by the HSA. On 56 plans (64 years) none comes inside the reader check's margin | `tag_table`'s reader check gains this bound, both forms, the tighter taken, at packet 2's precision. It is built in step 5b whether or not the split prints. Built: it passes; a reader who knows only how many years were counted, and in which tagged phases, can form the bound on 7 plans |
 | Market-set seeds and calibration | Never read or said. The groups are named by rank and count ("the 100 of the 1,000"), never by a return level, a cut-off, a path index or the group's average return | No reading value, path index or return level in any claim, link, log or table |
 | Stress shock sizes | The groups are chosen by realized return and are never described as, or compared with, the stress paths | — |
 | Path tolerance and search settings | The rescue counts as funded, as in the published figures; no tolerance is stated. On spending plans only differences of two searches are printed | Kept in code and tests |

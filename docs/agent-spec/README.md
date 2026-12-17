@@ -11,16 +11,17 @@ weakness changed, and which weaknesses remain. The engines do the math, a suppli
 weakness library measures the weaknesses, code compares the plans and writes the
 claims, and the model only words them.
 
-A redesign of the explanation, approved in outline and built through its step 5 (the
-engine's path outcomes, the phases, the weakness tags, the links and packet 2, which is
-built but not yet served), organises it by cashflow phase: what the optimized plan changed in each phase, what that did to income,
+A redesign of the explanation, approved in outline and built through its step 5b (the
+engine's path outcomes, the phases, the weakness tags, the links, packet 2, and in each
+phase the most impactful change and savings by account; packet 2 is built but not yet
+served), organises it by cashflow phase: what the optimized plan changed in each phase, what that did to income,
 brackets, tax and the plan's cover, and weaknesses as tags on those changes. See
 [`cashflow-phases.md`](cashflow-phases.md) for the design and
 [`cashflow-phases-plan.md`](cashflow-phases-plan.md) for the build plan. The owner's three
 additions of 2026-12-17 (the most impactful change in each phase, the change that costs
 heirs the most in the strongest markets, and savings by account at each phase end) are
-designed there as build steps 5b and 5c. Until it is built, this page describes what
-runs.
+designed there as build steps 5b and 5c; step 5b is built and step 5c is not. Until it
+is all built, this page describes what runs.
 
 ## Scope
 
@@ -184,8 +185,23 @@ is read from each path's tax and savings, which the simulator keeps behind the s
 the harness reads after the run; the traces are never logged. With the switch off, or a
 trace the simulator no longer holds, the evidence holds counts only, and `path_traces`
 says which (`read`, `off` or `missing`); with no path outcomes there is no evidence.
+Since build step 5b each phase's lines include the four accounts' balances at its end
+(taxable, pre-tax, Roth and the HSA, in today's dollars), which must add to Savings held
+within a cent on both plans or the run fails; and `links` holds, for each changed phase
+whose Roth conversions or withdrawal mix moved, an `undo_effect` link of grade `replay`:
+the optimized plan replayed on the average-return path with that change taken out of the
+phase's years and every other year left to its rules, and how much less of the plan's
+goal (the estate after heirs' tax, or on a spending plan the yearly spending) it then
+reaches. Its terms are keyed by change and never by a year, and it passes when one
+change adds the most, or two about the same (a near tie), by more than $500 (see
+[the label](cashflow-phases.md#the-most-impactful-change-in-each-phase)). The replays
+come from the simulator's optional reader (`engines.base.UndoReplays`, read with
+`undo_replays_of`), behind `ANALYST_AGENT_UNDO_REPLAYS` (on by default; off changes no
+engine figure and gives no label), and `Comparison.undo` names the reader's version, or
+says `off` or `missing`. An undone plan's rows, balances and estate before heirs' tax are
+never logged.
 What each metric reading is said as, and with what, is `phases.readings` (not logged; the packet reads it from build step 5). `comparison_rules`
-names the rules they were built by (`phases-0.2`); with no rows, as on the stub, the
+names the rules they were built by (`phases-0.3`); with no rows, as on the stub, the
 others are empty and it is None. The two plans' rows must agree on the year, the ages and
 the need in every year, the path outcomes must cover the same paths and the same stress
 paths, a trace must hold every path and year of its plan, and the estate must
@@ -270,7 +286,7 @@ factory. Every implementation must:
 
 `tests/contract/test_engine_contract.py` checks these against whichever engines are
 configured, with no figures named, so it passes unchanged on the stub, Owl and the
-supplied engines. The engine contract is version 0.5.0. A simulator may also report
+supplied engines. The engine contract is version 0.6.0. A simulator may also report
 `SimulateResult.empty_account_draws` (see Owl below); it is optional and logged only.
 
 Since contract 0.4.0 a simulator may also report `SimulateResult.yearly`: the plan's
@@ -355,6 +371,20 @@ weakness contract moved with it (0.4.0), because the subject a weakness library 
 embeds the simulation. The engine's version is
 owl-2026.11.19+adapter8+replay5-v0hb0hr20261210: neither rule changed, and every
 figure is the same as before.
+
+Since contract 0.6.0 (cashflow phases, build step 5b) a simulator may also replay the
+optimized plan on its average-return path with one change, its Roth conversions or its
+withdrawal mix, taken out of some years and every other year left to its own rules
+(`engines.base.UndoReplays`, read through its `undo_reader`; see `undo_replays_of`). The
+comparison reads it for each phase's most impactful label, and the harness drops it after
+the comparison step; nothing it returns is on a result. A simulator without it is never
+asked, and no published shape changed. Owl's (`engines/owl/undo.py`, version `undo-1`)
+rebuilds the optimized plan's replay rules and sets the conversions, or the planned
+taxable, pre-tax and Roth withdrawals, to nothing in those years, so a year without its
+withdrawals is met by the rule's own fallback order; on a plan judged on spending it
+finds the most the path can spend a year by the replay's own bisection. It is kept behind
+`ANALYST_AGENT_UNDO_REPLAYS` (on by default). Owl's `simulate` and every figure it reports
+are unchanged.
 
 An engine package that supports scenarios also sets `Engines.counterfactual`, so one
 plug-in serves the counterfactual tools too. Its base scenario must reproduce
@@ -1177,6 +1207,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-17 | Cashflow phases, build step 5. Packet 2 is built beside packet 1 and not served: `explain.packet2.build_packet2` adds a claim per phase (its span, lead decision, the base plan's order for those years, impact, the causes code tested, the lines that moved and the weaknesses tagged there), the roll-up, a stress claim for each stress reading said, what reads worse with its cause or the no-cause sentence, and each weakness's closing; every line in one shape, "{Noun} is higher: {optimized}, against {base} under the base plan." (`explain.lines`). `explain.table.phase_table` prints every line of every phase, and `render.code_written_reply` is the must-say claims in code's words followed by that table. `Claim` gains optional `phase_id`, `span`, `lines`, `links` and `tags`, which packet 1's claims leave out of their JSON when unset, and `Line` is new; packet 1 is unchanged on every record, and the harness, prompts and guard `placeholder-2` are as they were. The base plan's order and the HSA rule are the replay's words (`RuleWords`), and a comparison with phases needs them. No single year's figure is printed in a tagged phase. `benchmark/mvp1/packet2_table.py` over the 252 records: 1,001 must-say phase claims (the design's 998 and three where only years short or paths funded moved); the prose must hold a median of 43 numbers (90th percentile 62, most 72) against packet 1's 11 (16, 22), the phases and the roll-up adding 28 (35, 40), a little more than designed, and the stress claims' funded counts most of the rest; the payload a model would be sent grows from a median of 2,500 characters to 11,138; the code-written prose passes `placeholder-2` on 251 plans (IV-5_r4 fails on a value coincidence, step 6's work); no protected term, rule's line or single-year figure in a tagged phase leaks. An adversarial review found 23 issues, all confirmed; 19 are fixed (among them: a larger severity or stress forbids "worse" and "better" both, pronouns and negation included; the counts each plan alone funds carry the plan's role, so a swap is caught; a one-year phase is worded as one year; the base plan's RMD-first order is required once; heirs' tax on the average-return path's estate is its own pair of dollar figures, with no rate while the owner's decision is open), 2 in part, and the rest are step 6's (`docs/agent-spec/cashflow-phases-plan.md`) |
 | 2026-12-17 | Cashflow phases: the owner's three additions are designed as build steps 5b and 5c in `cashflow-phases.md` and its plan, and nothing runs differently. In each changed phase, a most impactful label: the change (the Roth conversions, or the withdrawal mix) whose removal from those years, with every other year left to the optimized plan's rules, lowers the plan's goal on the average-return path the most, by more than $500 (644 of the 965 changed phases). Where the optimized plan leaves heirs less, path by path, on the 100 of the 1,000 paths with the highest returns on its own mix (75 plans), a claim that says so path by path and, on 64, names the change that costs heirs the most there, never called a risk. And four account lines under Savings held at each phase end, which wait for the owner's ruling on the heirs' tax rate because they let a reader work it out (packet 2 as built already lets a reader do so on about 38 plans, a residual put to the owner). A third grade of cause, `replay`, is proposed for the first two; the decisions they need are listed in the design |
 | 2026-12-17 | The owner ruled the heirs' tax rate a key assumption the disclosure may state, so savings by account prints at every phase end (the cashflow-phases spec's decision L1 a), and adopted the `replay` grade for the most impactful label, worded as a replay that leaves every other year to the optimized plan's rules (L2 a). On the word to start build step 5b, the recommended options of L3 to L7, L13 and L14 were taken and stay open to change |
+| 2026-12-17 | Cashflow phases, build step 5b. In each changed phase whose Roth conversions or withdrawal mix moved, the optimized plan is replayed on the average-return path with each change taken out of the phase's years and every other year left to its rules (`engines.base.UndoReplays`, Owl's `undo-1`, behind `ANALYST_AGENT_UNDO_REPLAYS`); the change that lowers the plan's goal the most, by more than $500 (a year, on a spending plan), is the phase's most impactful, a link of grade `replay` (`undo_effect`, terms keyed by change) that packet 2 says and the phase table prints in its own row, with a near tie, a no-label sentence and a once-per-plan disclosure; the method and the tax status are may-say. Each phase end prints the four accounts under Savings held, which must add to it to the cent (the owner's ruling L1 a). Engine contract 0.6.0 (no shape changed), comparison rules `phases-0.3`, packet 2's claims at version 3 (`PACKET2_VERSION`); `simulate` and every figure it reports are unchanged, and the phase, tag, worse and packet tables moved only where lines were added. `benchmark/mvp1/label_table.py` over the 252 records: 965 phases tested, 643 labelled, the one near tie among them (404 conversions, 239 withdrawal mixes, against 644 designed: one spending effect lies at the floor itself), none on 322; every plan passed the self-check; the account lines match the design cell for cell; the labels add 3 / 9 / 11 numbers and 3 / 5 / 5 phrases the prose must hold (median, 90th percentile, most) and take packet 2's claims payload to a median 13,059 characters; the replay takes a median 0.3 seconds a need plan and 1.9 a spending plan; guard `placeholder-2` passes the code-written and the plain prose on 251 of 252, as before; on the code-written reply with the table it passes 147, against 155 at step 5's commit, the 8 new failures being the table's label row: on 7 plans whose own line is $500, the "$500" of "None adds more than $500" read as the optimized plan's, and on the near tie the row's name read as a rank; step 6's work. `tag_table`'s reader check gained two routes, both passing. An adversarial review found 21 issues; 20 were confirmed and fixed, among them that the method and tax status were must-say and that the label's phrase did not check what it ranked; one was refuted |
 
 ### Still open
 

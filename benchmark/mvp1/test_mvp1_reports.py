@@ -1,6 +1,6 @@
 """The MVP1 reports (need_table, replay_table, tax_check, decision_effects,
 weakness_table, packet_table, path_table, phase_table, tag_table, worse_table,
-packet2_table) against the code that writes them.
+packet2_table, label_table) against the code that writes them.
 
 Each report's markdown is written again from its committed JSON and compared with the
 committed markdown. tax_check is solved again on two records, and decision_effects'
@@ -24,6 +24,7 @@ from analyst_agent.weaknesses import INTERIM_LIBRARY_VERSION
 from analyst_agent.weaknesses.interim import Facts, RowsError
 from benchmark.mvp1 import (
     decision_effects,
+    label_table,
     need_table,
     packet2_table,
     packet_table,
@@ -39,6 +40,7 @@ from benchmark.mvp1 import (
 
 HERE = Path(__file__).resolve().parent
 TABLES = {
+    "label_table": label_table,
     "need_table": need_table,
     "packet2_table": packet2_table,
     "packet_table": packet_table,
@@ -604,7 +606,7 @@ def test_the_phase_table_ran_the_codes_engine_and_rules_on_every_record(pinned):
 
     saved = _saved("phase_table")
     assert saved["versions"] == phase_table.table_versions()
-    assert saved["versions"]["comparison_rules"] == "phases-0.2"
+    assert saved["versions"]["comparison_rules"] == "phases-0.3"
     assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
     assert saved["draws"] == 14
 
@@ -680,9 +682,55 @@ def test_every_tag_keeps_the_tag_table_and_the_reader_check_passes():
     assert tag_table.problems(rows) == []
     totals = _saved("tag_table")["totals"]
     assert totals["reader"]["pass"] and totals["reader"]["plans"] > 0
+    # Each route of the reader check had a plan to read, and passed on every plan.
+    for name in tag_table.READER_ROUTES:
+        route = totals["reader"]["routes"][name]
+        assert route["pass"] and route["plans"] > 0, name
     # Shortfall risk, the bridge and the early years' gap are never tagged.
     for wid in ("shortfall_risk", "ss_bridge", "early_access"):
         assert totals["tagged"][wid] == 0
+
+
+@pytest.mark.parametrize("rid", ["BU-1_r0", "IV-1_r0"])
+def test_the_balance_route_is_a_bound_and_the_growths_are_the_plans(pinned, rid, monkeypatch):
+    """On a plan tax bracket usage is tagged on, the balance route forms bounds and each
+    holds (the line at most what the accounts open a counted year with, to the printed
+    dollar), and today's form without the split is never tighter than the split; and the
+    growth a reader takes from printed figures is the mean path's own, which is constant,
+    on a plan that converts as on one that does not."""
+    from analyst_agent import Analyst
+    from analyst_agent.phases import rules
+    from benchmark.mvp1 import records
+    from benchmark.mvp1.convert import record_to_plan
+
+    spec, _ = records.split_id(rid)
+    deps = phase_table._deps()
+    comparison = (
+        Analyst(deps).run(record_to_plan(records.record(rid), rid, spec=spec).plan).comparison
+    )
+    sims = {
+        r.body["subject"]: [TaxYear.model_validate(y) for y in r.body["yearly"]]
+        for r in deps.log.of("engine_run")
+        if r.body["run_kind"] == "simulate"
+    }
+    distances = tag_table.balance_bounds(comparison, sims)
+    assert all(line == "bu_excess" and d >= -1.0 for line, d in distances)
+    if rid == "BU-1_r0":
+        assert distances
+        monkeypatch.setattr(rules, "ACCOUNT_SPLIT_SHOWN", False)
+        today = tag_table.balance_bounds(comparison, sims)
+        assert len(today) == len(distances)
+        assert all(d0 >= d1 - 1.0 for (_, d0), (_, d1) in zip(today, distances, strict=True))
+    growths = [
+        g
+        for rows in sims.values()
+        for g in (
+            tag_table.growth_today(rows, comparison.phases),
+            tag_table.growth_hsa(rows, comparison.phases),
+        )
+        if g is not None
+    ]
+    assert growths and max(growths) - min(growths) < 1e-3
 
 
 def test_a_tagged_phase_changed_in_the_phase_table():
@@ -709,7 +757,10 @@ def test_the_tag_table_holds_no_distance_and_no_taxable_income_beside_a_count():
     for r in saved["rows"]:
         if r["status"] == "answered":
             assert set(r) == keys, r["record_id"]
-            assert set(r["reader"]) == {"bounds", "pass"}
+            assert set(r["reader"]) == {"bounds", "pass", "routes"}
+            assert set(r["reader"]["routes"]) == set(tag_table.READER_ROUTES)
+            for route in r["reader"]["routes"].values():
+                assert set(route) == {"bounds", "pass"}
     text = json.dumps(saved).lower()
     assert "taxable_income" not in text and "distance" not in text
     md = (HERE / "tag_table.md").read_text()
@@ -725,7 +776,7 @@ def test_the_worse_table_ran_the_codes_engine_and_rules_on_every_record(pinned):
 
     saved = _saved("worse_table")
     assert saved["versions"] == worse_table.table_versions()
-    assert saved["versions"]["comparison_rules"] == "phases-0.2"
+    assert saved["versions"]["comparison_rules"] == "phases-0.3"
     assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
     assert saved["draws"] == 14
     assert saved["path_tax_detail"] is True
@@ -959,3 +1010,82 @@ def test_placeholder_2_passes_packet_2s_code_written_texts_but_for_step_6s_work_
     for text in packet2_table.TEXTS:
         assert guard[text]["records"] == ["IV-5_r4"], text
         assert guard[text]["failed"] == {"direction_words": 1}, text
+
+
+# label_table ---------------------------------------------------------------------------
+
+
+def test_the_label_table_ran_the_codes_engine_rules_and_undo_replays_on_every_record(pinned):
+    from benchmark.mvp1 import records
+
+    saved = _saved("label_table")
+    assert saved["versions"] == label_table.table_versions()
+    assert (saved["versions"]["comparison_rules"], saved["versions"]["undo"]) == (
+        "phases-0.3",
+        "undo-1",
+    )
+    assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
+    assert saved["draws"] == 14
+    assert saved["path_tax_detail"] is True
+
+
+def test_the_label_tables_totals_are_its_rows():
+    saved = _saved("label_table")
+    assert saved["totals"] == label_table.totals(saved["rows"])
+
+
+def test_every_label_has_its_self_check_and_every_account_line_adds_up():
+    saved = _saved("label_table")
+    totals = saved["totals"]
+    assert totals["answered"] == 252
+    assert totals["undo"] == {"undo-1": 252}
+    # The self-check computed again on every plan, pass or fail: none failed, and no plan
+    # lost its labels for another reason.
+    assert totals["undo_reasons"] == {"ok": 252}
+    assert label_table.problems(saved["rows"]) == []
+    assert totals["label"]["self_check_failed"] == 0
+    # A near tie counts among the labels: every tested phase is labelled, none or short.
+    label = totals["label"]
+    kinds = label["kinds"]
+    assert sum(label["labelled"].values()) == kinds.get("label", 0) + kinds.get("tie", 0)
+    assert sum(kinds.values()) == label["tested"]
+    assert sum(label["labelled_by_phase"].values()) == sum(label["labelled"].values())
+    assert label["same_as_lead"] + label["differs"] == sum(label["labelled"].values())
+    assert totals["accounts"]["misses"] == 0
+    assert totals["leaks"] == {"protected": 0, "rule_line": 0, "single_year": 0}
+    # Without the account split, the readers of the heirs' tax rate find no base plan
+    # side the design did not (it measured that side only); with it they find more, which
+    # the owner ruled disclosable.
+    readers = totals["readers"]
+    assert readers["off"]["base"]["plans"] <= label_table.DESIGN["readers_split_off"]
+    for side in ("base", "optimized"):
+        assert readers["on"][side]["plans"] >= readers["off"][side]["plans"]
+    # The code-written prose and the plain prose pass placeholder-2 on at least the plans
+    # they passed before the labels. The reply with the table is measured, not gated:
+    # placeholder-2 reads a table's small counts as the plans' own figures, which step 6's
+    # guard closes by reading a table by section and measure. The reply holds the prose,
+    # so it fails wherever the prose does.
+    guard = totals["guard"]
+    for text in ("prose", "plain"):
+        assert guard[text]["strict"] >= label_table.DESIGN["guard"], text
+    assert set(guard["reply"]["records"]) >= set(guard["prose"]["records"])
+    # The labels add numbers and phrases the prose must hold, and never take one away.
+    for row in saved["rows"]:
+        if row["status"] == "answered":
+            for key in ("numbers", "requires"):
+                assert row["load"]["after"][key] >= row["load"]["before"][key], row["record_id"]
+
+
+def test_the_label_table_holds_no_undone_balance_and_no_rate():
+    saved = _saved("label_table")
+    text = json.dumps(saved).lower()
+    for word in ("before_heirs_tax", "after_heirs_tax", "bequest", "distance", "_balance"):
+        assert word not in text, word
+    for row in saved["rows"]:
+        if row["status"] != "answered":
+            continue
+        for result in row["readers"].values():
+            if result is not None:
+                assert all(isinstance(v, bool) for mode in result.values() for v in mode.values())
+    md = (HERE / "label_table.md").read_text().lower()
+    assert not any(term in md for term in PROTECTED_TERMS)

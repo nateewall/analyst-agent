@@ -3,13 +3,13 @@
  "versions": {
   "engine": "owl-2026.11.19+adapter8+replay5-v0hb0hr20261210",
   "library": "owl-placeholder-1",
-  "comparison_rules": "phases-0.2"
+  "comparison_rules": "phases-0.3"
  },
  "market_set": "loop-v0",
  "draws": 14,
  "workers": 3,
  "path_tax_detail": true,
- "total_s": 600.8,
+ "total_s": 729.1,
  "totals": {
   "records": 252,
   "status": {
@@ -497,6 +497,12 @@
     "passed": 252,
     "because": 252,
     "plans": 252
+   },
+   "undo_effect": {
+    "tested": 965,
+    "passed": 643,
+    "because": 0,
+    "plans": 252
    }
   },
   "income_parts_decided": {
@@ -874,6 +880,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -1215,6 +1257,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -1493,6 +1571,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -1979,6 +2084,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -2405,6 +2555,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -2744,6 +2930,51 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -3098,6 +3329,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -3450,6 +3717,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -3771,6 +4083,51 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -4197,6 +4554,42 @@
      "both_fail",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -4650,6 +5043,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -4933,6 +5362,42 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -5284,6 +5749,51 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -5699,6 +6209,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -5986,6 +6541,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -6280,6 +6862,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -6549,6 +7158,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -6857,6 +7493,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -7142,6 +7805,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -7435,6 +8125,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -7724,6 +8441,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -7991,6 +8735,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -8284,6 +9055,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -8573,6 +9371,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -8842,6 +9667,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -9150,6 +10002,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -9439,6 +10318,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -9710,6 +10616,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -9977,6 +10910,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -10270,6 +11230,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -10537,6 +11524,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -10830,6 +11844,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -11101,6 +12142,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -11370,6 +12438,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -11695,6 +12790,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -11997,6 +13119,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -12341,6 +13490,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -12664,6 +13840,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -12935,6 +14138,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -13202,6 +14432,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -13495,6 +14752,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -13762,6 +15046,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -14080,6 +15391,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -14377,6 +15715,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -14635,6 +16000,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -14928,6 +16320,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -15208,6 +16627,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -15466,6 +16912,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -15767,6 +17240,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -16047,6 +17547,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -16305,6 +17832,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -16640,6 +18194,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -16898,6 +18479,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -17169,6 +18777,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -17504,6 +19139,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -17791,6 +19453,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -18112,6 +19801,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -18445,6 +20161,42 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -18791,6 +20543,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -19093,6 +20881,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -19404,6 +21219,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -19709,6 +21560,42 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -20030,6 +21917,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -20370,6 +22284,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -20733,6 +22674,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -21018,6 +22995,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -21326,6 +23330,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -21700,6 +23731,42 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -22080,6 +24147,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -22386,6 +24489,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -22637,6 +24767,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -22962,6 +25119,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -23233,6 +25417,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -23500,6 +25711,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -23810,6 +26048,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -24079,6 +26344,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -24383,6 +26675,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -24727,6 +27046,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -24996,6 +27342,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -25317,6 +27690,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -25644,6 +28044,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -25893,6 +28320,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -26220,6 +28674,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -26507,6 +28988,33 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -26849,6 +29357,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -27262,6 +29806,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -27522,6 +30111,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -27823,6 +30439,51 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -28147,6 +30808,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -28479,6 +31176,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -28859,6 +31583,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -29184,6 +31953,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -29462,6 +32267,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -29841,6 +32673,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -30121,6 +32998,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -30372,6 +33276,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -30661,6 +33592,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -30962,6 +33920,51 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -31367,6 +34370,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -31746,6 +34794,51 @@
      "only_base",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -32167,6 +35260,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -32470,6 +35608,42 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -32822,6 +35996,51 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -33189,6 +36408,51 @@
      "path_tax",
      null,
      "both_fail",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -33660,6 +36924,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -33974,6 +37283,42 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -34364,6 +37709,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -34698,6 +38088,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -35028,6 +38463,51 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -35418,6 +38898,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -35784,6 +39309,51 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -36213,6 +39783,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -36583,6 +40198,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -36941,6 +40601,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -37284,6 +40989,42 @@
      "only_base",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -37655,6 +41396,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -37999,6 +41785,51 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
      null
     ]
    ],
@@ -38358,6 +42189,42 @@
      "path_tax",
      null,
      "only_base",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -38729,6 +42596,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -39072,6 +42984,51 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
      null
     ]
    ],
@@ -39429,6 +43386,51 @@
      "both_fail",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -39810,6 +43812,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -40160,6 +44198,51 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -40514,6 +44597,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -40840,6 +44968,51 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
      null
     ]
    ],
@@ -41193,6 +45366,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -41465,6 +45683,42 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -41795,6 +46049,42 @@
      "both_fail",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -42128,6 +46418,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -42457,6 +46783,42 @@
      "both_fail",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -42814,6 +47176,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -43097,6 +47495,42 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -43495,6 +47929,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -43843,6 +48313,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -44168,6 +48674,42 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -44440,6 +48982,42 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -44789,6 +49367,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -45116,6 +49730,42 @@
      "path_tax",
      null,
      "both_fail",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -45470,6 +50120,42 @@
      "only_base",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -45876,6 +50562,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -46199,6 +50921,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -46582,6 +51340,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -46941,6 +51744,51 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -47320,6 +52168,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -47627,6 +52520,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -47903,6 +52841,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -48212,6 +53177,42 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -48557,6 +53558,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -48875,6 +53921,51 @@
      true,
      true,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -49169,6 +54260,42 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      true,
      false,
@@ -49515,6 +54642,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -49813,6 +54976,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -50109,6 +55299,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -50497,6 +55714,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -50856,6 +56118,51 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -51219,6 +56526,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -51534,6 +56886,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -51821,6 +57200,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -52122,6 +57537,51 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -52448,6 +57908,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -52748,6 +58253,42 @@
      true,
      true,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -53015,6 +58556,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -53405,6 +58973,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -53713,6 +59326,51 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -54141,6 +59799,51 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -54544,6 +60247,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -54903,6 +60651,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -55244,6 +61028,51 @@
      "only_optimized",
      null,
      false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     true,
      false,
      null
     ]
@@ -55625,6 +61454,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -55894,6 +61768,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -56219,6 +62129,51 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -56598,6 +62553,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -56902,6 +62902,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -57246,6 +63273,51 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -57605,6 +63677,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -58020,6 +64128,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -58345,6 +64498,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -58585,6 +64783,42 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -58904,6 +65138,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -59155,6 +65425,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -59555,6 +65852,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -59950,6 +66292,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -60291,6 +66678,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -60548,6 +66980,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -60821,6 +67280,24 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -61036,6 +67513,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -61267,6 +67771,42 @@
      null,
      true,
      true,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
      null
     ]
    ],
@@ -61611,6 +68151,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -61849,6 +68434,24 @@
      "both_fail",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -62092,6 +68695,24 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
      null,
      false,
      false,
@@ -62411,6 +69032,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -62685,6 +69351,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -62969,6 +69662,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -63222,6 +69951,33 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -63417,6 +70173,15 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
      null,
      true,
      false,
@@ -63691,6 +70456,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -63951,6 +70743,24 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -64178,6 +70988,15 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -64384,6 +71203,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -64607,6 +71453,24 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -64820,6 +71684,24 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -65077,6 +71959,24 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -65312,6 +72212,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -65535,6 +72462,24 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -65763,6 +72708,24 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -66008,6 +72971,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -66351,6 +73341,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -66570,6 +73596,33 @@
      false,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -66774,6 +73827,24 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -67028,6 +74099,24 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -67326,6 +74415,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -67641,6 +74766,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -67975,6 +75136,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -68289,6 +75486,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -68623,6 +75856,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -68994,6 +76263,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -69218,6 +76523,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -69553,6 +76885,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -69882,6 +77250,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -70214,6 +77618,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -70555,6 +77995,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -70916,6 +78392,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -71255,6 +78767,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -71597,6 +79145,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -71958,6 +79542,51 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -72329,6 +79958,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -72690,6 +80364,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -72939,6 +80658,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -73241,6 +80987,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -73509,6 +81291,33 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -73842,6 +81651,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -74152,6 +81997,33 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -74498,6 +82370,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -74822,6 +82739,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -75073,6 +83026,51 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -75360,6 +83358,51 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -75694,6 +83737,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -76015,6 +84103,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -76386,6 +84510,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -76707,6 +84867,51 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -77036,6 +85241,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -77334,6 +85584,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -77659,6 +85945,51 @@
      "path_tax",
      null,
      "only_optimized",
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
      null,
      false,
      false,
@@ -78005,6 +86336,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -78366,6 +86733,42 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -78662,6 +87065,51 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -79041,6 +87489,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -79381,6 +87874,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -79778,6 +88307,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -80100,6 +88674,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]
@@ -80464,6 +89074,51 @@
      true,
      false,
      null
+    ],
+    [
+     "undo_effect",
+     "pre_ss",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
+     false,
+     null
     ]
    ],
    "trace": true,
@@ -80786,6 +89441,42 @@
      "only_optimized",
      null,
      true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "partial_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "full_benefit",
+     null,
+     null,
+     true,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "early_rmd",
+     null,
+     null,
+     false,
+     false,
+     null
+    ],
+    [
+     "undo_effect",
+     "last_ten",
+     null,
+     null,
+     false,
      false,
      null
     ]

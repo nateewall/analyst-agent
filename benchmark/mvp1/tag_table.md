@@ -2,7 +2,7 @@
 
 Owl plans pinned to 2026-12-06; market set `loop-v0`; the interim weakness library; the scripted policy, so no model was called; written by `benchmark/mvp1/tag_table.py` (see its docstring).
 
-Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Weakness library `interim-0.4`, weakness contract `0.5.0`, comparison rules `phases-0.2`.
+Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Weakness library `interim-0.4`, weakness contract `0.5.0`, comparison rules `phases-0.3`.
 
 252 records; answered 252. A weakness is named in a phase only when it moved, the library places it there, and the decision it responds to moved the matching way there above its floor; never in a one-year phase. The design's counts were measured with the outline's floors, a looser pretax_balance link and a first-years tag any higher decision earned, so each may differ.
 
@@ -64,6 +64,12 @@ Which side of the measure moved, where it moved: RMD years lower only 1, first y
 ## What a reader could work out
 
 Passed: the closest one-sided bound a reader could form on a counting rule's dollar line, from the phase table's figures, the weakness counts and the tags, stays outside the protected margin from that line on every plan. Plans with a bound to check: 229.
+
+| Route | Plans with a bound or estimate | Stays outside the margin |
+| --- | --- | --- |
+| The phase table's averages, brackets and counts | 229 | pass |
+| Tax bracket usage from what the taxable and Roth accounts open a phase with | 7 | pass |
+| One year's pre-tax outflow in a two-year tagged phase | 3 | pass |
 
 ## Tags by plan
 

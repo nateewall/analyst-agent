@@ -31,8 +31,10 @@ ClaimKind = Literal[
     "metric_same",
     "paths",
 ]
-# Which plan, or what, each figure of a claim stands for.
-FigureRole = Literal["optimized", "base", "change", "stated", "judged", "count"]
+# Which plan, or what, each figure of a claim stands for. ``effect`` is how much lower the
+# optimized plan's goal would be with one change taken out of a phase's years (a
+# `replay` link): neither plan's own figure.
+FigureRole = Literal["optimized", "base", "change", "stated", "judged", "count", "effect"]
 
 
 class Requirement(Frozen):

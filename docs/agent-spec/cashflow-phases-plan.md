@@ -6,9 +6,9 @@ from the repository alone. Read that page first: it holds the design, the defini
 the evidence. This page holds the order of work, the files, the tests to write first, the
 tables to produce for review and the counts to reconcile.
 
-Steps 1 and 2 are built (2026-12-16), and steps 3 to 5 (2026-12-17); nothing after them
-is. Steps 5b and 5c, the owner's three additions of 2026-12-17, are designed and wait for
-the owner's decisions. The branch is
+Steps 1 and 2 are built (2026-12-16), and steps 3 to 5 and 5b (2026-12-17); nothing after
+them is. Step 5c, the last of the owner's three additions of 2026-12-17, is designed and
+waits for the owner's decisions L8 to L12 and L15. The branch is
 `claude/mvp1-cashflow-phase-packets`, cut
 from `claude/mvp1-experiment-owl-v0replay-retirees-pin20261206` at commit `19338bf`.
 
@@ -819,6 +819,44 @@ its versions change. The undo reader's version (`undo-1`) joins `table_versions`
   today;
 - the seconds and the prose load are in the step report.
 
+**Built 2026-12-17.** The counts are reconciled under
+[Step 5b's recount](#step-5bs-recount). The reader is `engines/owl/undo.py` (`OwlUndo`,
+`undo-1`), behind `ANALYST_AGENT_UNDO_REPLAYS`; the label is `phases/effects.py`, which
+makes the links and reads them back (`outcome`), so the packet and the table read the
+same thing; the account lines are in `phases/figures.py`; the compare step calls the
+reader in `harness/run.py` (`_undo`) and drops it after. Packet 2's label parts are in
+`explain/packet2.py` and the table row in `explain/table.py`. The tests are in
+`tests/test_undo.py`, `tests/test_phases.py` and `tests/test_packet2.py`, and the review
+table is `benchmark/mvp1/label_table.py`. Choices the plan left open, made in the code
+and pinned by those tests (the spec's "As built in step 5b" lists the packet's):
+
+- The self-check reads both estates in the same run: the replay with nothing taken out
+  must give the estate after heirs' tax that the simulation reported, to the cent's
+  rounding, and on a plan judged at its need it must fund the need. Otherwise the
+  comparison says `missing` and no phase is labelled. All 252 plans pass.
+- The spending goal is the replay's own bisection between nothing and twice the need,
+  from the replay with nothing taken out. The quicker test asks whether the path,
+  with the change taken out, still funds that goal less $500 and whether it funds it
+  plus $500. A full search runs only where it falls short of the first or funds the
+  second, and on a withdrawal mix whose draws match the plan's, to tell whether it
+  takes nothing out.
+- A fifth outcome, short: on a plan judged at its need, a change whose removal leaves
+  the average-return path short of the need is not compared, nothing is said and the
+  table has no row. None of the 252 plans has one.
+- The withdrawal phrase comes from the span's draws by account, the plan's against the
+  replay's, each account moved only beyond $500 a year; the HSA's change is logged and
+  never named.
+- The label's agreement with later years held at the optimized plan's dollars is
+  measured in `label_table` only, by wrapping the replay's yearly step for that call;
+  `replay/rule.py` is not edited, and the build never says it.
+- Where the label is not the lead and the lead's own change moves the goal by $500 or
+  less, the added sentence reads "would change it by no more than $500". The design's
+  "by $500 or less" read to `placeholder-2` as the size of a change, and where a plan's
+  own line is $500 too (five plans) it failed `plan_attribution`.
+- `tag_table`'s reader check gained the balance route and the two-year route, each
+  reported pass or fail; both pass. A route's plans are those where a reader can form
+  the bound at all.
+
 ### Step 5c: the change that costs heirs the most in the strongest markets
 
 **Goal.** The second addition: where the optimized plan leaves heirs less on the 100 of
@@ -1206,6 +1244,49 @@ records, with the replay the engine already has. The build reconciles against th
 | Numbers the prose must hold | 43 / 62 / 72 becomes 49 / 65 / 77 (the label adds 3 / 9 / 11, the markets claim 0 / 7 / 7) |
 | Required phrases | 17 / 22 / 27 becomes 21 / 26 / 32, by the spec's count |
 | The ten-plan slice | 24 labels, 14 phases with none, 3 labels that differ from the lead, 3 plans where the markets claim fires |
+
+### Step 5b's recount
+
+Built 2026-12-17, `benchmark/mvp1/label_table.md`, through the harness on all 252
+records, against [the counts above](#steps-5b-and-5cs-counts). Every plan ran the
+undo replays and passed the self-check, and no tested phase was short. Median / 90th
+percentile / most, per plan, where three figures are given.
+
+| What | Design | Build |
+| --- | --- | --- |
+| Changed phases tested | 965 | 965 |
+| Labelled (conversions / withdrawal mix), a near tie under its larger effect | 644 (404 / 240) | 643 (404 / 239). The one fewer is SR-5_r9's partial-benefit withdrawal mix, which lies at the floor: a full search puts it a few cents over $500 a year, and the quicker test finds the path still funds the plan's spending less $500. It also gives the build's partial benefit 67 (68), the same as the lead 528 (529) and none on spending plans 202 (201) |
+| Labelled, by phase | 151, 68, 165, 151, 109 | 151, 67, 165, 151, 109 |
+| The same as the lead / differs | 529 / 115, all 115 conversions | 528 / 115, all 115 conversions |
+| None (need plans / spending plans) | 321 (120 / 201) | 322 (120 / 202) |
+| Near ties | 1 (IV-1_r6, partial benefit) | 1 (IV-1_r6, partial benefit) |
+| Short | — | 0 |
+| Negative effects beyond −$500, logged | 31, all withdrawal mixes | 31, all withdrawal mixes |
+| Self-check failures | None expected | 0 |
+| Withdrawal mixes that take nothing out | 92 of 950; the only test of 24 phases with no label; the lead's own change in 25 phases the conversions label | The same |
+| The withdrawal phrase against the lines against the base plan | Agrees on 231 of 240; opposite on an account on 6 | Agrees on 229 of 238; opposite on 6. The build counts the withdrawal-mix labels that carry a phrase: not SR-5_r9's, and not the near tie, which names the withdrawal mix without one |
+| Withdrawal mixes that move the span's HSA draws | 102 of 950 (97 by more than $500); 21 labels by more than $500 a year | 101 (64 by more than $500); 21 labels. The build nets the span's years, as the link holds them; the design summed each year's change unsigned |
+| Plans with the disclosure | 140 | 140 |
+| Plans with a label | 226 (31 of the 57 spending plans) | 226 (31) |
+| The label the same with later years held at the optimized plan's dollars | 951 of 965 | 947: of the other 18, 4 move to the other change, 6 lose the label and 8 gain one; 11 of the 18 are on spending plans, and the 5 spending labels lost are all under $600 a year |
+| Need-plan labels whose all-path effect is above $500 | 393 of 601 (51 below −$500) | 393 of 601 (51 below −$500, 157 within) |
+| The label's effect | — | Need plans $6,629 / $33,843 / $185,835 (10th, 50th, 90th percentile). Spending plans $522 / $625 / $976 a year; 18 at $600 a year or less, 38 at $1,000 or less |
+| Conversion labels whose later conversions fall by more than $500 | — | 256, all because the income cap fills, none because the balance is smaller |
+| The replay's seconds per plan | About 0.3 on a need plan, 2 on a spending plan | Need plans 0.3 / 0.4 / 0.5 (median, 90th percentile, most); spending plans 1.9 / 2.7 / 3.7 |
+| Numbers the prose must hold | 43 / 62 / 72 becomes 49 / 65 / 77 (the label adds 3 / 9 / 11) | The label adds 3 / 9 / 11, as designed; 43 / 62 / 72 becomes 48 / 64 / 74. The design's after also holds step 5c's markets claim |
+| Required phrases | 17 / 22 / 27 becomes 21 / 26 / 32 | The label adds 3 / 5 / 5, one per labelled phase and one for the disclosure; 17 / 22 / 27 becomes 19 / 26 / 32 |
+| Claims payload, characters | — | 11,756.5 / 13,460 / 15,291 becomes 13,059 / 15,141 / 16,749 (median, 90th percentile, most). The before already holds the account lines |
+| `placeholder-2` on the code-written prose and the plain prose | At least 251 | 251 of 252 on each, strict and lenient; the one failure is IV-5_r4's `direction_words`, step 6's known work |
+| `placeholder-2` on the code-written reply, with the table | — | Strict 147 of 252, against 155 at step 5's commit (its table did not measure the reply; counted again on that commit). Of the 8 new failures, 7 are plans whose own line is $500, read against "None adds more than $500" (`plan_attribution`), and one is the near tie, IV-1_r6, whose row name reads as a rank (`forbidden_phrases`). Of the 97 before, 94 are a figure in one plan's column (a count such as a bracket's years, a rate or a dollar figure) that the guard also finds given to the other plan (`plan_attribution`); the rest are three `number_provenance` failures and IV-5_r4's `direction_words`. Step 6's work |
+| Leak scan | — | No protected term, no rule's line, no single-year figure in a tagged phase |
+| The account lines add to Savings held | Every phase end, both plans | Every phase end, both plans; no miss of more than a cent |
+| Account lines printed and moved, by phase end | The spec's table | The same, cell for cell, and the account the plans differ on most |
+| Account rows per plan, every end shown | 15 / 19 / 20, least 8 | 15 / 19 / 20, least 8 |
+| Plan sides whose rounded parts add to Savings held only within $1 or $2 | 652 of 2,110 | 655. The build rounds halves up, as the table prints; the design rounded them to even |
+| Small rows (under $1,000) | 373 taxable, 73 pre-tax, 29 HSA | The same, and no Roth row |
+| The heirs' tax rate within 0.5%, split off | About 38 plans: 21 by the HSA, 17 by the pre-tax account | 38 base plan sides: 21 and 17. The design read the base plan only; the build also reads the optimized plan's side and finds one, BU-5_r3's, by the pre-tax account |
+| … split on | About 182 of the 194 | 193 base plan sides, the third reader alone 180; it gates nothing since the owner's ruling |
+| `tag_table`'s new routes | — | Both pass: the bound from what the taxable and Roth accounts open a phase with forms on 7 plans, a two-year tagged phase's year solves on 3, and neither comes inside the reader check's margin. The table's own route passes on 229, as before |
 
 ## What happens to packet 1
 
