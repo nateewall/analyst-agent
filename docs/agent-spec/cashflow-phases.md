@@ -647,8 +647,9 @@ In short:
   funds more than 5 more of the 100 paths, so that side is built and tested but fires on
   no plan of the benchmark.
 - **Savings by account** is four rows under Savings held at each phase end, exact to the
-  cent. They wait for the owner's ruling on the heirs' tax rate, because the split lets a
-  reader work that rate out.
+  cent. The split lets a reader work out the heirs' tax rate, so the owner first ruled
+  that rate a key assumption the disclosure may state (decision L1, 2026-12-17). The rows
+  print at every phase end.
 
 **Where the counts come from.** A scratch measurement of the 252 plans on 2026-12-17, on
 this branch at `5d1e91c` with market set `loop-v0`, under the owner's floors ($500 for a
@@ -927,7 +928,7 @@ path and costs heirs in the strongest markets. The legend:
 | Identity | The four add to Savings held at every phase end, on both plans, on all 252 plans. Code checks it to the cent and fails the run otherwise. Grade `exact` |
 | Print rule | A line has moved when the plans differ by more than $500. It is printed unless both plans round to $0, and it is never must-say |
 | Rounding | Each line is rounded on its own, and a legend note says the parts may not add to Savings held because of rounding |
-| The heirs' tax rate | The lines are shown only once the owner rules the heirs' tax rate a key assumption the disclosure may state (`ACCOUNT_SPLIT_SHOWN` in `phases/rules.py`, False until then). Until then they are built and checked in tests, and the comparison does not carry them |
+| The heirs' tax rate | The owner ruled it a key assumption the disclosure may state on 2026-12-17 (decision L1), so the lines are shown at every phase end (`ACCOUNT_SPLIT_SHOWN` in `phases/rules.py`, True). With the switch False they are built and checked in tests only, and the comparison does not carry them |
 | Tax status words | One code-written sentence with no number, may-say: "Pre-tax savings are taxed as income when withdrawn; Roth savings are not taxed when withdrawn under the rules the plan follows; HSA savings are not taxed when spent on medical costs; the taxable account is shown at market value, and tax falls on its income and gains." No status that depends on age |
 | Continuity | The pre-tax line at a phase end equals the next phase's "Pre-tax balance entering". Both rows stay, since the `pretax_balance` link points at that continuity |
 
@@ -953,7 +954,9 @@ pre-tax or HSA money on 194 plans, and the optimized plan on 1 (for any amount, 
 
 So the four lines print at every phase end, the last included, once the owner rules the
 rate disclosable. Without that ruling they print nowhere, and the 38 plans open in packet
-2 as built stay open: a residual the owner accepts or asks to close (decision L1).
+2 as built stay open: a residual the owner accepts or asks to close (decision L1). The
+owner ruled the rate disclosable on 2026-12-17, so the lines print and that residual no
+longer matters.
 `label_table`'s reader check models three readers: growth from two printed HSA balances;
 growth from the pre-tax account's own entering balances and outflows; and, with the split
 shown, the last phase's growth from Savings held at its end. With the split off it must
@@ -984,10 +987,9 @@ find no plan beyond those 38.
   names (a decision below).
 
 **Filled**, from SR-1_r4, a spending plan on which neither plan leaves pre-tax or HSA
-money at the end, so no figure here bears on the heirs' tax rate. Until decision L1, every
-example on this page and in the plan is drawn from such plans; a docs test checks it
-against `path_table.md` (optimized / base; "—" means both are $0 and the row is not
-printed):
+money at the end, so no figure here bears on the heirs' tax rate. The examples were drawn
+from such plans while decision L1 was open (optimized / base; "—" means both are $0 and
+the row is not printed):
 
 | End of | Savings held | Of which pre-tax | Of which taxable (market value) | Of which Roth | Of which HSA |
 | --- | --- | --- | --- | --- | --- |
@@ -1006,7 +1008,7 @@ The legend:
 
 | Route | Status | Control |
 | --- | --- | --- |
-| The heirs' tax rate, from the account lines | Open to within 0.5% on 182 of the 194 plans above, once any phase end's split prints (on 5 more the estimate is further off, and 7 could not be evaluated). About 38 of them are open today, without the split | The lines print only after the owner's ruling. `label_table`'s reader check models the three readers. Examples come only from plans with no heirs' tax |
+| The heirs' tax rate, from the account lines | Open to within 0.5% on 182 of the 194 plans above, once any phase end's split prints (on 5 more the estimate is further off, and 7 could not be evaluated). About 38 of them are open today, without the split | Ruled disclosable (decision L1, 2026-12-17), so the lines print. `label_table`'s reader check still models the three readers and reports them |
 | The heirs' tax rate, from a change's effect | An undone plan's estate before heirs' tax would give it exactly; the effects are after heirs' tax only. Approximate routes through last-ten conversions need growth and the conversion's own tax, like today's | No undone figure before heirs' tax is held in any claim, link or log, and a test scans the claims for it. The rest closes with the ruling |
 | One year's figure in a tagged phase | A reader can solve one year's pre-tax outflow in a two-year tagged phase from the printed pre-tax balances entering it and the next phase, with a growth rate taken from other printed figures. Today, without the split, the growth comes from Savings held less the next phase's pre-tax entering, across a phase with no other flows: 17 of the 34 plan sides in such phases, to a median $3,432 (within $1,000 on 4). With the split, the growth also comes from printed HSA balances: 29 sides, a median $3,298 (within $1,000 on 4). So the route exists in packet 2 as built | Under this page's rule a year that can be worked out counts as shown. `tag_table`'s reader check gains this route in step 5b, with the growth taken both ways, with or without the split. Its test is whether the solved year brings a reader's bound on a rule's line inside the reader check's margin. Where it does, that phase is treated like a one-year phase: it carries no tag |
 | Tax bracket usage's dollar line, from what the taxable and Roth accounts open a year with | Exists today in a looser form: Savings held less the next phase's pre-tax entering gives taxable plus Roth plus HSA. The split tightens it by the HSA. On 56 plans (64 years) none comes inside the reader check's margin | `tag_table`'s reader check gains this bound, both forms, the tighter taken, at packet 2's precision. It is built in step 5b whether or not the split prints |
@@ -1078,20 +1080,20 @@ The reruns take about 65 minutes in all.
 
 | # | Decision | Options | Recommendation |
 | --- | --- | --- | --- |
-| L1 | The heirs' tax rate | (a) Rule it a key assumption the disclosure may state: the four account lines print at every phase end, the last included. (b) Keep it open: the lines are built and checked, and printed nowhere. The about 38 plans on which packet 2 as built already lets a reader work the rate out stay open, as a residual the owner accepts or asks to close | **(a)**. The end of the plan is where tax status matters most to heirs, withholding less than all of the split does not keep the rate, and it settles today's residual too |
-| L2 | The `replay` grade | (a) Adopt it, worded as a replay that leaves every other year to the plan's rules. (b) Adopt it with later years held at the optimized plan's dollars. (c) Do not adopt it: no label and no named change | **(a)**. It is the plan's own rule and the replay every figure comes from. Held dollars give the same label in 951 of the 965 phases, but no plan the optimizer would make |
-| L3 | The most impactful yardstick | (a) The plan's goal: 644 labels on 226 plans. (b) The same, with lifetime tax on spending plans: 753 on 251. (c) Lifetime tax for every plan: 416 on 212 | **(a)**: one meaning per plan, the optimizer's own aim. Lifetime tax misses IV-1_r0's full-benefit conversions, which raise lifetime tax and add $61,709 to the estate |
-| L4 | The words | (a) The table says "Most impactful"; the prose says "adds the most to {goal}". (b) "Most impactful" everywhere. (c) "Largest effect" | **(a)**: the owner's word in the label, the exact claim in the sentence |
-| L5 | Which paths | (a) The average-return path, said as such. (b) Also require the 1,000 paths to agree: 393 of the 601 need-plan labels | **(a)**, with (b) shown in the review table |
-| L6 | A changed phase with no label | (a) A table row and one disclosure per plan (140 plans). (b) Must-say in each phase (321). (c) Nothing | **(a)** |
-| L7 | The labelled line's figures where the label is not the lead (115 phases on 69 plans) | Must-say; may-say | **Must-say**, and the first lever if the slice shows overload |
+| L1 | The heirs' tax rate | (a) Rule it a key assumption the disclosure may state: the four account lines print at every phase end, the last included. (b) Keep it open: the lines are built and checked, and printed nowhere. The about 38 plans on which packet 2 as built already lets a reader work the rate out stay open, as a residual the owner accepts or asks to close | **(a)**. The end of the plan is where tax status matters most to heirs, withholding less than all of the split does not keep the rate, and it settles today's residual too. **Taken, 2026-12-17** |
+| L2 | The `replay` grade | (a) Adopt it, worded as a replay that leaves every other year to the plan's rules. (b) Adopt it with later years held at the optimized plan's dollars. (c) Do not adopt it: no label and no named change | **(a)**. It is the plan's own rule and the replay every figure comes from. Held dollars give the same label in 951 of the 965 phases, but no plan the optimizer would make. **Taken, 2026-12-17** |
+| L3 | The most impactful yardstick | (a) The plan's goal: 644 labels on 226 plans. (b) The same, with lifetime tax on spending plans: 753 on 251. (c) Lifetime tax for every plan: 416 on 212 | **(a)**: one meaning per plan, the optimizer's own aim. Lifetime tax misses IV-1_r0's full-benefit conversions, which raise lifetime tax and add $61,709 to the estate. **Taken as recommended** |
+| L4 | The words | (a) The table says "Most impactful"; the prose says "adds the most to {goal}". (b) "Most impactful" everywhere. (c) "Largest effect" | **(a)**: the owner's word in the label, the exact claim in the sentence. **Taken as recommended** |
+| L5 | Which paths | (a) The average-return path, said as such. (b) Also require the 1,000 paths to agree: 393 of the 601 need-plan labels | **(a)**, with (b) shown in the review table. **Taken as recommended** |
+| L6 | A changed phase with no label | (a) A table row and one disclosure per plan (140 plans). (b) Must-say in each phase (321). (c) Nothing | **(a)**. **Taken as recommended** |
+| L7 | The labelled line's figures where the label is not the lead (115 phases on 69 plans) | Must-say; may-say | **Must-say**, and the first lever if the slice shows overload. **Taken as recommended** |
 | L8 | The strongest markets words | (a) "Costs heirs the most in the strongest markets", never "risk". (b) "Strong-market trade-off". (c) "Highest risk" | **(a)** |
 | L9 | Which markets, and how large | (a) The plan's mix, a tenth of the paths, the whole plan, $500 in both halves: 75 plans. Others: also a gap of at least 1% of the base plan's median heirs there (66); an S&P 500 reading (65 in both halves); a fifth of the paths (60 in both halves); the first ten years (78 in both halves) | **(a)** |
 | L10 | When to name a change | (a) All five conditions: 64 named. (b) Without the upside condition: 71. (c) Costliest and in both halves only: 72 | **(a)**. The 7 that (b) adds are 6 spending plans, where the change adds $500 a year or less to spending, and one need plan (SR-2_r13), where taking it out would raise the estate. On none does the change fund more than 5 more paths, so (b) would name a change the run shows only as a cost |
 | L11 | The weakest markets floor | (a) More than 5 of the 1,000 paths: none fire. (b) Any path: 14 plans, 3 in both halves | **(a)**: the owner's paths floor. Differences of 1 to 4 paths are within it |
 | L12 | Spending plans in the markets claim | Include (9 fire, 2 named); leave out | **Include**. Heirs are the only outcome that differs on a path both plans fund |
-| L13 | Savings by account, detail | Plain account names or names qualified by age; today's print rule or hiding rows under $500 on both plans; may-say in prose or must-say for the account that differs most (+2 a phase) | **Plain names, today's print rule, may-say** |
-| L14 | Versions | (a) Engine contract 0.6.0 with the adapter and replay unchanged: about 65 minutes of reruns. (b) Adapter 9 as well: about 3 hours | **(a)**. No figure `simulate` reports changes |
+| L13 | Savings by account, detail | Plain account names or names qualified by age; today's print rule or hiding rows under $500 on both plans; may-say in prose or must-say for the account that differs most (+2 a phase) | **Plain names, today's print rule, may-say**. **Taken as recommended** |
+| L14 | Versions | (a) Engine contract 0.6.0 with the adapter and replay unchanged: about 65 minutes of reruns. (b) Adapter 9 as well: about 3 hours | **(a)**. No figure `simulate` reports changes. **Taken as recommended** |
 | L15 | Build order | Step 5b (most impactful, savings by account), then step 5c (strongest markets) as a separate stop; or defer 5c | **5b, then 5c**, each a stop |
 
 ## The packet, version 2
@@ -1479,6 +1481,13 @@ holding the first RMD year only where the `pretax_balance` link passes there, so
 whose RMDs are not lower carries no such tag (the 16 tags the design's looser link gave
 stay off).
 
+Taken on 2026-12-17, after the design of the three additions: the heirs' tax rate is a
+key assumption the disclosure may state, so savings by account prints at every phase end
+(L1 a); and the most impactful label uses the `replay` grade, worded as a replay that
+leaves every other year to the optimized plan's rules (L2 a). On the owner's word to
+start step 5b, the recommended options of L3 to L7, L13 and L14 were taken; they stay
+open to change.
+
 ## What the reviews changed after the approval
 
 Two adversarial reviews (one of the spec and its safety, one of the data) ran on the
@@ -1513,12 +1522,8 @@ approved outline. Their findings are in the design above. The ones that changed 
   24: 11 plans whose lifetime tax is higher by $608 to $2,912 over the plan, each
   under 2% of that plan's lifetime tax, which the outline's floor (2% of one year's need)
   read as about the same. Whether a total keeps the yearly floor or gets its own is open.
-- **Whether the heirs' tax rate is a key assumption** that the disclosure may state.
-  Until decided, the reply gives the heirs' tax in dollars and not the rate, and savings
-  by account prints nowhere (decision L1, recommended: rule it a key assumption).
-- **The decisions the three additions need**, under
-  [Labels](#decisions-these-additions-need): L1 to L7, L13 and L14 before step 5b; L8 to
-  L12 and L15 before step 5c.
+- **The decisions step 5c needs**, L8 to L12 and L15 under
+  [Labels](#decisions-these-additions-need), and whether to build it at all.
 - **The order among the reserved phases.**
 - **RMD tax pressure's measure.** That it can read "resolved" while the first-RMD-years
   side is not lower is a property of the interim rule. This design reports it honestly;

@@ -686,8 +686,10 @@ at each phase end. Built into packet 2 beside packet 1, still not served. Step 6
 `placeholder-3` and switches to packet 2, so the label's sentences must exist before it;
 step 6 adds their guard check and seeds.
 
-**Before building, the owner answers** decisions L1 to L7, L13 and L14 of the spec. The
-account lines are built whatever L1 says; L1 only sets `ACCOUNT_SPLIT_SHOWN`.
+**The owner's decisions.** Taken on 2026-12-17: L1 (a), so `ACCOUNT_SPLIT_SHOWN` is True
+and the heirs' tax rate joins the key assumptions; L2 (a); and, on the word to start
+step 5b, the recommended options of L3 to L7, L13 and L14. The account lines are built
+whatever L1 says; L1 only sets `ACCOUNT_SPLIT_SHOWN`.
 
 **Build.**
 
@@ -765,12 +767,8 @@ or balances, or its estate before heirs' tax.
 - Each code-written sentence passes the guard checks it will meet at step 6: a `replay`
   sentence keeps "would", and the method sentence holds no cause word.
 
-A docs test: while `ACCOUNT_SPLIT_SHOWN` is False, every plan whose account lines the
-spec or this plan prints has the same estate before and after heirs' tax, on both plans,
-in `path_table.md`.
-
 Goldens: IV-1_r0, BU-1_r0 and SR-5_r10 reproduce the spec's label sentences and table
-rows, and SR-1_r4 its account rows (the switch set inside the test).
+rows, and SR-1_r4 its account rows.
 
 **Review table.** A new `benchmark/mvp1/label_table.py`, at `--draws 14`, in
 `packet2_table`'s harness shape. For the label, by phase: changed and labelled phases
@@ -802,9 +800,9 @@ a reader's bound on a rule's line inside the reader check's margin; where it doe
 phase carries no tag, as a one-year phase. `label_table` models three readers of the
 heirs' tax rate: growth from two printed HSA balances; growth from the pre-tax account's
 own entering balances and outflows; and, with the split, the last phase's growth from
-Savings held at its end. It counts the plans where the rate comes within 0.5%. With the
-split off it must count no plan beyond today's 38 (21 by the HSA, 17 by the pre-tax
-account).
+Savings held at its end. It counts the plans where the rate comes within 0.5%. Since
+L1 it gates nothing; with the split off it must still count no plan beyond today's 38
+(21 by the HSA, 17 by the pre-tax account), which checks the reader model itself.
 
 **Reruns.** The engine contract's version string moves in every committed table that
 records it, and `phases-0.3` reruns the phase, tag, worse and packet2 tables: about 65
@@ -1231,14 +1229,14 @@ records, with the replay the engine already has. The build reconciles against th
 | A label reads as "the rest of the plan kept" | Step 6's seeds, the paid slice | The sentence names the rule ("every other year left to the optimized plan's rules"); the later years' dollars are logged, and `label_table` shows the label under held dollars |
 | The replay seconds on spending plans | Step 5b's table | The quicker test; if still slow, turn `ANALYST_AGENT_UNDO_REPLAYS` off, which removes the labels and the markets claim and nothing else |
 | The prose cannot hold the added numbers | The paid slice | The spec's three levers, in order; code never prints the sentences |
-| A reader works out the heirs' tax rate from the account lines | `label_table`'s reader check | The lines print only after the owner's ruling |
+| A reader works out the heirs' tax rate from the account lines | `label_table`'s reader check | Ruled disclosable on 2026-12-17 (L1 a) |
 
 ## Decisions needed from the owner, and when
 
 | Decision | Needed by |
 | --- | --- |
-| Whether the heirs' tax rate is a key assumption | Before step 5; still open after it, so packet 2 gives heirs' tax in dollars only. Savings by account prints only once it is ruled (the spec's decision L1) |
-| The three additions' decisions L1 to L7, L13 and L14 | Before step 5b |
+| Whether the heirs' tax rate is a key assumption | Ruled on 2026-12-17: it is (the spec's decision L1 a), and savings by account prints |
+| The three additions' decisions L1 to L7, L13 and L14 | Taken on 2026-12-17: L1 (a), L2 (a), the rest as recommended |
 | Decisions L8 to L12 and L15, and whether to build step 5c at all | Before step 5c |
 | The order among the reserved phases | Before a plan reaches one |
 | Whether the other 242 plans run, after the owner reads the ten-plan slice | After step 8's first run |
