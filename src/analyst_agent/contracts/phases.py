@@ -38,6 +38,7 @@ SettledBy = Literal["base", "optimized", "both"]
 Moved = Literal["higher", "lower", "same"]
 LineGroup = Literal["decision", "rule", "impact", "cover", "running", "total"]
 LineUnit = Literal["dollars", "rate", "years", "paths"]
+LinkGrade = Literal["exact", "pattern", "none"]
 
 
 class MarkerYears(Frozen):
@@ -233,3 +234,19 @@ class Rollup(Frozen):
     running_tax_below_after: int | None = None
     estate_before_heirs_tax: LineChange | None = None
     estate_after_heirs_tax: LineChange | None = None
+
+
+class Link(Frozen):
+    """A cause code has tested, in one phase (``phase_id``) or over the plan (None).
+
+    ``grade`` is ``exact`` for an identity or arithmetic on figures the comparison
+    holds. ``terms`` holds each figure the test read, by name, and ``passed`` whether
+    it held. ``sentence`` is what code writes from it, once the wording is built.
+    """
+
+    link_id: str
+    grade: LinkGrade
+    phase_id: PhaseId | None
+    terms: dict[str, float]
+    passed: bool
+    sentence: str | None = None

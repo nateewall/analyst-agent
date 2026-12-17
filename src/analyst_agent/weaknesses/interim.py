@@ -1,4 +1,4 @@
-"""The interim weakness rules (MVP1 step 4): library ``interim``, version ``interim-0.3``.
+"""The interim weakness rules (MVP1 step 4): library ``interim``, version ``interim-0.4``.
 
 Six rules that read what an engine reports about a plan, for the prototype on Owl until
 the supplied library arrives. ``ANALYST_AGENT_WEAKNESSES=interim`` selects them; the
@@ -57,6 +57,14 @@ is the same on both plans, why its verdict can turn, and three options an adviso
 explore (an income annuity, an earlier claim, more years of work). None of the options is
 measured: the engines model neither annuities nor wages, and no strategy moves a claim.
 The texts change no value and no verdict.
+
+Since interim-0.4 the library places three of its weaknesses among the cashflow phases
+(`place`): income valley and tax bracket usage in each phase holding a year the rule
+counted on either plan; RMD tax pressure in the phase holding the plan's first year, the
+phases before the first RMD year and the phase holding it, with how each of its two
+sides moved and a sentence saying so (`SIDES_TEXT`). The years a rule counts stay in the
+library: the rules keep them in private helpers (`_valley`, `_crossings`) that the
+``detail`` diagnostics never see. Placement changes no value and no verdict.
 """
 
 from __future__ import annotations
@@ -67,10 +75,21 @@ from dataclasses import dataclass
 from itertools import pairwise
 from typing import Any
 
-from ..contracts import DroppedOption, WeaknessMeasure, WeaknessOption, WeaknessText
-from .base import PlanSubject, WeaknessLibrary, check_text
+from ..contracts import (
+    DroppedOption,
+    MeasureSide,
+    Phase,
+    PhaseChange,
+    PhasePlace,
+    WeaknessMeasure,
+    WeaknessOption,
+    WeaknessPlacement,
+    WeaknessText,
+)
+from ..contracts.phases import Moved
+from .base import PlanSubject, WeaknessLibrary, check_part, check_text
 
-INTERIM_LIBRARY_VERSION = "interim-0.3"
+INTERIM_LIBRARY_VERSION = "interim-0.4"
 # The plan schema whose body `plan_facts` reads: an Owl case (engines/owl/case.py), its
 # savings lists in the adapter's order and unit.
 OWL_SCHEMA = "owl-case-1"
@@ -199,6 +218,11 @@ class Thresholds:
 
 
 T = Thresholds()
+# The reader check (benchmark/mvp1/tag_table.py): no one-sided bound a reader could form on
+# a dollar line from the figures a reply shows may come closer to it than this share of
+# the line. Set in build step 3 just inside the closest bound on the benchmark, so that a
+# change letting a reader come closer fails the check. Protected, like the lines.
+READER_MARGIN = 0.2
 
 CENT = 0.005  # amounts are to the cent: more than half a cent counts as nonzero
 EPS = 1e-9  # float slack on every comparison with a line
@@ -551,6 +575,19 @@ def income_valley(
 
     None: no rows, no pre-tax money at the start, or a benefit or an RMD in the first
     year."""
+    found = _valley(rows, t)
+    if found is None:
+        return None
+    counted, diagnostics = found
+    if detail is not None:
+        detail.update(diagnostics)
+    valley = len(counted)
+    return _measure("income_valley", valley >= t.iv_years - EPS, valley)
+
+
+def _valley(rows: Sequence[Row], t: Thresholds) -> tuple[list[int], dict] | None:
+    """`income_valley`'s reading of the rows: the plan years it counts, and its
+    diagnostics. The years stay in the library (see `place`)."""
     if not rows:
         return None
     rows = check_rows(rows)
@@ -561,8 +598,8 @@ def income_valley(
         return None
     later = rmd_rows(rows, t)
     rmd_rate = _mean(map(last_rate, later)) if later else None
-    low, valley, gaps = 0, 0, []
-    for r in rows[:end]:
+    low, counted, gaps = 0, [], []
+    for i, r in enumerate(rows[:end]):
         tops = step_tops(r, t)
         if not tops or _f(r, "taxable_income") > tops[0][0] - t.iv_room + EPS:
             continue
@@ -574,10 +611,16 @@ def income_valley(
         gap = round(rmd_rate - next_rate(r), 6)
         gaps.append(gap)
         if reaches_points(gap, t.iv_points):
-            valley += 1
-    if detail is not None:
-        detail.update(window=end, low_years=low, rmd_rate=rmd_rate, rmd_years=len(later), gaps=gaps)
-    return _measure("income_valley", valley >= t.iv_years - EPS, valley)
+            counted.append(i)
+    diagnostics = dict(
+        window=end, low_years=low, rmd_rate=rmd_rate, rmd_years=len(later), gaps=gaps
+    )
+    return counted, diagnostics
+
+
+def _valley_years(rows: Sequence[Row], t: Thresholds = T) -> list[int] | None:
+    found = _valley(rows, t)
+    return None if found is None else found[0]
 
 
 def _opening_other(rows: Sequence[Row], i: int) -> float:
@@ -614,12 +657,25 @@ def bracket_usage(
     draw would gain". Present at ``t.bu_years``.
 
     None: no rows, or no pre-tax money at the start."""
+    found = _crossings(rows, t)
+    if found is None:
+        return None
+    counted, crossed = found
+    if detail is not None:
+        detail.update(crossing_checks=crossed)
+    years = len(counted)
+    return _measure("bracket_usage", years >= t.bu_years - EPS, years)
+
+
+def _crossings(rows: Sequence[Row], t: Thresholds) -> tuple[list[int], int] | None:
+    """`bracket_usage`'s reading of the rows: the plan years it counts, and how many
+    crossings it checked. The years stay in the library (see `place`)."""
     if not rows:
         return None
     rows = check_rows(rows)
     if not pretax_at_start(rows):
         return None
-    years, crossed = 0, 0
+    counted, crossed = [], 0
     for i, r in enumerate(rows):
         beyond = _f(r, "pretax_withdrawal") - _f(r, "rmd")
         if beyond <= CENT:
@@ -638,11 +694,14 @@ def bracket_usage(
                 if q_top is not None:
                     room += max(0.0, q_top - _f(q, "taxable_income"))
             if room + EPS >= min(excess, beyond):
-                years += 1
+                counted.append(i)
                 break
-    if detail is not None:
-        detail.update(crossing_checks=crossed)
-    return _measure("bracket_usage", years >= t.bu_years - EPS, years)
+    return counted, crossed
+
+
+def _crossing_years(rows: Sequence[Row], t: Thresholds = T) -> list[int] | None:
+    found = _crossings(rows, t)
+    return None if found is None else found[0]
 
 
 def shortfall_risk(
@@ -690,8 +749,8 @@ def rmd_pressure(
         if detail is not None:
             detail.update(rmd_years=0, today=None, jump=None, in_24=False, irmaa=False)
         return _measure("rmd_pressure", False, 0.0)
-    today = _mean(next_rate(r) for r in rows[: t.today_rows])
-    jump = round(_mean(map(last_rate, later)) - today, 6)
+    today, later_rate = _pressure_sides(rows, later, t)
+    jump = round(later_rate - today, 6)
     if detail is not None:
         # The benchmark's two other triggers, as diagnostics only, on the first RMD years
         # read above: one whose taxable income is above the top of the bracket over the
@@ -711,6 +770,16 @@ def rmd_pressure(
         )
         detail.update(rmd_years=len(later), today=today, jump=jump, in_24=in_24, irmaa=irmaa)
     return _measure("rmd_pressure", reaches_points(jump, t.rm_points), max(0.0, jump))
+
+
+def _pressure_sides(
+    rows: Sequence[Row], later: Sequence[Row], t: Thresholds
+) -> tuple[float, float | None]:
+    """`rmd_pressure`'s two sides: the mean `next_rate` of the plan's first
+    ``t.today_rows`` years, and the mean `last_rate` of its first RMD years ``later``
+    (None with none)."""
+    today = _mean(next_rate(r) for r in rows[: t.today_rows])
+    return today, (_mean(map(last_rate, later)) if later else None)
 
 
 def early_access(
@@ -911,9 +980,120 @@ class InterimRule:
         return WeaknessMeasure(**found, text=text)
 
 
+# placement among the cashflow phases -----------------------------------------------------
+
+# A side of RMD tax pressure has moved when the two plans' means differ by more than half
+# of the tenth of a point the measure is shown to.
+SIDE_TOL = 0.0005
+SIDE_WORDS: dict[Moved, str] = {"higher": "higher", "lower": "lower", "same": "about the same"}
+SIDES_TEXT = (
+    "Against the base plan, the optimized plan's tax on one more dollar in the plan's first "
+    "years is {first}, and its tax on the last dollar of the first RMD years is {later}."
+)
+SIDES_ONE_PLAN = (
+    "Against the base plan, the optimized plan's tax on one more dollar in the plan's first "
+    "years is {first}, and only the {plan} plan has RMD years."
+)
+ROLES = ("counted", "first_years", "before_rmd", "rmd_years")
+
+
+def _side(base: float, optimized: float) -> Moved:
+    difference = round(optimized - base, 9)
+    if difference > SIDE_TOL:
+        return "higher"
+    if difference < -SIDE_TOL:
+        return "lower"
+    return "same"
+
+
+def _phase_of(phases: Sequence[Phase], plan_year: int) -> str:
+    for phase in phases:
+        if phase.first_plan_year <= plan_year < phase.first_plan_year + phase.years:
+            return phase.phase_id
+    raise ValueError(f"plan year {plan_year} is in no phase")
+
+
+def _acts(phases: Sequence[Phase], places) -> tuple[PhasePlace, ...]:
+    """Each (phase id, role) once, in phase order and then `ROLES` order."""
+    order = {phase.phase_id: k for k, phase in enumerate(phases)}
+    ordered = sorted(set(places), key=lambda p: (order[p[0]], ROLES.index(p[1])))
+    return tuple(PhasePlace(phase_id=phase_id, role=role) for phase_id, role in ordered)
+
+
+def _counted_placement(
+    weakness_id: str, counted: Callable, rows_b, rows_o, phases: Sequence[Phase]
+) -> WeaknessPlacement | None:
+    years_b, years_o = counted(rows_b, T), counted(rows_o, T)
+    if years_b is None or years_o is None:
+        return None
+    places = [(_phase_of(phases, i), "counted") for i in {*years_b, *years_o}]
+    return WeaknessPlacement(weakness_id=weakness_id, acts_in=_acts(phases, places))
+
+
+def _pressure_placement(rows_b, rows_o, phases: Sequence[Phase]) -> WeaknessPlacement | None:
+    if not rows_b or not rows_o:
+        return None
+    rows_b, rows_o = check_rows(rows_b), check_rows(rows_o)
+    if not pretax_at_start(rows_b) or not pretax_at_start(rows_o):
+        return None
+    places = [(_phase_of(phases, 0), "first_years")]
+    firsts = [
+        i
+        for rows in (rows_b, rows_o)
+        if (i := next((k for k, r in enumerate(rows) if _has_rmd(r)), None)) is not None
+    ]
+    if firsts:
+        places += [(_phase_of(phases, i), "rmd_years") for i in firsts]
+        places += [
+            (p.phase_id, "before_rmd") for p in phases if p.first_plan_year + p.years <= min(firsts)
+        ]
+    today_b, later_b = _pressure_sides(rows_b, rmd_rows(rows_b, T), T)
+    today_o, later_o = _pressure_sides(rows_o, rmd_rows(rows_o, T), T)
+    first = _side(today_b, today_o)
+    sides = [MeasureSide(side="first_years", moved=first)]
+    if later_b is not None and later_o is not None:
+        later = _side(later_b, later_o)
+        sides.append(MeasureSide(side="rmd_years", moved=later))
+        text = SIDES_TEXT.format(first=SIDE_WORDS[first], later=SIDE_WORDS[later])
+    elif later_b is not None or later_o is not None:
+        plan = "base" if later_b is not None else "optimized"
+        text = SIDES_ONE_PLAN.format(first=SIDE_WORDS[first], plan=plan)
+    else:  # no RMD year on either plan: the measure is nothing on both
+        sides, text = [], None
+    return WeaknessPlacement(
+        weakness_id="rmd_pressure",
+        acts_in=_acts(phases, places),
+        sides=tuple(sides),
+        sides_text=None if text is None else check_part(text, "rmd_pressure"),
+    )
+
+
+def place(
+    base: PlanSubject,
+    optimized: PlanSubject,
+    phases: Sequence[Phase],
+    changes: Sequence[PhaseChange],
+) -> tuple[WeaknessPlacement, ...]:
+    """Where income valley, tax bracket usage and RMD tax pressure act among ``phases``,
+    the cashflow phases of the two plans; none where a rule is None on the plans. The
+    other three rules are never placed: shortfall risk is the result, the bridge is the
+    same on both plans, and no engine reports the early years' penalties yet."""
+    if not phases:
+        return ()
+    rows_b = tuple(base.simulation.yearly or ())
+    rows_o = tuple(optimized.simulation.yearly or ())
+    found = [
+        _counted_placement("income_valley", _valley_years, rows_b, rows_o, phases),
+        _counted_placement("bracket_usage", _crossing_years, rows_b, rows_o, phases),
+        _pressure_placement(rows_b, rows_o, phases),
+    ]
+    return tuple(p for p in found if p is not None)
+
+
 def interim_weaknesses(settings: object | None = None) -> WeaknessLibrary:
-    """The six interim rules, in a fixed order."""
+    """The six interim rules, in a fixed order, and their placement among the phases."""
     return WeaknessLibrary(
         version=INTERIM_LIBRARY_VERSION,
         rules=tuple(InterimRule(wid, LABELS[wid]) for wid in RULES),
+        placer=place,
     )

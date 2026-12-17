@@ -1,5 +1,6 @@
 """The MVP1 reports (need_table, replay_table, tax_check, decision_effects,
-weakness_table, packet_table, path_table, phase_table) against the code that writes them.
+weakness_table, packet_table, path_table, phase_table, tag_table) against the code that writes
+them.
 
 Each report's markdown is written again from its committed JSON and compared with the
 committed markdown. tax_check is solved again on two records, and decision_effects'
@@ -29,6 +30,7 @@ from benchmark.mvp1 import (
     phase_table,
     replay_table,
     study,
+    tag_table,
     tax_check,
     weakness_table,
 )
@@ -40,6 +42,7 @@ TABLES = {
     "path_table": path_table,
     "phase_table": phase_table,
     "replay_table": replay_table,
+    "tag_table": tag_table,
     "tax_check": tax_check,
     "weakness_table": weakness_table,
 }
@@ -513,9 +516,9 @@ def test_the_packet_table_ran_the_codes_versions(pinned):
     assert (versions["prompts"], versions["guard_policy"], versions["weaknesses"]) == (
         "0.3.1",
         "placeholder-2",
-        "interim-0.3",
+        "interim-0.4",
     )
-    assert versions["weakness_contract"] == "0.4.0"
+    assert versions["weakness_contract"] == "0.5.0"
 
 
 # path_table ----------------------------------------------------------------------------
@@ -624,3 +627,67 @@ def test_the_phase_table_prints_the_specs_worked_example():
     # No protected term reaches the table.
     text = (HERE / "phase_table.md").read_text().lower()
     assert not any(term in text for term in PROTECTED_TERMS)
+
+
+# tag_table -----------------------------------------------------------------------------
+
+
+def test_the_tag_table_ran_the_codes_engine_library_and_rules_on_every_record(pinned):
+    from benchmark.mvp1 import records
+
+    saved = _saved("tag_table")
+    assert saved["versions"] == tag_table.table_versions()
+    assert (saved["versions"]["weaknesses"], saved["versions"]["weakness_contract"]) == (
+        "interim-0.4",
+        "0.5.0",
+    )
+    assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
+    assert saved["draws"] == 14
+
+
+def test_the_tag_tables_totals_are_its_rows():
+    saved = _saved("tag_table")
+    assert saved["totals"] == tag_table.totals(saved["rows"])
+
+
+def test_every_tag_keeps_the_tag_table_and_the_reader_check_passes():
+    rows = _saved("tag_table")["rows"]
+    assert sum(r["status"] == "answered" for r in rows) == 252
+    assert tag_table.problems(rows) == []
+    totals = _saved("tag_table")["totals"]
+    assert totals["reader"]["pass"] and totals["reader"]["plans"] > 0
+    # Shortfall risk, the bridge and the early years' gap are never tagged.
+    for wid in ("shortfall_risk", "ss_bridge", "early_access"):
+        assert totals["tagged"][wid] == 0
+
+
+def test_a_tagged_phase_changed_in_the_phase_table():
+    changed = {
+        r["record_id"]: {p["id"]: p["change"]["changed"] for p in r["phases"]}
+        for r in _saved("phase_table")["rows"]
+        if r["status"] == "answered"
+    }
+    for r in _saved("tag_table")["rows"]:
+        if r["status"] != "answered":
+            continue
+        assert {p: c for p, _, c in r["phases"]} == changed[r["record_id"]], r["record_id"]
+        for _, phase_id, *_ in r["tags"]:
+            assert changed[r["record_id"]][phase_id], (r["record_id"], phase_id)
+
+
+def test_the_tag_table_holds_no_distance_and_no_taxable_income_beside_a_count():
+    saved = _saved("tag_table")
+    keys = {
+        "record_id", "spec", "status", "phases", "tags", "moved", "present", "untagged",
+        "refused", "placed", "rmd_sides", "links", "first_rmd_link", "converts", "broken",
+        "reader",
+    }  # fmt: skip
+    for r in saved["rows"]:
+        if r["status"] == "answered":
+            assert set(r) == keys, r["record_id"]
+            assert set(r["reader"]) == {"bounds", "pass"}
+    text = json.dumps(saved).lower()
+    assert "taxable_income" not in text and "distance" not in text
+    md = (HERE / "tag_table.md").read_text()
+    assert "$" not in md
+    assert not any(term in md.lower() for term in PROTECTED_TERMS)

@@ -132,7 +132,7 @@ not rerun: no figure they hold changes. The pins mean a bump forces reruns:
 | Bump | Committed tables to rerun, at `--draws 8` as today |
 | --- | --- |
 | Adapter, replay or engine contract | `replay_table` (about ten minutes), `weakness_table` (about seven), `packet_table` (about seven); the engine and weakness digests |
-| Interim library or weakness contract | `weakness_table`, `packet_table`; and `SUPPORTED_LIBRARY` in `log_view.py` with its test, which today uses `interim-0.4` as its example of an unsupported version |
+| Interim library or weakness contract | `weakness_table`, `packet_table`; and `SUPPORTED_LIBRARIES` in `log_view.py` with its test, which uses `interim-0.5` as its example of an unsupported version |
 | Packet, guard policy or prompts | `packet_table` |
 
 `benchmark/mvp1/test_mvp1_reports.py` also reads the README's interim-library section
@@ -412,10 +412,53 @@ beside weakness counts.
 **Done when** the counts are reconciled, the leak check passes, and the owner has
 accepted or refused the residual.
 
+**Built 2026-12-17.** The counts are reconciled tag by tag under
+[Step 3's recount](#step-3s-recount) and the leak check passes on every plan; the
+residual waits for the owner. `weakness_table` and `packet_table` were rerun: every
+verdict, value and packet is as before, and only the library and contract versions
+moved. Choices the definitions left open, made in the code and pinned by
+`tests/test_phases.py` and `tests/test_interim.py`:
+
+- A placement names, for each phase, the part a weakness acts in there (`PhasePlace`:
+  the years it counted, the plan's first years, the years before the first RMD year, the
+  first RMD years), not the bare phase, so the tag test knows which row of the table
+  applies. A phase can carry two parts of RMD tax pressure (the plan's first years and
+  before the first RMD year).
+- `Comparison.placements` is kept beside `tags`, so the log shows what the library
+  placed as well as what was tagged.
+- The `pretax_balance` link and `Comparison.links` are built here, not in step 4,
+  because the RMD tags need the link. It is tested only on a phase where the optimized
+  plan's RMDs are lower than the floor allows to be the same, and never on the phase
+  holding the plan's first year. With the RMDs not lower there it is not tested, and a
+  tag that needs it is refused.
+- The first-years tag needs higher conversions, as the spec's table says. The design's
+  counts also let higher pre-tax withdrawals earn it; on the benchmark this changes no
+  tag.
+- RMD tax pressure that grew is never tagged: the tag table has no row for it.
+- A side of RMD tax pressure moved when the two plans differ by more than a twentieth of
+  a point.
+- Where several decision lines match, the tag names the one with the largest yearly
+  change.
+- A phase that earned a weakness's tag one way keeps no refusal for it from another
+  part.
+- The one-year test comes last, so the table counts the tags a one-year phase would have
+  earned.
+- The reader check bounds each year against that year's bracket tops, and where the
+  reader cannot tell which years were counted it takes the bound that holds whichever
+  they were. It reads each phase of a group on its own as well as the group: a reader
+  who knows how many of the group's years were counted knows at least how many of each
+  phase's were, and so how many of those lie in the bracket shown. It assumes the reader
+  knows each year's bracket and the top a year crossed, which can only bring a bound
+  closer. The margin was set inside the closest bound on
+  the benchmark, so a change that lets a reader come closer fails the check; its value
+  stays in the code.
+- `log_view.py` reads `SUPPORTED_LIBRARIES`, the two library versions.
+
 ### Step 4: links and what reads worse
 
 **Goal.** `Comparison.links` and `path_evidence`: every exact link, the path tests, and
-the treatment of each reading that is worse or larger.
+the treatment of each reading that is worse or larger. Step 3 built `Comparison.links`
+with the `pretax_balance` link, which the RMD tags need; this step adds the others.
 
 **Build.** `phases/links.py` and `phases/paths.py`, per
 [the spec's Causes](cashflow-phases.md#causes). Each link records its inputs and result
@@ -430,8 +473,8 @@ the paths the base plan alone funds.
   change.
 - `pretax_balance` on a real record with lower RMDs, and its refusal when the RMD share
   of the prior balance differs between the plans by more than one part in ten thousand.
-  The share is compared only where both plans have an RMD and a prior balance over
-  $1,000.
+  The share is compared where either plan has an RMD and both have a prior balance over
+  $1,000; a year where only one plan has an RMD fails it (built in step 3).
 - The path tests on hand-made outcomes and traces: paths only the base plan funds, only
   the optimized plan funds, and both fail; under ten paths no pattern is claimed.
 - Stress: a reading is worse only when the stressed funded count is lower, including a
@@ -653,6 +696,48 @@ step 1's `path_table.md` found.
 The $500 floor on a total moves 11 plans' lifetime tax from "about the same" to
 "higher", by $608 to $2,912 over the plan, each under 2% of that plan's lifetime tax.
 
+### Step 3's recount
+
+Built 2026-12-17, `benchmark/mvp1/tag_table.md`, through the harness on all 252
+records. Every tag keeps the rules of the tag table (the table's `problems` check fails
+the run otherwise), only the three rules that act in phases are placed, and the reader
+check passes on the 229 plans where a reader can form a bound. The design's tags were
+recomputed plan by plan from its own script and set against the build's:
+
+| What | Design | Build |
+| --- | --- | --- |
+| Tagged phases | 391 of 936 changed: 141, 33, 96, 121, 0 | 378 of 965 changed: 141, 34, 97, 106, 0 |
+| Tags | 480: 471 addresses, 9 adds to | 469: 459 addresses, 10 adds to |
+| Plans with a tag / without | 214 / 38 | 212 / 40 |
+| Income valley, moved / tagged | 91 / 90 | 91 / 91 |
+| Tax bracket usage, moved / tagged | 57 / 56 | 57 / 56 |
+| RMD tax pressure, moved / tagged | 162 / 157 | 162 / 156 |
+| Would-be tags on a one-year phase | 19 | 18 |
+| RMD tax pressure: first years higher with RMD years lower / not lower / RMD years lower only | 74 / 87 / 1 | 74 / 87 / 1 |
+| Plans with no weakness / of them converting above the floor | 19 / 11 | 19 / 12 |
+
+Every difference is one of two:
+
+- **The link.** 16 tags of RMD tax pressure on the phase holding the first RMD year are
+  refused, and a seventeenth would-be tag on a one-year phase with them: the RMD-years
+  side fell and pre-tax withdrawals are lower there, but the optimized plan's RMDs in
+  that phase are not lower by more than the floor, so the `pretax_balance` link has
+  nothing to explain and is not tested. The design's link asked only that the pre-tax
+  balance entering the first RMD year be lower. Two plans (SR-7_r3, SR-7_r12) lose their
+  only tag this way. The table's "Moved and not tagged" names each plan once, under the
+  refusal closest to a tag, so SR-7_r12, whose first phase is one year long, is counted
+  there under the one-year phase and only SR-7_r3 under the link.
+- **The $500 floor.** 5 tags are new, each on a decision line that moved by more than
+  $500 a year and less than the outline's floor of 2% of the need: one each of tax bracket
+  usage (early RMD years), income valley (adds to, pre-Social Security years) and RMD tax
+  pressure (in the pre-Social Security, partial-benefit and full-benefit years).
+
+So the early RMD years lose 16 tagged phases and gain one, and the partial-benefit and
+full-benefit years gain one each.
+The `pretax_balance` link was tested on the 251 phases with lower RMDs and passed on all
+of them. On the 162 plans where RMD tax pressure moved, the phase holding the first RMD
+year has lower RMDs on 122 (the link passes there) and not on 40.
+
 ## What happens to packet 1
 
 - Packet 1 and guard `placeholder-2` serve until the switch at step 6, then are
@@ -677,7 +762,6 @@ The $500 floor on a total moves 11 plans' lifetime tax from "about the same" to
 
 | Decision | Needed by |
 | --- | --- |
-| The floors other than dollars (the effective rate, paths) | End of step 2 |
 | The residual route toward a protected line: accept, or hide taxable income in tagged phases | End of step 3 |
 | Whether the heirs' tax rate is a key assumption | Before step 5 |
 | The order among the reserved phases | Before a plan reaches one |
@@ -687,7 +771,8 @@ Taken on 2026-12-15, after the plan was written: a dollar line has changed when 
 differ by more than $500; the base plan's withdrawal order is said with the decisions
 (step 5's phase claims carry it); the model may word the whole packet, and code prints
 only the table; the owner reads the ten-plan slice before the other 242 run.
-Taken on 2026-12-16: keep the tax-detail switch on.
+Taken on 2026-12-16: keep the tax-detail switch on; after step 2, keep the effective
+rate's half point and the paths' 0.5% share as their floors, for now.
 
 Step 1 was built on 2026-12-16. Over the 252 records the switch changed no result and no
 time beyond the run-to-run noise (in all, the switch on took 0.4% less). Its peak memory

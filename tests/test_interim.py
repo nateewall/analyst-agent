@@ -10,6 +10,7 @@ installed.
 import dataclasses
 import math
 import random
+import re
 import sys
 import types
 from itertools import pairwise
@@ -20,7 +21,15 @@ import pytest
 from analyst_agent import Analyst
 from analyst_agent.bootstrap import build_deps, build_weaknesses
 from analyst_agent.config import Settings
-from analyst_agent.contracts import PlanDocument, SimulateResult, TaxYear, WeaknessMeasure
+from analyst_agent.contracts import (
+    MeasureSide,
+    PhasePlace,
+    PlanDocument,
+    SimulateResult,
+    TaxYear,
+    WeaknessMeasure,
+    WeaknessPlacement,
+)
 from analyst_agent.explain.guard import BANNED_WORDS
 from analyst_agent.fixtures import job_loss_at_58
 from analyst_agent.logs import MemoryLog
@@ -50,6 +59,7 @@ RULE_IDS = (
 )
 ROW_RULES = tuple(w for w in RULE_IDS if w != "shortfall_risk")
 UNITS = ("percent", "points", "dollars", "dollars_per_year", "years", "count", "ratio")
+PLANS = ("base", "optimized")
 
 
 def year(i: int, **fields) -> TaxYear:
@@ -848,6 +858,9 @@ def test_every_text_is_words_with_no_figure_or_line():
     texts = [*interim.MEANINGS.values(), interim.BRIDGE_SAME, interim.BRIDGE_TURNED]
     texts += [interim.ANNUITY, interim.EARLIER, interim.EARLIER_CONVERSIONS, interim.MORE_WORK]
     texts += [phrase for group in interim.BRIDGE_REQUIRES for phrase in group]
+    words = interim.SIDE_WORDS.values()
+    texts += [interim.SIDES_TEXT.format(first=a, later=b) for a in words for b in words]
+    texts += [interim.SIDES_ONE_PLAN.format(first=a, plan=p) for a in words for p in PLANS]
     assert set(interim.MEANINGS) == set(interim.LABELS)
     for text in texts:
         lower = text.lower()
@@ -1098,7 +1111,7 @@ SAMPLES = {
 
 def test_the_library_is_the_six_rules_in_order():
     library = interim_weaknesses()
-    assert library.version == INTERIM_LIBRARY_VERSION == "interim-0.3"
+    assert library.version == INTERIM_LIBRARY_VERSION == "interim-0.4"
     assert [r.weakness_id for r in library.rules] == list(RULE_IDS)
     assert [r.label for r in library.rules] == [
         "Income valley",
@@ -1298,6 +1311,290 @@ def test_on_the_stub_engine_only_shortfall_risk_applies():
     assert [(w.weakness_id, w.status) for w in response.comparison.weaknesses] == [
         ("shortfall_risk", "absent")
     ]
+
+
+# placement among the cashflow phases (interim-0.4) ------------------------------------
+
+from analyst_agent.phases import Side  # noqa: E402
+from analyst_agent.phases import build as build_phases  # noqa: E402
+from analyst_agent.weaknesses import WeaknessLibrary, WeaknessLibraryError  # noqa: E402
+from analyst_agent.weaknesses.base import check_part  # noqa: E402
+
+PLACED = ("income_valley", "bracket_usage", "rmd_pressure")
+DETAIL_KEYS = {
+    "income_valley": {"window", "low_years", "rmd_rate", "rmd_years", "gaps"},
+    "bracket_usage": {"crossing_checks"},
+    "rmd_pressure": {"rmd_years", "today", "jump", "in_24", "irmaa"},
+}
+
+
+def as_optimized(rows, success: float = 0.7) -> PlanSubject:
+    return subject(rows, success).model_copy(update={"subject": "optimized"})
+
+
+def phases_of(rows_b, rows_o):
+    return build_phases(Side("r1", rows_b), Side("r3", rows_o), 80_000.0)
+
+
+def placements(rows_b, rows_o, library=None):
+    phase_set = phases_of(rows_b, rows_o)
+    library = library or interim_weaknesses()
+    found = library.place(
+        subject(rows_b), as_optimized(rows_o), phase_set.phases, phase_set.changes
+    )
+    return phase_set, {p.weakness_id: p for p in found}
+
+
+def acts(placement) -> list[tuple[str, str]]:
+    return [(p.phase_id, p.role) for p in placement.acts_in]
+
+
+def test_income_valley_is_placed_in_each_phase_holding_a_year_counted_on_either_plan():
+    valley, none = valley_plan(low_years=4), valley_plan(low_years=0)
+    phase_set, found = placements(valley, none)
+    assert [(p.phase_id, p.first_plan_year, p.years) for p in phase_set.phases] == [
+        ("pre_ss", 0, 8),
+        ("early_rmd", 8, 2),
+        ("last_ten", 10, 10),
+    ]
+    assert acts(found["income_valley"]) == [("pre_ss", "counted")]
+    assert acts(placements(none, valley)[1]["income_valley"]) == [("pre_ss", "counted")]
+    # With no year counted on either plan it is placed nowhere.
+    assert acts(placements(none, none)[1]["income_valley"]) == []
+
+
+def _crossing(rows, i):
+    """Row ``i`` made a crossing year as `bu_plan` makes them."""
+    return changed(
+        rows,
+        i,
+        pretax_withdrawal=60_000.0,
+        taxable_income=LOW_TOP + 20_000.0,
+        effective_marginal_rate=0.22,
+    )
+
+
+def test_tax_bracket_usage_is_placed_by_its_crossing_years_on_either_plan():
+    late = _crossing(_crossing(bu_plan(0), 10), 11)
+    assert run("bracket_usage", late)["value"] == 2.0
+    phase_set, found = placements(bu_plan(3), late)
+    assert [p.phase_id for p in phase_set.phases] == ["pre_ss", "last_ten"]
+    assert acts(found["bracket_usage"]) == [("pre_ss", "counted"), ("last_ten", "counted")]
+
+
+def test_rmd_pressure_is_placed_by_the_first_years_and_the_first_rmd_years_with_its_sides():
+    base = rm_plan(30_000.0, 0.12, PHASE_IN, n=30)
+    # Converting more now raises the first years' rate; the RMD years are the same.
+    higher_now = rm_plan(60_000.0, 0.22, PHASE_IN, n=30)
+    phase_set, found = placements(base, higher_now)
+    assert [p.phase_id for p in phase_set.phases] == ["pre_ss", "early_rmd", "last_ten"]
+    placement = found["rmd_pressure"]
+    assert acts(placement) == [
+        ("pre_ss", "first_years"),
+        ("pre_ss", "before_rmd"),
+        ("early_rmd", "rmd_years"),
+    ]
+    assert [(s.side, s.moved) for s in placement.sides] == [
+        ("first_years", "higher"),
+        ("rmd_years", "same"),
+    ]
+    assert placement.sides_text == (
+        "Against the base plan, the optimized plan's tax on one more dollar in the plan's "
+        "first years is higher, and its tax on the last dollar of the first RMD years is "
+        "about the same."
+    )
+    # RMD years at a lower rate, the first years the same.
+    lower_later = rm_plan(30_000.0, 0.12, 0.12, rmd_income=50_000.0, n=30)
+    placement = placements(base, lower_later)[1]["rmd_pressure"]
+    assert [(s.side, s.moved) for s in placement.sides] == [
+        ("first_years", "same"),
+        ("rmd_years", "lower"),
+    ]
+    assert placement.sides_text.endswith(
+        "is about the same, and its tax on the last dollar of the first RMD years is lower."
+    )
+
+
+def test_rmd_pressure_with_rmd_years_on_one_plan_only_says_so():
+    base = rm_plan(30_000.0, 0.12, PHASE_IN, n=30)
+    # The optimized plan's pre-tax account is empty before the RMD years.
+    emptied = [
+        r.model_copy(update={"rmd": 0.0, "pretax_withdrawal": 0.0}) if r.plan_year >= 10 else r
+        for r in base
+    ]
+    placement = placements(base, emptied)[1]["rmd_pressure"]
+    assert acts(placement)[-1] == ("early_rmd", "rmd_years")
+    assert [(s.side, s.moved) for s in placement.sides] == [("first_years", "same")]
+    assert placement.sides_text.endswith("and only the base plan has RMD years.")
+
+
+def _pairs():
+    """Pairs of plans that between them place every weakness the library places."""
+    base = rm_plan(30_000.0, 0.12, PHASE_IN, n=30)
+    return [
+        (valley_plan(low_years=4), valley_plan(low_years=0)),
+        (bu_plan(3), _crossing(_crossing(bu_plan(0), 10), 11)),
+        (base, rm_plan(60_000.0, 0.22, PHASE_IN, n=30)),
+        (base, rm_plan(30_000.0, 0.12, 0.12, rmd_income=50_000.0, n=30)),
+    ]
+
+
+def _numbers(value) -> list:
+    if isinstance(value, bool):
+        return []
+    if isinstance(value, int | float):
+        return [value]
+    if isinstance(value, dict):
+        return [n for v in value.values() for n in _numbers(v)]
+    if isinstance(value, list | tuple):
+        return [n for v in value for n in _numbers(v)]
+    return []
+
+
+def test_a_placement_holds_no_year_and_no_number():
+    seen = set()
+    for rows_b, rows_o in _pairs():
+        for placement in placements(rows_b, rows_o)[1].values():
+            seen.add(placement.weakness_id)
+            assert _numbers(placement.model_dump()) == []
+            dumped = placement.model_dump_json()
+            assert not any(ch.isdigit() for ch in dumped), dumped
+    assert seen == set(PLACED)
+
+
+def test_the_library_places_only_the_three_rules_that_act_in_phases():
+    for rows_b, rows_o in _pairs():
+        assert set(placements(rows_b, rows_o)[1]) <= set(PLACED)
+    for rows in SAMPLES.values():
+        assert set(placements(rows, rows)[1]) <= set(PLACED)
+    # A rule that is None on the plans is placed nowhere.
+    none = plan(tax_deferred_balance=0.0)
+    assert placements(none, none)[1] == {}
+
+
+@pytest.mark.parametrize("rows", SAMPLES.values(), ids=SAMPLES)
+def test_the_rules_detail_holds_no_list_of_counted_years(rows):
+    for wid, keys in DETAIL_KEYS.items():
+        detail: dict = {}
+        found = interim.RULES[wid](rows, {"probability_of_success": 0.7}, None, interim.T, detail)
+        if found is None:
+            continue
+        assert set(detail) == keys, wid
+        for value in detail.values():
+            if isinstance(value, list | tuple) and value:
+                assert not all(isinstance(x, int) for x in value), (wid, value)
+
+
+def test_the_years_placed_are_the_years_each_rule_counts():
+    rng = random.Random(7)
+    plans = [*SAMPLES.values(), *(strategy_shuffle(valley_plan(), rng) for _ in range(40))]
+    plans += [strategy_shuffle(bu_plan(3), rng) for _ in range(40)]
+    for rows in plans:
+        for wid, counted in [
+            ("income_valley", interim._valley_years),
+            ("bracket_usage", interim._crossing_years),
+        ]:
+            found = run(wid, rows)
+            years = counted(rows, interim.T)
+            if found is None:
+                assert years is None
+            else:
+                assert len(years) == found["value"]
+                assert list(years) == sorted(set(years))
+
+
+def test_a_library_without_a_placer_places_nothing():
+    library = WeaknessLibrary(version="t", rules=interim_weaknesses().rules)
+    rows_b, rows_o = _pairs()[0]
+    assert placements(rows_b, rows_o, library)[1] == {}
+
+
+def _placing(*returned):
+    return WeaknessLibrary(
+        version="t",
+        rules=interim_weaknesses().rules,
+        placer=lambda base, optimized, phases, changes: list(returned),
+    )
+
+
+@pytest.mark.parametrize(
+    ("placement", "error"),
+    [
+        (WeaknessPlacement(weakness_id="no_such_rule"), "no_such_rule"),
+        (
+            WeaknessPlacement(
+                weakness_id="income_valley",
+                acts_in=(PhasePlace(phase_id="survivor", role="counted"),),
+            ),
+            "survivor",
+        ),
+        (
+            WeaknessPlacement(
+                weakness_id="income_valley",
+                acts_in=(
+                    PhasePlace(phase_id="pre_ss", role="counted"),
+                    PhasePlace(phase_id="pre_ss", role="counted"),
+                ),
+            ),
+            "twice",
+        ),
+        (
+            WeaknessPlacement(
+                weakness_id="rmd_pressure",
+                sides=(
+                    MeasureSide(side="rmd_years", moved="lower"),
+                    MeasureSide(side="rmd_years", moved="same"),
+                ),
+            ),
+            "twice",
+        ),
+        (WeaknessPlacement(weakness_id="rmd_pressure", sides_text="Lower by 2 points."), "digit"),
+        (WeaknessPlacement(weakness_id="rmd_pressure", sides_text="Lower by two."), "number"),
+        (WeaknessPlacement(weakness_id="rmd_pressure", sides_text="Under the threshold."), "term"),
+        (WeaknessPlacement(weakness_id="rmd_pressure", sides_text="It is {first}."), "{first}"),
+    ],
+)
+def test_the_library_refuses_a_placement_that_breaks_the_contract(placement, error):
+    rows_b, rows_o = _pairs()[0]
+    with pytest.raises(WeaknessLibraryError, match=re.escape(error)):
+        placements(rows_b, rows_o, _placing(placement))
+
+
+def test_the_library_refuses_a_weakness_placed_twice():
+    rows_b, rows_o = _pairs()[0]
+    twice = _placing(
+        WeaknessPlacement(weakness_id="income_valley"),
+        WeaknessPlacement(weakness_id="income_valley"),
+    )
+    with pytest.raises(WeaknessLibraryError, match="twice"):
+        placements(rows_b, rows_o, twice)
+
+
+@pytest.mark.parametrize(
+    ("part", "error"),
+    [
+        ("Higher in the first years.", None),
+        ("One more dollar costs more.", None),
+        ("Higher by 3 points.", "digit"),
+        ("Higher by three points.", "number"),
+        ("Higher by half.", "number"),
+        ("Higher in the third and fourth years.", "number"),
+        ("Higher in the twenty-first year.", "number"),
+        ("Higher twice over.", "number"),
+        ("Higher in one plan year.", "number"),
+        ("Higher by a quarter.", "number"),
+        ("Higher by ½.", "digit"),
+        ("Higher in year Ⅲ.", "digit"),
+        ("Higher in the first years, and lower in the last.", None),
+        ("Past the solver's line.", "term"),
+    ],
+)
+def test_one_part_of_a_librarys_words_is_checked_on_its_own(part, error):
+    if error is None:
+        assert check_part(part, "rmd_pressure") == part
+    else:
+        with pytest.raises(WeaknessLibraryError, match=error):
+            check_part(part, "rmd_pressure")
 
 
 # on Owl -------------------------------------------------------------------------------

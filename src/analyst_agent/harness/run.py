@@ -31,7 +31,7 @@ from ..engines import CannotRepresent
 from ..explain.claims import build_packet
 from ..explain.guard import GuardDecision, output_guard
 from ..explain.render import standard_honest_reply
-from ..phases import PhaseInputError, from_runs
+from ..phases import PhaseInputError, from_runs, tags
 from ..phases.rules import COMPARISON_RULES_VERSION
 from ..placeholders import MARKET_SETS, METRICS
 from ..weaknesses import PlanSubject, compare
@@ -287,11 +287,33 @@ class Harness:
         except PhaseInputError as error:
             raise HarnessError(f"the phases cannot be built: {error}") from error
         if phases is not None:
+            # The library places its weaknesses among the phases; code names one in a
+            # phase only where the tag table allows.
+            plan = state.envelope.plan
+            placements = self.deps.weaknesses.place(
+                PlanSubject(
+                    subject="base",
+                    plan=plan,
+                    solution=None,
+                    simulation=runs[state.base_simulation].simulate,
+                ),
+                PlanSubject(
+                    subject="optimized", plan=plan, solution=solution, simulation=simulated.simulate
+                ),
+                phases.phases,
+                phases.changes,
+            )
+            tagged = tags.judge(
+                comparison.weaknesses, placements, phases.phases, phases.changes, phases.links
+            )
             comparison = comparison.model_copy(
                 update={
                     "phases": phases.phases,
                     "changes": phases.changes,
                     "rollup": phases.rollup,
+                    "links": phases.links,
+                    "placements": placements,
+                    "tags": tagged.tags,
                     "comparison_rules": COMPARISON_RULES_VERSION,
                 }
             )

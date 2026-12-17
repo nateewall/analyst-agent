@@ -515,7 +515,15 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
     plain_deps = build_deps(settings, engines=engines, log=MemoryLog())
     plain = Analyst(plain_deps).run(job_loss_at_58_owl())
     assert plain.status == "answered"
-    phase_fields = {"phases", "changes", "rollup", "comparison_rules"}
+    phase_fields = {
+        "phases",
+        "changes",
+        "rollup",
+        "links",
+        "placements",
+        "tags",
+        "comparison_rules",
+    }
     assert plain.comparison.model_dump(exclude=phase_fields) == response.comparison.model_dump(
         exclude=phase_fields
     )

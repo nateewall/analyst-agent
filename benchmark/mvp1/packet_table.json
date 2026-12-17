@@ -4,8 +4,8 @@
   "prompts": "0.3.1",
   "guard_policy": "placeholder-2",
   "packet": "1",
-  "weaknesses": "interim-0.3",
-  "weakness_contract": "0.4.0",
+  "weaknesses": "interim-0.4",
+  "weakness_contract": "0.5.0",
   "engine": "owl-2026.11.19+adapter8+owl-2026.11.19+adapter8+replay5-v0hb0hr20261210",
   "optimizer": "owl-2026.11.19+adapter8",
   "simulator": "owl-2026.11.19+adapter8+replay5-v0hb0hr20261210",
@@ -13,8 +13,8 @@
   "library": "owl-placeholder-1"
  },
  "market_set": "loop-v0",
- "workers": 3,
- "total_s": 482.4,
+ "workers": 2,
+ "total_s": 564.3,
  "totals": {
   "records": 144,
   "answered": 144,

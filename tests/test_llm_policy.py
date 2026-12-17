@@ -149,7 +149,15 @@ def test_the_yearly_rows_reach_neither_the_packet_nor_the_model():
     (plain, plain_model, before), (deps, model, after) = runs["without"], runs["with"]
     assert after.status == "answered" and not after.standard_reply_used
     assert after.claims.claims == before.claims.claims
-    phase_fields = {"phases", "changes", "rollup", "comparison_rules"}
+    phase_fields = {
+        "phases",
+        "changes",
+        "rollup",
+        "links",
+        "placements",
+        "tags",
+        "comparison_rules",
+    }
     assert after.comparison.model_dump(exclude=phase_fields) == before.comparison.model_dump(
         exclude=phase_fields
     )

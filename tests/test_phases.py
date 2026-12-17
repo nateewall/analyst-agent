@@ -845,6 +845,570 @@ def test_the_harness_raises_when_the_plans_rows_disagree_on_an_input():
         Analyst(deps).run(job_loss_at_58())
 
 
+# links: pretax_balance -------------------------------------------------------------------
+#
+# Thirty years: Social Security from year 5, RMDs from year 15, the last ten from year 20.
+# The base plan holds $1,000,000 pre-tax and draws only its RMDs, 4% of the balance
+# before; the optimized plan converts in the first years and holds less.
+
+
+def _rmd_rows(converted: float = 40_000.0, share=0.04, conversion_years=range(5)):
+    n, balance, rows = 30, 1_000_000.0, []
+    for i in range(n):
+        conversion = converted if i in conversion_years else 0.0
+        prior = balance
+        rmd = share(i) * prior if callable(share) else (share * prior if i >= 15 else 0.0)
+        if i < 15:
+            rmd = 0.0
+        balance = prior - conversion  # an RMD is drawn and the balance is kept level after
+        rows.append(
+            year_row(
+                i,
+                social_security=30_000.0 if i >= 5 else 0.0,
+                roth_conversion=conversion,
+                rmd=rmd,
+                pretax_withdrawal=rmd,
+                tax_deferred_balance=balance,
+            )
+        )
+    return rows
+
+
+def _rmd_set(**optimized):
+    return _build(_rmd_rows(converted=0.0), _rmd_rows(**optimized))
+
+
+def _link(phase_set, phase_id):
+    return next(
+        (k for k in phase_set.links if k.link_id == "pretax_balance" and k.phase_id == phase_id),
+        None,
+    )
+
+
+def test_pretax_balance_holds_where_rmds_are_lower_on_a_lower_balance_at_the_same_share():
+    phase_set = _rmd_set()
+    assert [p.phase_id for p in phase_set.phases] == [
+        "pre_ss",
+        "full_benefit",
+        "early_rmd",
+        "last_ten",
+    ]
+    link = _link(phase_set, "early_rmd")
+    assert link.grade == "exact" and link.passed
+    assert link.terms["entering_base"] == 1_000_000.0
+    assert link.terms["entering_optimized"] == 800_000.0
+    assert link.terms["before_optimized"] - link.terms["before_base"] == 200_000.0
+    assert link.terms["share_gap"] <= 1e-9 and link.terms["share_years"] == 5
+    # No link where the RMD line is not lower, and none in the phase that holds the
+    # plan's first year.
+    assert _link(phase_set, "pre_ss") is None and _link(phase_set, "full_benefit") is None
+
+
+def test_pretax_balance_fails_when_the_rmds_share_of_the_prior_balance_differs():
+    # One year's RMD is a larger share of the balance on the optimized plan.
+    share = lambda i: 0.0402 if i == 16 else 0.04  # noqa: E731
+    phase_set = _rmd_set(share=share)
+    link = _link(phase_set, "early_rmd")
+    assert not link.passed and link.terms["share_gap"] > rules.SHARE_TOL
+    # Within one part in ten thousand it holds.
+    share = lambda i: 0.04009 if i == 16 else 0.04  # noqa: E731
+    assert _link(_rmd_set(share=share), "early_rmd").passed
+
+
+def test_pretax_balance_compares_the_share_only_over_a_prior_balance_above_a_thousand():
+    rows_b = _rmd_rows(converted=0.0)
+    # The optimized plan converts almost all of it: its prior balance is $500.
+    rows_o = _rmd_rows(converted=199_900.0)
+    rows_o = [r.model_copy(update={"rmd": 0.0, "pretax_withdrawal": 0.0}) for r in rows_o]
+    rows_o = [
+        r.model_copy(update={"tax_deferred_balance": 500.0}) if r.plan_year >= 4 else r
+        for r in rows_o
+    ]
+    rows_o = [
+        r.model_copy(update={"rmd": 300.0, "pretax_withdrawal": 300.0}) if r.plan_year >= 15 else r
+        for r in rows_o
+    ]
+    link = _link(_build(rows_b, rows_o), "early_rmd")
+    assert link.passed and link.terms["share_years"] == 0
+
+
+def test_pretax_balance_fails_without_a_lower_balance_or_more_drawn_before():
+    rows_b = _rmd_rows(converted=0.0)
+    # Lower RMDs at a lower share, on the same balance, with nothing more drawn before.
+    rows_o = [
+        r.model_copy(update={"rmd": r.rmd * 0.8, "pretax_withdrawal": r.rmd * 0.8}) for r in rows_b
+    ]
+    link = _link(_build(rows_b, rows_o), "early_rmd")
+    assert not link.passed
+    assert link.terms["entering_base"] == link.terms["entering_optimized"]
+    assert link.terms["before_base"] == link.terms["before_optimized"]
+
+
+def test_pretax_balance_fails_where_only_one_plan_has_an_rmd_on_a_large_balance():
+    # The optimized plan draws no RMD in one year on a balance of $800,000: its share,
+    # none, is compared with the base plan's, not skipped.
+    rows_b = _rmd_rows(converted=0.0)
+    rows_o = [
+        r.model_copy(update={"rmd": 0.0, "pretax_withdrawal": 0.0}) if r.plan_year == 16 else r
+        for r in _rmd_rows()
+    ]
+    link = _link(_build(rows_b, rows_o), "early_rmd")
+    assert not link.passed
+    assert link.terms["share_years"] == 5 and link.terms["share_gap"] > rules.SHARE_TOL
+
+
+# weakness tags ---------------------------------------------------------------------------
+
+from analyst_agent.contracts import (  # noqa: E402
+    MeasureSide,
+    PhasePlace,
+    WeaknessChange,
+    WeaknessMeasure,
+    WeaknessPlacement,
+)
+from analyst_agent.phases import tags  # noqa: E402
+
+LABEL = {
+    "income_valley": "Income valley",
+    "bracket_usage": "Tax bracket usage",
+    "rmd_pressure": "RMD tax pressure",
+    "shortfall_risk": "Shortfall risk",
+    "ss_bridge": "Bridge to Social Security",
+    "early_access": "Early retirement income gap",
+}
+
+
+def weakness(wid, base, optimized, present=(True, True)):
+    """The change in weakness ``wid`` from ``base`` to ``optimized`` (None: not measured),
+    with its status from ``present``, as `compare` makes it."""
+    measures = [
+        None
+        if value is None
+        else WeaknessMeasure(
+            weakness_id=wid,
+            label=LABEL[wid],
+            rule_version="t",
+            present=p,
+            value=value,
+            unit="years",
+            better="lower",
+        )
+        for value, p in zip((base, optimized), present, strict=True)
+    ]
+    status = {
+        (True, True): "remaining",
+        (True, False): "resolved",
+        (False, True): "new",
+        (False, False): "absent",
+    }[present]
+    improvement = None if None in (base, optimized) else round(base - optimized, 6)
+    return WeaknessChange(
+        weakness_id=wid,
+        label=LABEL[wid],
+        unit="years",
+        better="lower",
+        status=status,
+        base=measures[0],
+        optimized=measures[1],
+        improvement=improvement,
+        relative_improvement=None,
+        base_run_id="r2",
+        optimized_run_id="r4",
+    )
+
+
+def placed(wid, *places, sides=()):
+    return WeaknessPlacement(
+        weakness_id=wid,
+        acts_in=tuple(PhasePlace(phase_id=p, role=r) for p, r in places),
+        sides=tuple(MeasureSide(side=s, moved=m) for s, m in sides),
+    )
+
+
+def judge(phase_set, weaknesses, placements):
+    return tags.judge(weaknesses, placements, phase_set.phases, phase_set.changes, phase_set.links)
+
+
+def tagged(result):
+    return [(t.weakness_id, t.phase_id, t.relation, t.line_id) for t in result.tags]
+
+
+def refused(result, wid):
+    return sorted((r.phase_id or "", r.reason) for r in result.refused if r.weakness_id == wid)
+
+
+def _valley_rows(conversion=0.0, pretax=0.0):
+    """Thirty years as in `_rmd_rows`, with the first five years' conversions and pre-tax
+    draws set."""
+    return [
+        r.model_copy(
+            update={"roth_conversion": conversion, "pretax_withdrawal": pretax}
+            if r.plan_year < 5
+            else {}
+        )
+        for r in _rmd_rows(converted=0.0)
+    ]
+
+
+def test_an_income_valley_that_fell_is_tagged_where_conversions_are_higher():
+    phase_set = _build(_valley_rows(), _valley_rows(conversion=40_000.0))
+    result = judge(
+        phase_set,
+        [weakness("income_valley", 4, 0, present=(True, False))],
+        [placed("income_valley", ("pre_ss", "counted"))],
+    )
+    assert tagged(result) == [("income_valley", "pre_ss", "addresses", "roth_conversion")]
+    tag = result.tags[0]
+    assert tag.status == "resolved" and tag.label == "Income valley"
+
+
+def test_an_income_valley_that_grew_is_tagged_for_the_lower_pre_tax_withdrawals():
+    # Conversions higher and pre-tax withdrawals lower in the same phase: a valley that
+    # grew is tied to the lower withdrawals, the decision that moved its way.
+    phase_set = _build(_valley_rows(pretax=30_000.0), _valley_rows(conversion=40_000.0))
+    for present in [(True, True), (False, True)]:
+        result = judge(
+            phase_set,
+            [weakness("income_valley", 2, 4, present=present)],
+            [placed("income_valley", ("pre_ss", "counted"))],
+        )
+        assert tagged(result) == [("income_valley", "pre_ss", "adds_to", "pretax_withdrawal")]
+
+
+def test_a_tag_names_the_matching_decision_with_the_largest_change():
+    for conversion, pretax, line in [
+        (40_000.0, 10_000.0, "roth_conversion"),
+        (10_000.0, 40_000.0, "pretax_withdrawal"),
+    ]:
+        phase_set = _build(_valley_rows(), _valley_rows(conversion=conversion, pretax=pretax))
+        result = judge(
+            phase_set,
+            [weakness("income_valley", 4, 1)],
+            [placed("income_valley", ("pre_ss", "counted"))],
+        )
+        assert [t.line_id for t in result.tags] == [line]
+
+
+def test_no_tag_where_the_weakness_did_not_move():
+    phase_set = _build(_valley_rows(), _valley_rows(conversion=40_000.0))
+    place = [placed("income_valley", ("pre_ss", "counted"))]
+    for change in [
+        weakness("income_valley", 4, 4),  # remaining, the same value
+        weakness("income_valley", 0, 0, present=(False, False)),  # absent on both
+        weakness("income_valley", 1, 0, present=(False, False)),  # absent on both, moved
+    ]:
+        result = judge(phase_set, [change], place)
+        assert result.tags == ()
+        assert refused(result, "income_valley") == [("", "not_moved")]
+
+
+def test_no_tag_where_the_decision_did_not_move_or_moved_the_other_way():
+    place = [placed("income_valley", ("pre_ss", "counted"))]
+    fell = [weakness("income_valley", 4, 0, present=(True, False))]
+    # Under the floor: $500 a year more converted is not more than the floor.
+    phase_set = _build(_valley_rows(), _valley_rows(conversion=500.0))
+    result = judge(phase_set, fell, place)
+    assert result.tags == () and refused(result, "income_valley") == [("pre_ss", "decision")]
+    # The other way: a valley that fell, with less converted and less drawn.
+    phase_set = _build(_valley_rows(conversion=40_000.0, pretax=10_000.0), _valley_rows())
+    result = judge(phase_set, fell, place)
+    assert result.tags == () and refused(result, "income_valley") == [("pre_ss", "decision")]
+
+
+def test_no_tag_where_the_library_places_the_weakness_nowhere():
+    phase_set = _build(_valley_rows(), _valley_rows(conversion=40_000.0))
+    change = [weakness("income_valley", 4, 0, present=(True, False))]
+    for place in [[], [placed("income_valley")]]:
+        result = judge(phase_set, change, place)
+        assert result.tags == () and refused(result, "income_valley") == [("", "not_placed")]
+
+
+def test_tax_bracket_usage_is_tagged_for_lower_pre_tax_withdrawals_and_grows_with_higher():
+    lower = _build(_valley_rows(pretax=60_000.0), _valley_rows(pretax=20_000.0))
+    result = judge(
+        lower,
+        [weakness("bracket_usage", 3, 1)],
+        [placed("bracket_usage", ("pre_ss", "counted"))],
+    )
+    assert tagged(result) == [("bracket_usage", "pre_ss", "addresses", "pretax_withdrawal")]
+    higher = _build(_valley_rows(pretax=20_000.0), _valley_rows(pretax=60_000.0))
+    result = judge(
+        higher,
+        [weakness("bracket_usage", 1, 3)],
+        [placed("bracket_usage", ("pre_ss", "counted"))],
+    )
+    assert tagged(result) == [("bracket_usage", "pre_ss", "adds_to", "pretax_withdrawal")]
+    # A conversion is not the decision bracket usage responds to.
+    converts = _build(_valley_rows(), _valley_rows(conversion=40_000.0))
+    result = judge(
+        converts,
+        [weakness("bracket_usage", 3, 1)],
+        [placed("bracket_usage", ("pre_ss", "counted"))],
+    )
+    assert result.tags == ()
+
+
+def _one_year_rows(pretax: float):
+    """Twelve years: RMDs from year 1, so the early RMD years are one year (year 1) before
+    the last ten; pre-tax withdrawals of ``pretax`` in that year."""
+    return plan(
+        12,
+        rmd=steps(12, (1, 10_000.0)),
+        pretax_withdrawal=steps(12, (1, pretax), (2, 10_000.0)),
+    )
+
+
+def test_a_one_year_phase_carries_no_tag():
+    phase_set = _build(_one_year_rows(60_000.0), _one_year_rows(20_000.0))
+    assert [(p.phase_id, p.years) for p in phase_set.phases] == [
+        ("pre_ss", 1),
+        ("early_rmd", 1),
+        ("last_ten", 10),
+    ]
+    result = judge(
+        phase_set,
+        [weakness("bracket_usage", 3, 1)],
+        [placed("bracket_usage", ("early_rmd", "counted"))],
+    )
+    assert result.tags == ()
+    assert refused(result, "bracket_usage") == [("early_rmd", "one_year")]
+
+
+RMD_PLACES = (
+    ("pre_ss", "first_years"),
+    ("pre_ss", "before_rmd"),
+    ("full_benefit", "before_rmd"),
+    ("early_rmd", "rmd_years"),
+)
+
+
+def _rmd_pressure_set(**optimized):
+    """Conversions higher in the pre-Social Security years and the full-benefit years,
+    and RMDs (so pre-tax withdrawals) lower from the first RMD year."""
+    return _rmd_set(conversion_years=range(10), converted=20_000.0, **optimized)
+
+
+def test_rmd_pressure_with_only_the_first_years_side_moved_is_tagged_in_the_first_phase_only():
+    phase_set = _rmd_pressure_set()
+    result = judge(
+        phase_set,
+        [weakness("rmd_pressure", 0.12, 0.02, present=(True, False))],
+        [
+            placed(
+                "rmd_pressure",
+                *RMD_PLACES,
+                sides=(("first_years", "higher"), ("rmd_years", "same")),
+            )
+        ],
+    )
+    assert tagged(result) == [("rmd_pressure", "pre_ss", "addresses", "roth_conversion")]
+    # A phase that earns its tag one way is not refused another.
+    assert refused(result, "rmd_pressure") == [("early_rmd", "side"), ("full_benefit", "side")]
+
+
+def test_rmd_pressure_with_the_rmd_years_side_lower_is_tagged_up_to_the_first_rmd_years():
+    phase_set = _rmd_pressure_set()
+    result = judge(
+        phase_set,
+        [weakness("rmd_pressure", 0.12, 0.02, present=(True, False))],
+        [
+            placed(
+                "rmd_pressure",
+                *RMD_PLACES,
+                sides=(("first_years", "same"), ("rmd_years", "lower")),
+            )
+        ],
+    )
+    assert tagged(result) == [
+        ("rmd_pressure", "pre_ss", "addresses", "roth_conversion"),
+        ("rmd_pressure", "full_benefit", "addresses", "roth_conversion"),
+        ("rmd_pressure", "early_rmd", "addresses", "pretax_withdrawal"),
+    ]
+
+
+def test_rmd_pressure_needs_the_pretax_balance_link_on_the_first_rmd_years():
+    share = lambda i: 0.0402 if i == 16 else 0.04  # noqa: E731
+    phase_set = _rmd_pressure_set(share=share)
+    assert not _link(phase_set, "early_rmd").passed
+    result = judge(
+        phase_set,
+        [weakness("rmd_pressure", 0.12, 0.02, present=(True, False))],
+        [
+            placed(
+                "rmd_pressure",
+                *RMD_PLACES,
+                sides=(("first_years", "same"), ("rmd_years", "lower")),
+            )
+        ],
+    )
+    assert result.tags == ()
+    assert ("early_rmd", "link") in refused(result, "rmd_pressure")
+    assert ("full_benefit", "link") in refused(result, "rmd_pressure")
+
+
+def test_rmd_pressure_without_a_link_on_the_first_rmd_years_is_refused_for_the_link():
+    # The base plan draws $30,000 more pre-tax late on; the optimized plan converts in
+    # the first ten years and its RMDs are the same as the base plan's, so the RMD line
+    # is not lower in the first RMD years and the link is not tested there.
+    rows_b = [
+        r.model_copy(update={"pretax_withdrawal": r.pretax_withdrawal + 30_000.0})
+        if 15 <= r.plan_year < 20
+        else r
+        for r in _rmd_rows(converted=0.0)
+    ]
+    rows_o = [
+        r.model_copy(update={"rmd": b.rmd, "pretax_withdrawal": b.rmd})
+        for r, b in zip(
+            _rmd_rows(conversion_years=range(10), converted=20_000.0),
+            _rmd_rows(converted=0.0),
+            strict=True,
+        )
+    ]
+    phase_set = _build(rows_b, rows_o)
+    assert _link(phase_set, "early_rmd") is None
+    result = judge(
+        phase_set,
+        [weakness("rmd_pressure", 0.12, 0.02, present=(True, False))],
+        [
+            placed(
+                "rmd_pressure",
+                *RMD_PLACES,
+                sides=(("first_years", "same"), ("rmd_years", "lower")),
+            )
+        ],
+    )
+    assert result.tags == ()
+    assert ("early_rmd", "link") in refused(result, "rmd_pressure")
+    assert ("full_benefit", "link") in refused(result, "rmd_pressure")
+
+
+def test_direction_reads_the_measure_and_then_the_verdict():
+    # Resolved at the same measure: improved, and a valley that went is tagged.
+    resolved = weakness("income_valley", 4, 4, present=(True, False))
+    assert resolved.improvement == 0 and tags.direction(resolved) == "improved"
+    phase_set = _build(_valley_rows(), _valley_rows(conversion=40_000.0))
+    place = [placed("income_valley", ("pre_ss", "counted"))]
+    assert tagged(judge(phase_set, [resolved], place)) == [
+        ("income_valley", "pre_ss", "addresses", "roth_conversion")
+    ]
+    # New, even where its measure fell: worsened, and a valley that came is tied to the
+    # lower pre-tax withdrawals.
+    new = weakness("income_valley", 4, 2, present=(False, True))
+    assert new.improvement > 0 and tags.direction(new) == "worsened"
+    phase_set = _build(_valley_rows(pretax=30_000.0), _valley_rows())
+    assert tagged(judge(phase_set, [new], place)) == [
+        ("income_valley", "pre_ss", "adds_to", "pretax_withdrawal")
+    ]
+    # Remaining at the same measure, or absent on both: not moved.
+    assert tags.direction(weakness("income_valley", 4, 4)) is None
+    assert tags.direction(weakness("income_valley", 1, 0, present=(False, False))) is None
+
+
+def test_rmd_pressure_that_grew_is_never_tagged():
+    phase_set = _rmd_pressure_set()
+    result = judge(
+        phase_set,
+        [weakness("rmd_pressure", 0.02, 0.12, present=(False, True))],
+        [
+            placed(
+                "rmd_pressure",
+                *RMD_PLACES,
+                sides=(("first_years", "higher"), ("rmd_years", "lower")),
+            )
+        ],
+    )
+    assert result.tags == () and refused(result, "rmd_pressure") == [("", "no_tag_row")]
+
+
+@pytest.mark.parametrize("wid", ["shortfall_risk", "ss_bridge", "early_access"])
+def test_shortfall_risk_the_bridge_and_early_access_are_never_tagged(wid):
+    phase_set = _build(_valley_rows(), _valley_rows(conversion=40_000.0))
+    result = judge(
+        phase_set,
+        [weakness(wid, 4, 0, present=(True, False))],
+        [placed(wid, ("pre_ss", "counted"))],
+    )
+    assert result.tags == () and refused(result, wid) == [("", "no_tag_row")]
+
+
+def test_a_tag_holds_no_figure():
+    phase_set = _build(_valley_rows(), _valley_rows(conversion=40_000.0))
+    result = judge(
+        phase_set,
+        [weakness("income_valley", 4, 0, present=(True, False))],
+        [placed("income_valley", ("pre_ss", "counted"))],
+    )
+    dumped = result.tags[0].model_dump(mode="json")
+    assert set(dumped) == {"weakness_id", "label", "status", "relation", "phase_id", "line_id"}
+    assert all(isinstance(v, str) for v in dumped.values())
+
+
+class _PlacingLibrary:
+    """One rule, measured lower on the optimized plan, placed in the first phase."""
+
+    weakness_id, label = "income_valley", "Income valley"
+
+    def evaluate(self, subject):
+        value = 4.0 if subject.subject == "base" else 0.0
+        return WeaknessMeasure(
+            weakness_id=self.weakness_id,
+            label=self.label,
+            rule_version="t",
+            present=value > 0,
+            value=value,
+            unit="years",
+            better="lower",
+        )
+
+
+def test_the_harness_places_links_and_tags_and_logs_them():
+    from analyst_agent.weaknesses import WeaknessLibrary
+
+    class Converting(_RowsEngine):
+        def simulate(self, plan_doc, solution, market_set):
+            result = super().simulate(plan_doc, solution, market_set)
+            if solution is None:
+                return result
+            rows = [
+                r.model_copy(update={"roth_conversion": 40_000.0}) if r.plan_year < 2 else r
+                for r in result.yearly
+            ]
+            return result.model_copy(update={"yearly": tuple(rows)})
+
+    seen = []
+
+    def placer(base, optimized, phases, changes):
+        seen.append((base.subject, optimized.subject, len(phases), len(changes)))
+        return [placed("income_valley", (phases[0].phase_id, "counted"))]
+
+    library = WeaknessLibrary(version="t", rules=(_PlacingLibrary(),), placer=placer)
+    log = MemoryLog()
+    engine = Converting()
+    deps = build_deps(
+        Settings(),
+        engines=Engines(optimizer=engine, simulator=engine),
+        weaknesses=library,
+        log=log,
+    )
+    comparison = Analyst(deps).run(job_loss_at_58()).comparison
+    assert seen == [("base", "optimized", 4, 4)]
+    assert [(t.weakness_id, t.phase_id, t.line_id) for t in comparison.tags] == [
+        ("income_valley", "pre_ss", "roth_conversion")
+    ]
+    logged = log.of("comparison")[0].body
+    assert logged["tags"][0]["relation"] == "addresses"
+    assert logged["placements"][0]["acts_in"] == [{"phase_id": "pre_ss", "role": "counted"}]
+    assert "links" in logged
+
+
+def test_a_library_without_a_placer_places_nothing_and_no_tag_is_made():
+    log = MemoryLog()
+    engine = _RowsEngine()
+    deps = build_deps(Settings(), engines=Engines(optimizer=engine, simulator=engine), log=log)
+    comparison = Analyst(deps).run(job_loss_at_58()).comparison
+    assert comparison.phases and comparison.placements == () and comparison.tags == ()
+
+
 # real records ---------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent.parent

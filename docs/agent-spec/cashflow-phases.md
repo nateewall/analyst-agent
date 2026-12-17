@@ -256,8 +256,9 @@ Under the $500 floor (build step 2): 965 changed (178, 104, 213, 224, 246), RMD 
 33 (27 early RMD, 6 last ten), an impact and no decision 3 (all three with the RMD line
 moved), told in the prose 998.
 
-The dollar floor is the owner's ($500, for now). The effective rate's half point and the
-paths' share are placeholders, for the owner at the end of build step 2.
+The floors are the owner's: $500 for a dollar line (2026-12-15), and the effective rate's
+half point and the paths' 0.5% share, kept at the end of build step 2 (2026-12-16), all
+for now.
 
 ### What the optimized plan does, by phase
 
@@ -537,6 +538,19 @@ last ten years are never tagged: the largest change there, pre-tax withdrawals t
 going where the base plan's account has run out, matches no interim weakness. This is
 the "do not make one up" case, and it is the most common one.
 
+Those counts were measured at design time, under the outline's floors. Built in step 3
+under the $500 floor ([`tag_table.md`](../../benchmark/mvp1/tag_table.md)), 378 of the
+965 changed phases carry a tag (141, 34, 97, 106 and 0 by phase, in the order above):
+469 tags, 459 "addresses" and 10 "adds to", on 212 plans, with 40 carrying none. Income
+valley is tagged on all 91 plans where it moved, tax bracket usage on 56 of 57 and RMD tax
+pressure on 156 of 162. Set against the design tag by tag, two things account for every
+difference. 16 RMD tax pressure tags on the phase holding the first RMD year fall away:
+the RMD-years side fell and pre-tax withdrawals are lower there, but the optimized
+plan's RMDs in that phase are not lower by more than the floor, so the `pretax_balance`
+link has nothing to explain and the tag is refused. And 5 tags are added on decision lines
+that moved by more than $500 a year but less than the outline's floor. The
+[implementation plan](cashflow-phases-plan.md#step-3s-recount) traces each.
+
 ### What a reader could work out
 
 Packet 1 shows no taxable income. Version 2 shows a phase's average taxable income, a tag
@@ -555,6 +569,23 @@ two-sided bound is reliable. Five things keep it there:
 - the build adds a check that recomputes a reader's best bound over the benchmark and
   fails when it comes closer than a set distance, which is kept with the thresholds;
 - the residual is stated here for the owner to accept or refuse.
+
+The check is built (`benchmark/mvp1/tag_table.py`) and passes on all 229 of the 252
+records where a reader can form a bound. It reads each year against that year's bracket
+tops; where a reader cannot tell which years a rule counted, it takes the bound that
+holds whichever they were; it reads each phase on its own as well as the phases
+together, with as many of the phase's years counted, and in the bracket shown, as the
+counts force; and it gives the reader each year's bracket and the top a year crossed,
+which can only bring a bound closer. Its margin is a share of each line, kept in the code with
+the lines.
+
+The residual. The closest bounds a reader can form are on income valley's dollar line,
+from above, and none comes inside the margin. Of the 252 records, the rule counted a year
+on 173 (on the base plan, the optimized plan or both). On 48 of those the figures shown
+give a reader a closer bound than the rule's public definition alone (taxable income
+well under the low step top); on the other 125 they add nothing to it. Tax bracket
+usage's line stays far from every bound. The check forms one-sided bounds only; the
+design found no reliable two-sided one.
 
 ## The packet, version 2
 
@@ -861,6 +892,8 @@ Taken later on 2026-12-15, after the review of this page:
   whether the phase approach reads more logically than packet 1.
 
 Taken on 2026-12-16, after build step 1 measured its cost: keep the tax-detail switch on.
+After build step 2: keep the effective rate's half point and the paths' 0.5% share as the
+floors for those lines, for now.
 
 ## What the reviews changed after the approval
 
@@ -889,10 +922,9 @@ approved outline. Their findings are in the design above. The ones that changed 
 
 ## Open, for the owner
 
-- **The floors other than dollars** (the effective rate's half point and the paths'
-  share), placeholders, for the end of build step 2. The $500 floor on sustainable spending settles, for that one
-  metric, a point the README lists as open (whether a metric that got worse needs a size
-  before it is must-say); the other metrics keep today's rule.
+- **Whether a metric that got worse needs a size before it is must-say.** The $500 floor
+  on sustainable spending settles it for that one metric, a point the README lists as
+  open; the other metrics keep today's rule.
 - **$500 on a total over the plan.** Under it lifetime tax reads higher on 35 plans, not
   24: 11 plans whose lifetime tax is higher by $608 to $2,912 over the plan, each
   under 2% of that plan's lifetime tax, which the outline's floor (2% of one year's need)

@@ -1,6 +1,6 @@
 # The interim weakness rules on both plans of each MVP1 record
 
-Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law has no end date; market set `loop-v0` (1,000 paths, seed 1001); written by `benchmark/mvp1/weakness_table.py`. Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Weakness library `interim-0.3`.
+Owl plans pinned to 2026-12-06; base assumptions, under which the 2025 tax law has no end date; market set `loop-v0` (1,000 paths, seed 1001); written by `benchmark/mvp1/weakness_table.py`. Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Weakness library `interim-0.4`.
 
 Each plan is simulated by the engine (the base plan as it stands by B0h, the optimized plan by V0h) and measured by the interim library as the run measures it. Each rule's verdict on the base plan, all but the bridge to Social Security's, which no label states, is scored against the label and the light checker; the optimized plan's status is counted.
 

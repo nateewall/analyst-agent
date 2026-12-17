@@ -3,11 +3,11 @@
  "versions": {
   "engine": "owl-2026.11.19+adapter8+replay5-v0hb0hr20261210",
   "library": "owl-placeholder-1",
-  "weaknesses": "interim-0.3"
+  "weaknesses": "interim-0.4"
  },
  "market_set": "loop-v0",
- "workers": 3,
- "total_s": 436.3,
+ "workers": 2,
+ "total_s": 576.2,
  "replay_table": {
   "engine": "owl-2026.11.19+adapter8+replay5-v0hb0hr20261210",
   "differ": []

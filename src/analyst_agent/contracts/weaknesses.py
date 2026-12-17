@@ -3,7 +3,7 @@
 from typing import Literal
 
 from .common import Frozen
-from .phases import Phase, PhaseChange, Rollup
+from .phases import Link, Moved, Phase, PhaseChange, PhaseId, Rollup
 
 Unit = Literal["percent", "points", "dollars", "dollars_per_year", "years", "count", "ratio"]
 Better = Literal["lower", "higher"]
@@ -82,6 +82,56 @@ class WeaknessChange(Frozen):
     optimized_run_id: str
 
 
+# The part a phase plays in a rule: it holds a year the rule counted on either plan; it
+# holds the plan's first year; it holds the first RMD year; it ends before that year.
+PlaceRole = Literal["counted", "first_years", "rmd_years", "before_rmd"]
+# The two sides of a measure that is one figure less another.
+SideId = Literal["first_years", "rmd_years"]
+Relation = Literal["addresses", "adds_to"]
+
+
+class PhasePlace(Frozen):
+    phase_id: PhaseId
+    role: PlaceRole
+
+
+class MeasureSide(Frozen):
+    """How one side of a two-sided measure moved, optimized plan against base plan."""
+
+    side: SideId
+    moved: Moved
+
+
+class WeaknessPlacement(Frozen):
+    """Where a weakness library places one weakness among the cashflow phases (weakness
+    contract 0.5.0), returned by `WeaknessLibrary.place`.
+
+    ``acts_in`` names each phase the rule reads, with the part it plays (`PlaceRole`).
+    ``sides`` says how each side of a two-sided measure moved, and ``sides_text`` says
+    it in the library's words, with no figure. A placement holds no year and no number:
+    a list of the years a rule counted would give away how many years it reads.
+    """
+
+    weakness_id: str
+    acts_in: tuple[PhasePlace, ...] = ()
+    sides: tuple[MeasureSide, ...] = ()
+    sides_text: str | None = None
+
+
+class WeaknessTag(Frozen):
+    """A weakness named in a phase: the weakness moved, the library places it there, and
+    the decision line ``line_id`` moved there the way the rule responds to. ``relation``
+    is ``addresses`` where the measure fell and ``adds_to`` where it grew or is new. A
+    tag carries no figure."""
+
+    weakness_id: str
+    label: str
+    status: WeaknessStatus
+    relation: Relation
+    phase_id: PhaseId
+    line_id: str
+
+
 class MetricChange(Frozen):
     metric: str
     label: str
@@ -108,8 +158,10 @@ class Comparison(Frozen):
     each plan's figures by phase, how each line moved, and how the phases add up. Code
     builds them from both simulations' yearly rows when the simulator computes them
     (`analyst_agent.phases`), under the rules named by ``comparison_rules``; they are
-    empty, and ``comparison_rules`` None, otherwise. They are logged; nothing in the
-    explanation packet or the model's prompt reads them yet.
+    empty, and ``comparison_rules`` None, otherwise. ``links`` are the causes code has
+    tested on them; ``placements`` where the weakness library places each weakness
+    among the phases; ``tags`` the weaknesses named in a phase. They are logged; nothing
+    in the explanation packet or the model's prompt reads them yet.
     """
 
     plan_id: str
@@ -121,6 +173,9 @@ class Comparison(Frozen):
     phases: tuple[Phase, ...] = ()
     changes: tuple[PhaseChange, ...] = ()
     rollup: Rollup | None = None
+    links: tuple[Link, ...] = ()
+    placements: tuple[WeaknessPlacement, ...] = ()
+    tags: tuple[WeaknessTag, ...] = ()
     comparison_rules: str | None = None
 
     def metric(self, name: str) -> MetricChange:

@@ -445,7 +445,7 @@ def test_a_small_excess_year_is_drawn_against_its_lowest_step_top(data):
 
 def test_the_page_draws_the_protected_lines_of_the_logged_version_only(data, faulty_log):
     lines = data["lines"]
-    assert lines["version"] == V.SUPPORTED_LIBRARY == I.INTERIM_LIBRARY_VERSION
+    assert lines["version"] == I.INTERIM_LIBRARY_VERSION in V.SUPPORTED_LIBRARIES
     assert {k: lines[k] for k in dataclasses.asdict(I.T)} == dataclasses.asdict(I.T)
     records = read_log(faulty_log)
     other = [
@@ -457,21 +457,40 @@ def test_the_page_draws_the_protected_lines_of_the_logged_version_only(data, fau
     with pytest.raises(V.ViewError, match="interim-0.2"):
         V.view_log(other)
     named = [
-        r.model_copy(update={"body": r.body | {"library_version": "interim-0.4"}})
+        r.model_copy(update={"body": r.body | {"library_version": "interim-0.5"}})
         if r.kind == "weakness_evaluation"
         else r
         for r in records
     ]
-    with pytest.raises(V.ViewError, match="interim-0.4"):
+    with pytest.raises(V.ViewError, match="interim-0.5"):
         V.view_log(named)
     with pytest.raises(V.ViewError, match="no requests"):
         V.view_log([])
 
 
 def test_the_page_refuses_when_the_rule_code_is_another_version(faulty_log, monkeypatch):
-    monkeypatch.setattr(I, "INTERIM_LIBRARY_VERSION", "interim-0.4")
-    with pytest.raises(V.ViewError, match="rule code is interim-0.4"):
+    monkeypatch.setattr(I, "INTERIM_LIBRARY_VERSION", "interim-0.5")
+    with pytest.raises(V.ViewError, match="rule code is interim-0.5"):
         V.view_log(read_log(faulty_log))
+
+
+@pytest.mark.parametrize("version", ["interim-0.3", "interim-0.4"])
+def test_a_log_of_either_library_version_loads(faulty_log, version):
+    # interim-0.4 placed weaknesses among the phases and changed no line, verdict or
+    # value: the paid slice's log, written under interim-0.3, still loads.
+    assert version in V.SUPPORTED_LIBRARIES
+    relabelled = [
+        r.model_copy(
+            update={
+                "manifest": r.manifest.model_copy(update={"weaknesses": version}),
+                "body": r.body | {"library_version": version}
+                if r.kind == "weakness_evaluation"
+                else r.body,
+            }
+        )
+        for r in read_log(faulty_log)
+    ]
+    assert V.view_log(relabelled)
 
 
 def test_a_rerun_plan_counts_once_and_a_cut_short_request_shows_its_head(faulty_log):

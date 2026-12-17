@@ -242,7 +242,14 @@ def _spend(args: argparse.Namespace) -> int:
 
 def _contracts(args: argparse.Namespace) -> int:
     """Print the shapes the supplied components must return, as JSON schema."""
-    from .contracts import OptimizeResult, SimulateResult, WeaknessMeasure
+    from .contracts import (
+        OptimizeResult,
+        Phase,
+        PhaseChange,
+        SimulateResult,
+        WeaknessMeasure,
+        WeaknessPlacement,
+    )
     from .engines import ENGINE_CONTRACT_VERSION
     from .llm_gateway import GATEWAY_CONTRACT_VERSION, GatewayRequest, GatewayResponse
     from .placeholders import METRICS
@@ -263,6 +270,13 @@ def _contracts(args: argparse.Namespace) -> int:
             "contract_version": WEAKNESS_CONTRACT_VERSION,
             "subject": PlanSubject.model_json_schema(),
             "measure": WeaknessMeasure.model_json_schema(),
+            # Optional: place(base subject, optimized subject, phases, phase changes)
+            # returns a placement per weakness the library places.
+            "place": {
+                "phase": Phase.model_json_schema(),
+                "phase_change": PhaseChange.model_json_schema(),
+                "placement": WeaknessPlacement.model_json_schema(),
+            },
         },
         "llm_gateway": {
             "contract_version": GATEWAY_CONTRACT_VERSION,

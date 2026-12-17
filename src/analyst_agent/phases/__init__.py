@@ -2,17 +2,19 @@
 
 Code cuts both plans' years into phases at events no strategy moves (`cut`), sums each
 plan's rows over each phase (`figures`), decides how each line moved against its floor
-(`rules`) and adds the phases up. Built from the yearly rows on the mean path, the path
-outcomes and the engine's mean-path estate alone: no weakness, no claim, no wording.
-The harness's compare step calls `from_runs` and puts the result on the `Comparison`.
+(`rules`), tests causes on the rows (`links`) and adds the phases up. Built from the
+yearly rows on the mean path, the path outcomes and the engine's mean-path estate
+alone: no weakness, no claim, no wording. The harness's compare step calls `from_runs`
+and puts the result on the `Comparison`; then it asks the weakness library to place its
+weaknesses among the phases and names them in a phase where `tags` allows.
 """
 
 from collections.abc import Sequence
 from dataclasses import dataclass
 
 from ..contracts import MeanPathEstate, RunRecord, SimulatedPaths, TaxYear
-from ..contracts.phases import MarkerYears, Phase, PhaseChange, Rollup
-from . import cut, figures, rules
+from ..contracts.phases import Link, MarkerYears, Phase, PhaseChange, Rollup
+from . import cut, figures, links, rules, tags
 from .cut import PhaseInputError
 
 __all__ = [
@@ -23,7 +25,9 @@ __all__ = [
     "cut",
     "figures",
     "from_runs",
+    "links",
     "rules",
+    "tags",
 ]
 
 
@@ -43,6 +47,7 @@ class PhaseSet:
     phases: tuple[Phase, ...]
     changes: tuple[PhaseChange, ...]
     rollup: Rollup
+    links: tuple[Link, ...] = ()
 
 
 def build(base: Side, optimized: Side, need: float) -> PhaseSet:
@@ -94,7 +99,12 @@ def build(base: Side, optimized: Side, need: float) -> PhaseSet:
     rollup = figures.rollup(
         phases, b_rows, o_rows, first_rmd=first_rmd, estates=(base.estate, optimized.estate)
     )
-    return PhaseSet(phases=tuple(phases), changes=changes, rollup=rollup)
+    return PhaseSet(
+        phases=tuple(phases),
+        changes=changes,
+        rollup=rollup,
+        links=links.links(phases, changes, b_rows, o_rows),
+    )
 
 
 def from_runs(

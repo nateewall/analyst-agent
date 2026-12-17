@@ -220,12 +220,16 @@ them; `benchmark/mvp1/tax_check.py` checks them against Owl.
 ANALYST_AGENT_ENGINES=owl ANALYST_AGENT_WEAKNESSES=interim uv run analyst-agent demo
 ```
 
-The interim rules (`weaknesses/interim.py`, version interim-0.3) measure six
+The interim rules (`weaknesses/interim.py`, version interim-0.4) measure six
 weaknesses on each plan: income valley, tax bracket usage, shortfall risk, RMD tax
 pressure, early retirement income gap and bridge to Social Security. Their definitions
 are in the [spec](docs/agent-spec/README.md#the-interim-library); their lines are
 protected and live in the code. Each measure carries what it means in words, which the
-explanation uses. On the demo client, the base plan has an income valley
+explanation uses. The library also places income valley, tax bracket usage and RMD tax
+pressure among the plan's cashflow phases, and the comparison names a weakness in a phase
+only where the decision it responds to moved there
+([cashflow phases](docs/agent-spec/cashflow-phases.md#weakness-tags));
+`benchmark/mvp1/tag_table.md` counts those tags on the 252 benchmark plans. On the demo client, the base plan has an income valley
 of 3 years and 34.8 points of RMD tax pressure, and the optimized plan resolves both.
 `benchmark/mvp1/weakness_table.md` scores each rule on the 144 benchmark records
 against the labels and the light checker, all but the bridge to Social Security, which
@@ -311,8 +315,8 @@ Not built:
   has the converter from the retiree benchmark records to Owl cases, reports over the
   144 records, among them the interim weakness rules' scores (`weakness_table.md`) and
   the explanation packet and guard on each record (`packet_table.md`), over the 252
-  records the path outcomes (`path_table.md`) and the cashflow phases of each record
-  (`phase_table.md`), and a runner
+  records the path outcomes (`path_table.md`), the cashflow phases of each record
+  (`phase_table.md`) and the weaknesses named in them (`tag_table.md`), and a runner
   that runs the records into a log (`baseline.py`, logs in `logs/`, kept out of git)
   with a reader that totals the guard's decisions from it (`baseline_report.py`), and
   an internal page to look at a log plan by plan (`log_view.py`).

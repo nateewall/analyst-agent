@@ -3,7 +3,7 @@
 A line has moved when the two plans differ by more than its floor, decided on the
 unrounded difference; then the figure is rounded for display. The floors are display
 rules and may be disclosed: they are not weakness thresholds. The owner set the dollar
-floor on 2026-12-15, for now; the rate and paths floors are to be confirmed.
+floor on 2026-12-15 and kept the rate and paths floors on 2026-12-16, all for now.
 """
 
 import math
@@ -47,6 +47,11 @@ BRACKET_ALLOWANCE_SHARE = 0.005
 SWAP_SHARE = 0.5
 # The estate the engine reports must be the last row's four balances to the cent.
 ESTATE_TOL = 0.01
+# The pretax_balance link: an RMD's share of the balance before is equal on both plans
+# within one part in ten thousand, compared where either plan has an RMD and both have a
+# balance before of more than a thousand dollars.
+SHARE_TOL = 1e-4
+SHARE_BALANCE = 1_000.0
 
 # The lines of a phase, in display order: (line id, group, unit). Dollar lines in the
 # decision, rule and impact groups are yearly; the bracket line is a `BracketChange`,

@@ -60,7 +60,10 @@ from analyst_agent.formatting import show
 from analyst_agent.logs import LogUnreadable, read_log
 from analyst_agent.weaknesses import interim as I
 
-SUPPORTED_LIBRARY = "interim-0.3"
+# The weakness library versions whose logs the viewer draws. interim-0.4 places weaknesses
+# among the cashflow phases and changes no line, verdict or value, so a log of either
+# version loads.
+SUPPORTED_LIBRARIES = ("interim-0.3", "interim-0.4")
 VIEW_VERSION = "1"
 TEMPLATE = Path(__file__).resolve().parent / "log_view_page.html"
 
@@ -141,10 +144,10 @@ def requests(records: Sequence) -> list[dict]:
 
 def check_versions(groups: Sequence[dict]) -> None:
     """Refuse a log of another weakness library version: its lines would be wrong."""
-    if I.INTERIM_LIBRARY_VERSION != SUPPORTED_LIBRARY:
+    drawn = " and ".join(SUPPORTED_LIBRARIES)
+    if I.INTERIM_LIBRARY_VERSION not in SUPPORTED_LIBRARIES:
         raise ViewError(
-            f"the rule code is {I.INTERIM_LIBRARY_VERSION}; the viewer draws "
-            f"{SUPPORTED_LIBRARY} only"
+            f"the rule code is {I.INTERIM_LIBRARY_VERSION}; the viewer draws {drawn} only"
         )
     for group in groups:
         named = {group["manifest"].get("weaknesses")}
@@ -153,11 +156,11 @@ def check_versions(groups: Sequence[dict]) -> None:
             if ev is not None:
                 named.add(ev.get("library_version"))
         named.discard(None)
-        other = named - {SUPPORTED_LIBRARY}
+        other = named - set(SUPPORTED_LIBRARIES)
         if other:
             raise ViewError(
                 f"request {group['request_id']} names weakness library "
-                f"{', '.join(sorted(other))}; the viewer draws {SUPPORTED_LIBRARY} only"
+                f"{', '.join(sorted(other))}; the viewer draws {drawn} only"
             )
 
 
