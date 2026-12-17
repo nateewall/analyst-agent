@@ -15,7 +15,7 @@ from benchmark.mccheck_lite import project as P
 from ..engine import CannotRepresent, Evaluation, Fix
 
 NAME = "mccheck_lite"
-VERSION = "1"  # bump when a change to the projection changes its results
+VERSION = "2"  # bump when a change to the projection changes its results
 
 # Fields project() reads with no fallback; spouse_birth_year is also needed when married.
 _NEEDED = (

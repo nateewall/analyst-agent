@@ -1,16 +1,16 @@
 """Hand-worked checks for the earnings test and its credit at full retirement age. Run with:
 python3 -m pytest benchmark/mccheck_lite/test_earnings_test.py -q
 
-Every household is born 1964 (a married spouse 1965), so full retirement age is 67. The
+Most households are born 1964 (a married spouse 1965), so full retirement age is 67. The
 earnings test withholds $1 for every $2 of wages over $24,480 in each year before the year a
 person turns 67; from that year the benefit is recomputed as if claimed one month later for
-each month withheld, never later than FRA.
+each month withheld, never later than FRA. Years claimed before 2026 while working count too.
 """
 
 import pytest
 
 from benchmark.mccheck_lite import rules as R
-from benchmark.mccheck_lite.project import project
+from benchmark.mccheck_lite.project import Options, project
 
 # Single, 62 in 2026, claims at 62 (claim_factor 0.70, so the benefit at FRA would be 30,000),
 # works through 2030 (age 66) on $100k: (100,000 - 24,480) / 2 = 37,760 is over the whole
@@ -58,7 +58,9 @@ def test_months_withheld_counts_whole_checks():
     assert R.months_withheld(0.0, 20000) == 0
     assert R.months_withheld(5000, 20000) == 3  # exactly three checks
     assert R.months_withheld(5000.01, 20000) == 4  # a cent more stops a fourth
-    assert R.months_withheld(11 * 20000 / 12, 20000) == 11  # 11.000000000000002 before rounding
+    assert R.months_withheld(11 * 20000 / 12, 20000) == 11  # 10.999999999999998 before rounding
+    # 7.000000000000001 checks before rounding: ceil alone would count an eighth
+    assert R.months_withheld(7 * 12002 / 12, 12002) == 7
     assert R.months_withheld(20000, 20000) == 12
 
 
@@ -99,9 +101,10 @@ def test_partial_withholding_credits_only_the_months_withheld():
 
 
 def test_married_credit_follows_the_withheld_spouse_only():
-    # Household salary 100k, spouse share 0.2: the primary earns 80,000 (27,760 over the test's
-    # half) and the spouse 20,000, under the limit. The 21,000 household benefit splits 16,800
-    # primary (claims 2026) and 4,200 spouse (born 1965, claims 2027). Work ends after 2027.
+    # Household salary 100k, spouse share 0.2: the primary earns 80,000 and the spouse 20,000,
+    # under the limit. The 21,000 household benefit splits 16,800 primary (claims 2026) and 4,200
+    # spouse (born 1965, claims 2027). (80,000 - 24,480) / 2 = 27,760 is over the primary's
+    # 16,800, so their whole share is withheld. Work ends after 2027.
     rec = {
         **WORKER,
         "filing_status": "married",
@@ -122,6 +125,43 @@ def test_married_credit_follows_the_withheld_spouse_only():
     assert r[2032]["ss"] == pytest.approx(19200 + 4200)
 
 
+def test_withholding_before_2026_counts_toward_the_credit():
+    # Born 1963, claims at 62 in 2025 and works through 2027 on $100k: 2025, 2026 and 2027 are
+    # each fully withheld, 36 months, so from 2030 (age 67) the claim counts as 65:
+    # claim_factor(65) = 1 - 24 * 5/9% = 0.8667, and 21,000 * 0.8667 / 0.70 = 26,000.
+    rec = {**WORKER, "birth_year": 1963, "retirement_year": 2027}
+    r = rows(rec)
+    for y in (2026, 2027):
+        assert r[y]["withheld"] == pytest.approx(21000) and r[y]["ss"] == 0
+    for y in (2028, 2029):
+        assert r[y]["withheld"] == 0 and r[y]["ss"] == pytest.approx(21000)
+    assert r[2030]["ss"] == pytest.approx(21000 * R.claim_factor(65, 1963) / 0.70)
+    assert r[2030]["ss"] == pytest.approx(26000)
+
+
+def test_a_fix_does_not_change_the_years_before_2026():
+    # Born 1961, claims at 62 in 2023, the year they retire: 2023 is withheld, 12 months, so from
+    # 2028 the claim counts as 63 (claim_factor 0.75). Retiring two years later moves the
+    # retirement year to 2025, still before the projection: the past and the result are the same.
+    rec = {**WORKER, "birth_year": 1961, "retirement_year": 2023}
+    base = project(rec)
+    r = {row["year"]: row for row in base.rows}
+    assert r[2027]["ss"] == pytest.approx(21000)
+    assert r[2028]["ss"] == pytest.approx(21000 * 0.75 / 0.70)
+    later = project(rec, Options(retire_later=2))
+    assert later.rows == base.rows and later.needs == base.needs
+
+
+def test_a_claim_after_fra_before_2026_while_working_is_paid_exactly():
+    # Born 1956 (FRA 66 and 4 months), claims at 66.9 in 2022 and works through 2027 on $100k,
+    # like the BU draws that do so. Age at year end is 66 in 2022, so the whole-year test counts
+    # that year's months, but a claim after FRA has no reduction to remove: paid exactly.
+    rec = {**WORKER, "birth_year": 1956, "ss_age": 66.9, "retirement_year": 2027}
+    assert R.claim_factor(66.9, 1956) > 1
+    for row in project(rec).rows:
+        assert row["withheld"] == 0 and row["ss"] == rec["ss_income"]
+
+
 @pytest.mark.parametrize(
     "change",
     [
@@ -140,7 +180,7 @@ def test_a_household_never_withheld_is_paid_its_benefit_exactly(change):
 
 
 def test_the_credit_stops_at_fra():
-    # A claim at 62.5 is fully withheld for five calendar years (ages 62-66), 60 months, one
+    # A claim at 62.5 is fully withheld for five calendar years (ages 62-66), 60 months, six
     # more than the 54 to FRA: the credit pays the FRA benefit, 21,000 / 0.725, and no more.
     rec = {**WORKER, "ss_age": 62.5}
     r = rows(rec)

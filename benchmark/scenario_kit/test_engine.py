@@ -83,7 +83,7 @@ def test_base_evaluation_matches_the_projection(engine):
     assert ev.depletion_year == signatures.depletion_year(res, SHORT["planning_year"])
     assert ev.depletion_year is not None and ev.depletion_year < SHORT["planning_year"]
     assert set(ev.end_balances) == {"pre", "roth", "taxable", "hsa", "inherited"}
-    assert ev.engine == "mccheck_lite 1"
+    assert ev.engine == "mccheck_lite 2"
     assert engine.success_probability(SHORT) == success_probability(res)
     lasts = engine.evaluate(BASE)
     assert lasts.depletion_year is None
@@ -262,4 +262,4 @@ def test_annuity_fix_on_a_record_without_planning_year_cannot_be_represented(eng
         engine.options({k: v for k, v in SHORT.items() if k != "planning_year"}, fix)
     with pytest.raises(CannotRepresent, match="whole purchase year"):
         engine.evaluate(SHORT, Fix("annuity_income", 20000, 2050.5))
-    assert engine.evaluate(SHORT, fix).engine == "mccheck_lite 1"
+    assert engine.evaluate(SHORT, fix).engine == "mccheck_lite 2"

@@ -102,7 +102,7 @@ def test_ex_from_plan_passes_p1_to_p3(ex):
     assert head[4].startswith("# Isolation: the WS template's other guards kept; ")
     deleted = '"bridge_years() <= 1" (guard _dial_ret_age) deleted after sample: it rejected'
     assert deleted in head[4]
-    assert head[5].startswith("# Measured (measure, mccheck_lite 1, 80 draws x 3 seeds): fire ")
+    assert head[5].startswith("# Measured (measure, mccheck_lite 2, 80 draws x 3 seeds): fire ")
     assert "twin outcome" in head[5] and head[6].startswith("# Leaks: shortfall_risk 1 (listed)")
     assert head[7].startswith("# Limitation: ") and head[-1] == EX_ROUND_LINE["WS"]
     assert "Dials:" not in "\n".join(head)  # plan's lines are replaced

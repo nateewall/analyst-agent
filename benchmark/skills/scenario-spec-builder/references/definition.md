@@ -53,6 +53,14 @@ When the person asks for a scenario that has no file yet (SKILL step 1):
    the cause (a claim at 62 to 65 is BR `ss_bridge`: its specs would leak it in every draw).
    A scenario that claims before 66 overlaps BR `ss_bridge`, so its drafting questions ask the
    owner whether `ss_bridge` is listed as a secondary (expected present); the owner decides.
+   An early-claim scenario (EC: claims at 62-63, runs short, claiming at 67 halves it) was
+   drafted, built on PS and shelved. Its shortfall came from benefits withheld under the
+   earnings test while the household still worked; with `mccheck_lite` 2 crediting those
+   months back at full retirement age, as SSA does, its P1 fires 0.06 instead of 0.98. A claim
+   after the last paycheck did not build either (fire 0.76, twin 0.60 on PS), WS ran short
+   only by crossing ES's line, and GI `income_floor_gap` fired in every PS draw. Before
+   drafting a claim-age cause, ask whether the household claims while working, and whether GI
+   or BR already covers it.
 
 ## The fields
 

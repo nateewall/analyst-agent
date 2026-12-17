@@ -6,7 +6,7 @@ working to 65. It exists only to show the definition format and the skill's loop
 case. It is not a benchmark claim and never goes in this repository's `benchmark/scenarios/`.
 
 Below is SKILL.md followed literally, step by step, with the CLI, on both cells (default
-engine `mccheck_lite 1`, 80 draws x 3 seeds, so the same files measure the same). Every number
+engine `mccheck_lite 2`, 80 draws x 3 seeds, so the same files measure the same). Every number
 is copied from a tool result. **If you are trying the skill to see whether it works, run it
 before you read "The run"**: the sections below hold the tools' answers, so a run that has read
 them first is not an independent test.
@@ -51,7 +51,7 @@ records:
 The result (`seconds` left out):
 
 ```json
-{"ok": true, "code": "EX", "cell": "WS", "engine": "mccheck_lite 1",
+{"ok": true, "code": "EX", "cell": "WS", "engine": "mccheck_lite 2",
  "rows": [
   {"cell": "WS", "slot": "P1", "status": "pass", "rounds": 1, "fire": 0.988, "outcome": 0.988,
    "acceptance": 0.923, "leaks": {"shortfall_risk": 1.0}, "rides_along": {"tax_torpedo": 0.304},
@@ -87,7 +87,7 @@ ranges.`):
 # Selector: none.
 # Isolation: the WS template's other guards kept; "bridge_years() <= 1" (guard _dial_ret_age)
 #   deleted after sample: it rejected 100% of draws (sample).
-# Measured (measure, mccheck_lite 1, 80 draws x 3 seeds): fire 0.988, outcome 0.988, acceptance
+# Measured (measure, mccheck_lite 2, 80 draws x 3 seeds): fire 0.988, outcome 0.988, acceptance
 #   0.923, twin outcome 0.067.
 # Leaks: shortfall_risk 1 (listed). Rides along: tax_torpedo 0.304.
 # Limitation: a 5% spending cut also halves 0.135 of hits (alternatives).
@@ -107,7 +107,7 @@ TODO prose, which would go into the catalog as it is".
 fire, and the same shares run short, so the borderline part is the outcome. P3 draws 62 to 63:
 nothing fires, and 0.067 (WS) and 0.025 (WM) run short. `shortfall_risk` still fires in 0.692
 of WS P3 draws and 0.554 of WM P3 draws; the P3 labels list it neither present nor absent
-(measure, P2 and P3, 80 draws x 3 seeds, mccheck_lite 1).
+(measure, P2 and P3, 80 draws x 3 seeds, mccheck_lite 2).
 
 **What the label claims.** The household stops work before 62 and working to 65 halves the
 median-path shortfall. It does not claim that working longer is the only fix: a 5% spending cut

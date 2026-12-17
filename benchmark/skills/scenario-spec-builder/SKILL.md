@@ -162,7 +162,7 @@ The comments above `permutation:` become the catalog block's notes. For a passin
 # Selector: none.
 # Isolation: the WS template's other guards kept; "bridge_years() <= 1" (guard _dial_ret_age)
 #   deleted after sample: it rejected 100% of draws (sample).
-# Measured (measure, mccheck_lite 1, 80 draws x 3 seeds): fire 0.988, outcome 0.988, ...
+# Measured (measure, mccheck_lite 2, 80 draws x 3 seeds): fire 0.988, outcome 0.988, ...
 # Leaks: shortfall_risk 1 (listed). Rides along: tax_torpedo 0.304.
 # Limitation: a 5% spending cut also halves 0.135 of hits (alternatives).
 # Round 1 (P1): fire_rate 0.667 vs min 0.8: set _dial_ret_age to 55-58 (was 58-61).
@@ -182,7 +182,7 @@ key dial per slot, selectors, isolation, rides along, P5 and P8 from the definit
 and `plan` (`build` makes them later: no rate for them), limitations), as the LS to UE
 sections of `retirement-scenario-synth/references/shortfall.md` do. Only facts a tool
 reported, each rate with its source and scope: "(measure, WS P1, 80 draws x 3 seeds,
-mccheck_lite 1)". A label claims the cause is over its line and its fix halves the shortfall,
+mccheck_lite 2)". A label claims the cause is over its line and its fix halves the shortfall,
 not that it is the only fix: state the P1 `alternatives` share, any narrowing or widening and
 each not-built cell. Keep the headings and markers; write no YAML; leave other sections alone.
 

@@ -686,7 +686,7 @@ def test_check_output_accepts_a_code_from_its_definition(tmp_path, monkeypatch):
 
 def test_check_summarizes_the_light_checker_per_spec():
     out = json_safe(tools.check("UB", draws=4))
-    assert out["engine"] == "mccheck_lite 1" and out["summary"]["specs"] == 9
+    assert out["engine"] == "mccheck_lite 2" and out["summary"]["specs"] == 9
     first = out["specs"][0]
     assert first["spec"] == "UB-1-PS" and list(first)[:4] == ["spec", "verdict", "fire", "notes"]
     assert {"success_p50", "net_to_heir_p50"} <= set(first)

@@ -101,7 +101,7 @@ raises `CannotRepresent` for a kind it lacks.
 for `needs_data`. For mccheck_lite it is `signatures.PROJECTION_FIELDS`.
 
 The mccheck_lite adapter (`engines/mccheck_lite.py`, `make_engine()`, name `mccheck_lite`,
-version `1`, so `Evaluation.engine == "mccheck_lite 1"`) maps each kind to one
+version `2`, so `Evaluation.engine == "mccheck_lite 2"`) maps each kind to one
 `project.Options` field, so a fix runs exactly the projection the hand-coded tests run:
 `extra_taxable_saving`, `spend_override`, `extra_pretax_deferral` pass `amount` through;
 `retire_later` needs a whole number of years (else `CannotRepresent`); `claim_age` is

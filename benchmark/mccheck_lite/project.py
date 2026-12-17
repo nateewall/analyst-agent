@@ -109,6 +109,19 @@ def project(rec: dict, opt: Options | None = None) -> Result:
         return None if born[p] is None else y - born[p]
 
     people = ["p1", "p2"] if married else ["p1"]
+    # Years claimed before 2026, while still working and under FRA, withheld benefits too, and
+    # they count toward the credit at FRA: the same test on 2026 wages and the record's own
+    # retirement year (a fix cannot change the past).
+    wages_2026 = {
+        "p1": g("salary") * (1 - share) if married else g("salary"),
+        "p2": g("salary") * share if married else 0.0,
+    }
+    for p in people:
+        ben = ss_base * ss_split[p]
+        for y in range(claim_year[p], min(2026, g("retirement_year") + 1)):
+            if wages_2026[p] > R.EARNINGS_TEST and age(p, y) < R.fra(born[p]):
+                w = min(ben, (wages_2026[p] - R.EARNINGS_TEST) / 2)
+                months_held[p] += R.months_withheld(w, ben)
     rule55 = ret_year - b1 >= 55
     eligible = owner_b is not None and b1 - owner_b <= 10
     deadline = death + 10 if death is not None else None

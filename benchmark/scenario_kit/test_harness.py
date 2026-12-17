@@ -1087,7 +1087,7 @@ def test_a_key_dial_at_its_fields_floor_gets_a_selector_never_a_move_past_it(def
     report = harness.measure(params, "P1", engine=engine, definitions=mine, **FAST)
     assert report["failed"][0]["check"] == "fire_rate"
     assert report["next_moves"][0] == (
-        f"fire_rate 0.033 < 0.8; 100% of misses last to planning_year, and {FLOOR}: add the "
+        f"fire_rate 0.017 < 0.8; 100% of misses last to planning_year, and {FLOOR}: add the "
         "constraint median_depletion_year() <= birth_year + 94"
     )
     assert not any("lower ss_age" in m or "to 61" in m for m in report["next_moves"])
