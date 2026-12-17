@@ -1,12 +1,12 @@
 # Cashflow phases: implementation plan
 
-As of 2026-12-16. This page is the build plan for
+As of 2026-12-17. This page is the build plan for
 [`cashflow-phases.md`](cashflow-phases.md), written so that a fresh session can build
 from the repository alone. Read that page first: it holds the design, the definitions and
 the evidence. This page holds the order of work, the files, the tests to write first, the
 tables to produce for review and the counts to reconcile.
 
-Steps 1 and 2 are built (2026-12-16); nothing after them is. The branch is
+Steps 1 and 2 are built (2026-12-16), and step 3 (2026-12-17); nothing after them is. The branch is
 `claude/mvp1-cashflow-phase-packets`, cut
 from `claude/mvp1-experiment-owl-v0replay-retirees-pin20261206` at commit `19338bf`.
 
@@ -414,7 +414,7 @@ accepted or refused the residual.
 
 **Built 2026-12-17.** The counts are reconciled tag by tag under
 [Step 3's recount](#step-3s-recount) and the leak check passes on every plan; the
-residual waits for the owner. `weakness_table` and `packet_table` were rerun: every
+owner accepted the residual on 2026-12-17. `weakness_table` and `packet_table` were rerun: every
 verdict, value and packet is as before, and only the library and contract versions
 moved. Choices the definitions left open, made in the code and pinned by
 `tests/test_phases.py` and `tests/test_interim.py`:
@@ -762,7 +762,6 @@ year has lower RMDs on 122 (the link passes there) and not on 40.
 
 | Decision | Needed by |
 | --- | --- |
-| The residual route toward a protected line: accept, or hide taxable income in tagged phases | End of step 3 |
 | Whether the heirs' tax rate is a key assumption | Before step 5 |
 | The order among the reserved phases | Before a plan reaches one |
 | Whether the other 242 plans run, after the owner reads the ten-plan slice | After step 8's first run |
@@ -773,6 +772,8 @@ differ by more than $500; the base plan's withdrawal order is said with the deci
 only the table; the owner reads the ten-plan slice before the other 242 run.
 Taken on 2026-12-16: keep the tax-detail switch on; after step 2, keep the effective
 rate's half point and the paths' 0.5% share as their floors, for now.
+Taken on 2026-12-17, after step 3: accept the residual route toward a protected line;
+taxable income stays in tagged phases.
 
 Step 1 was built on 2026-12-16. Over the 252 records the switch changed no result and no
 time beyond the run-to-run noise (in all, the switch on took 0.4% less). Its peak memory

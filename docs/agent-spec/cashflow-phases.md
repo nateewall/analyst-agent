@@ -1,8 +1,8 @@
 # Cashflow phases: explaining what the plan changed
 
-As of 2026-12-16. A design the owner has approved in outline; build steps 1 and 2 (the
-engine's path outcomes, and the phases with their figures and changes, see the plan) are
-built and the rest is not.
+As of 2026-12-17. A design the owner has approved in outline; build steps 1 to 3 (the
+engine's path outcomes, the phases with their figures and changes, and the weakness
+tags, see the plan) are built and the rest is not.
 It changes how the analyst agent's explanation is organised on the Owl prototype (MVP1).
 [`README.md`](README.md) is the spec of what runs today; the build steps for this design
 are in [`cashflow-phases-plan.md`](cashflow-phases-plan.md). Where this page and the
@@ -568,7 +568,7 @@ two-sided bound is reliable. Five things keep it there:
 - no committed table holds per-phase taxable income beside weakness counts;
 - the build adds a check that recomputes a reader's best bound over the benchmark and
   fails when it comes closer than a set distance, which is kept with the thresholds;
-- the residual is stated here for the owner to accept or refuse.
+- the residual is stated here; the owner accepted it on 2026-12-17.
 
 The check is built (`benchmark/mvp1/tag_table.py`) and passes on all 229 of the 252
 records where a reader can form a bound. It reads each year against that year's bracket
@@ -895,6 +895,10 @@ Taken on 2026-12-16, after build step 1 measured its cost: keep the tax-detail s
 After build step 2: keep the effective rate's half point and the paths' 0.5% share as the
 floors for those lines, for now.
 
+Taken on 2026-12-17, after build step 3: accept the residual under
+[What a reader could work out](#what-a-reader-could-work-out). Taxable income stays in
+every phase, tagged or not.
+
 ## What the reviews changed after the approval
 
 Two adversarial reviews (one of the spec and its safety, one of the data) ran on the
@@ -929,8 +933,6 @@ approved outline. Their findings are in the design above. The ones that changed 
   24: 11 plans whose lifetime tax is higher by $608 to $2,912 over the plan, each
   under 2% of that plan's lifetime tax, which the outline's floor (2% of one year's need)
   read as about the same. Whether a total keeps the yearly floor or gets its own is open.
-- **The residual under [What a reader could work out](#what-a-reader-could-work-out)**:
-  accept it, or show taxable income only in untagged phases.
 - **Whether the heirs' tax rate is a key assumption** that the disclosure may state.
   Until decided, the reply gives the heirs' tax in dollars and not the rate.
 - **The order among the reserved phases.**
