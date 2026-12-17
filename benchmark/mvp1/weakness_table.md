@@ -53,7 +53,7 @@ A rule is None on one plan and not the other on 0 records (None depends only on 
 - **BU's later room** stands in for "the fix gains": the rows cannot rerun the plan, so a crossing counts only when the later years leave room under the same top to take that income.
 - **BR's shortfall test** stands in for "the drawdown raises the shortfall risk": the rows cannot rerun the plan with a shorter bridge, so the bridge is present only on a plan shortfall risk finds. Its value is a plan fact, the same on both plans, so its status follows shortfall risk's.
 - **SR's line** is fitted to this engine and market set, not taken from `claims.md`, whose line sits above most of the replay's success rates.
-- **RM's other triggers** (taxable income in the 24% bracket or higher in one of the first three RMD years, or an IRMAA tier two years after one) are diagnostics, not part of the verdict (below).
+- **RM's other triggers** (taxable income in the 24% bracket or higher in one of the first RMD years the rule reads, or an IRMAA tier two years after one) are diagnostics, not part of the verdict (below).
 
 ## Against the label
 
@@ -114,7 +114,7 @@ Over the plans each rule measures (not None): how many, how many at 0, the quart
 
 ## RMD tax pressure's other triggers
 
-`claims.md` also counts RMD tax pressure when RMDs reach the 24% bracket or an IRMAA tier. Both are read on the first three RMD years, the years the rule reads: the 24% trigger fires when one of them has taxable income above the top of the bracket over the low step top (the 24% bracket or higher under the 2025 law), the IRMAA trigger when a year two years after one of them has an IRMAA tier. The rule keeps them out of its verdict: as branches they fire without the rise in rate the value measures, and the claim would read "still present" beside a value that says otherwise. They are reported here.
+`claims.md` also counts RMD tax pressure when RMDs reach the 24% bracket or an IRMAA tier. Both are read on the first RMD years, the years the rule reads: the 24% trigger fires when one of them has taxable income above the top of the bracket over the low step top (the 24% bracket or higher under the 2025 law), the IRMAA trigger when a year two years after one of them has an IRMAA tier. The rule keeps them out of its verdict: as branches they fire without the rise in rate the value measures, and the claim would read "still present" beside a value that says otherwise. They are reported here.
 
 - **Base plan:** the 24% trigger fires on 0 plans (0 where the rule finds no weakness), the IRMAA trigger on 1 (0).
 - **Optimized plan:** the 24% trigger fires on 2 plans (2 where the rule finds no weakness), the IRMAA trigger on 3 (3).

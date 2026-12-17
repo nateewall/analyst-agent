@@ -512,6 +512,26 @@ def test_both_code_written_texts_pass_the_guard_on_every_answered_record():
     assert not any(term in text for term in PROTECTED_TERMS)
 
 
+def test_no_table_or_doc_states_how_many_rmd_years_the_rule_reads():
+    # The count is a protected threshold (`Thresholds.rmd_rows`): tables and docs say
+    # "the first RMD years", never how many.
+    from analyst_agent.weaknesses.interim import T
+
+    n = T.rmd_rows
+    word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}.get(n, str(n))
+    said = (f"first {n} rmd", f"first {word} rmd", f" {word} rmd year", f" {n} rmd year")
+    root = HERE.parents[1]
+    files = [
+        *HERE.glob("*.md"),
+        *HERE.glob("*.py"),
+        *(root / "docs").rglob("*.md"),
+        root / "README.md",
+    ]
+    for path in files:
+        text = path.read_text().lower()
+        assert not any(phrase in text for phrase in said), path
+
+
 def test_the_packet_table_ran_the_codes_versions(pinned):
     versions = _saved("packet_table")["versions"]
     assert versions == packet_table.table_versions()

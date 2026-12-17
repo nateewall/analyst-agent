@@ -423,7 +423,7 @@ def distributions(rows: list[dict], wid: str) -> dict:
 
 def rmd_triggers(rows: list[dict]) -> dict:
     """The RMD rule's two other benchmark triggers, kept out of the verdict, on the first
-    three RMD years the rule reads: one whose taxable income is above the top of the
+    RMD years the rule reads: one whose taxable income is above the top of the
     bracket over the low step top (the 24% bracket or higher under the 2025 law), or an
     IRMAA tier two years after one of them. How many plans each fires on, and on how many
     of those the rule finds no weakness."""
@@ -643,7 +643,8 @@ def _paths_and_proxies() -> list[str]:
         "- **SR's line** is fitted to this engine and market set, not taken from "
         "`claims.md`, whose line sits above most of the replay's success rates.",
         "- **RM's other triggers** (taxable income in the 24% bracket or higher in one of "
-        "the first three RMD years, or an IRMAA tier two years after one) are diagnostics, "
+        "the first RMD years the rule reads, or an IRMAA tier two years after one) are "
+        "diagnostics, "
         "not part of the verdict (below).",
         "",
     ]
@@ -814,7 +815,7 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "## RMD tax pressure's other triggers",
         "",
         "`claims.md` also counts RMD tax pressure when RMDs reach the 24% bracket or an "
-        "IRMAA tier. Both are read on the first three RMD years, the years the rule reads: "
+        "IRMAA tier. Both are read on the first RMD years, the years the rule reads: "
         "the 24% trigger fires when one of them has taxable income above the top of the "
         "bracket over the low step top (the 24% bracket or higher under the 2025 law), the "
         "IRMAA trigger when a year two years after one of them has an IRMAA tier. The rule "
