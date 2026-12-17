@@ -25,8 +25,10 @@ One switch keeps per-path detail in memory:
 
     ANALYST_AGENT_PATH_TAX_DETAIL  on | off (default on): whether the simulator keeps
                                    each path's tax paid to date and savings held, for
-                                   the comparison's path tests. Never logged; off
-                                   changes no figure.
+                                   the comparison's path tests. Those values are
+                                   never logged; off changes no engine figure, but
+                                   the path tests then hold counts only, and the
+                                   logged comparison says so (path_traces "off").
 """
 
 import math
@@ -119,7 +121,9 @@ class Settings:
     # on loop-v0 too: its simulator is the replay, a few seconds a plan on 1,000 paths.
     market_set: str = "loop-v0"
     # Whether the simulator keeps each path's tax paid to date and savings held (the
-    # Owl replay's trace; `engines.base.PathTrace`). Never logged; off changes no figure.
+    # Owl replay's trace; `engines.base.PathTrace`). The trace is never logged; off
+    # changes no engine figure, but the comparison's path tests then hold counts only,
+    # and the comparison records it (`path_traces` "off").
     path_tax_detail: bool = True
 
     # The log sink.

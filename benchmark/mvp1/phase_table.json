@@ -3,12 +3,12 @@
  "versions": {
   "engine": "owl-2026.11.19+adapter8+replay5-v0hb0hr20261210",
   "library": "owl-placeholder-1",
-  "comparison_rules": "phases-0.1"
+  "comparison_rules": "phases-0.2"
  },
  "market_set": "loop-v0",
  "draws": 14,
- "workers": 3,
- "total_s": 673.9,
+ "workers": 2,
+ "total_s": 942.0,
  "totals": {
   "records": 252,
   "answered": 252,
@@ -17,7 +17,7 @@
    "funded": 195
   },
   "comparison_rules": [
-   "phases-0.1"
+   "phases-0.2"
   ],
   "phases": 1055,
   "phases_by_kind": {
@@ -278,7 +278,7 @@
     "judged_at": 98124.901,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -564,7 +564,7 @@
     "judged_at": 83103.206,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -849,7 +849,7 @@
     "judged_at": 97559.83899999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -1181,7 +1181,7 @@
     "judged_at": 76205.82,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -1897,7 +1897,7 @@
     "judged_at": 85881.349,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -2185,7 +2185,7 @@
     "judged_at": 96819.697,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -2526,7 +2526,7 @@
     "judged_at": 106093.014,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -2815,7 +2815,7 @@
     "judged_at": 88380.704,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -3158,7 +3158,7 @@
     "judged_at": 88303.944,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -3501,7 +3501,7 @@
     "judged_at": 79594.634,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -3787,7 +3787,7 @@
     "judged_at": 81407.947,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -4072,7 +4072,7 @@
     "judged_at": 74281.35500000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -4362,7 +4362,7 @@
     "judged_at": 84299.795,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -4707,7 +4707,7 @@
     "judged_at": 80704.73800000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -5051,7 +5051,7 @@
     "judged_at": 90599.395,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -5510,7 +5510,7 @@
     "judged_at": 89049.713,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -5780,7 +5780,7 @@
     "judged_at": 90203.27,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -6009,7 +6009,7 @@
     "judged_at": 93478.343,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -6238,7 +6238,7 @@
     "judged_at": 88105.142,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -6506,7 +6506,7 @@
     "judged_at": 90974.325,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -6774,7 +6774,7 @@
     "judged_at": 90375.19399999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -7042,7 +7042,7 @@
     "judged_at": 91294.933,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -7312,7 +7312,7 @@
     "judged_at": 92755.346,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -7582,7 +7582,7 @@
     "judged_at": 89714.41500000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -7809,7 +7809,7 @@
     "judged_at": 89880.765,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -8078,7 +8078,7 @@
     "judged_at": 89612.45599999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -8306,7 +8306,7 @@
     "judged_at": 91192.807,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -8535,7 +8535,7 @@
     "judged_at": 89801.823,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -8805,7 +8805,7 @@
     "judged_at": 76481.973,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -9073,7 +9073,7 @@
     "judged_at": 76637.012,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -9343,7 +9343,7 @@
     "judged_at": 78112.92400000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -9612,7 +9612,7 @@
     "judged_at": 76830.852,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -9882,7 +9882,7 @@
     "judged_at": 78255.605,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -10150,7 +10150,7 @@
     "judged_at": 77024.902,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -10418,7 +10418,7 @@
     "judged_at": 76535.733,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -10689,7 +10689,7 @@
     "judged_at": 79159.049,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -10960,7 +10960,7 @@
     "judged_at": 77213.77200000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -11229,7 +11229,7 @@
     "judged_at": 77873.406,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -11458,7 +11458,7 @@
     "judged_at": 76300.129,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -11686,7 +11686,7 @@
     "judged_at": 79536.794,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -11956,7 +11956,7 @@
     "judged_at": 81129.714,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -12225,7 +12225,7 @@
     "judged_at": 79223.385,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -12494,7 +12494,7 @@
     "judged_at": 60575.845,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -12722,7 +12722,7 @@
     "judged_at": 60193.702000000005,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -12950,7 +12950,7 @@
     "judged_at": 60603.326,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -13177,7 +13177,7 @@
     "judged_at": 60945.481,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -13445,7 +13445,7 @@
     "judged_at": 60225.551,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -13715,7 +13715,7 @@
     "judged_at": 60733.053,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -13942,7 +13942,7 @@
     "judged_at": 61263.196,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -14169,7 +14169,7 @@
     "judged_at": 61236.921,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -14397,7 +14397,7 @@
     "judged_at": 60312.353,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -14624,7 +14624,7 @@
     "judged_at": 62679.475,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -14853,7 +14853,7 @@
     "judged_at": 61688.82,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -15081,7 +15081,7 @@
     "judged_at": 58175.989,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -15349,7 +15349,7 @@
     "judged_at": 60091.468,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -15578,7 +15578,7 @@
     "judged_at": 60018.49,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -15846,7 +15846,7 @@
     "judged_at": 164254.957,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -16074,7 +16074,7 @@
     "judged_at": 161872.48299999998,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -16400,7 +16400,7 @@
     "judged_at": 161250.533,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -16726,7 +16726,7 @@
     "judged_at": 160171.06,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -16995,7 +16995,7 @@
     "judged_at": 165458.1,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -17320,7 +17320,7 @@
     "judged_at": 161262.214,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -17646,7 +17646,7 @@
     "judged_at": 166606.355,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -17875,7 +17875,7 @@
     "judged_at": 161494.886,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -18143,7 +18143,7 @@
     "judged_at": 163347.508,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -18470,7 +18470,7 @@
     "judged_at": 166009.59399999998,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -18699,7 +18699,7 @@
     "judged_at": 159967.155,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -18927,7 +18927,7 @@
     "judged_at": 168056.03300000002,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -19253,7 +19253,7 @@
     "judged_at": 168381.852,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -19579,7 +19579,7 @@
     "judged_at": 165985.975,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -19807,7 +19807,7 @@
     "judged_at": 89349.22,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -20034,7 +20034,7 @@
     "judged_at": 90629.598,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -20304,7 +20304,7 @@
     "judged_at": 88620.266,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -20573,7 +20573,7 @@
     "judged_at": 91744.854,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -20842,7 +20842,7 @@
     "judged_at": 92414.049,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -21112,7 +21112,7 @@
     "judged_at": 88069.05,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -21382,7 +21382,7 @@
     "judged_at": 92314.897,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -21632,7 +21632,7 @@
     "judged_at": 89732.546,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -21900,7 +21900,7 @@
     "judged_at": 88241.075,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -22169,7 +22169,7 @@
     "judged_at": 91695.97899999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -22439,7 +22439,7 @@
     "judged_at": 87827.659,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -22668,7 +22668,7 @@
     "judged_at": 87730.204,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -22937,7 +22937,7 @@
     "judged_at": 89252.591,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -23166,7 +23166,7 @@
     "judged_at": 92989.35500000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -23434,7 +23434,7 @@
     "judged_at": 97195.255,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -24020,7 +24020,7 @@
     "judged_at": 90977.676,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -24365,7 +24365,7 @@
     "judged_at": 93910.78600000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -24700,7 +24700,7 @@
     "judged_at": 97589.134,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -25050,7 +25050,7 @@
     "judged_at": 126218.504,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -25339,7 +25339,7 @@
     "judged_at": 125454.138,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -25672,7 +25672,7 @@
     "judged_at": 97539.686,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -26015,7 +26015,7 @@
     "judged_at": 115718.50200000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -26300,7 +26300,7 @@
     "judged_at": 125501.664,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -26581,7 +26581,7 @@
     "judged_at": 94941.344,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -26928,7 +26928,7 @@
     "judged_at": 117648.135,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -27261,7 +27261,7 @@
     "judged_at": 104669.817,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -27593,7 +27593,7 @@
     "judged_at": 125992.604,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -27874,7 +27874,7 @@
     "judged_at": 87889.914,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -28229,7 +28229,7 @@
     "judged_at": 128500.212,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -28574,7 +28574,7 @@
     "judged_at": 93710.31999999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -28919,7 +28919,7 @@
     "judged_at": 105626.512,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -29265,7 +29265,7 @@
     "judged_at": 100609.302,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -29554,7 +29554,7 @@
     "judged_at": 119804.875,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -29899,7 +29899,7 @@
     "judged_at": 102686.318,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -30242,7 +30242,7 @@
     "judged_at": 89315.274,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -30586,7 +30586,7 @@
     "judged_at": 109698.571,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -30874,7 +30874,7 @@
     "judged_at": 98176.999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -31221,7 +31221,7 @@
     "judged_at": 103294.821,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -31566,7 +31566,7 @@
     "judged_at": 105507.367,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -31907,7 +31907,7 @@
     "judged_at": 102909.89199999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -32253,7 +32253,7 @@
     "judged_at": 95257.04000000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -32596,7 +32596,7 @@
     "judged_at": 102141.118,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -32941,7 +32941,7 @@
     "judged_at": 125872.46500000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -33284,7 +33284,7 @@
     "judged_at": 104096.001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -33629,7 +33629,7 @@
     "judged_at": 96536.035,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -33916,7 +33916,7 @@
     "judged_at": 104760.823,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -34261,7 +34261,7 @@
     "judged_at": 125795.242,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -34604,7 +34604,7 @@
     "judged_at": 120694.81899999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -34891,7 +34891,7 @@
     "judged_at": 92503.83200000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -35235,7 +35235,7 @@
     "judged_at": 127030.46399999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -35578,7 +35578,7 @@
     "judged_at": 86538.709,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -35922,7 +35922,7 @@
     "judged_at": 111116.179,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -36209,7 +36209,7 @@
     "judged_at": 115309.057,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -36556,7 +36556,7 @@
     "judged_at": 114147.906,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -36901,7 +36901,7 @@
     "judged_at": 120160.434,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -37244,7 +37244,7 @@
     "judged_at": 118042.945,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -37591,7 +37591,7 @@
     "judged_at": 55181.435,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -37880,7 +37880,7 @@
     "judged_at": 57687.407,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -38168,7 +38168,7 @@
     "judged_at": 52365.046,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -38456,7 +38456,7 @@
     "judged_at": 50763.382999999994,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -38741,7 +38741,7 @@
     "judged_at": 59056.237,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -39029,7 +39029,7 @@
     "judged_at": 49440.170000000006,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -39316,7 +39316,7 @@
     "judged_at": 55018.019,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -39605,7 +39605,7 @@
     "judged_at": 54588.521,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -39893,7 +39893,7 @@
     "judged_at": 54980.998999999996,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -40179,7 +40179,7 @@
     "judged_at": 55756.831,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -40469,7 +40469,7 @@
     "judged_at": 53351.814,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -40754,7 +40754,7 @@
     "judged_at": 52789.022000000004,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -41039,7 +41039,7 @@
     "judged_at": 59610.052,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -41327,7 +41327,7 @@
     "judged_at": 58417.412,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -41608,7 +41608,7 @@
     "judged_at": 96889.903,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -41896,7 +41896,7 @@
     "judged_at": 96760.242,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -42241,7 +42241,7 @@
     "judged_at": 97919.426,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -42586,7 +42586,7 @@
     "judged_at": 92741.522,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -42930,7 +42930,7 @@
     "judged_at": 122654.683,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -43271,7 +43271,7 @@
     "judged_at": 107933.581,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.02,
@@ -43607,7 +43607,7 @@
     "judged_at": 97709.383,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -43894,7 +43894,7 @@
     "judged_at": 108941.33200000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -44242,7 +44242,7 @@
     "judged_at": 99626.447,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -44588,7 +44588,7 @@
     "judged_at": 125297.763,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -44928,7 +44928,7 @@
     "judged_at": 115790.778,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -45218,7 +45218,7 @@
     "judged_at": 114355.408,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -45552,7 +45552,7 @@
     "judged_at": 130814.504,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -45835,7 +45835,7 @@
     "judged_at": 97014.89499999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -46179,7 +46179,7 @@
     "judged_at": 111169.299,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -46522,7 +46522,7 @@
     "judged_at": 109003.197,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -46877,7 +46877,7 @@
     "judged_at": 118774.919,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -47212,7 +47212,7 @@
     "judged_at": 124519.785,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -47549,7 +47549,7 @@
     "judged_at": 97899.443,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -47894,7 +47894,7 @@
     "judged_at": 117473.982,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -48240,7 +48240,7 @@
     "judged_at": 89600.329,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -48525,7 +48525,7 @@
     "judged_at": 98679.886,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -48858,7 +48858,7 @@
     "judged_at": 99982.733,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -49202,7 +49202,7 @@
     "judged_at": 93154.22,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -49550,7 +49550,7 @@
     "judged_at": 88789.527,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -49899,7 +49899,7 @@
     "judged_at": 101489.444,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -50243,7 +50243,7 @@
     "judged_at": 97610.298,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -50530,7 +50530,7 @@
     "judged_at": 123467.32,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -50886,7 +50886,7 @@
     "judged_at": 79255.81,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -51269,7 +51269,7 @@
     "judged_at": 68437.75,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -51603,7 +51603,7 @@
     "judged_at": 98280.25,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -51968,7 +51968,7 @@
     "judged_at": 87519.36,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -52310,7 +52310,7 @@
     "judged_at": 71872.73,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -52643,7 +52643,7 @@
     "judged_at": 80850.11,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -53024,7 +53024,7 @@
     "judged_at": 88938.47,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -53330,7 +53330,7 @@
     "judged_at": 72434.14,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -53673,7 +53673,7 @@
     "judged_at": 92225.68,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -54015,7 +54015,7 @@
     "judged_at": 85654.02,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -54350,7 +54350,7 @@
     "judged_at": 65036.72,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -54690,7 +54690,7 @@
     "judged_at": 95705.38,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -54969,7 +54969,7 @@
     "judged_at": 66755.75,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -55334,7 +55334,7 @@
     "judged_at": 96193.58,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -55678,7 +55678,7 @@
     "judged_at": 95141.795,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -56018,7 +56018,7 @@
     "judged_at": 92120.727,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -56347,7 +56347,7 @@
     "judged_at": 94506.783,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -56621,7 +56621,7 @@
     "judged_at": 82499.957,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -56892,7 +56892,7 @@
     "judged_at": 82001.197,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -57222,7 +57222,7 @@
     "judged_at": 93398.357,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -57564,7 +57564,7 @@
     "judged_at": 83934.05500000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -57835,7 +57835,7 @@
     "judged_at": 77431.097,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -58161,7 +58161,7 @@
     "judged_at": 92657.22499999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -58499,7 +58499,7 @@
     "judged_at": 93223.705,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -58778,7 +58778,7 @@
     "judged_at": 84600.46,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -59117,7 +59117,7 @@
     "judged_at": 89568.032,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -59397,7 +59397,7 @@
     "judged_at": 101070.81999999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -59711,7 +59711,7 @@
     "judged_at": 91632.47,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -60040,7 +60040,7 @@
     "judged_at": 101934.70999999999,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -60313,7 +60313,7 @@
     "judged_at": 85703.79400000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -60633,7 +60633,7 @@
     "judged_at": 88038.0,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -60953,7 +60953,7 @@
     "judged_at": 86059.343,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -61277,7 +61277,7 @@
     "judged_at": 91257.786,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -61601,7 +61601,7 @@
     "judged_at": 80627.72,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -61872,7 +61872,7 @@
     "judged_at": 83903.373,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -62198,7 +62198,7 @@
     "judged_at": 98437.54400000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -62521,7 +62521,7 @@
     "judged_at": 89412.548,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -62796,7 +62796,7 @@
     "judged_at": 86240.23300000001,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -63121,7 +63121,7 @@
     "judged_at": 93120.819,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -63457,7 +63457,7 @@
     "judged_at": 75406.109,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -63782,7 +63782,7 @@
     "judged_at": 95552.448,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -64055,7 +64055,7 @@
     "judged_at": 79526.988,
     "short": false
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -64380,7 +64380,7 @@
     "judged_at": 47619.22,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -64659,7 +64659,7 @@
     "judged_at": 57500.73,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -64943,7 +64943,7 @@
     "judged_at": 48346.69,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -65229,7 +65229,7 @@
     "judged_at": 50227.69,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -65554,7 +65554,7 @@
     "judged_at": 52466.82,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -65840,7 +65840,7 @@
     "judged_at": 50892.42,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -66168,7 +66168,7 @@
     "judged_at": 34339.02,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -66451,7 +66451,7 @@
     "judged_at": 45377.55,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -66774,7 +66774,7 @@
     "judged_at": 36229.59,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -67057,7 +67057,7 @@
     "judged_at": 52115.24,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -67362,7 +67362,7 @@
     "judged_at": 54906.32,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -67648,7 +67648,7 @@
     "judged_at": 57068.94,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -67955,7 +67955,7 @@
     "judged_at": 57009.71,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -68241,7 +68241,7 @@
     "judged_at": 52440.55,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -68526,7 +68526,7 @@
     "judged_at": 75502.83,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -68890,7 +68890,7 @@
     "judged_at": 85287.85,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -69274,7 +69274,7 @@
     "judged_at": 82385.89,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -69653,7 +69653,7 @@
     "judged_at": 85923.21,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -69938,7 +69938,7 @@
     "judged_at": 75424.32,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -70244,7 +70244,7 @@
     "judged_at": 76716.65,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -70577,7 +70577,7 @@
     "judged_at": 67475.52,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -70912,7 +70912,7 @@
     "judged_at": 79298.03,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -71193,7 +71193,7 @@
     "judged_at": 85575.35,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -71579,7 +71579,7 @@
     "judged_at": 63509.1,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -71937,7 +71937,7 @@
     "judged_at": 71290.9,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -72273,7 +72273,7 @@
     "judged_at": 63078.09,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.01,
@@ -72609,7 +72609,7 @@
     "judged_at": 75139.66,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -72947,7 +72947,7 @@
     "judged_at": 66045.04,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.01,
@@ -73304,7 +73304,7 @@
     "judged_at": 65236.21,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -73610,7 +73610,7 @@
     "judged_at": 88744.81,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -73953,7 +73953,7 @@
     "judged_at": 98281.16,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -74295,7 +74295,7 @@
     "judged_at": 76969.62,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -74618,7 +74618,7 @@
     "judged_at": 88211.91,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -74962,7 +74962,7 @@
     "judged_at": 79483.53,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -75270,7 +75270,7 @@
     "judged_at": 96789.27,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -75561,7 +75561,7 @@
     "judged_at": 88536.54,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -75904,7 +75904,7 @@
     "judged_at": 89429.54,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -76249,7 +76249,7 @@
     "judged_at": 73338.67,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -76557,7 +76557,7 @@
     "judged_at": 72437.92,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -76923,7 +76923,7 @@
     "judged_at": 90537.15,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.01,
     "tax_parts": 0.0,
@@ -77210,7 +77210,7 @@
     "judged_at": 73198.14,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,
@@ -77557,7 +77557,7 @@
     "judged_at": 98649.74,
     "short": true
    },
-   "comparison_rules": "phases-0.1",
+   "comparison_rules": "phases-0.2",
    "identities": {
     "taxable_income": 0.0,
     "tax_parts": 0.0,

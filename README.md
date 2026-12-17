@@ -124,8 +124,9 @@ year, so it is pinned: without the pin, the same plan gives different figures af
 
 The path tax detail switch says whether the simulator keeps each simulated path's tax
 paid to date and savings held, for the comparison by cashflow phase that is being built
-(see `docs/agent-spec/cashflow-phases.md`). It is never logged, and turning it off
-changes no figure.
+(see `docs/agent-spec/cashflow-phases.md`). Those values are never logged. Turning it off
+changes no engine figure, but the comparison's path tests then hold counts only, with no dollar
+amounts, and the comparison says so (`path_traces`).
 
 The spend cap stops the model-backed policy (`ANALYST_AGENT_POLICY=llm`) before a call
 to the Anthropic API that could take the total past the cap. The total is kept in a
@@ -316,7 +317,8 @@ Not built:
   144 records, among them the interim weakness rules' scores (`weakness_table.md`) and
   the explanation packet and guard on each record (`packet_table.md`), over the 252
   records the path outcomes (`path_table.md`), the cashflow phases of each record
-  (`phase_table.md`) and the weaknesses named in them (`tag_table.md`), and a runner
+  (`phase_table.md`), the weaknesses named in them (`tag_table.md`) and what reads worse
+  or larger with its basis (`worse_table.md`), and a runner
   that runs the records into a log (`baseline.py`, logs in `logs/`, kept out of git)
   with a reader that totals the guard's decisions from it (`baseline_report.py`), and
   an internal page to look at a log plan by plan (`log_view.py`).

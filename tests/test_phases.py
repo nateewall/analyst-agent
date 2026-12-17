@@ -1,5 +1,7 @@
-"""Cashflow phases, build step 2: the cut, each plan's figures in a phase, how the lines
-moved, and the roll-up (`analyst_agent.phases`, contracts in `contracts.phases`).
+"""Cashflow phases: the cut, each plan's figures in a phase, how the lines moved and the
+roll-up (build step 2); the links on the rows and on the path outcomes, the path
+evidence, and what each metric reading is said as (build step 4); and the weakness tags
+(build step 3) (`analyst_agent.phases`, contracts in `contracts.phases`).
 
 Most tests run on synthetic rows. The last ones run MVP1 benchmark records through the
 harness with the Owl engines (skipped unless owlplanner is installed) and check the
@@ -852,7 +854,9 @@ def test_the_harness_raises_when_the_plans_rows_disagree_on_an_input():
 # before; the optimized plan converts in the first years and holds less.
 
 
-def _rmd_rows(converted: float = 40_000.0, share=0.04, conversion_years=range(5)):
+def _rmd_rows(converted: float = 40_000.0, share=0.04, conversion_years=range(5), lost=0.0):
+    """``lost`` is growth the converted money would have earned, gone from the balance
+    in each conversion year."""
     n, balance, rows = 30, 1_000_000.0, []
     for i in range(n):
         conversion = converted if i in conversion_years else 0.0
@@ -860,7 +864,8 @@ def _rmd_rows(converted: float = 40_000.0, share=0.04, conversion_years=range(5)
         rmd = share(i) * prior if callable(share) else (share * prior if i >= 15 else 0.0)
         if i < 15:
             rmd = 0.0
-        balance = prior - conversion  # an RMD is drawn and the balance is kept level after
+        # An RMD is drawn and the balance is kept level after.
+        balance = prior - conversion - (lost if i in conversion_years else 0.0)
         rows.append(
             year_row(
                 i,
@@ -955,6 +960,915 @@ def test_pretax_balance_fails_where_only_one_plan_has_an_rmd_on_a_large_balance(
     link = _link(_build(rows_b, rows_o), "early_rmd")
     assert not link.passed
     assert link.terms["share_years"] == 5 and link.terms["share_gap"] > rules.SHARE_TOL
+
+
+def test_pretax_balance_says_because_only_when_more_drawn_before_carries_half_the_gap():
+    link = _link(_rmd_set(), "early_rmd")
+    assert link.passed and link.because
+    # Growth the converted money would have earned widens the gap in the balance: what
+    # was drawn before is a quarter of it. The link holds, and the cause is listed beside
+    # the gap, not given as its reason.
+    link = _link(_rmd_set(lost=120_000.0), "early_rmd")
+    assert link.passed and not link.because
+    assert link.terms["entering_base"] - link.terms["entering_optimized"] == 800_000.0
+    assert link.terms["before_optimized"] - link.terms["before_base"] == 200_000.0
+
+
+# links: the rest of the Causes table (build step 4) -------------------------------------
+#
+# Thirty years again: Social Security from year 5, RMDs from year 15, the last ten from
+# year 20, so the phases are pre_ss (0-4), full_benefit (5-14), early_rmd (15-19) and
+# last_ten (20-29).
+
+import numpy as np  # noqa: E402
+
+from analyst_agent import formatting  # noqa: E402
+from analyst_agent.contracts import Comparison, MetricChange  # noqa: E402
+from analyst_agent.engines.base import PathTrace  # noqa: E402
+from analyst_agent.phases import links, readings  # noqa: E402
+from analyst_agent.placeholders import METRICS  # noqa: E402
+
+
+def _thirty(**columns):
+    return plan(30, social_security=steps(30, (5, 30_000.0)), rmd=steps(30, (15, 1.0)), **columns)
+
+
+def _income_rows(tax_rate: float = 0.0, **parts):
+    """Rows whose income adds up: ordinary income is the sum of its parts, the deduction
+    the part of the deduction available it uses, taxable income the rest; magi is
+    ordinary income and the tax ``tax_rate`` of taxable income."""
+    parts.setdefault("tax_deferred_balance", 1_000_000.0)
+    out = []
+    for row in _thirty(**parts):
+        ordinary = sum(getattr(row, part) for part in rules.PARTS)
+        deduction = min(ordinary, row.deduction_available)
+        taxable = ordinary - deduction
+        tax = round(tax_rate * taxable, 2)
+        out.append(
+            row.model_copy(
+                update={
+                    "ordinary_income": ordinary,
+                    "deduction": deduction,
+                    "taxable_income": taxable,
+                    "magi": ordinary,
+                    "federal_tax": tax,
+                    "total_tax": tax,
+                }
+            )
+        )
+    return out
+
+
+def _first(value: float, then: float = 0.0, years: int = 5) -> list[float]:
+    return [value] * years + [then] * (30 - years)
+
+
+def _find(phase_set, link_id, phase_id=None, about=None):
+    return next(
+        (
+            k
+            for k in phase_set.links
+            if (k.link_id, k.phase_id, k.about) == (link_id, phase_id, about)
+        ),
+        None,
+    )
+
+
+def _converting():
+    """The optimized plan converts $40,000 a year in the first five years and earns $1,000
+    less interest on them; the base plan converts nothing."""
+    base = _income_rows(tax_rate=0.1, interest=5_000.0)
+    optimized = _income_rows(
+        tax_rate=0.1, interest=_first(4_000.0, 5_000.0), roth_conversion=_first(40_000.0)
+    )
+    return base, optimized
+
+
+def test_income_parts_adds_ordinary_income_up_and_says_because_when_conversions_carry_half():
+    base, optimized = _converting()
+    built = _build(base, optimized)
+    link = _find(built, "income_parts", "pre_ss")
+    assert link.grade == "exact" and link.passed and link.because
+    t = link.terms
+    assert t["roth_conversion_optimized"] - t["roth_conversion_base"] == 200_000.0
+    assert t["interest_optimized"] - t["interest_base"] == -5_000.0
+    assert t["ordinary_income_optimized"] - t["ordinary_income_base"] == 195_000.0
+    # The deduction used takes ordinary income to taxable income.
+    assert t["deduction_optimized"] - t["deduction_base"] == 5 * (32_200.0 - 5_000.0)
+    assert t["taxable_income_optimized"] - t["taxable_income_base"] == 5 * 11_800.0
+    assert t["parts_gap"] <= rules.PARTS_TOL and t["taxable_gap"] <= rules.TAXABLE_TOL
+    # Tested only where taxable income moved.
+    assert _find(built, "income_parts", "full_benefit") is None
+    # Lower the other way round, with the same cause.
+    lower = _find(_build(optimized, base), "income_parts", "pre_ss")
+    assert lower.passed and lower.because
+
+
+def test_income_parts_lists_the_parts_without_because_when_conversions_carry_under_half():
+    base = _income_rows(interest=5_000.0)
+    # Taxed Social Security carries most of the rise: $40,000 a year against $5,000 of
+    # conversions.
+    optimized = _income_rows(
+        interest=5_000.0,
+        taxable_social_security=_first(40_000.0),
+        roth_conversion=_first(5_000.0),
+    )
+    link = _find(_build(base, optimized), "income_parts", "pre_ss")
+    assert link.passed and not link.because
+
+
+def test_income_parts_fails_when_the_parts_do_not_add_up():
+    base, optimized = _converting()
+    off = optimized[2].model_copy(
+        update={
+            "ordinary_income": optimized[2].ordinary_income + 1.0,
+            "taxable_income": optimized[2].taxable_income + 1.0,
+        }
+    )
+    link = _find(_build(base, [*optimized[:2], off, *optimized[3:]]), "income_parts", "pre_ss")
+    assert not link.passed and not link.because and link.terms["parts_gap"] > rules.PARTS_TOL
+    # Taxable income that is not ordinary income less the deduction fails it too.
+    off = optimized[2].model_copy(update={"taxable_income": optimized[2].taxable_income + 0.5})
+    link = _find(_build(base, [*optimized[:2], off, *optimized[3:]]), "income_parts", "pre_ss")
+    assert not link.passed and link.terms["taxable_gap"] > rules.TAXABLE_TOL
+
+
+def test_bracket_from_income_holds_where_ordinary_income_moved_with_the_tax_rate_and_bracket():
+    base, optimized = _converting()
+    built = _build(base, optimized)
+    for about in ("total_tax", "effective_rate", "bracket"):
+        link = _find(built, "bracket_from_income", "pre_ss", about)
+        assert link.grade == "exact" and link.passed and link.because, about
+        t = link.terms
+        assert t["ordinary_income_optimized"] - t["ordinary_income_base"] == 195_000.0
+    assert _find(built, "bracket_from_income", "full_benefit", "total_tax") is None
+
+
+def test_bracket_from_income_fails_where_ordinary_income_did_not_move_with_the_tax():
+    base = _income_rows(interest=5_000.0)
+    # Capital gains tax raises the optimized plan's tax while its ordinary income is lower.
+    optimized = [
+        r.model_copy(update={"capital_gains_tax": 2_000.0, "total_tax": 2_000.0})
+        if r.plan_year < 5
+        else r
+        for r in _income_rows(interest=4_000.0)
+    ]
+    built = _build(base, optimized)
+    for about in ("total_tax", "effective_rate"):
+        link = _find(built, "bracket_from_income", "pre_ss", about)
+        assert not link.passed and not link.because, about
+    assert _find(built, "income_parts", "pre_ss") is None  # taxable income is $0 on both
+
+
+def test_bracket_from_income_needs_ordinary_income_beyond_the_floor_and_the_ordinary_tax():
+    # Ordinary income $1 a year higher, inside the floor; capital-gains tax raises the
+    # tax by $2,000 a year: the tax is not higher because income is.
+    base = _income_rows(tax_rate=0.10, interest=40_000.0)
+    optimized = [
+        r.model_copy(
+            update={
+                "capital_gains_tax": 2_000.0,
+                "total_tax": r.total_tax + 2_000.0,
+            }
+        )
+        if r.plan_year < 5
+        else r
+        for r in _income_rows(tax_rate=0.10, interest=_first(40_001.0, 40_000.0))
+    ]
+    built = _build(base, optimized)
+    for about in ("total_tax", "effective_rate"):
+        link = _find(built, "bracket_from_income", "pre_ss", about)
+        assert not link.passed and not link.because, about
+    # Ordinary income well up, but most of the tax rise is capital-gains tax: it passes,
+    # and the terms are set side by side with no "because".
+    higher = [
+        r.model_copy(
+            update={
+                "capital_gains_tax": 20_000.0,
+                "total_tax": r.total_tax + 20_000.0,
+            }
+        )
+        if r.plan_year < 5
+        else r
+        for r in _income_rows(tax_rate=0.10, interest=_first(50_000.0, 40_000.0))
+    ]
+    link = _find(_build(base, higher), "bracket_from_income", "pre_ss", "total_tax")
+    assert link.passed and not link.because
+    t = link.terms
+    assert t["federal_tax_optimized"] - t["federal_tax_base"] == pytest.approx(5_000.0)
+    assert t["total_tax_optimized"] - t["total_tax_base"] == pytest.approx(105_000.0)
+
+
+def test_bracket_from_income_says_because_only_where_taxable_income_moved_that_way_too():
+    # Ordinary income $10,000 a year higher, but the deduction used takes all but $100 of
+    # it: taxable income reads about the same. The tax at the ordinary rates carries all
+    # of a $3,000 rise in the tax, so only taxable income keeps "because" off.
+    base = _income_rows(interest=20_000.0, deduction_available=20_000.0)
+    optimized = [
+        r.model_copy(
+            update={"federal_tax": r.federal_tax + 3_000.0, "total_tax": r.total_tax + 3_000.0}
+        )
+        if r.plan_year < 5
+        else r
+        for r in _income_rows(
+            interest=_first(30_000.0, 20_000.0),
+            deduction_available=_first(29_900.0, 20_000.0),
+        )
+    ]
+    built = _build(base, optimized)
+    change = next(c for c in built.changes if c.phase_id == "pre_ss")
+    assert change.line("taxable_income").moved == "same"
+    assert change.line("total_tax").moved == "higher"
+    link = _find(built, "bracket_from_income", "pre_ss", "total_tax")
+    assert link.passed and not link.because
+    t = link.terms
+    assert t["taxable_income_optimized"] - t["taxable_income_base"] == pytest.approx(500.0)
+
+
+def _emptying(runs_out: int, refill: int | None = None, draw_after: int | None = None):
+    """The base plan draws $10,000 a year from its pre-tax account, which ends plan year
+    ``runs_out`` at $0; the optimized plan holds $500,000 and draws nothing."""
+    start = 10_000.0 * (runs_out + 1)
+    balance = [max(0.0, start - 10_000.0 * (i + 1)) for i in range(30)]
+    drawn = [10_000.0 if i <= runs_out else 0.0 for i in range(30)]
+    if refill is not None:
+        balance[refill] = 50.0
+    if draw_after is not None:
+        drawn[draw_after] = 100.0
+    base = _thirty(pretax_withdrawal=drawn, tax_deferred_balance=balance)
+    optimized = _thirty(tax_deferred_balance=500_000.0)
+    return base, optimized
+
+
+def test_account_empty_names_the_year_the_plan_draws_nothing_from_and_its_phase():
+    built = _build(*_emptying(9))
+    link = _find(built, "account_empty", "full_benefit", "base")
+    assert link.grade == "exact" and link.passed and link.because
+    assert link.terms["year"] == 2036 and link.terms["balance_after"] <= rules.EMPTY
+    assert link.terms["drawn_after"] == 0.0
+    assert [k for k in built.links if k.link_id == "account_empty" and k.about != "base"] == []
+    # Empty in a phase's last year: from the next phase on (BU-1_r0's 2043, said from 2044).
+    link = _find(_build(*_emptying(14)), "account_empty", "early_rmd", "base")
+    assert link.passed and link.terms["year"] == 2041
+    # Empty only in the plan's last year: nothing after it to say.
+    assert all(k.link_id != "account_empty" for k in _build(*_emptying(29)).links)
+
+
+def test_account_empty_fails_when_the_account_holds_or_pays_out_again():
+    for broken in (_emptying(9, refill=12), _emptying(9, draw_after=12)):
+        link = _find(_build(*broken), "account_empty", "full_benefit", "base")
+        assert not link.passed and not link.because
+
+
+def test_lifetime_parts_is_the_phases_tax_added_up_against_the_rows():
+    base, optimized = _thirty(total_tax=1_000.0), _thirty(total_tax=1_500.0)
+    built = _build(base, optimized)
+    link = _find(built, "lifetime_parts")
+    assert link.grade == "exact" and link.passed and link.because
+    assert link.terms["phases_optimized"] == link.terms["rows_optimized"] == 45_000.0
+    assert link.terms["phases_base"] == link.terms["rows_base"] == 30_000.0
+    # Phases that leave a year out do not add up to the rows.
+    short = links.lifetime_parts(built.phases[1:], base, optimized)
+    assert not short.passed and not short.because
+
+
+def test_estate_parts_is_the_last_balances_less_heirs_tax_on_pretax_and_hsa_money():
+    rows = plan(12, ages=(80,), taxable_balance=100_000.0, tax_deferred_balance=50_000.0)
+    taxed = MeanPathEstate(before_heirs_tax=150_000.0, after_heirs_tax=139_000.0)
+    untaxed = MeanPathEstate(before_heirs_tax=150_000.0, after_heirs_tax=150_000.0)
+    link = _find(_build(rows, rows, estate=untaxed, b={"estate": taxed}), "estate_parts")
+    assert link.grade == "exact" and link.passed and link.because
+    t = link.terms
+    assert (t["taxable_base"], t["pretax_base"], t["roth_base"], t["hsa_base"]) == (
+        100_000.0,
+        50_000.0,
+        0.0,
+        0.0,
+    )
+    assert t["before_base"] - t["after_base"] == 11_000.0
+    assert t["before_optimized"] == t["after_optimized"]
+    assert _find(_build(rows), "estate_parts") is None
+    # Heirs' tax larger than the pre-tax and HSA money held cannot be that money's tax.
+    cash = plan(12, ages=(80,), taxable_balance=150_000.0)
+    link = _find(_build(cash, cash, estate=untaxed, b={"estate": taxed}), "estate_parts")
+    assert not link.passed and not link.because
+
+
+# Path outcomes, made by hand. A path's first short year is None when it counts as
+# funded; its cut is the share of the need it would have to give up.
+
+STRESS = {
+    "healthcare": "healthcare_risk",
+    "early": "early_retirement_risk",
+    "inflation": "inflation_risk",
+}
+
+
+def _paths(firsts, cuts=None, stress=None):
+    cuts = cuts if cuts is not None else tuple(0.0 if f is None else 0.1 for f in firsts)
+    stress = stress or {}
+    k = len(next(iter(stress.values()))) if stress else 0
+    return SimulatedPaths(
+        first_short_plan_year=tuple(firsts),
+        shortfall=tuple(cuts),
+        stress_paths=k,
+        stress_funded={key: tuple(flags) for key, flags in stress.items()},
+    )
+
+
+def _cut(*cuts, year=25, stress=None):
+    """Paths with these cuts: a path with a cut falls short first in ``year``."""
+    return _paths(tuple(None if c == 0.0 else year for c in cuts), cuts, stress)
+
+
+def _metrics(paths, spending=80_000.0, heirs=500_000.0):
+    """The seven metrics the paths give, as the engine computes them."""
+    funded = [f is None for f in paths.first_short_plan_year]
+    failing = [c for c, ok in zip(paths.shortfall, funded, strict=True) if not ok]
+    k = paths.stress_paths
+    out = {
+        "probability_of_success": sum(funded) / len(funded),
+        "shortfall_severity": float(np.median(failing)) if failing else 0.0,
+        "sustainable_spending": spending,
+        "median_net_to_heirs": heirs,
+    }
+    for key, name in STRESS.items():
+        flags = paths.stress_funded.get(key)
+        out[name] = sum(funded[:k]) / k - sum(flags) / k if flags else 0.0
+    return out
+
+
+def _trace(rates, held, years=30):
+    """Each path pays ``rates[p]`` of tax a year and holds ``held[p]`` at the start of
+    every year."""
+    tax = np.outer(np.asarray(rates, dtype=float), np.arange(years + 1))
+    savings = np.repeat(np.asarray(held, dtype=float)[:, None], years + 1, axis=1)
+    return PathTrace(tax_to_date=tax, savings=savings)
+
+
+def _path_set(base, optimized, traces=(None, None), rows=None, metrics=(None, None)):
+    rows = rows if rows is not None else _thirty()
+    sides = (
+        Side(
+            run_id,
+            rows,
+            paths,
+            metrics=given if given is not None else _metrics(paths),
+            trace=trace,
+        )
+        for run_id, paths, trace, given in zip(
+            ("r1", "r3"), (base, optimized), traces, metrics, strict=True
+        )
+    )
+    return build(*sides, NEED)
+
+
+def _evidence(phase_set, group):
+    return next((e for e in phase_set.path_evidence if e.group == group), None)
+
+
+def test_success_paths_is_the_paths_one_plan_funds_and_the_other_does_not():
+    base = _paths((None, None, 3, None, 5, None))
+    optimized = _paths((None, 4, None, None, 5, 2))
+    link = _find(_path_set(base, optimized), "success_paths")
+    assert link.grade == "exact" and link.passed and link.because
+    t = link.terms
+    assert (t["paths"], t["funded_base"], t["funded_optimized"]) == (6, 4, 3)
+    assert (t["only_base"], t["only_optimized"], t["both_fail"]) == (2, 1, 1)
+    # A success the counts do not give fails it.
+    wrong = dict(_metrics(optimized), probability_of_success=0.6)
+    link = _find(_path_set(base, optimized, metrics=(None, wrong)), "success_paths")
+    assert not link.passed and not link.because
+
+
+# Twelve paths. The base plan fails six, with cuts of 30%, 25% and 20% and three small
+# ones (its severity is the median, 12.5%); the optimized plan funds the three small
+# ones and fails the other three.
+SEVERE = (0.30, 0.25, 0.20, 0.05, 0.04, 0.03) + (0.0,) * 6
+
+
+def test_severity_mix_holds_when_each_path_only_the_optimized_plan_funds_was_shallow():
+    base = _cut(*SEVERE)
+    optimized = _cut(0.29, 0.25, 0.21, *(0.0,) * 9, year=20)
+    link = _find(_path_set(base, optimized), "severity_mix")
+    assert link.grade == "exact" and link.passed and link.because
+    t = link.terms
+    assert (t["only_optimized"], t["under_base_median"], t["both_fail"]) == (3, 3, 3)
+    assert t["base_median"] == pytest.approx(0.125) and t["optimized_median"] == 0.25
+    # On the paths both fail, one figure against the other: not deeper.
+    assert (t["like_base"], t["like_optimized"]) == (0.25, 0.25)
+
+
+def test_severity_mix_fails_when_a_path_only_the_optimized_plan_funds_was_not_shallow():
+    base = _cut(0.30, 0.25, 0.20, 0.20, 0.04, 0.03, *(0.0,) * 6)  # base median 20%
+    optimized = _cut(0.29, 0.25, 0.21, *(0.0,) * 9, year=20)
+    link = _find(_path_set(base, optimized), "severity_mix")
+    assert not link.passed and not link.because and link.terms["under_base_median"] == 2
+
+
+def test_severity_mix_says_because_only_when_the_mix_carries_half_the_rise():
+    base = _cut(*SEVERE)
+    # Deeper on the paths both fail, 30% against 25%: that 5 points is under half the
+    # rise of 17.5, and the mix carries the rest.
+    deeper = _cut(0.35, 0.30, 0.28, *(0.0,) * 9, year=20)
+    link = _find(_path_set(base, deeper), "severity_mix")
+    assert link.passed and link.because
+    # Much deeper: the like-for-like rise is most of it.
+    much = _cut(0.60, 0.55, 0.50, *(0.0,) * 9, year=20)
+    link = _find(_path_set(base, much), "severity_mix")
+    assert link.passed and not link.because
+
+
+def test_severity_mix_never_puts_a_rise_from_paths_newly_failed_down_to_the_mix():
+    # Twenty paths. The base plan fails three (10%, 20%, 30%); the optimized plan funds
+    # the shallow one, fails the other two alike, and newly fails two at 90%: funding
+    # the shallow path alone takes severity from 20% to 25%, five of the forty points.
+    base = _cut(0.10, 0.20, 0.30, *(0.0,) * 17)
+    optimized = _cut(0.0, 0.20, 0.30, 0.90, 0.90, *(0.0,) * 15, year=20)
+    link = _find(_path_set(base, optimized), "severity_mix")
+    t = link.terms
+    assert link.passed and not link.because
+    assert (t["only_optimized"], t["only_base"], t["both_fail"]) == (1, 2, 2)
+    assert (t["like_base"], t["like_optimized"]) == (0.25, 0.25)
+    assert t["optimized_median"] - t["base_median"] == pytest.approx(0.40)
+
+
+def test_severity_mix_never_lets_shallower_shared_paths_hide_paths_newly_failed():
+    # Twenty paths. The base plan fails three (10%, 40%, 80%: median 40%). The optimized
+    # plan funds the 10% path, cuts the two it shares to 10% each and newly fails three
+    # at 70% (median 70%). Funding the shallow path alone would take severity to 60%,
+    # two thirds of the rise; but without the three new paths severity would be 10%,
+    # lower than the base plan's. The rise is theirs.
+    base = _cut(0.10, 0.40, 0.80, *(0.0,) * 17)
+    optimized = _cut(0.0, 0.10, 0.10, 0.70, 0.70, 0.70, *(0.0,) * 14, year=20)
+    link = _find(_path_set(base, optimized), "severity_mix")
+    t = link.terms
+    assert link.passed and not link.because
+    assert (t["only_optimized"], t["only_base"], t["both_fail"]) == (1, 3, 2)
+    assert (t["like_base"], t["like_optimized"]) == (pytest.approx(0.6), pytest.approx(0.1))
+    assert _readings(base, optimized)["shortfall_severity"].cause == "none"
+
+
+# Six paths, the first four the stress paths.
+def _stressed(firsts, **flags):
+    return _paths(firsts, stress={key: flags[key] for key in STRESS})
+
+
+def test_stress_arithmetic_is_success_without_the_stress_less_success_under_it():
+    base = _stressed(
+        (None, None, 3, None, None, None),
+        healthcare=(True, True, False, True),
+        early=(True, False, False, True),
+        inflation=(False, False, False, True),
+    )
+    optimized = _stressed(
+        (None,) * 6,
+        healthcare=(True, True, True, True),
+        early=(True, True, False, True),
+        inflation=(True, False, False, True),
+    )
+    built = _path_set(base, optimized)
+    found = [k for k in built.links if k.link_id == "stress_arithmetic"]
+    assert [k.about for k in found] == list(STRESS.values())  # in the metrics' order
+    assert all(k.grade == "exact" and k.passed and k.because for k in found)
+    t = _find(built, "stress_arithmetic", about="inflation_risk").terms
+    assert (t["stress_paths"], t["unstressed_base"], t["stressed_base"]) == (4, 3, 1)
+    assert (t["unstressed_optimized"], t["stressed_optimized"]) == (4, 2)
+    assert (t["risk_base"], t["risk_optimized"]) == (0.5, 0.5)
+    wrong = dict(_metrics(optimized), inflation_risk=0.25)
+    link = _find(
+        _path_set(base, optimized, metrics=(None, wrong)),
+        "stress_arithmetic",
+        None,
+        "inflation_risk",
+    )
+    assert not link.passed and not link.because
+
+
+def test_the_path_test_on_paths_only_the_base_plan_funds():
+    base = _paths((None,) * 6)
+    optimized = _paths((29, 28, 29, None, None, None))
+    traces = (
+        _trace([1_000.0] * 6, [30_000.0, 40_000.0, 50_000.0, 0.0, 0.0, 0.0]),
+        _trace([2_000.0] * 6, [10_000.0] * 6),
+    )
+    built = _path_set(base, optimized, traces)
+    evidence = _evidence(built, "only_base")
+    assert (evidence.paths, evidence.holds, evidence.pattern) == (3, 3, False)
+    # The optimized plan had paid more before the year it first fell short.
+    assert (evidence.extra_least, evidence.extra_median, evidence.extra_most) == (
+        28_000.0,
+        29_000.0,
+        29_000.0,
+    )
+    # What the base plan, which funds them, still held at the start of that year.
+    assert (evidence.held_least, evidence.held_median, evidence.held_most) == (
+        30_000.0,
+        40_000.0,
+        50_000.0,
+    )
+    first = evidence.rows[0]
+    assert (first.path, first.plan_year, first.year) == (0, 29, 2055)
+    assert (first.tax_before_base, first.tax_before_optimized) == (29_000.0, 58_000.0)
+    assert (first.held_base, first.held_optimized) == (30_000.0, 10_000.0)
+    assert [r.path for r in evidence.rows] == [0, 1, 2]
+    link = _find(built, "path_tax", about="only_base")
+    assert link.grade == "pattern" and not link.passed and not link.because
+    assert (link.terms["paths"], link.terms["holds"]) == (3, 3)
+    # No other group has paths here.
+    assert [e.group for e in built.path_evidence] == ["only_base"]
+
+
+def test_paid_more_means_by_more_than_the_dollar_floor():
+    base = _paths((None,) * 2)
+    optimized = _paths((25, 25))
+    # $20 a year more over 25 years is $500, not more than the floor; $21 is.
+    traces = (_trace([1_000.0] * 2, [0.0] * 2), _trace([1_020.0, 1_021.0], [0.0] * 2))
+    evidence = _evidence(_path_set(base, optimized, traces), "only_base")
+    assert evidence.holds == 1 and evidence.extra_least == 500.0
+
+
+def test_a_path_short_in_the_plans_first_year_has_paid_nothing_before_it():
+    base = _paths((None,) * 2)
+    optimized = _paths((0, 29))
+    traces = (_trace([1_000.0] * 2, [0.0] * 2), _trace([2_000.0] * 2, [0.0] * 2))
+    evidence = _evidence(_path_set(base, optimized, traces), "only_base")
+    assert (evidence.paths, evidence.holds, evidence.extra_least) == (2, 1, 0.0)
+
+
+def test_a_pattern_needs_ten_paths_and_the_statement_on_over_half():
+    # Ten paths only the optimized plan funds; on six the base plan had paid more.
+    base = _paths((20,) * 10)
+    optimized = _paths((None,) * 10)
+    held = [70_000.0] * 10
+    for paying, pattern in ((6, True), (5, False)):
+        rates = [2_000.0] * paying + [1_000.0] * (10 - paying)
+        traces = (_trace(rates, [0.0] * 10), _trace([1_000.0] * 10, held))
+        built = _path_set(base, optimized, traces)
+        evidence = _evidence(built, "only_optimized")
+        assert (evidence.paths, evidence.holds, evidence.pattern) == (10, paying, pattern)
+        assert evidence.held_median == 70_000.0 and evidence.rows == ()
+        assert _find(built, "path_tax", about="only_optimized").passed is pattern
+    # Nine paths, on all of which it holds, are no pattern.
+    traces = (_trace([2_000.0] * 9, [0.0] * 9), _trace([1_000.0] * 9, held[:9]))
+    evidence = _evidence(
+        _path_set(_paths((20,) * 9), _paths((None,) * 9), traces), "only_optimized"
+    )
+    assert (evidence.holds, evidence.pattern) == (9, False)
+
+
+def test_the_both_fail_test_is_read_only_where_severity_reads_deeper_as_shown():
+    base = _cut(*SEVERE)
+    traces = (_trace([1_000.0] * 12, [0.0] * 12), _trace([2_000.0] * 12, [0.0] * 12))
+    # Not deeper on the paths both fail: no test of them.
+    shallow = _cut(0.29, 0.25, 0.21, *(0.0,) * 9, year=20)
+    assert _evidence(_path_set(base, shallow, traces), "both_fail") is None
+    # Deeper: read at the earlier of the two first short years, year 20.
+    deeper = _cut(0.35, 0.30, 0.28, *(0.0,) * 9, year=20)
+    evidence = _evidence(_path_set(base, deeper, traces), "both_fail")
+    assert (evidence.paths, evidence.holds, evidence.pattern) == (3, 3, False)
+    assert evidence.extra_median == 20_000.0
+    assert evidence.held_median is None and evidence.rows == ()
+
+
+def test_with_the_switch_off_the_path_evidence_holds_counts_and_no_amounts():
+    base = _paths((None,) * 6)
+    optimized = _paths((29, 28, 29, None, None, None))
+    built = _path_set(base, optimized)  # no trace on either plan
+    evidence = _evidence(built, "only_base")
+    assert (evidence.paths, evidence.holds, evidence.pattern) == (3, None, False)
+    amounts = (
+        evidence.extra_least,
+        evidence.extra_median,
+        evidence.extra_most,
+        evidence.held_least,
+        evidence.held_median,
+        evidence.held_most,
+    )
+    assert amounts == (None,) * 6
+    assert [(r.path, r.plan_year) for r in evidence.rows] == [(0, 29), (1, 28), (2, 29)]
+    assert all(r.tax_before_base is None and r.held_base is None for r in evidence.rows)
+    link = _find(built, "path_tax", about="only_base")
+    assert not link.passed and link.terms == {"paths": 3}
+    # One plan's trace alone is no trace.
+    one = (_trace([1_000.0] * 6, [0.0] * 6), None)
+    assert _evidence(_path_set(base, optimized, one), "only_base").holds is None
+
+
+def test_path_outcomes_that_do_not_fit_together_raise():
+    stress = {"healthcare": (True,) * 2, "early": (True,) * 2, "inflation": (True,) * 2}
+    fewer = {"healthcare": (True,) * 2, "early": (True,) * 2}
+    none = ({}, {})
+    with pytest.raises(PhaseInputError, match="stress"):
+        _path_set(
+            _paths((None,) * 4, stress=stress), _paths((None,) * 4, stress=fewer), metrics=none
+        )
+    with pytest.raises(PhaseInputError, match="cut"):
+        _path_set(_paths((None,) * 4, cuts=(0.0,) * 3), _paths((None,) * 4), metrics=none)
+    wrong = (_trace([1.0] * 4, [0.0] * 4, years=29), None)
+    with pytest.raises(PhaseInputError, match="trace"):
+        _path_set(_paths((None,) * 4), _paths((None,) * 4), wrong)
+
+
+def test_links_come_phase_by_phase_then_over_the_plan():
+    base, optimized = _converting()
+    paths = _stressed(
+        (None,) * 5 + (25,),
+        healthcare=(True,) * 4,
+        early=(True,) * 4,
+        inflation=(True,) * 4,
+    )
+    estate = MeanPathEstate(before_heirs_tax=1_000_000.0, after_heirs_tax=1_000_000.0)
+    sides = [
+        Side(run_id, rows, paths, estate, metrics=_metrics(paths))
+        for run_id, rows in (("r1", base), ("r3", optimized))
+    ]
+    built = build(*sides, NEED)
+    order = [k.phase_id for k in built.links]
+    first_plan = order.index(None)
+    assert all(p is not None for p in order[:first_plan])
+    assert all(p is None for p in order[first_plan:])
+    phase_order = [p.phase_id for p in built.phases]
+    assert [phase_order.index(p) for p in order[:first_plan]] == sorted(
+        phase_order.index(p) for p in order[:first_plan]
+    )
+    assert [k.link_id for k in built.links[:first_plan]][:4] == [
+        "income_parts",
+        "bracket_from_income",
+        "bracket_from_income",
+        "bracket_from_income",
+    ]
+    assert [k.link_id for k in built.links[first_plan:]] == [
+        "lifetime_parts",
+        "estate_parts",
+        "success_paths",
+        "severity_mix",
+        "stress_arithmetic",
+        "stress_arithmetic",
+        "stress_arithmetic",
+    ]
+
+
+# What reads worse --------------------------------------------------------------------
+
+
+def _comparison(phase_set, base, optimized):
+    """A comparison holding the phase set and the two plans' metrics."""
+    metrics = tuple(
+        MetricChange(
+            metric=name,
+            label=spec.label,
+            unit=spec.unit,
+            better=spec.better,
+            base=base[name],
+            optimized=optimized[name],
+            improvement=round(
+                optimized[name] - base[name]
+                if spec.better == "higher"
+                else base[name] - optimized[name],
+                6,
+            ),
+            base_run_id="r1",
+            optimized_run_id="r3",
+        )
+        for name, spec in METRICS.items()
+    )
+    return Comparison(
+        plan_id="t",
+        primary_metric="probability_of_success",
+        metrics=metrics,
+        weaknesses=(),
+        unfunded_rate=0.0,
+        unfunded_run_id="r3",
+        phases=phase_set.phases,
+        changes=phase_set.changes,
+        rollup=phase_set.rollup,
+        links=phase_set.links,
+        path_evidence=phase_set.path_evidence,
+    )
+
+
+def _readings(base, optimized, traces=(None, None), spending=(80_000.0, 80_000.0)):
+    metrics = tuple(
+        _metrics(paths, spending=value)
+        for paths, value in zip((base, optimized), spending, strict=True)
+    )
+    built = _path_set(base, optimized, traces, metrics=metrics)
+    return {r.metric: r for r in readings.readings(_comparison(built, *metrics))}
+
+
+def test_a_stress_reading_is_worse_only_when_fewer_paths_are_funded_under_the_stress():
+    base = _stressed(
+        (None,) * 6,
+        healthcare=(True, True, True, False),
+        early=(True, True, False, False),
+        inflation=(True, True, True, False),
+    )
+    # Success without the stress falls by a path on the stress paths.
+    optimized = _stressed(
+        (None, None, None, 3, None, None),
+        healthcare=(True, True, True, False),
+        early=(True, True, True, False),
+        inflation=(True, True, False, False),
+    )
+    read = _readings(base, optimized)
+    # Inflation: 25 points on both, so it does not read larger, but the optimized plan
+    # funds two paths under it against three: worse, and said.
+    inflation = read["inflation_risk"]
+    assert (inflation.shows, inflation.reads) == ("same", "same")
+    assert inflation.worse and inflation.must_say and not inflation.improvement
+    assert inflation.cause == "exact"
+    assert [k.link_id for k in inflation.links] == ["stress_arithmetic"]
+    # Healthcare: smaller (0 points against 25) only because success without the stress
+    # fell; as many paths are funded under it. Never said as an improvement.
+    healthcare = read["healthcare_risk"]
+    assert (healthcare.shows, healthcare.reads) == ("better", "smaller")
+    assert not healthcare.worse and not healthcare.must_say and not healthcare.improvement
+    # Early retirement: smaller and one more path funded under it: an improvement.
+    early = read["early_retirement_risk"]
+    assert early.reads == "smaller" and early.improvement and not early.must_say
+
+
+def test_a_larger_stress_reading_is_said_and_is_worse_only_with_fewer_funded():
+    base = _stressed(
+        (None, None, None, 3, None, None),
+        healthcare=(True, True, True, False),
+        early=(True, True, True, False),
+        inflation=(True, True, False, False),
+    )
+    optimized = _stressed(
+        (None,) * 6,
+        healthcare=(True, True, True, False),
+        early=(True, True, True, False),
+        inflation=(True, True, False, False),
+    )
+    inflation = _readings(base, optimized)["inflation_risk"]
+    assert (inflation.shows, inflation.reads) == ("worse", "larger")
+    assert inflation.must_say and not inflation.worse and inflation.cause == "exact"
+
+
+def test_sustainable_spending_under_its_floor_reads_about_the_same():
+    paths = _paths((None,) * 4)
+    read = _readings(paths, paths, spending=(80_000.0, 79_600.0))["sustainable_spending"]
+    assert read.shows == "worse"  # $80,000 a year against $79,600 a year
+    assert read.reads == "about the same" and not read.must_say and not read.worse
+    read = _readings(paths, paths, spending=(80_000.0, 79_400.0))["sustainable_spending"]
+    assert (read.reads, read.worse, read.must_say, read.cause) == ("lower", True, True, "none")
+    read = _readings(paths, paths, spending=(80_000.0, 80_600.0))["sustainable_spending"]
+    assert read.reads == "higher" and read.improvement and not read.must_say
+
+
+def test_lower_success_is_said_with_the_paths_only_the_base_plan_funds():
+    base = _paths((None,) * 6)
+    optimized = _paths((29, 28, 29, None, None, None))
+    traces = (_trace([1_000.0] * 6, [30_000.0] * 6), _trace([2_000.0] * 6, [10_000.0] * 6))
+    success = _readings(base, optimized, traces)["probability_of_success"]
+    assert (success.shows, success.reads, success.worse, success.must_say) == (
+        "worse",
+        "worse",
+        True,
+        True,
+    )
+    assert success.cause == "exact" and [k.link_id for k in success.links] == ["success_paths"]
+    assert [e.group for e in success.evidence] == ["only_base"]
+    # Higher success carries the paths only the optimized plan funds, may-say.
+    higher = _readings(optimized, base, traces[::-1])["probability_of_success"]
+    assert higher.improvement and not higher.must_say
+    assert [e.group for e in higher.evidence] == ["only_optimized"]
+
+
+def test_larger_severity_is_said_with_the_mix_or_the_paths_both_plans_fail():
+    base = _cut(*SEVERE)
+    traces = (_trace([1_000.0] * 12, [0.0] * 12), _trace([2_000.0] * 12, [0.0] * 12))
+    shallow = _cut(0.29, 0.25, 0.21, *(0.0,) * 9, year=20)
+    read = _readings(base, shallow, traces)["shortfall_severity"]
+    assert (read.shows, read.reads, read.worse, read.must_say) == ("worse", "larger", False, True)
+    assert read.cause == "exact" and [k.link_id for k in read.links] == ["severity_mix"]
+    assert read.evidence == ()
+    # Deeper as shown on three paths both fail: the count, no pattern, no cause.
+    deeper = _cut(0.35, 0.30, 0.28, *(0.0,) * 9, year=20)
+    read = _readings(base, deeper, traces)["shortfall_severity"]
+    assert read.reads == "larger" and read.cause == "none"
+    assert [e.group for e in read.evidence] == ["both_fail"]
+    assert [k.link_id for k in read.links] == ["severity_mix"]  # the like-for-like figures
+
+
+def test_larger_severity_on_ten_paths_both_fail_with_the_pattern():
+    # Ten paths both fail at 20% under the base plan and 25% under the optimized plan;
+    # two more only the optimized plan funds. The optimized plan had paid more on six.
+    base = _cut(*(0.20,) * 10, 0.01, 0.01)
+    optimized = _cut(*(0.25,) * 10, 0.0, 0.0, year=20)
+    rates = [2_000.0] * 6 + [1_000.0] * 6
+    traces = (_trace([1_000.0] * 12, [0.0] * 12), _trace(rates, [0.0] * 12))
+    read = _readings(base, optimized, traces)["shortfall_severity"]
+    assert read.reads == "larger" and read.cause == "pattern"
+    evidence = read.evidence[0]
+    assert (evidence.group, evidence.paths, evidence.holds, evidence.pattern) == (
+        "both_fail",
+        10,
+        6,
+        True,
+    )
+
+
+def test_without_path_outcomes_a_reading_is_said_as_it_shows_with_no_cause():
+    rows = _thirty()
+    base = {**_metrics(_paths((None,) * 4)), "inflation_risk": 0.20}
+    optimized = {**base, "inflation_risk": 0.25, "probability_of_success": 0.9}
+    built = build(Side("r1", rows), Side("r3", rows), NEED)
+    read = {r.metric: r for r in readings.readings(_comparison(built, base, optimized))}
+    assert read["inflation_risk"].reads == "larger" and read["inflation_risk"].must_say
+    assert not read["inflation_risk"].worse and read["inflation_risk"].cause == "none"
+    assert read["probability_of_success"].must_say
+    assert read["probability_of_success"].cause == "none"
+
+
+def test_higher_lifetime_tax_is_said_with_the_estate_only_when_the_estate_gain_exceeds_it():
+    def lifetime(tax, gain, estate=True):
+        base = plan(12, ages=(80,), total_tax=1_000.0, taxable_balance=100_000.0)
+        optimized = plan(12, ages=(80,), total_tax=tax, taxable_balance=100_000.0 + gain)
+        estates = {}
+        if estate:
+            estates = {
+                "b": {"estate": MeanPathEstate(before_heirs_tax=1e5, after_heirs_tax=1e5)},
+                "estate": MeanPathEstate(before_heirs_tax=1e5 + gain, after_heirs_tax=1e5 + gain),
+            }
+        built = _build(base, optimized, **estates)
+        metrics = _metrics(_paths((None,)))
+        return readings.lifetime(_comparison(built, metrics, metrics))
+
+    # $100 a year more for 12 years, $1,200 in all.
+    covered = lifetime(1_100.0, 3_000.0)
+    assert covered.moved == "higher" and covered.extra_tax == 1_200.0
+    assert covered.estate_gain == 3_000.0 and covered.estate_covers is True
+    assert lifetime(1_100.0, 1_000.0).estate_covers is False
+    assert lifetime(1_100.0, 3_000.0, estate=False).estate_covers is None
+    # Not higher: nothing to cover.
+    assert lifetime(1_020.0, 0.0).moved == "same"
+
+
+# The harness reads both plans' traces at compare and logs the evidence, never the trace.
+
+
+class _PathsEngine(_RowsEngine):
+    """Rows, path outcomes and a trace on both plans: the optimized plan pays $200 a
+    year more tax and fails, in its last year, one path the base plan funds."""
+
+    def simulate(self, plan_doc, solution, market_set):
+        result = super().simulate(plan_doc, solution, market_set)
+        firsts = (None,) * 5 + ((19,) if solution is not None else (None,))
+        return result.model_copy(update={"paths": _paths(firsts)})
+
+    def path_trace(self, plan_doc, solution, market_set):
+        rate = 1_200.0 if solution is not None else 1_000.0
+        return _trace([rate] * 6, [50_000.0] * 6, years=20)
+
+
+def test_the_harness_reads_the_traces_and_logs_the_path_evidence_but_no_trace():
+    import json
+
+    log = MemoryLog()
+    engine = _PathsEngine()
+    deps = build_deps(Settings(), engines=Engines(optimizer=engine, simulator=engine), log=log)
+    comparison = Analyst(deps).run(job_loss_at_58()).comparison
+    evidence = _evidence(comparison, "only_base")
+    assert (evidence.paths, evidence.holds, evidence.extra_least) == (1, 1, 3_800.0)
+    assert evidence.rows[0].year == 2026 + 19
+    logged = log.of("comparison")[0].body
+    assert logged["path_evidence"][0]["rows"][0]["tax_before_optimized"] == 19 * 1_200.0
+    assert {"about", "because"} <= set(logged["links"][0])
+    assert comparison.path_traces == logged["path_traces"] == "read"
+    everything = json.dumps([e.body for e in log.records], default=str)
+    assert '"tax_to_date"' not in everything and "PathTrace" not in everything
+    assert "array(" not in everything
+
+
+def test_the_comparison_says_whether_the_path_tests_read_the_traces():
+    class Off(_PathsEngine):
+        path_tax_detail = False
+
+        def path_trace(self, plan_doc, solution, market_set):
+            return None
+
+    class Forgot(_PathsEngine):
+        def path_trace(self, plan_doc, solution, market_set):
+            return (
+                None if solution is not None else super().path_trace(plan_doc, solution, market_set)
+            )
+
+    for engine, said in ((Off(), "off"), (Forgot(), "missing"), (_RowsEngine(), None)):
+        deps = build_deps(
+            Settings(), engines=Engines(optimizer=engine, simulator=engine), log=MemoryLog()
+        )
+        comparison = Analyst(deps).run(job_loss_at_58()).comparison
+        assert comparison.path_traces == said, said
+        evidence = _evidence(comparison, "only_base")
+        if said is None:
+            assert evidence is None and comparison.path_evidence == ()
+        else:
+            # Counts only: the paths, and no amount.
+            assert (evidence.paths, evidence.holds, evidence.extra_median) == (1, None, None)
+            assert evidence.rows[0].tax_before_optimized is None
 
 
 # weakness tags ---------------------------------------------------------------------------
@@ -1591,3 +2505,64 @@ def test_the_worked_example_br_7_r3_paths(owl_runs):
     last = comparison.phases[-1]
     assert (last.optimized.paths_funded, last.base.paths_funded) == (969, 973)
     assert comparison.metric("probability_of_success").optimized == 0.969
+
+
+def test_the_worked_example_iv_1_r0_links_and_what_reads_larger(owl_runs):
+    comparison, _ = owl_runs["IV-1_r0"]
+    parts = _find(comparison, "income_parts", "pre_ss")
+    assert parts.passed and parts.because
+
+    def more(name):
+        return rules.show_dollars(parts.terms[f"{name}_optimized"] - parts.terms[f"{name}_base"])
+
+    # "Ordinary income is $636,827 higher over these years: $589,048 of conversions and
+    # $49,700 more pre-tax withdrawals, less $1,921 of interest."
+    assert more("ordinary_income") == "$636,827"
+    assert (more("roth_conversion"), more("pretax_withdrawal")) == ("$589,048", "$49,700")
+    assert more("interest") == "-$1,921" and more("deduction") == "$183,148"
+    assert all(k.passed for k in comparison.links if k.link_id == "bracket_from_income")
+    mix = _find(comparison, "severity_mix")
+    assert mix.passed and mix.because
+    t = mix.terms
+    assert (t["only_optimized"], t["under_base_median"], t["both_fail"]) == (13, 13, 210)
+    assert (formatting.pct(t["like_optimized"]), formatting.pct(t["like_base"])) == (
+        "11.6%",
+        "11.8%",
+    )
+    stress = _find(comparison, "stress_arithmetic", about="inflation_risk").terms
+    assert (stress["unstressed_optimized"], stress["stressed_optimized"]) == (199, 146)
+    assert (stress["unstressed_base"], stress["stressed_base"]) == (196, 145)
+    read = {r.metric: r for r in readings.readings(comparison)}
+    severity, inflation = read["shortfall_severity"], read["inflation_risk"]
+    assert (severity.reads, severity.must_say, severity.cause) == ("larger", True, "exact")
+    assert (inflation.reads, inflation.worse, inflation.must_say) == ("larger", False, True)
+    assert all(k.passed for k in comparison.links if k.grade == "exact"), [
+        (k.link_id, k.phase_id, k.about) for k in comparison.links if not k.passed
+    ]
+
+
+def test_the_worked_example_bu_1_r0_empty_account(owl_runs):
+    comparison, _ = owl_runs["BU-1_r0"]
+    empty = _find(comparison, "account_empty", "last_ten", "base")
+    assert empty.passed and empty.because and empty.terms["year"] == 2044
+    assert _find(comparison, "account_empty", "last_ten", "optimized") is None
+
+
+def test_the_worked_example_br_7_r3_lower_success_and_spending(owl_runs):
+    comparison, _ = owl_runs["BR-7_r3"]
+    evidence = _evidence(comparison, "only_base")
+    assert (evidence.paths, evidence.holds, evidence.pattern) == (4, 4, False)
+    # "the optimized plan had paid $49,125 to $81,158 more tax before that year, and the
+    # base plan still held $18,681 to $52,340", all in the plan's last year.
+    assert evidence.extra_least == pytest.approx(49_125, abs=1)
+    assert evidence.extra_most == pytest.approx(81_158, abs=1)
+    assert evidence.held_least == pytest.approx(18_681, abs=1)
+    assert evidence.held_most == pytest.approx(52_340, abs=1)
+    assert {r.plan_year for r in evidence.rows} == {comparison.rollup.years - 1}
+    read = {r.metric: r for r in readings.readings(comparison)}
+    success = read["probability_of_success"]
+    assert (success.reads, success.must_say, success.cause) == ("worse", True, "exact")
+    assert [e.group for e in success.evidence] == ["only_base"]
+    spending = read["sustainable_spending"]
+    assert (spending.reads, spending.must_say, spending.cause) == ("lower", True, "none")
+    assert read["early_retirement_risk"].worse and read["inflation_risk"].worse

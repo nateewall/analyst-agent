@@ -240,13 +240,68 @@ class Link(Frozen):
     """A cause code has tested, in one phase (``phase_id``) or over the plan (None).
 
     ``grade`` is ``exact`` for an identity or arithmetic on figures the comparison
-    holds. ``terms`` holds each figure the test read, by name, and ``passed`` whether
-    it held. ``sentence`` is what code writes from it, once the wording is built.
+    holds, ``pattern`` for a tested fact about named paths, which is said beside the
+    count of paths and never with a cause word. ``about`` names what the link is about
+    where one test runs more than once in a place: the plan (``base``, ``optimized``),
+    the stress risk, the impact line or the group of paths. ``terms`` holds each figure
+    the test read, by name, and ``passed`` whether it held. ``because`` says whether code
+    may write "because": the link passed and the term it tests carries at least half
+    of the change (an identity that passed carries all of it). ``sentence`` is what code
+    writes from it, once the wording is built.
     """
 
     link_id: str
     grade: LinkGrade
     phase_id: PhaseId | None
+    about: str | None = None
     terms: dict[str, float]
     passed: bool
+    because: bool = False
     sentence: str | None = None
+
+
+PathGroup = Literal["only_base", "only_optimized", "both_fail"]
+
+
+class PathRow(Frozen):
+    """One path only the base plan funds, read at the year the optimized plan first
+    falls short on it (``plan_year``, counted from 0, and the calendar ``year``): each
+    plan's tax paid before that year and savings held at its start, in today's dollars
+    (None when the simulator kept no per-path detail)."""
+
+    path: int
+    plan_year: int
+    year: int
+    tax_before_base: float | None = None
+    tax_before_optimized: float | None = None
+    held_base: float | None = None
+    held_optimized: float | None = None
+
+
+class PathEvidence(Frozen):
+    """One path test's result, on the paths of one ``group``: the paths only the base
+    plan funds, only the optimized plan funds, or both plans fail (read only where
+    shortfall severity reads larger and deeper on them as shown).
+
+    The statement tested: the plan that fails a path had paid more tax before the year
+    it first fell short than the other plan, by more than the dollar floor (on paths
+    both fail, the optimized plan, before the earlier of the two years). ``paths`` is
+    how many were read and ``holds`` on how many it holds; ``pattern`` that they are
+    enough paths and it holds on over half. ``extra_*`` is the smallest, median and
+    largest difference in tax paid before that year, and ``held_*`` what the plan that
+    funds the path still held at its start (None for paths both fail). Without the
+    simulator's per-path detail only the count is known: ``holds`` and every amount are
+    None. ``rows`` are the paths only the base plan funds, one by one.
+    """
+
+    group: PathGroup
+    paths: int
+    holds: int | None = None
+    pattern: bool = False
+    extra_least: float | None = None
+    extra_median: float | None = None
+    extra_most: float | None = None
+    held_least: float | None = None
+    held_median: float | None = None
+    held_most: float | None = None
+    rows: tuple[PathRow, ...] = ()

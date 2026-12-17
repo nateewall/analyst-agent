@@ -363,7 +363,7 @@ leads to this." The model may not add a cause to any claim.
 | Link | Grade | What is said | Tested on the run as | On the benchmark |
 | --- | --- | --- | --- | --- |
 | `income_parts` | exact | Taxable income is higher or lower by an amount made up of conversions, pre-tax withdrawals, taxed Social Security, interest and the taxed part of HSA withdrawals, each in dollars | Ordinary income is the sum of its parts; taxable income is ordinary income less the deduction used | Taxable income is ordinary income less the deduction, to the cent the rows are rounded to, in all 15,982 plan-years. It is higher in 399 phases; conversions and pre-tax withdrawals together are higher in 398 and carry at least half the rise in 396 |
-| `bracket_from_income` | exact | The bracket, the tax or the effective rate is higher because income is higher | Ordinary income is higher in the phase | In all 383 phases with higher tax, all 358 with a higher rate and all 303 with a higher bracket |
+| `bracket_from_income` | exact | The bracket, the tax or the effective rate is higher, or lower, because income is | Ordinary income moved the same way in the phase, by more than the dollar floor a year. "Because" also needs taxable income to have moved that way with ordinary income carrying at least half its change and, for the tax and the rate, the tax at the ordinary rates carrying at least half the change in total tax | In all 383 phases with higher tax, all 358 with a higher rate and all 303 with a higher bracket |
 | `pretax_balance` | exact | RMDs are lower in these years because the pre-tax balance entering them is lower, with both balances; the balance is lower because more was converted or withdrawn before | The RMD's share of the prior balance is equal on both plans in every year of the phase; the balance entering is lower; conversions plus pre-tax withdrawals before are higher | The share is equal, to one part in ten thousand, in all 4,367 plan-years where both plans have an RMD and a prior balance over $1,000. RMDs are lower on 124 plans; all 124 enter with a lower balance and had converted or drawn more |
 | `account_empty` | exact | A plan draws nothing from pre-tax accounts from a year on because the account is empty | The plan's `tax_deferred_balance` is zero from that year | 131 base plans |
 | `lifetime_parts` | exact | Lifetime tax is the phases' tax added up | The sum | Every plan |
@@ -372,6 +372,23 @@ leads to this." The model may not add a cause to any claim.
 | `severity_mix` | exact | Severity is a median over failing paths. The optimized plan funds paths the base plan fails with shortfalls shallower than the base plan's typical one, so the paths left are deeper; on the paths both plans fail it is one figure against the other | Each path only the optimized plan funds has a base shortfall under the base plan's median; the like-for-like figures | 41 of the 63 worse readings are not deeper like for like |
 | `success_paths` | exact | Success differs by the paths one plan funds and the other does not | The two counts | Every plan |
 | `path_tax` | pattern | On the paths only one plan funds, the other had paid more tax before the year it first fell short, with the amounts, and what the funding plan still held | Tax paid to date and savings held on those paths (see below) | See below |
+
+Build step 4 recounted the links under the $500 floor
+([`worse_table.md`](../../benchmark/mvp1/worse_table.md)). `income_parts`: taxable income
+is higher in 415 phases; conversions and pre-tax withdrawals together are higher by more
+than the floor a year in 411 of them, and carry at least half the rise in ordinary income
+in 409. It is lower in 545; they are lower by more than the floor in 511 of them, and
+carry at least half the fall in 500. `bracket_from_income` passes in all 379 phases with
+higher tax, all 358 with a higher rate and all 303 with a higher bracket, with "because"
+in 378, 358 and 302. Where they are lower it fails in 25, 47 and 33 phases, 105 links on
+54 phases, as ordinary income did not fall by more than the floor a year. In each the
+deduction used is higher; taxable income is lower on 35 of the 54 phases, higher on 18
+and about the same on 1, and the terms are listed side by side. `pretax_balance` is tested in the 251 phases with lower RMDs, on 130 plans,
+and passes in all of them; what was converted or drawn before carries at least half the
+lower balance in 234. `account_empty` is written on the 130 base plans whose pre-tax
+account runs out before the plan's last year; the optimized plan's runs out only in a
+last year, where nothing is drawn after it. `lifetime_parts`, `estate_parts`,
+`success_paths` and the 756 `stress_arithmetic` readings pass on every plan.
 
 A "because" is written only when the tested term carries at least half of the change;
 otherwise the terms are listed side by side. In one phase of the benchmark (the early RMD
@@ -392,7 +409,7 @@ Today 399 readings on 189 plans show worse. Under this design:
 | --- | ---: | --- |
 | Probability of success | 16 | Must-say, as today. The claim gives the paths only the base plan funds and the `path_tax` facts on them. The count is always stated and "most" is never used: eight of the 16 plans have one such path, five have two |
 | Shortfall severity | 63 | Must-say, said as "larger" with the like-for-like figures. 41 are not deeper on the paths both plans fail (`severity_mix`). 22 are deeper: 15 have at least ten such paths and get the `path_tax` facts (the test passes on all 15); 7 have fewer and state the count with no pattern |
-| Sustainable spending | 35 | A reading moves only at the floor. 33 of the 35 are under it (the median drop is $54) and read "about the same". The two that remain are must-say with the no-cause sentence: no test separates the plans where it fell from those where it rose |
+| Sustainable spending | 35 | A reading moves only at the floor. 33 of the 35 are under the outline's floor (the median drop is $54) and read "about the same"; under the $500 floor 34 are. The one that remains (BR-7_r3, $555.03 a year lower) is must-say with the no-cause sentence: no test separates the plans where it fell from those where it rose |
 | The three stress risks | 285 | Must-say, said as "larger" with the funded counts. A stress reading is called worse only when the optimized plan funds fewer paths under the stress. Of the 285 larger readings it funds more on 225, as many on 42 and fewer on 18. Three more readings fund fewer without reading larger and are must-say too: 21 worse in all, 18 of them by one or two paths of 250 |
 
 A stress reading that is smaller only because success without the stress fell is not
@@ -433,7 +450,7 @@ The tests read a path at the year the plan that fails it first falls short:
 | Paths | Tested statement | On the benchmark |
 | --- | --- | --- |
 | Only the base plan funds (37 paths, 21 plans) | The optimized plan had paid more tax before the year it first fell short | 36 of 37; a median $43,652 more; the base plan still held a median $30,994; 35 are in the plan's last year |
-| Only the optimized plan funds (2,865 paths, 213 plans; median 11, most 58) | The base plan had paid more tax before the year it first fell short | 2,733 of 2,865; a median $26,034 more. On 124 of the 125 plans with at least ten such paths it holds on over half |
+| Only the optimized plan funds (2,865 paths, 213 plans; median 11, most 58) | The base plan had paid more tax before the year it first fell short | 2,733 of 2,865 as designed, a measurement that summed Medicare premiums in (2,728 as built, where the difference must exceed $500 and the tax leaves premiums out); a median $26,034 more. On 124 of the 125 plans with at least ten such paths it holds on over half |
 | Both plans fail, where severity is deeper as shown | The optimized plan had paid more tax before the earlier of the two first short years | Passes on all 15 plans with at least ten such paths |
 
 The statement about the paths only the optimized plan funds is may-say: it is the
@@ -715,7 +732,7 @@ added cause, neutral line called worse and invented weakness. That is the case f
 | Owl adapter, replay build | adapter 7, replay4 | adapter 8, replay5 | The replay reports path outcomes and, behind the switch, tax to date and savings by path. No figure changes |
 | Weakness contract | 0.3.0 | 0.4.0, then 0.5.0 | 0.4.0 with the engine contract: a library reads the simulation, so its published shape changes with the rows and the result. 0.5.0 when a library may place its weaknesses in phases and report which side of a measure moved |
 | Interim library | interim-0.3 | interim-0.4 | Placement for the three rules that act in phases. No verdict changes |
-| Comparison rules | none | `phases-0.1`, new on the manifest | The phase cut, the floors, the link and tag tests and display rounding each change what a reply says on the same run |
+| Comparison rules | none | `phases-0.1`, new on the manifest; `phases-0.2` with the links and path tests of build step 4 | The phase cut, the floors, the link and tag tests and display rounding each change what a reply says on the same run |
 | Packet | 1 | 2 | Phase claims, lines, links and tags |
 | Guard policy | placeholder-2 | placeholder-3 | Sections, changed checks, five new checks |
 | Prompts | 0.3.1 | 0.4.0 | The phase order, neutral wording, no added cause, the table is code's |

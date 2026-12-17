@@ -8,10 +8,13 @@ floor on 2026-12-15 and kept the rate and paths floors on 2026-12-16, all for no
 
 import math
 from decimal import ROUND_HALF_UP, Decimal
+from typing import Literal
 
+from .. import formatting
+from ..contracts import Better, Unit
 from ..contracts.phases import BracketReading, LineChange, LineGroup, LineUnit, Moved
 
-COMPARISON_RULES_VERSION = "phases-0.1"
+COMPARISON_RULES_VERSION = "phases-0.2"
 
 LABELS = {
     "pre_ss": "Pre-Social Security years",
@@ -52,6 +55,38 @@ ESTATE_TOL = 0.01
 # balance before of more than a thousand dollars.
 SHARE_TOL = 1e-4
 SHARE_BALANCE = 1_000.0
+
+# Links. Ordinary income is the sum of these parts, each rounded to the cent like the
+# total, so a year's parts add to it within half a cent for each of the seven values;
+# taxable income is ordinary income less the deduction used, within half a cent for each
+# of the three.
+PARTS = (
+    "roth_conversion",
+    "pretax_withdrawal",
+    "taxable_social_security",
+    "interest",
+    "hsa_taxable",
+    "other_income",
+)
+PARTS_TOL = 0.035
+TAXABLE_TOL = 0.015
+# Code writes "because" only when the term a link tests carries at least this share of
+# the change it explains.
+CARRIES = 0.5
+# A figure the engine reports, reproduced from the path outcomes: equal to within float
+# noise (a share of paths or a median, never a display).
+METRIC_TOL = 1e-9
+# Each stress risk and the key its paths are funded under in `SimulatedPaths`.
+STRESSES = {
+    "healthcare_risk": "healthcare",
+    "early_retirement_risk": "early",
+    "inflation_risk": "inflation",
+}
+# The path tests: a plan "had paid more" tax by more than the dollar floor; a pattern is
+# claimed on at least this many paths where the statement holds on over half of them.
+PATTERN_PATHS = 10
+# Sustainable spending reads lower or higher only by more than the dollar floor a year.
+SPENDING_FLOOR = DOLLAR_FLOOR
 
 # The lines of a phase, in display order: (line id, group, unit). Dollar lines in the
 # decision, rule and impact groups are yearly; the bracket line is a `BracketChange`,
@@ -108,6 +143,30 @@ def moved(base: float | None, optimized: float | None, floor: float) -> Moved:
     if difference < -floor:
         return "lower"
     return "same"
+
+
+def carries(term: float, change: float) -> bool:
+    """Whether ``term`` moved the same way as ``change`` and is at least `CARRIES` of
+    it (on the unrounded figures, to nine places)."""
+    term, change = round(term, 9), round(change, 9)
+    return change != 0.0 and term * change > 0.0 and abs(term) >= CARRIES * abs(change)
+
+
+def pattern(holds: int | None, paths: int) -> bool:
+    """Whether a statement about ``paths`` paths that holds on ``holds`` is a pattern:
+    enough paths, and over half of them."""
+    return holds is not None and paths >= PATTERN_PATHS and 2 * holds > paths
+
+
+Shown = Literal["better", "worse", "same"]
+
+
+def shows(unit: Unit, better: Better, base: float, optimized: float) -> Shown:
+    """Better, worse or the same as the two figures show: the same when their displays
+    are equal (the packet's rule for a metric), else by value."""
+    if formatting.show(unit, base) == formatting.show(unit, optimized):
+        return "same"
+    return "better" if (optimized > base) == (better == "higher") else "worse"
 
 
 def line(

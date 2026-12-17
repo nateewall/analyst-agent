@@ -1,6 +1,6 @@
 # The cashflow phases of each MVP1 record
 
-Owl plans pinned to 2026-12-06; market set `loop-v0`; comparison rules `phases-0.1`; written by `benchmark/mvp1/phase_table.py`. Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`.
+Owl plans pinned to 2026-12-06; market set `loop-v0`; comparison rules `phases-0.2`; written by `benchmark/mvp1/phase_table.py`. Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`.
 
 A phase is a run of consecutive plan years cut at events no strategy moves: pre-Social Security (pre-SS), partial-benefit (partial), full-benefit (full), early RMD and last ten years. A line has moved when the plans differ by more than its floor: $500 a year for a yearly dollar line (compared as its yearly average), the same amount for a total, half a point for the effective rate, a share of the paths for paths funded, any difference for a count of years. A phase has changed when a decision line moved (conversions, pre-tax, taxable-account or Roth withdrawals); its lead is the decision line with the largest change. Figures are on the average-return path, in today's dollars, optimized plan first.
 

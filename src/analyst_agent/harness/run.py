@@ -28,6 +28,7 @@ from ..agent.prompts import render_prompt
 from ..agent.spend import SpendStop
 from ..contracts import OptimizeResult, PlanResponse, RunRecord, SimulateResult, Subject
 from ..engines import CannotRepresent
+from ..engines.base import path_trace_of
 from ..explain.claims import build_packet
 from ..explain.guard import GuardDecision, output_guard
 from ..explain.render import standard_honest_reply
@@ -39,6 +40,17 @@ from .deps import Deps
 from .state import RunState
 
 STRATEGY_ID = "s1"
+
+
+def _path_traces(simulator, traces, base_sim: RunRecord, optimized_sim: RunRecord) -> str | None:
+    """Whether the path tests read each path's tax and savings: ``read``, ``off`` (the
+    simulator's switch is off) or ``missing`` (it keeps none, or no longer held them);
+    None when either simulation reports no path outcomes, so there is nothing to test."""
+    if any(r.simulate is None or r.simulate.paths is None for r in (base_sim, optimized_sim)):
+        return None
+    if all(t is not None for t in traces):
+        return "read"
+    return "off" if getattr(simulator, "path_tax_detail", None) is False else "missing"
 
 
 def _handoff(error: CannotRepresent) -> dict[str, Any]:
@@ -277,19 +289,28 @@ class Harness:
             optimized_weaknesses=found,
         )
         # The phases, when both simulations have yearly rows: judged at the need the
-        # optimizer judged the plans at, else the first row's.
+        # optimizer judged the plans at, else the first row's. Each path's tax and
+        # savings, where the simulator kept them, feed the path evidence; the traces
+        # themselves are never logged.
+        plan = state.envelope.plan
+        market = MARKET_SETS[state.envelope.market_set]
+        simulator = self.deps.engines.simulator
+        traces = (
+            path_trace_of(simulator, plan, None, market),
+            path_trace_of(simulator, plan, solution, market),
+        )
         try:
             phases = from_runs(
                 runs[state.base_simulation],
                 simulated,
                 need=solution.need.judged_at if solution.need is not None else None,
+                traces=traces,
             )
         except PhaseInputError as error:
             raise HarnessError(f"the phases cannot be built: {error}") from error
         if phases is not None:
             # The library places its weaknesses among the phases; code names one in a
             # phase only where the tag table allows.
-            plan = state.envelope.plan
             placements = self.deps.weaknesses.place(
                 PlanSubject(
                     subject="base",
@@ -312,6 +333,10 @@ class Harness:
                     "changes": phases.changes,
                     "rollup": phases.rollup,
                     "links": phases.links,
+                    "path_evidence": phases.path_evidence,
+                    "path_traces": _path_traces(
+                        simulator, traces, runs[state.base_simulation], simulated
+                    ),
                     "placements": placements,
                     "tags": tagged.tags,
                     "comparison_rules": COMPARISON_RULES_VERSION,

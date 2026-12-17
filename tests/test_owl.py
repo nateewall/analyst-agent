@@ -520,6 +520,8 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
         "changes",
         "rollup",
         "links",
+        "path_evidence",
+        "path_traces",
         "placements",
         "tags",
         "comparison_rules",

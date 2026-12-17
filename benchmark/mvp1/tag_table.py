@@ -455,14 +455,17 @@ def _one(rid: str, keep_distances: bool = False) -> dict:
         "refused": refused,
         "placed": placed,
         "rmd_sides": None if rmd is None else {s.side: s.moved for s in rmd.sides},
-        "links": [[k.phase_id, k.passed] for k in comparison.links],
+        "links": [
+            [k.phase_id, k.passed] for k in comparison.links if k.link_id == "pretax_balance"
+        ],
         "first_rmd_link": None
         if rmd is None
         else next(
             (
                 k.passed
                 for k in comparison.links
-                if k.phase_id
+                if k.link_id == "pretax_balance"
+                and k.phase_id
                 == next((p.phase_id for p in rmd.acts_in if p.role == "rmd_years"), None)
             ),
             None,

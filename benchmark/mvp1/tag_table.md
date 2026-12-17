@@ -2,7 +2,7 @@
 
 Owl plans pinned to 2026-12-06; market set `loop-v0`; the interim weakness library; the scripted policy, so no model was called; written by `benchmark/mvp1/tag_table.py` (see its docstring).
 
-Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Weakness library `interim-0.4`, weakness contract `0.5.0`, comparison rules `phases-0.1`.
+Engine `owl-2026.11.19+adapter8+replay5-v0hb0hr20261210`, scenario library `owl-placeholder-1`. Weakness library `interim-0.4`, weakness contract `0.5.0`, comparison rules `phases-0.2`.
 
 252 records; answered 252. A weakness is named in a phase only when it moved, the library places it there, and the decision it responds to moved the matching way there above its floor; never in a one-year phase. The design's counts were measured with the outline's floors, a looser pretax_balance link and a first-years tag any higher decision earned, so each may differ.
 

@@ -1,6 +1,6 @@
 """The MVP1 reports (need_table, replay_table, tax_check, decision_effects,
-weakness_table, packet_table, path_table, phase_table, tag_table) against the code that writes
-them.
+weakness_table, packet_table, path_table, phase_table, tag_table, worse_table) against the
+code that writes them.
 
 Each report's markdown is written again from its committed JSON and compared with the
 committed markdown. tax_check is solved again on two records, and decision_effects'
@@ -33,6 +33,7 @@ from benchmark.mvp1 import (
     tag_table,
     tax_check,
     weakness_table,
+    worse_table,
 )
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +46,7 @@ TABLES = {
     "tag_table": tag_table,
     "tax_check": tax_check,
     "weakness_table": weakness_table,
+    "worse_table": worse_table,
 }
 # A record on whose mean path each decision of 2026-12-09 shows: Owl solves it
 # differently under each law; the cap at Owl's charged target cuts $591 of its
@@ -580,7 +582,7 @@ def test_the_phase_table_ran_the_codes_engine_and_rules_on_every_record(pinned):
 
     saved = _saved("phase_table")
     assert saved["versions"] == phase_table.table_versions()
-    assert saved["versions"]["comparison_rules"] == "phases-0.1"
+    assert saved["versions"]["comparison_rules"] == "phases-0.2"
     assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
     assert saved["draws"] == 14
 
@@ -691,3 +693,193 @@ def test_the_tag_table_holds_no_distance_and_no_taxable_income_beside_a_count():
     md = (HERE / "tag_table.md").read_text()
     assert "$" not in md
     assert not any(term in md.lower() for term in PROTECTED_TERMS)
+
+
+# worse_table ---------------------------------------------------------------------------
+
+
+def test_the_worse_table_ran_the_codes_engine_and_rules_on_every_record(pinned):
+    from benchmark.mvp1 import records
+
+    saved = _saved("worse_table")
+    assert saved["versions"] == worse_table.table_versions()
+    assert saved["versions"]["comparison_rules"] == "phases-0.2"
+    assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
+    assert saved["draws"] == 14
+    assert saved["path_tax_detail"] is True
+
+
+def test_the_worse_tables_totals_are_its_rows():
+    saved = _saved("worse_table")
+    assert saved["totals"] == worse_table.totals(saved["rows"])
+
+
+def test_every_worse_or_larger_reading_has_a_basis():
+    saved = _saved("worse_table")
+    rows, totals = saved["rows"], saved["totals"]
+    assert sum(r["status"] == "answered" for r in rows) == 252
+    assert worse_table.problems(rows) == []
+    assert totals["no_basis"] == [] and totals["read_back"] == []
+    assert totals["trace_missing"] == []
+    for r in rows:
+        for metric, shows, _reads, _worse, must, cause, _basis, _because in r["readings"]:
+            assert shows == "worse" or must, (r["record_id"], metric)
+            assert cause in ("exact", "pattern", "none") if must else cause == "not said"
+
+
+def test_the_worse_table_flags_an_exact_treatment_on_a_link_that_failed():
+    import copy
+
+    rows = copy.deepcopy(_saved("worse_table")["rows"])
+    br = next(r for r in rows if r["record_id"] == "BR-7_r3")
+    for x in br["readings"]:
+        if x[0] in ("probability_of_success", "early_retirement_risk"):
+            assert x[5] == "exact" and x[7] == [[True, True]]
+            x[7] = [[False, False]]
+    found = [f for f in worse_table.problems(rows) if f.startswith("BR-7_r3")]
+    assert len(found) == 2 and all("failed" in f for f in found)
+
+
+def test_the_worse_table_flags_spending_said_lower_within_its_floor():
+    import copy
+
+    rows = copy.deepcopy(_saved("worse_table")["rows"])
+    x = next(
+        x
+        for r in rows
+        if r["status"] == "answered"
+        for x in r["readings"]
+        if x[0] == "sustainable_spending" and x[2] == "about the same"
+    )
+    x[2:6] = ["lower", True, True, "none"]
+    assert any("sustainable spending reads lower" in f for f in worse_table.problems(rows))
+
+
+def test_the_worse_table_reads_what_each_reading_is_said_as_on_its_own():
+    said = worse_table._said_as
+    fewer = {m: [250, 241, 249, 240] for m in worse_table.STRESS}
+    more = {m: [250, 241, 249, 245] for m in worse_table.STRESS}
+    # A stress is worse when fewer paths are funded under it, whatever it shows.
+    assert said("inflation_risk", "same", fewer, "same") == ["same", True, True]
+    assert said("inflation_risk", "worse", more, "same") == ["larger", False, True]
+    assert said("inflation_risk", "better", more, "same") == ["smaller", False, False]
+    # Spending by its floor, not by how it shows.
+    assert said("sustainable_spending", "worse", more, "same") == ["about the same", False, False]
+    assert said("sustainable_spending", "worse", more, "lower") == ["lower", True, True]
+    assert said("shortfall_severity", "worse", more, "same") == ["larger", False, True]
+    assert said("probability_of_success", "worse", more, "same") == ["worse", True, True]
+    assert said("median_net_to_heirs", "better", more, "same") == ["better", False, False]
+
+
+def test_the_worse_tables_link_details_add_up():
+    t = _saved("worse_table")["totals"]
+    assert set(t["bracket_lower_fails"]) == {"total_tax", "effective_rate", "bracket"}
+    for about, split in t["bracket_lower_fails"].items():
+        link = t["links"][f"bracket_from_income:lower:{about}"]
+        assert sum(split.values()) == link["tested"] - link["passed"], about
+    for way, n in t["income_parts_decided"].items():
+        assert 0 < n <= t["links"][f"income_parts:{way}"]["tested"], way
+    md = (HERE / "worse_table.md").read_text()
+    assert "| What | This run | Expected |" in md and "(design: holds 2,733)" in md
+
+
+def test_the_worse_tables_path_sets_are_the_path_tables():
+    funded = {r["record_id"]: r["funded"] for r in _saved("path_table")["rows"]}
+    for r in _saved("worse_table")["rows"]:
+        if r["status"] != "answered":
+            continue
+        sets = {k: v for k, v in funded[r["record_id"]].items() if k not in ("base", "optimized")}
+        assert r["sets"] == sets, r["record_id"]
+
+
+def test_the_worse_tables_lifetime_tax_is_the_phase_tables():
+    moved = {
+        r["record_id"]: r["rollup"]["lifetime_tax"]["moved"]
+        for r in _saved("phase_table")["rows"]
+        if r["status"] == "answered"
+    }
+    for r in _saved("worse_table")["rows"]:
+        if r["status"] == "answered":
+            assert r["lifetime"]["moved"] == moved[r["record_id"]], r["record_id"]
+
+
+def test_what_shows_worse_is_what_the_packet_table_said():
+    # Success is the headline, never a worse-metric claim.
+    said = {
+        r["record_id"]: sorted(w["metric"] for w in r["worse"])
+        for r in _saved("packet_table")["rows"]
+        if r["status"] == "answered"
+    }
+    rows = {r["record_id"]: r for r in _saved("worse_table")["rows"]}
+    assert said
+    for rid, metrics in said.items():
+        shows = rows[rid]["shows"]
+        worse = sorted(
+            m for m, w in shows.items() if w == "worse" and m != "probability_of_success"
+        )
+        assert metrics == worse, rid
+
+
+def test_the_worse_table_prints_the_specs_worked_examples():
+    iv = _row("worse_table", "IV-1_r0")
+    assert iv["example"]["pre_ss_parts"] == {
+        "ordinary_income": 636_827,
+        "roth_conversion": 589_048,
+        "pretax_withdrawal": 49_700,
+        "interest": -1_921,
+        "deduction": 183_148,
+        "taxable_income": 453_679,
+    }
+    assert iv["example"]["pre_ss_parts_link"] == [True, True]
+    mix = iv["example"]["severity_mix"]
+    assert (mix["only_optimized"], mix["under_base_median"], mix["both_fail"]) == (13, 13, 210)
+    assert mix["like"] == [11.8, 11.6] and mix["passed"] and mix["because"]
+    assert iv["stress"]["inflation_risk"] == [196, 145, 199, 146]
+    bu = _row("worse_table", "BU-1_r0")
+    assert bu["example"]["account_empty"] == [["base", "last_ten", 2044, True]]
+    br = _row("worse_table", "BR-7_r3")
+    ob = br["path_tests"]["only_base"]
+    assert (ob["paths"], ob["holds"], ob["last_year"]) == (4, 4, 4)
+    assert {x[1] for x in ob["rows"]} == {34}
+    assert (ob["extra"][0], ob["extra"][2]) == (49_125, 81_158)
+    assert (ob["held"][0], ob["held"][2]) == (18_681, 52_340)
+    assert br["spending_change"] == -555.03
+    said = {x[0]: x[2:6] for x in br["readings"]}
+    assert said["probability_of_success"] == ["worse", True, True, "exact"]
+    assert said["sustainable_spending"] == ["lower", True, True, "none"]
+    md = (HERE / "worse_table.md").read_text()
+    assert "$49,125 to $81,158" in md and "$18,681 to $52,340" in md
+
+
+def test_the_worse_table_holds_no_trace_and_no_protected_term():
+    saved = _saved("worse_table")
+    keys = {
+        "record_id", "spec", "status", "shows", "readings", "spending_change", "spending_moved",
+        "stress",
+        "stress_set_differs", "sets", "severity", "path_tests", "lifetime", "links", "trace",
+        "switch", "read_back",
+    }  # fmt: skip
+
+    def longest(value) -> int:
+        if isinstance(value, dict):
+            return max((longest(v) for v in value.values()), default=0)
+        if isinstance(value, list):
+            return max([len(value), *(longest(v) for v in value)])
+        return 0
+
+    for r in saved["rows"]:
+        if r["status"] != "answered":
+            continue
+        rid = r["record_id"]
+        assert set(r) - {"example"} == keys, rid
+        assert ("example" in r) == (rid in worse_table.EXAMPLES), rid
+        # Per-path rows only for the paths only the base plan funds, at most one a path.
+        for group, test in r["path_tests"].items():
+            assert ("rows" in test) == (group == "only_base"), (rid, group)
+        if "only_base" in r["path_tests"]:
+            assert len(r["path_tests"]["only_base"]["rows"]) == r["sets"]["only_base"]
+        assert longest(r) < 1_000, rid
+    text = json.dumps(saved)
+    assert '"tax_to_date"' not in text and '"savings"' not in text
+    md = (HERE / "worse_table.md").read_text().lower()
+    assert not any(term in md for term in PROTECTED_TERMS)

@@ -166,10 +166,26 @@ weakness library places each weakness among the phases, with no year and no numb
 [Weakness library](#weakness-library)) and `tags` (each weakness named in a phase, with its
 status, whether the change there addresses it or adds to it, and the decision line that
 earned it; `phases.tags`, by the rules of
-[the tags](cashflow-phases.md#weakness-tags)). `comparison_rules` names the rules they
-were built by (`phases-0.1`); with no rows, as on the stub, the others are empty and it
-is None. The two plans' rows must agree on the year, the ages and
-the need in every year, the path outcomes must cover the same paths, and the estate must
+[the tags](cashflow-phases.md#weakness-tags)). Since build step 4 `links` holds every link
+of [the Causes](cashflow-phases.md#causes), each with its terms, whether it passed and
+whether code may write "because" (the tested term carries at least half the change): per
+phase `income_parts`, `bracket_from_income` (one per impact that moved), `pretax_balance`
+and `account_empty`; per plan `lifetime_parts`, `estate_parts`, `success_paths`,
+`severity_mix`, `stress_arithmetic` (one per stress) and `path_tax` (a pattern, never a
+cause word). `path_evidence` holds the path tests: on the paths only one plan funds, and
+on the paths both fail where severity reads larger and deeper as shown, how many paths
+there are, on how many the failing plan had paid more than $500 more tax before the year
+it first fell short, the least, median and largest difference, what the funding plan
+still held, and, for the paths only the base plan funds, each path's year and figures. It
+is read from each path's tax and savings, which the simulator keeps behind the switch and
+the harness reads after the run; the traces are never logged. With the switch off, or a
+trace the simulator no longer holds, the evidence holds counts only, and `path_traces`
+says which (`read`, `off` or `missing`); with no path outcomes there is no evidence.
+What each metric reading is said as, and with what, is `phases.readings` (not logged; the packet reads it from build step 5). `comparison_rules`
+names the rules they were built by (`phases-0.2`); with no rows, as on the stub, the
+others are empty and it is None. The two plans' rows must agree on the year, the ages and
+the need in every year, the path outcomes must cover the same paths and the same stress
+paths, a trace must hold every path and year of its plan, and the estate must
 be the last row's balances to the cent; if not, the run fails as a bug (`HarnessError`).
 They are logged on the `comparison` record; nothing in the explanation packet or the
 model's prompt reads them yet. The cut, the lines and the floors are in
@@ -330,8 +346,10 @@ keeps its last four simulations, so a run finds its own two unless other runs ha
 simulated more than two plans since; the reader then returns None.
 That trace is never on a result, so it is never logged and never in the run's state.
 On Owl it is kept behind `ANALYST_AGENT_PATH_TAX_DETAIL` (on by default; off changes no
-figure). The weakness contract moved with it (0.4.0), because the subject a weakness
-library reads embeds the simulation. The engine's version is
+engine figure, but since build step 4 the comparison's path tests then hold counts only,
+and `Comparison.path_traces` says whether the traces were read, off or missing). The
+weakness contract moved with it (0.4.0), because the subject a weakness library reads
+embeds the simulation. The engine's version is
 owl-2026.11.19+adapter8+replay5-v0hb0hr20261210: neither rule changed, and every
 figure is the same as before.
 
@@ -1150,6 +1168,7 @@ the level metrics only, because the stresses overlap library scenarios.
 | 2026-12-16 | Cashflow phases, build step 1. A simulation now returns each path's outcome (`SimulateResult.paths`: the plan year the path first falls short, none on a path counted as funded, including one funded only within the success tolerance; the cut it would need; whether it is funded under each stress) and the estate on the mean path before and after heirs' tax (`SimulateResult.estate`: the sum of the last row's balances to the cent, and that less the heirs' tax rounded to the cent, so equal when heirs owe nothing); both are optional and logged on `engine_run`. Each yearly row says whether its year is funded within the success tolerance (`TaxYear.funded_within_tolerance`) and reserves `wages`, `contributions` and `pretax_penalty_applies` for later steps. While `ANALYST_AGENT_PATH_TAX_DETAIL` is on (the default), the Owl simulator keeps each path's tax paid to date and savings at the start of each year, in today's dollars, in memory only (`PathTrace`, read with `path_trace_of`); it is never logged or put in the run state. Engine contract 0.5.0, weakness contract 0.4.0, Owl adapter 8 with replay5. No figure changed: the replay table's 288 plans are as committed before, and the new path table's 504 match the figures the design was measured on (a run of the same records kept outside the repository; the 288 plans the two tables share are also checked by `benchmark/mvp1/test_mvp1_reports.py`). `benchmark/mvp1/path_table.py` over the 252 records: the path outcomes reproduce success, shortfall severity and the three stress risks exactly for both plans of every record; the result is the same with the switch on and off; a simulation takes the same time either way (in all, 0.4% less with it on, within the run-to-run noise); on each spec's first record (36 simulations) the switch adds about 0.5 MB to a simulation's peak memory; the logged path outcomes take 16 to 26 KB a simulation (median about 20 KB), more than the spec's first estimate |
 | 2026-12-16 | Cashflow phases, build step 2. The comparison holds the two plans' cashflow phases when both simulations have yearly rows (`Comparison.phases`, `changes`, `rollup`, under `comparison_rules` `phases-0.1`, also on the manifest), built by code from the rows, the path outcomes and the mean-path estate (`analyst_agent.phases`: `cut`, `figures`, `rules`); nothing in the packet reads them yet. The harness fails the run when the plans' rows disagree on the year, the ages or the need. A dollar line has moved when the plans differ by more than $500 (a yearly line on its yearly average), the effective rate by more than half a point and paths funded by more than 0.5% of the paths (the owner kept those two after the step). `benchmark/mvp1/phase_table.py` over the 252 records: the identities hold on every record (taxable income within a cent, total tax within 0.0201 of its parts, the phases' tax within a cent of lifetime tax, the phases partition the years); every count no floor decides is the design's (1,055 phases, 64 merged one-year partial-benefit phases, no marker that differs, 69 swaps); the spec's three worked examples are reproduced figure for figure. Under the $500 floor 965 phases changed (936 under the outline's floors) and 998 are told in the prose (986); lifetime tax is lower on 216 plans, higher on 35 and about the same on 1 (211, 24 and 17); the estate after heirs' tax is higher on 195 and about the same on 57, as before. The owner kept the tax-detail switch on |
 | 2026-12-17 | Cashflow phases, build step 3. The comparison names a weakness in a phase (`Comparison.tags`, `phases.tags`) only where it moved, the library places it there, and the decision it responds to moved the matching way there above its floor; never in a one-year phase, and never shortfall risk, the bridge to Social Security or the early retirement income gap. Placement is the library's (weakness contract 0.5.0: `place`, `WeaknessPlacement`, published with the phase schemas): interim-0.4 places income valley and tax bracket usage in each phase holding a year the rule counted, and RMD tax pressure by its parts, with a sentence saying which of its two sides moved; no counted year leaves the library, and no verdict or value changes (`weakness_table` and `packet_table` rerun: only the versions moved). `Comparison.links` holds the `pretax_balance` link, which the RMD tags need, and `Comparison.placements` what the library placed. `benchmark/mvp1/tag_table.py` over the 252 records: 469 tags on 378 of 965 changed phases, on 212 plans (480 on 391 of 936, on 214, at design time); every difference traced to the link (16 RMD tags on the phase holding the first RMD year, whose RMDs are not lower there) or the $500 floor (5 new tags). The check of what a reader could work out passes on the 229 plans where a reader can form a bound; the owner accepted the residual. `log_view.py` loads logs of either library version |
+| 2026-12-17 | Cashflow phases, build step 4. `Comparison.links` holds every link of the spec's Causes with its terms, whether it passed and whether "because" may be written, and `Comparison.path_evidence` the path tests, read from each path's tax and savings (never logged); `phases.readings` says what each metric reading is said as: success and median net to heirs as they show, shortfall severity "larger" or "smaller" and never worse, sustainable spending lower or higher only beyond $500 a year, a stress "larger" or "smaller" as it shows and worse only when fewer paths are funded under it. Comparison rules `phases-0.2` (`phase_table` and `tag_table` rerun: only the version moved). `benchmark/mvp1/worse_table.py` over the 252 records: 399 readings show worse or larger on 189 plans and 368 must be said, on 179; each has an exact link, a pattern with its count, or the no-cause sentence; every count no floor decides is the design's, and the spec's three worked examples are reproduced figure for figure. Under the $500 floor sustainable spending reads lower on one plan (BR-7_r3) and about the same on the other 34 that show worse; the paths-only-the-optimized-plan-funds statement holds on 2,728 of 2,865 paths (the design's 2,733 took any amount and summed Medicare premiums in). `Comparison.path_traces` records whether the path tests read the traces (`read`, `off` or `missing`) |
 
 ### Still open
 

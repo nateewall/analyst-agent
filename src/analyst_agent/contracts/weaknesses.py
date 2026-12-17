@@ -3,7 +3,7 @@
 from typing import Literal
 
 from .common import Frozen
-from .phases import Link, Moved, Phase, PhaseChange, PhaseId, Rollup
+from .phases import Link, Moved, PathEvidence, Phase, PhaseChange, PhaseId, Rollup
 
 Unit = Literal["percent", "points", "dollars", "dollars_per_year", "years", "count", "ratio"]
 Better = Literal["lower", "higher"]
@@ -159,9 +159,13 @@ class Comparison(Frozen):
     builds them from both simulations' yearly rows when the simulator computes them
     (`analyst_agent.phases`), under the rules named by ``comparison_rules``; they are
     empty, and ``comparison_rules`` None, otherwise. ``links`` are the causes code has
-    tested on them; ``placements`` where the weakness library places each weakness
-    among the phases; ``tags`` the weaknesses named in a phase. They are logged; nothing
-    in the explanation packet or the model's prompt reads them yet.
+    tested on them and on the path outcomes; ``path_evidence`` the path tests' results,
+    read from the simulator's per-path detail where it kept some (counts alone where it
+    did not), and ``path_traces`` whether that detail was ``read``, ``off`` (the switch)
+    or ``missing`` (the simulator keeps none, or no longer held it; None without path
+    outcomes); ``placements`` where the weakness library places each weakness among the
+    phases; ``tags`` the weaknesses named in a phase. They are logged; nothing in the
+    explanation packet or the model's prompt reads them yet.
     """
 
     plan_id: str
@@ -174,6 +178,8 @@ class Comparison(Frozen):
     changes: tuple[PhaseChange, ...] = ()
     rollup: Rollup | None = None
     links: tuple[Link, ...] = ()
+    path_evidence: tuple[PathEvidence, ...] = ()
+    path_traces: Literal["read", "off", "missing"] | None = None
     placements: tuple[WeaknessPlacement, ...] = ()
     tags: tuple[WeaknessTag, ...] = ()
     comparison_rules: str | None = None

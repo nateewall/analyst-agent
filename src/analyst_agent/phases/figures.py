@@ -10,6 +10,9 @@ in `rules`.
 from collections import Counter
 from collections.abc import Sequence
 from itertools import accumulate
+from typing import Any
+
+import numpy as np
 
 from ..contracts import MeanPathEstate, SimulatedPaths, TaxYear
 from ..contracts.phases import (
@@ -317,18 +320,45 @@ def rollup(
     )
 
 
-def check_paths(base: SimulatedPaths | None, optimized: SimulatedPaths | None, n: int) -> None:
-    """Both plans' path outcomes must cover the same paths, each first short year a
-    year of the plan."""
-    counts = set()
-    for subject, paths in (("base", base), ("optimized", optimized)):
+def check_paths(
+    base: SimulatedPaths | None,
+    optimized: SimulatedPaths | None,
+    n: int,
+    traces: tuple[Any, Any] = (None, None),
+) -> None:
+    """Both plans' path outcomes must cover the same paths, each first short year a year
+    of the plan and each path with its cut; their stress paths must be the same, each
+    stress read on all of them; a plan's per-path tax and savings (``traces``) must hold
+    each of its paths over every year of the plan."""
+    counts, stresses = set(), set()
+    for subject, paths, trace in (
+        ("base", base, traces[0]),
+        ("optimized", optimized, traces[1]),
+    ):
         if paths is None:
             continue
-        counts.add(len(paths.first_short_plan_year))
+        count = len(paths.first_short_plan_year)
+        counts.add(count)
         if any(f is not None and not 0 <= f < n for f in paths.first_short_plan_year):
             raise PhaseInputError(f"the {subject} plan's paths fall short outside its years")
+        if len(paths.shortfall) != count:
+            raise PhaseInputError(f"the {subject} plan's paths and their cuts differ in number")
+        k = paths.stress_paths
+        if k > count or any(len(flags) != k for flags in paths.stress_funded.values()):
+            raise PhaseInputError(
+                f"the {subject} plan's stress outcomes do not cover its {k} stress paths"
+            )
+        stresses.add((k, frozenset(paths.stress_funded)))
+        if trace is not None:
+            shapes = {np.shape(trace.tax_to_date), np.shape(trace.savings)}
+            if shapes != {(count, n + 1)}:
+                raise PhaseInputError(
+                    f"the {subject} plan's per-path trace is not {count} paths by {n + 1} years"
+                )
     if len(counts) > 1:
         raise PhaseInputError("the two plans' path outcomes cover different numbers of paths")
+    if len(stresses) > 1:
+        raise PhaseInputError("the two plans' stress outcomes differ in stress paths or stresses")
 
 
 def check_estate(subject: str, estate: MeanPathEstate | None, rows: Sequence[TaxYear]) -> None:

@@ -6,7 +6,8 @@ from the repository alone. Read that page first: it holds the design, the defini
 the evidence. This page holds the order of work, the files, the tests to write first, the
 tables to produce for review and the counts to reconcile.
 
-Steps 1 and 2 are built (2026-12-16), and step 3 (2026-12-17); nothing after them is. The branch is
+Steps 1 and 2 are built (2026-12-16), and steps 3 and 4 (2026-12-17); nothing after them
+is. The branch is
 `claude/mvp1-cashflow-phase-packets`, cut
 from `claude/mvp1-experiment-owl-v0replay-retirees-pin20261206` at commit `19338bf`.
 
@@ -281,7 +282,7 @@ alone. No weakness, no claim, no wording.
 the harness's `compare` step calls them when both simulations have rows, logs them in the
 `comparison` record (sums and year counts, never averages), and raises `HarnessError`
 when the two plans' rows disagree on `year`, `ages` or `need`. `Manifest.comparison_rules`
-is `phases-0.1`.
+is `phases-0.1` (`phases-0.2` from step 4).
 
 Definitions to implement exactly as [the spec](cashflow-phases.md#phases) gives them:
 markers from both plans, the earlier one; boundaries, not yearly tests; precedence; the
@@ -488,6 +489,55 @@ tax where higher, with the estate test; each link's pass counts; the path tests'
 
 **Done when** the counts are reconciled and every worse or larger reading has an exact
 link, a pattern with its count, or the no-cause sentence.
+
+**Built 2026-12-17.** The counts are reconciled under
+[Step 4's recount](#step-4s-recount): every worse or larger reading has an exact link, a
+pattern with its count, or the no-cause sentence, and the spec's three worked examples
+are reproduced figure for figure. The comparison rules moved to `phases-0.2`;
+`phase_table` and `tag_table` were rerun and only that version moved (`tag_table` now
+counts the `pretax_balance` link by its id, since a phase holds other links). Choices the
+definitions left open, made in the code and pinned by `tests/test_phases.py`:
+
+- `Link` gains `about` (the impact, stress, plan or path group a link is about, where a
+  phase or plan holds more than one) and `because` (code may write the cause word: the
+  link passed and its tested term carries at least half the change). The sentence each
+  link carries is written in step 5.
+- "Paid more tax" in the path tests means more than $500, the dollar floor, rather than
+  any amount: 2,728 of the 2,865 paths only the optimized plan funds, against the
+  design's 2,733, which took any amount and summed Medicare premiums in. No other
+  path-test count moves.
+- `income_parts` is tested wherever taxable income moved, either way. "Because" needs
+  conversions and pre-tax withdrawals together to carry at least half the change in
+  ordinary income, the design's measure.
+- `bracket_from_income` is one link per impact that moved (tax, effective rate,
+  bracket), either way. It passes only where ordinary income moved the same way by more
+  than the dollar floor a year. "Because" also needs taxable income to have moved that
+  way, ordinary income to carry at least half its change and, for the tax and the
+  effective rate, the tax at the ordinary rates to carry at least half the change in
+  total tax. Where an impact is lower and ordinary income is not, it fails; the deduction
+  used is higher in each such phase, and the terms are listed side by side.
+- `severity_mix` writes "because" only where funding the paths only the optimized plan
+  funds, alone, carries at least half the rise in severity, so a path the optimized
+  plan newly fails never counts toward the mix; `only_base` is among its terms.
+- `pretax_balance` writes "because" only where what was converted or drawn before
+  carries at least half the gap in the balance entering the phase.
+- `account_empty` sits on the phase holding the year after the account runs out, and is
+  not written when it runs out in the plan's last year, where nothing could be drawn
+  after it.
+- `estate_parts` also checks that heirs' tax lies between nothing and the pre-tax and HSA
+  money.
+- The paths both plans fail are tested only where severity reads larger and, like for
+  like, deeper, both as the figures show.
+- What each reading is said as (`phases.readings`) is computed from the comparison and
+  not logged; the packet reads it in step 5. A stress reading that shows smaller while
+  no more paths are funded under the stress is not marked an improvement.
+- The harness reads both plans' traces after the second simulation and logs only the
+  reduced evidence. With the switch off or a trace the simulator no longer holds, the
+  evidence holds counts only, and `Comparison.path_traces` says which (`read`, `off` or
+  `missing`); on the stub, which has no rows, or an engine that reports no path
+  outcomes, there is no path evidence at all. `figures.check_paths` now also fails the
+  run when the stress paths or stresses differ between the plans, a path has no cut, or
+  a trace does not cover every path and year.
 
 ### Step 5: packet 2, the code-written reply and the phase table, built beside packet 1
 
@@ -737,6 +787,46 @@ full-benefit years gain one each.
 The `pretax_balance` link was tested on the 251 phases with lower RMDs and passed on all
 of them. On the 162 plans where RMD tax pressure moved, the phase holding the first RMD
 year has lower RMDs on 122 (the link passes there) and not on 40.
+
+### Step 4's recount
+
+Built 2026-12-17, `benchmark/mvp1/worse_table.md`, through the harness on all 252
+records, with the readings and the path facts read back on their own (the directions
+from the figures as the packet shows them, what each reading is said as, the funded
+counts, path sets and like-for-like severity from the logged path outcomes, the path
+tests from the traces read again after the run) and the production path tests on those
+traces equal to what the harness logged; lifetime tax and the phase links' results are
+printed as logged. Every count no floor decides is the design's (the split by stress and
+the 16 plans are from the design's measurement; the spec gives 285 and 21):
+
+| What | Design | Build |
+| --- | --- | --- |
+| Readings that show worse or larger | 399 on 189 plans: 16, 63, 35, 0, 90, 90, 105 | The same |
+| Larger stress readings: more / as many / fewer funded under the stress | 225 / 42 / 18 | The same |
+| Stress readings funding fewer | 21 on 16 plans, 18 by one or two paths, 3 not larger | The same |
+| Plans where the stress paths and all paths move success differently | 38 | 38 |
+| Severity larger: deeper like for like / not | 22 / 41; 15 of the 22 on ten or more paths | The same |
+| Paths only the base plan funds | 37 on 21 plans | The same |
+| Paths only the optimized plan funds | 2,865 on 213 plans | The same |
+
+The counts a floor decides, or that read each path's tax (which the design took with
+Medicare premiums and the engine takes without them):
+
+| What | Design | Build ($500 floor) |
+| --- | --- | --- |
+| Readings the reply must say | 369 at the outline's floor, two of them spending readings lower | 368 on 179 plans; 23 with one said as worse. Success, severity and the stresses, which no floor decides: 367, as designed |
+| Sustainable spending lower / about the same / higher | 2 / 158 / 92 (outline's floor) | 1 / 165 / 86; BR-7_r3 is lower |
+| Treatments | — | Success: exact 16. Severity: exact 41, pattern 15, none 7. Sustainable spending: none 1. Stress: exact 288 |
+| Only the base plan funds: the tax statement holds | 36 of 37; median $43,652 more; base held $30,994; 35 in the last year | The same; it fails on IV-2_r6 |
+| Only the optimized plan funds: the tax statement holds | 2,733; 124 of the 125 plans with ten or more paths on over half | 2,728 (more than $500); 124 of 125 |
+| Both fail, severity deeper: a pattern | All 15 plans with ten or more paths | The same |
+| Lifetime tax higher; the estate gain exceeds the extra tax | 24; 22 (outline's floor) | 35; 32. It fails on SR-1_r11, SR-5_r3 and SR-5_r7, each judged below the stated need with almost no estate |
+| `income_parts`, taxable income higher: phases / carried by at least half | 399 / 396 (outline's floors) | 415 / 409; lower 545 / 500 |
+| `bracket_from_income`, higher tax / rate / bracket | 383 / 358 / 303, all passing | 379 / 358 / 303, all passing, "because" in 378 / 358 / 302; where lower it fails in 25 / 47 / 33, the deduction used higher in each |
+| `pretax_balance` | 124 plans | 251 phases on 130 plans, all passing; "because" in 234 |
+| `account_empty` | 131 base plans | 130: the 131st runs out in its last year |
+| `severity_mix` | 41 of the 63 not deeper | 41, each passing with "because"; "because" on 59 of the 245 plans tested |
+| `stress_arithmetic`, `success_paths`, `lifetime_parts`, `estate_parts` | Every reading or plan | The same |
 
 ## What happens to packet 1
 
