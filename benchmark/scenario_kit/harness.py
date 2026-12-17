@@ -22,6 +22,7 @@ import re
 from collections import OrderedDict
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 
 import numpy as np
@@ -106,6 +107,7 @@ P2_AIM = 0.60  # P2's fire band is 0.30-0.90: moves and derive aim at its middle
 MIN_HITS = 5  # fewer hits than this give no usable hit distribution
 REACH_DRAWS = 200  # unconstrained draws per probe when checking that a key dial can go bad
 REACH_RHO = 0.05  # reach probes the helpers that vary with the dial at least this much
+RECORD_SCHEMA = scenario_definition.SKILL_DIR / "schema" / "output_schema.yaml"
 
 _PERMUTATION = re.compile(r"^([A-Z]{2})-(\d)-([A-Z]{2}(?:-[A-Z]+)?)$")
 _FILE = re.compile(r"^([A-Z]{2}(?:-[A-Z]+)?)_P(\d)$")
@@ -280,8 +282,10 @@ def _try(fn, *args, default=None, **kwargs):
 
 
 def _drawn(params: dict, name: str) -> dict | None:
-    """``{kind, lo, hi, integer}`` of a drawn helper or field (``feeders.drawn``), or of one
-    fixed at a number (``lo == hi``); None for a computed one."""
+    """``{kind, lo, hi, integer}`` of a drawn helper or field (``feeders.drawn``), of one
+    fixed at a number (``lo == hi``) or of a computed dial (``feeders.computed_dials``: kind
+    ``expr``, the range its draws span, as the templates' ``_dial_claim_age``); None for any
+    other computed one."""
     info = _try(feeders.drawn, params, True, default={}).get(name)
     if info is not None:
         return info
@@ -289,6 +293,48 @@ def _drawn(params: dict, name: str) -> dict | None:
     v = leaf.get("fixed") if isinstance(leaf, dict) else None
     if isinstance(v, int | float) and not isinstance(v, bool):
         return dict(kind="fixed", lo=float(v), hi=float(v), integer=float(v).is_integer())
+    if str(name).startswith(feeders.DIAL_PREFIX) and isinstance(leaf, dict) and "expr" in leaf:
+        return _try(feeders.computed_dials, params, default={}).get(name)
+    return None
+
+
+def _now(info: dict) -> str:
+    """A helper's current range for a move's "(now ...)": as the file writes it, or the range
+    a computed dial's draws span."""
+    span = _span(info["lo"], info["hi"])
+    return f"{span} from its expression" if info.get("kind") == "expr" else span
+
+
+@cache
+def _field_ranges() -> dict[str, tuple[float, float]]:
+    """Record field -> ``(lo, hi)``, the fields the synth skill's record schema gives a range
+    (``ss_age`` 62-70, ``target_asset_mix`` 2-7; ``check_output.py`` rejects a value outside)."""
+    try:
+        schema = yaml.safe_load(RECORD_SCHEMA.read_text())
+    except (OSError, yaml.YAMLError):
+        return {}
+    out = {}
+    for f in schema.get("record_fields") or []:
+        r = f.get("range") if isinstance(f, dict) else None
+        if isinstance(r, list) and len(r) == 2:
+            out[str(f["name"])] = (float(r[0]), float(r[1]))
+    return out
+
+
+def _domain(params: dict, kd: KeyDial, helper: str) -> tuple[float, float] | None:
+    """The record schema's range of the key dial when the dial is a record field that has one
+    (``ss_age``: 62-70) and ``helper`` is that field or draws its value (equal in UNITS_SHARE of
+    the unconstrained draws, as ``ss_age`` reads ``_dial_claim_age``): a move on the helper
+    stays inside it. None otherwise."""
+    name = kd.expr.strip()
+    bounds = _field_ranges().get(name)
+    if bounds is None or helper == name:
+        return bounds
+    hv = _try(feeders.helper_values, params, helper, default=[])
+    fv = _try(feeders.helper_values, params, name, default=[])
+    pairs = [(h, f) for h, f in zip(hv, fv, strict=False) if h is not None and f is not None]
+    if pairs and sum(abs(h - f) <= 1e-9 for h, f in pairs) / len(pairs) >= UNITS_SHARE:
+        return bounds
     return None
 
 
@@ -307,9 +353,10 @@ def _in_units(params: dict, kd: KeyDial, helper: str) -> bool:
 
 def _key_helper(defn: Definition, cell: str, params: dict) -> dict | None:
     """The cell's key-dial helper: ``key_dial.helper`` for the cell when the candidate draws
-    it (source ``definition``), else the candidate's top feeder of the key dial with |rho| at
-    least ``feeders.KEY_RHO`` (source ``inferred``: no helper for the cell, or one the
-    candidate computes, as ES's P2 computes ``_spend`` from ``_over``), else None."""
+    it, or computes it as a template dial (``_drawn``; source ``definition``), else the
+    candidate's top feeder of the key dial with |rho| at least ``feeders.KEY_RHO`` (source
+    ``inferred``: no helper for the cell, or one the candidate computes, as ES's P2 computes
+    ``_spend`` from ``_over``), else None."""
     named = defn.key_dial.helper_for(cell)
     if named and _drawn(params, named) is not None and named in (params.get("helpers") or {}):
         out = {"helper": named, "source": "definition"}
@@ -879,8 +926,10 @@ def reach(params: dict, kd: KeyDial, first=()) -> dict | None:
     first helper or field of ``_reach_names`` that puts it there when drawn from a
     ``_reach_windows`` range instead: ``{helper, window, band, share, info, step}``
     (``band``: the 5th to 95th percentile of its probe draws that put the dial on the bad
-    side, on its step); None when no probe does (a field expression that clamps the dial, as
-    the cell templates' ``ss_age`` within 66-70). Cached."""
+    side, on its step; a helper that draws a ranged record field is probed inside the field's
+    range, ``_dial_claim_age`` within ss_age's 62-70); None when no probe does (a field
+    expression that clamps the dial, as ``ss_age`` within 66-70 did before the templates had
+    ``_dial_claim_age``). Cached."""
     key = (json.dumps(params, sort_keys=True, default=repr), kd.expr, kd.line, kd.bad_side)
     key += (kd.line_is_bad, tuple(first))
     if key in _REACH:
@@ -916,7 +965,12 @@ def _reach(params: dict, kd: KeyDial, first) -> dict | None:
         info = _drawn(params, name)
         if info is None:
             continue
-        for window in _reach_windows(info):
+        windows = _reach_windows(info)
+        domain = _domain(params, kd, name)
+        if domain is not None:
+            windows = [(max(a, domain[0]), min(b, domain[1])) for a, b in windows]
+            windows = [(a, b) for a, b in windows if a < b]
+        for window in windows:
             probe = _probe(params, name, window)
             dial = _try(feeders.series, probe, kd.expr, REACH_DRAWS, default=[])
             hv = _try(feeders.helper_values, probe, name, REACH_DRAWS, default=[])
@@ -945,8 +999,8 @@ def _reach(params: dict, kd: KeyDial, first) -> dict | None:
 
 def out_of_reach(params: dict, kd: KeyDial, name: str = "") -> str:
     """Why the key dial cannot reach its bad side (``reach`` found nothing), naming the record
-    field expression that pins it when the dial reads one (``ss_age`` is ``min(70.0,
-    max(66.0, ...))`` in every cell template)."""
+    field expression that pins it when the dial reads one (a field written as ``min(70.0,
+    max(66.0, ...))``, as ``ss_age`` was before the templates had ``_dial_claim_age``)."""
     side = f"{kd.bad_side} {kd.line:g}" + (f" ({kd.line:g} included)" if kd.line_is_bad else "")
     series = _try(feeders.series, params, kd.expr, REACH_DRAWS, default=[])
     vals = [v for v in series if v is not None]
@@ -967,20 +1021,32 @@ def out_of_reach(params: dict, kd: KeyDial, name: str = "") -> str:
     )
 
 
-def _set(helper: str, info: dict, nlo: float, nhi: float, step: float, clamp: bool = True):
+def _set(
+    helper: str,
+    info: dict,
+    nlo: float,
+    nhi: float,
+    step: float,
+    clamp: bool = True,
+    domain: tuple[float, float] | None = None,
+):
     """``("set h to A-B (now C-D)", (A, B))`` for a helper's new range, snapped to its step
     (whole numbers for an integer helper; with ``clamp`` a non-negative helper stays
-    non-negative), or None when it does not change. ``now`` is the range as the file writes
-    it."""
+    non-negative; with ``domain`` both bounds stay inside it, a record field's range from
+    ``_domain``), or None when it does not change. ``now`` is the range as the file writes
+    it (``_now``)."""
     lo, hi = info["lo"], info["hi"]
     if clamp and lo >= 0 > nlo:
         nlo, nhi = 0.0, (0.0 if lo == hi else max(hi - lo, step))
     nlo, nhi = feeders.snap(nlo, step), feeders.snap(nhi, step)
+    if domain is not None:
+        nlo = min(max(nlo, domain[0]), domain[1])
+        nhi = min(max(nhi, domain[0]), domain[1])
     if info["integer"]:
         nlo, nhi = int(round(nlo)), int(round(nhi))
     if nlo > nhi or (nlo, nhi) == (lo, hi):
         return None
-    return f"set {helper} to {_span(nlo, nhi, step)} (now {_span(lo, hi)})", (nlo, nhi)
+    return f"set {helper} to {_span(nlo, nhi, step)} (now {_now(info)})", (nlo, nhi)
 
 
 def _bad_edge(run: _Run, kd: KeyDial, step: float, slot=None) -> float:
@@ -1037,7 +1103,7 @@ def _helper_range(
         k = max(1, math.ceil(round(abs(moved) / step, 9)))
         delta = math.copysign(k * step, moved)
         nlo, nhi = lo + delta, hi + delta
-    return _set(helper, info, nlo, nhi, step)
+    return _set(helper, info, nlo, nhi, step, domain=_domain(run.params, kd, helper))
 
 
 def _nudge(run: _Run, kd: KeyDial, helper: str, toward: str, stay_bad: bool = False):
@@ -1063,7 +1129,7 @@ def _nudge(run: _Run, kd: KeyDial, helper: str, toward: str, stay_bad: bool = Fa
         else:
             nlo = max(nlo, min(lo, last))
             nhi = max(nhi, nlo)
-    return _set(helper, info, nlo, nhi, step)
+    return _set(helper, info, nlo, nhi, step, domain=_domain(run.params, kd, helper))
 
 
 def _band_on_helper(run: _Run, kd: KeyDial, helper: str, band) -> str | None:
@@ -1091,7 +1157,8 @@ def _band_on_helper(run: _Run, kd: KeyDial, helper: str, band) -> str | None:
             nlo = nhi = round((hlo + hhi) / 2)
     else:
         nlo, nhi = _snap(hlo, step, math.floor), _snap(hhi, step, math.ceil)
-    moved = _set(helper, info, nlo, nhi, step, clamp=False)  # the band may need negatives
+    domain = _domain(run.params, kd, helper)
+    moved = _set(helper, info, nlo, nhi, step, clamp=False, domain=domain)  # may need negatives
     if moved is None:
         return None
     text = _span(lo, hi)
@@ -1124,7 +1191,7 @@ def _closer(run: _Run, kd: KeyDial, here: float | None):
         else:
             nlo = max(lo - d, min(lo, last))
             nhi = max(hi - d, nlo)
-        return _set(helper, info, nlo, nhi, step)
+        return _set(helper, info, nlo, nhi, step, domain=_domain(run.params, kd, helper))
     line = _line(run.params, helper, kd.expr)
     if line is None:
         return None
@@ -1140,7 +1207,7 @@ def _closer(run: _Run, kd: KeyDial, here: float | None):
     else:
         cap = _snap(last, step, math.ceil)
         nlo, nhi = max(nlo, cap), max(nhi, cap)
-    return _set(helper, info, nlo, nhi, step)
+    return _set(helper, info, nlo, nhi, step, domain=_domain(run.params, kd, helper))
 
 
 def _dial_amount(kd: KeyDial, vals: list, toward: str, run: _Run, slot=None) -> str:
@@ -1236,15 +1303,35 @@ class _Ctx:
         return f"{c['check']} {_g(c['value'])} > {_g(c['max'])}"
 
 
-def _to_bad(ctx: _Ctx, rows=None, shift=None) -> str:
-    """The key dial moved to its bad side: on the helper's range when the helper is known
-    ('set _sr to 0.04-0.10 (now 0.17-0.23)'), else on the dial ('lower savings_rate() by
-    about 0.05')."""
+def _pinned(run: _Run, kd: KeyDial, helper: str | None) -> str | None:
+    """Why the key helper cannot take the dial further to its bad side: it already draws the
+    dial at the edge of the record field's range (``_domain``: ``_dial_claim_age`` at 62, the
+    floor of ss_age's 62-70, under a line of 64). None when it does not sit there."""
+    info = _drawn(run.params, helper) if helper else None
+    domain = _domain(run.params, kd, helper) if info else None
+    if domain is None:
+        return None
+    below = kd.bad_side == "below"
+    edge = domain[0] if below else domain[1]
+    if (info["lo"] > edge) if below else (info["hi"] < edge):
+        return None
+    word = "floor" if below else "top"
+    return (
+        f"{helper} already draws {kd.expr} at {edge:g}, the {word} of its {_span(*domain)} in "
+        f"the record schema, so {kd.expr} can go no further {kd.bad_side} {kd.line:g}"
+    )
+
+
+def _key_to_bad(ctx: _Ctx, rows=None, shift=None) -> str | None:
+    """``_to_bad``'s move, or None when the key helper cannot move because it sits at its
+    record field's edge (``_pinned``): never a move past the field's range."""
     run, kd = ctx.run, ctx.defn.key_dial
     if run.helper:
         moved = _helper_range(run, kd, run.helper, "bad", rows, run.slot, shift)
         if moved:
             return f"{moved[0]}, so {kd.expr} sits {ctx.side()}"
+        if _pinned(run, kd, run.helper):
+            return None
     probed = _reach_move(ctx)
     if probed:
         return probed
@@ -1253,6 +1340,17 @@ def _to_bad(ctx: _Ctx, rows=None, shift=None) -> str:
         verb = "lower" if shift < 0 else "raise"
         return f"{verb} {kd.expr} by about {_g(abs(shift))} (p50 now {_g(_p(vals, 50))})"
     return f"move {kd.expr} further {ctx.side()}: " + _dial_amount(kd, vals, "bad", run, run.slot)
+
+
+def _to_bad(ctx: _Ctx, rows=None, shift=None) -> str:
+    """The key dial moved to its bad side: on the helper's range when the helper is known
+    ('set _sr to 0.04-0.10 (now 0.17-0.23)'), else on the dial ('lower savings_rate() by
+    about 0.05'); a stop when the helper already sits at its record field's edge."""
+    move = _key_to_bad(ctx, rows, shift)
+    if move is not None:
+        return move
+    pinned = _pinned(ctx.run, ctx.defn.key_dial, ctx.run.helper)
+    return f"{pinned}: stop rule 3, report it to the owner"
 
 
 def _reach_move(ctx: _Ctx) -> str | None:
@@ -1271,7 +1369,7 @@ def _reach_move(ctx: _Ctx) -> str | None:
     (lo, hi), info = found["band"], found["info"]
     return (
         f"set {found['helper']} to {_span(lo, hi, found['step'])} (now "
-        f"{_span(info['lo'], info['hi'])}), where {kd.expr} sits {ctx.side()} in "
+        f"{_now(info)}), where {kd.expr} sits {ctx.side()} in "
         f"{_pct(found['share'])} of {REACH_DRAWS} unconstrained draws"
     )
 
@@ -1309,10 +1407,11 @@ def _selector_down(ctx: _Ctx) -> str:
     return f"add the constraint median_depletion_year() <= birth_year + {min(age, int(last - 2))}"
 
 
-def _deepen(ctx: _Ctx, rows: list) -> str:
+def _deepen(ctx: _Ctx, rows: list) -> str | None:
     """Outcome misses: the key dial moved further to its bad side by a meaningful amount: to
     the hits' p50 when MIN_HITS draws hit, and by at least the accepted dial's spread (p5 to
-    p95) or the definition's margin, so the move is never a sub-step shift."""
+    p95) or the definition's margin, so the move is never a sub-step shift. None when the key
+    helper already sits at its record field's edge (``_pinned``)."""
     kd = ctx.defn.key_dial
     dial = [r["dial"] for r in ctx.run.rows if r["dial"] is not None]
     hits = [r["dial"] for r in ctx.hits() if r["dial"] is not None]
@@ -1322,8 +1421,8 @@ def _deepen(ctx: _Ctx, rows: list) -> str:
     if len(hits) >= MIN_HITS and here is not None:
         by = max(by, abs(_p(hits, 50) - here))
     if not by:
-        return _to_bad(ctx, rows)
-    return _to_bad(ctx, rows, -by if kd.bad_side == "below" else by)
+        return _key_to_bad(ctx, rows)
+    return _key_to_bad(ctx, rows, -by if kd.bad_side == "below" else by)
 
 
 def _move_fire_low(ctx: _Ctx) -> str:
@@ -1358,6 +1457,9 @@ def _move_fire_low(ctx: _Ctx) -> str:
     if step == "outcome":
         rows = [r for r in ctx.misses() if r["outcome"] is False]
         deepen, select = _deepen(ctx, rows), _selector_down(ctx)
+        if deepen is None:  # the key dial is at its record field's edge: only a selector
+            pinned = _pinned(ctx.run, kd, ctx.run.helper)
+            return f"{lead} last to planning_year, and {pinned}: {select}"
         first, second = (select, deepen) if ctx.run.slot == "P2" else (deepen, select)
         return f"{lead} last to planning_year: {first}; or {second}"
     if step.startswith("condition"):
@@ -1702,6 +1804,42 @@ def _quiet_options(run: _Run, test: str) -> tuple[list[str], list[str]]:
 
 
 _SLICES = ((0.0, 0.5), (0.5, 1.0), (0.0, 0.75), (0.25, 1.0))  # parts of a range to keep
+QUIET_ROWS = 10  # accepted draws that must already hold a quiet edit to judge it
+QUIET_KEEP = 0.8  # a quiet edit whose draws fire this share of the overall rate is no help
+
+
+def _quiet_share(run: _Run, test: str, edit: str) -> tuple[float | None, int]:
+    """``(rate, n)``: how often ``test`` fires among the ``n`` accepted draws that already
+    satisfy a catalog quiet edit (``fix annuity_ok at false``: the draws with annuity_ok
+    false); the rate is None when n is under QUIET_ROWS (or the edit is not one it reads). An
+    early claim keeps income_floor_gap firing with annuity_ok false, since that test's fix
+    delays the claim to 70 first."""
+    rows = [r for r in run.rows if "leaks" in r]
+    m = re.match(r"^fix (\w+) at (.+)$", edit)
+    d = re.match(r"^draw (\w+) from (-?[\d.,]+)(?:-| to )(-?[\d.,]+)$", edit)
+    c = re.match(r"^add the constraint (.+)$", edit)
+    if m:
+        want = _parse_value(m.group(2))
+
+        def holds(r):
+            got = r["rec"].get(m.group(1), (r.get("helpers") or {}).get(m.group(1)))
+            if isinstance(want, float) and isinstance(got, int | float):
+                return not isinstance(got, bool) and float(got) == want
+            return got == want
+    elif d:
+        lo, hi = _parse_value(d.group(2)), _parse_value(d.group(3))
+
+        def holds(r):
+            v = _row_value(r, d.group(1))
+            return v is not None and lo <= v <= hi
+    elif c:
+
+        def holds(r):
+            return _holds(c.group(1), r["rec"])
+    else:
+        return None, len(rows)
+    inside = [test in r["leaks"] for r in rows if holds(r)]
+    return (sum(inside) / len(inside) if len(inside) >= QUIET_ROWS else None), len(inside)
 
 
 def _row_value(r: dict, name: str):
@@ -1752,8 +1890,24 @@ def _move_leak(ctx: _Ctx) -> str:
     held = ctx.run.constraints()
     if other is None:
         todo, done = _quiet_options(ctx.run, leak)
+        most = ctx.check["value"]
+        shares = {t: _quiet_share(ctx.run, leak, t) for t in todo}
+        rows = sum("leaks" in r for r in ctx.run.rows)
         adds = [t for t in todo if t.startswith("add the constraint")]
         blocked = {t: _contradicts(held, t[len("add the constraint ") :]) for t in adds}
+        idle = [  # draws that hold it fire as often; a constraint (almost) no draw holds
+            t
+            for t in todo
+            if (shares[t][0] is not None and shares[t][0] >= QUIET_KEEP * most)
+            or (
+                t in adds
+                and blocked[t] is None
+                and rows >= QUIET_ROWS
+                and shares[t][1] < QUIET_ROWS
+            )
+        ]
+        todo = [t for t in todo if t not in idle]
+        adds = [t for t in adds if t not in idle]
         edits = [t for t in todo if not t.startswith("add the constraint")]
         sliced = _quiet_slice(ctx.run, leak, ctx.check["value"])
         edits += [sliced[0]] if sliced else []
@@ -1766,6 +1920,14 @@ def _move_leak(ctx: _Ctx) -> str:
             return f'{head}: its quiet rule {rule} contradicts "{clash[1]}": {stop}'
         if done:
             return f"{head}: the candidate already holds {'; '.join(done)}: {stop}"
+        if idle:
+            why = "; ".join(
+                f"{t} (the draws that hold it fire it in {_pct(shares[t][0])})"
+                if shares[t][0] is not None
+                else f"{t} (only {shares[t][1]} of {rows} draws hold it)"
+                for t in idle
+            )
+            return f"{head}: the catalog's edits leave it firing here: {why}: {stop}"
         if leak in CHECKER_QUIET:
             return f"{head}: the catalog keeps {leak} quiet only as a label secondary: {stop}"
         return f"{head}: the catalog lists no edit that keeps {leak} quiet: {stop}"
@@ -1813,6 +1975,9 @@ def _move_level(ctx: _Ctx) -> str:
     moved = run.helper and _nudge(run, kd, run.helper, toward, stay_bad=run.slot != "P3")
     if moved:
         return f"{head}, {moved[0]}, a tenth of its width toward the {toward} side"
+    pinned = toward == "bad" and _pinned(run, kd, run.helper)
+    if pinned:
+        return f"{name} = {_g(v)} is outside its level, and {pinned}: stop rule 3"
     return f"{name} = {_g(v)} is outside its level and no key helper moves it: stop rule 3"
 
 
@@ -1955,6 +2120,14 @@ def _culprit_move(ctx: _Ctx, head: str, c: str) -> str | None:
             f"{lead}, which moves the key dial off the {run.slot} band: derive "
             f"{ctx.defn.code} {run.cell} {run.slot} with overwrite names the alternative"
         )
+    kd = ctx.defn.key_dial
+    bad = [
+        kd.is_bad(v)
+        for v in _try(feeders.series, _probe(run.params, name, (lo, hi)), kd.expr, default=[])
+        if v is not None
+    ]
+    if key and bad and sum(bad) < 0.5 * len(bad):  # P1's key dial would leave its bad side
+        return f"{lead}, where {kd.expr} leaves its bad side ({ctx.side()}): delete the constraint"
     return f"{lead}: draw {name} from {span}"
 
 
@@ -1992,6 +2165,46 @@ def _narrowing(run: _Run, c: str, n: int = 1000):
         if lift >= 1.5 and (best is None or lift > best[3]):
             best = (name, lo, hi, lift, info)
     return best
+
+
+def _second_line(run: _Run, c: str) -> str:
+    """An isolation constraint on another scenario's second line, not its key dial (ES's
+    ``savings_need_ratio() <= 0.42`` while ``spending_ratio()`` is ES's dial): where the
+    helper or field that feeds it most passes it, stated as a narrowing; a stop when that is
+    the key helper, or a slice under NARROW_SLICE of its range."""
+    fed = _feeds(run, c)
+    if fed is None or fed[0] == run.helper:
+        why = "only the key dial helper feeds it" if fed else "no drawn helper or field feeds it"
+        return f"{why}: stop rule 3, report it to the owner"
+    name, info = fed
+    now = _span(info["lo"], info["hi"])
+    band = _passing_band(run, name, info, c)
+    if band is None:
+        return (
+            f"{name} feeds it, draws {now} and never passes it: stop rule 3, report it to the owner"
+        )
+    passes = _span(band[0], band[1], _step(info))
+    share = (band[1] - band[0]) / (info["hi"] - info["lo"]) if info["hi"] > info["lo"] else 1.0
+    if share < NARROW_SLICE:
+        return (
+            f"{name} feeds it, draws {now} and passes it only at {passes} ({_pct(share)} of its "
+            "range): stop rule 3, report it to the owner"
+        )
+    return (
+        f"{name} feeds it, draws {now}, passes it at {passes}: draw {name} from {passes} and "
+        f"{_narrowing_line(name, passes, c)}"
+    )
+
+
+def _goes(run: _Run, kd: KeyDial, helper: str, new: tuple[float, float], toward: str) -> bool:
+    """True when the helper's new range moves ``kd``'s dial toward ``toward`` (``bad`` or
+    ``healthy``), judged by its midpoint and the fit's slope."""
+    info, slope = _drawn(run.params, helper), _slope(run, kd, helper)
+    if info is None or not slope:
+        return False
+    delta = slope * (sum(new) - info["lo"] - info["hi"]) / 2
+    up = (toward == "healthy") == (kd.bad_side == "below")
+    return delta > 0 if up else delta < 0
 
 
 def _move_acceptance(ctx: _Ctx) -> str:
@@ -2038,13 +2251,17 @@ def _move_acceptance(ctx: _Ctx) -> str:
     if kind in ("isolation", "partner"):
         toward = "healthy" if kind == "isolation" else "bad"
         okd = other.key_dial
+        label = f"{other.code} isolation" if kind == "isolation" else f"{other.code} cause"
+        side = "its healthy side" if kind == "isolation" else "its bad side"
+        if kind == "isolation" and _flat(okd.expr) not in _flat(c):
+            return f"{head} ({label}): {_second_line(run, c)}"
         helper = _feeder_for(run, other)
         if helper is None:
             fed = _feeds(run, c)
             helper = fed[0] if fed else None
         moved = helper and _helper_range(run, okd, helper, toward)
-        label = f"{other.code} isolation" if kind == "isolation" else f"{other.code} cause"
-        side = "its healthy side" if kind == "isolation" else "its bad side"
+        if moved and not _goes(run, okd, helper, moved[1], toward):
+            moved = None  # placing the range at the edge would move it the other way
         if moved:
             return f"{head} ({label}): {moved[0]}, {side}"
         return (
@@ -2109,7 +2326,8 @@ def _selector_move(run: _Run, c: str) -> str:
     where the bad-dial draws run out. When they never run out: on P1 move the dial further by
     the margin; on P2, whose dial must stay next to the line, narrow the household to the
     slice where the selector passes (``_narrowing``, stated in the header), else raise its
-    age by SELECTOR_STEP years (to the planning age at most) or delete it."""
+    age by SELECTOR_STEP years (to the planning age at most) or delete it. A P1 dial already
+    at its record field's edge (``_pinned``) gets that narrowing too, else a stop."""
     kd = run.defn.key_dial
     m = _SELECTOR_AGE.search(c)
     ages = _try(feeders.series, run.params, "median_depletion_year() - birth_year", default=[])
@@ -2136,7 +2354,23 @@ def _selector_move(run: _Run, c: str) -> str:
         ctx = _Ctx(run, {}, {"check": "acceptance", "value": 0, "min": 0})
         step = kd.margin() or 1.0
         shift = -step if kd.bad_side == "below" else step
-        return f"{side} last: {_to_bad(ctx, shift=shift)}"
+        moved = _key_to_bad(ctx, shift=shift)
+        if moved is not None:
+            return f"{side} last: {moved}"
+        side += f" last, and {_pinned(run, kd, run.helper)}"
+        narrow = _narrowing(run, c) if m is not None else None
+        if narrow is None:
+            return (
+                f"{side}: no household slice passes it more often: {kd.expr} does not run "
+                "this household short: stop rule 3, report it to the owner"
+            )
+        name, lo, hi, lift, info = narrow
+        span = _span(lo, hi, _step(info))
+        return (
+            f"{side}; it passes {lift:.1f}x as often at {name} {span}: draw {name} from {span} "
+            f"(now {_span(info['lo'], info['hi'])}) and "
+            f"{_narrowing_line(name, span, c, 'passes there')}"
+        )
     op, n = m.group(1), float(m.group(3))
     new = math.ceil(age) if op in ("<=", "<") else math.floor(age)
     verb = "raise" if new > n else "lower"

@@ -118,9 +118,12 @@ The shortfall drivers hold each other healthy with these constraints (the templa
   on EX's P2 and P3.
 - A cause with a guard's text (a drafted cause `bridge_years() <= 1`) is a cause: `plan` says to
   keep it once, `sample` and `measure` never name it to delete, and `derive` keeps it on P2.
-- Every cell template holds `ss_age` within 66-70 (the claims.md `ss_bridge` rule), so a key
-  dial on `ss_age` below 66 is out of reach: `lint_definition` warns and `plan` lists the cell
-  under `out_of_reach` (stop rule 3).
+- `ss_age` reads `_dial_claim_age` in every cell template: by default the first retired age
+  plus an offset, within 66-70 (the claims.md `ss_bridge` rule). A key dial on `ss_age` below 66
+  sets it to a range inside the field's 62-70 (a claim before 64: `{uniform: [62.0, 63.9]}`);
+  moves and `derive` keep its bands inside 62-70. A claim at 62-65 fires BR `ss_bridge` in every
+  draw, and claiming while still working rides along with `earnings_test`; on WS and WM the ES
+  guard `savings_need_ratio() <= 0.42` then rejects about half the draws (an early-claim trial).
 - Margins matter. LB's first round drew spending that followed the balance, and 12% to 62% of
   households still ran out with the balance raised to 0.80 of the multiple. Drawing spending
   independently, with the need at 0.34-0.42 (working) or 0.23-0.34 (pre-retirees), fixed it.

@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 from benchmark.mccheck_lite import sampler
-from benchmark.scenario_kit import catalog, feeders
+from benchmark.scenario_kit import catalog, cells, feeders
 from benchmark.scenario_kit import definition as D
 
 SHORTFALL = D.SKILL_DIR / "references" / "shortfall.md"
@@ -58,6 +58,27 @@ def test_the_key_dial_helper_ranks_first(lb):
     assert [abs(f["rho"]) for f in ranked] == sorted((abs(f["rho"]) for f in ranked), reverse=True)
     assert set(f["helper"] for f in ranked) == set(feeders.drawn(lb))
     assert "salary" in {f["helper"] for f in feeders.feeders(lb, "balance_ratio()", fields=True)}
+
+
+@pytest.mark.parametrize("cell", cells.CELLS)
+def test_a_computed_dial_ranks_with_the_drawn_helpers(cell):
+    """The cell templates' _dial_claim_age is an expression (66-70 after the first retired
+    age) that ss_age reads: it is no drawn helper, but as a computed dial it is ranked, spans
+    the range its draws do and is the key helper of ss_age (rho 1). Other expression helpers
+    stay out, and a drawn override of the dial is a drawn helper again."""
+    template = cells.load_template(cell)
+    assert "_dial_claim_age" not in feeders.drawn(template)
+    dial = {"kind": "expr", "lo": 66.0, "hi": 68.9, "integer": False}
+    assert feeders.computed_dials(template) == {"_dial_claim_age": dial}
+    top = feeders.key_helper(template, "ss_age")
+    assert top == {"helper": "_dial_claim_age", "rho": 1.0, "lo": 66.0, "hi": 68.9, "kind": "expr"}
+    names = {f["helper"] for f in feeders.feeders(template, "ss_age")}
+    assert names == set(feeders.drawn(template)) | {"_dial_claim_age"}
+    moved = {**template, "helpers": {**template["helpers"]}}
+    moved["helpers"]["_dial_claim_age"] = {"uniform": [62.0, 63.9]}
+    assert feeders.computed_dials(moved) == {}
+    assert feeders.drawn(moved)["_dial_claim_age"]["kind"] == "uniform"
+    assert feeders.key_helper(moved, "ss_age")["helper"] == "_dial_claim_age"
 
 
 def test_a_constraint_that_rejects_every_draw_can_still_be_traced(lb):

@@ -14,6 +14,7 @@ import json
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 import yaml
@@ -571,6 +572,48 @@ def test_assemble_previews_a_new_catalog(tiny, tb, monkeypatch):
     assert not (D.SKILL_DIR / "references" / "tiny_balance.md").exists()
 
 
+def test_assemble_with_every_cell_not_built_says_stop(tiny, tmp_path):
+    """Trial (EC): with every cell not built, step 17 leaves notes.md with NOT BUILT markers
+    only; assemble said "no BLOCK marker: add one marker per cell", which undoes step 17. It
+    now says there is nothing to assemble or build and sends the agent to the report."""
+    assert tools.plan("TB", work=str(tmp_path), scenarios=str(tiny))["ok"]
+    notes = tmp_path / "TB" / "notes.md"
+    marker = "<!-- NOT BUILT TB WS: stop rule 3 (fire_rate 0.0 vs min 0.8); last report r -->"
+    notes.write_text(notes.read_text().replace("<!-- BLOCK TB WS -->", marker))
+    out = json_safe(tools.assemble("TB", work=str(tmp_path), scenarios=str(tiny), write=False))
+    assert not out["ok"]
+    assert out["error"] == (
+        "TB/notes.md marks every TB cell NOT BUILT (WS): there is no block to assemble and no "
+        "spec to build"
+    )
+    assert out["next"].startswith("stop: skip assemble, build and check (steps 19-21)")
+    notes.write_text(notes.read_text().replace(marker, ""))  # no marker at all: as before
+    out = json_safe(tools.assemble("TB", work=str(tmp_path), scenarios=str(tiny), write=False))
+    assert out["next"] == "add one marker per cell, as plan writes them"
+
+
+def test_measure_lists_checks_that_stalled_since_the_last_report(tiny, tmp_path):
+    """Trial (EC): the repair loop's "did not move toward its bound" had no threshold (fire
+    0.058 to 0.092 to 0.096 against 0.8). measure compares with the file's previous report
+    and lists a failed check that closed less than a fifth of its gap as stalled."""
+    assert tools.plan("TB", work=str(tmp_path), scenarios=str(tiny))["ok"]
+    first = json_safe(tools.measure("TB/WS_P1.yaml", work=str(tmp_path), scenarios=str(tiny)))
+    assert not first["ok"] and "stalled" not in first  # no previous report
+    again = json_safe(tools.measure("TB/WS_P1.yaml", work=str(tmp_path), scenarios=str(tiny)))
+    failed = {f["check"]: f["value"] for f in first["failed"]}
+    assert again["stalled"] == [{"check": c, "was": v, "now": v} for c, v in failed.items()]
+    saved = tmp_path / "prev.json"
+    fire = {"check": "fire_rate", "min": 0.8}
+    saved.write_text(json.dumps({"failed": [{**fire, "value": 0.058}]}))
+    assert tools._stalled(saved, {"failed": [{**fire, "value": 0.092}]}) == [
+        {"check": "fire_rate", "was": 0.058, "now": 0.092}
+    ]
+    assert tools._stalled(saved, {"failed": [{**fire, "value": 0.3}]}) == []  # closed 33%
+    leak = {"check": "leak:x", "value": 0.5, "max": 0.3}
+    assert tools._stalled(saved, {"failed": [leak]}) == []  # not failed before
+    assert tools._stalled(tmp_path / "none.json", {"failed": [leak]}) == []
+
+
 # ---------------------------------------------------------------- build and check
 
 
@@ -702,8 +745,9 @@ def test_sample_matches_rules_on_a_derived_near_miss(tiny, tb, monkeypatch):
 
 
 def ec_data():
-    """The early-claim scenario a trial drafted: its key dial is the field ss_age, which every
-    cell template holds within 66-70, and its second cause repeats the templates' UB guard."""
+    """The early-claim scenario a trial drafted: its key dial is the field ss_age, which the
+    cell templates read from _dial_claim_age, and its second cause repeats the templates' UB
+    guard."""
     data = yaml.safe_load(EX_YAML.read_text())
     data.update(code="EC", id="early_claim", title="Early claim", catalog="early_claim.md")
     data.update(personas=["pre_retiree_single"], cells=["PS"], isolation="ss_age >= 66")
@@ -720,23 +764,83 @@ def ec_data():
     return data
 
 
-def test_a_cell_no_template_dial_reaches_is_out_of_reach(tmp_path, monkeypatch):
-    """Trial B: lint warns, plan marks the cell out_of_reach with a stop in its header and next
-    (no helper moves ss_age below 64), and a draft in the workspace lints to a stop."""
+def pinned_text(cell: str) -> str:
+    """A cell template as they were before _dial_claim_age: ss_age is the field expression
+    min(70.0, max(66.0, ...)) itself, which no drawn helper moves under 66."""
+    text = cells._read(cells.base_cell(cell))
+    expr = yaml.safe_load(text)["helpers"]["_dial_claim_age"]["expr"]
+    lines = [x for x in text.splitlines() if not x.lstrip("# ").startswith("_dial_claim_age")]
+    old = 'ss_age: {expr: "_dial_claim_age"}'
+    return "\n".join(lines).replace(old, f'ss_age: {{expr: "{expr}"}}') + "\n"
+
+
+def ec_workspace(tmp_path, monkeypatch) -> tuple[dict, Path, Path]:
+    """The committed definitions plus an EC draft in the workspace: (kwargs, work, draft)."""
     folder, work = tmp_path / "scenarios", tmp_path / "work"
     folder.mkdir()
     for path in D.SCENARIO_DIR.glob("*.yaml"):
         shutil.copy(path, folder)
-    kw = dict(scenarios=str(folder))
     monkeypatch.setenv(tools.WORK_ENV, str(work))
     draft = work / "EC" / "definition.yaml"
     draft.parent.mkdir(parents=True)
     draft.write_text(yaml.safe_dump(ec_data(), sort_keys=False))
+    return dict(scenarios=str(folder)), work, draft
+
+
+def test_an_early_claim_is_planned_on_the_claim_age_dial(tmp_path, monkeypatch):
+    """EC's key dial ss_age < 64 is in reach since the templates have _dial_claim_age: a draft
+    lints to a stop for the owner, the committed copy lints with no reach warning, and plan
+    writes PS's P1 with the dial as its inferred helper and names it in next."""
+    kw, work, draft = ec_workspace(tmp_path, monkeypatch)
     out = json_safe(tools.lint_definition(str(draft), **kw))
     assert out["ok"] and out["next"].startswith("stop and report (SKILL step 1)")
     assert "the owner copies it to" in out["next"]
     assert out["next"].endswith("plan EC works only after that")
-    (folder / "EC.yaml").write_text(draft.read_text())
+    (Path(kw["scenarios"]) / "EC.yaml").write_text(draft.read_text())
+    lint = json_safe(tools.lint_definition("EC", **kw))
+    assert lint["ok"] and not [w for w in lint["warnings"] if w.startswith("PS: ")]
+    assert tools._plan_helper(D.Definition.model_validate(ec_data()), "PS") == (
+        "_dial_claim_age",
+        "inferred",
+    )
+    out = json_safe(tools.plan("EC", work=str(work), **kw))
+    assert "out_of_reach" not in out and out["written"][0] == "EC/PS_P1.yaml"
+    assert out["next"].startswith("in EC/PS_P1.yaml set _dial_claim_age so ss_age sits below 64")
+    header = (work / "EC" / "PS_P1.yaml").read_text().split("permutation:")[0]
+    assert "helper _dial_claim_age (inferred)." in header and "OUT OF REACH" not in header
+
+
+def test_derive_holds_the_claim_age_inside_ss_ages_range(tmp_path, monkeypatch):
+    """EC P1 claims at 62-63 (_dial_claim_age, ss_age's units): P2's band within 5% of the 64
+    line (60.8-64) is held inside the record schema's 62-70 for ss_age, then one step past
+    P1; P3 is the near-miss band itself."""
+    kw, work, draft = ec_workspace(tmp_path, monkeypatch)
+    (Path(kw["scenarios"]) / "EC.yaml").write_text(draft.read_text())
+    text = cells.make_candidate(
+        "PS",
+        {"_dial_claim_age": {"uniform": [62.0, 63.0]}},
+        ["ss_age < 64", "bridge_years() <= 1"],
+        permutation="EC-1-PS",
+        claim="early_claim",
+    )
+    (work / "EC" / "PS_P1.yaml").write_text(text)
+    p2 = json_safe(tools.derive("EC", "PS", "P2", work=str(work), **kw))
+    assert p2["ok"] and p2["helper"] == "_dial_claim_age" and p2["band"] == [63.1, 64.0]
+    head = (work / "EC" / "PS_P2.yaml").read_text().split("permutation:")[0]
+    assert "held inside ss_age's record-schema range 62-70" in " ".join(head.split())
+    p3 = json_safe(tools.derive("EC", "PS", "P3", work=str(work), **kw))
+    assert p3["ok"] and p3["band"] == [64.0, 65.0]
+    drawn = yaml.safe_load((work / "EC" / "PS_P2.yaml").read_text())["helpers"]
+    assert drawn["_dial_claim_age"] == {"uniform": [63.1, 64.0]}
+
+
+def test_a_cell_no_template_dial_reaches_is_out_of_reach(tmp_path, monkeypatch):
+    """Trial B, on a PS template whose ss_age is pinned within 66-70 by a field expression (as
+    every template was before _dial_claim_age): lint warns, plan marks the cell out_of_reach
+    with a stop in its header and next (no helper moves ss_age below 64)."""
+    kw, work, draft = ec_workspace(tmp_path, monkeypatch)
+    monkeypatch.setattr(cells, "template_text", pinned_text)
+    (Path(kw["scenarios"]) / "EC.yaml").write_text(draft.read_text())
     lint = json_safe(tools.lint_definition("EC", **kw))
     assert lint["ok"] and lint["next"].startswith("plan EC")
     (reach,) = [w for w in lint["warnings"] if w.startswith("PS: ")]

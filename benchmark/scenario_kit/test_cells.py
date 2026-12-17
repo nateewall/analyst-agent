@@ -76,15 +76,65 @@ def test_dial_table_matches_the_helpers(cell):
     dials = cells.list_dials(cell)
     names = [d["name"] for d in dials]
     assert sorted(names) == sorted(h for h in helpers if h.startswith(cells.DIAL_PREFIX))
-    want = {"_dial_save", "_dial_spend", "_dial_bal", "_dial_ret_age"}
+    want = {"_dial_save", "_dial_spend", "_dial_bal", "_dial_ret_age", "_dial_claim_age"}
     if cell in ("PS", "PM"):
         want.add("_dial_claim_gap")
     assert want <= set(names)
     constraints = cells.load_template(cell)["constraints"]
     for d in dials:
         assert d["default"] == helpers[d["name"]]
-        assert d["controls"] and d["healthy"] and d["moves"] and d["guards"]
+        assert d["controls"] and d["healthy"] and d["moves"]
+        # the claim age's healthy side (ss_age 66+, the ss_bridge avoid rule) is the floor in
+        # its default expression, not a constraint
+        assert d["guards"] or d["name"] == "_dial_claim_age"
         assert set(d["guards"]) <= set(constraints)
+
+
+def without_claim_age(params: dict) -> dict:
+    """A template as it was before _dial_claim_age: ss_age holds the dial's expression."""
+    out = {**params, "helpers": dict(params["helpers"]), "fields": dict(params["fields"])}
+    out["fields"]["ss_age"] = out["helpers"].pop("_dial_claim_age")
+    return out
+
+
+@pytest.mark.parametrize("cell", cells.CELLS)
+def test_the_claim_age_dial_leaves_every_default_draw_as_it_was(cell):
+    """_dial_claim_age is an expression helper (no random draw) that ss_age reads: with the
+    same seed the template draws the same records with and without it, and by default it
+    holds ss_age within 66-70 after the first retired age, as the ss_bridge avoid rule needs."""
+    params = cells.load_template(cell)
+    assert params["fields"]["ss_age"] == {"expr": "_dial_claim_age"}
+    assert params["helpers"]["_dial_claim_age"]["expr"].startswith("min(70.0, max(66.0, ")
+    old = without_claim_age(params)
+    for seed in (1, 2, 3):
+        new_recs, new_att, new_fails = sample(params, 60, seed)
+        old_recs, old_att, old_fails = sample(old, 60, seed)
+        assert (new_att, new_fails) == (old_att, old_fails)
+        assert [v for v, _h in new_recs] == [v for v, _h in old_recs]
+        for (values, hidden), (_v, old_hidden) in zip(new_recs, old_recs, strict=True):
+            assert hidden.pop("_dial_claim_age") == values["ss_age"]
+            assert hidden == old_hidden
+            assert 66 <= values["ss_age"] <= 70
+
+
+@pytest.mark.parametrize("cell", cells.CELLS)
+def test_an_early_claim_on_the_claim_age_dial_is_a_valid_range_spec(cell):
+    """_dial_claim_age set to a range in ss_age's units (a uniform 62.0-63.9) gives a
+    record_params check_output.py accepts (its only warning: the claim offset the default
+    expression read is unread now; build drops unread helpers). ss_age claims at 62-63.9 and
+    the light checker's ss_bridge fires (claims.md: a claim at 62-65), which is why an
+    early-claim definition asks the owner about it."""
+    dial = {"_dial_claim_age": {"uniform": [62.0, 63.9]}}
+    text = cells.make_candidate(cell, dial, permutation=f"LS-1-{cell}", claim="low_savings_rate")
+    params = yaml.safe_load(text)
+    rep = check_output.Report()
+    check_output.check_params(params, rep)
+    unread = "_ss_off" if cell in ("WS", "WM") else "_dial_claim_gap"
+    assert rep.errors == [] and rep.warnings == [f"helpers.{unread}: never used"]
+    recs, _acceptance = screen_values(params, n=10)
+    for values, hidden in recs:
+        assert 62.0 <= values["ss_age"] <= 63.9 and values["ss_age"] == hidden["_dial_claim_age"]
+        assert run_all(Ctx(values, hidden))["ss_bridge"][0] is True
 
 
 def test_persona_map_covers_the_four_cells():

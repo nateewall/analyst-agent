@@ -68,6 +68,7 @@ P3_NEAR = (0.10, 0.30)  # the catalog's near miss: 10% to 30% past a KEY DIAL li
 # 0.75)". The case of "KEY DIAL" does not matter.
 _KEY_LINE = re.compile(r"^\s+(_\w+):.*#.*key dial.*?\bline\s*~?\s*(-?\d+(?:\.\d+)?)", re.I)
 NOTE_CHARS = 200  # check(): notes longer than this are cut
+STALLED = 0.20  # a failed check that closes less than this share of its gap has not moved
 
 _CODE = re.compile(r"[A-Za-z]{2}")
 _ENGINES: dict[str, Engine] = {}
@@ -278,12 +279,15 @@ def _catalog_with(defn: Definition) -> Path | None:
 
 
 @_tool
-def lint_definition(code_or_path: str, scenarios: str | None = None) -> dict:
+def lint_definition(
+    code_or_path: str, work: str | None = None, scenarios: str | None = None
+) -> dict:
     """Check a scenario definition (benchmark/scenarios/<CODE>.yaml) for errors and warnings.
 
     Args:
         code_or_path: a two-letter code such as "LB" (its file in the scenarios folder) or the
-            path of a definition YAML file.
+            path of a definition YAML file (a relative path is read in the workspace).
+        work: the workspace root (default benchmark/work), where a draft definition lives.
         scenarios: the definitions folder (default benchmark/scenarios); the definition is
             checked against the others there.
 
@@ -293,11 +297,12 @@ def lint_definition(code_or_path: str, scenarios: str | None = None) -> dict:
     stay. When ok, run plan (a new scenario) or unpack (one already in a catalog); a draft in
     the workspace stops there for the owner to copy it to the scenarios folder."""
     folder = scenarios_dir(scenarios)
+    root = workspace(work)
     text = str(code_or_path).strip()
     if _CODE.fullmatch(text):
         path = folder / f"{text.upper()}.yaml"
     else:
-        path = _resolve(text, workspace())
+        path = _resolve(text, root)
     if not path.exists():
         code = text.upper() if _CODE.fullmatch(text) else None
         raise ToolError(
@@ -314,9 +319,7 @@ def lint_definition(code_or_path: str, scenarios: str | None = None) -> dict:
     if ok and defn is not None:
         result["warnings"] += _reach_warnings(defn)
     target = folder / f"{code}.yaml"
-    draft = path.resolve() != target.resolve() and path.resolve().is_relative_to(
-        workspace().resolve()
-    )
+    draft = path.resolve() != target.resolve() and path.resolve().is_relative_to(root.resolve())
     if ok and code and draft:
         nxt = (
             f"stop and report (SKILL step 1): the draft lints clean; the owner copies it to "
@@ -840,6 +843,8 @@ def measure(
     Returns ok (true when status is pass), status, failed (each failing check with its value
     and bound), warnings, next_moves (what to change for each failed check) and the measured
     rates, misses, leaks and metrics. The report is also saved under work/<CODE>/reports/.
+    stalled lists each check that failed in this file's previous report too and closed less
+    than a fifth of the gap to its bound since (the repair loop's "did not move").
     When it fails, apply next_moves[0] to the file and measure again; when it passes, next
     names the following step in order (P1, P2, P3, the composite, then the cell's rows),
     measuring a slot file that exists and deriving one that does not."""
@@ -859,12 +864,37 @@ def measure(
     folder = root / code / REPORTS
     folder.mkdir(parents=True, exist_ok=True)
     saved = folder / f"{p.stem}.json"
+    stalled = _stalled(saved, report)
     saved.write_text(json.dumps(report, indent=1) + "\n")
     out = {"ok": report["status"] == "pass", "saved": _rel(saved, root), **report}
+    if stalled:
+        out["stalled"] = stalled
     if out["ok"]:
         out["next"] = _after_pass(defn, defs, cell, report["slot"], root)
     else:
         out["next"] = f"apply next_moves[0] to {_rel(p, root)}, then measure it again"
+    return out
+
+
+def _stalled(saved: Path, report: dict) -> list[dict]:
+    """The report's failed checks that the previous report saved for the same file failed
+    too and that closed less than STALLED of the gap to their bound since (fire 0.058 to
+    0.092 against min 0.8 closed 5%): ``{check, was, now}`` each. A check whose value got
+    further from its bound has stalled as well. Empty without a previous report."""
+    try:
+        before = json.loads(saved.read_text())
+    except (OSError, ValueError):
+        return []
+    was = {f.get("check"): f.get("value") for f in before.get("failed") or []}
+    out = []
+    for f in report.get("failed") or []:
+        old, now = was.get(f["check"]), f.get("value")
+        bound = f.get("min", f.get("max"))
+        if not all(isinstance(x, int | float) for x in (old, now, bound)):
+            continue
+        gap_old, gap_now = abs(bound - old), abs(bound - now)
+        if gap_old > 0 and gap_old - gap_now < STALLED * gap_old:
+            out.append({"check": f["check"], "was": old, "now": now})
     return out
 
 
@@ -1159,7 +1189,9 @@ def _derive_band(
     ``P2_WIDTH`` (5%) of the line, its near end held at least one step (``feeders.resolution``
     of P1's range) past P1's range, unless P1 already reaches the line. A helper in other
     units (an inferred one, UB's ``_ret_age``) gets the dial band mapped through
-    ``feeders.fit`` over P1's draws, rounded outward to its step."""
+    ``feeders.fit`` over P1's draws, rounded outward to its step. A helper that draws a
+    record field with a schema range (``_dial_claim_age`` for ``ss_age``, 62-70) stays inside
+    that range (``harness._domain``)."""
     kd = defn.key_dial
     integer = _is_integer_leaf(leaf)
     info = harness._drawn(params, helper)
@@ -1179,6 +1211,13 @@ def _derive_band(
     hlo, hhi = sorted(((dlo - a) / b, (dhi - a) / b))
     up = below == (b > 0)  # raising the helper moves the dial from the bad side to the line
     notes = []
+    domain = harness._domain(params, kd, helper) if in_units else None
+    if domain is not None:
+        held = (min(max(hlo, domain[0]), domain[1]), min(max(hhi, domain[0]), domain[1]))
+        if held != (hlo, hhi):
+            notes.append(f"held inside {kd.expr}'s record-schema range {_range(*domain)}")
+            dlo, dhi = held
+        hlo, hhi = held
     p1_text = "" if p1 is None else f"P1's {_range(*p1)}"
     if integer:
         if slot == "P2":
@@ -1533,6 +1572,9 @@ def _deeper_band(defn: Definition, params: dict, helper: str, leaf: dict, band: 
         near = info["hi"] if sign < 0 else info["lo"]
         if (sign < 0 and nlo < near) or (sign > 0 and nhi > near):
             return None
+    domain = harness._domain(params, kd, helper) if band["fit"] is None else None
+    if domain is not None and (nlo < domain[0] or nhi > domain[1]):
+        return None  # past the record schema's range of the field the helper draws
     if integer:
         nlo, nhi = int(round(nlo)), int(round(nhi))
         new_leaf = {"fixed": nlo} if nlo == nhi else {"uniform_int": [nlo, nhi]}
@@ -1747,13 +1789,24 @@ def assemble(
         )
     template = notes.read_text()
     mine = [k for k in _marker_keys(template) if k[:2] == defn.code]
-    if not mine:
+    target = REFERENCES / defn.catalog_file()
+    current = target.read_text() if target.exists() else None
+    not_built = [m.group(2) for m in _NOT_BUILT.finditer(template) if m.group(1) == defn.code]
+    committed = [k for k in _blocks(current or "") if k[:2] == defn.code]
+    if not mine and not_built and not committed:
+        raise ToolError(
+            f"{_rel(notes, root)} marks every {defn.code} cell NOT BUILT "
+            f"({', '.join(not_built)}): there is no block to assemble and no spec to build",
+            next=(
+                "stop: skip assemble, build and check (steps 19-21) and report each cell's "
+                "rows and its NOT BUILT reason (step 22)"
+            ),
+        )
+    if not mine and not not_built:
         raise ToolError(
             f"{_rel(notes, root)} has no <!-- BLOCK {defn.code} CELL --> marker",
             next="add one marker per cell, as plan writes them",
         )
-    target = REFERENCES / defn.catalog_file()
-    current = target.read_text() if target.exists() else None
     template, refreshed, lacking = _refresh(template, current, defn.code)
     if lacking:
         raise ToolError(

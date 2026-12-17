@@ -60,7 +60,9 @@ Do the steps in order. Each step is one tool call or one file edit.
    wrote the file). The header's `KEY DIAL:` line names the expression, the line and the
    helper (`(inferred)` when the definition names none for the cell).
    - Set the helper's range on the bad side: at least 10% past the line for a ratio (LS saves
-     0.03-0.09 under 0.15), 1 to 3 whole years for an age (EX retires at 59-61 under 62).
+     0.03-0.09 under 0.15), 1 to 3 whole years for an age (EX retires at 59-61 under 62). A
+     template dial written as an expression (`_dial_claim_age`, which `ss_age` reads) gets the
+     range in its place, inside the field's 62-70 (an early claim: `{uniform: [62.0, 63.9]}`).
    - End the helper's line with `# <CODE> key dial (line <line>)`, not the side: derive keeps
      the comment on P2 and P3, where the side changes.
    - Add the cause constraints `plan`'s `next` lists, exactly as written. A cause the file
@@ -80,8 +82,9 @@ Do the steps in order. Each step is one tool call or one file edit.
 14. Only on a composite's cell: if `<CELL>_P7.yaml` does not exist, copy P1 to it, set
     `permutation: <CODE>-7-<CELL>` and move the partner's key-dial helper to its bad side as
     measure's `next` says. Then `measure <CODE>/<CELL>_P7.yaml` and loop.
-15. Rewrite the header of each file you edited or derived as tuning notes (section "Header
-    notes"). Leave an unpacked file you did not edit as it is. Change nothing below the header.
+15. Rewrite the header of each passing file you edited or derived as tuning notes (section
+    "Header notes"); a not-built file keeps its header plus the `# NOT BUILT:` line (stop
+    rules). Leave an unpacked file you did not edit as it is. Change nothing below the header.
 16. Return one row per slot: `cell`, `slot`, `status` (`pass`, `not_built` with its `reason`,
     or `not_reached` for slots after a not-built one), `rounds` (measures after the first;
     step 6-7 edits are not rounds), `fire`, `outcome`, `acceptance`, `leaks` (>= 0.10) and
@@ -94,7 +97,8 @@ Do the steps in order. Each step is one tool call or one file edit.
     (section "Prose").
 18. `assemble CODE` with `write` false (`--no-write`). On an error do its `next` and repeat,
     except "holds committed blocks that assembling would drop" (an already built cell
-    failed): stop and report. Pass `drop` only when the owner asked to remove that cell.
+    failed): stop and report. When every cell is NOT BUILT, its `next` sends you to step 22.
+    Pass `drop` only when the owner asked to remove that cell.
 19. `assemble CODE`. It writes the catalog file the definition names.
 20. `build CODE`. It reads only `benchmark/scenarios/`; if it says the code is unknown, the
     definition is not there yet: stop and report.
@@ -122,7 +126,8 @@ One round is one edit, then one `measure` of the same file:
 2. Read `failed[0]` and `next_moves[0]` (the moves follow the order of `failed`).
 3. Make the edit `next_moves[0]` names, as the table below turns it into an edit. Take its
    first option (the text before "; or" or ", or"). Take the option after "or" only when you
-   took the first one for the same check last round and its value did not move toward its bound.
+   took the first one for the same check last round and `measure` lists that check under
+   `stalled` (it closed less than a fifth of the gap to its bound).
 4. Add one header line: `# Round <n> (<slot>): <check> <value> vs <bound>: <what you changed>.`
 5. `measure` the file again.
 

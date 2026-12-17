@@ -25,11 +25,20 @@ When the person asks for a scenario that has no file yet (SKILL step 1):
    full retirement age") are the fix test (`fixes`, `fix_share`), not a cause. A bound on a
    rate or percentile over the draws ("success probability p50 at most 0.6") is a `level`:
    `outcome: success_below` with fixes never fires on the default engine (`metrics.md`).
+   Words that tie two dates ("claims within a year of retiring") are a cause on their
+   difference, both ways: `abs(claim_year() - first_retired_year()) <= 1`. `bridge_years()`
+   counts only a claim after the first retired year (0 for one before it), and
+   `bridge_years() <= 1` is UB's isolation, which the templates already hold as a guard
+   (lint warns on a cause copied from another scenario's isolation). The templates work to
+   64-67, so a claim at 62-63.9 comes before the last paycheck (`earnings_test` rides along)
+   unless `_dial_ret_age` moves too.
 4. Set `key_dial` (below: line, side, `healthy`, `near_miss`, and `helper`, the template dial
    in the dial's units, or none) and `isolation` (the dial held at `healthy`). The key dial
    must be one the cell templates' dials can move (the `# Dials:` table in each
-   `scenario_kit/cells/<CELL>.yaml`): every template holds `ss_age` within 66-70 (the
-   `ss_bridge` avoid rule), so a cause on a claim before 66 is out of every cell's reach.
+   `scenario_kit/cells/<CELL>.yaml`). `ss_age` reads `_dial_claim_age` in every template: by
+   default it follows the retired age within 66-70 (the `ss_bridge` avoid rule), and a
+   candidate sets it to a range inside `ss_age`'s 62-70 (an early claim: 62.0-63.9), so a
+   cause on a claim before 66 is in reach of every cell (`helper: _dial_claim_age`).
 5. Labels: `opportunities` (each fix as a label action, as EX does; reuse the catalogs' action
    names: `delay_claim`, `delay_retirement`, `raise_savings`, `reduce_spending`), `secondary`
    (a `median_shortfall` outcome carries `median_shortfall` and `shortfall_risk` present),
@@ -42,6 +51,8 @@ When the person asks for a scenario that has no file yet (SKILL step 1):
    cannot reach the key dial's bad side (`plan` marks it `out_of_reach`; it cannot be built),
    and any claim in `retirement-scenario-synth/references/claims.md` whose "Fires when" covers
    the cause (a claim at 62 to 65 is BR `ss_bridge`: its specs would leak it in every draw).
+   A scenario that claims before 66 overlaps BR `ss_bridge`, so its drafting questions ask the
+   owner whether `ss_bridge` is listed as a secondary (expected present); the owner decides.
 
 ## The fields
 
@@ -211,11 +222,13 @@ reads as that cause's near miss too.
 - **`helper`** names the helper in the dial's own units, so that `derive`, the moves and the
   twin can move it: for a new scenario the template dial, `_dial_save` (savings_rate),
   `_dial_spend` (spending_ratio), `_dial_bal` (balance_ratio), `_dial_ret_age` (retirement_age),
-  `_dial_claim_gap` (years to the claim, PS and PM). The ported definitions map their cells'
+  `_dial_claim_age` (ss_age, every cell: an expression by default, 66-70; a candidate gives it a
+  range inside 62-70), `_dial_claim_gap` (years from the first retired age to the default claim,
+  PS and PM). The ported definitions map their cells'
   own helpers: LS `_sr`, LB `_bal`, ES `_spend` (WS, WM, PS, PM), UE `_ret_age` (WS, WM). ES's
   PS-H and PM-H (`_over`, a share over the binding line) and UB (`bridge_years()` comes from
   `_ret_age` and `ss_age`) have none: the harness infers one, and the twin there is `n/a`.
-  When no template dial draws the dial in its units (a bridge length, a claim age), leave
+  When no template dial draws the dial in its units (a bridge length), leave
   `helper` out; `lint_definition` warns when no template dial reaches the bad side at all.
 - When the cells dial something else than `expr` (UB dials bridge funding, `_fund`), say so in
   `key_dial.note`.

@@ -5,7 +5,9 @@ checker's own sampler (``sampler.draw_once``, the draw ``sampler.sample`` makes,
 constraint check: a draw a constraint rejects still counts, so a constraint that rejects every
 draw can be traced) and ranks the candidate's drawn helpers (``uniform``, ``uniform_int``,
 ``choice``) by the Spearman rank correlation between the helper's draw and the expression's
-value. A boolean expression (a constraint) counts as 0 or 1. Deterministic and cached.
+value. A boolean expression (a constraint) counts as 0 or 1. The cell templates' computed dials
+(``_dial_`` helpers written as an ``expr``, such as ``_dial_claim_age``, which ``ss_age``
+reads) are ranked with them (``computed_dials``). Deterministic and cached.
 
 The harness uses it to infer a cell's key-dial helper (``key_helper``), to name the helpers
 behind a rejecting constraint or a leaking scenario, and to turn a target band of an
@@ -23,6 +25,7 @@ import numpy as np
 from benchmark.mccheck_lite import sampler
 
 DRAWN = ("uniform", "uniform_int", "choice")
+DIAL_PREFIX = "_dial_"  # the cell templates' dials (cells.DIAL_PREFIX)
 KEY_RHO = 0.5  # a key-dial helper correlates at least this strongly with the dial
 _CACHE_SIZE = 32
 _DRAWS: OrderedDict = OrderedDict()  # (params json, n, seed) -> unconstrained draws
@@ -72,6 +75,30 @@ def drawn(params: dict, fields: bool = False) -> dict[str, dict]:
             else:
                 continue
             out[name] = dict(kind=kind, lo=lo, hi=hi, integer=integer)
+    return out
+
+
+def computed_dials(params: dict, n: int = 200, seed: int = 1) -> dict[str, dict]:
+    """The candidate's computed dials: helpers named ``_dial_...`` whose leaf is an ``expr``
+    (the cell templates' ``_dial_claim_age``, which consumes no random draw), name -> ``{kind:
+    "expr", lo, hi, integer}``: ``lo`` and ``hi`` the smallest and largest value over ``n``
+    unconstrained draws, rounded outward to the dial's step. A dial that never computes to a
+    number is left out. A candidate that overrides the dial with a drawn leaf lists it in
+    ``drawn`` instead."""
+    out = {}
+    for name, leaf in (params.get("helpers") or {}).items():
+        if not (str(name).startswith(DIAL_PREFIX) and isinstance(leaf, dict) and "expr" in leaf):
+            continue
+        vals = [v for v in helper_values(params, name, n, seed) if v is not None]
+        if not vals:
+            continue
+        integer = all(float(v).is_integer() for v in vals)
+        lo, hi = min(vals), max(vals)
+        if not integer:
+            step = resolution(lo, hi, False)
+            lo = snap(math.floor(round(lo / step, 9)) * step, step)
+            hi = snap(math.ceil(round(hi / step, 9)) * step, step)
+        out[name] = dict(kind="expr", lo=float(lo), hi=float(hi), integer=integer)
     return out
 
 
@@ -148,17 +175,20 @@ def _pairs(params, name, expr, n, seed):
 def feeders(
     candidate_params: dict, expr: str, n: int = 200, seed: int = 1, fields: bool = False
 ) -> list[dict]:
-    """The candidate's drawn helpers ranked by ``|rho|``, the Spearman correlation between the
-    helper's draw and ``expr`` over ``n`` unconstrained draws: ``[{helper, rho, lo, hi, kind}]``
-    (``lo``, ``hi``: the helper's current range). ``fields`` adds the drawn record fields
-    (``salary: {uniform: ...}``). Helpers that never vary with the expression come last with
-    rho 0. Deterministic (same candidate, expression, n and seed, same list) and cached."""
+    """The candidate's drawn helpers and computed dials ranked by ``|rho|``, the Spearman
+    correlation between the helper's value and ``expr`` over ``n`` unconstrained draws:
+    ``[{helper, rho, lo, hi, kind}]`` (``lo``, ``hi``: the helper's current range; a computed
+    dial's kind is ``expr``, its range the one its draws span). ``fields`` adds the drawn
+    record fields (``salary: {uniform: ...}``). Helpers that never vary with the expression
+    come last with rho 0; on a tie a drawn helper comes first. Deterministic (same candidate,
+    expression, n and seed, same list) and cached."""
     key = (_key(candidate_params), expr, n, seed, fields)
     if key in _FEEDERS:
         _FEEDERS.move_to_end(key)
         return [dict(f) for f in _FEEDERS[key]]
     out = []
-    for name, info in drawn(candidate_params, fields).items():
+    ranked = {**drawn(candidate_params, fields), **computed_dials(candidate_params, n, seed)}
+    for name, info in ranked.items():
         xs, ys = _pairs(candidate_params, name, expr, n, seed)
         rho = spearman(xs, ys)
         out.append(

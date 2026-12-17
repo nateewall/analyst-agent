@@ -165,6 +165,31 @@ def test_lint_key_dial_sides(ls_data):
     assert has(errors, "key_dial.near_miss", "0.14 sits on the bad side")
 
 
+def test_lint_warns_on_a_cause_copied_from_another_scenarios_isolation(defs):
+    """Trial (EC): "claims within a year of retiring" became the cause bridge_years() <= 1,
+    which is UB's isolation, held by every cell template as a guard, and 0 for a claim before
+    retiring. lint warns and names the expression for a gap either way."""
+    data = yaml.safe_load(
+        (D.SKILL_DIR.parent / "scenario-spec-builder" / "examples" / "EX.yaml").read_text()
+    )
+    data.update(code="EC", id="early_claim", cause=["ss_age < 64", "bridge_years() <= 1"])
+    data["key_dial"] = {"expr": "ss_age", "line": 64, "bad_side": "below", "healthy": 65}
+    data["key_dial"].update(near_miss=[64, 65], helper="_dial_claim_age")
+    data.update(isolation="ss_age >= 64", fixes=[{"kind": "claim_age", "amount": 67}])
+    warnings = D.lint(D.Definition.model_validate(data), defs.values())["warnings"]
+    assert (
+        "cause[1]: 'bridge_years() <= 1' is UB's isolation (it keeps UB quiet), which the WS, "
+        "WM, PS, PM cell templates already hold as a guard; it tests nothing of EC's own. "
+        "bridge_years() counts the years from the first retired year to a later claim and is "
+        "0 for a claim before retiring; a claim within N years of retiring, either way, is "
+        "abs(claim_year() - first_retired_year()) <= N"
+    ) in warnings
+    assert not has(warnings, "cause[0]")
+    data["cause"] = ["ss_age < 64", "abs(claim_year() - first_retired_year()) <= 1"]
+    linted = D.lint(D.Definition.model_validate(data), defs.values())
+    assert linted["errors"] == [] and not has(linted["warnings"], "isolation (it keeps")
+
+
 def test_lint_key_dial_line_counts_as_bad_when_marked(defs):
     others = [d for c, d in defs.items() if c != "UB"]
     data = defs["UB"].model_dump()

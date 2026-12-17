@@ -578,6 +578,7 @@ def lint(defn: Definition, others=()) -> dict:
     dial = defn.key_dial.expr.replace(" ", "")
     if not any(dial in c.replace(" ", "") for c in defn.cause):
         warnings.append(f"key_dial.expr: {defn.key_dial.expr} does not appear in any cause")
+    warnings += _isolation_causes(defn, others)
 
     # outcome and fixes
     if defn.outcome == "median_shortfall":
@@ -705,6 +706,40 @@ def lint(defn: Definition, others=()) -> dict:
     if not 0 <= defn.heir_rate <= 1:
         errors.append(f"heir_rate: {defn.heir_rate} is not in [0, 1]")
     return {"errors": errors, "warnings": warnings}
+
+
+def _isolation_causes(defn: Definition, others) -> list[str]:
+    """Warnings for a cause written exactly as another definition's isolation (EC's
+    ``bridge_years() <= 1`` is UB's): it keeps that scenario quiet, which the cell templates
+    that guard it already do, rather than testing this one. ``bridge_years()`` counts only a
+    claim after the first retired year, so it is 0 for a claim before retiring."""
+    from .cells import CELLS, load_template
+
+    def flat(x: str) -> str:
+        return x.replace(" ", "")
+
+    out = []
+    for i, c in enumerate(defn.cause):
+        owner = next((o for o in others if flat(c) in {flat(x) for x in o.isolation}), None)
+        if owner is None:
+            continue
+        guarded = [
+            cell
+            for cell in CELLS
+            if flat(c) in {flat(str(x)) for x in load_template(cell).get("constraints") or []}
+        ]
+        text = f"cause[{i}]: {c!r} is {owner.code}'s isolation (it keeps {owner.code} quiet)"
+        if guarded:
+            text += f", which the {', '.join(guarded)} cell templates already hold as a guard"
+        text += f"; it tests nothing of {defn.code}'s own"
+        if "bridge_years()" in flat(c):
+            text += (
+                ". bridge_years() counts the years from the first retired year to a later claim "
+                "and is 0 for a claim before retiring; a claim within N years of retiring, "
+                "either way, is abs(claim_year() - first_retired_year()) <= N"
+            )
+        out.append(text)
+    return out
 
 
 def _check_partner(where: str, code: str, cell: str, defn: Definition, known: dict) -> list[str]:

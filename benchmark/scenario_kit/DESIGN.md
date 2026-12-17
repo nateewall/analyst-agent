@@ -369,8 +369,13 @@ Template conventions (every template follows them; `cells.py` reads them):
 - Dials, all cells: `_dial_save` (total saving / salary, match and HSA in; `savings_rate()`
   equals it), `_dial_spend` (retirement spending / salary, health in; `spending_ratio()` equals
   it), `_dial_bal` (balance / age multiple; `balance_ratio()` equals it), `_dial_ret_age` (last
-  working age; `retirement_age()` equals it). PS and PM add `_dial_claim_gap` (years from the
-  first retired age to the claim, `ss_age` kept within 66-70); there the age in 2026 follows
+  working age; `retirement_age()` equals it), `_dial_claim_age` (the claim age; `ss_age` reads
+  it). `_dial_claim_age` is an expression by default: the first retired age plus `_ss_off`
+  (WS, WM) or `_dial_claim_gap` (PS, PM), floored at 66 and capped at 70 (the `ss_bridge` avoid
+  rule), so it consumes no draw and every default draw is the one the template made before the
+  dial existed; an early-claim candidate replaces it with a range below 66 (`{uniform: [62.0,
+  63.9]}`), which overlaps BR `ss_bridge` (62-65). PS and PM add `_dial_claim_gap` (years from
+  the first retired age to the default claim); there the age in 2026 follows
   `_dial_ret_age`, so retiring at 56-58 draws ages 55-58 by itself. A UB household needs both
   (`_dial_ret_age` 56-58, `_dial_claim_gap` 12-13: UB fires in about half the draws); either
   alone leaves UB under 5%. Likewise UE in WS/WM: `_dial_ret_age` 50-54 alone runs every
@@ -434,7 +439,12 @@ resolution(lo, hi, integer) -> step;  snap(x, step) -> x on the step
   record fields too. `lo`, `hi` are the leaf's own range.
 - `value` evaluates an expression on one draw (record fields, helpers and screen functions);
   a condition counts as 1 or 0; None when it cannot be computed or is not a number.
-- `feeders` ranks every drawn helper by `|rho|`, Spearman's rank correlation (ties averaged;
+- `computed_dials` lists the cell templates' `_dial_` helpers that are expressions (kind
+  `expr`; `lo`, `hi` the span of their values over the unconstrained draws, rounded outward to
+  `resolution`: `_dial_claim_age` 66-68.9 in every template). They rank with the drawn helpers,
+  so an `ss_age` key dial infers `_dial_claim_age` (rho 1.0) on a template P1; once a candidate
+  draws one, `drawn` lists it instead.
+- `feeders` ranks every drawn helper (and computed dial) by `|rho|`, Spearman's rank correlation (ties averaged;
   0 when either side does not vary or fewer than three draws have both values) between the
   helper's draw and the expression, highest first. `key_helper` is the top entry when `|rho|`
   is at least `min_rho`.
@@ -482,8 +492,9 @@ Inputs:
   a cycle) comes back as a failed report with the check `sample`.
 
 **Key helper.** The helper that draws the key dial (`key_helper` in the report): the
-definition's `key_dial.helper_for(cell)` when the candidate draws it as a helper (source
-`definition`), else `feeders.key_helper` over the candidate's unconstrained draws, the top
+definition's `key_dial.helper_for(cell)` when the candidate draws it as a helper or computes
+it as a template dial (source `definition`), else `feeders.key_helper` over the candidate's
+unconstrained draws, the top
 feeder with `|rho|` of at least 0.5 (source `inferred`, with `rho`): a cell the map leaves out,
 or a candidate that computes the named helper (ES's P2 computes `_spend` from `_over`). Moves
 are written on its range; with none they are written on the dial.
@@ -600,9 +611,14 @@ none does, the move is the stop "ss_age cannot get below 64 (now 66): no drawn h
 field, drawn up to 10 whole numbers or twice its size past its range, puts it there in 200
 unconstrained draws; ss_age is the field expression min(70.0, max(66.0, _dial_ret_age + 1 +
 _dial_claim_gap)): stop rule 3, report it to the owner" (`out_of_reach` names the field
-expression when the dial reads a field). Every cell template clamps `ss_age` within 66-70 (the `ss_bridge` avoid rule), so a
-key dial `ss_age` below 66 cannot be reached in any template: `lint_definition` and `plan`
-report it before tuning (Typed tools). Results are cached (LRU of 64).
+expression when the dial reads a field; that example is a template whose `ss_age` is pinned to
+that expression, as the tests build one). In the cell templates `ss_age` reads
+`_dial_claim_age`, which the probe draws from 62 to 66 on every cell, so a key dial `ss_age < 64`
+is in reach ("set _dial_claim_age to 62-63.9 (now 66-68.9 from its expression)"). A helper
+that is a record field with a schema range, or equals one in at least 80% of draws
+(`_domain`: `ss_age` 62-70, `target_asset_mix` 2-7 in `output_schema.yaml`), has its probe
+windows and every band a move or `derive` writes on it clamped to that range, so no move asks
+for a claim at 61. Results are cached (LRU of 64).
 
 **Counting rejections once.** `sampler.sample` counts a failing constraint once per line that
 holds it, so a constraint written twice (a cause that repeats a template guard) was counted
@@ -846,7 +862,7 @@ its file name (`<CODE>/<CELL>_P<n>.yaml`) or its `permutation` (`LB-2-WS`).
 
 | tool | does |
 | --- | --- |
-| `lint_definition(code_or_path, scenarios=None)` | `definition.lint_path` on `<scenarios>/<CODE>.yaml` (a two-letter argument) or a YAML path, against the other definitions in the scenarios folder. Returns `definition`, `code`, `errors`, `warnings`; `ok` when there are no errors. A clean definition also gets a warning per cell whose template cannot put the key dial on its bad side (`_reach_warnings`, the reach probe plan uses: "PS: ss_age cannot get below 64 in the PS cell template ...; plan marks PS out_of_reach and it cannot be built (a question for the owner: the key dial, or the cell template)"). A code with no definition: `next` says to draft `<CODE>/definition.yaml` in the workspace and lint it (SKILL step 1). A clean draft (a file in the workspace, not `<scenarios>/<CODE>.yaml`): `next` says to stop and report (SKILL step 1), since the owner copies it to the scenarios folder and `plan` works only after that; else `plan` or `unpack`. |
+| `lint_definition(code_or_path, work=None, scenarios=None)` | `definition.lint_path` on `<scenarios>/<CODE>.yaml` (a two-letter argument) or a YAML path (a relative one read in the workspace), against the other definitions in the scenarios folder. Returns `definition`, `code`, `errors`, `warnings`; `ok` when there are no errors. A clean definition also gets a warning per cell whose template cannot put the key dial on its bad side (`_reach_warnings`, the reach probe plan uses: "PS: ss_age cannot get below 64 in the PS cell template ..." for a template that pins `ss_age`; plan marks PS out_of_reach and it cannot be built (a question for the owner: the key dial, or the cell template)"). A code with no definition: `next` says to draft `<CODE>/definition.yaml` in the workspace and lint it (SKILL step 1). A clean draft (a file in the workspace, not `<scenarios>/<CODE>.yaml`): `next` says to stop and report (SKILL step 1), since the owner copies it to the scenarios folder and `plan` works only after that; else `plan` or `unpack`. |
 | `plan(code, work=None, scenarios=None)` | Refuses a definition that does not lint clean. Returns `plan` (cell -> the slots the builder will make: P1, P2, P3, P5 on `slots.P5`, P7 on a composite's cell, P8), the target `catalog`, and the files `written` and `kept`; never overwrites. For each cell whose block no catalog holds yet, writes `<CODE>/<CELL>_P1.yaml` from the cell template (`cells.make_candidate`: every dial healthy; `permutation <CODE>-1-<CELL>`, `claim` the id, `persona` `catalog.cell_persona`), with a header naming the key dial, its line, healthy value, near-miss band and the cell's helper (`helper_for(cell)`, else the cell template's dial whose `moves` names the code, marked "(inferred)"). The header's last lines say what to do, and that in step 15 they and the `# Dials:` table give way to tuning notes while the round lines stay. A cell whose template cannot put the key dial on its bad side (`harness.reach` with the plan helper first finds nothing) is listed in `out_of_reach` (cell -> `harness.out_of_reach`'s reason) and its P1 header says "OUT OF REACH: ... Do not tune this cell" instead; that holds for a kept file too. `next` says to set that helper and add each cause (`_cause_steps`: a cause that every planned P1 already holds as a template guard with the same text is named as one to keep, once, never to add again or delete; one some P1s hold is added only to the others), then `sample` the file and do its `next` (SKILL step 7), then `measure` it (SKILL steps 6-8); with cells out of reach it adds "Stop rule 3 for <cells>: ... report their rows as not_built with that reason and ask the owner", which is the whole `next` when every cell is out of reach. An unknown code's `next` (as `lint_definition`'s and `derive`'s) says to draft `<CODE>/definition.yaml` in the workspace from `references/definition.md` and `examples/EX.yaml`, lint it, then stop and report (SKILL step 1); never to write `benchmark/scenarios/`. Writes `<CODE>/notes.md` (unless it exists): a fresh catalog (title, summary, `---`, then the code's section), or, when the definition's catalog file already exists, that file with the code's section appended after `---`. The section has `## <CODE>: <id>`, the cause, line and fix sentences, a prose placeholder comment, and per cell `### <CODE> <CELL>` with its BLOCK marker, per composite `### <CODE>-7-<CELL>: ...` with its COMPOSITE marker. When a catalog already holds some of the code's blocks, plan writes no P1 for those cells and no `notes.md`, and says to `unpack` (and to add markers for the cells that are new). |
 | `unpack(code, work=None, scenarios=None, overwrite=False)` | For a code a catalog already holds (its definition's catalog, else the first other `references/*.md` with its blocks; `claims.md` and `composites.md` never): `catalog.unpack` into a temporary folder, then copies only `<CODE>/*.yaml` into the workspace, keeping existing files unless `overwrite`. `notes.md` is the whole catalog with only this code's blocks turned into markers, so other scenarios' blocks stay as written. Copies into `<root>/sizes.json` the recorded sizes of the candidates it wrote and of kept candidates identical to the catalog's. Returns `catalog`, `written`, `kept`. |
 | `sample(path, n=5, seed=1, work=None, scenarios=None)` | `sampler.sample(candidate, n, seed)`, `n` held to 1-20. Returns `acceptance` (records over attempts), `rejected_by` (the three constraints that reject most attempts, as shares; a constraint written twice is counted once, `harness.count_once`, so no share is over 1) and per record: `age`, `salary`, `retirement_year`, `screen` (the key dial's expression first, then `SCREEN_VALUES`), and the generic test's steps from `rules.explain` (`fired`, `detail`, `would_fire` when it differs, `gate`, `causes`, `outcome`, `conditions`, `fix_ratio`, `depletion_age`, `shortfall`), or `error` for a record the engine cannot project. `ok` when any record was drawn. It judges nothing; its `next` applies SKILL step 7 when acceptance is under 0.05: a constraint among the top three of `rejected_by` whose `# guard` comment names the key helper and that is not one of the definition's causes is to be deleted, and no other line of `rejected_by` (then sample again); otherwise it names the top rejecting constraint with its kind and feeder (`harness.rejection`, as measure's acceptance move reads it) and says to delete nothing and `measure`. |
@@ -1055,9 +1071,10 @@ root as `/benchmark/work/`, the repository root as `/`); `plan` and `unpack` rep
 `workspace` as `/benchmark/work`. A `"<file>: cannot read ... (<parser message>)"` error about
 a file outside the workspace keeps only the line and column (`not valid YAML at line 4, column
 1; text not shown`), so a definition folder's file text never reaches the model; the agent's
-own workspace files keep the parser's excerpt. A clean `lint_definition` of a workspace draft
-gets `next` = stop and report for the owner to copy it to `benchmark/scenarios/<CODE>.yaml`
-(the kit's own `next`, `plan <CODE>`, would fail until then).
+own workspace files keep the parser's excerpt. `work` is bound, so `lint_definition` sees a
+workspace draft as a draft and its own `next` (stop and report for the owner to copy it to the
+definitions folder, `benchmark/scenarios/<CODE>.yaml` by default) reaches the model as the kit
+wrote it.
 
 **Models** (`config.py`). `SPEC_AGENT_MODEL` (`provider:model`, passed to `init_chat_model`
 with `SPEC_AGENT_MAX_TOKENS` and `SPEC_AGENT_TEMPERATURE` when set) or

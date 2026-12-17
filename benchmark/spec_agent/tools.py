@@ -54,10 +54,6 @@ NEXT = {
     DEFINITION: f"pass a two-letter code (LB), or a definition file under {WORK_MOUNT} "
     f"(<CODE>/definition.yaml), /{SCENARIOS}/ or /{EXAMPLES}/",
 }
-DRAFT_NEXT = (
-    "stop and report: the draft lints clean; the owner copies it to "
-    f"/{SCENARIOS}/{{code}}.yaml, and plan {{code}} works only after that"
-)
 _CODE = re.compile(r"[A-Za-z]{2}")  # a two-letter code, as lint_definition takes it
 _SPEC = re.compile(r"([A-Z]{2})-(\d)-([A-Z]{2}(?:-[A-Z]+)?)_record_params")  # a built spec
 _SLOT_FILE = re.compile(r"(\w+)/([\w-]+)_P([23])\.yaml")  # a P2 or P3 candidate
@@ -197,10 +193,6 @@ class Paths:
             raise Refused(f"no candidate file {self.show(path)}", self._missing(path, root))
         return str(path)
 
-    def in_work(self, value: str) -> bool:
-        """Whether a ``to_kit`` result is a file in the workspace (not a code)."""
-        return Path(value).is_absolute() and _inside(Path(value).resolve(), self.work.resolve())
-
     def _next(self, kind: str, path: Path) -> str:
         """What to pass instead of a refused path: for a built spec, the workspace candidate
         it comes from."""
@@ -288,17 +280,13 @@ def make_tool(
 
     def run(**kwargs: Any) -> str:
         try:
-            draft = False  # a definition drafted in the workspace, not yet in the scenarios
             for key, kind in PATH_ARGS.items():
                 if kwargs.get(key) is not None:
                     kwargs[key] = paths.to_kit(kwargs[key], kind)
-                    draft = kind == DEFINITION and paths.in_work(kwargs[key])
             with _LOCK:
-                result = fn(**kwargs, **bound)
+                result = fn(**kwargs, **bound)  # work bound: the kit sees a draft as a draft
             if isinstance(result, dict) and "workspace" in result:
                 result["workspace"] = WORK_MOUNT.rstrip("/")
-            if draft and result.get("ok"):
-                result["next"] = DRAFT_NEXT.format(code=result.get("code") or "<CODE>")
             return json.dumps(paths.clean(result))
         except Refused as e:
             return _error(str(e), e.next)

@@ -387,7 +387,14 @@ def test_tool_paths_map_to_the_workspace_and_the_definitions(tmp_path):
     tools = {t.name: t for t in agent_tools.make_tools(work)}
     linted = json.loads(tools["lint_definition"].invoke({"code_or_path": "QQ/definition.yaml"}))
     assert linted["ok"] and linted["definition"] == "/benchmark/work/QQ/definition.yaml"
-    assert linted["next"] == agent_tools.DRAFT_NEXT.format(code="QQ")
+    # the kit's own next, kept: work is bound, so the kit sees the workspace file as a draft and
+    # names the configured definitions folder (here outside the repository) as the owner's target
+    target = (kit.scenarios_dir() / "QQ.yaml").resolve()
+    assert linted["next"] == (
+        "stop and report (SKILL step 1): the draft lints clean; the owner copies it to "
+        f"{target}, and plan QQ works only after that"
+    )
+    assert str(work) not in linted["next"]
     committed = json.loads(tools["lint_definition"].invoke({"code_or_path": "TB"}))
     assert committed["next"].startswith("plan TB")  # only a workspace draft stops the run
     bad = json.loads(tools["sample"].invoke({"path": "TB/WS_P1.yaml", "n": "lots"}))

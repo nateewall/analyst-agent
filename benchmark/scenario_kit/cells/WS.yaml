@@ -1,7 +1,8 @@
 # TEMPLATE-WS  base household for the working-single cell (persona working_single).
 # Single, 30-50 in 2026, salary 60k-150k (the cell's range), works to 64-67 and claims Social
-# Security 0-0.9 years after the first retired age, never before 66 nor after 70, so
-# bridge_years() <= 1 and the ss_bridge avoid rule (ss_age 66 or later) both hold.
+# Security at _dial_claim_age (ss_age reads it): by default 0-0.9 years after the first retired
+# age, never before 66 nor after 70, so bridge_years() <= 1 and the ss_bridge avoid rule
+# (ss_age 66 or later) both hold.
 # Healthy by default: every dial is drawn from its healthy band (table below), so no shortfall
 # cause fires and the median path lasts to the planning year in nearly every draw.
 # Measured (light checker, 300 draws x seeds 1-3): acceptance 0.94-0.98; LS, ES, LB, UB, UE
@@ -26,6 +27,10 @@
 #   saving above the deferral limits goes to taxable, so savings_rate() equals _dial_save.
 # - Social Security: a bend-point PIA (2026 bend points 1,286 / 7,749, wages capped at 15,375
 #   a month) on 78-95% of today's pay, times claim_factor(ss_age).
+# - Claim age: ss_age reads _dial_claim_age, by default the first retired age plus _ss_off,
+#   floored at 66 and capped at 70: the claims.md ss_bridge avoid rule (BR ss_bridge fires when
+#   ss_age is 62-65 and claiming at 70 raises the objective). An early-claim scenario sets it
+#   below 64 (62-63.9), which overlaps ss_bridge.
 # - Balance: _dial_bal times the age multiple times salary, split 5-15% taxable, 0-6% Roth,
 #   1-4% HSA when the HSA is used and the rest pre-tax, so balance_ratio() equals _dial_bal.
 # - Retirement spending: _dial_spend times salary, health included, so spending_ratio()
@@ -42,6 +47,7 @@
 #   _dial_spend     | retirement spending / salary, health in   | 0.64-0.74       | ES: spending_ratio() > 0.80 and savings_need_ratio() > 0.45
 #   _dial_bal       | balance / age multiple                    | 0.85-1.00       | LB: balance_ratio() < 0.75
 #   _dial_ret_age   | last working age                          | 64-67           | UE: retirement_age() < 55 (the claim stays at 66+, so an early exit also opens UB's bridge_years() >= 3)
+#   _dial_claim_age | Social Security claim age (ss_age)        | follows the retired age, 66-70 | BR ss_bridge fires at 62-65; an early-claim scenario sets it below 64 (ss_age < 64)
 permutation: TEMPLATE-WS
 claim: template
 persona: working_single
@@ -51,6 +57,7 @@ helpers:
   _age: {uniform_int: [30, 50]}                # age in 2026
   _dial_ret_age: {uniform_int: [64, 67]}       # last working age (UE line: separation before 55)
   _ss_off: {uniform: [0.0, 0.9]}               # claims 0-0.9 years after the first retired age, within 66-70
+  _dial_claim_age: {expr: "min(70.0, max(66.0, _dial_ret_age + 1 + _ss_off))"}   # claim age, ss_age's units: 66-70 by default (BR ss_bridge fires at 62-65)
   _career: {uniform: [0.78, 0.95]}             # career-average earnings against today's pay
   _aime: {expr: "min(salary * _career / 12, 15375)"}
   _pia: {expr: "12 * (0.9 * min(_aime, 1286) + 0.32 * max(0, min(_aime, 7749) - 1286) + 0.15 * max(0, _aime - 7749))"}
@@ -74,7 +81,7 @@ fields:
   planning_year: {expr: "birth_year + 95"}
   birth_year: {expr: "2026 - _age"}
   spouse_birth_year: {fixed: null}
-  ss_age: {expr: "min(70.0, max(66.0, _dial_ret_age + 1 + _ss_off))"}
+  ss_age: {expr: "_dial_claim_age"}
   state: {choice: [TX, FL, NV, WA, TN]}
   filing_status: {fixed: single}
   target_asset_mix: {uniform_int: [3, 5]}
@@ -90,7 +97,7 @@ fields:
   balance_roth: {expr: "_roth_sh * _tb"}
   contribution_roth: {expr: "min(_d * salary, _cap) - contribution_pre"}   # the part the pre-tax limit (or the Roth catch-up rule) will not take
   backdoor_roth_available: {choice: [true, false], weights: [0.7, 0.3]}
-  annuity_ok: {choice: [true, false]}          # equal odds (global default 0.8/0.2) keeps income_floor_gap low
+  annuity_ok: {choice: [true, false]}          # equal odds (global 0.8/0.2) keeps income_floor_gap low at a 66+ claim
   profit_share_percent: {fixed: 0}
   match_percent: {expr: "_r - _d"}
   balance_hsa: {expr: "_hsa_on * _hsa_sh * _tb"}

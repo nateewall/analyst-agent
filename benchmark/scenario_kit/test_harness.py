@@ -820,25 +820,34 @@ def test_trimming_a_long_report_keeps_the_first_move_whole():
 # ---------------------------------------------------------------- trial findings
 
 
-def ec_defs(defs, helper=None):
+def ec_defs(defs, helper=None, healthy=66):
     """The early-claim scenario a trial drafted (claims Social Security at 62 or 63, within a
-    year of retiring): its key dial is the field ss_age, which every cell template holds
-    within 66-70, and its second cause repeats the templates' UB guard bridge_years() <= 1."""
+    year of retiring): its key dial is the field ss_age, which the cell templates read from
+    _dial_claim_age (66-70 by default), and its second cause repeats the templates' UB guard
+    bridge_years() <= 1."""
     data = yaml.safe_load(EXAMPLE.read_text())
     data.update(code="EC", id="early_claim", title="Early claim", catalog="early_claim.md")
     data.update(personas=["pre_retiree_single"], cells=["PS"], isolation="ss_age >= 66")
     data.update(cause=["ss_age < 64", "bridge_years() <= 1"], slots={"P5": "PS", "P8": "ss_age"})
     data["fixes"] = [{"kind": "claim_age", "amount": 67}]
-    kd = {"expr": "ss_age", "line": 64, "bad_side": "below", "healthy": 66, "near_miss": [64, 65]}
+    kd = {"expr": "ss_age", "line": 64, "bad_side": "below", "healthy": healthy}
+    kd["near_miss"] = [64, 65]
     data["key_dial"] = {**kd, **({"helper": helper} if helper else {})}
     data["opportunities"] = [{"action": "delay_claim", "years": ["claim_year", "birth_year + 67"]}]
     return {**defs, "EC": D.Definition.model_validate(data)}
 
 
-def ec_candidate(ret_age, floor=66.0):
+def pinned(params: dict) -> dict:
+    """A candidate as the cell templates were before _dial_claim_age: ss_age is the field
+    expression min(70.0, max(66.0, ...)) itself, which no drawn helper moves under 66."""
+    params["fields"]["ss_age"] = params["helpers"].pop("_dial_claim_age")
+    return params
+
+
+def ec_candidate(ret_age, floor=66.0, pin=False):
     """EC's PS P1 as the trial edited it: _dial_ret_age on its bad side and the two causes
-    added (the second one twice: the template's guard and the cause), ss_age floored at
-    ``floor``."""
+    added (the second one twice: the template's guard and the cause), the claim-age dial's
+    expression floored at ``floor``; with ``pin``, ss_age holds that expression itself."""
     text = cells.make_candidate(
         "PS",
         {"_dial_ret_age": ret_age},
@@ -848,9 +857,9 @@ def ec_candidate(ret_age, floor=66.0):
     )
     params = yaml.safe_load(text)
     params["constraints"].insert(0, "bridge_years() <= 1")  # make_candidate dropped the guard
-    expr = params["fields"]["ss_age"]["expr"]
-    params["fields"]["ss_age"]["expr"] = expr.replace("max(66.0,", f"max({floor},")
-    return params
+    expr = params["helpers"]["_dial_claim_age"]["expr"]
+    params["helpers"]["_dial_claim_age"]["expr"] = expr.replace("max(66.0,", f"max({floor},")
+    return pinned(params) if pin else params
 
 
 def test_count_once_divides_a_constraint_written_twice():
@@ -859,13 +868,17 @@ def test_count_once_divides_a_constraint_written_twice():
 
 
 def test_a_key_dial_no_helper_can_reach_is_a_stop(defs, engine):
-    """Trial: EC's ss_age is min(70.0, max(66.0, ...)) in the PS template, so no helper puts it
-    under 64. The acceptance move says so and stops (not "lower ss_age by about 4", which the
-    trial applied to _dial_ret_age twice to no effect), and a constraint written twice rejects
-    100%, not 200%."""
+    """Trial: EC's ss_age was min(70.0, max(66.0, ...)) in the PS template (before
+    _dial_claim_age), so no helper put it under 64. The acceptance move says so and stops (not
+    "lower ss_age by about 4", which the trial applied to _dial_ret_age twice to no effect),
+    and a constraint written twice rejects 100%, not 200%."""
     mine = ec_defs(defs)
     report = harness.measure(
-        ec_candidate({"uniform_int": [58, 59]}), "P1", engine=engine, definitions=mine, **FAST
+        ec_candidate({"uniform_int": [58, 59]}, pin=True),
+        "P1",
+        engine=engine,
+        definitions=mine,
+        **FAST,
     )
     assert [f["check"] for f in report["failed"]] == ["acceptance"]
     assert report["next_moves"] == [
@@ -875,9 +888,69 @@ def test_a_key_dial_no_helper_can_reach_is_a_stop(defs, engine):
         "expression min(70.0, max(66.0, _dial_ret_age + 1 + _dial_claim_gap)): stop rule 3, "
         "report it to the owner"
     ]
-    template = cells.load_template("PS")
+    template = pinned(cells.load_template("PS"))
     assert harness.reach(template, mine["EC"].key_dial, first=("_dial_ret_age",)) is None
     assert harness.reach(template, defs["UB"].key_dial)["helper"] == "_dial_ret_age"
+
+
+@pytest.mark.parametrize("cell", cells.CELLS)
+def test_the_claim_age_dial_puts_an_early_claim_in_reach_of_every_template(defs, cell):
+    """ss_age reads _dial_claim_age, so an early claim (ss_age < 64) is in reach of every cell
+    template: helper inference picks the dial (an expression helper that equals ss_age, rho
+    1), and the reach probe draws it inside ss_age's record-schema range (62-70) and finds it
+    under 64. UB's bridge_years() still infers _dial_ret_age."""
+    ec = ec_defs(defs)["EC"]
+    template = cells.load_template(cell)
+    key = harness._key_helper(ec, cell, template)
+    assert key == {
+        "helper": "_dial_claim_age",
+        "source": "inferred",
+        "rho": 1.0,
+        "range": [66.0, 68.9],
+    }
+    assert harness._in_units(template, ec.key_dial, "_dial_claim_age")
+    assert harness._domain(template, ec.key_dial, "_dial_claim_age") == (62.0, 70.0)
+    assert harness._domain(template, ec.key_dial, "_dial_ret_age") is None
+    found = harness.reach(template, ec.key_dial)
+    assert found["helper"] == "_dial_claim_age" and found["window"] == [62.0, 66.0]
+    assert found["info"] == {"kind": "expr", "lo": 66.0, "hi": 68.9, "integer": False}
+    assert 62.0 <= found["band"][0] < found["band"][1] <= 64.0 and found["share"] > 0.3
+    assert harness.reach(template, ec.key_dial, first=("_dial_ret_age",)) is not None
+    if cell in ("PS", "PM"):
+        assert harness._key_helper(defs["UB"], cell, template)["helper"] == "_dial_ret_age"
+
+
+def test_a_move_on_an_ss_age_key_dial_sets_the_claim_age_dial_in_ss_age_units(defs, engine):
+    """EC's P1 straight from the PS template (every dial healthy, its cause added): measure's
+    move names _dial_claim_age with a range in ss_age's units, held inside the record
+    schema's 62-70 (P1 sits past the line by the margin: 64 - 2 = 62, or 63 with healthy 65),
+    and says the dial is now its expression. Once the range is set, the near-miss move puts
+    the dial on the band itself."""
+    cand = cells.make_candidate(
+        "PS", None, ["ss_age < 64"], permutation="EC-1-PS", claim="early_claim"
+    )
+    for healthy, setting in ((66, "62"), (65, "62-63")):
+        mine = ec_defs(defs, healthy=healthy)
+        report = harness.measure(
+            yaml.safe_load(cand), "P1", engine=engine, definitions=mine, **FAST
+        )
+        assert report["key_helper"]["helper"] == "_dial_claim_age"
+        assert _moves(report)["acceptance"] == (
+            'acceptance 0 < 0.05: "ss_age < 64" rejects 100% (EC cause) because ss_age sits on '
+            f"the healthy side (p50 66.2; bad below 64): first set _dial_claim_age to {setting} "
+            "(now 66-68.9 from its expression), so ss_age sits below 64"
+        )
+    set_ = cells.make_candidate(
+        "PS",
+        {"_dial_claim_age": {"uniform": [62.0, 63.9]}},
+        ["ss_age < 64"],
+        permutation="EC-3-PS",
+        claim="early_claim",
+    )
+    run = harness._Run(mine["EC"], mine, "PS", "P3", engine, yaml.safe_load(set_))
+    assert harness._band_on_helper(run, mine["EC"].key_dial, "_dial_claim_age", [64, 65]) == (
+        "set _dial_claim_age to the near-miss band 64-65 (now 62-63.9)"
+    )
 
 
 def test_a_dial_no_draw_reaches_names_the_helper_a_probe_moves(defs, engine):
@@ -912,8 +985,8 @@ def test_a_cause_that_repeats_a_guard_is_a_cause_not_a_guard(defs, engine):
 
 
 def test_a_leak_whose_quiet_rule_contradicts_a_cause_is_a_stop(defs, engine):
-    """With ss_age floored at 62 (a template change), EC fires on claims at 62-63, and the
-    light checker's ss_bridge fires in every draw. Its catalog rule ss_age >= 66 contradicts
+    """With the claim-age dial floored at 62, EC fires on claims at 62-63, and the light
+    checker's ss_bridge fires in every draw. Its catalog rule ss_age >= 66 contradicts
     EC's cause ss_age < 64: the move stops instead of naming it."""
     mine = ec_defs(defs)
     report = harness.measure(
@@ -924,10 +997,116 @@ def test_a_leak_whose_quiet_rule_contradicts_a_cause_is_a_stop(defs, engine):
         **FAST,
     )
     assert report["leaks"]["ss_bridge"] == 1.0
-    assert _moves(report)["leak:ss_bridge"] == (
+    assert report["key_helper"]["helper"] == "_dial_claim_age"
+    # the twin (the dial in 64-65) fails too; the report keeps the first moves that fit
+    assert [f["check"] for f in report["failed"]][1] == "leak:ss_bridge"
+    assert report["next_moves"][1] == (
         'ss_bridge fires 100% (max 30%): its quiet rule ss_age >= 66 contradicts "ss_age < '
         '64": stop rule 3, report ss_bridge 100% to the owner'
     )
     assert harness._contradicts(["ss_age < 64"], "ss_age >= 64") == "ss_age < 64"
     assert harness._contradicts(["ss_age <= 64"], "ss_age >= 64") is None
     assert harness._contradicts(["savings_rate() < 0.15"], "ss_age >= 66") is None
+
+
+def ec_on_floor(defs, cell="PS"):
+    """EC with a P1 success level, on one cell, and its P1 from the cell template with the
+    claim-age dial fixed at 62, the floor of ss_age's 62-70 (the trial's PS round 3), its
+    cause added and every template guard kept."""
+    data = ec_defs(defs, helper="_dial_claim_age", healthy=65)["EC"].model_dump()
+    data["levels"] = [{"metric": "success_probability", "stat": "p50", "max": 0.6, "slots": ["P1"]}]
+    data.update(cells=[cell], slots={"P5": cell, "P8": "ss_age"})
+    data["personas"] = [{"PS": "pre_retiree_single", "WS": "working_single"}[cell]]
+    params = cells.load_template(cell)
+    params.update(permutation=f"EC-1-{cell}", claim="early_claim")
+    params["helpers"]["_dial_claim_age"] = {"fixed": 62}
+    params["constraints"].append("ss_age < 64")
+    return {**defs, "EC": D.Definition.model_validate(data)}, params
+
+
+FLOOR = (
+    "_dial_claim_age already draws ss_age at 62, the floor of its 62-70 in the record schema, "
+    "so ss_age can go no further below 64"
+)
+
+
+def test_a_key_dial_at_its_fields_floor_gets_a_selector_never_a_move_past_it(defs, engine):
+    """Trial (EC): with _dial_claim_age at 62 the fire and acceptance moves said "lower ss_age
+    by about 1" (to 61, under the record schema's 62), and the level move "no key helper moves
+    it". The fire move now names the outcome selector, the level move the stop, and no move
+    leaves the field's range."""
+    mine, params = ec_on_floor(defs)
+    report = harness.measure(params, "P1", engine=engine, definitions=mine, **FAST)
+    assert report["failed"][0]["check"] == "fire_rate"
+    assert report["next_moves"][0] == (
+        f"fire_rate 0.083 < 0.8; 100% of misses last to planning_year, and {FLOOR}: add the "
+        "constraint median_depletion_year() <= birth_year + 92"
+    )
+    assert not any("lower ss_age" in m or "to 61" in m for m in report["next_moves"])
+    run = harness._Run(mine["EC"], mine, "PS", "P1", engine, params)
+    run.key = harness._key_helper(mine["EC"], "PS", params)
+    assert harness._pinned(run, mine["EC"].key_dial, "_dial_claim_age") == FLOOR
+    level = {"check": "level:success_probability.p50", "value": 0.71, "max": 0.6}
+    assert harness._move_level(harness._Ctx(run, report, level)) == (
+        f"success_probability.p50 = 0.71 is outside its level, and {FLOOR}: stop rule 3"
+    )
+    params["helpers"]["_dial_claim_age"] = {"uniform": [62.5, 63.5]}  # off the floor
+    run = harness._Run(mine["EC"], mine, "PS", "P1", engine, params)
+    assert harness._pinned(run, mine["EC"].key_dial, "_dial_claim_age") is None
+
+
+def test_a_selector_the_floored_dial_cannot_meet_narrows_the_household(defs, engine):
+    """Trial (EC WS): the selector at birth_year + 94 rejected 99% with the claim at 62, and
+    the move asked for ss_age 61. It now names the household slice where the selector passes
+    (stated, as on P2); the second isolation line it then trips (ES's savings_need_ratio(),
+    not ES's key dial) names its feeder's passing band, or a stop when that band is a sliver,
+    never _dial_spend moved up toward ES's line."""
+    mine, params = ec_on_floor(defs, "WS")
+    params["constraints"].append("median_depletion_year() <= birth_year + 94")
+    report = harness.measure(params, "P1", engine=engine, definitions=mine, **FAST)
+    assert report["next_moves"] == [
+        'acceptance 0 < 0.05: "median_depletion_year() <= birth_year + 94" rejects 99% (outcome '
+        f"selector): the draws with ss_age below 64 last, and {FLOOR}; it passes 2.9x as often "
+        "at _dial_spend 0.71-0.74: draw _dial_spend from 0.71-0.74 (now 0.64-0.74) and add the "
+        "header line \"# Narrowing, stated: _dial_spend 0.71-0.74 because 'median_depletion_year"
+        "() <= birth_year + 94' passes there.\""
+    ]
+    params["helpers"]["_dial_spend"] = {"uniform": [0.71, 0.74]}
+    report = harness.measure(params, "P1", engine=engine, definitions=mine, **FAST)
+    move = report["next_moves"][0]
+    assert '"savings_need_ratio() <= 0.42" rejects' in move and "(ES isolation): " in move
+    assert "salary feeds it" in move and "set _dial_spend" not in move
+    run = harness._Run(mine["EC"], mine, "WS", "P1", engine, params)
+    es = defs["ES"].key_dial
+    assert not harness._goes(run, es, "_dial_spend", (0.73, 0.76), "healthy")
+    assert harness._goes(run, es, "_dial_spend", (0.65, 0.68), "healthy")
+
+
+def test_a_catalog_quiet_edit_that_does_not_quiet_the_leak_is_not_offered(ws, defs, engine):
+    """Trial (EC): income_floor_gap fired in 63-100% of early claims and the move said "fix
+    annuity_ok at false", but that test's fix delays the claim to 70 first, so the draws with
+    annuity_ok false fire it as often. A catalog edit whose draws fire at least 0.8 times the
+    leak rate is dropped, and so is a constraint almost no draw holds (it would reject nearly
+    all of them); with none left the move is a stop. ES-2-PS-H, where annuity_ok false
+    halves the leak, keeps that edit (the sweep's one failing candidate)."""
+    mine, params = ec_on_floor(defs)
+    params["helpers"]["_dial_claim_age"] = {"uniform": [62.0, 63.9]}
+    run = harness._Run(mine["EC"], mine, "PS", "P1", engine, params)
+    records, run.attempts, run.failures = harness._draw(params, 30, (1, 2))
+    run.key = harness._key_helper(mine["EC"], "PS", params)
+    harness._measure_records(run, records)
+    rate = sum("income_floor_gap" in r["leaks"] for r in run.rows) / len(run.rows)
+    idle, n = harness._quiet_share(run, "income_floor_gap", "fix annuity_ok at false")
+    assert n >= harness.QUIET_ROWS and idle >= harness.QUIET_KEEP * rate
+    assert harness._quiet_share(run, "income_floor_gap", "draw salary from 1-2") == (None, 0)
+    check = {"check": "leak:income_floor_gap", "value": round(rate, 3), "max": 0.3}
+    move = harness._move_leak(harness._Ctx(run, {}, check))
+    assert "fix annuity_ok at false" not in move.split("leave it firing here")[0], move
+    assert move.endswith(f"stop rule 3, report income_floor_gap {harness._pct(rate)} to the owner")
+    es = yaml.safe_load((ws / "ES/PS-H_P2.yaml").read_text())
+    es_run = harness._Run(defs["ES"], defs, "PS-H", "P2", engine, es)
+    records, es_run.attempts, es_run.failures = harness._draw(es, 80, (1, 2, 3))
+    harness._measure_records(es_run, records)
+    most = sum("income_floor_gap" in r["leaks"] for r in es_run.rows) / len(es_run.rows)
+    kept, n = harness._quiet_share(es_run, "income_floor_gap", "fix annuity_ok at false")
+    assert n >= harness.QUIET_ROWS and kept < harness.QUIET_KEEP * most
