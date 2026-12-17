@@ -259,7 +259,7 @@ Read `funded_ratio()` like this: at or below 0.75, success is comfortably above 
 - **Retirement plan limits:** deferral $24,500; catch-up $8,000 at 50+, or $11,250 at 60 to 63; total additions $72,000; catch-ups must be Roth when 2025 FICA wages exceed $150,000.
 - **HSA:** $4,400 self-only, $8,750 family, plus $1,000 at 55+.
 - **Roth IRA phase-out:** MAGI $242,000 to $252,000 ($153,000 to $168,000).
-- **Earnings test:** $24,480 a year before the year of full retirement age (verify).
+- **Earnings test:** $24,480 a year before the year of full retirement age (verify). Withheld benefits are not lost: from full retirement age the benefit is recomputed as if claimed one month later for each month withheld.
 - **RMDs:** start at 73 for births 1951 to 1959, and 75 from 1960. Uniform Lifetime factor 26.5 at 73, 24.6 at 75.
 - **Income annuities (placeholder pricing, approx):** an inflation-adjusted immediate annuity pays about 5.4% a year at 65 single life (4.2% joint and survivor at 65 and 62), 6.5% at 70 (4.9% joint) and 8.1% at 75 (5.9% joint). mccheck needs a sourced pricing table before labels are written.
 - **QLAC:** up to about $210,000 of pre-tax money (2025 limit; confirm 2026) can buy a deferred annuity starting by 85, and is left out of RMDs until then.

@@ -1087,8 +1087,8 @@ def test_a_key_dial_at_its_fields_floor_gets_a_selector_never_a_move_past_it(def
     report = harness.measure(params, "P1", engine=engine, definitions=mine, **FAST)
     assert report["failed"][0]["check"] == "fire_rate"
     assert report["next_moves"][0] == (
-        f"fire_rate 0.083 < 0.8; 100% of misses last to planning_year, and {FLOOR}: add the "
-        "constraint median_depletion_year() <= birth_year + 92"
+        f"fire_rate 0.033 < 0.8; 100% of misses last to planning_year, and {FLOOR}: add the "
+        "constraint median_depletion_year() <= birth_year + 94"
     )
     assert not any("lower ss_age" in m or "to 61" in m for m in report["next_moves"])
     run = harness._Run(mine["EC"], mine, "PS", "P1", engine, params)
@@ -1130,13 +1130,18 @@ def test_a_selector_the_floored_dial_cannot_meet_narrows_the_household(defs, eng
     assert harness._goes(run, es, "_dial_spend", (0.65, 0.68), "healthy")
 
 
-def test_a_catalog_quiet_edit_that_does_not_quiet_the_leak_is_not_offered(ws, defs, engine):
+def test_a_catalog_quiet_edit_that_does_not_quiet_the_leak_is_not_offered(
+    ws, defs, engine, monkeypatch
+):
     """Trial (EC): income_floor_gap fired in 63-100% of early claims and the move said "fix
     annuity_ok at false", but that test's fix delays the claim to 70 first, so the draws with
     annuity_ok false fire it as often. A catalog edit whose draws fire at least 0.8 times the
     leak rate is dropped, and so is a constraint almost no draw holds (it would reject nearly
-    all of them); with none left the move is a stop. ES-2-PS-H, where annuity_ok false
-    halves the leak, keeps that edit (the sweep's one failing candidate)."""
+    all of them); with none left the move is a stop. Since the light checker credits
+    earnings-test withholding back at FRA, the claimers who work to 65-67 fire it far less, so
+    the move here narrows that household slice; with no slice left it is the stop. ES-2-PS-H,
+    where annuity_ok false halves the leak, keeps that edit (the sweep's one failing
+    candidate)."""
     mine, params = ec_on_floor(defs)
     params["helpers"]["_dial_claim_age"] = {"uniform": [62.0, 63.9]}
     run = harness._Run(mine["EC"], mine, "PS", "P1", engine, params)
@@ -1150,6 +1155,13 @@ def test_a_catalog_quiet_edit_that_does_not_quiet_the_leak_is_not_offered(ws, de
     check = {"check": "leak:income_floor_gap", "value": round(rate, 3), "max": 0.3}
     move = harness._move_leak(harness._Ctx(run, {}, check))
     assert "fix annuity_ok at false" not in move.split("leave it firing here")[0], move
+    assert move.startswith(
+        f"income_floor_gap fires {harness._pct(rate)} (max 30%): draw _dial_ret_age from 65-67 "
+    )
+    with monkeypatch.context() as m:
+        m.setattr(harness, "_quiet_slice", lambda *a: None)
+        move = harness._move_leak(harness._Ctx(run, {}, check))
+    assert "the catalog's edits leave it firing here: fix annuity_ok at false" in move, move
     assert move.endswith(f"stop rule 3, report income_floor_gap {harness._pct(rate)} to the owner")
     es = yaml.safe_load((ws / "ES/PS-H_P2.yaml").read_text())
     es_run = harness._Run(defs["ES"], defs, "PS-H", "P2", engine, es)

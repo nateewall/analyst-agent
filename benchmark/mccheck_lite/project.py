@@ -102,10 +102,11 @@ def project(rec: dict, opt: Options | None = None) -> Result:
         "p2": share if married and share > 0 else 0.0,
     }
     claim_year = {"p1": math.floor(b1 + claim_age), "p2": math.floor((b2 or b1) + claim_age)}
+    born = {"p1": b1, "p2": b2}
+    months_held = {"p1": 0, "p2": 0}  # benefit months the earnings test has withheld so far
 
     def age(p, y):
-        b = b1 if p == "p1" else b2
-        return None if b is None else y - b
+        return None if born[p] is None else y - born[p]
 
     people = ["p1", "p2"] if married else ["p1"]
     rule55 = ret_year - b1 >= 55
@@ -171,13 +172,16 @@ def project(rec: dict, opt: Options | None = None) -> Result:
         for p in people:
             if y >= claim_year[p]:
                 ben = ss_base * ss_split[p]
-                if (
-                    wages[p] > R.EARNINGS_TEST
-                    and working
-                    and age(p, y) < R.fra(b1 if p == "p1" else b2)
-                ):
+                before_fra = age(p, y) < R.fra(born[p])
+                if months_held[p] and not before_fra:
+                    # From FRA, SSA pays the benefit as if claimed one month later for each
+                    # month withheld, so withheld benefits come back as a higher benefit.
+                    credited = R.credited_claim_age(claim_age, months_held[p], born[p])
+                    ben *= R.claim_factor(credited, born[p]) / R.claim_factor(claim_age, born[p])
+                if wages[p] > R.EARNINGS_TEST and working and before_fra:
                     w = min(ben, (wages[p] - R.EARNINGS_TEST) / 2)
                     withheld += w
+                    months_held[p] += R.months_withheld(w, ben)
                     ben -= w
                 ss += ben
         rmd = pre / R.ult(a1) if a1 >= R.rmd_start_age(b1) and pre > 0 else 0.0

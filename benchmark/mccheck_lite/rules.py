@@ -6,6 +6,8 @@ the non-indexed ones (Social Security taxation, NIIT, the senior deduction) shri
 inflation each year.
 """
 
+import math
+
 INFLATION = 0.025
 
 # Ordinary brackets, IRS Rev. Proc. 2025-32: (upper bound of taxable income, rate).
@@ -176,6 +178,22 @@ def claim_factor(claim_age: float, birth_year: int) -> float:
     first = min(early, 36)
     rest = max(0, early - 36)
     return 1 - first * (5 / 9) / 100 - rest * (5 / 12) / 100
+
+
+def months_withheld(withheld: float, benefit: float) -> int:
+    """Monthly checks the earnings test stops in a year. SSA withholds whole checks, so
+    ``withheld`` dollars of a yearly ``benefit`` stop ceil(withheld / monthly benefit), at most 12
+    (rounded first, so float noise on an exact number of checks does not add one)."""
+    if withheld <= 0:
+        return 0
+    return min(12, math.ceil(round(withheld / (benefit / 12), 9)))
+
+
+def credited_claim_age(claim_age: float, months: int, birth_year: int) -> float:
+    """The claiming age SSA pays from full retirement age after the earnings test withheld
+    ``months`` of benefits: each withheld month counts as a month of later claiming, never past
+    FRA (the adjustment of the reduction factor). A claim at or after FRA is unchanged."""
+    return max(claim_age, min(claim_age + months / 12, fra(birth_year)))
 
 
 def catch_up(age: int) -> int:

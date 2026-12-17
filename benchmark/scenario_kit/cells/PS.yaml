@@ -24,7 +24,7 @@
 #   _dial_bal 0.55-0.72 and median_depletion_year() at birth_year + 89 to 94, LS 75% and LB 91%
 #   (acceptance 15%).
 # - _dial_spend 0.93-1.00: ES 100%.
-# - _dial_bal 0.35-0.62: LB 44%; adding median_depletion_year() at birth_year + 88 to 94, LB 90%
+# - _dial_bal 0.35-0.62: LB 53%; adding median_depletion_year() at birth_year + 88 to 94, LB 90%
 #   (acceptance 20%).
 # - _dial_ret_age 56-58 (claims at 66): UB 3% (median_shortfall 99%, mostly after claim + 5).
 #   _dial_claim_gap 4-5 alone: UB 0% (a bridge of at most 5 years after a 64-67 exit is

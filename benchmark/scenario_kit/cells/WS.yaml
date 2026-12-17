@@ -13,7 +13,7 @@
 # - _dial_save 0.03-0.09: LS 37%; adding median_depletion_year() <= birth_year + 90, LS 99%
 #   (acceptance 20%).
 # - _dial_spend 0.93-1.00: ES 70%.
-# - _dial_bal 0.05-0.45: LB 32%; adding median_depletion_year() at birth_year + 85 to 92, LB 97%
+# - _dial_bal 0.05-0.45: LB 35%; adding median_depletion_year() at birth_year + 85 to 92, LB 98%
 #   (acceptance 17%).
 # - _dial_ret_age 50-54: median_shortfall 100% but UE only 8% (UB 9%): a household on track for
 #   64-67 runs out too early for working to 55 to halve the shortfall. With the UE catalog's
