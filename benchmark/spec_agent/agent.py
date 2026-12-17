@@ -48,12 +48,22 @@ CELL_TUNER = "cell-tuner"
 CELL_TUNER_TOOLS = ("measure", "sample", "derive")
 GENERAL_PURPOSE = "general-purpose"  # the name deepagents' default subagent has
 WRITING_TOOLS = ("assemble", "build")  # the typed tools that write outside the workspace
-UNREADABLE = ("/.git/**", "/.venv/**", "/**/.env", "/**/.env.*")
+# Never read, at any depth: .git and .venv folders and every name that starts with .env (.env,
+# .env.local, .envrc, an .env.d folder), the names the typed tools refuse (tools._hidden).
+UNREADABLE = (
+    "/**/.git",
+    "/**/.git/**",
+    "/**/.venv",
+    "/**/.venv/**",
+    "/**/.env*",
+    "/**/.env*/**",
+)
 
 
 def permissions() -> list[FilesystemPermission]:
     """File-tool rules, first match wins: write under /benchmark/work/, nowhere else; never
-    read git internals, the virtual environment or .env files."""
+    read git internals, a virtual environment or a name that starts with .env (UNREADABLE),
+    as the typed tools refuse them."""
     return [
         FilesystemPermission(operations=["write"], paths=[WORK_MOUNT + "**"], mode="allow"),
         FilesystemPermission(operations=["write"], paths=["/**"], mode="deny"),

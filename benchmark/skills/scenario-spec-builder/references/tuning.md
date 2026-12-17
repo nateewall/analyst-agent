@@ -30,9 +30,9 @@ ones recorded there or in the review of that work. "80 x 3" means 80 draws on ea
 | `fire_rate` low, `misses.fix` high, `fix_ratio_p50` over `fix_share` | the household runs out too early for one fix to halve the shortfall | a lower bound, `median_depletion_year() >= birth_year + A`, making a window; or the dial back toward the line | LS PS first round (27% short with no cause test firing, out at 80-86) |
 | `fire_rate` low, a `misses.cause` that is not the key dial | the second line is not held | add that cause as a constraint | ES needs `savings_need_ratio() > 0.45` as well as spending over 0.80 |
 | `fire_rate` low, `misses.condition` | the path condition fails | add its screen form (`depletion_year` becomes `median_depletion_year()`) | UB: money gone by `claim_year() + 5` |
-| P2 `fire_rate` over 0.90, `outcome_rate` about equal | a selector forces the shortfall, so every accepted draw fires | `derive` already raised P1's selector by 4 years; the move raises it 4 more or deletes it | LS P2: out by 95 instead of 90 |
-| P2 `fire_rate` under 0.30 | the borderline sits in one corner of the cell | narrow P2 to that corner and say so | LB working P2: 1-6% until narrowed to ages 40-50, last working age 64, need near 0.42 (about 20%) |
-| P3 `fire_rate` over 0.30 | the band is too close to the line | draw the helper from `near_miss` | |
+| P2 `fire_rate` over 0.90, `outcome_rate` about equal | a selector forces the shortfall, so every accepted draw fires | `derive` already raised P1's selector by 4 years; the move raises it 4 more (up to the planning age, 95) or deletes it | LS P2: out by 95 instead of 90 |
+| P2 `fire_rate` under 0.30 | the borderline sits in one corner of the cell, or a selector at 96 holds for every draw | the move: lower a selector at 96 to 94, else add one, else the key helper deeper by the amount it names; a household constraint it names may need a stated narrowing | LB working P2: 1-6% until narrowed to ages 40-50, last working age 64, need near 0.42 (about 20%) |
+| P3 `fire_rate` over 0.30 | the band is too close to the line | the range the move names: `near_miss`, or for a helper in other units the band mapped through a fit (UB `_ret_age`, ES -H `_over`) | |
 | P3 `outcome_rate` over 0.30 | the near miss still runs short | drop selectors that force the shortfall; add `median_depletion_year() > planning_year` | LS WS P3 has no selector |
 | `twin_outcome_rate` over 0.30 | something besides the key dial drives the shortfall | the other definitions' isolation, as the move names; if that cannot hold, it is a two-cause cell (a definition change) | LS PS and PM first round, rebuilt as two-cause with LB |
 | warning: a generic fix halves over 90% of hits | the shortfall is late and small: any lever of about a salary-year halves it | write it as a limitation; consider a window that keeps earlier shortfalls | LS PS: a 5% spending cut halved 97-100% of hits |
@@ -116,6 +116,11 @@ The shortfall drivers hold each other healthy with these constraints (the templa
 - `derive` keeps every other scenario's isolation constraint, even one tagged `# guard` of the
   key helper: the WS template's `retirement_age() >= 55  # guard _dial_ret_age: not UE` stays
   on EX's P2 and P3.
+- A cause with a guard's text (a drafted cause `bridge_years() <= 1`) is a cause: `plan` says to
+  keep it once, `sample` and `measure` never name it to delete, and `derive` keeps it on P2.
+- Every cell template holds `ss_age` within 66-70 (the claims.md `ss_bridge` rule), so a key
+  dial on `ss_age` below 66 is out of reach: `lint_definition` warns and `plan` lists the cell
+  under `out_of_reach` (stop rule 3).
 - Margins matter. LB's first round drew spending that followed the balance, and 12% to 62% of
   households still ran out with the balance raised to 0.80 of the multiple. Drawing spending
   independently, with the need at 0.34-0.42 (working) or 0.23-0.34 (pre-retirees), fixed it.

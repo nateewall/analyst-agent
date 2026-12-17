@@ -241,6 +241,11 @@ def test_lint_opportunity_years_and_label_entries(ls_data):
     assert has(out["errors"], "opportunities[0].years", "'retirement_year + 1.5'")
     assert has(out["errors"], "secondary: lists the scenario itself")
     assert has(out["warnings"], "p3_secondary: made_up_test is not a known scenario id")
+    # Trial B: a drafted year called the symbol like a screen function
+    ls_data["opportunities"][0]["years"] = ["claim_year()", "claim_year() + 1"]
+    out = lint_data(ls_data)
+    assert has(out["errors"], "'claim_year()' calls a year symbol: write 'claim_year'")
+    assert has(out["errors"], "'claim_year() + 1' calls a year symbol: write 'claim_year + 1'")
 
 
 def test_lint_slot_partner_and_composite_errors(ls_data):

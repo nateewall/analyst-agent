@@ -60,6 +60,13 @@ SCREEN_VALUES = (
     "retirement_age()",
 )
 P2_WIDTH = 0.05  # derive's P2 band: within 5% of the line, on its bad side
+P2_KEEP = 0.45  # derive keeps P2's band next to the line when its quick fire reaches this
+P2_DEEPER = 3  # at most this many deeper P2 bands are tried (whole years, or band widths)
+QUICK = {"draws": 40, "seeds": (1, 2)}  # derive's quick sample (harness.quick_rates)
+P3_NEAR = (0.10, 0.30)  # the catalog's near miss: 10% to 30% past a KEY DIAL line
+# A P1 helper line whose comment marks a KEY DIAL with its line: "(line ~0.985)", "(LB line
+# 0.75)". The case of "KEY DIAL" does not matter.
+_KEY_LINE = re.compile(r"^\s+(_\w+):.*#.*key dial.*?\bline\s*~?\s*(-?\d+(?:\.\d+)?)", re.I)
 NOTE_CHARS = 200  # check(): notes longer than this are cut
 
 _CODE = re.compile(r"[A-Za-z]{2}")
@@ -141,6 +148,16 @@ def _defs(scenarios) -> dict[str, Definition]:
         raise ToolError(str(e), next="fix that definition file, then lint_definition it") from e
 
 
+def _draft_next(code: str) -> str:
+    """What to do about a code with no definition: SKILL step 1, never a write to the
+    definitions folder (the owner copies the draft there)."""
+    return (
+        f"draft {code}/definition.yaml in the workspace from references/definition.md and "
+        f"examples/EX.yaml, lint_definition {code}/definition.yaml, then stop and report the "
+        "path and the lint result (SKILL step 1)"
+    )
+
+
 def _definition(code: str, scenarios) -> tuple[Definition, dict[str, Definition]]:
     code = str(code).strip().upper()
     defs = _defs(scenarios)
@@ -148,7 +165,7 @@ def _definition(code: str, scenarios) -> tuple[Definition, dict[str, Definition]
         where = _rel(scenarios_dir(scenarios))
         raise ToolError(
             f"no definition {code} in {where} (defined: {', '.join(defs) or 'none'})",
-            next=f"write {where}/{code}.yaml and lint_definition it",
+            next=_draft_next(code),
         )
     return defs[code], defs
 
@@ -183,6 +200,14 @@ def _num(x: float) -> str:
     """A number for an expression or a sentence: 0.75, 55, 1300000."""
     x = round(float(x), 6)
     return str(int(x)) if x.is_integer() else repr(x)
+
+
+def _range(lo: float, hi: float) -> str:
+    """A range for a sentence: ``0.8-0.84``, one number when ``lo == hi``, and ``-0.01 to
+    0.04`` when a bound is negative (``harness._span``)."""
+    if lo == hi:
+        return _num(lo)
+    return f"{_num(lo)}{' to ' if lo < 0 or hi < 0 else '-'}{_num(hi)}"
 
 
 def _filled(values: dict, hidden: dict) -> dict:
@@ -263,8 +288,10 @@ def lint_definition(code_or_path: str, scenarios: str | None = None) -> dict:
             checked against the others there.
 
     Returns ok (true when there are no errors), errors and warnings, each a sentence that
-    names the key at fault. Fix every error in the YAML file and lint again; warnings may
-    stay. When ok, run plan (a new scenario) or unpack (one already in a catalog)."""
+    names the key at fault (a warning also names each cell whose template cannot put the key
+    dial on its bad side). Fix every error in the YAML file and lint again; warnings may
+    stay. When ok, run plan (a new scenario) or unpack (one already in a catalog); a draft in
+    the workspace stops there for the owner to copy it to the scenarios folder."""
     folder = scenarios_dir(scenarios)
     text = str(code_or_path).strip()
     if _CODE.fullmatch(text):
@@ -272,14 +299,30 @@ def lint_definition(code_or_path: str, scenarios: str | None = None) -> dict:
     else:
         path = _resolve(text, workspace())
     if not path.exists():
-        raise ToolError(f"no definition file {_rel(path)}", next="pass a code or a YAML path")
+        code = text.upper() if _CODE.fullmatch(text) else None
+        raise ToolError(
+            f"no definition file {_rel(path)}",
+            next=_draft_next(code) if code else "pass a code or the path of a definition YAML",
+        )
     result = scenario_definition.lint_path(path, dir=folder)
     try:
-        code = scenario_definition.load_definition(path).code
+        defn = scenario_definition.load_definition(path)
     except DefinitionError:
-        code = None
+        defn = None
+    code = defn.code if defn is not None else None
     ok = not result["errors"]
-    if ok and code:
+    if ok and defn is not None:
+        result["warnings"] += _reach_warnings(defn)
+    target = folder / f"{code}.yaml"
+    draft = path.resolve() != target.resolve() and path.resolve().is_relative_to(
+        workspace().resolve()
+    )
+    if ok and code and draft:
+        nxt = (
+            f"stop and report (SKILL step 1): the draft lints clean; the owner copies it to "
+            f"{_rel(target)}, and plan {code} works only after that"
+        )
+    elif ok and code:
         nxt = f"plan {code} (a new scenario) or unpack {code} (one already in a catalog)"
     else:
         nxt = "fix each error in the definition file, then lint it again"
@@ -287,18 +330,34 @@ def lint_definition(code_or_path: str, scenarios: str | None = None) -> dict:
     return {**out, "errors": result["errors"], "warnings": result["warnings"], "next": nxt}
 
 
+def _reach_warnings(defn: Definition) -> list[str]:
+    """A warning per cell whose template cannot put the key dial on its bad side (``plan``
+    marks those cells out_of_reach), so a drafted definition's report can name them."""
+    out = []
+    for cell in defn.cells:
+        try:
+            params = cells.load_template(cell)
+        except KeyError:
+            continue
+        why = _out_of_reach(defn, cell, params)
+        if why:
+            out.append(
+                f"{cell}: {why}; plan marks {cell} out_of_reach and it cannot be built "
+                "(a question for the owner: the key dial, or the cell template)"
+            )
+    return out
+
+
 # ---------------------------------------------------------------- plan
 
 
-def _p1_header(defn: Definition, cell: str, persona: str) -> list[str]:
+def _p1_header(defn: Definition, cell: str, persona: str, far: str | None = None) -> list[str]:
     kd = defn.key_dial
     lo, hi = kd.near_miss
     side = f"{kd.bad_side} {_num(kd.line)}" + (
         " (the line itself is bad)" if kd.line_is_bad else ""
     )
-    dial = (
-        f"KEY DIAL: {kd.expr} {side}; healthy {_num(kd.healthy)}, near miss {_num(lo)}-{_num(hi)}"
-    )
+    dial = f"KEY DIAL: {kd.expr} {side}; healthy {_num(kd.healthy)}, near miss {_range(lo, hi)}"
     helper, source = _plan_helper(defn, cell)
     dial += f"; helper {helper}{' (inferred)' if source == 'inferred' else ''}." if helper else "."
     lines = [
@@ -307,13 +366,55 @@ def _p1_header(defn: Definition, cell: str, persona: str) -> list[str]:
     ]
     lines += _wrap(defn.summary)
     lines += _wrap(dial)
+    if far:
+        return lines + _wrap(
+            f"OUT OF REACH: {far}. Do not tune this cell: its rows are not_built (SKILL stop "
+            "rule 3), and the owner decides whether the definition or the cell template changes."
+        )
     lines += _wrap(
         "Every dial still sits in its healthy band. Move the key dial to its bad side, add the "
-        "cause as a constraint, sample this file (delete a constraint only when rejected_by "
-        "names it and its comment says guard <the helper you moved>), then measure it. Keep "
-        "these comments as tuning notes: they go into the catalog."
+        "causes plan's next lists, sample this file (delete a constraint only when sample's "
+        "next names it), then measure it. In step 15 these lines and the Dials table below "
+        'give way to tuning notes (SKILL.md, "Header notes"); the round lines stay.'
     )
     return lines
+
+
+def _out_of_reach(defn: Definition, cell: str, params: dict) -> str | None:
+    """Why a cell template cannot put the key dial on its bad side (``harness.reach`` probes
+    every helper that moves it, the plan helper first), or None when it can."""
+    helper, _source = _plan_helper(defn, cell)
+    if harness.reach(params, defn.key_dial, first=(helper,) if helper else ()) is not None:
+        return None
+    where = f"the {cells.base_cell(cell)} cell template"
+    return harness.out_of_reach(params, defn.key_dial, where)
+
+
+def _cause_steps(defn: Definition, cands: dict[str, dict]) -> str:
+    """plan's words for step 6's causes: each cause to add, and those a P1 already holds as a
+    constraint (a template guard with the same text), which stay as they are, once."""
+    add, kept = [], []
+    for c in defn.cause:
+        have = [
+            cell
+            for cell, params in cands.items()
+            if any(_same(str(x), c) for x in params.get("constraints") or [])
+        ]
+        if len(have) == len(cands):
+            kept.append(f'"{c}"')
+        elif have:
+            add.append(f'"{c}" (not in {", ".join(have)}: its P1 already has that line)')
+        else:
+            add.append(f'"{c}"')
+    out = []
+    if add:
+        out.append(f"add the cause constraint{'s' if len(add) > 1 else ''} {'; '.join(add)}")
+    if kept:
+        out.append(
+            f"keep {'; '.join(kept)}: already a constraint there (a cause), so do not add it "
+            "again or delete it"
+        )
+    return " and ".join(out) or "add no cause (the definition lists none)"
 
 
 def _plan_helper(defn: Definition, cell: str) -> tuple[str | None, str | None]:
@@ -399,21 +500,26 @@ def plan(code: str, work: str | None = None, scenarios: str | None = None) -> di
     blocks = _blocks(held.read_text()) if held is not None else {}
     in_catalog = {k.split()[1] for k in blocks if k[:3] == defn.code + " "}
     written, kept = [], []
+    cands: dict[str, dict] = {}  # cell -> the planned P1 (reachable cells)
+    far: dict[str, str] = {}  # cell -> why the template cannot reach the key dial's bad side
     for cell in defn.cells:
         path = folder / f"{cell}_P1.yaml"
         if cell in in_catalog:
             continue
+        persona = catalog.cell_persona(defn, cell)
+        kwargs = dict(permutation=f"{defn.code}-1-{cell}", claim=defn.id, persona=persona)
+        text = cells.make_candidate(cell, header_lines=_p1_header(defn, cell, persona), **kwargs)
+        params = yaml.safe_load(text)
+        why = _out_of_reach(defn, cell, params)
+        if why:
+            far[cell] = why
+            header = _p1_header(defn, cell, persona, why)
+            text = cells.make_candidate(cell, header_lines=header, **kwargs)
+        else:
+            cands[cell] = params
         if path.exists():
             kept.append(_rel(path, root))
             continue
-        persona = catalog.cell_persona(defn, cell)
-        text = cells.make_candidate(
-            cell,
-            header_lines=_p1_header(defn, cell, persona),
-            permutation=f"{defn.code}-1-{cell}",
-            claim=defn.id,
-            persona=persona,
-        )
         folder.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
         written.append(_rel(path, root))
@@ -440,22 +546,39 @@ def plan(code: str, work: str | None = None, scenarios: str | None = None) -> di
         notes.write_text(_notes(defn, defs, target))
         written.append(_rel(notes, root))
     kd = defn.key_dial
-    named = {_plan_helper(defn, c)[0] for c in defn.cells}
+    named = {_plan_helper(defn, c)[0] for c in cands}
     helper = (
         named.pop()
         if len(named) == 1 and None not in named
         else "the helper its header's KEY DIAL line names"
     )
     out.update(written=written, kept=kept)
+    if far:
+        out["out_of_reach"] = far
     if held is not None and not written:
         out["next"] = f"unpack {defn.code}"
         return out
-    out["next"] = (
-        f"in each new {defn.code}/<CELL>_P1.yaml set {helper} so {kd.expr} sits "
-        f"{kd.bad_side} {_num(kd.line)} and add each cause as a constraint; then sample the "
-        "file (acceptance under 0.05: delete the constraint rejected_by names only when its "
-        "comment says guard <that helper>), then measure it and follow its next"
+    stop = (
+        f"stop rule 3 for {', '.join(far)}: the cell template cannot put {kd.expr} "
+        f"{kd.bad_side} {_num(kd.line)} (out_of_reach says why); do not tune "
+        f"{'it' if len(far) == 1 else 'them'}: report {'its' if len(far) == 1 else 'their'} "
+        "rows as not_built with that reason and ask the owner"
     )
+    if not cands:
+        out["next"] = stop
+        return out
+    files = (
+        f"each new {defn.code}/<CELL>_P1.yaml"
+        if len(cands) > 1
+        else f"{defn.code}/{next(iter(cands))}_P1.yaml"
+    )
+    out["next"] = (
+        f"in {files} set {helper} so {kd.expr} sits {kd.bad_side} {_num(kd.line)} (SKILL "
+        f"step 6) and {_cause_steps(defn, cands)}; then sample the file and do its next (SKILL "
+        "step 7), then measure it and follow its next"
+    )
+    if far:
+        out["next"] += f". {stop[0].upper()}{stop[1:]}"
     return out
 
 
@@ -646,17 +769,52 @@ def sample(
         row.update(steps)
         rows.append(row)
     acceptance = len(records) / attempts if attempts else 0.0
+    failures = harness.count_once(params, failures)
     worst = sorted(failures.items(), key=lambda kv: -kv[1])[:3]
     out = {"ok": bool(records), "candidate": _rel(p, root), "code": code, "cell": cell}
     out["acceptance"] = round(acceptance, 3)
     out["rejected_by"] = {c: round(k / attempts, 3) for c, k in worst} if attempts else {}
     out["records"] = rows
-    out["next"] = (
-        f"measure {_rel(p, root)} for the pass/fail report"
-        if records
-        else "no draw passes the constraints: relax the ones in rejected_by"
+    out["next"] = _sample_next(
+        p, root, params, defn, _defs_, cell, _slot, len(records), attempts, failures
     )
     return out
+
+
+def _sample_next(p, root, params, defn, defs, cell, slot, n_records, attempts, failures) -> str:
+    """sample's next step. Acceptance under the target: SKILL step 7 applied here. A
+    rejecting constraint whose ``# guard`` comment names the key-dial helper is to be
+    deleted; any other is named with its kind and feeder (as measure's acceptance move reads
+    it) for measure to give the edit."""
+    rel = _rel(p, root)
+    floor = harness.COMMON_TARGETS["acceptance_min"]
+    acceptance = n_records / attempts if attempts else 0.0
+    if acceptance >= floor or not failures:
+        return f"measure {rel} for the pass/fail report"
+    guards = harness._guards(p)
+    key = harness._key_helper(defn, cell, params)
+    helper = key["helper"] if key else defn.key_dial.helper_for(cell)
+    causes = {harness._flat(x) for x in defn.cause}
+    for c, _k in sorted(failures.items(), key=lambda kv: -kv[1])[:3]:
+        if helper and helper in guards.get(c, ()) and harness._flat(c) not in causes:
+            return (
+                f'delete the constraint "{c}" (its comment says guard {helper}, the key dial '
+                f"helper you moved; SKILL step 7) and no other line of rejected_by, then sample "
+                f"{rel} again"
+            )
+    info = harness.rejection(params, defn, defs, cell, slot, guards, failures, attempts)
+    if info is None:
+        return f"measure {rel} for the pass/fail report"
+    of = f" of {info['of']}" if info.get("of") else ""
+    fed = f"; {info['feeder']} feeds it most" if info.get("feeder") else ""
+    kind = {"household": "household constraint", "selector": "outcome selector"}.get(
+        info["kind"], info["kind"]
+    )
+    return (
+        f'acceptance {round(acceptance, 3):g} < {floor:g}: "{info["constraint"]}" rejects '
+        f"{info['share']:.0%} ({kind}{of}{fed}). Delete nothing here (SKILL step 7): "
+        f"measure {rel}, whose next_moves[0] names the edit"
+    )
 
 
 # ---------------------------------------------------------------- measure
@@ -777,8 +935,9 @@ def _after_pass(defn: Definition, defs: dict, cell: str, slot: str, root: Path) 
             return f"measure {code}/{cell}_{s}.yaml (no passing report yet)"
     return (
         f"{cell}'s {', '.join(slots)} pass: rewrite each candidate's header as tuning notes "
-        f"(SKILL step 15), then return the cell's rows (step 16); when every cell is done, "
-        f"assemble {code} --no-write"
+        f"(SKILL step 15), then return the cell's rows (step 16). A cell-tuner stops there; "
+        f"the main agent, once every cell has its rows, writes notes.md (step 17) before "
+        f"assemble {code} --no-write (step 18)"
     )
 
 
@@ -788,7 +947,7 @@ def _after_pass(defn: Definition, defs: dict, cell: str, slot: str, root: Path) 
 def _key_helper_hint(text: str, params: dict, defn: Definition, cell: str) -> str:
     """The helper an agent should edit by hand for the key dial."""
     for line in text.splitlines():
-        m = re.match(r"^\s+(_\w+):.*#.*KEY DIAL", line)
+        m = re.match(r"^\s+(_\w+):.*#.*KEY DIAL", line, re.I)
         if m:
             return m.group(1)
     helpers = params.get("helpers") or {}
@@ -878,24 +1037,46 @@ def _bounds_cause(cmp, cause, past: bool = False) -> bool:
     return cmp[2] > cause[2] if _toward(cause[1]) == "above" else cmp[2] < cause[2]
 
 
-def _raise_selector(c: str) -> str | None:
+def _raise_selector(c: str, plan_age: float | None = None) -> str | None:
     """An outcome selector that runs the household out by an age (``<=`` or ``<``) with its
-    age raised by ``harness.SELECTOR_STEP`` years; None for any other constraint."""
+    age raised by ``harness.SELECTOR_STEP`` years, to the planning age at most (past it the
+    selector holds for every draw: a household that lasts counts as running out a year after
+    the planning age); None for any other constraint, or one already there."""
     m = harness._SELECTOR_AGE.search(c)
     if not m or m.group(1) not in ("<", "<="):
         return None
-    age = float(m.group(3)) * (1 if m.group(2) == "+" else -1) + harness.SELECTOR_STEP
+    old = float(m.group(3)) * (1 if m.group(2) == "+" else -1)
+    age = old + harness.SELECTOR_STEP
+    if plan_age is not None:
+        age = min(age, plan_age)
+    if age <= old:
+        return None
     new = f"median_depletion_year() {m.group(1)} birth_year {'+' if age >= 0 else '-'} "
     return c[: m.start()] + new + _num(abs(age)) + c[m.end() :]
 
 
+def _plan_age(params: dict) -> float | None:
+    """The candidate's planning age (``planning_year - birth_year``, its median draw)."""
+    ages = harness._try(feeders.series, params, "planning_year - birth_year", default=[])
+    age = harness._p(ages, 50)
+    return None if age is None else float(round(age))
+
+
 def _derive_constraints(
-    defn: Definition, defs: dict, cell: str, slot: str, params: dict, guards: dict, helper: str
+    defn: Definition,
+    defs: dict,
+    cell: str,
+    slot: str,
+    params: dict,
+    guards: dict,
+    helper: str,
+    plan_age: float | None = None,
 ) -> dict:
     """What derive does to P1's constraints: ``drop`` (constraint -> why), ``raise`` (P2:
-    selector -> the selector 4 years later), ``isolation`` (other scenarios' isolation kept
-    although it bounds the key dial or guards its helper), ``add`` (the slot's side
-    constraint, unless P1 already holds it) and ``selectors`` (none, kept, raised or dropped).
+    selector -> the selector 4 years later, to ``plan_age`` at most), ``isolation`` (other
+    scenarios' isolation kept although it bounds the key dial or guards its helper), ``add``
+    (the slot's side constraint, unless P1 already holds it) and ``selectors`` (none, kept,
+    raised or dropped).
 
     It drops exactly: a constraint whose ``# guard`` comment names the key helper (as
     ``cells.make_candidate`` drops an overridden dial's guards); a bound on the key dial on its
@@ -928,6 +1109,8 @@ def _derive_constraints(
             if named or helper in guards.get(text, ()):
                 out["isolation"][text] = owner
             continue
+        if slot == "P2" and any(_same(text, x) for x in defn.cause):
+            continue  # a cause the template also has as a guard (EC: bridge_years() <= 1)
         if helper in guards.get(text, ()):
             out["drop"][text] = f"guard {helper}"
         elif _same(text, other_side):
@@ -941,8 +1124,8 @@ def _derive_constraints(
         elif _forces_shortfall(text) and not keep_selectors:
             out["drop"][text] = "outcome selector"
             out["selectors"] = "dropped"
-        elif slot == "P2" and _raise_selector(text):
-            out["raise"][text] = _raise_selector(text)
+        elif slot == "P2" and _raise_selector(text, plan_age):
+            out["raise"][text] = _raise_selector(text, plan_age)
             out["selectors"] = "raised"
     return out
 
@@ -988,7 +1171,7 @@ def _derive_band(
         if line is None:
             raise ToolError(
                 f"{helper} does not move {kd.expr} in P1's draws, so derive cannot map the band",
-                next=f"copy P1 and edit the helper that draws {kd.expr} by hand",
+                next=None,  # derive names the alternative (it knows the files)
             )
         a, b = line
     below = kd.bad_side == "below"
@@ -996,7 +1179,7 @@ def _derive_band(
     hlo, hhi = sorted(((dlo - a) / b, (dhi - a) / b))
     up = below == (b > 0)  # raising the helper moves the dial from the bad side to the line
     notes = []
-    p1_text = "" if p1 is None else f"P1's {_num(p1[0])}-{_num(p1[1])}"
+    p1_text = "" if p1 is None else f"P1's {_range(*p1)}"
     if integer:
         if slot == "P2":
             at = (kd.line - a) / b
@@ -1062,11 +1245,20 @@ def _replace_constraint(entry: list[str], new: str) -> list[str]:
 
 
 def _write_slot(
-    text: str, header: list[str], perm: str, helper: str, leaf: dict, drop, add, replace=None
+    text: str,
+    header: list[str],
+    perm: str,
+    helper: str,
+    leaf: dict,
+    drop,
+    add,
+    replace=None,
+    comment: str | None = None,
 ) -> str:
     """A P1 text with a new header, permutation and helper leaf, the ``drop`` constraints
-    removed, the ``replace`` ones (old -> new) rewritten in place and ``add`` appended. Every
-    other line is P1's own."""
+    removed, the ``replace`` ones (old -> new) rewritten in place and ``add`` appended. The
+    helper line keeps its trailing comment unless ``comment`` replaces it. Every other line is
+    P1's own."""
     replace = replace or {}
     _old_header, sections = cells._parse(text)
     out = [cells._comment_line(x) for x in header]
@@ -1076,7 +1268,7 @@ def _write_slot(
             key_lines[-1] = f"permutation: {perm}"
         if key == "helpers":
             entries = [
-                cells._replace_leaf(e, leaf) if cells._entry_name(e) == helper else e
+                _new_leaf(e, leaf, comment) if cells._entry_name(e) == helper else e
                 for e in entries
             ]
         if key == "constraints":
@@ -1100,6 +1292,38 @@ def _write_slot(
     return result
 
 
+def _new_leaf(entry: list[str], leaf: dict, comment: str | None) -> list[str]:
+    """``cells._replace_leaf``, with the trailing comment replaced when ``comment`` is given."""
+    out = cells._replace_leaf(entry, leaf)
+    if comment is None or not out:
+        return out
+    code, old = cells._split_comment(out[-1])
+    column = len(code) + len(old) - len(old.lstrip()) if old else len(code) + 2
+    out[-1] = (code.ljust(column) if len(code) < column - 1 else code + "  ") + comment
+    return out
+
+
+_NUMBER = re.compile(r"(?<![A-Za-z_0-9.])-?\d+(?:\.\d+)?")
+
+
+def _stale_comment(text: str, helper: str, defn: Definition, slot: str, dial) -> str | None:
+    """A new trailing comment for the moved helper's line when P1's names a number other than
+    the key dial's line (a range or an age that no longer holds, as UB's ``# 58 rarely passes
+    the windows`` on a ``{fixed: 65}``): ``# KEY DIAL (<CODE> <slot>): <expr> <band> (line
+    <line>)``. None keeps P1's comment (``# EX key dial (line 62)``, or none)."""
+    kd = defn.key_dial
+    for line in text.splitlines():
+        if re.match(rf"^\s+{re.escape(helper)}:", line):
+            _code, comment = cells._split_comment(line)
+            nums = [float(n) for n in _NUMBER.findall(comment)]
+            if all(abs(n - kd.line) < 1e-9 for n in nums):
+                return None
+            lo, hi = dial
+            band = _range(lo, hi)
+            return f"# KEY DIAL ({defn.code} {slot}): {kd.expr} {band} (line {_num(kd.line)})"
+    return None
+
+
 def _derive_header(defn, cell, slot, perm, key, band, plan) -> list[str]:
     kd = defn.key_dial
     helper, n = key["helper"], slot[1]
@@ -1110,22 +1334,26 @@ def _derive_header(defn, cell, slot, perm, key, band, plan) -> list[str]:
     if slot == "P2":
         where = f"just {kd.bad_side} the {_num(kd.line)} line"
     else:
-        where = f"near miss {_num(lo)}-{_num(hi)} on the healthy side of the {_num(kd.line)} line"
+        where = f"near miss {_range(lo, hi)} on the healthy side of the {_num(kd.line)} line"
     notes = "; ".join(band["notes"])
     dial = f"Key dial: {helper} {cells.flow_leaf(band['leaf'])} ({source}), {where}"
     dial += f" ({notes})." if notes else "."
     if band["fit"] is not None:
         a, b = band["fit"]
         dial += (
-            f" {helper} is not in {kd.expr}'s units: the band {kd.expr} {_num(lo)}-{_num(hi)} "
+            f" {helper} is not in {kd.expr}'s units: the band {kd.expr} {_range(lo, hi)} "
             f"is mapped through a fit over P1's draws ({kd.expr} ~ {a:.4g} + {b:.4g} x {helper})."
         )
     lines += _wrap(dial)
     for old, new in plan["raise"].items():
+        ages = [float(harness._SELECTOR_AGE.search(c).group(3)) for c in (old, new)]
+        capped = ages[1] - ages[0] < harness.SELECTOR_STEP
         lines += _wrap(
-            f"Outcome selector raised by {harness.SELECTOR_STEP} years so the outcome stays "
-            f"marginal: {new} (P1: {old})."
+            f"Outcome selector raised by {_num(ages[1] - ages[0])} years so the outcome stays "
+            f"marginal: {new} (P1: {old})" + (" (capped at the planning age)." if capped else ".")
         )
+    if band.get("estimate"):
+        lines += _wrap(band["estimate"])
     parts = [f"dropped {c} ({why})" for c, why in plan["drop"].items()]
     parts += [f"kept {c} ({code}'s isolation)" for c, code in plan["isolation"].items()]
     parts += [f"added {c}" for c in plan["add"]]
@@ -1179,7 +1407,7 @@ def derive(
             f"no {_rel(p1, root)}",
             next=f"plan {defn.code} or unpack {defn.code} first, then tune P1",
         )
-    rel = _rel(out_path, root)
+    rel, p1_rel = _rel(out_path, root), _rel(p1, root)
     if out_path.exists() and not overwrite:
         return {
             "ok": True,
@@ -1220,22 +1448,65 @@ def derive(
     leaf = (params.get("helpers") or {}).get(helper)
     drawn_kinds = {"uniform", "uniform_int", "fixed", "choice"}
     if not isinstance(leaf, dict) or not drawn_kinds & set(leaf):
+        why = f"{helper} is computed, not drawn"
         raise ToolError(
             f"helper {helper} is computed ({leaf!r}), not drawn",
-            next=f"copy P1 to {rel} and edit {helper} by hand so it draws the slot's band",
+            next=_alternative(text, params, defn, cell, slot, helper, rel, perm, p1_rel, why),
         )
     in_units = harness._in_units(params, kd, helper)
-    band = _derive_band(defn, slot, params, helper, leaf, in_units)
-    plan = _derive_constraints(defn, defs, cell, slot, params, harness._guards(p1), helper)
-    header = _derive_header(defn, cell, slot, perm, key, band, plan)
-    result = _write_slot(
-        text, header, perm, helper, band["leaf"], set(plan["drop"]), plan["add"], plan["raise"]
+    try:
+        band = _derive_band(defn, slot, params, helper, leaf, in_units)
+    except ToolError as e:
+        if e.next is not None:
+            raise
+        why = f"{helper} does not move {kd.expr} in P1's draws"
+        alt = _alternative(text, params, defn, cell, slot, helper, rel, perm, p1_rel, why)
+        raise ToolError(str(e), next=alt) from e
+    plan = _derive_constraints(
+        defn, defs, cell, slot, params, harness._guards(p1), helper, _plan_age(params)
     )
+    engine = _engine()
+
+    def draft(b: dict) -> str:
+        header = _derive_header(defn, cell, slot, perm, key, b, plan)
+        drawn = b["band"] if b["fit"] is None else b["dial"]  # what the written helper draws
+        comment = _stale_comment(text, helper, defn, slot, drawn)
+        drop, add, raised = set(plan["drop"]), plan["add"], plan["raise"]
+        return _write_slot(text, header, perm, helper, b["leaf"], drop, add, raised, comment)
+
+    def quick(b: dict) -> dict:
+        return harness.quick_rates(yaml.safe_load(draft(b)), defn, engine, **QUICK)
+
+    tried = [(band, quick(band))]
+    if not tried[0][1]["draws"]:
+        source = "key_dial.helper" if key["source"] == "definition" else "inferred from P1"
+        raise ToolError(
+            f"no draw of the derived {slot} passes its constraints: {helper} "
+            f"{cells.flow_leaf(band['leaf'])} ({source}) "
+            f"with P1's other helpers (derive's quick sample, {QUICK['draws']} draws x "
+            f"{len(QUICK['seeds'])} seeds); nothing was written",
+            next=_alternative(text, params, defn, cell, slot, helper, rel, perm, p1_rel),
+        )
+    if slot == "P2" and (tried[0][1]["fire"] or 0) < P2_KEEP:
+        for k in range(1, P2_DEEPER + 1):
+            deeper = _deeper_band(defn, params, helper, leaf, band, k)
+            if deeper is None:
+                break
+            tried.append((deeper, quick(deeper)))
+            if (tried[-1][1]["fire"] or 0) >= P2_KEEP:
+                break
+    band, est = _pick_p2(tried) if slot == "P2" else tried[0]
+    band["estimate"] = _estimate_note(tried, band, est, engine)
+    result = draft(band)
     out_path.write_text(result)
     out = {"ok": True, "file": rel, "slot": slot, "status": "written", "helper": helper}
     out.update(source=key["source"], band=band["band"])
     if band["fit"] is not None:
         out["dial_band"] = band["dial"]
+    out["fire_estimate"] = est["fire"]
+    out["acceptance_estimate"] = est["acceptance"]
+    if band is not tried[0][0]:
+        out["deeper"] = band["steps"]
     out.update(dropped=list(plan["drop"]), added=plan["add"])
     if plan["raise"]:
         out["raised"] = list(plan["raise"].values())
@@ -1244,6 +1515,115 @@ def derive(
     out["outcome_selectors"] = plan["selectors"]
     out["next"] = f"measure {rel}"
     return out
+
+
+def _deeper_band(defn: Definition, params: dict, helper: str, leaf: dict, band: dict, k: int):
+    """P2's band moved ``k`` steps further to the bad side: ``k`` whole numbers for an integer
+    helper, ``k`` band widths for a real one (in the helper's own direction, from its fit when
+    it is in other units), never past P1's near end. A ``_derive_band`` dict, or None."""
+    kd = defn.key_dial
+    lo, hi = band["band"]
+    a, b = band["fit"] or (0.0, 1.0)
+    sign = -1 if (kd.bad_side == "below") == (b > 0) else 1  # the helper's way to the bad side
+    integer = _is_integer_leaf(leaf)
+    d = sign * k * (1 if integer else (hi - lo) or abs(lo) * P2_WIDTH or P2_WIDTH)
+    nlo, nhi = lo + d, hi + d
+    info = harness._drawn(params, helper)
+    if info is not None:
+        near = info["hi"] if sign < 0 else info["lo"]
+        if (sign < 0 and nlo < near) or (sign > 0 and nhi > near):
+            return None
+    if integer:
+        nlo, nhi = int(round(nlo)), int(round(nhi))
+        new_leaf = {"fixed": nlo} if nlo == nhi else {"uniform_int": [nlo, nhi]}
+    else:
+        nlo, nhi = float(_num(nlo)), float(_num(nhi))
+        new_leaf = {"fixed": nlo} if nlo == nhi else {"uniform": [nlo, nhi]}
+    dlo, dhi = sorted((a + b * nlo, a + b * nhi))
+    unit = "whole year" if integer else "band width"
+    plural = "s" if k > 1 else ""
+    note = f"{k} {unit}{plural} deeper than next to the line, from the fire estimate below"
+    return {
+        "leaf": new_leaf,
+        "band": [nlo, nhi],
+        "dial": [float(_num(dlo)), float(_num(dhi))],
+        "fit": band["fit"],
+        "notes": [note],
+        "steps": k,
+    }
+
+
+def _pick_p2(tried: list) -> tuple[dict, dict]:
+    """The P2 band to write: of the bands tried, those with a quick acceptance of at least
+    the target and a fire inside 0.30-0.85, the one whose fire is closest to
+    ``harness.P2_AIM``; the band next to the line when none is."""
+    floor = harness.COMMON_TARGETS["acceptance_min"]
+    lo, hi = harness.DEFAULT_TARGETS["P2"]["fire_min"], 0.85
+    ok = [
+        (b, r)
+        for b, r in tried
+        if r["fire"] is not None and r["acceptance"] >= floor and lo <= r["fire"] <= hi
+    ]
+    if not ok:
+        return tried[0]
+    return min(ok, key=lambda br: abs(br[1]["fire"] - harness.P2_AIM))
+
+
+def _estimate_note(tried: list, band: dict, est: dict, engine: Engine) -> str:
+    n = f"{QUICK['draws']} draws x {len(QUICK['seeds'])} seeds, {engine.name} {engine.version}"
+    text = (
+        f"Fire estimate (derive's quick sample, {n}): {_num(est['fire'])} at "
+        f"{cells.flow_leaf(band['leaf'])}, acceptance {_num(est['acceptance'])}"
+    )
+    first, r0 = tried[0]
+    if band is not first:
+        text += (
+            f"; next to the line ({cells.flow_leaf(first['leaf'])}) it was "
+            f"{_num(r0['fire'])}, so P2 sits deeper, where its fire is inside P2's fire "
+            "target (0.30-0.90, the harness default) with margin"
+        )
+    elif len(tried) > 1:
+        fires = ", ".join(_num(r["fire"]) if r["fire"] is not None else "n/a" for _b, r in tried)
+        text += (
+            f"; deeper bands gave {fires.split(', ', 1)[1]}, none with a fire in 0.30-0.85 "
+            "(P2's fire target 0.30-0.90, with margin)"
+        )
+    return text + "."
+
+
+def _alternative(text, params, defn, cell, slot, helper, rel, perm, p1rel, why=None) -> str:
+    """derive's next when no draw passes the derived file: P1's other KEY DIAL helper (one
+    whose comment names its line, as UB's ``_fund ... (line ~0.985)``) set by hand, P2
+    within P2_WIDTH of that line on P1's side, P3 P3_NEAR past it on the other side;
+    without one, a stop."""
+    for line in text.splitlines():
+        m = _KEY_LINE.match(line)
+        if not m or m.group(1) == helper:
+            continue
+        name, kline = m.group(1), float(m.group(2))
+        info = harness._drawn(params, name)
+        if info is None or kline == 0:
+            continue
+        below = (info["lo"] + info["hi"]) / 2 < kline  # P1 sits under the line
+        if slot == "P2":
+            lo, hi = sorted((kline * (1 - P2_WIDTH if below else 1 + P2_WIDTH), kline))
+            where = f"within {P2_WIDTH:.0%} of it on P1's side"
+        else:
+            a, b = (1 + P3_NEAR[0], 1 + P3_NEAR[1]) if below else (1 - P3_NEAR[1], 1 - P3_NEAR[0])
+            lo, hi = kline * a, kline * b
+            where = f"{P3_NEAR[0]:.0%} to {P3_NEAR[1]:.0%} past it on the other side"
+        step = feeders.resolution(info["lo"], info["hi"], info["integer"])
+        lo, hi = _snap_out(lo, step, math.ceil), _snap_out(hi, step, math.floor)
+        span = _range(lo, hi)
+        return (
+            f"copy {p1rel} to {rel}, set permutation {perm}, set {name} to {span} (P1's KEY "
+            f"DIAL helper, line {_num(kline)}; {slot}: {where}), then measure {rel}"
+        )
+    why = why or f"no draw passes with {helper} where the key dial needs it"
+    return (
+        f"stop rule 3 for {cell} {slot}: {why}, and P1 marks no other KEY DIAL helper with a "
+        "line; report it to the owner"
+    )
 
 
 # ---------------------------------------------------------------- assemble
@@ -1424,7 +1804,16 @@ def assemble(
     if unused:
         out["drop_unused"] = unused
     preview = not write and status != "unchanged"
-    out["next"] = f"assemble {defn.code} with write to save it" if preview else f"build {defn.code}"
+    if preview and dropping:
+        names = [k.replace(" ", ":") for k in dropping]
+        out["next"] = (
+            f"assemble {defn.code} with write and drop {json.dumps(names)} to save it (CLI: "
+            f"--drop {','.join(names)})"
+        )
+    else:
+        out["next"] = (
+            f"assemble {defn.code} with write to save it" if preview else f"build {defn.code}"
+        )
     return out
 
 
@@ -1453,7 +1842,11 @@ def build(code: str) -> dict:
         raise ToolError(str(e), next="fix that definition file, then lint_definition it") from e
     except ValueError as e:
         raise ToolError(
-            str(e), next="the builder reads benchmark/scenarios: put the definition there"
+            str(e),
+            next=(
+                "stop and report: build reads only benchmark/scenarios/, where the owner puts "
+                "the definition (SKILL step 20)"
+            ),
         ) from e
     rows = result["rows"]
     if not rows:

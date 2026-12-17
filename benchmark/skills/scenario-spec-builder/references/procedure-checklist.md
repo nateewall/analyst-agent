@@ -8,7 +8,7 @@ details; when the two differ, SKILL.md is right.
 - [ ] 1. Read `benchmark/scenarios/<CODE>.yaml` (none: draft `<CODE>/definition.yaml` in the workspace, lint that path, stop for the owner)
 - [ ] 2. `lint_definition CODE`; errors in lines, causes, fixes, targets or labels: stop and ask
 - [ ] 3. `plan CODE` (its `next` says `unpack CODE`: `unpack CODE`)
-- [ ] 4. Note the cells and slots; P5 and P8 come from `build`
+- [ ] 4. Note the cells and slots; P5 and P8 come from `build`; a cell in `out_of_reach` is not tuned (rows `not_built` with its reason)
 - [ ] 5. One `cell-tuner` per cell, or steps 6-16 per cell yourself
 
 ## B. One cell (cell-tuner), cell: ____
@@ -18,7 +18,7 @@ details; when the two differ, SKILL.md is right.
 | key dial to its bad side, causes as constraints (6; skip when unpacked) | [ ] | derive unless the file exists (10) [ ] | derive unless the file exists (12) [ ] | copy P1 unless the file exists (14) [ ] |
 | `sample`, delete only the moved helper's rejecting guard (7) | [ ] | | | |
 | `measure` (8, 11, 13, 14) | [ ] | [ ] | [ ] | [ ] |
-| repair rounds used (max 8) | __ | __ | __ | __ |
+| repair rounds used (max 8; measures after the first) | __ | __ | __ | __ |
 | status: pass / not_built / not_reached | __ | __ | __ | __ |
 | header rewritten as tuning notes, if you edited or derived it (15) | [ ] | [ ] | [ ] | [ ] |
 

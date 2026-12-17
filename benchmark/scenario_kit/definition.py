@@ -484,6 +484,13 @@ def _check_year(where: str, year) -> list[str]:
         return []
     m = _YEAR.fullmatch(str(year).strip())
     symbols = set(_check_output()["YEAR_SYMBOLS"]) | {"birth_year"}
+    bare = re.sub(r"\b(\w+)\(\s*\)", r"\1", str(year).strip())
+    called = _YEAR.fullmatch(bare)
+    if not m and called and called.group(1) in symbols:
+        return [
+            f"{where}: {year!r} calls a year symbol: write {bare!r} (an opportunity year "
+            "names the symbol without parentheses; expressions call screen functions with them)"
+        ]
     if not m or m.group(1) not in symbols:
         return [
             f"{where}: {year!r} is not a year, a year symbol ({', '.join(sorted(symbols))}) "

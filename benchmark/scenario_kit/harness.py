@@ -66,22 +66,46 @@ MAX_MOVES = 5
 TAX_SIDE_TESTS = ("tax_torpedo", "bracket_usage", "rmd_pressure", "niit")
 SIDE_TESTS = TAX_SIDE_TESTS + ("irmaa_cross", "hsa_gap", "earnings_test")
 
-# Light-checker claim tests that are not definition-driven: how the catalog keeps each quiet
-# (references/claims.md and the cell templates). A leak's next move quotes the hint.
-CHECKER_QUIET = {
-    "income_valley": "add the constraint valley_years() <= 2",
-    "catch_up_gap": "keep ages under 50, or contributions_taxable under the catch-up room",
-    "bracket_usage": "fix balance_roth at 0 (no Roth money keeps bracket_usage quiet)",
-    "capacity_room": "fill the base deferral room, or fix contributions_taxable at 0",
-    "capacity_overflow": "fix contributions_taxable at 0, or draw some Roth deferrals",
-    "shortfall_risk": "list it as a secondary (shortfall drivers carry it), or ease the plan",
-    "rmd_pressure": "add projected_pre(birth_year + 65) <= 1300000, or hold less pre-tax money",
-    "roth_phaseout": "add magi_2026() <= 133000 (single) or magi_2026() <= 222000 (married)",
-    "inherited_10yr": "fix inherited_ira_balance at 0",
-    "early_access": "retire at 59 or later, or hold taxable money for the years before 59.5",
-    "income_floor_gap": "fix annuity_ok to false and draw target_asset_mix from 5-6",
-    "ss_bridge": "keep ss_age at 66 or later",
+# Light-checker claim tests that are not definition-driven: the catalog's ways to keep each
+# quiet (references/claims.md, the cell templates and the tests' own first steps), in order.
+# Each is one edit, written as the agent makes it: ``fix <field> at <v>``, ``draw <field> from
+# <a>-<b>`` or ``add the constraint <expr>``. A leak's move skips an edit the candidate already
+# holds and names the next; with none left it routes to a stop (a label entry is the owner's).
+# ``magi_2026() <= {magi}`` takes 133000 single, 222000 married.
+CHECKER_QUIET: dict[str, tuple[str, ...]] = {
+    "income_valley": ("add the constraint valley_years() <= 2",),
+    "catch_up_gap": (
+        "add the constraint contributions_taxable < catch_up_room()",
+        "fix contributions_taxable at 0",
+    ),
+    "bracket_usage": ("fix balance_roth at 0",),
+    "capacity_room": (
+        "add the constraint contributions_taxable < base_room()",
+        "fix contributions_taxable at 0",
+    ),
+    "capacity_overflow": (
+        "fix contributions_taxable at 0",
+        "add the constraint contribution_pre + contribution_roth < household_deferral_limit(2026)"
+        " - 500",
+    ),
+    "shortfall_risk": (),  # the Monte Carlo side of a shortfall: drivers list it (a label entry)
+    "rmd_pressure": ("add the constraint projected_pre(birth_year + 65) <= 1300000",),
+    "roth_phaseout": ("add the constraint magi_2026() <= {magi}",),
+    "inherited_10yr": ("fix inherited_ira_balance at 0",),
+    "early_access": ("add the constraint retirement_age() >= 59",),
+    "income_floor_gap": (
+        "fix annuity_ok at false",
+        "draw target_asset_mix from 5-6",
+        "add the constraint guaranteed_coverage() >= 0.5",
+    ),
+    "ss_bridge": ("add the constraint ss_age >= 66",),
 }
+MAGI_CAP = {"single": 133000, "married": 222000}  # the Roth phase-out avoid rule
+NARROW_SLICE = 0.20  # a passing slice under this share of a range: delete the constraint first
+P2_AIM = 0.60  # P2's fire band is 0.30-0.90: moves and derive aim at its middle
+MIN_HITS = 5  # fewer hits than this give no usable hit distribution
+REACH_DRAWS = 200  # unconstrained draws per probe when checking that a key dial can go bad
+REACH_RHO = 0.05  # reach probes the helpers that vary with the dial at least this much
 
 _PERMUTATION = re.compile(r"^([A-Z]{2})-(\d)-([A-Z]{2}(?:-[A-Z]+)?)$")
 _FILE = re.compile(r"^([A-Z]{2}(?:-[A-Z]+)?)_P(\d)$")
@@ -232,7 +256,15 @@ def _draw(params: dict, draws: int, seeds) -> tuple[list, int, dict]:
         attempts += att
         for c, k in fails.items():
             failures[c] = failures.get(c, 0) + k
-    return records, attempts, failures
+    return records, attempts, count_once(params, failures)
+
+
+def count_once(params: dict, failures: dict) -> dict:
+    """``sampler.sample``'s failure counts with each constraint text counted once per attempt:
+    a constraint written twice (a cause that repeats a template guard, EC's ``bridge_years()
+    <= 1``) fails twice on the same draw, which would give a share over 1."""
+    listed = [str(c) for c in params.get("constraints") or []]
+    return {c: k // max(1, listed.count(str(c))) for c, k in failures.items()}
 
 
 # ---------------------------------------------------------------- feeders, safely
@@ -389,14 +421,17 @@ def _measure_records(run: _Run, records: list) -> None:
         info["age"] = (
             None if base.depletion_year is None else base.depletion_year - rec["birth_year"]
         )
-        info["rec"], info["base"] = rec, base
+        info["rec"], info["base"], info["helpers"] = rec, base, hidden
         run.rows.append(info)
         run.metric_rows.append(row_metrics)
+        info["leaks"] = set()
         for d in others:  # as the checker sees the draw: needs_data does not fire
             if _fires(d, values, hidden, engine, base):
                 run.leak_counts[d.id] = run.leak_counts.get(d.id, 0) + 1
+                info["leaks"].add(d.id)
         for name in _checker_fires(values, hidden, checker):
             run.leak_counts[name] = run.leak_counts.get(name, 0) + 1
+            info["leaks"].add(name)
 
 
 def _fires(defn: Definition, values: dict, hidden: dict, engine: Engine, base) -> bool:
@@ -649,8 +684,27 @@ def _num(x: float, step: float) -> str:
     return f"{x:.{nd}f}".rstrip("0").rstrip(".") if nd else f"{x:.0f}"
 
 
-def _span(lo: float, hi: float, step: float) -> str:
-    return _num(lo, step) if lo == hi else f"{_num(lo, step)}-{_num(hi, step)}"
+def _span(lo: float, hi: float, step: float | None = None) -> str:
+    """A range for a sentence: ``0.08-0.14``, one number when ``lo == hi``, and ``-0.01 to
+    0.04`` when a bound is negative (so the minus sign cannot be read as a dash). Without a
+    step the bounds are written exactly (up to 6 decimals), as a helper's current range."""
+
+    def one(x):
+        return _exact(x) if step is None else _num(x, step)
+
+    if lo == hi:
+        return one(lo)
+    sep = " to " if lo < 0 or hi < 0 else "-"
+    return f"{one(lo)}{sep}{one(hi)}"
+
+
+def _exact(x: float) -> str:
+    """A number as written in a file: commas from 1,000 up, else up to 6 decimals."""
+    x = float(x)
+    if abs(x) >= 1000:
+        return f"{x:,.0f}"
+    text = f"{x:.6f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
 
 
 def _const(node) -> float | None:
@@ -745,20 +799,213 @@ def _snap(x: float, step: float, how) -> float:
     return feeders.snap(how(round(x / step, 9)) * step, step)
 
 
+def _step(info: dict) -> float:
+    return feeders.resolution(info["lo"], info["hi"], info["integer"])
+
+
+def _windows(info: dict, sides: bool = False) -> list[tuple[float, float]]:
+    """Ranges to draw a fixed helper from instead, so ``feeders`` can see what it does (a
+    fixed helper does not vary, so its fit is None). Around it: a whole number v from v-3 to
+    v+3, then v-10 to v+10; a real one from 0.9v to 1.1v, then v/2 to 3v/2. With ``sides``:
+    below it and above it (v-10 to v-1 and v+1 to v+10; v/2 to 0.99v and 1.01v to 3v/2)."""
+    v = info["lo"]
+    if info["kind"] != "fixed" or v == 0:
+        return []
+    if info["integer"]:
+        if sides:
+            return [(v - 10, v - 1), (v + 1, v + 10)]
+        return [(v - 3, v + 3), (v - 10, v + 10)]
+    pairs = [(0.5, 0.99), (1.01, 1.5)] if sides else [(0.9, 1.1), (0.5, 1.5)]
+    return [tuple(sorted((v * a, v * b))) for a, b in pairs]
+
+
+def _probe(params: dict, name: str, window: tuple[float, float]) -> dict:
+    """The candidate with helper (or field) ``name`` drawn from ``window`` instead."""
+    info = _drawn(params, name)
+    lo, hi = window
+    leaf = (
+        {"uniform_int": [int(lo), int(hi)]}
+        if info is not None and info["integer"]
+        else {"uniform": [lo, hi]}
+    )
+    out = copy.deepcopy(params)
+    out["helpers" if name in (out.get("helpers") or {}) else "fields"][name] = leaf
+    return out
+
+
+def _line(params: dict, name: str, expr: str):
+    """``(a, b)`` of ``expr ~ a + b * name`` (``feeders.fit``; a fixed helper is drawn from
+    its ``_windows`` instead, the first that the candidate can be drawn with), or None."""
+    info = _drawn(params, name)
+    if info is None or info["kind"] != "fixed":
+        return _try(feeders.fit, params, name, expr)
+    for window in _windows(info):
+        line = _try(feeders.fit, _probe(params, name, window), name, expr)
+        if line is not None:
+            return line
+    return None
+
+
+def _slope(run: _Run, kd: KeyDial, helper: str) -> float | None:
+    """How far ``kd``'s dial moves per unit of the helper: 1 in the dial's units, else the
+    fit's slope; None when the helper does not move it."""
+    if _in_units(run.params, kd, helper):
+        return 1.0
+    line = _line(run.params, helper, kd.expr)
+    return None if line is None else line[1]
+
+
+def _reach_windows(info: dict) -> list[tuple[float, float]]:
+    """Ranges past a drawn helper's own range, one on each side, for ``reach``: 10 whole
+    numbers for an integer helper; for a real one twice its largest size (its width or a
+    bound's magnitude). A helper that is never negative is not probed below 0."""
+    lo, hi = info["lo"], info["hi"]
+    if info["integer"]:
+        out = [(lo - 10, lo - 1), (hi + 1, hi + 10)]
+    else:
+        w = 2 * max(hi - lo, abs(lo), abs(hi))
+        out = [(lo - w, lo), (hi, hi + w)]
+    if lo >= 0:
+        out = [(max(a, 0.0), b) for a, b in out]
+    return [(a, b) for a, b in out if a < b]
+
+
+_REACH: OrderedDict = OrderedDict()  # (params json, dial) -> reach result
+
+
+def reach(params: dict, kd: KeyDial, first=()) -> dict | None:
+    """Whether the key dial can get to its bad side in this candidate: ``{"helper": None,
+    "share"}`` when some of its own REACH_DRAWS unconstrained draws already sit there; else the
+    first helper or field of ``_reach_names`` that puts it there when drawn from a
+    ``_reach_windows`` range instead: ``{helper, window, band, share, info, step}``
+    (``band``: the 5th to 95th percentile of its probe draws that put the dial on the bad
+    side, on its step); None when no probe does (a field expression that clamps the dial, as
+    the cell templates' ``ss_age`` within 66-70). Cached."""
+    key = (json.dumps(params, sort_keys=True, default=repr), kd.expr, kd.line, kd.bad_side)
+    key += (kd.line_is_bad, tuple(first))
+    if key in _REACH:
+        _REACH.move_to_end(key)
+        return copy.deepcopy(_REACH[key])
+    out = _reach(params, kd, first)
+    _REACH[key] = out
+    while len(_REACH) > _CACHE_SIZE:
+        _REACH.popitem(last=False)
+    return copy.deepcopy(out)
+
+
+def _reach_names(params: dict, kd: KeyDial, first) -> list[str]:
+    """What ``reach`` probes, in order: ``first``, the drawn helpers and fields that vary with
+    the dial (|rho| >= REACH_RHO), the cell templates' ``_dial_`` helpers, and the helpers
+    fixed at a number (``feeders`` cannot rank a helper that does not vary)."""
+    ranked = _try(feeders.feeders, params, kd.expr, fields=True, default=[])
+    helpers = params.get("helpers") or {}
+    order = list(first)
+    order += [f["helper"] for f in ranked if abs(f["rho"]) >= REACH_RHO]
+    order += [n for n in helpers if n.startswith("_dial_")]
+    order += [n for n in helpers if isinstance(helpers[n], dict) and "fixed" in helpers[n]]
+    return list(dict.fromkeys(order))
+
+
+def _reach(params: dict, kd: KeyDial, first) -> dict | None:
+    series = _try(feeders.series, params, kd.expr, REACH_DRAWS, default=[])
+    vals = [v for v in series if v is not None]
+    bad = [v for v in vals if kd.is_bad(v)]
+    if bad:
+        return {"helper": None, "share": _r(len(bad) / len(vals))}
+    for name in _reach_names(params, kd, first):
+        info = _drawn(params, name)
+        if info is None:
+            continue
+        for window in _reach_windows(info):
+            probe = _probe(params, name, window)
+            dial = _try(feeders.series, probe, kd.expr, REACH_DRAWS, default=[])
+            hv = _try(feeders.helper_values, probe, name, REACH_DRAWS, default=[])
+            xs = [
+                x
+                for x, d in zip(hv, dial, strict=False)
+                if x is not None and d is not None and kd.is_bad(d)
+            ]
+            if not xs:
+                continue
+            wide = _drawn(probe, name) or info
+            step = _step(wide)
+            lo = max(window[0], _snap(float(np.percentile(xs, 5)), step, math.floor))
+            hi = min(window[1], _snap(float(np.percentile(xs, 95)), step, math.ceil))
+            share = len(xs) / max(1, sum(d is not None for d in dial))
+            return {
+                "helper": name,
+                "window": [window[0], window[1]],
+                "band": [lo, hi],
+                "share": _r(share),
+                "info": info,
+                "step": step,
+            }
+    return None
+
+
+def out_of_reach(params: dict, kd: KeyDial, name: str = "") -> str:
+    """Why the key dial cannot reach its bad side (``reach`` found nothing), naming the record
+    field expression that pins it when the dial reads one (``ss_age`` is ``min(70.0,
+    max(66.0, ...))`` in every cell template)."""
+    side = f"{kd.bad_side} {kd.line:g}" + (f" ({kd.line:g} included)" if kd.line_is_bad else "")
+    series = _try(feeders.series, params, kd.expr, REACH_DRAWS, default=[])
+    vals = [v for v in series if v is not None]
+    lo, hi = (min(vals), max(vals)) if vals else (None, None)
+    seen = "" if lo is None else f" (now {_g(lo)})" if lo == hi else f" (now {_g(lo)} to {_g(hi)})"
+    pinned = ""
+    fields = params.get("fields") or {}
+    for field_name in sorted(scenario_definition.expression_names(kd.expr) & set(fields)):
+        leaf = fields[field_name]
+        if isinstance(leaf, dict) and "expr" in leaf:
+            pinned = f"; {field_name} is the field expression {_short(str(leaf['expr']), 80)}"
+            break
+    where = f" in {name}" if name else ""
+    return (
+        f"{kd.expr} cannot get {side}{where}{seen}: no drawn helper or field, drawn up to 10 "
+        f"whole numbers or twice its size past its range, puts it there in {REACH_DRAWS} "
+        f"unconstrained draws{pinned}"
+    )
+
+
+def _set(helper: str, info: dict, nlo: float, nhi: float, step: float, clamp: bool = True):
+    """``("set h to A-B (now C-D)", (A, B))`` for a helper's new range, snapped to its step
+    (whole numbers for an integer helper; with ``clamp`` a non-negative helper stays
+    non-negative), or None when it does not change. ``now`` is the range as the file writes
+    it."""
+    lo, hi = info["lo"], info["hi"]
+    if clamp and lo >= 0 > nlo:
+        nlo, nhi = 0.0, (0.0 if lo == hi else max(hi - lo, step))
+    nlo, nhi = feeders.snap(nlo, step), feeders.snap(nhi, step)
+    if info["integer"]:
+        nlo, nhi = int(round(nlo)), int(round(nhi))
+    if nlo > nhi or (nlo, nhi) == (lo, hi):
+        return None
+    return f"set {helper} to {_span(nlo, nhi, step)} (now {_span(lo, hi)})", (nlo, nhi)
+
+
+def _bad_edge(run: _Run, kd: KeyDial, step: float, slot=None) -> float:
+    """The last helper value (in the dial's units) still on the bad side: ``_edge`` toward
+    bad, one step in when the edge itself is not allowed."""
+    edge, excl = _edge(run, kd, "bad", slot)
+    if not excl:
+        return edge
+    return edge - step if kd.bad_side == "below" else edge + step
+
+
 def _helper_range(
     run: _Run, kd: KeyDial, helper: str, toward: str, rows=None, slot=None, shift=None
 ) -> tuple[str, tuple[float, float]] | None:
     """``("set h to A-B (now C-D)", (A, B))``: the helper's range moved so ``kd``'s dial lands
     past ``_edge`` (toward ``bad`` or ``healthy``), keeping its width. A helper in the dial's
-    units is placed at the edge directly; any other is shifted along ``feeders.fit``.
-    ``shift`` (dial units) overrides the edge. Rounded to the helper's step (whole numbers
-    for an integer helper), and moved by at least one step. None when the helper is not drawn
-    or does not move the dial."""
+    units is placed at the edge directly; any other is shifted along its fit (``_line``, which
+    also sees a fixed helper). ``shift`` (dial units) overrides the edge. Rounded to the
+    helper's step (whole numbers for an integer helper), and moved by at least one step. None
+    when the helper is not drawn or does not move the dial."""
     info = _drawn(run.params, helper)
     if info is None:
         return None
-    lo, hi, integer = info["lo"], info["hi"], info["integer"]
-    step = feeders.resolution(lo, hi, integer)
+    lo, hi = info["lo"], info["hi"]
+    step = _step(info)
     width = _snap(hi - lo, step, round)
     below = kd.bad_side == "below"
     up = (toward == "healthy") == below  # the direction the dial must move
@@ -773,8 +1020,8 @@ def _helper_range(
             nhi -= step if excl and nhi >= edge else 0
             nlo, nhi = nhi - width, nhi
     else:
-        line = _try(feeders.fit, run.params, helper, kd.expr)
-        if line is None:
+        slope = _slope(run, kd, helper)
+        if slope is None:
             return None
         if shift is None:
             vals = _dial_values(run, kd, rows)
@@ -786,27 +1033,124 @@ def _helper_range(
         dial_step = max(abs(kd.margin()), feeders.resolution(kd.line, kd.healthy, False))
         if shift == 0 or (shift > 0) != up:
             shift = dial_step if up else -dial_step
-        moved = shift / line[1]
+        moved = shift / slope
         k = max(1, math.ceil(round(abs(moved) / step, 9)))
         delta = math.copysign(k * step, moved)
         nlo, nhi = lo + delta, hi + delta
-    if lo >= 0 > nlo:  # a non-negative helper stays non-negative
-        nlo, nhi = 0.0, max(width, step)
-    nlo, nhi = feeders.snap(nlo, step), feeders.snap(nhi, step)
-    if integer:
-        nlo, nhi = int(round(nlo)), int(round(nhi))
-    if (nlo, nhi) == (lo, hi):
+    return _set(helper, info, nlo, nhi, step)
+
+
+def _nudge(run: _Run, kd: KeyDial, helper: str, toward: str, stay_bad: bool = False):
+    """The helper's range shifted a tenth of its width (at least one step) so ``kd``'s dial
+    moves toward ``bad`` or ``healthy`` (the direction from the fit's slope for a helper in
+    other units). ``stay_bad``: a helper in the dial's units keeps its near end on the bad
+    side (P1 and P2). ``("set h to A-B (now C-D)", (A, B))`` or None."""
+    info = _drawn(run.params, helper)
+    slope = None if info is None else _slope(run, kd, helper)
+    if not slope:
         return None
-    return f"set {helper} to {_span(nlo, nhi, step)} (now {_span(lo, hi, step)})", (nlo, nhi)
+    step = _step(info)
+    lo, hi = info["lo"], info["hi"]
+    up = (toward == "healthy") == (kd.bad_side == "below")
+    k = max(1, math.ceil(round(0.1 * (hi - lo) / step, 9)))
+    d = k * step * (1 if up == (slope > 0) else -1)
+    nlo, nhi = lo + d, hi + d
+    if stay_bad and slope == 1.0 and toward == "healthy":
+        last = _bad_edge(run, kd, step, run.slot)
+        if kd.bad_side == "below":
+            nhi = min(nhi, max(hi, last))
+            nlo = min(nlo, nhi)
+        else:
+            nlo = max(nlo, min(lo, last))
+            nhi = max(nhi, nlo)
+    return _set(helper, info, nlo, nhi, step)
+
+
+def _band_on_helper(run: _Run, kd: KeyDial, helper: str, band) -> str | None:
+    """'set h to A-B (now C-D)' that puts ``kd``'s dial in ``band`` (the near miss): the band
+    itself for a helper in the dial's units, else the band mapped through the helper's fit,
+    whole numbers inside it for an integer helper and real bounds rounded outward."""
+    info = _drawn(run.params, helper)
+    if info is None:
+        return None
+    lo, hi = float(band[0]), float(band[1])
+    in_units = _in_units(run.params, kd, helper)
+    if in_units:
+        hlo, hhi = lo, hi
+        step = feeders.resolution(hlo, hhi, info["integer"])
+    else:
+        line = _line(run.params, helper, kd.expr)
+        if line is None:
+            return None
+        a, b = line
+        hlo, hhi = sorted(((lo - a) / b, (hi - a) / b))
+        step = _step(info)
+    if info["integer"]:
+        nlo, nhi = math.ceil(hlo - 1e-9), math.floor(hhi + 1e-9)
+        if nlo > nhi:
+            nlo = nhi = round((hlo + hhi) / 2)
+    else:
+        nlo, nhi = _snap(hlo, step, math.floor), _snap(hhi, step, math.ceil)
+    moved = _set(helper, info, nlo, nhi, step, clamp=False)  # the band may need negatives
+    if moved is None:
+        return None
+    text = _span(lo, hi)
+    if in_units:
+        return moved[0].replace(f"set {helper} to ", f"set {helper} to the near-miss band ", 1)
+    return (
+        f"{moved[0]}, which puts {kd.expr} in the near-miss band {text} (a fit over the "
+        "candidate's draws)"
+    )
+
+
+def _closer(run: _Run, kd: KeyDial, here: float | None):
+    """P2 (or a P1 with a fire_max): the helper's draws moved halfway from ``here`` (the
+    dial's p50) toward the line, at least one step, without leaving the bad side: a whole
+    step for an integer helper. ``("set h to A-B (now C-D)", (A, B))`` or None when the
+    helper cannot get closer."""
+    helper = run.helper
+    info = None if helper is None else _drawn(run.params, helper)
+    if info is None or here is None:
+        return None
+    step = _step(info)
+    lo, hi = info["lo"], info["hi"]
+    below = kd.bad_side == "below"
+    if _in_units(run.params, kd, helper):
+        last = _bad_edge(run, kd, step, "P2")
+        d = max(step, _snap(abs(here - kd.line) / 2, step, math.ceil))
+        if below:
+            nhi = min(hi + d, max(hi, last))
+            nlo = min(lo + d, nhi)
+        else:
+            nlo = max(lo - d, min(lo, last))
+            nhi = max(hi - d, nlo)
+        return _set(helper, info, nlo, nhi, step)
+    line = _line(run.params, helper, kd.expr)
+    if line is None:
+        return None
+    a, b = line
+    shift = (kd.line - here) / 2  # dial units, toward the line
+    k = max(1, math.ceil(round(abs(shift / b) / step, 9)))
+    delta = math.copysign(k * step, shift / b)
+    nlo, nhi = lo + delta, hi + delta
+    last = (_bad_edge(run, kd, 1e-9, "P2") - a) / b  # the helper value at the line
+    if (b > 0) == below:  # raising the helper raises the dial toward an upper line, or ...
+        cap = _snap(last, step, math.floor)
+        nlo, nhi = min(nlo, cap), min(nhi, cap)
+    else:
+        cap = _snap(last, step, math.ceil)
+        nlo, nhi = max(nlo, cap), max(nhi, cap)
+    return _set(helper, info, nlo, nhi, step)
 
 
 def _dial_amount(kd: KeyDial, vals: list, toward: str, run: _Run, slot=None) -> str:
-    """'lower <expr> by about X (p50 now Y)': the dial-only move, at least one step."""
+    """'lower <expr> by about X (p50 now Y)': the dial-only move, at least one step. When no
+    draw computes the dial there is nothing to move: a stop."""
     below = kd.bad_side == "below"
     up = (toward == "healthy") == below
     verb = "raise" if up else "lower"
     if not vals:
-        return f"{verb} {kd.expr} past {kd.line:g}"
+        return f"{kd.expr} cannot be computed on any draw: stop rule 3, report it to the owner"
     edge, excl = _edge(run, kd, toward, slot)
     far = _p(vals, 5 if up else 95)
     whole = all(float(v).is_integer() for v in vals) and float(kd.line).is_integer()
@@ -877,7 +1221,7 @@ class _Ctx:
 
     def band(self) -> str:
         lo, hi = self.defn.key_dial.near_miss
-        return f"{lo:g}" if lo == hi else f"{lo:g}-{hi:g}"
+        return _span(lo, hi)
 
     def hits(self) -> list:
         return [r for r in self.run.rows if r["would_fire"] is True]
@@ -901,11 +1245,85 @@ def _to_bad(ctx: _Ctx, rows=None, shift=None) -> str:
         moved = _helper_range(run, kd, run.helper, "bad", rows, run.slot, shift)
         if moved:
             return f"{moved[0]}, so {kd.expr} sits {ctx.side()}"
+    probed = _reach_move(ctx)
+    if probed:
+        return probed
     vals = _dial_values(run, kd, rows)
     if shift is not None and vals:
         verb = "lower" if shift < 0 else "raise"
         return f"{verb} {kd.expr} by about {_g(abs(shift))} (p50 now {_g(_p(vals, 50))})"
     return f"move {kd.expr} further {ctx.side()}: " + _dial_amount(kd, vals, "bad", run, run.slot)
+
+
+def _reach_move(ctx: _Ctx) -> str | None:
+    """With no key helper and no draw (accepted or unconstrained) on the dial's bad side: the
+    helper ``reach`` finds and where it puts the dial there ("set _x to A-B (now C-D), where
+    <expr> sits below <line> in N% of 200 unconstrained draws"), or, when nothing does, the
+    stop (``out_of_reach``). None otherwise: the dial moves are written as before."""
+    run, kd = ctx.run, ctx.defn.key_dial
+    if run.helper or any(r.get("dial") is not None and kd.is_bad(r["dial"]) for r in run.rows):
+        return None
+    found = reach(run.params, kd)
+    if found is None:
+        return f"{out_of_reach(run.params, kd)}: stop rule 3, report it to the owner"
+    if found["helper"] is None:
+        return None
+    (lo, hi), info = found["band"], found["info"]
+    return (
+        f"set {found['helper']} to {_span(lo, hi, found['step'])} (now "
+        f"{_span(info['lo'], info['hi'])}), where {kd.expr} sits {ctx.side()} in "
+        f"{_pct(found['share'])} of {REACH_DRAWS} unconstrained draws"
+    )
+
+
+def _last_age(run: _Run) -> float:
+    """The age median_depletion_year() gives a household that lasts: the planning age + 1
+    (``planning_year - birth_year + 1``, 96 in the catalog's plans)."""
+    ages = [r["rec"]["planning_year"] - r["rec"]["birth_year"] + 1 for r in run.rows]
+    if not ages:
+        ages = _try(feeders.series, run.params, "planning_year - birth_year + 1", default=[])
+    age = _p(ages, 50)
+    return float(round(age)) if age is not None else 96.0
+
+
+def _selector_down(ctx: _Ctx) -> str:
+    """Outcome misses: a selector that makes more households run out. An existing ``<=``
+    selector's age lowered by 2 years (from the age a lasting household gets when it is
+    there or past it: the selector then holds for every draw); else one added at the hits'
+    median depletion age (MIN_HITS hits or more), or 2 years under the lasting age."""
+    run = ctx.run
+    last = _last_age(run)
+    sel = _selector(run.constraints())
+    if sel and sel[1] in ("<=", "<"):
+        c, _op, age = sel
+        new = int(min(age, last) - 2)
+        why = (
+            f" (at {age:g} it holds for every draw: a household that lasts counts as running "
+            f"out at {last:g})"
+            if age >= last
+            else ""
+        )
+        return f'lower its age from {age:g} to {new} in "{c}"{why}'
+    ages = [r["age"] for r in ctx.hits() if r["age"] is not None]
+    age = int(round(_p(ages, 50))) if len(ages) >= MIN_HITS else int(last - 2)
+    return f"add the constraint median_depletion_year() <= birth_year + {min(age, int(last - 2))}"
+
+
+def _deepen(ctx: _Ctx, rows: list) -> str:
+    """Outcome misses: the key dial moved further to its bad side by a meaningful amount: to
+    the hits' p50 when MIN_HITS draws hit, and by at least the accepted dial's spread (p5 to
+    p95) or the definition's margin, so the move is never a sub-step shift."""
+    kd = ctx.defn.key_dial
+    dial = [r["dial"] for r in ctx.run.rows if r["dial"] is not None]
+    hits = [r["dial"] for r in ctx.hits() if r["dial"] is not None]
+    here = _p([r["dial"] for r in rows], 50)
+    spread = (_p(dial, 95) - _p(dial, 5)) if dial else 0.0
+    by = max(spread, abs(kd.margin()))
+    if len(hits) >= MIN_HITS and here is not None:
+        by = max(by, abs(_p(hits, 50) - here))
+    if not by:
+        return _to_bad(ctx, rows)
+    return _to_bad(ctx, rows, -by if kd.bad_side == "below" else by)
 
 
 def _move_fire_low(ctx: _Ctx) -> str:
@@ -936,34 +1354,34 @@ def _move_fire_low(ctx: _Ctx) -> str:
         rows = [r for r in ctx.misses() if r["causes"][int(step[5:])] is False]
         if _flat(kd.expr) in _flat(expr):
             return f"{lead} have {expr} false: {_to_bad(ctx, rows)}"
-        return f'{lead} have {expr} false: add the constraint "{expr}" or move the dial behind it'
+        return f'{lead} have {expr} false: add the constraint "{expr}"'
     if step == "outcome":
         rows = [r for r in ctx.misses() if r["outcome"] is False]
-        here, hits = _p([r["dial"] for r in rows], 50), _p([r["dial"] for r in ctx.hits()], 50)
-        shift = hits - here if here is not None and hits is not None and hits != here else None
-        if shift is None:
-            m_ = kd.margin() or None
-            shift = None if m_ is None else (-m_ if kd.bad_side == "below" else m_)
-        return (
-            f"{lead} last to planning_year: {_to_bad(ctx, rows, shift)}; or add the constraint "
-            f"median_depletion_year() <= birth_year + {_selector_early(ctx)}"
-        )
+        deepen, select = _deepen(ctx, rows), _selector_down(ctx)
+        first, second = (select, deepen) if ctx.run.slot == "P2" else (deepen, select)
+        return f"{lead} last to planning_year: {first}; or {second}"
     if step.startswith("condition"):
         expr = ctx.defn.conditions[int(step[9:])]
         screen = _screen_condition(expr)
-        hint = f'add the constraint "{screen}"' if screen else "add a constraint that holds it"
-        return f"{lead} fail the condition {expr}: {hint}"
+        if screen:
+            return f'{lead} fail the condition {expr}: add the constraint "{screen}"'
+        return (
+            f"{lead} fail the condition {expr}, which no constraint can hold (it reads the "
+            "projection): stop rule 3, report it to the owner"
+        )
     ratio = m.get("fix_ratio_p50")
-    deep = [r["age"] for r in ctx.misses() if _reached_fix(r) and r["age"] is not None]
+    deep_rows = [r for r in ctx.misses() if _reached_fix(r)]
+    deep = [r["age"] for r in deep_rows if r["age"] is not None]
     ages = f" at p50 age {_g(_p(deep, 50))}" if deep else ""
     left = (
         f" (the fix leaves p50 {_pct(ratio)}, needs <= {_pct(ctx.defn.fix_share)})" if ratio else ""
     )
-    return (
+    lead = (
         f"{lead} run out too deeply{ages} for the fix to halve the shortfall{left}: add the "
-        f"constraint median_depletion_year() >= birth_year + {_selector_late(ctx, deep)}, or "
-        f"move {ctx.dial()} back toward {kd.line:g}"
+        f"constraint median_depletion_year() >= birth_year + {_selector_late(ctx, deep)}"
     )
+    closer = _closer(ctx.run, kd, _p([r["dial"] for r in deep_rows], 50))
+    return f"{lead}; or {closer[0]}, closer to {kd.line:g}" if closer else lead
 
 
 def _selector_late(ctx: _Ctx, deep: list) -> int:
@@ -975,12 +1393,6 @@ def _selector_late(ctx: _Ctx, deep: list) -> int:
     return int(round(max(ages))) if ages else 85
 
 
-def _selector_early(ctx: _Ctx) -> int:
-    """An age for ``median_depletion_year() <= birth_year + age``: the hits' median."""
-    age = _p([r["age"] for r in ctx.hits()], 50)
-    return int(round(age)) if age is not None else 90
-
-
 def _screen_condition(expr: str) -> str | None:
     """A condition in screen terms (a constraint), when its path facts have screen stand-ins."""
     names = scenario_definition.expression_names(expr)
@@ -990,6 +1402,78 @@ def _screen_condition(expr: str) -> str | None:
     return re.sub(r"\bfirst_retired_age\b", "(first_retired_year() - birth_year)", out)
 
 
+def _outcome_feeder(run: _Run):
+    """P2 fire too high: the drawn helper (not the key one) whose draw tracks the shortfall
+    most over the accepted draws (Spearman |rho| >= 0.2). When some draws miss, the half or
+    three quarters of its range where the fewest fire (``_SLICES``), stated as a narrowing;
+    when every draw fires (no slice can show where it would not), its range shifted by half
+    its width toward a smaller shortfall, stated as a widening. The text, or None."""
+    rows = [r for r in run.rows if r.get("helpers") is not None]
+    drawn = _try(feeders.drawn, run.params, default={})
+    best = None
+    for name, info in drawn.items():
+        if name == run.helper or info["lo"] == info["hi"]:
+            continue
+        pairs = [(feeders._number(r["helpers"].get(name)), r["shortfall"]) for r in rows]
+        pairs = [(x, y) for x, y in pairs if x is not None and y is not None]
+        rho = feeders.spearman([x for x, _ in pairs], [y for _, y in pairs]) if pairs else 0.0
+        if abs(rho) >= 0.2 and (best is None or abs(rho) > abs(best[1])):
+            best = (name, rho, info)
+    if best is None:
+        return None
+    name, rho, info = best
+    step, lo, hi = _step(info), info["lo"], info["hi"]
+    now = _span(lo, hi)
+    fired = [(feeders._number(r["helpers"].get(name)), r["fired"] is True) for r in rows]
+    fired = [(x, f) for x, f in fired if x is not None]
+    rate = sum(f for _x, f in fired) / len(fired) if fired else 1.0
+    if rate < 1:
+        slices = []
+        for a, b in _SLICES:
+            nlo = _snap(lo + a * (hi - lo), step, round)
+            nhi = _snap(lo + b * (hi - lo), step, round)
+            inside = [f for x, f in fired if nlo <= x <= nhi]
+            if len(inside) >= 0.3 * len(fired):
+                slices.append((sum(inside) / len(inside), nlo, nhi))
+        if slices and min(slices)[0] < rate - 0.05:
+            r_, nlo, nhi = min(slices)
+            span = _span(nlo, nhi, step)
+            return (
+                f"draw {name} from {span} (now {now}), where P2 fires in {_pct(r_)} of draws, "
+                f"and {_narrowing_line(name, span, 'P2', 'fires less there')}"
+            )
+    half = max(step, _snap((hi - lo) / 2, step, math.ceil))
+    moved = _set(
+        name, info, lo - half if rho > 0 else lo + half, hi - half if rho > 0 else hi + half, step
+    )
+    if moved is None:
+        return None
+    span = _span(*moved[1], step)
+    return (
+        f"{moved[0]}, which shrinks the shortfall (rho {rho:+.2f}), and add the header line "
+        f'"# Widening, stated: {name} {span} because P2 fires in every draw at {now}."'
+    )
+
+
+def _raise_by(age: float, last: float) -> float | None:
+    """A ``<=`` selector's age raised by SELECTOR_STEP years, at most to the planning age
+    (``last - 1``); None when it is there already."""
+    new = min(age + SELECTOR_STEP, last - 1)
+    return new if new > age else None
+
+
+def _raise_text(age: float, last: float) -> str:
+    new = _raise_by(age, last)
+    if new is None:
+        return "delete it"
+    if new == age + SELECTOR_STEP:
+        return f"raise its age by {SELECTOR_STEP} years (to birth_year + {new:g}) or delete it"
+    return (
+        f"raise its age from {age:g} to {new:g} (the planning age: at {last:g} every draw "
+        "counts as running out), or delete it"
+    )
+
+
 def _move_fire_high(ctx: _Ctx) -> str:
     run, kd = ctx.run, ctx.defn.key_dial
     head = ctx.head()
@@ -997,47 +1481,50 @@ def _move_fire_high(ctx: _Ctx) -> str:
     if run.slot == "P3":
         bad = _rate([r for r in run.rows if r["dial"] is not None], lambda r: kd.is_bad(r["dial"]))
         where = f"{_pct(bad or 0)} of draws sit {ctx.side()}; hits p50 {_g(here)}"
-        if run.helper and _in_units(run.params, kd, run.helper):
-            info = _drawn(run.params, run.helper)
-            now = f" (now {_g(info['lo'])}-{_g(info['hi'])})" if info else ""
-            return (
-                f"{head}: the near miss must not fire ({where}); set {run.helper} to the "
-                f"near-miss band {ctx.band()}{now}"
-            )
+        moved = run.helper and _band_on_helper(run, kd, run.helper, kd.near_miss)
+        if moved:
+            return f"{head}: the near miss must not fire ({where}); {moved}"
         return (
-            f"{head}: the near miss must not fire ({where}); draw {ctx.dial()} from the "
-            f"near-miss band {ctx.band()}"
+            f"{head}: the near miss must not fire ({where}); derive {ctx.defn.code} {run.cell} "
+            "P3 with overwrite"
         )
     if run.slot != "P2":
-        return f"{head}: move {ctx.dial()} back toward {kd.line:g}, so fewer draws sit past it"
+        closer = _closer(run, kd, here)
+        if closer:
+            return f"{head}: {closer[0]}, closer to {kd.line:g}, so fewer draws sit past it"
+        return (
+            f"{head}: {kd.expr} cannot get closer to {kd.line:g}: stop rule 3, report it to the "
+            "owner"
+        )
+    last = _last_age(run)
     sel = _selector(run.constraints())
+    sel = sel if sel and sel[1] in ("<=", "<") else None
     near = here is not None and abs(here - kd.line) <= NEXT_TO_LINE * abs(kd.line) + 1e-9
     if sel and near:
         c, _op, age = sel
-        new = f"birth_year + {age + SELECTOR_STEP:g}"
         return (
             f"{head} with {kd.expr} already next to {kd.line:g} (hits p50 {_g(here)}): the "
-            f'outcome selector "{c}" forces the shortfall; raise its age by {SELECTOR_STEP} '
-            f"years (to {new}) or delete it"
+            f'outcome selector "{c}" forces the shortfall; {_raise_text(age, last)}'
         )
-    by = abs(here - kd.line) / 2 if here is not None else None
-    if run.helper and by:
-        info = _drawn(run.params, run.helper)
-        if info and _in_units(run.params, kd, run.helper):
-            step = feeders.resolution(info["lo"], info["hi"], info["integer"])
-            d = max(step, _snap(by, step, math.ceil))
-            lo, hi = info["lo"], info["hi"]
-            lo, hi = (lo + d, hi) if kd.bad_side == "below" else (lo, hi - d)
-            if lo < hi:
-                return (
-                    f"{head}: P2 must be borderline; set {run.helper} to {_span(lo, hi, step)} "
-                    f"(now {_span(info['lo'], info['hi'], step)}), closer to {kd.line:g}"
-                )
-    amount = "" if by is None else f" by about {_g(by)} (hits p50 {_g(here)})"
-    return (
-        f"{head}: P2 must be borderline; move {ctx.dial()} back toward {kd.line:g}{amount}, "
-        "or widen its range across the line so more draws miss"
-    )
+    options = []
+    closer = _closer(run, kd, here)
+    if closer:
+        options.append(f"{closer[0]}, closer to {kd.line:g}")
+    if sel and _raise_by(sel[2], last) is not None:
+        new = _raise_by(sel[2], last)
+        options.append(f'raise its age from {sel[2]:g} to {new:g} in "{sel[0]}"')
+    feeder = _outcome_feeder(run)
+    if feeder:
+        options.append(feeder)
+    if not options:
+        return (
+            f"{head}: P2 must be borderline, and neither {kd.expr} nor another drawn helper "
+            "can move the shortfall: stop rule 3, report fire_rate to the owner"
+        )
+    lead = f"{head}: P2 must be borderline"
+    if not closer:
+        lead += f" and {run.helper or kd.expr} cannot get closer to {kd.line:g}"
+    return f"{lead}; " + "; or ".join(options[:2])
 
 
 def _move_fire(ctx: _Ctx) -> str:
@@ -1052,12 +1539,24 @@ def _move_hidden_fire(ctx: _Ctx) -> str:
     )
 
 
+LASTS = "median_depletion_year() > planning_year"
+
+
 def _move_outcome(ctx: _Ctx) -> str:
-    return (
-        f"{ctx.head()}: the near miss must last; add the constraint median_depletion_year() > "
-        f"planning_year, or move {ctx.dial()} further from {ctx.defn.key_dial.line:g} on the "
-        "healthy side"
-    )
+    run, kd = ctx.run, ctx.defn.key_dial
+    head = f"{ctx.head()}: the near miss must last"
+    options = []
+    if not any(_flat(c) == _flat(LASTS) for c in run.constraints()):
+        options.append(f"add the constraint {LASTS}")
+    moved = run.helper and _nudge(run, kd, run.helper, "healthy")
+    if moved:
+        options.append(f"{moved[0]}, further on the healthy side")
+    if not options:
+        return (
+            f"{head}, and the candidate already holds {LASTS}: stop rule 3, report "
+            "outcome_rate to the owner"
+        )
+    return f"{head}; " + "; or ".join(options)
 
 
 def _move_needs_data(ctx: _Ctx) -> str:
@@ -1067,16 +1566,16 @@ def _move_needs_data(ctx: _Ctx) -> str:
     if field_ not in rules.fields_read(defn, run.engine):
         return (
             f"{head}: the hidden field {field_} does not decide the claim: the cause must read "
-            f"{field_} (slots.P8 or cell_options.p8); report to the owner"
+            f"{field_} (slots.P8 or cell_options.p8): stop rule 3, report it to the owner"
         )
     if (run.params.get("fields") or {}).get(field_) != {"missing": True}:
         return (
             f"{head}: this is not a built P8; build {defn.code} makes {defn.code}-8-{cell} from "
-            f"{cell}_P1.yaml by hiding {field_}: measure {cell}_P1.yaml as P1 instead"
+            f"{cell}_P1.yaml by hiding {field_}: measure {defn.code}/{cell}_P1.yaml as P1 instead"
         )
     return (
         f"{head}: the hidden field {field_} does not decide the claim in every draw: the "
-        f"cause must read {field_}; report to the owner"
+        f"cause must read {field_}: stop rule 3, report it to the owner"
     )
 
 
@@ -1086,23 +1585,192 @@ def _move_partner(ctx: _Ctx) -> str:
     kd = partner.key_dial
     helper = _feeder_for(run, partner)
     moved = helper and _helper_range(run, kd, helper, "bad")
-    how = (
-        moved[0]
-        if moved
-        else f"move {kd.expr} further {kd.bad_side} {kd.line:g} as in its P1 for this cell"
-    )
+    p1 = f"{partner.code}/{run.cell}_P1.yaml"
+    if moved:
+        how = moved[0]
+    elif helper:
+        how = f"set {helper} to its range in {p1} ({partner.code}'s bad side)"
+    else:
+        how = (
+            f"copy the helper on the KEY DIAL line of {p1} into this file with its range "
+            f"({partner.code}'s bad side)"
+        )
     return f"{ctx.head()}: the composite needs {partner.code} too; {how}"
+
+
+# ---------------------------------------------------------------- checker leaks
+
+
+def _leaf(params: dict, name: str):
+    return (params.get("helpers") or {}).get(name, (params.get("fields") or {}).get(name))
+
+
+def _parse_value(text: str):
+    low = text.strip().lower()
+    if low in ("true", "false"):
+        return low == "true"
+    try:
+        return float(text.replace(",", ""))
+    except ValueError:
+        return text.strip()
+
+
+def _compare(expr: str) -> tuple[str, str, float] | None:
+    """``(expression, op, number)`` of a constraint ``expression op number`` (spaces dropped;
+    a number first is flipped), else None."""
+    try:
+        node = ast.parse(str(expr), mode="eval").body
+    except SyntaxError:
+        return None
+    if not isinstance(node, ast.Compare) or len(node.ops) != 1:
+        return None
+    op = _OPS.get(type(node.ops[0]))
+    left, right = node.left, node.comparators[0]
+    lc, rc = _const(left), _const(right)
+    if op is None or (lc is None) == (rc is None):
+        return None
+    if rc is not None:
+        return _flat(ast.unparse(left)), op, rc
+    return _flat(ast.unparse(right)), _FLIP[op], lc
+
+
+def _holds_already(params: dict, constraints: list[str], edit: str) -> bool:
+    """True when the candidate already holds a quiet-keeping edit: a field or helper fixed at
+    the value, drawn inside the range, or a constraint at least as tight."""
+    m = re.match(r"^fix (\w+) at (.+)$", edit)
+    if m:
+        leaf, want = _leaf(params, m.group(1)), _parse_value(m.group(2))
+        got = leaf.get("fixed") if isinstance(leaf, dict) and "fixed" in leaf else leaf
+        if isinstance(want, float) and isinstance(got, int | float) and not isinstance(got, bool):
+            return float(got) == want
+        return got == want
+    m = re.match(r"^draw (\w+) from (-?[\d.,]+)(?:-| to )(-?[\d.,]+)$", edit)
+    if m:
+        info = _drawn(params, m.group(1))
+        lo, hi = _parse_value(m.group(2)), _parse_value(m.group(3))
+        return info is not None and lo <= info["lo"] and info["hi"] <= hi
+    m = re.match(r"^add the constraint (.+)$", edit)
+    if m:
+        want = _compare(m.group(1))
+        for c in constraints:
+            if _flat(c) == _flat(m.group(1)):
+                return True
+            got = _compare(c)
+            if want is None or got is None or got[0] != want[0]:
+                continue
+            if want[1] in ("<", "<=") and got[1] in ("<", "<="):
+                if got[2] < want[2] or (got[2] == want[2] and (got[1] == "<" or want[1] == "<=")):
+                    return True
+            if want[1] in (">", ">=") and got[1] in (">", ">="):
+                if got[2] > want[2] or (got[2] == want[2] and (got[1] == ">" or want[1] == ">=")):
+                    return True
+    return False
+
+
+def _contradicts(constraints: list[str], expr: str) -> str | None:
+    """The candidate's constraint that leaves no value ``expr`` allows: both compare the same
+    expression with a number, from opposite sides, with no overlap (the ``ss_bridge`` quiet
+    rule ``ss_age >= 66`` against a cause ``ss_age < 64``). None when there is none."""
+    want = _compare(expr)
+    if want is None:
+        return None
+    for c in constraints:
+        got = _compare(c)
+        if got is None or got[0] != want[0]:
+            continue
+        lows = [x for x in (want, got) if x[1] in (">", ">=")]
+        highs = [x for x in (want, got) if x[1] in ("<", "<=")]
+        if len(lows) != 1 or len(highs) != 1:
+            continue
+        (_e, lop, lv), (_e2, hop, hv) = lows[0], highs[0]
+        if hv < lv or (hv == lv and (lop == ">" or hop == "<")):
+            return c
+    return None
+
+
+def _quiet_options(run: _Run, test: str) -> tuple[list[str], list[str]]:
+    """(the catalog's quiet-keeping edits for a checker test the candidate does not hold yet,
+    the ones it holds already)."""
+    status = _leaf(run.params, "filing_status")
+    status = status.get("fixed") if isinstance(status, dict) else status
+    magi = MAGI_CAP.get(str(status), MAGI_CAP["single"])
+    todo, done = [], []
+    for edit in CHECKER_QUIET.get(test, ()):
+        edit = edit.format(magi=magi)
+        (done if _holds_already(run.params, run.constraints(), edit) else todo).append(edit)
+    return todo, done
+
+
+_SLICES = ((0.0, 0.5), (0.5, 1.0), (0.0, 0.75), (0.25, 1.0))  # parts of a range to keep
+
+
+def _row_value(r: dict, name: str):
+    v = r["helpers"].get(name) if name in (r.get("helpers") or {}) else r["rec"].get(name)
+    return feeders._number(v)
+
+
+def _quiet_slice(run: _Run, test: str, most: float):
+    """The household slice where a leaking test is quietest, from the accepted draws: for each
+    drawn helper or field but the key helper, its lower or upper half or three quarters, kept
+    when it holds 30% of the draws or more; the one where ``test`` fires least, if under 80%
+    of ``most``. ``("draw X from A-B (now C-D) ...", rate)`` or None."""
+    rows = [r for r in run.rows if "leaks" in r]
+    if len(rows) < 20:
+        return None
+    best = None
+    for name, info in _try(feeders.drawn, run.params, True, default={}).items():
+        if name == run.helper or info["lo"] == info["hi"]:
+            continue
+        pairs = [(_row_value(r, name), test in r["leaks"]) for r in rows]
+        pairs = [(x, hit) for x, hit in pairs if x is not None]
+        step, lo, hi = _step(info), info["lo"], info["hi"]
+        for a, b in _SLICES:
+            nlo = _snap(lo + a * (hi - lo), step, round)
+            nhi = _snap(lo + b * (hi - lo), step, round)
+            inside = [hit for x, hit in pairs if nlo <= x <= nhi]
+            if len(inside) < 0.3 * len(rows):
+                continue
+            rate = sum(inside) / len(inside)
+            if best is None or rate < best[0]:
+                best = (rate, name, nlo, nhi, info, step)
+    if best is None or best[0] >= 0.8 * most:
+        return None
+    rate, name, nlo, nhi, info, step = best
+    span = _span(nlo, nhi, step)
+    text = (
+        f"draw {name} from {span} (now {_span(info['lo'], info['hi'])}), where {test} fires in "
+        f"{_pct(rate)} of draws, and {_narrowing_line(name, span, test, 'fires less there')}"
+    )
+    return text, rate
 
 
 def _move_leak(ctx: _Ctx) -> str:
     leak = ctx.check["check"].split(":", 1)[1]
     head = f"{leak} fires {_pct(ctx.check['value'])} (max {_pct(ctx.check['max'])})"
     other = next((d for d in ctx.run.defs.values() if d.id == leak), None)
+    stop = f"stop rule 3, report {leak} {_pct(ctx.check['value'])} to the owner"
+    held = ctx.run.constraints()
     if other is None:
-        hint = CHECKER_QUIET.get(leak, "hold it on its quiet side with a constraint")
-        return f"{head}: {hint} (or list it as a cell secondary)"
-    have = {_flat(c) for c in ctx.run.constraints()}
-    missing = [c for c in other.isolation if _flat(c) not in have]
+        todo, done = _quiet_options(ctx.run, leak)
+        adds = [t for t in todo if t.startswith("add the constraint")]
+        blocked = {t: _contradicts(held, t[len("add the constraint ") :]) for t in adds}
+        edits = [t for t in todo if not t.startswith("add the constraint")]
+        sliced = _quiet_slice(ctx.run, leak, ctx.check["value"])
+        edits += [sliced[0]] if sliced else []
+        edits += [t for t in adds if blocked[t] is None]
+        if edits:
+            return f"{head}: " + "; or ".join(edits[:2])
+        clash = next(((t, c) for t, c in blocked.items() if c is not None), None)
+        if clash:
+            rule = clash[0][len("add the constraint ") :]
+            return f'{head}: its quiet rule {rule} contradicts "{clash[1]}": {stop}'
+        if done:
+            return f"{head}: the candidate already holds {'; '.join(done)}: {stop}"
+        if leak in CHECKER_QUIET:
+            return f"{head}: the catalog keeps {leak} quiet only as a label secondary: {stop}"
+        return f"{head}: the catalog lists no edit that keeps {leak} quiet: {stop}"
+    have = {_flat(c) for c in held}
+    missing = [c for c in other.isolation if _flat(c) not in have and not _contradicts(held, c)]
     add = (
         f"add {other.code}'s isolation as constraints: " + "; ".join(f'"{c}"' for c in missing)
         if missing
@@ -1112,22 +1780,40 @@ def _move_leak(ctx: _Ctx) -> str:
     options = [o for o in (move, add) if o]
     if not options:
         kd = other.key_dial
-        return f"{head}: hold {kd.expr} at {kd.healthy:g} or better with a constraint"
+        hold = f"{kd.expr} {'>=' if kd.bad_side == 'below' else '<='} {kd.healthy:g}"
+        clash = _contradicts(held, hold)
+        if clash:
+            quoted = f'"{clash}"'
+            return f"{head}: {other.code}'s isolation {hold} contradicts {quoted}: {stop}"
+        if not any(_flat(c) == _flat(hold) for c in held):
+            return f"{head}: add the constraint {hold}"
+        return f"{head}: the candidate already holds {other.code}'s isolation: {stop}"
     return f"{head}: " + "; or ".join(options)
 
 
+# ---------------------------------------------------------------- levels and the twin
+
+UP_ON_BAD = frozenset({"median_shortfall", "shortfall_amount"})  # metrics the bad side raises
+
+
 def _move_level(ctx: _Ctx) -> str:
+    run, kd = ctx.run, ctx.defn.key_dial
     c = ctx.check
     v, lo, hi = c["value"], c.get("min"), c.get("max")
     name = c["check"].split(":", 1)[1]
+    metric = name.split(".", 1)[0]
     if v is None:
-        return f"{name} has no value (no draw has it): change the dials so some draws do"
+        if metric == "depletion_age":
+            return f"{name} has no value (no draw runs out): {_to_bad(ctx)}"
+        return f"{name} has no value on any draw: stop rule 3, report the level to the owner"
     bound, verb = (lo, "raise") if lo is not None and v < lo else (hi, "lower")
-    by = abs(bound - v) / abs(v) if v else None
-    amount = f" by about {_pct(by)}" if by is not None else ""
-    return (
-        f"{name} = {_g(v)} is outside its level: {verb} it{amount}, to {_g(bound)}, with the dials"
-    )
+    toward = "bad" if (verb == "raise") == (metric in UP_ON_BAD) else "healthy"
+    head = f"{name} = {_g(v)} is outside its level ({'min' if verb == 'raise' else 'max'} "
+    head += f"{_g(bound)}): to {verb} it"
+    moved = run.helper and _nudge(run, kd, run.helper, toward, stay_bad=run.slot != "P3")
+    if moved:
+        return f"{head}, {moved[0]}, a tenth of its width toward the {toward} side"
+    return f"{name} = {_g(v)} is outside its level and no key helper moves it: stop rule 3"
 
 
 def _move_twin(ctx: _Ctx) -> str:
@@ -1147,7 +1833,7 @@ def _move_twin(ctx: _Ctx) -> str:
         return f"{head}: {who}'s cause holds there too; {first}"
     return (
         f"{head}: something besides {ctx.defn.key_dial.expr} drives the shortfall (the twin "
-        "has no outcome selector); hold the other dials further on their healthy side"
+        "has no outcome selector): stop rule 3, report twin_outcome_rate to the owner"
     )
 
 
@@ -1160,6 +1846,8 @@ def _classify(run: _Run, c: str) -> tuple[str, Definition | None]:
     flat = _flat(c)
     if _SELECTOR in flat:
         return "selector", None
+    if flat in {_flat(x) for x in run.defn.cause}:  # a cause the template also has as a guard
+        return "cause", None
     if run.helper and run.helper in run.guards.get(c, ()):
         return "guard", None
     calls = _calls(c)
@@ -1193,20 +1881,117 @@ def _feeds(run: _Run, c: str) -> tuple[str, dict] | None:
     return (top["helper"], info) if info else None
 
 
-def _passing(run: _Run, name: str, info: dict, c: str) -> str:
-    """'it passes at A-B' from the unconstrained draws that pass ``c``, or ''."""
-    band = _try(feeders.passing_band, run.params, name, c)
-    if band is None:
-        return ""
-    step = feeders.resolution(info["lo"], info["hi"], info["integer"])
-    lo, hi = _snap(band[0], step, math.floor), _snap(band[1], step, math.ceil)
-    return _span(max(lo, info["lo"]), min(hi, info["hi"]), step)
-
-
 def _bad_share(run: _Run) -> float | None:
     kd = run.defn.key_dial
     vals = _dial_values(run, kd)
     return sum(kd.is_bad(v) for v in vals) / len(vals) if vals else None
+
+
+def _passing_band(run: _Run, name: str, info: dict, c: str, params=None):
+    """``(lo, hi)`` of the helper's draws that pass ``c`` (``feeders.passing_band``, rounded
+    outward to the helper's step and kept inside its range), or None."""
+    band = _try(feeders.passing_band, params or run.params, name, c)
+    if band is None:
+        return None
+    step = _step(info)
+    lo = max(_snap(band[0], step, math.floor), info["lo"])
+    hi = min(_snap(band[1], step, math.ceil), info["hi"])
+    return (lo, hi) if lo <= hi else None
+
+
+def _passing(run: _Run, name: str, info: dict, c: str) -> str:
+    """'A-B', where the helper's draws pass ``c``, or ''."""
+    band = _passing_band(run, name, info, c)
+    return "" if band is None else _span(band[0], band[1], _step(info))
+
+
+def _narrowing_line(name: str, span: str, c: str, why: str = "rejects the rest") -> str:
+    return f"add the header line \"# Narrowing, stated: {name} {span} because '{c}' {why}.\""
+
+
+def _pass_rate(params: dict, c: str, n: int = 200) -> float:
+    vals = [v for v in _try(feeders.series, params, c, n, default=[]) if v is not None]
+    return sum(vals) / len(vals) if vals else 0.0
+
+
+def _fixed_culprit(run: _Run, c: str):
+    """A helper fixed at a number where (almost) no draw passes ``c``: ``feeders`` cannot see
+    it (it does not vary), so each fixed numeric helper is drawn below it and above it
+    (``_windows`` with sides) and kept when the constraint then passes at least
+    ACCEPTANCE_MIN of the draws and three times as often. ``(helper, value, (lo, hi), step,
+    key)``: the band where it passes, and whether the helper drives the key dial; or None."""
+    rate = _pass_rate(run.params, c)
+    floor = COMMON_TARGETS["acceptance_min"]
+    if rate >= floor:
+        return None
+    for name in run.params.get("helpers") or {}:
+        info = _drawn(run.params, name)
+        if info is None or info["kind"] != "fixed":
+            continue
+        for window in _windows(info, sides=True):
+            probe = _probe(run.params, name, window)
+            if _pass_rate(probe, c) < max(floor, 3 * rate):
+                continue
+            wide = _drawn(probe, name)
+            band = _passing_band(run, name, wide, c, probe)
+            if band is not None:
+                top = _try(feeders.key_helper, probe, run.defn.key_dial.expr)
+                key = name == run.helper or (top is not None and top["helper"] == name)
+                return name, info["lo"], band, _step(wide), key
+    return None
+
+
+def _culprit_move(ctx: _Ctx, head: str, c: str) -> str | None:
+    """The acceptance move when a fixed helper, not the constraint, is what no draw passes."""
+    run = ctx.run
+    found = _fixed_culprit(run, c)
+    if found is None:
+        return None
+    name, v, (lo, hi), step, key = found
+    span = _span(lo, hi, step)
+    lead = f"{head}: {name} is fixed at {_g(v)}, where no draw passes it; it passes at {span}"
+    if key and run.slot in ("P2", "P3"):
+        return (
+            f"{lead}, which moves the key dial off the {run.slot} band: derive "
+            f"{ctx.defn.code} {run.cell} {run.slot} with overwrite names the alternative"
+        )
+    return f"{lead}: draw {name} from {span}"
+
+
+def _narrowing(run: _Run, c: str, n: int = 1000):
+    """The household slice where a selector passes most often: over ``n`` unconstrained draws,
+    the drawn helper or field (not the key helper) whose passing draws' 5th-95th percentile
+    band, at most 80% of its range, lifts the pass rate most (at least 1.5 times).
+    ``(name, lo, hi, lift, info)`` or None."""
+    ok = _try(feeders.series, run.params, c, n, default=[])
+    passed = [v for v in ok if v is not None]
+    if sum(passed) < MIN_HITS:
+        return None
+    base = sum(passed) / len(passed)
+    best = None
+    for name, info in _try(feeders.drawn, run.params, True, default={}).items():
+        if name == run.helper or info["lo"] == info["hi"]:
+            continue
+        hv = _try(feeders.helper_values, run.params, name, n, default=[])
+        xs = [x for x, p in zip(hv, ok, strict=False) if x is not None and p]
+        if len(xs) < MIN_HITS:
+            continue
+        step = _step(info)
+        lo = max(info["lo"], _snap(float(np.percentile(xs, 5)), step, math.floor))
+        hi = min(info["hi"], _snap(float(np.percentile(xs, 95)), step, math.ceil))
+        if hi - lo > 0.8 * (info["hi"] - info["lo"]):
+            continue
+        inside = [
+            p
+            for x, p in zip(hv, ok, strict=False)
+            if x is not None and p is not None and lo <= x <= hi
+        ]
+        if not inside:
+            continue
+        lift = (sum(inside) / len(inside)) / base
+        if lift >= 1.5 and (best is None or lift > best[3]):
+            best = (name, lo, hi, lift, info)
+    return best
 
 
 def _move_acceptance(ctx: _Ctx) -> str:
@@ -1214,7 +1999,10 @@ def _move_acceptance(ctx: _Ctx) -> str:
     run, kd = ctx.run, ctx.defn.key_dial
     worst = sorted(run.failures.items(), key=lambda kv: -kv[1])
     if not worst:
-        return f"{ctx.head()}: no constraint rejects draws; check the sampler's attempts"
+        return (
+            f"{ctx.head()}: no constraint rejects a draw, so the leaves themselves fail to "
+            "sample: stop rule 3, report acceptance to the owner"
+        )
     c, k = worst[0]
     kind, other = _classify(run, c)
     head = f'{ctx.head()}: "{c}" rejects {_pct(k / run.attempts)}'
@@ -1226,16 +2014,24 @@ def _move_acceptance(ctx: _Ctx) -> str:
         return f"{head}: it guards {run.helper}, the key dial helper you moved: delete it"
     if kind in ("selector", "cause") and (healthy_dial or kind == "cause"):
         what = "outcome selector" if kind == "selector" else f"{ctx.defn.code} cause"
+        if healthy_dial and run.slot == "P3":
+            return f"{head} ({what}): P3's {kd.expr} belongs on the healthy side: delete it"
         if healthy_dial:
-            return f"{head} ({what}) because {sits}: first {_to_bad(ctx)}"
+            to_bad = _to_bad(ctx)
+            if "stop rule 3" in to_bad:
+                return f"{head} ({what}): {to_bad}"
+            return f"{head} ({what}) because {sits}: first {to_bad}"
         fed = _feeds(run, c)
         if fed:
             name, info = fed
-            step = feeders.resolution(info["lo"], info["hi"], info["integer"])
             passes = _passing(run, name, info, c)
-            where = f"; it passes at {passes}: draw {name} from {passes}" if passes else ""
-            now = _span(info["lo"], info["hi"], step)
-            return f"{head} ({what}): {name} feeds it and draws {now}{where}"
+            now = _span(info["lo"], info["hi"])
+            if not passes:
+                return f"{head} ({what}): {name} feeds it and draws {now}: {_to_bad(ctx)}"
+            edit = f"draw {name} from {passes}"
+            if name != run.helper:
+                edit += " and " + _narrowing_line(name, passes, c)
+            return f"{head} ({what}): {name} feeds it, draws {now}, passes it at {passes}: {edit}"
         return f"{head} ({what}): {_to_bad(ctx)}"
     if kind == "selector":
         return f"{head} (outcome selector): {_selector_move(run, c)}"
@@ -1251,28 +2047,69 @@ def _move_acceptance(ctx: _Ctx) -> str:
         side = "its healthy side" if kind == "isolation" else "its bad side"
         if moved:
             return f"{head} ({label}): {moved[0]}, {side}"
-        verb = "raise" if (toward == "healthy") == (okd.bad_side == "below") else "lower"
-        return f"{head} ({label}): {verb} {okd.expr} toward {side} with the helper that feeds it"
-    fed = _feeds(run, c)
-    if fed is None:
-        return f"{head} (household constraint): delete it if you added it"
-    name, info = fed
-    step = feeders.resolution(info["lo"], info["hi"], info["integer"])
-    passes = _passing(run, name, info, c)
-    now = _span(info["lo"], info["hi"], step)
-    if passes:
         return (
-            f"{head} (household constraint): {name} draws {now} and passes it at {passes}: "
-            f"draw {name} from {passes}, or delete the constraint"
+            f"{head} ({label}): no drawn helper moves {okd.expr} to {side}: stop rule 3, "
+            "report it to the owner"
         )
-    return f"{head} (household constraint): {name} draws {now} and never passes it: delete it"
+    house = f"{head} (household constraint)"
+    fed = _feeds(run, c)
+    passes = _passing(run, fed[0], fed[1], c) if fed else ""
+    if not passes:
+        culprit = _culprit_move(ctx, house, c)
+        if culprit:
+            return culprit
+    if fed is None:
+        return f"{house}: no drawn helper or field feeds it: delete it"
+    name, info = fed
+    now = _span(info["lo"], info["hi"])
+    if not passes:
+        return f"{house}: {name} draws {now} and never passes it: delete it"
+    lo, hi = _passing_band(run, name, info, c)
+    share = (hi - lo) / (info["hi"] - info["lo"]) if info["hi"] > info["lo"] else 1.0
+    narrow = f"draw {name} from {passes} and {_narrowing_line(name, passes, c)}"
+    if share < NARROW_SLICE:
+        return (
+            f"{house}: {name} draws {now} and passes it only at {passes} ({_pct(share)} of "
+            f"its range): delete the constraint; or {narrow}"
+        )
+    return f"{house}: {name} draws {now} and passes it at {passes}: {narrow}; or delete it"
+
+
+def rejection(
+    params: dict,
+    defn: Definition,
+    defs: dict,
+    cell: str,
+    slot: str | None,
+    guards: dict,
+    failures: dict,
+    attempts: int,
+) -> dict | None:
+    """The constraint that rejects most draws, as measure's acceptance move reads it, for the
+    ``sample`` tool: ``{constraint, share, kind, of, feeder}`` (``kind``: guard, selector,
+    cause, isolation, partner or household; ``of``: the other scenario's code; ``feeder``:
+    the helper or field that feeds it most), or None without rejections."""
+    if not failures or not attempts:
+        return None
+    run = _Run(defn, defs, cell, slot or "P1", None, params, guards=guards)  # type: ignore[arg-type]
+    run.key = _key_helper(defn, cell, params)
+    c, k = max(failures.items(), key=lambda kv: kv[1])
+    kind, other = _classify(run, c)
+    out = {"constraint": c, "share": _r(k / attempts), "kind": kind}
+    if other is not None:
+        out["of"] = other.code
+    fed = _feeds(run, c)
+    if fed:
+        out["feeder"] = fed[0]
+    return out
 
 
 def _selector_move(run: _Run, c: str) -> str:
     """A selector that rejects most draws while the key dial is already bad: move its age to
-    where the bad-dial draws run out; when they never run out, move the dial further by the
-    margin (P1), or on P2, whose dial must stay next to the line, raise the selector by
-    SELECTOR_STEP years or delete it."""
+    where the bad-dial draws run out. When they never run out: on P1 move the dial further by
+    the margin; on P2, whose dial must stay next to the line, narrow the household to the
+    slice where the selector passes (``_narrowing``, stated in the header), else raise its
+    age by SELECTOR_STEP years (to the planning age at most) or delete it."""
     kd = run.defn.key_dial
     m = _SELECTOR_AGE.search(c)
     ages = _try(feeders.series, run.params, "median_depletion_year() - birth_year", default=[])
@@ -1283,16 +2120,23 @@ def _selector_move(run: _Run, c: str) -> str:
     lasts = _p(last, 50)
     age = _p(bad, 50)
     if m is None or age is None or (lasts is not None and age >= lasts):
+        side = f"the draws with {kd.expr} {_ctx_side(kd)}"
         if run.slot == "P2" and m is not None:
-            n = float(m.group(3))
+            raise_ = _raise_text(float(m.group(3)), lasts if lasts is not None else 96.0)
+            narrow = _narrowing(run, c)
+            if narrow is None:
+                return f"{side} last: {raise_}"
+            name, lo, hi, lift, info = narrow
+            span = _span(lo, hi, _step(info))
             return (
-                f"the draws with {kd.expr} {_ctx_side(kd)} last: raise its age by "
-                f"{SELECTOR_STEP} years (to birth_year + {n + SELECTOR_STEP:g}) or delete it"
+                f"{side} mostly last; it passes {lift:.1f}x as often at {name} {span}: draw "
+                f"{name} from {span} (now {_span(info['lo'], info['hi'])}) and "
+                f"{_narrowing_line(name, span, c, 'passes there')}; or {raise_}"
             )
         ctx = _Ctx(run, {}, {"check": "acceptance", "value": 0, "min": 0})
         step = kd.margin() or 1.0
         shift = -step if kd.bad_side == "below" else step
-        return f"the draws with {kd.expr} {_ctx_side(kd)} last: {_to_bad(ctx, shift=shift)}"
+        return f"{side} last: {_to_bad(ctx, shift=shift)}"
     op, n = m.group(1), float(m.group(3))
     new = math.ceil(age) if op in ("<=", "<") else math.floor(age)
     verb = "raise" if new > n else "lower"
@@ -1564,7 +2408,8 @@ def _measure(params, name, defn, defs, cell, slot, draws, seeds, engine, guards)
 
 def _fit(report: dict) -> dict:
     """Trim the report until its JSON is under MAX_CHARS: the metrics' p10 and p90 first,
-    then leaks past the top four, shorter moves, fewer moves and warnings, then the metrics."""
+    then leaks past the top four, shorter later moves, fewer moves and warnings, then the
+    metrics. ``next_moves[0]`` stays whole: its header line or range is the edit."""
 
     def size() -> int:
         return len(json.dumps(report))
@@ -1577,8 +2422,9 @@ def _fit(report: dict) -> dict:
     for key in ("leaks", "rides_along"):
         if size() >= MAX_CHARS and len(report.get(key) or {}) > 4:
             report[key] = dict(list(report[key].items())[:4])
-    if size() >= MAX_CHARS:
-        report["next_moves"] = [_short(m, 220) for m in report["next_moves"]]
+    if size() >= MAX_CHARS:  # the first move is the edit to make: it is never cut
+        moves = report["next_moves"]
+        report["next_moves"] = moves[:1] + [_short(m, 220) for m in moves[1:]]
     while size() >= MAX_CHARS and len(report["next_moves"]) > 1:
         report["next_moves"].pop()
     while size() >= MAX_CHARS and report["warnings"]:
@@ -1586,3 +2432,28 @@ def _fit(report: dict) -> dict:
     if size() >= MAX_CHARS:
         report.pop("metrics", None)
     return report
+
+
+def quick_rates(
+    params: dict, defn: Definition, engine: Engine | None = None, draws: int = 40, seeds=(1, 2)
+) -> dict:
+    """``{acceptance, fire, draws}`` of a candidate over a small sample, for derive's checks:
+    ``draws`` records per seed (at most 20 attempts per record wanted), and the scenario's
+    test (``rules.evaluate``) on each. ``fire`` is None when no draw passes the constraints."""
+    engine = engine if engine is not None else load_engine()
+    records, attempts = [], 0
+    for seed in seeds:
+        recs, att, _fails = sampler.sample(params, draws, int(seed), max_attempts=20 * draws)
+        records += recs
+        attempts += att
+    fired = 0
+    for values, hidden in records:
+        try:
+            fired += rules.evaluate(defn, values, hidden, engine)[0] is True
+        except Exception:  # noqa: BLE001 - a draw the test cannot read does not fire
+            continue
+    return {
+        "acceptance": _r(len(records) / attempts) if attempts else 0.0,
+        "fire": _r(fired / len(records)) if records else None,
+        "draws": len(records),
+    }

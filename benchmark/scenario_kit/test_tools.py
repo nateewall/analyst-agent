@@ -152,6 +152,14 @@ def test_plan_markers_for_composites_and_unknown_code(root):
     assert held["written"] == [] and not (root / "plan-lb").exists()
     unknown = json_safe(tools.plan("QQ"))
     assert not unknown["ok"] and "no definition QQ" in unknown["error"]
+    draft = (
+        "draft QQ/definition.yaml in the workspace from references/definition.md and "
+        "examples/EX.yaml, lint_definition QQ/definition.yaml, then stop and report the path "
+        "and the lint result (SKILL step 1)"
+    )
+    assert unknown["next"] == draft  # SKILL step 1, never benchmark/scenarios
+    assert json_safe(tools.derive("QQ", "WS", "P2"))["next"] == draft
+    assert json_safe(tools.lint_definition("QQ"))["next"] == draft
 
 
 # ---------------------------------------------------------------- derive
@@ -297,6 +305,12 @@ def test_derive_on_ex_keeps_ue_isolation_and_raises_the_selector(tmp_path):
     assert p3["dropped"] == ["retirement_age() < 62", sel]
     assert p3["kept_isolation"] == ["retirement_age() >= 55"]
     assert '"retirement_age() >= 55"' in (work / "EX" / "WS_P3.yaml").read_text()
+    # review gap 14: without a selector 61 fires in about 3 draws of 10, at P2's floor; derive
+    # takes the whole year deeper, whose quick estimate sits near the band's middle
+    p1.write_text(text + '  - "retirement_age() < 62"\n')
+    p2 = json_safe(tools.derive("EX", "WS", "P2", overwrite=True, **kw))
+    assert p2["band"] == [60, 60] and p2["deeper"] == 1 and "raised" not in p2
+    assert 0.45 <= p2["fire_estimate"] <= 0.75, p2
 
 
 @pytest.fixture(scope="module")
@@ -342,9 +356,9 @@ def test_derive_works_for_every_definition(unpacked, root, tmp_path):
         ("LS", "PM"): ("_sr", "definition"),
         ("ES", "WS"): ("_spend", "definition"),
         ("ES", "PS-H"): ("_over", "inferred"),
-        ("UB", "PS"): ("_ret_age", "inferred"),
         ("UE", "WM"): ("_ret_age", "definition"),
     }
+    outs = {}
     for (code, cell), want in cases.items():
         for slot in ("P2", "P3"):
             out = tools.derive(code, cell, slot, work=str(ws), overwrite=True)
@@ -352,8 +366,44 @@ def test_derive_works_for_every_definition(unpacked, root, tmp_path):
             assert (out["helper"], out["source"]) == want, (code, cell, slot)
             params = yaml.safe_load((ws / out["file"]).read_text())
             assert params["permutation"] == f"{code}-{slot[1]}-{cell}"
+            assert 0 < out["acceptance_estimate"] <= 1 and out["fire_estimate"] is not None
+            outs[code, cell, slot] = out
+    # review gap 13: next to the line LB's P2 barely fires; derive goes deeper (up to 3 band
+    # widths) and raises the selector by at most the planning age, aiming inside the band
+    lb = outs["LB", "WS", "P2"]
+    assert lb["band"] == [0.6, 0.6375] and lb["deeper"] == 3
+    assert lb["raised"] == ["median_depletion_year() <= birth_year + 95"]
+    assert 0.3 <= lb["fire_estimate"] <= 0.85 and lb["acceptance_estimate"] >= 0.05
+    lb_text = (ws / "LB" / "WS_P2.yaml").read_text()
+    assert "(capped at the planning age)" in lb_text and "Fire estimate (derive's quick" in lb_text
+    # review gap 9: a P1 comment that quotes P1's numbers is rewritten to the new range; one
+    # that quotes only the line is kept
+    assert "_bal: {uniform: [0.6, 0.6375]}  # KEY DIAL: balance against the age multiple" in (
+        lb_text.replace("   #", "  #")
+    )
+    es = (ws / "ES" / "PS-H_P2.yaml").read_text()
+    line = next(x for x in es.splitlines() if x.strip().startswith("_over:"))
+    assert line.endswith("# KEY DIAL (ES P2): spending_ratio() 0.8-0.84 (line 0.8)"), line
+    assert "_over: {uniform: [-0.01, 0.04]}" in line
     ue = yaml.safe_load((ws / "UE" / "WM_P2.yaml").read_text())
     assert ue["helpers"]["_ret_age"] == {"fixed": 54}  # the whole year under 55
+    # review gap 9: UB's inferred _ret_age fits to a whole age that no draw passes; derive
+    # says so, writes nothing, and names P1's KEY DIAL helper with its band
+    where = {
+        "P2": "within 5% of it on P1's side",
+        "P3": "10% to 30% past it on the other side",
+    }
+    for slot, band in (("P2", "0.936-0.985"), ("P3", "1.084-1.28")):
+        before = (ws / "UB" / f"PS_{slot}.yaml").read_bytes()
+        out = tools.derive("UB", "PS", slot, work=str(ws), overwrite=True)
+        assert not out["ok"] and f"no draw of the derived {slot}" in out["error"], out
+        assert "_ret_age {fixed: " in out["error"] and "nothing was written" in out["error"]
+        assert out["next"] == (
+            f"copy UB/PS_P1.yaml to UB/PS_{slot}.yaml, set permutation UB-{slot[1]}-PS, set "
+            f"_fund to {band} (P1's KEY DIAL helper, line 0.985; {slot}: {where[slot]}), then "
+            f"measure UB/PS_{slot}.yaml"
+        )
+        assert (ws / "UB" / f"PS_{slot}.yaml").read_bytes() == before
 
 
 # ---------------------------------------------------------------- unpack, measure, assemble
@@ -404,6 +454,9 @@ def test_measure_next_follows_skill_order(unpacked, root, tmp_path):
         (ws / "LB" / tools.REPORTS / f"WS_{slot}.json").write_text('{"status": "pass"}')
     done = after(lb, "P3")
     assert done.startswith("WS's P1, P2, P3 pass") and "return the cell's rows" in done
+    # Trial A: the last pass said to assemble, skipping notes.md (step 17)
+    assert done.index("(step 16)") < done.index("(step 17)") < done.index("assemble LB --no-write")
+    assert "A cell-tuner stops there" in done
     assert after(ls, "P3") == "measure LS/WS_P7.yaml"  # LS's composite sits on WS
     assert "assemble LB --no-write" in after(lb, "P8")
 
@@ -417,6 +470,38 @@ def test_measure_and_sample_errors_are_results(unpacked, root):
     loose.write_text(yaml.safe_dump(params))
     out = json_safe(tools.sample(str(loose)))
     assert not out["ok"] and "permutation" in out["next"]
+
+
+def test_sample_next_applies_skill_step_7(unpacked, root, tmp_path):
+    """Zero acceptance: a guard of the moved key helper is to be deleted; any other rejecting
+    constraint is named with its kind and feeder, and measure gives the edit."""
+    ws = tmp_path / "ws"
+    shutil.copytree(root / "LB", ws / "LB")
+    p1 = ws / "LB" / "WS_P1.yaml"
+    p1.write_text(p1.read_text() + '  - "salary >= 149000"\n')
+    out = json_safe(tools.sample("LB/WS_P1.yaml", work=str(ws)))
+    assert out["next"] == (
+        'acceptance 0.003 < 0.05: "salary >= 149000" rejects 99% (household constraint; salary '
+        "feeds it most). Delete nothing here (SKILL step 7): measure LB/WS_P1.yaml, whose "
+        "next_moves[0] names the edit"
+    )
+    text = cells.make_candidate("WS", permutation="LS-1-WS", claim="low_savings_rate")
+    (ws / "LS").mkdir()
+    moved = text.replace(
+        "_dial_save: {uniform: [0.165, 0.2]}", "_dial_save: {uniform: [0.03, 0.09]}"
+    )
+    (ws / "LS" / "WS_P1.yaml").write_text(moved)
+    out = json_safe(tools.sample("LS/WS_P1.yaml", work=str(ws)))
+    assert out["next"] == (
+        'delete the constraint "savings_rate() >= 0.165" (its comment says guard _dial_save, '
+        "the key dial helper you moved; SKILL step 7) and no other line of rejected_by, then "
+        "sample LS/WS_P1.yaml again"
+    )
+
+
+def test_negative_ranges_are_written_with_to():
+    assert tools._range(-0.01, 0.04) == "-0.01 to 0.04"
+    assert tools._range(0.1, 0.2) == "0.1-0.2"
 
 
 def test_sample_shows_the_test_steps(unpacked):
@@ -459,6 +544,9 @@ def test_assemble_refreshes_other_codes_and_reports_changes(unpacked, root, tmp_
     out = tools.assemble("LB", work=str(ws), write=False, drop=["LB:PM"])
     assert out["ok"] and out["blocks_changed"] == ["LB PM", "LB WS"]
     assert out["dropped"] == ["LB PM"]
+    assert out["next"] == (
+        'assemble LB with write and drop ["LB:PM"] to save it (CLI: --drop LB:PM)'
+    )
     marked = notes.read_text().replace("<!-- BLOCK LB WM -->", "<!-- NOT BUILT LB WM: fire 0.2 -->")
     notes.write_text(marked)
     lost = tools.assemble("LB", work=str(ws), write=False, drop="LB:PM")
@@ -608,3 +696,84 @@ def test_sample_matches_rules_on_a_derived_near_miss(tiny, tb, monkeypatch):
     rec = tools._filled(values, hidden)
     want = round(rules.expression_value("balance_ratio()", rec), 3)
     assert out["records"][0]["screen"]["balance_ratio()"] == want
+
+
+# ---------------------------------------------------------------- trial findings
+
+
+def ec_data():
+    """The early-claim scenario a trial drafted: its key dial is the field ss_age, which every
+    cell template holds within 66-70, and its second cause repeats the templates' UB guard."""
+    data = yaml.safe_load(EX_YAML.read_text())
+    data.update(code="EC", id="early_claim", title="Early claim", catalog="early_claim.md")
+    data.update(personas=["pre_retiree_single"], cells=["PS"], isolation="ss_age >= 66")
+    data.update(cause=["ss_age < 64", "bridge_years() <= 1"], slots={"P5": "PS", "P8": "ss_age"})
+    data["fixes"] = [{"kind": "claim_age", "amount": 67}]
+    data["key_dial"] = {
+        "expr": "ss_age",
+        "line": 64,
+        "bad_side": "below",
+        "healthy": 66,
+        "near_miss": [64, 65],
+    }
+    data["opportunities"] = [{"action": "delay_claim", "years": ["claim_year", "birth_year + 67"]}]
+    return data
+
+
+def test_a_cell_no_template_dial_reaches_is_out_of_reach(tmp_path, monkeypatch):
+    """Trial B: lint warns, plan marks the cell out_of_reach with a stop in its header and next
+    (no helper moves ss_age below 64), and a draft in the workspace lints to a stop."""
+    folder, work = tmp_path / "scenarios", tmp_path / "work"
+    folder.mkdir()
+    for path in D.SCENARIO_DIR.glob("*.yaml"):
+        shutil.copy(path, folder)
+    kw = dict(scenarios=str(folder))
+    monkeypatch.setenv(tools.WORK_ENV, str(work))
+    draft = work / "EC" / "definition.yaml"
+    draft.parent.mkdir(parents=True)
+    draft.write_text(yaml.safe_dump(ec_data(), sort_keys=False))
+    out = json_safe(tools.lint_definition(str(draft), **kw))
+    assert out["ok"] and out["next"].startswith("stop and report (SKILL step 1)")
+    assert "the owner copies it to" in out["next"]
+    assert out["next"].endswith("plan EC works only after that")
+    (folder / "EC.yaml").write_text(draft.read_text())
+    lint = json_safe(tools.lint_definition("EC", **kw))
+    assert lint["ok"] and lint["next"].startswith("plan EC")
+    (reach,) = [w for w in lint["warnings"] if w.startswith("PS: ")]
+    assert "ss_age cannot get below 64 in the PS cell template" in reach
+    assert "plan marks PS out_of_reach and it cannot be built" in reach
+    out = json_safe(tools.plan("EC", work=str(work), **kw))
+    assert list(out["out_of_reach"]) == ["PS"] and out["written"][0] == "EC/PS_P1.yaml"
+    assert out["next"].startswith("stop rule 3 for PS: the cell template cannot put ss_age below")
+    assert "report its rows as not_built with that reason" in out["next"]
+    header = (work / "EC" / "PS_P1.yaml").read_text().split("permutation:")[0]
+    assert "# OUT OF REACH: ss_age cannot get below 64" in header
+    assert "Do not tune this cell" in header and "Move the key dial" not in header
+
+
+def test_plan_names_a_cause_a_template_already_holds_once():
+    """Trial B: a cause with a template guard's text is kept once, never added again."""
+    defn = D.Definition.model_validate(ec_data())
+    both = {"constraints": ["bridge_years() <= 1"]}
+    assert tools._cause_steps(defn, {"PS": both}) == (
+        'add the cause constraint "ss_age < 64" and keep "bridge_years() <= 1": already a '
+        "constraint there (a cause), so do not add it again or delete it"
+    )
+    some = tools._cause_steps(defn, {"PS": both, "PM": {"constraints": []}})
+    assert some == (
+        'add the cause constraints "ss_age < 64"; "bridge_years() <= 1" (not in PS: its P1 '
+        "already has that line)"
+    )
+
+
+def test_derive_p2_keeps_a_cause_that_repeats_a_guard():
+    """A P1 constraint that is both a cause and a guard of the key helper stays on P2."""
+    defs = D.load_all()
+    ex = D.load_definition(EX_YAML)
+    ex = ex.model_copy(update={"cause": [*ex.cause, "bridge_years() <= 1"]})
+    params = {"constraints": ["bridge_years() <= 1", "retirement_age() < 62"]}
+    guards = {"bridge_years() <= 1": {"_dial_ret_age"}}
+    p2 = tools._derive_constraints(
+        ex, {**defs, "EX": ex}, "WS", "P2", params, guards, "_dial_ret_age"
+    )
+    assert "bridge_years() <= 1" not in p2["drop"]

@@ -15,12 +15,12 @@ python3 -B -m benchmark.scenario_kit <tool> --help
 
 | Tool | Does |
 | --- | --- |
-| `lint_definition CODE_OR_PATH` | Checks a definition: errors and warnings, each naming the key at fault |
-| `plan CODE` | The cells × slots the builder will make, plus a skeleton: `<CELL>_P1.yaml` per cell from the cell templates (every dial healthy) and `notes.md`, the catalog template. Never overwrites a file |
+| `lint_definition CODE_OR_PATH` | Checks a definition: errors and warnings, each naming the key at fault; a warning names each cell whose template cannot put the key dial on its bad side. A clean draft in the workspace: `next` says stop and report, for the owner to copy it to `benchmark/scenarios/` |
+| `plan CODE` | The cells × slots the builder will make, plus a skeleton: `<CELL>_P1.yaml` per cell from the cell templates (every dial healthy) and `notes.md`, the catalog template. A cell whose template cannot reach the key dial's bad side is listed in `out_of_reach` and not tuned (its rows are `not_built`). Never overwrites a file |
 | `unpack CODE` | For a scenario already in a catalog (`shortfall.md` holds LS, ES, LB, UB and UE): its candidates and `notes.md` |
-| `sample PATH [--n 5]` | A few drawn records with the key dial, the screen values and every step of the test |
+| `sample PATH [--n 5]` | A few drawn records with the key dial, the screen values and every step of the test. Under 0.05 acceptance its `next` names the moved helper's guard to delete, or the constraint that rejects most draws and says to `measure` |
 | `measure PATH [--slot P1] [--draws 80]` | The harness report: `status`, `failed` checks and `next_moves`, each a concrete edit (most move the key helper's range, `set _bal to 0.35-0.45 (now 0.85-0.95)`; `key_helper` names it, from the definition or inferred from the draws); side tests such as `tax_torpedo` ride along and never fail. Saved under `<CODE>/reports/`. On a pass, `next` is the next slot in order (P1, P2, P3, P7, then the cell's rows) |
-| `derive CODE CELL P2\|P3 [--overwrite]` | A P2 or P3 draft from P1 with the key dial's helper (named, or inferred from P1's draws) moved into the slot's band: P2 one whole step or about 5% past the line, P3 the near miss. Drops only the helper's guards, its own cause bounds on P3 and the other slot's side; keeps other scenarios' isolation. An existing file is kept unless `--overwrite` |
+| `derive CODE CELL P2\|P3 [--overwrite]` | A P2 or P3 draft from P1 with the key dial's helper (named, or inferred from P1's draws) moved into the slot's band: P2 one whole step or about 5% past the line (deeper, up to 3 steps, when a quick sample says it would fire under 45% there; `fire_estimate` and `acceptance_estimate` in the result), P3 the near miss. When no draw of the result passes its constraints it writes nothing and `next` names the alternative helper and range. Drops only the helper's guards, its own cause bounds on P3 and the other slot's side; keeps other scenarios' isolation. An existing file is kept unless `--overwrite` |
 | `assemble CODE [--no-write] [--drop LB:WS]` | Writes the catalog file the definition names (`catalog`, default `<id>.md`) from `notes.md` and the candidates. A committed block that `notes.md` marks NOT BUILT or omits is an error unless `--drop` names it |
 | `build CODE` | Builds and validates the code's specs only (`build.py --only CODE`) |
 | `check CODE [--draws 50]` | Runs the light checker on the code's built specs, one row per spec with metrics |
@@ -43,7 +43,7 @@ The workspace holds one folder per scenario, `<CODE>/`, with `<CELL>_P1.yaml`, `
 python3 -B -m benchmark.scenario_kit lint_definition ZZ        # scenarios/ZZ.yaml (a draft: lint its path)
 python3 -B -m benchmark.scenario_kit plan ZZ
 # edit work/ZZ/WS_P1.yaml: move the key dial to its bad side, add the cause constraint
-python3 -B -m benchmark.scenario_kit sample ZZ/WS_P1.yaml      # acceptance; rejected_by
+python3 -B -m benchmark.scenario_kit sample ZZ/WS_P1.yaml      # acceptance; next: a guard to delete
 python3 -B -m benchmark.scenario_kit measure ZZ/WS_P1.yaml     # repeat until status is pass
 python3 -B -m benchmark.scenario_kit derive ZZ WS P2           # key_dial.helper, or inferred
 python3 -B -m benchmark.scenario_kit measure ZZ/WS_P2.yaml

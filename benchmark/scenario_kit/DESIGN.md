@@ -212,7 +212,7 @@ Every key:
 | `gate`, `cause`, `conditions`, `outcome`, `outcome_line`, `fixes`, `fix_share` | the test; see the generic test below. A fix is `{kind, amount, year}`: `kind` from `FIX_KINDS`; `amount` (default 0) and `year` (`annuity_income` only) are numbers or expressions, path facts allowed. |
 | `key_dial` | `expr`, `line`, `bad_side`, `line_is_bad` (default false), `healthy`, `near_miss` `[lo, hi]`, optional `note`, optional `helper`: the candidate helper that draws this number in the dial's own units (as `_dial_save` draws `savings_rate()` in the cell templates), either one name for every cell or a map cell -> name (`{WS: _bal, WM: _bal, PS: _bal, PM: _bal}`); a cell the map leaves out has none, and the harness infers one per candidate (`key_helper`). `helper_for(cell)` gives a cell's helper (None for a cell not in the map); `margin()` is `abs(line - healthy)`. `is_bad(value)` applies the side and the line. The shortfall maps, checked by hand on every unpacked P1 (the helper equals the dial in every draw): LS `_sr`, LB `_bal`, ES `_spend` and UE `_ret_age` (WS and WM) on the plain cells. Left out: ES PS-H and PM-H (their P1s draw `_over`, the share over the binding line, so the dial is derived), UE's P3 draws `_sep`, and UB has none (`bridge_years()` is derived from `_ret_age` and `ss_age`). |
 | `isolation` | one expression or a list (stored as a list): the constraints another scenario's spec adds to hold this cause healthy, with its margin. |
-| `opportunities` | list of `{action, years, size, note}`. `years` is `[start, end]`, each a year or one of `check_output.py`'s `YEAR_SYMBOLS` (or `birth_year`) plus or minus whole years. `size` is a record expression; the label's `size_per_year` is the 10th to 90th percentile of its positive values over 300 drawn records, rounded to $1,000 (`[0, 1000]` when none is positive), as in shortfall.md. Label entries get `scenario: <id>`. |
+| `opportunities` | list of `{action, years, size, note}`. `years` is `[start, end]`, each a year or one of `check_output.py`'s `YEAR_SYMBOLS` (or `birth_year`) plus or minus whole years; a symbol written as a call (`claim_year()`) is an error that says to drop the parentheses. `size` is a record expression; the label's `size_per_year` is the 10th to 90th percentile of its positive values over 300 drawn records, rounded to $1,000 (`[0, 1000]` when none is positive), as in shortfall.md. Label entries get `scenario: <id>`. |
 | `partner_opportunities` | the opportunities this scenario adds when it is the second cause of a two-cause cell or a composite; default `opportunities` (LB lists only "work two more years"). |
 | `secondary`, `p3_secondary` | label secondaries, each `{id, role: secondary, expected: present or absent, strength: clear or marginal (optional), note (optional)}`. `secondary` goes on every slot but P3; `p3_secondary` is the P3 list. |
 | `outcome_marginal` | default true: the P2 label marks `median_shortfall` `strength: marginal`; false leaves it plainly present (LS, UB). |
@@ -564,27 +564,64 @@ Otherwise its `outcome_rate` (median-path shortfall) must be at most 0.30 (`stat
 `fail`). An `n/a` twin never fails a candidate.
 
 **Next moves** (`MOVES`, one table in `harness.py`; a check's name before any `:` picks the
-function). Each sentence quotes the failing value and bound and says what to change. A key
-dial move is written on the key helper's range when there is one: the new range keeps the
-current width and lands past the line by the definition's margin (`margin()`) when no draw is
-a hit, else by the distance from the misses' p50 to the hits' p50, never by less than one step
-(`feeders.resolution`; whole years for an integer helper), clamped at 0 ("set _dial_ret_age
-to 52-54 (now 55-57), so retirement_age() sits below 55"). Without a helper it is written on
-the dial ("lower savings_rate() by about 0.015"), never "by about 0":
+function). Each sentence quotes the failing value and bound and names one concrete edit (a
+helper and its new range, an exact constraint, a selector age, a field value, a header line)
+or ends in a stop the agent copies ("stop rule 3, report <check> <value> to the owner"); a
+second option follows "; or". No move leaves an amount or a direction to judgment: the source
+holds none of "add a constraint that holds it", "widen its range across the line", "ease the
+plan" and the like (`test_move_texts_name_concrete_edits`).
+
+Key dial moves are written on the key helper's range (`_helper_range`, `_set`): the new range
+keeps the current width and lands past the line by the definition's margin when no draw is a
+hit, else by the distance from the misses' p50 to the hits' p50, never by less than one step
+(`feeders.resolution`; whole years for an integer helper). A range is "A-B", or "A to B" when a
+bound is negative (`_span`: "set _over to -0.26 to -0.1 (now 0.12-0.24)"), and quotes the
+current one exactly. The direction comes from the helper's own slope (`_slope`: its Spearman
+sign over the candidate's draws). A helper not in the dial's units (`_in_units` false, the
+twin's n/a case: UB's `_ret_age` against `bridge_years()`, ES -H's `_over` against
+`spending_ratio()`) never gets the dial's band: the band is mapped through `feeders.fit` over
+the candidate's draws (a fixed helper is probed at nearby values, `_windows`/`_probe`) into the
+helper's own range ("set _ret_age to 66 (now 56-58), which puts bridge_years() in the near-miss
+band 2 (a fit over the candidate's draws)"). Without a helper the move is on the dial ("lower
+savings_rate() by about 0.015 (p50 now 0.12)"), never "by about 0"; with no draw computing the
+dial it is a stop.
+
+**Reach** (`reach`, `out_of_reach`, `_reach_move`). Without a key helper and with no accepted
+draw on the dial's bad side, the move first asks whether any edit can put the dial there:
+`reach` takes 200 unconstrained draws (`REACH_DRAWS`); when none sits on the bad side it probes,
+in order, the helper it is given first (plan's), the drawn helpers and fields that vary with the
+dial (`|rho| >= REACH_RHO`, 0.05), the cell templates' `_dial_` helpers and the fixed helpers,
+each drawn from a window past its range (`_reach_windows`: 10 whole numbers for an integer
+helper; twice its largest size for a real one; never below 0 for a helper that is never
+negative). The first probe that puts the dial on its bad side gives the move "set
+_dial_ret_age to 54-61 (now 64), where retirement_age() sits below 62 in 76% of 200
+unconstrained draws" (the band is the 5th to 95th percentile of the probe draws that do). When
+none does, the move is the stop "ss_age cannot get below 64 (now 66): no drawn helper or
+field, drawn up to 10 whole numbers or twice its size past its range, puts it there in 200
+unconstrained draws; ss_age is the field expression min(70.0, max(66.0, _dial_ret_age + 1 +
+_dial_claim_gap)): stop rule 3, report it to the owner" (`out_of_reach` names the field
+expression when the dial reads a field). Every cell template clamps `ss_age` within 66-70 (the `ss_bridge` avoid rule), so a
+key dial `ss_age` below 66 cannot be reached in any template: `lint_definition` and `plan`
+report it before tuning (Typed tools). Results are cached (LRU of 64).
+
+**Counting rejections once.** `sampler.sample` counts a failing constraint once per line that
+holds it, so a constraint written twice (a cause that repeats a template guard) was counted
+twice and `rejected_by` could show 2.0. `count_once` divides each count by the number of times
+the constraint is listed; the acceptance check, its move and `sample` read the divided counts.
 
 | check | move |
 | --- | --- |
-| `fire_rate` (too low) | from the largest miss share: the gate (hold `retirement_year >= 2026`); a cause on the key dial (move the key helper to the bad side, as above); another cause (add it as a constraint); the outcome (move the key helper, or add `median_depletion_year() <= birth_year + <hits' median depletion age>`); a condition (add it as a constraint, path facts replaced by screen stand-ins: `depletion_year` -> `median_depletion_year()`); the fix (too deep: add `median_depletion_year() >= birth_year + <age>`, past most of the deep misses and at least the hits' 25th percentile, or move the key dial back toward the line) |
-| `fire_rate` (too high) | P2: with an outcome selector and the hits' dial within 5% of the line, the selector forces the shortfall: raise its age by 4 years or delete it; else narrow the key helper's range toward the line by half the hits' distance to it ("P2 must be borderline; set _bal to 0.31-0.45 (now 0.05-0.45), closer to 0.75"); P3: set the key helper to the near-miss band (with the share of draws on the bad side); another slot: move the key dial back toward the line (never another slot's wording) |
-| `outcome_rate` | P3: add `median_depletion_year() > planning_year`, or move the key dial further to the healthy side |
-| `needs_data_rate` | never "write {missing: true}": P8 is built by `build.py` from P1. A candidate that is not a built P8: measure its P1 as P1 instead; a hidden field the test does not read: the cause must read it, report to the owner |
-| `hidden_fire_rate` | measure the cell's P1 as P1 and repair it there, then `build` |
-| `partner_fire_rate` | move the helper that feeds the partner's key dial to its bad side, else the partner's key dial as in its own P1 |
-| `leak:<id>` | another definition: first move the helper that feeds its key dial (its top feeder, not this candidate's own key helper) to that definition's healthy side, with the helper, its current range and the target range ("set _sr to 0.165-0.225 (now 0.08-0.14), LS's healthy side (savings_rate() >= 0.165)"); second, add its `isolation` constraints the candidate lacks. A checker test: the catalog's way to keep it quiet (`CHECKER_QUIET`), or list it as a cell secondary |
-| `level:<metric>.<stat>` | raise or lower it by about the relative distance to the bound |
-| `twin_outcome_rate` | the other definitions whose causes hold on the twin's short draws: move the helper that feeds the first one's dial to its healthy side, or add their `isolation` constraints |
-| `acceptance` | the constraint that rejects most draws (`sampler.sample`'s failure counts), what it is and the edit: a template guard of the key helper (`# guard <helper>` in the file) the agent moved: delete it; this definition's cause, or an outcome selector while the key dial sits on its healthy side: first move the key helper to the bad side; an outcome selector while the dial is bad: move its age to the bad-dial draws' p50 depletion age (when they last: by the margin on P1, raise its age by 4 years or delete it on P2); another definition's isolation: move the helper that feeds that definition's dial to its healthy side (never relax the isolation); the partner's cause: move its helper to the bad side; a household constraint: the drawn helper or field that feeds it, its range and where it passes ("salary draws 60,000-150,000 and passes it at 147,000-150,000: draw salary from 147,000-150,000, or delete the constraint") |
-| `errors`, `sample` | the first error message |
+| `fire_rate` (too low) | from the largest miss share: the gate (`fail the <gate> gate: hold <expr>`); a cause on the key dial (the key helper to the bad side); another cause (add it as a constraint); a condition (add it, path facts replaced by screen stand-ins; with none, a stop); the fix too deep (add `median_depletion_year() >= birth_year + <age>`, or move the dial closer). Misses on the outcome: P2 first lowers an outcome selector at the planning age + 1 ("lower its age from 96 to 94 in "<c>" (at 96 it holds for every draw: a household that lasts counts as running out at 96)") or adds one at the hits' p50 depletion age; then (P1 first) deepens the key helper by at least the larger of the dial's p5-p95 spread, the margin and the hits' minus the misses' p50 (`_deepen`), never a sub-resolution shift |
+| `fire_rate` (too high) | P3: the near-miss band on the helper (mapped as above), else `derive <CODE> <CELL> P3 with overwrite`. P2: with an outcome selector and the hits' dial next to the line, raise its age by 4 years (capped at the planning age: "raise its age from 94 to 95 (the planning age: at 96 every draw counts as running out), or delete it"); else move the key helper halfway to the line in whole steps while staying on the bad side ("set _dial_ret_age to 60 (now 57), closer to 62"); second, the drawn helper that tracks the shortfall (|rho| >= 0.2): its half or three quarters where P2 fires least, with a `# Narrowing, stated:` header line, or, when every draw fires, its range shifted half a width toward less shortfall with a `# Widening, stated:` line; nothing left: a stop. Another slot: move the key dial back toward the line |
+| `outcome_rate` | P3: add `median_depletion_year() > planning_year` (unless held), or the key helper a tenth of its width further to the healthy side; else a stop |
+| `needs_data_rate` | never "write {missing: true}": P8 is built by `build.py` from P1. Not a built P8: `measure <CODE>/<CELL>_P1.yaml as P1 instead`; a hidden field the test does not read: a stop |
+| `hidden_fire_rate` | `measure <CODE>/<CELL>_P1.yaml as P1 and repair it there, then build <CODE>` |
+| `partner_fire_rate` | the helper that feeds the partner's key dial to its bad side; else its range in the partner's P1, else the partner P1's KEY DIAL helper copied with its range |
+| `leak:<id>` | another definition: first move the helper that feeds its key dial (not this candidate's key helper) to that definition's healthy side ("set _sr to 0.165-0.225 (now 0.08-0.14), LS's healthy side (savings_rate() >= 0.165)"); second, add its missing `isolation` constraints; with neither, add `<its dial> >= <healthy>` (or `<=`), else a stop. A checker test: the edits of `CHECKER_QUIET` (fix and draw edits first), then the data-driven slice of a drawn helper or field where the test fires least (`_quiet_slice`, with its Narrowing line), then the constraint edits; an edit the candidate already holds (`_holds_already`: a field fixed at the value, a range inside, a constraint at least as tight) is skipped; all held, or none listed: a stop. A constraint edit or isolation that contradicts one of the candidate's constraints (`_contradicts`: the same expression compared from opposite sides with no overlap, as `ss_bridge`'s `ss_age >= 66` against a cause `ss_age < 64`) is never offered; when none is left the move is a stop naming both ("ss_bridge fires 100% (max 30%): its quiet rule ss_age >= 66 contradicts "ss_age < 64": stop rule 3, report ss_bridge 100% to the owner") |
+| `level:<metric>.<stat>` | the key helper a tenth of its width toward the side that moves the metric (`UP_ON_BAD`: the bad side raises shortfall metrics); no key helper or no value: a stop |
+| `twin_outcome_rate` | the other definitions whose causes hold on the twin's short draws: move the helper that feeds the first one's dial to its healthy side, or add their `isolation` constraints; none: a stop |
+| `acceptance` | the constraint that rejects most draws (`sampler.sample`'s failure counts, `count_once`) and the edit: a constraint that is one of the definition's causes is a cause (`_classify` checks causes before guards), even with a template guard's text; a guard of the moved key helper: delete it; on P3 a cause or selector of the bad side while the dial is healthy: delete it; a cause or selector while the dial is healthy: move the key helper to the bad side; a selector while the dial is bad: its age (P2: the household slice where it passes, `_narrowing` over 1,000 draws, stated, or a capped raise); another definition's isolation: its feeder to the healthy side; the partner's cause: its helper to the bad side; a household constraint: first a fixed helper that no draw passes it at (probed; "_ret_age is fixed at 65, where no draw passes it; it passes at 55-58", and when that helper is the key dial on P2 or P3, "derive <CODE> <CELL> <slot> with overwrite names the alternative"); else the drawn feeder and where it passes: a slice under `NARROW_SLICE` (20%) of its range puts "delete the constraint" first, otherwise "draw <name> from <A-B> and add the header line "# Narrowing, stated: ..."" comes first; no feeder: delete it |
+| `errors`, `sample` | the first error message, and the leaf or expression to fix |
 
 When a leak and low acceptance both fail and the rejecting constraint is that leak's
 isolation, the acceptance move comes first in `failed` order and names the same helper move.
@@ -599,8 +636,9 @@ claim tests and the ride-along tests, the alternatives, the key helper and the t
 about 2.5 to 5 seconds.
 
 When a report would be 2,000 characters or more, `_fit` trims it in order: the metrics to their
-rate and p50, the leaks and the side tests riding along to the top four each, each move to 220 characters, then fewer moves and
-warnings, and last the metrics.
+rate and p50, the leaks and the side tests riding along to the top four each, each move after
+the first to 220 characters (`next_moves[0]` is the edit to make and is never cut), then fewer
+moves and warnings, and last the metrics.
 
 Measured on the unpacked shortfall workspace (80 draws x seeds 1-3, the default engine): all 57
 candidates (P1, P2, P3 and P7) and the 18 P8 specs `build.py` makes from the catalog, 75
@@ -613,14 +651,26 @@ twins, 12 are `ok` and 6 `n/a`: UB (its `_ret_age` is an age, not `bridge_years(
 and PM-H (`_over` is a share over the binding line) and LS PS and PM (two-cause cells). The key helper comes from the definition in 54 measures and is inferred in
 18 (`_ret_age` on UB's 8; `_over` on ES's -H P1s and P8s and three ES P2s; `_spend` on ES's
 -H P3s; `_career` on ES-7-PS); ES-2-WM, ES-2-PM and ES-2-PM-H have none. The slowest
-measure took 5 seconds and the longest report was 1,382 characters.
+measure took 6 seconds (with another sweep running) and the longest report was 1,382
+characters. The same 75 measures after the review-gap moves (concrete texts, derive's
+fire estimate) give the same 74 passes.
 
 Tests: `test_harness.py` (30 draws x 2 seeds) has a regression test for each move above: zero
 acceptance with only the acceptance check, a selector or cause rejecting because the dial is
 healthy, a guard of the moved helper, another definition's isolation (the helper move first),
 a household constraint, the leak move's helper and band, an integer helper moved by whole
 years, P2 too clear with a selector, P8 moves that never ask for `{missing: true}`, side tests
-that ride along, a `leak_max` under 0.10, and n/a twins.
+that ride along, a `leak_max` under 0.10, and n/a twins. The review-gap tests pin the exact
+texts: P3's band mapped onto UB's `_ret_age` and ES -H's `_over` (with "A to B" ranges), P2 at
+`{fixed: 57}` moved by whole steps and UE's `{fixed: 54}` at the line moving `_q`, LB's P2
+selector at 96 lowered and at 94 raised only to 95, a fixed helper that rejects every draw,
+checker-leak edits the candidate already holds skipped (and the stop when all are held), no
+vague move text in the source, and the harness's fire rate equal to the light checker's
+`run_all` on the same draws (measure and `check` differ only in their draws and seeds). The
+trial-finding tests: a constraint written twice counted once, a key dial no helper can reach
+(the trial's early-claim PS cell: the exact stop text, and `reach` None on the PS template),
+a dial no draw reaches named by the helper a probe moves, a cause that repeats a guard
+classified as a cause, and a leak whose quiet rule contradicts a cause written as a stop.
 
 ## Workspace and catalog
 
@@ -796,12 +846,12 @@ its file name (`<CODE>/<CELL>_P<n>.yaml`) or its `permutation` (`LB-2-WS`).
 
 | tool | does |
 | --- | --- |
-| `lint_definition(code_or_path, scenarios=None)` | `definition.lint_path` on `<scenarios>/<CODE>.yaml` (a two-letter argument) or a YAML path, against the other definitions in the scenarios folder. Returns `definition`, `code`, `errors`, `warnings`; `ok` when there are no errors. |
-| `plan(code, work=None, scenarios=None)` | Refuses a definition that does not lint clean. Returns `plan` (cell -> the slots the builder will make: P1, P2, P3, P5 on `slots.P5`, P7 on a composite's cell, P8), the target `catalog`, and the files `written` and `kept`; never overwrites. For each cell whose block no catalog holds yet, writes `<CODE>/<CELL>_P1.yaml` from the cell template (`cells.make_candidate`: every dial healthy; `permutation <CODE>-1-<CELL>`, `claim` the id, `persona` `catalog.cell_persona`), with a header naming the key dial, its line, healthy value, near-miss band and the cell's helper (`helper_for(cell)`, else the cell template's dial whose `moves` names the code, marked "(inferred)"). `next` says to set that helper and add each cause, then `sample` the file (deleting only a constraint `rejected_by` names whose comment says `guard <that helper>`), then `measure` it (SKILL steps 6-8). Writes `<CODE>/notes.md` (unless it exists): a fresh catalog (title, summary, `---`, then the code's section), or, when the definition's catalog file already exists, that file with the code's section appended after `---`. The section has `## <CODE>: <id>`, the cause, line and fix sentences, a prose placeholder comment, and per cell `### <CODE> <CELL>` with its BLOCK marker, per composite `### <CODE>-7-<CELL>: ...` with its COMPOSITE marker. When a catalog already holds some of the code's blocks, plan writes no P1 for those cells and no `notes.md`, and says to `unpack` (and to add markers for the cells that are new). |
+| `lint_definition(code_or_path, scenarios=None)` | `definition.lint_path` on `<scenarios>/<CODE>.yaml` (a two-letter argument) or a YAML path, against the other definitions in the scenarios folder. Returns `definition`, `code`, `errors`, `warnings`; `ok` when there are no errors. A clean definition also gets a warning per cell whose template cannot put the key dial on its bad side (`_reach_warnings`, the reach probe plan uses: "PS: ss_age cannot get below 64 in the PS cell template ...; plan marks PS out_of_reach and it cannot be built (a question for the owner: the key dial, or the cell template)"). A code with no definition: `next` says to draft `<CODE>/definition.yaml` in the workspace and lint it (SKILL step 1). A clean draft (a file in the workspace, not `<scenarios>/<CODE>.yaml`): `next` says to stop and report (SKILL step 1), since the owner copies it to the scenarios folder and `plan` works only after that; else `plan` or `unpack`. |
+| `plan(code, work=None, scenarios=None)` | Refuses a definition that does not lint clean. Returns `plan` (cell -> the slots the builder will make: P1, P2, P3, P5 on `slots.P5`, P7 on a composite's cell, P8), the target `catalog`, and the files `written` and `kept`; never overwrites. For each cell whose block no catalog holds yet, writes `<CODE>/<CELL>_P1.yaml` from the cell template (`cells.make_candidate`: every dial healthy; `permutation <CODE>-1-<CELL>`, `claim` the id, `persona` `catalog.cell_persona`), with a header naming the key dial, its line, healthy value, near-miss band and the cell's helper (`helper_for(cell)`, else the cell template's dial whose `moves` names the code, marked "(inferred)"). The header's last lines say what to do, and that in step 15 they and the `# Dials:` table give way to tuning notes while the round lines stay. A cell whose template cannot put the key dial on its bad side (`harness.reach` with the plan helper first finds nothing) is listed in `out_of_reach` (cell -> `harness.out_of_reach`'s reason) and its P1 header says "OUT OF REACH: ... Do not tune this cell" instead; that holds for a kept file too. `next` says to set that helper and add each cause (`_cause_steps`: a cause that every planned P1 already holds as a template guard with the same text is named as one to keep, once, never to add again or delete; one some P1s hold is added only to the others), then `sample` the file and do its `next` (SKILL step 7), then `measure` it (SKILL steps 6-8); with cells out of reach it adds "Stop rule 3 for <cells>: ... report their rows as not_built with that reason and ask the owner", which is the whole `next` when every cell is out of reach. An unknown code's `next` (as `lint_definition`'s and `derive`'s) says to draft `<CODE>/definition.yaml` in the workspace from `references/definition.md` and `examples/EX.yaml`, lint it, then stop and report (SKILL step 1); never to write `benchmark/scenarios/`. Writes `<CODE>/notes.md` (unless it exists): a fresh catalog (title, summary, `---`, then the code's section), or, when the definition's catalog file already exists, that file with the code's section appended after `---`. The section has `## <CODE>: <id>`, the cause, line and fix sentences, a prose placeholder comment, and per cell `### <CODE> <CELL>` with its BLOCK marker, per composite `### <CODE>-7-<CELL>: ...` with its COMPOSITE marker. When a catalog already holds some of the code's blocks, plan writes no P1 for those cells and no `notes.md`, and says to `unpack` (and to add markers for the cells that are new). |
 | `unpack(code, work=None, scenarios=None, overwrite=False)` | For a code a catalog already holds (its definition's catalog, else the first other `references/*.md` with its blocks; `claims.md` and `composites.md` never): `catalog.unpack` into a temporary folder, then copies only `<CODE>/*.yaml` into the workspace, keeping existing files unless `overwrite`. `notes.md` is the whole catalog with only this code's blocks turned into markers, so other scenarios' blocks stay as written. Copies into `<root>/sizes.json` the recorded sizes of the candidates it wrote and of kept candidates identical to the catalog's. Returns `catalog`, `written`, `kept`. |
-| `sample(path, n=5, seed=1, work=None, scenarios=None)` | `sampler.sample(candidate, n, seed)`, `n` held to 1-20. Returns `acceptance` (records over attempts), `rejected_by` (the three constraints that reject most attempts, as shares) and per record: `age`, `salary`, `retirement_year`, `screen` (the key dial's expression first, then `SCREEN_VALUES`), and the generic test's steps from `rules.explain` (`fired`, `detail`, `would_fire` when it differs, `gate`, `causes`, `outcome`, `conditions`, `fix_ratio`, `depletion_age`, `shortfall`), or `error` for a record the engine cannot project. `ok` when any record was drawn. Informational: it judges nothing. |
-| `measure(path, slot=None, draws=80, work=None, scenarios=None)` | `harness.measure(candidate, slot, code, cell, draws, engine, definitions)`; the report is saved to `<root>/<CODE>/reports/<file stem>.json` and returned whole with `saved`. `ok` is `status == "pass"`. `next`: on a failing report, apply `next_moves[0]` to the file and measure it again. On a pass, in SKILL order (`_after_pass`): P1 -> P2 -> P3, each as `measure <CODE>/<CELL>_P<n>.yaml` when the file exists (unpack wrote it, or an earlier derive), else `derive <CODE> <CELL> P<n>, then measure ...` when `harness._key_helper` finds a helper, else copy P1 and edit the hint helper by hand; a passing P3 -> the cell's composite (`measure <CODE>/<CELL>_P7.yaml`, or copy P1 to it and move the partner's key dial), else the first of the cell's slots with no passing saved report, else "rewrite each candidate's header as tuning notes (step 15), then return the cell's rows (step 16)"; a passing P5 or P8 -> `assemble --no-write`, `assemble`, `build`, `check`. |
-| `derive(code, cell, slot, work=None, scenarios=None, overwrite=False)` | Writes `<CELL>_P2.yaml` or `<CELL>_P3.yaml` from the cell's P1 (below). Returns `file`, `slot`, `status` (`written`), `helper`, `source` (`definition` or `inferred`), `band`, `dial_band` (when the helper is not in the dial's units), `dropped`, `added`, `raised`, `kept_isolation`, `outcome_selectors` (`none`, `kept`, `raised` or `dropped`). An existing file is kept: `ok` with `status: kept`, a `note` and `next: measure <file>`, unless `overwrite`. |
+| `sample(path, n=5, seed=1, work=None, scenarios=None)` | `sampler.sample(candidate, n, seed)`, `n` held to 1-20. Returns `acceptance` (records over attempts), `rejected_by` (the three constraints that reject most attempts, as shares; a constraint written twice is counted once, `harness.count_once`, so no share is over 1) and per record: `age`, `salary`, `retirement_year`, `screen` (the key dial's expression first, then `SCREEN_VALUES`), and the generic test's steps from `rules.explain` (`fired`, `detail`, `would_fire` when it differs, `gate`, `causes`, `outcome`, `conditions`, `fix_ratio`, `depletion_age`, `shortfall`), or `error` for a record the engine cannot project. `ok` when any record was drawn. It judges nothing; its `next` applies SKILL step 7 when acceptance is under 0.05: a constraint among the top three of `rejected_by` whose `# guard` comment names the key helper and that is not one of the definition's causes is to be deleted, and no other line of `rejected_by` (then sample again); otherwise it names the top rejecting constraint with its kind and feeder (`harness.rejection`, as measure's acceptance move reads it) and says to delete nothing and `measure`. |
+| `measure(path, slot=None, draws=80, work=None, scenarios=None)` | `harness.measure(candidate, slot, code, cell, draws, engine, definitions)`; the report is saved to `<root>/<CODE>/reports/<file stem>.json` and returned whole with `saved`. `ok` is `status == "pass"`. `next`: on a failing report, apply `next_moves[0]` to the file and measure it again. On a pass, in SKILL order (`_after_pass`): P1 -> P2 -> P3, each as `measure <CODE>/<CELL>_P<n>.yaml` when the file exists (unpack wrote it, or an earlier derive), else `derive <CODE> <CELL> P<n>, then measure ...` when `harness._key_helper` finds a helper, else copy P1 and edit the hint helper by hand; a passing P3 -> the cell's composite (`measure <CODE>/<CELL>_P7.yaml`, or copy P1 to it and move the partner's key dial), else the first of the cell's slots with no passing saved report, else "rewrite each candidate's header as tuning notes (SKILL step 15), then return the cell's rows (step 16). A cell-tuner stops there; the main agent, once every cell has its rows, writes notes.md (step 17) before assemble <CODE> --no-write (step 18)"; a passing P5 or P8 -> `assemble --no-write`, `assemble`, `build`, `check`. |
+| `derive(code, cell, slot, work=None, scenarios=None, overwrite=False)` | Writes `<CELL>_P2.yaml` or `<CELL>_P3.yaml` from the cell's P1 (below). Returns `file`, `slot`, `status` (`written`), `helper`, `source` (`definition` or `inferred`), `band`, `dial_band` (when the helper is not in the dial's units), `fire_estimate` and `acceptance_estimate` (its quick sample), `deeper` (P2 steps past the band next to the line, when taken), `dropped`, `added`, `raised`, `kept_isolation`, `outcome_selectors` (`none`, `kept`, `raised` or `dropped`). When no draw of the result passes, nothing is written and the error's `next` names the alternative (below). An existing file is kept: `ok` with `status: kept`, a `note` and `next: measure <file>`, unless `overwrite`. |
 | `assemble(code, work=None, scenarios=None, write=True, drop=None)` | Fills `<CODE>/notes.md`'s markers through `catalog.assemble(template, root, definitions)` and writes `references/<catalog_file()>` when the text changed (`write=False` previews). Returns `catalog`, `status` (`new`, `unchanged`, `changed`), `written`, `blocks_changed` (block keys `LB WS`, `LS-7-WS`), `prose_changed`, `refreshed` (below), `dropped` (the code's committed blocks removed on purpose) and `drop_unused` (`drop` items that removed nothing). A committed block of the code that `notes.md` marks `NOT BUILT` or has no marker for is an error naming the block, why, and the specs build would stop making, unless `drop` names it (a list, or a comma-separated string, of `LB:WS`, `LB WS`, `WS` or `LB-7-WS`). A `CatalogError` comes back as the error, naming the block or candidate. |
 | `build(code)` | `build.build_specs(only=code)`: writes and validates the code's specs and updates its manifest rows; every other spec and row stays as it is. Returns `built`, `specs` (permutation -> `pass` or `fail`), `failed` and `warned` (the first lines of `check_output.py`'s output per spec) and `skipped` (cells and composites with no block). An error when no block exists (`assemble` first), or the code is neither a claim nor a definition in `benchmark/scenarios/`. |
 | `check(code, draws=50)` | `mccheck_lite.run.check_spec(pid, draws)` on each built spec `<CODE>-*`, in manifest order. A row per spec: `spec`, `verdict`, `fire` (the lowest primary fire rate), `needs_data` (P8), `notes` (cut to 200 characters), and `success_p50` and `net_to_heir_p50` from the configured engine over the spec's own draws (`sampler.sample(params, draws, crc32(pid))`, `metrics.record_metrics`, `summarize`; the definition's `heir_rate`). Returns `engine`, `specs`, `summary` (`specs`, `ok`, `not_ok`); `ok` when every verdict is ok; `next` names the first failing spec's workspace candidate (`LB/WS_P2.yaml`; a P5 or P8 spec's built `_record_params.yaml`) to measure. The light checker builds its definition-driven tests at import, so `check` reloads `signatures` and `run` when `definition.load_all()` differs from the definitions they were built from. |
@@ -820,14 +870,28 @@ draws the slot's band. A computed helper is the same error.
 The band (`_derive_band`): P3 is `key_dial.near_miss`; P2 sits just past the line on its bad
 side, so the outcome stays marginal. An integer helper (`uniform_int`, or `fixed`/`choice` of
 whole numbers) gets whole steps: on P2 the one whole number next to the line on its bad side
-(`{fixed: 61}` under 62, even when P1 drew 59-61; the header notes P1's range, or that P1 already
-drew only that number), on P3 `uniform_int` over the whole numbers in the band. A real helper
-gets `[line - 5%, line]` (`P2_WIDTH`; mirrored above the line), with the near end held at
-least one `feeders.resolution` step of P1's range past P1's range when P1 sits on the bad side
-next to it (a note says so, or that P1 ends within a step of the line); a P1 on the healthy
-side (a planned template) needs nothing. A helper not in the dial's units
-(`harness._in_units` false) gets the dial band mapped through `feeders.fit` over P1's draws,
-rounded outward to its step (`dial_band` in the result).
+(`{fixed: 61}` under 62), on P3 `uniform_int` over the whole numbers in the band. A real helper
+gets `[line - 5%, line]` (`P2_WIDTH`; mirrored above the line), with the near end held at least
+one `feeders.resolution` step of P1's range past P1's range when P1 sits on the bad side next
+to it. A helper not in the dial's units (`harness._in_units` false) gets the dial band mapped
+through `feeders.fit` over P1's draws, rounded outward to its step (`dial_band`).
+
+derive then samples the written file (`harness.quick_rates`: 40 draws x 2 seeds, `QUICK`) and
+reports `fire_estimate` and `acceptance_estimate`, with a header line "Fire estimate (derive's
+quick sample, ...)". When no draw passes (UB's inferred `_ret_age` fits a whole age that every
+draw of the template's `_spend_ref` constraint rejects), it writes nothing and errors, and its
+`next` names the alternative: P1's other `KEY DIAL` helper with the slot's band in its own
+range ("copy UB/PS_P1.yaml to UB/PS_P2.yaml, set permutation UB-2-PS, set _fund to 0.936-0.985
+(P1's KEY DIAL helper, line 0.985; P2: within 5% of it on P1's side), then measure
+UB/PS_P2.yaml"), else a stop. On P2, a quick fire under `P2_KEEP` (0.45) next to the line tries
+up to `P2_DEEPER` (3) bands further to the bad side (whole years, or band widths; never past
+P1's near end), and of the bands with acceptance >= 0.05 and fire in 0.30-0.85 keeps the one
+nearest `harness.P2_AIM` (0.60), so a `check` run of 50 draws does not flip it (`deeper` in
+the result; the header says how many steps and the fire next to the line). The helper line's
+trailing comment is kept when its only number is the line (`# EX key dial (line 62)`); one that
+quotes P1's numbers (UB's `# 58 rarely passes the windows` on a moved `_ret_age`, the template's
+`# last working age (UE line: separation before 55)`) is rewritten to `# KEY DIAL (<CODE>
+<slot>): <expr> <what the helper now draws> (line <line>)`.
 
 The constraints (`_derive_constraints`) change in exactly these ways, and the header says each:
 - dropped: a constraint whose `# guard` comment names the key helper (`harness._guards`, as
@@ -839,21 +903,31 @@ The constraints (`_derive_constraints`) change in exactly these ways, and the he
   carry `outcome_max` (a near miss must last).
 - kept: another definition's isolation expression, always, even when it bounds the dial or is
   tagged `guard <helper>` (the WS template's `retirement_age() >= 55  # guard _dial_ret_age: not
-  UE` stays on EX's P2 and P3: `kept_isolation`); every other line of P1 as written.
+  UE` stays on EX's P2 and P3: `kept_isolation`); on P2, a constraint that is one of this
+  definition's causes, even when it has a template guard's text (a drafted cause
+  `bridge_years() <= 1` is also the templates' UB guard); every other line of P1 as written.
 - added: the slot's side of the line (P2 `<`, `<=`, `>` or `>=` by `bad_side` and
   `line_is_bad`, P3 the negation), unless P1 already holds it (EX's cause `retirement_age() <
   62` is P2's side: kept in place).
 - raised (P2 only): an outcome selector that runs the household out by an age (`<=` or `<`) gets
-  `harness.SELECTOR_STEP` (4) more years, with a header line "Outcome selector raised by 4 years
-  so the outcome stays marginal: <new> (P1: <old>)".
+  `harness.SELECTOR_STEP` (4) more years, at most up to the planning age (`planning_year -
+  birth_year`, 95: at 96 the selector holds for every draw, since `median_depletion_year()` of a
+  household that lasts is the planning year + 1), with a header line "Outcome selector raised by
+  <n> years so the outcome stays marginal: <new> (P1: <old>)", plus "(capped at the planning
+  age)" when the cap applied.
 
-Measured (default engine, 80 draws x 3 seeds): EX WS (P1 `_dial_ret_age` 57-59 plus the cause)
-gives P2 `{fixed: 61}`, which passes (fire 0.33) and P3 62-63, which passes; with P1 59-61 and a
-`<= birth_year + 88` selector, P2 (61, selector +92) fails only on one leak, which one move
-clears. Over the 18 unpacked shortfall cells, every P3 but UB's passes, and ES's P2s pass or
-fail by one move; LB's P2s fire under 0.15 (the committed LB P2s also narrow `_age`, `_ret_age`
-and `_need`), LS's raised selector cuts acceptance under 0.05, UE's `{fixed: 54}` fires 100%,
-and UB's inferred `_ret_age` band meets the template's `_spend_ref` constraint (acceptance 0).
+Measured (default engine, 80 draws x 3 seeds), `derive` with `overwrite` over the 18 unpacked
+shortfall cells: 32 of 36 files written. All 16 P3s pass. Of the 16 P2s, 7 pass (LB PM, PS and
+WM; ES WS, WM, PS and PM); LB WS, LS WS and WM and ES PS-H and PM-H fail only on the checker's
+`income_floor_gap` (0.30 to 0.38), whose first move fixes `annuity_ok` at false or narrows
+`salary`; LS PS and PM fire 0 (97-100% of misses run out too deeply for the fix: the move adds a
+lower depletion bound); UE's `{fixed: 54}` fires in every draw (the move widens `_q`, stated).
+UB's four are errors: its inferred `_ret_age` fits whole ages (65 on P2, 66 on P3) where the
+template's `_spend_ref <= 0.78 * salary` rejects every draw; `next` names `_fund`, P1's KEY DIAL
+helper, with the slot's band. EX WS (P1 `_dial_ret_age` 57-59 plus the cause, no selector):
+P2 `{fixed: 60}` (61's quick fire 0.287, at the floor), which passes at 0.617, and P3 62-63,
+which passes. LB WS P2 from the unpacked P1 (3 band widths deeper, selector capped at 95, fire
+0.404) passes after one round, the move's salary narrowing (fire 0.55, acceptance 0.086).
 
 **`assemble` and the other scenarios' blocks.** A shared catalog holds several scenarios, so
 an older `notes.md` could hold another scenario's out-of-date block. Before assembling, every
@@ -865,7 +939,8 @@ own committed blocks get the same care: one the current catalog holds that `note
 `<!-- NOT BUILT <CODE> <CELL>: ... -->` or omits is an error ("... holds committed blocks that
 assembling would drop: LB WS (notes.md marks it NOT BUILT: ...): build would stop making
 LB-1-WS, ..."), whose `next` says to put the BLOCK marker back, or to assemble with `drop`
-naming it (`--drop LB:WS`) to remove it on purpose.
+naming it (`--drop LB:WS`) to remove it on purpose. A preview with `drop` says to write with
+the same list: `assemble LB with write and drop ["LB:PM"] to save it (CLI: --drop LB:PM)`.
 
 **CLI** (`cli.py`, `__main__.py`): `python3 -B -m benchmark.scenario_kit <tool> [args]`, one
 subcommand per `TOOLS` name (also with hyphens: `lint-definition`). Parameters without a
@@ -880,7 +955,11 @@ measure; `unpack LB` then `measure LB/WS_P1.yaml` passes with `next` `measure LB
 and `_after_pass` follows P1 -> P2 -> P3 -> P7 -> rows; `derive` from a template P1 draws the
 helper inside the band, `sample` agrees with the generic test, and a second derive keeps the
 file; the P2 bands (`{fixed: 61}` from 59-61, `{fixed: 54}` under 55, a ratio held a step past
-P1); the constraint rules on an EX-like P1 (UE's and UB's isolation kept, the guard and the
+P1), LB's P2 three band widths deeper with its selector capped at 95, EX's `{fixed: 60}` one
+year deeper without a selector, and a P1 comment rewritten when it quotes P1's numbers; an
+unknown code's `next` (draft in the workspace, SKILL step 1); `sample`'s `next` (the moved
+helper's guard to delete, or a household constraint named with its feeder); the `assemble`
+preview's `next` repeating `drop`; UB's derive error with the `_fund` alternative; the constraint rules on an EX-like P1 (UE's and UB's isolation kept, the guard and the
 P3 cause dropped, the selector raised) and on ES's second cause; EX planned and derived end to
 end; derive over LB, LS, ES (named and inferred), UB (inferred) and UE; `assemble` on unpacked
 LB and LS leaves `shortfall.md` byte-identical, refreshes a stale block, names the changed
@@ -911,8 +990,10 @@ config.models(settings) -> (agent model, cell-tuner model or None); config.Confi
 
 - `system_prompt`: `prompts.SYSTEM_PROMPT` (follow the skill; code decides; where files are;
   with no definition, draft `/benchmark/work/<CODE>/definition.yaml`, `lint_definition` it
-  there, then stop and report for the owner to copy it to `benchmark/scenarios/`; one
-  cell-tuner per cell; on a `not_built` row, replace the cell's `<!-- BLOCK <CODE> <CELL> -->`
+  there, then stop and report for the owner to copy it to `benchmark/scenarios/`, with a
+  reach warning or a claims.md claim covering the cause as questions for the owner; one
+  cell-tuner per cell, none for a cell `plan` lists under `out_of_reach` (its rows are
+  `not_built` with that reason); on a `not_built` row, replace the cell's `<!-- BLOCK <CODE> <CELL> -->`
   in `notes.md` with the stop rules' `<!-- NOT BUILT ... -->` marker; the final report);
 - `skills=["/benchmark/skills/"]`: both skills are listed in the system prompt by name,
   description and `SKILL.md` path, and read with `read_file` on demand;
@@ -925,7 +1006,8 @@ config.models(settings) -> (agent model, cell-tuner model or None); config.Confi
   the two that write outside the workspace, are what `run --tune-only` leaves out);
 - no shell: a `FilesystemBackend` has no `execute`;
 - `permissions`, first match wins: write `/benchmark/work/**` allowed; every other write
-  denied; reads of `/.git/**`, `/.venv/**` and `.env` files denied;
+  denied; reads of any `.git`, `.venv` or `.env*` name at any depth (and what is under it:
+  `/**/.env*`, so `/.envrc` and `/.env.d/x` too) denied, as the typed tools refuse them;
 - `cell-tuner` (`prompts.CELL_TUNER_PROMPT`): `measure`, `sample`, `derive`, the file tools,
   the same skills and `permissions()`, `subagent_model` when given. It follows the skill's
   steps 6-16 (`prompts.TUNER_STEPS`), repair loop and stop rules, and never edits `notes.md`:

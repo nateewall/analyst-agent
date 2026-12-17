@@ -26,14 +26,18 @@ No definition yet (lint_definition <CODE> says "no definition"): draft one from 
 references/definition.md and examples/EX.yaml, write it to /benchmark/work/<CODE>/definition.yaml,
 run lint_definition /benchmark/work/<CODE>/definition.yaml and fix its errors in that file.
 Then stop and report: the file's path, the lint result, and that the owner must copy it to
-benchmark/scenarios/<CODE>.yaml before any plan or tuning.
+benchmark/scenarios/<CODE>.yaml before any plan or tuning. A lint warning that a cell cannot
+reach the key dial's bad side, and a claims.md claim that covers the cause, are questions for
+the owner (definition.md, "Drafting a new definition", step 6).
 
 Cells. Give each cell to the cell-tuner subagent (task tool), as the skill's "Delegating"
 section says; the general-purpose subagent is only for a side search or check, never a cell.
-A cell-tuner returns one JSON object with a row per slot. Only you edit notes.md: for each cell
-with a row whose status is "not_built", edit /benchmark/work/<CODE>/notes.md and replace
-<!-- BLOCK <CODE> <CELL> --> with <!-- NOT BUILT <CODE> <CELL>: <reason>; last report <report> -->
-using that row's reason and report.
+A cell that plan lists under "out_of_reach" gets no cell-tuner: its rows are "not_built" with
+that reason and report none. A cell-tuner returns one JSON object with a row per slot. Only you
+edit notes.md: for each cell with a row whose status is "not_built", edit
+/benchmark/work/<CODE>/notes.md and replace <!-- BLOCK <CODE> <CELL> --> with
+<!-- NOT BUILT <CODE> <CELL>: <reason>; last report <report> --> using that row's reason and
+report.
 
 When you finish or stop, reply with the skill's final report: one row per cell and slot
 (status, rounds, the last report's numbers), what assemble, build and check returned, each

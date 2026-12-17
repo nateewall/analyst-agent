@@ -321,6 +321,11 @@ def test_prompts_match_the_skill():
     main = " ".join(prompts.SYSTEM_PROMPT.split())
     assert "write it to /benchmark/work/<CODE>/definition.yaml, run lint_definition" in main
     assert "Then stop and report" in main and "benchmark/scenarios/<CODE>.yaml" in main
+    # Trial findings: a cell the templates cannot reach is not tuned, and reach warnings and
+    # claim overlaps in a draft are questions for the owner.
+    assert 'A cell that plan lists under "out_of_reach" gets no cell-tuner' in main
+    assert "stop rule 3" in skill and "out_of_reach" in skill
+    assert "questions for the owner" in main and '"Drafting a new definition", step 6' in main
 
 
 # ---------------------------------------------------------------- the tool wrappers
@@ -409,7 +414,8 @@ def test_tool_paths_outside_their_folders_are_refused(tmp_path):
     out = refusal(measure, path="/benchmark/work/../x.yaml")
     assert out["error"] == "/benchmark/work/../x.yaml: '..' is not allowed in a path"
     assert out["next"] == cand
-    for given in ("/.git/config", ".git/HEAD", "/.venv/pyvenv.cfg", "/.env", "/.env.example"):
+    hidden = ("/.git/config", ".git/HEAD", "/.venv/pyvenv.cfg", "/.env", "/.env.example", "/.envrc")
+    for given in hidden:
         out = refusal(measure, path=given)
         assert out["error"] == f"{given}: .git, .venv and .env files are not readable"
         assert refusal(lint, code_or_path=given)["next"] == defn
@@ -458,6 +464,34 @@ def test_tool_paths_outside_their_folders_are_refused(tmp_path):
         assert "sk-not-for-the-model" not in lint.invoke({"code_or_path": given})
     with pytest.raises(agent_tools.Refused, match="not readable"):
         agent_tools.Paths(work=work, repo=repo).to_kit("/.git/config")
+
+
+def test_file_tools_deny_the_names_the_typed_tools_refuse():
+    """Review gap 10: the file tools' read rules and the typed tools' refusal agree on .git,
+    .venv and every name that starts with .env, at any depth (/.envrc included)."""
+    from pathlib import PurePosixPath
+
+    from deepagents.middleware.filesystem import _check_fs_permission
+
+    rules = agent.permissions()
+    denied = (
+        "/.envrc",
+        "/.env",
+        "/.env.local",
+        "/.env.d/secret",
+        "/benchmark/work/.envrc",
+        "/.git",
+        "/.git/HEAD",
+        "/benchmark/work/TB/.git/config",
+        "/.venv/pyvenv.cfg",
+    )
+    for path in denied:
+        assert _check_fs_permission(rules, "read", path) == "deny", path
+        assert agent_tools._hidden(PurePosixPath(path).parts), path
+    readable = ("/benchmark/scenarios/LB.yaml", "/.gitignore", "/.github/x.yml", "/README.md")
+    for path in readable:
+        assert _check_fs_permission(rules, "read", path) == "allow", path
+        assert not agent_tools._hidden(PurePosixPath(path).parts), path
 
 
 def test_parse_errors_hide_the_text_of_files_outside_the_workspace(tmp_path):

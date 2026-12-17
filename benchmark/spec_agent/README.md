@@ -19,6 +19,8 @@ What it is made of (`agent.py`):
 - a `cell-tuner` subagent that tunes one cell's P1, P2 and P3 with `measure`, `sample`, `derive`
   and file edits, and returns a JSON row per slot (`pass`, `not_built` with its reason, or
   `not_reached`); it never edits `notes.md`, so the main agent writes the `NOT BUILT` marker;
+  a cell that `plan` lists under `out_of_reach` (no template dial puts the key dial on its bad
+  side) gets no cell-tuner and its rows are `not_built` with that reason;
 - a `general-purpose` subagent of its own in place of deepagents' default: the typed tools
   except `assemble` and `build`, the file tools and a short prompt for side tasks.
 
