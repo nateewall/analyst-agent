@@ -4,13 +4,15 @@ Each tool in ``tools.TOOLS`` is a subcommand (``lint_definition`` may also be wr
 ``lint-definition``). Arguments without a default are positional, in the function's order;
 the others are options: ``--draws 40``, ``--work DIR``, a flag for a boolean that defaults to
 false (``--overwrite``), ``--no-<name>`` for one that defaults to true (``--no-write``), and a
-repeatable option for a list (``--drop LB:WS --drop LB:PM``, or ``--drop LB:WS,LB:PM``).
+repeatable option for a list (``--drop LB:WS --drop LB:PM``, or ``--drop LB:WS,LB:PM``). An
+option with an underscore may be written with a hyphen too (``--max-rounds 4``).
 The result is printed as JSON; the exit status is 1 when its ``ok`` is false.
 
     python3 -B -m benchmark.scenario_kit lint_definition LB
     python3 -B -m benchmark.scenario_kit unpack LB
     python3 -B -m benchmark.scenario_kit measure LB/WS_P1.yaml --draws 40
     python3 -B -m benchmark.scenario_kit derive LB WS P3
+    python3 -B -m benchmark.scenario_kit autotune EX WS --slots P2,P3 --max-rounds 8
     python3 -B -m benchmark.scenario_kit assemble LB --no-write
     python3 -B -m benchmark.scenario_kit assemble LB --drop LB:WS
 """
@@ -44,17 +46,21 @@ def parser() -> argparse.ArgumentParser:
             default = param.default
             if default is inspect.Parameter.empty:
                 p.add_argument(param.name)
-            elif isinstance(default, bool):
-                flag = f"--{param.name}" if not default else f"--no-{param.name}"
+                continue
+            names = [param.name] + ([param.name.replace("_", "-")] if "_" in param.name else [])
+            if isinstance(default, bool):
+                flags = [f"--{n}" if not default else f"--no-{n}" for n in names]
                 action = "store_true" if not default else "store_false"
-                p.add_argument(flag, dest=param.name, action=action)
-            elif isinstance(default, int):
-                p.add_argument(f"--{param.name}", type=int, default=default)
+                p.add_argument(*flags, dest=param.name, action=action)
+                continue
+            flags = [f"--{n}" for n in names]
+            if isinstance(default, int):
+                p.add_argument(*flags, dest=param.name, type=int, default=default)
             elif "list" in str(param.annotation):
                 # repeat it or separate with commas: --drop LB:WS --drop LB:PM, --drop LB:WS,LB:PM
-                p.add_argument(f"--{param.name}", action="append", default=default)
+                p.add_argument(*flags, dest=param.name, action="append", default=default)
             else:
-                p.add_argument(f"--{param.name}", default=default)
+                p.add_argument(*flags, dest=param.name, default=default)
     return ap
 
 

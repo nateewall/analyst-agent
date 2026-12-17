@@ -1,7 +1,8 @@
 # Tuning playbook
 
-`measure`'s `next_moves` come first: follow them. This file helps when a move is not enough, when
-two moves pull against each other, or when you plan a cell before its first measure. Every
+`autotune` applies `measure`'s moves itself (SKILL step 5). This file helps you read its rows
+and reports, make a hand repair when a row's reason asks for one ("Hand repair" below), and see
+why a move was not enough or two moves pulled against each other. Every
 lesson comes from building the five shortfall drivers (LS, ES, LB, UB, UE); their blocks and
 prose are in `retirement-scenario-synth/references/shortfall.md`, and the numbers below are the
 ones recorded there or in the review of that work. "80 x 3" means 80 draws on each of 3 seeds.
@@ -16,11 +17,104 @@ ones recorded there or in the review of that work. "80 x 3" means 80 draws on ea
 | `misses` | over the draws that do not fire: the share failing the `gate`, each `cause`, the `outcome`, each `condition`, or the `fix` (with `fix_ratio_p50`, the shortfall the best fix leaves) |
 | `key_dial` | p10, p50, p90 of the key dial over the draws |
 | `key_helper` | the helper the moves are written on: the definition's `key_dial.helper` for the cell (`source: definition`), else the drawn helper that tracks the dial best (`source: inferred`, with `rho`); missing when none does, and the moves then name the dial |
-| `leaks` | tests that are not side tests, firing in 0.10 or more of draws; 0.30 fails unless a label lists it |
+| `leaks` | tests that are not side tests, firing in 0.10 or more of draws; 0.30 or more fails (`leak_max`, so a round line says `at or over max 0.3`) unless the slot's label lists it. On P2 and P3, P1's present secondaries are allowed too (the same household near the line): the Leaks line says `(P1 lists it; not on this slot's label)`, and `check` notes such a test on P3 as unexpected, which never fails a spec |
 | `rides_along` | side tests (`tax_torpedo`, `bracket_usage`, `rmd_pressure`, `niit`, `irmaa_cross`, `hsa_gap`, `earnings_test`) firing in 0.10 or more: never a failure, whatever the rate |
 | `alternatives` (P1) | share of hits that 5% less spending or two more working years also halve |
 | `twin` (P1) | the same candidate with the key helper redrawn from `near_miss`: `ok` when it runs short in at most 0.30, else `fail`; `n/a` (with a `reason`) when the helper is not in the dial's units, the cell is two-cause, or the redraw does not put the dial in the band. `n/a` never fails |
 | `warnings` | do not fail the slot; write them into the notes. A side test in 0.70 or more of draws that no label lists is one: "rides along in N% of draws: build adds it as a secondary via ride_alongs.yaml" (that file is the owner's ride-along run of the light checker) |
+
+## Hand repair
+
+autotune makes every edit a report names as ops (`next_edits`). A `not_built` row whose reason
+starts with `hand repair` names one it could not make: an edit that did not apply, a move that
+names no edit, `derive` that wrote nothing, `measure` that failed. (A reason that starts `the
+engine` is not one: the engine broke its protocol, so no edit helps; report it.) Make that one
+edit with these steps, then `autotune CODE CELL --slots <that slot and the later ones>` (SKILL
+step 7): it measures the file as it is, goes on round by round and writes the header notes.
+The steps are the loop autotune runs; do only the one the reason names.
+
+- H1. Key dial to its bad side (a P1 `plan` wrote): the header's `KEY DIAL:` line names the
+  expression, the line and the helper. Set the helper's range on the bad side, at least 10%
+  past the line for a ratio (LS saves 0.03-0.09 under 0.15), 1 to 3 whole years for an age (EX
+  retires at 58-61 under 62); a dial written as an expression (`_dial_claim_age`) gets the range
+  in its place, inside the field's 62-70. Never past the cell's own bounds (PS and PM: 55-63 in
+  2026, retiring by 2031): UB's PS P1 gets 55-58, not 51-54. When no range on the bad side keeps
+  them, it is stop rule 3. End its line with `# <CODE> key dial (line <line>)`.
+  Add the cause constraints `plan`'s `next` lists, exactly as written, once. (`plan`'s
+  `step6_edits` holds these edits as ops.)
+- H2. `sample <file>`. If `acceptance` is under 0.05, do sample's `next`: delete the one
+  constraint whose comment says `guard <the helper you moved>` and sample again, or delete
+  nothing and `measure`.
+- H3. One round: `measure <file>`; on a fail make the edit `next_moves[0]` names, as the
+  table below turns it into an edit; add `# Round <n> (<slot>): <check> <value> vs <bound>:
+  <what you changed>.` to the header (n after the file's last round line); `measure` again.
+  Take the move's first option (the text before "; or" or ", or"); take the option after "or"
+  only when last round you took the first option of the same move (the same edits on the same
+  helpers or constraints, whatever the numbers) for the same check and `measure` lists that
+  check under `stalled` (it closed less than a fifth of the gap to its bound). Never add back
+  a guard deleted in H2 (EX's `bridge_years() <= 1`): it rejects every draw; take the move's
+  other option, else stop rule 3. The stop rules of SKILL.md hold.
+- H4. P2 or P3 by hand when `derive` errors: do its `next` (it names the copy, the
+  permutation `<CODE>-<n>-<CELL>`, the helper and its range, or a stop).
+- H5. P7 when the copy does not measure: P1 copied, `permutation: <CODE>-7-<CELL>`; delete the
+  constraints that keep the partner healthy (its isolation, a bound on its dial that excludes
+  the bad side, a line commented `not <PARTNER>`); move the partner's key-dial helper to its
+  bad side as H1 does for P1 and add its causes; then H2 for that helper's guards.
+
+| The move says | You edit |
+| --- | --- |
+| `set <h> to <A-B> (now <C-D>)` (`<A> to <B>` when a bound is negative); `set <h> to the near-miss band <A-B>` | helper `<h>`: `{uniform: [A, B]}`, `{uniform_int: [A, B]}` if it draws whole numbers, `{fixed: A}` for one number; keep its comment |
+| `draw <name> from <A-B> (now <C-D>)` | helper or field `<name>` the same way |
+| `..., and add the header line "<line>"` (`# Narrowing, stated: ...`, `# Widening, stated: ...`) | that edit, plus `<line>` in the header, exactly as quoted |
+| `add the constraint <expr>`; `fail the <gate> gate: hold <expr>` | append `- "<expr>"` under `constraints`, exactly as written |
+| `add <CODE>'s isolation as constraints: "<c>"; "<c2>"`; `add the constraints "<c>"; ...` | append each quoted expression |
+| `delete the constraint "<c>"`; `"<c>" rejects <N>% ...: delete it` | delete constraint `<c>` |
+| `tighten it: "<c>" becomes "<new>"` | replace constraint `<c>` with `<new>`, exactly as quoted |
+| `raise its age by <K> years (to birth_year + <N>) or delete it`; `raise its age from <old> to <N> ...`; `lower its age from <old> to <N> in "<c>"` | in that selector, `birth_year + <old>` becomes `birth_year + <N>` |
+| `lower <expr> by about <X> (p50 now <Y>)` (or `raise`) | shift both bounds of the key helper (`key_helper`, else the `KEY DIAL:` line's) by X that way |
+| `set <h> to its range in <file>`; `copy the helper on the KEY DIAL line of <file> ...` | copy that helper's leaf from `<file>` |
+| `fix <field> at <v>` | `<field>: {fixed: <v>}` |
+| `derive <CODE> <CELL> <slot> with overwrite` | call `derive` with `overwrite` (it rewrites the file from P1; add your round lines again); if it errors, do its `next` |
+| `measure <CODE>/<CELL>_P1.yaml as P1 instead` (a P8 move) | measure that P1 and repair it there; `build` remakes P8 |
+| `draws cannot be evaluated (<msg>)`; `cannot be sampled (<why>)` | fix the leaf or expression the message names |
+| `stop rule 3, report ... to the owner`; a level still outside after 2 rounds | a definition change: stop rule 3 |
+| `the engine <name> returned ...: the candidate is not at fault` | nothing in the candidate: report it (fix the engine `SCENARIO_KIT_ENGINE` names) |
+
+`sample <file>` shows why draws miss (each draw's key dial, causes, outcome, fix ratio); it
+judges nothing.
+
+### How autotune reads the stop rules
+
+Where a rule leaves room, autotune takes the reading that stops sooner (DESIGN.md,
+"Autotune"):
+
+- **Rounds.** A round is one applied option and one `measure`; H1 and H2 edits are not rounds.
+  The file's earlier round lines for the slot count toward `max_rounds` (rule 1), and a
+  `max_rounds` of 0 measures once and stops on a fail.
+- **Order.** After each round, rule 4 and a level's rule 3 are read before rule 2, for the
+  first failed check (the one whose move comes next).
+- **Rule 2.** "In a row" counts this call's rounds: the check failed in each of the last 3
+  reports after a round, and the move that comes next had its first two options both applied
+  for that check (a move with one option: that one). A move is its edits' kinds and targets,
+  whatever the numbers, so two different moves for one check do not add up (EC PS round 4).
+- **Rule 3.** A move that is a stop (`stop rule 3`, or an edit only the owner can make) and
+  has no other option that edits the file (a stop as the first option gives way to one); a
+  `level:` check still failing after 2 rounds of its moves; a move that would add back a
+  constraint deleted in this call, with no other option.
+- **Rule 4.** `acceptance` is the first failed check after 2 rounds spent on its moves.
+- **Hand repair.** An edit that does not apply or changes nothing, a move with no edit, a
+  `derive` or `measure` that errors: the slot is `not_built` with a reason that starts with
+  `hand repair`. A `derive` whose `next` is a stop is rule 3, not a hand repair.
+- **Cell bounds.** A move never takes the household out of its cell's own bounds (the
+  template's constraints on the age and the retirement year that are not guards) and never
+  deletes one: where only that would help, the move is stop rule 3.
+- **Widening.** A round that draws a helper or field past the cell template's range (not the
+  key helper, not a `_dial_` helper) adds `# Widening, stated: ...` to the header and an item
+  to `prose`: a sentence in `notes.md`'s prose (SKILL step 8).
+- **A NOT BUILT line.** A later call does not tune past it: the slot is `not_built` again with
+  the same reason and nothing is edited. A stop rule 1 line lets a call with a larger
+  `max_rounds` carry on; a hand repair's line (once you made the edit) and an engine's do
+  not block.
 
 ## Symptom -> move
 
@@ -70,6 +164,10 @@ P2 fires in 0.30 to 0.90 of draws. Find out *where* the borderline sits, and say
 - **Dial against the binding line** when the cause has two lines. ES P2 dials spending 0.5% to
   12% over `max(0.80 x salary, Social Security + 0.45 x salary)`; a raw spending band with a need
   floor filtered out low salaries instead. ES's P2 spread comes mostly through retirement age.
+- **`check` and `measure` on a marginal P2.** `check` draws 50 records on one seed, `measure`
+  80 on each of 3, so a P2 near 0.5 differs between them by sampling alone: EX-2-WS fired 0.617
+  in `measure` and 0.38 in `check`; at 80 draws it fires 0.425 on `check`'s seed and 0.56 to
+  0.71 on seeds 1 to 5. A difference like that is not a fail; report both (SKILL step 13).
 
 ## P3: near misses
 
@@ -135,8 +233,8 @@ The shortfall drivers hold each other healthy with these constraints (the templa
 
 ## Acceptance
 
-- A guard on the helper you moved rejects everything: `sample` names it; delete it (SKILL step
-  7). Guards of other helpers and other scenarios' isolation stay: the acceptance move names the
+- A guard on the helper you moved rejects everything: `sample` names it and autotune deletes it
+  (hand repair step H2). Guards of other helpers and other scenarios' isolation stay: the acceptance move names the
   helper that feeds them instead.
 - A tight selector: the move gives the age where the bad-dial draws run out; under 0.20 is a
   warning, not a failure.

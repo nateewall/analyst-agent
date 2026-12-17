@@ -145,9 +145,9 @@ def run(args: argparse.Namespace) -> int:
         text = prompts.task_message(code, cells, slots, args.tune_only)
         if resumed:
             text = "Continue where you stopped.\n" + text
-        tuner = _model_label(sub_model) if sub_model is not None else "same as agent"
+        sub = _model_label(sub_model) if sub_model is not None else "same as agent"
         print(f"thread {thread} ({'resumed' if resumed else 'new'}); workspace {work}")
-        print(f"model {_model_label(main_model)}; cell-tuner {tuner}")
+        print(f"model {_model_label(main_model)}; subagent {sub}")
         print(f"tools {', '.join(names)}")
         labels: dict = {}
         try:
@@ -207,7 +207,7 @@ def doctor(_args: argparse.Namespace) -> int:
             _row(key, value)
         main_model, sub_model = models(settings)
         _row("agent model", _model_label(main_model))
-        _row("cell-tuner model", _model_label(sub_model) if sub_model is not None else "same")
+        _row("subagent model", _model_label(sub_model) if sub_model is not None else "same")
     except ConfigError as e:
         ok = False
         _row("model", f"error: {e}")
@@ -251,8 +251,8 @@ def list_tools(_args: argparse.Namespace) -> int:
         print(f"    {tool.description.splitlines()[0]}")
     print(
         "\nThe agent also has the file tools ls, read_file, write_file, edit_file, delete, glob "
-        "and grep (writes only under /benchmark/work/) and task (the cell-tuner and "
-        "general-purpose subagents)."
+        "and grep (writes only under /benchmark/work/) and task (the general-purpose "
+        "subagent, for side tasks)."
     )
     return 0
 

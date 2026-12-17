@@ -73,7 +73,7 @@ levels:
   `level:<metric>.<stat>` with its value and bound, and its move says to raise or lower it by
   about the relative distance, "with the dials". A level with no value (no draw has the metric)
   fails too.
-- Turning a level into an edit (SKILL's move table): to lower `success_probability` or
+- Turning a level into an edit (the move table, `tuning.md` "Hand repair"): to lower `success_probability` or
   `net_to_heir`, move the key helper a tenth of its width further to the bad side; to raise
   them, toward the line. One change, then measure and read the new value.
 - Levels are the person's requirements. If a level is still outside after 2 rounds, or cannot
@@ -114,6 +114,11 @@ What changes with another engine:
   loop again; the moves already quote the hits' depletion ages under the configured engine.
 - **Record the engine** in every header line and prose sentence that quotes a rate. If
   `measure` (your engine) and `check` (the light checker) disagree on a spec, report both; never
-  tune to one silently.
+  tune to one silently. On the light engine too they differ by sampling on a marginal P2
+  (`tuning.md`, "P2").
+- **A broken engine is named, not the candidate.** An Evaluation without `rows`, `shortfall`,
+  `depletion_year` or `end_balances` (with `pre`, `roth`, `taxable`, `hsa` and `inherited`)
+  fails every draw with the move "the engine <name> returned ...: the candidate is not at
+  fault": fix the engine, and an autotune row with that reason is not a hand repair.
 - `fields_read` decides P8: when a P8 field is one your engine reads, every definition-driven
   test needs data on that spec.

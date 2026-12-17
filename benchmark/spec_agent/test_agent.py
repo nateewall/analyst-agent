@@ -1,8 +1,8 @@
 """Checks for the spec agent with a scripted fake chat model (no network, no key): the real
-graph runs the typed tools (JSON out), loads both skills into the system prompt, refuses
-writes outside /benchmark/work/, and runs the cell-tuner and our general-purpose subagent
-through the task tool; the prompts against the skill, the typed tools' path rules, the tool
-wrappers, the model configuration and the CLI. Run with:
+graph runs the typed tools (JSON out) and one autotune call for a cell, loads both skills into
+the system prompt, refuses writes outside /benchmark/work/, and runs our general-purpose
+subagent (no autotune) through the task tool; the prompts against the skill, the typed tools'
+path rules, the tool wrappers, the model configuration and the CLI. Run with:
 
     uv run --group spec-agent python -m pytest benchmark/spec_agent -q
 """
@@ -138,37 +138,31 @@ def draft_definition(code: str) -> str:
     return yaml.safe_dump(data, sort_keys=False)
 
 
-def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
+def test_the_graph_runs_tools_skills_permissions_and_autotune(tmp_path):
     work = tmp_path / "work"
     call = Calls()
     draft = draft_definition("QQ")
-    tuner_reply = json.dumps(
-        {
-            "code": "TB",
-            "cell": "WS",
-            "rows": [{"cell": "WS", "slot": "P1", "status": "not_reached"}],
-        }
+    marker = (
+        "<!-- NOT BUILT TB WS: stop rule 1: 1 round without a pass (the limit is 1); last "
+        "report TB/reports/WS_P1.json -->"
     )
     model = ScriptedModel(
         script=[
             call("lint_definition", code_or_path="TB"),
             call("plan", code="TB"),
             call("read_file", file_path="/benchmark/skills/scenario-spec-builder/SKILL.md"),
+            # one autotune call tunes the cell (short here: one slot, one round, 20 draws)
+            call("autotune", code="TB", cell="WS", slots=["P1"], max_rounds=1, draws=20),
             call("measure", path="/benchmark/work/TB/WS_P1.yaml", draws=20),
             call(
                 "edit_file",
-                file_path="/benchmark/work/TB/WS_P1.yaml",
-                old_string="# Dials:",
-                new_string="# Dials (agent):",
+                file_path="/benchmark/work/TB/notes.md",
+                old_string="<!-- BLOCK TB WS -->",
+                new_string=marker,
             ),
             call("write_file", file_path="/benchmark/scenarios/ZZ.yaml", content="code: ZZ\n"),
             call("read_file", file_path="/.git/HEAD"),
             call("measure", path="TB/WS_P1.yaml", draws="many"),
-            call("task", subagent_type="cell-tuner", description="TB WS: tune P1."),
-            # the cell-tuner's turns
-            call("sample", path="TB/WS_P1.yaml", n=2),
-            call("write_file", file_path="/benchmark/ranges/specs/TB.md", content="x\n"),
-            AIMessage(content=tuner_reply),
             # the main agent again: a drafted definition, linted where it was written
             call("write_file", file_path="/benchmark/work/QQ/definition.yaml", content=draft),
             call("lint_definition", code_or_path="/benchmark/work/QQ/definition.yaml"),
@@ -178,7 +172,7 @@ def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
             call("write_file", file_path="/benchmark/scenarios/QQ.yaml", content=draft),
             AIMessage(content="TB lints clean."),
             # the main agent again
-            AIMessage(content="Report: TB WS P1 not reached."),
+            AIMessage(content="Report: TB WS P1 not built."),
         ]
     )
     graph = agent.build_agent(model, work_dir=work)
@@ -198,10 +192,24 @@ def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
     plan = json.loads(results["plan"][0])
     assert plan["ok"] and plan["written"] == ["TB/WS_P1.yaml", "TB/notes.md"]
     assert plan["workspace"] == "/benchmark/work"  # the folder the file tools use
+    assert plan["next"].startswith("autotune TB WS (SKILL step 5, one call per cell)")
+
+    # autotune: step 6, one round, then stop rule 1; its rows, its log and the file's lines.
+    tuned = json.loads(results["autotune"][0])
+    assert list(tuned)[0] == "ok" and list(tuned)[-1] == "next" and tuned["ok"] is False
+    (row,) = tuned["rows"]
+    assert (row["cell"], row["slot"], row["status"], row["rounds"]) == ("WS", "P1", "not_built", 1)
+    assert row["reason"].startswith("stop rule 1: 1 round without a pass (the limit is 1); ")
+    assert (
+        row["report"] == "TB/reports/WS_P1.json" and tuned["log"] == "TB/reports/WS_autotune.json"
+    )
+    assert tuned["next"].startswith("report WS P1's reason to the owner and mark TB WS NOT BUILT")
+    text = (work / "TB" / "WS_P1.yaml").read_text().replace("\n#   ", " ")  # wrapped lines joined
+    assert "\n# Round 1 (P1): fire_rate " in text and f"\n# NOT BUILT: {row['reason']}\n" in text
+    assert json.loads((work / tuned["log"]).read_text())["rows"] == tuned["rows"]
     measured = json.loads(results["measure"][0])
     assert measured["status"] in ("pass", "fail") and measured["slot"] == "P1"
     assert measured["saved"] == "TB/reports/WS_P1.json"
-    assert (work / "TB" / "reports" / "WS_P1.json").exists()
     bad = json.loads(results["measure"][1])
     assert not bad["ok"] and bad["error"].startswith("bad arguments for measure: draws")
     assert "Traceback" not in results["measure"][1]
@@ -215,49 +223,41 @@ def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
         assert f"/benchmark/skills/{skill}/SKILL.md" in prompt
     assert "name: scenario-spec-builder" in results["read_file"][0]
 
-    # Writes: allowed under /benchmark/work/, refused elsewhere; .git is unreadable.
+    # Writes: allowed under /benchmark/work/ (the notes.md marker), refused elsewhere; .git is
+    # unreadable.
     assert "Successfully replaced" in results["edit_file"][0]
-    assert "# Dials (agent):" in (work / "TB" / "WS_P1.yaml").read_text()
+    assert marker in (work / "TB" / "notes.md").read_text()
     assert "permission denied for write on /benchmark/scenarios/ZZ.yaml" in results["write_file"][0]
     assert "Updated file /benchmark/work/QQ/definition.yaml" in results["write_file"][1]
     assert not (agent.REPO / "benchmark" / "scenarios" / "ZZ.yaml").exists()
     assert "permission denied for read" in results["read_file"][1]
 
-    # The cell-tuner ran through the task tool with its own prompt, tools and the skills.
-    tuner_call = next(c for c in model.calls if text_of(c[0]).startswith("You tune"))
-    assert text_of(tuner_call[0]).startswith(prompts.CELL_TUNER_PROMPT.splitlines()[0])
-    assert "/benchmark/skills/scenario-spec-builder/SKILL.md" in text_of(tuner_call[0])
-    assert text_of(tuner_call[1]) == "TB WS: tune P1."
-    tuner_tools = {n for names in model.tool_sets for n in names if "plan" not in names}
-    assert tuner_tools == FILE_TOOLS | {"measure", "sample", "derive"}
-    assert results["task"][0] == tuner_reply
-    assert not (agent.REPO / "benchmark" / "ranges" / "specs" / "TB.md").exists()
-
     # Our general-purpose subagent replaced deepagents' default: its prompt, no task tool, the
-    # typed tools except assemble and build, and the same write rule.
+    # typed tools except autotune, assemble and build, and the same write rule.
     gp = [i for i, c in enumerate(model.calls) if text_of(c[0]).startswith("You do one")]
     assert len(gp) == 3 and len(model.tool_sets) == len(model.calls)
     prompt = text_of(model.calls[gp[0]][0])
     assert prompt.startswith(prompts.GENERAL_PURPOSE_PROMPT.splitlines()[0])
     assert "/benchmark/skills/scenario-spec-builder/SKILL.md" in prompt
-    assert set(model.tool_sets[gp[0]]) == FILE_TOOLS | set(kit.TOOLS) - set(agent.WRITING_TOOLS)
+    assert set(model.tool_sets[gp[0]]) == FILE_TOOLS | set(kit.TOOLS) - set(agent.MAIN_ONLY)
+    assert "autotune" not in model.tool_sets[gp[0]]
     gp_results = tool_results(model.calls[gp[-1]])  # its conversation, as its last call saw it
     assert json.loads(gp_results["lint_definition"][0])["ok"]
     assert (
         "permission denied for write on /benchmark/scenarios/QQ.yaml" in gp_results["write_file"][0]
     )
     assert not (agent.REPO / "benchmark" / "scenarios" / "QQ.yaml").exists()
-    assert results["task"][1] == "TB lints clean."
-    listing = model.descriptions["task"]  # the task tool lists both subagents, no default one
+    assert results["task"][0] == "TB lints clean."
+    listing = model.descriptions["task"]  # the task tool lists our one subagent, no default one
     assert f"- {agent.GENERAL_PURPOSE}: {prompts.GENERAL_PURPOSE_DESCRIPTION}" in listing
-    assert (
-        f"- {agent.CELL_TUNER}: " in listing and DEFAULT_GENERAL_PURPOSE_DESCRIPTION not in listing
-    )
+    assert "cell-tuner" not in listing and DEFAULT_GENERAL_PURPOSE_DESCRIPTION not in listing
 
-    # The main agent: the nine typed tools, the file tools and task; no shell.
+    # The main agent: the ten typed tools (autotune among them), the file tools and task; no
+    # shell.
     assert set(model.tool_sets[0]) == FILE_TOOLS | {"task"} | set(kit.TOOLS)
+    assert "autotune" in kit.TOOLS and len(kit.TOOLS) == 10
     assert all("execute" not in names for names in model.tool_sets)
-    assert text_of(state["messages"][-1]) == "Report: TB WS P1 not reached."
+    assert text_of(state["messages"][-1]) == "Report: TB WS P1 not built."
 
 
 def test_tune_only_tools_and_workspace_in_the_repository(tmp_path):
@@ -278,52 +278,46 @@ def test_subagents_have_restricted_tools_and_replace_the_default(tmp_path):
     # deepagents adds its own general-purpose subagent unless one of that name is passed.
     assert agent.GENERAL_PURPOSE == GENERAL_PURPOSE_SUBAGENT["name"]
     typed = agent_tools.make_tools(tmp_path / "w")
-    gp, tuner = agent.general_purpose(typed), agent.cell_tuner(typed)
+    gp = agent.general_purpose(typed)
     assert gp["name"] == agent.GENERAL_PURPOSE
     assert gp["system_prompt"] == prompts.GENERAL_PURPOSE_PROMPT
-    names = [n for n in kit.TOOLS if n not in agent.WRITING_TOOLS]
-    assert [t.name for t in gp["tools"]] == names
-    assert {t.name for t in tuner["tools"]} == set(agent.CELL_TUNER_TOOLS)
+    names = [n for n in kit.TOOLS if n not in agent.MAIN_ONLY]
+    assert [t.name for t in gp["tools"]] == names and "autotune" not in names
     assert gp["tools"][0] is typed[0]  # the same path-checked wrappers, bound to the workspace
-    for spec in (gp, tuner):
-        assert spec["permissions"] == agent.permissions() and spec["skills"] == [agent.SKILLS]
-        assert "model" not in spec  # no model given: both run on the main agent's model
-    assert agent.cell_tuner(typed, model="m")["model"] == "m"
-    # a tune-only run: no writing tool reaches either subagent
-    tune_only = agent_tools.make_tools(tmp_path / "w", names=names)
+    assert gp["permissions"] == agent.permissions() and gp["skills"] == [agent.SKILLS]
+    assert "model" not in gp  # no model given: it runs on the main agent's model
+    assert agent.general_purpose(typed, model="m")["model"] == "m"
+    assert not hasattr(agent, "cell_tuner") and not hasattr(prompts, "CELL_TUNER_PROMPT")
+    # a tune-only run: no writing tool reaches the subagent
+    tune_only = agent_tools.make_tools(
+        tmp_path / "w", names=[n for n in kit.TOOLS if n not in agent.WRITING_TOOLS]
+    )
     assert [t.name for t in agent.general_purpose(tune_only)["tools"]] == names
 
 
 def test_prompts_match_the_skill():
     skill = (kit.REPO / "benchmark/skills/scenario-spec-builder/SKILL.md").read_text()
-    # The cell-tuner's steps are the skill's "B. One cell" section, 6 to 16.
-    section = skill.split("**B. One cell (cell-tuner)**")[1].split("**C. ")[0]
-    steps = [int(n) for n in re.findall(r"^(\d+)\. ", section, re.M)]
-    assert f"{min(steps)}-{max(steps)}" == prompts.TUNER_STEPS == "6-16"
-    tuner = prompts.CELL_TUNER_PROMPT
-    assert f"steps {prompts.TUNER_STEPS}," in tuner and "6-15" not in tuner
-    assert "Never\nedit notes.md" in tuner and "# NOT BUILT: <reason>" in tuner
-    assert '"not_built"' in tuner and '"not_reached"' in tuner
-    rows = json.loads(tuner.split("you were given:\n")[1].split("\nStatus is")[0])
-    assert rows["rows"][1] == {
-        "cell": "WS",
-        "slot": "P2",
-        "status": "not_built",
-        "rounds": 8,
-        "reason": "fire_rate 0.21 vs min 0.3 after 8 rounds",
-        "report": "LB/reports/WS_P2.json",
-    }
+    # A cell is one autotune call: the skill's step 5, in its section B.
+    section = skill.split("**B. ")[1].split("**C. ")[0]
+    assert re.search(rf"^{prompts.TUNE_STEP}\. `autotune CODE CELL`", section, re.M)
+    main = " ".join(prompts.SYSTEM_PROMPT.split())
+    assert f"Tune each cell with one autotune call (skill step {prompts.TUNE_STEP})" in main
+    assert "cell-tuner" not in skill and "cell-tuner" not in main
+    # The rows autotune returns are the ones the skill reads; a hand repair is the skill's.
+    for status in ("pass", "not_built", "not_reached"):
+        assert f"`{status}`" in skill and f'"{status}"' in main or status == "pass"
+    assert '"Hand repair"' in skill and 'references/tuning.md, "Hand repair"' in main
+    assert 'reason starts with "hand repair"' in main and "`hand repair`" in skill
     # The main agent writes the marker the skill's stop rules describe, and drafts definitions
     # where it can write.
     marker = "<!-- NOT BUILT <CODE> <CELL>: <reason>; last report"
     assert marker in skill and marker in prompts.SYSTEM_PROMPT
     assert "<!-- BLOCK <CODE> <CELL> -->" in prompts.SYSTEM_PROMPT
-    main = " ".join(prompts.SYSTEM_PROMPT.split())
     assert "write it to /benchmark/work/<CODE>/definition.yaml, run lint_definition" in main
     assert "Then stop and report" in main and "benchmark/scenarios/<CODE>.yaml" in main
     # Trial findings: a cell the templates cannot reach is not tuned, and reach warnings and
     # claim overlaps in a draft are questions for the owner.
-    assert 'A cell that plan lists under "out_of_reach" gets no cell-tuner' in main
+    assert 'A cell that plan lists under "out_of_reach" is not tuned' in main
     assert "stop rule 3" in skill and "out_of_reach" in skill
     assert "questions for the owner" in main and '"Drafting a new definition", step 6' in main
 
@@ -539,8 +533,8 @@ def test_settings_need_a_model_and_name_the_variables(monkeypatch):
     s = config.Settings.from_env(
         {config.MODEL_ENV: "prov:main", config.SUBAGENT_MODEL_ENV: "prov:small"}, model="prov:x"
     )
-    assert s.model == "prov:x" and s.for_role(config.CELL_TUNER).model == "prov:small"
-    assert s.for_role(config.CELL_TUNER).role == config.CELL_TUNER
+    assert s.model == "prov:x" and s.for_role(config.SUBAGENT).model == "prov:small"
+    assert s.for_role(config.SUBAGENT).role == config.SUBAGENT
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test-value")
     described = config.Settings(model="anthropic:placeholder").describe()
     assert described["ANTHROPIC_API_KEY"] == "set" and "sk-test-value" not in json.dumps(described)

@@ -123,7 +123,9 @@ def test_plan_writes_a_skeleton_and_never_overwrites(tiny, monkeypatch, tmp_path
     assert out["ok"] and out["plan"] == {"WS": ["P1", "P2", "P3", "P5", "P8"]}
     assert out["written"] == ["TB/WS_P1.yaml", "TB/notes.md"] and out["kept"] == []
     assert out["catalog"].endswith("references/tiny_balance.md")
-    assert out["next"].index("sample the file") < out["next"].index("measure it")  # SKILL step 7
+    assert out["next"].startswith("autotune TB WS (SKILL step 5, one call per cell): ")
+    # autotune's own order: the key dial, sample's guard deletes, then measure (hand repair H1-H3)
+    assert out["next"].index("samples the file") < out["next"].index("then measures it")
     p1 = root / "TB" / "WS_P1.yaml"
     params = yaml.safe_load(p1.read_text())
     assert (params["permutation"], params["claim"], params["persona"]) == (
@@ -454,10 +456,10 @@ def test_measure_next_follows_skill_order(unpacked, root, tmp_path):
     for slot in ("P1", "P2"):
         (ws / "LB" / tools.REPORTS / f"WS_{slot}.json").write_text('{"status": "pass"}')
     done = after(lb, "P3")
-    assert done.startswith("WS's P1, P2, P3 pass") and "return the cell's rows" in done
-    # Trial A: the last pass said to assemble, skipping notes.md (step 17)
-    assert done.index("(step 16)") < done.index("(step 17)") < done.index("assemble LB --no-write")
-    assert "A cell-tuner stops there" in done
+    assert done.startswith("WS's P1, P2, P3 pass: autotune LB WS --slots ")
+    assert "returns the cell's rows (SKILL step 7)" in done
+    # Trial A: the last pass said to assemble, skipping notes.md (step 9)
+    assert done.index("(SKILL step 7)") < done.index("(step 9)") < done.index("assemble LB")
     assert after(ls, "P3") == "measure LS/WS_P7.yaml"  # LS's composite sits on WS
     assert "assemble LB --no-write" in after(lb, "P8")
 
@@ -473,7 +475,7 @@ def test_measure_and_sample_errors_are_results(unpacked, root):
     assert not out["ok"] and "permutation" in out["next"]
 
 
-def test_sample_next_applies_skill_step_7(unpacked, root, tmp_path):
+def test_sample_next_applies_hand_repair_step_h2(unpacked, root, tmp_path):
     """Zero acceptance: a guard of the moved key helper is to be deleted; any other rejecting
     constraint is named with its kind and feeder, and measure gives the edit."""
     ws = tmp_path / "ws"
@@ -483,7 +485,7 @@ def test_sample_next_applies_skill_step_7(unpacked, root, tmp_path):
     out = json_safe(tools.sample("LB/WS_P1.yaml", work=str(ws)))
     assert out["next"] == (
         'acceptance 0.003 < 0.05: "salary >= 149000" rejects 99% (household constraint; salary '
-        "feeds it most). Delete nothing here (SKILL step 7): measure LB/WS_P1.yaml, whose "
+        "feeds it most). Delete nothing here (hand repair step H2): measure LB/WS_P1.yaml, whose "
         "next_moves[0] names the edit"
     )
     text = cells.make_candidate("WS", permutation="LS-1-WS", claim="low_savings_rate")
@@ -495,8 +497,8 @@ def test_sample_next_applies_skill_step_7(unpacked, root, tmp_path):
     out = json_safe(tools.sample("LS/WS_P1.yaml", work=str(ws)))
     assert out["next"] == (
         'delete the constraint "savings_rate() >= 0.165" (its comment says guard _dial_save, '
-        "the key dial helper you moved; SKILL step 7) and no other line of rejected_by, then "
-        "sample LS/WS_P1.yaml again"
+        "the key dial helper you moved; hand repair step H2) and no other line of rejected_by, "
+        "then sample LS/WS_P1.yaml again"
     )
 
 
@@ -569,6 +571,7 @@ def test_assemble_previews_a_new_catalog(tiny, tb, monkeypatch):
     out = json_safe(tools.assemble("TB", write=False))
     assert out["ok"] and out["status"] == "new" and out["written"] is False
     assert out["blocks_changed"] == ["TB WS"]
+    assert out["prose_changed"] is True  # trial: a new catalog's prose was reported unchanged
     assert not (D.SKILL_DIR / "references" / "tiny_balance.md").exists()
 
 
@@ -586,7 +589,7 @@ def test_assemble_with_every_cell_not_built_says_stop(tiny, tmp_path):
         "TB/notes.md marks every TB cell NOT BUILT (WS): there is no block to assemble and no "
         "spec to build"
     )
-    assert out["next"].startswith("stop: skip assemble, build and check (steps 19-21)")
+    assert out["next"].startswith("stop: skip assemble, build and check (steps 11-13)")
     notes.write_text(notes.read_text().replace(marker, ""))  # no marker at all: as before
     out = json_safe(tools.assemble("TB", work=str(tmp_path), scenarios=str(tiny), write=False))
     assert out["next"] == "add one marker per cell, as plan writes them"
@@ -641,6 +644,11 @@ def test_build_only_lb_leaves_the_committed_specs_unchanged():
     out = json_safe(tools.build("LB"))
     assert out["ok"] and out["built"] == 17 and set(out["specs"].values()) == {"pass"}, out
     assert list(out["specs"])[:3] == ["LB-1-WS", "LB-2-WS", "LB-3-WS"]
+    # Trial: build named spec ids only; the folder says where each id's three files are.
+    assert out["folder"] == "benchmark/ranges/specs"
+    for spec in out["specs"]:
+        for end in (".md", "_record_params.yaml", "_label.yaml"):
+            assert (tools.SPECS / f"{spec}{end}").exists()
     assert _digest("LB") == digest
     assert _git_status() == status
     bad = json_safe(tools.build("QQ"))
@@ -805,7 +813,10 @@ def test_an_early_claim_is_planned_on_the_claim_age_dial(tmp_path, monkeypatch):
     )
     out = json_safe(tools.plan("EC", work=str(work), **kw))
     assert "out_of_reach" not in out and out["written"][0] == "EC/PS_P1.yaml"
-    assert out["next"].startswith("in EC/PS_P1.yaml set _dial_claim_age so ss_age sits below 64")
+    assert out["next"].startswith(
+        "autotune EC PS (SKILL step 5, one call per cell): in each new P1 it sets "
+        "_dial_claim_age so ss_age sits below 64"
+    )
     header = (work / "EC" / "PS_P1.yaml").read_text().split("permutation:")[0]
     assert "helper _dial_claim_age (inferred)." in header and "OUT OF REACH" not in header
 

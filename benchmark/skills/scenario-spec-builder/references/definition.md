@@ -115,8 +115,8 @@ is skipped, never truncated.
 | --- | --- | --- | --- | --- |
 | `opportunities` | list of `{action, years, size, note}` | `[]` | Label opportunities on P1, P2, P5, P7. `years` is `[start, end]`, each a year or a year symbol (`retirement_year`, `claim_year`, `rmd_start_year`, `taxable_exhausted_year`, `pretax_exhausted_year`, `roth_exhausted_year`, `age_59_5_year`, `ten_year_deadline`, `planning_year`, `birth_year`) plus or minus whole years. `size` is a $/yr expression; `assemble` measures its 10th to 90th percentile over 300 draws. | `- {action: delay_retirement, years: [retirement_year + 1, retirement_year + 2]}` |
 | `partner_opportunities` | list or null | `opportunities` | What this scenario adds as the second cause of a two-cause cell or composite. | LB: only "work two more years" |
-| `secondary` | list of `{id, expected, strength, note}` | `[]` | Secondary label entries on every slot but P3. `expected` is `present` or `absent`; `strength` `clear` or `marginal`. | `- {id: shortfall_risk, expected: present}` |
-| `p3_secondary` | list | `[]` | The P3 label's secondaries (replaces `secondary` there). | `- {id: median_shortfall, expected: absent}` |
+| `secondary` | list of `{id, expected, strength, note}` | `[]` | Secondary label entries on every slot but P3. `expected` is `present` or `absent`; `strength` `clear` or `marginal`. `build` writes each with `role: secondary` (the claim's own test gets `role: primary`); never write `role` here. | `- {id: shortfall_risk, expected: present}` |
+| `p3_secondary` | list | `[]` | The P3 label's secondaries (replaces `secondary` there). `measure` still allows P1's present secondaries on P3 (the same household, near the line); `check` notes one firing in 30% or more as unexpected, which never fails the spec. | `- {id: median_shortfall, expected: absent}` |
 | `outcome_marginal` | bool | `true` | P2 marks `median_shortfall` marginal. Set false when P2's outcome is clear and the borderline part is the cause or the fix (LS, UB). | `outcome_marginal: false` |
 
 ### Slots, cells, composites
@@ -214,11 +214,12 @@ reads as that cause's near miss too.
   healthy (lint checks).
 - **P2's band** is not in the definition: `derive` draws within 5% of the line on its bad side
   (`[0.1425, 0.15]` for LS), starting a step past P1's range when P1 ends next to the line. A
-  whole-number helper gets the one whole number next to the line (EX: `{fixed: 61}`). P2 also
+  whole-number helper starts at the one whole number next to the line (EX: 61). P2 also
   raises P1's outcome selectors by 4 years (up to the planning age, 95), so the outcome stays
   marginal. derive then samples the file quickly; where P2 would fire in under 45% of draws it
-  goes up to 3 steps deeper and keeps the one nearest 0.6 (EX from P1 57-59 without a selector:
-  `{fixed: 60}`), so a 50-draw `check` does not flip it.
+  goes up to 3 steps deeper and keeps the one nearest 0.6, so a 50-draw `check` does not flip
+  it. EX from P1 55-58 without a selector: 61 fires about 0.29, so WS gets `{fixed: 60}` and WM
+  `{fixed: 59}`; the header's Fire estimate line says which.
 - **`helper`** names the helper in the dial's own units, so that `derive`, the moves and the
   twin can move it: for a new scenario the template dial, `_dial_save` (savings_rate),
   `_dial_spend` (spending_ratio), `_dial_bal` (balance_ratio), `_dial_ret_age` (retirement_age),

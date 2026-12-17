@@ -12,7 +12,7 @@ Synthetic benchmark inputs for the mccheck Monte Carlo checker (Build Playbook P
 | `ranges/manifest.csv` | One row per spec: claim, slot, primary claims, expected verdict, difficulty |
 | `scenarios/` | One definition per definition-driven scenario (`LS`, `ES`, `LB`, `UB`, `UE`): its test, key dial and build settings |
 | `scenario_kit/` | Turns a scenario definition into range specs: cell templates, the harness that measures and judges a candidate, the catalog writer and typed tools with a CLI (`scenario_kit/README.md`) |
-| `skills/scenario-spec-builder/` | The skill an agent follows to add or retune a scenario with `scenario_kit`: plan, the measure and repair loop per cell, prose, assemble, build and check (`SKILL.md`; a made-up worked example in `examples/`) |
+| `skills/scenario-spec-builder/` | The skill an agent follows to add or retune a scenario with `scenario_kit`: plan, one `autotune` call per cell (the measure and repair loop runs in code), prose, assemble, build and check (`SKILL.md`; a made-up worked example in `examples/`) |
 | `ranges/build.py` | Rebuilds every spec from the catalog and the scenario definitions, and validates each one (`--only CODE` for one code) |
 | `ranges/ride_alongs.yaml` | Side claims `mccheck_lite` saw fire in 70%+ of a spec's draws; `build.py` adds them to the labels as secondary |
 | `mccheck_lite/` | A rough first checker: draws records from each spec, projects them at median returns, runs rough signature tests and writes `results/report.md` |

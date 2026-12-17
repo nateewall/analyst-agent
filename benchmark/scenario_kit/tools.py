@@ -21,6 +21,7 @@ from __future__ import annotations
 import ast
 import functools
 import importlib
+import itertools
 import json
 import math
 import numbers
@@ -35,7 +36,7 @@ import yaml
 
 from benchmark.mccheck_lite import sampler
 
-from . import catalog, cells, feeders, harness, metrics, rules
+from . import catalog, cells, edits, feeders, harness, metrics, rules
 from . import definition as scenario_definition
 from .definition import Definition, DefinitionError
 from .engine import ENV_VAR, Engine, load_engine
@@ -68,6 +69,7 @@ P3_NEAR = (0.10, 0.30)  # the catalog's near miss: 10% to 30% past a KEY DIAL li
 # 0.75)". The case of "KEY DIAL" does not matter.
 _KEY_LINE = re.compile(r"^\s+(_\w+):.*#.*key dial.*?\bline\s*~?\s*(-?\d+(?:\.\d+)?)", re.I)
 NOTE_CHARS = 200  # check(): notes longer than this are cut
+PROSE_TODO = "TODO prose"  # a header line autotune leaves for the agent to write (SKILL step 8)
 STALLED = 0.20  # a failed check that closes less than this share of its gap has not moved
 
 _CODE = re.compile(r"[A-Za-z]{2}")
@@ -375,10 +377,10 @@ def _p1_header(defn: Definition, cell: str, persona: str, far: str | None = None
             "rule 3), and the owner decides whether the definition or the cell template changes."
         )
     lines += _wrap(
-        "Every dial still sits in its healthy band. Move the key dial to its bad side, add the "
-        "causes plan's next lists, sample this file (delete a constraint only when sample's "
-        "next names it), then measure it. In step 15 these lines and the Dials table below "
-        'give way to tuning notes (SKILL.md, "Header notes"); the round lines stay.'
+        f"Every dial still sits in its healthy band. autotune {defn.code} {cell} moves the key "
+        "dial to its bad side, adds the causes plan's next lists, samples and measures this "
+        "file and repairs it round by round (SKILL step 5); its header notes then replace these "
+        'lines and the Dials table below (SKILL.md, "Header notes"), and the round lines stay.'
     )
     return lines
 
@@ -418,6 +420,48 @@ def _cause_steps(defn: Definition, cands: dict[str, dict]) -> str:
             "again or delete it"
         )
     return " and ".join(out) or "add no cause (the definition lists none)"
+
+
+def _step6_edits(defn: Definition, defs: dict, cands: dict, far: dict, root: Path, written):
+    """Hand repair step H1 as ops (autotune applies them), for each P1 plan wrote in this
+    call (cell -> options, each a list of ops; DESIGN.md "Structured edits"), as
+    ``step6_options`` gives them."""
+    out: dict[str, list] = {}
+    for cell in defn.cells:
+        if _rel(root / defn.code / f"{cell}_P1.yaml", root) not in written:
+            continue
+        out[cell] = step6_options(defn, defs, cell, cands.get(cell), far.get(cell))
+    return out
+
+
+def step6_options(
+    defn: Definition, defs: dict, cell: str, params: dict | None, far: str | None = None
+) -> list:
+    """Hand repair step H1 for one plan-written P1 as options of ops: the key helper's range on the
+    bad side (``harness.bad_side_move``, as measure's moves place it) ending its line with
+    ``# <CODE> key dial (line <line>)``, then each cause constraint the file does not hold
+    yet. A cell out of reach (``far``, plan's reason), or one whose helper cannot move there,
+    gets a stop (rule 3). plan's ``step6_edits`` and ``autotune`` use it."""
+    if far:
+        reason = f"{far}: stop rule 3, report it to the owner"
+        return [[{"op": "stop", "rule": 3, "reason": reason}]]
+    kd = defn.key_dial
+    comment = f"# {defn.code} key dial (line {_num(kd.line)})"
+    have = [str(x) for x in (params or {}).get("constraints") or []]
+    causes = [
+        {"op": "add_constraint", "expr": c}
+        for c in defn.cause
+        if not any(_same(x, c) for x in have)
+    ]
+    options = harness._edits(harness.bad_side_move(defn, cell, params, defs))
+    for option in options:
+        if any(op["op"] == "stop" for op in option):
+            continue
+        for op in option:
+            if op["op"] == "set":
+                op["comment"] = comment
+        option += causes
+    return options
 
 
 def _plan_helper(defn: Definition, cell: str) -> tuple[str | None, str | None]:
@@ -561,6 +605,9 @@ def plan(code: str, work: str | None = None, scenarios: str | None = None) -> di
     if held is not None and not written:
         out["next"] = f"unpack {defn.code}"
         return out
+    step6 = _step6_edits(defn, defs, cands, far, root, written)
+    if step6:
+        out["step6_edits"] = step6
     stop = (
         f"stop rule 3 for {', '.join(far)}: the cell template cannot put {kd.expr} "
         f"{kd.bad_side} {_num(kd.line)} (out_of_reach says why); do not tune "
@@ -570,15 +617,13 @@ def plan(code: str, work: str | None = None, scenarios: str | None = None) -> di
     if not cands:
         out["next"] = stop
         return out
-    files = (
-        f"each new {defn.code}/<CELL>_P1.yaml"
-        if len(cands) > 1
-        else f"{defn.code}/{next(iter(cands))}_P1.yaml"
-    )
+    calls = ", then ".join(f"autotune {defn.code} {c}" for c in cands)
     out["next"] = (
-        f"in {files} set {helper} so {kd.expr} sits {kd.bad_side} {_num(kd.line)} (SKILL "
-        f"step 6) and {_cause_steps(defn, cands)}; then sample the file and do its next (SKILL "
-        "step 7), then measure it and follow its next"
+        f"{calls} (SKILL step 5, one call per cell): in each new P1 it sets {helper} so "
+        f"{kd.expr} sits {kd.bad_side} {_num(kd.line)} and makes step6_edits' other edits "
+        f"({_cause_steps(defn, cands)}), samples the file and deletes only a guard sample names, "
+        "then measures it and applies the moves round by round until it passes or a stop rule "
+        "ends the slot, and goes on to P2 and P3"
     )
     if far:
         out["next"] += f". {stop[0].upper()}{stop[1:]}"
@@ -724,7 +769,8 @@ def sample(
     constraints that reject most draws, with their shares) and records: per draw the age,
     salary and retirement year, the key dial and screen values, and the test's steps (fired,
     detail, gate, causes, outcome, conditions, fix_ratio, depletion age). Use it to see why a
-    candidate misses; measure decides pass or fail."""
+    candidate misses; measure decides pass or fail. next is the hand repair's step H2 and
+    next_edits its ops (a delete_constraint op, or a measure op)."""
     root = workspace(work)
     p, params, code, cell, _slot, defn, _defs_ = _candidate(path, work, scenarios)
     n = max(1, min(int(n), 20))
@@ -778,22 +824,27 @@ def sample(
     out["acceptance"] = round(acceptance, 3)
     out["rejected_by"] = {c: round(k / attempts, 3) for c, k in worst} if attempts else {}
     out["records"] = rows
-    out["next"] = _sample_next(
+    out["next"], out["next_edits"] = _sample_next(
         p, root, params, defn, _defs_, cell, _slot, len(records), attempts, failures
     )
     return out
 
 
-def _sample_next(p, root, params, defn, defs, cell, slot, n_records, attempts, failures) -> str:
-    """sample's next step. Acceptance under the target: SKILL step 7 applied here. A
-    rejecting constraint whose ``# guard`` comment names the key-dial helper is to be
-    deleted; any other is named with its kind and feeder (as measure's acceptance move reads
-    it) for measure to give the edit."""
+def _sample_next(
+    p, root, params, defn, defs, cell, slot, n_records, attempts, failures
+) -> tuple[str, list]:
+    """sample's next step and its edits (``(next, next_edits)``; next_edits is the next's
+    options, each a list of ops as in measure's next_edits, DESIGN.md "Structured edits").
+    Acceptance under the target: hand repair step H2 applied here. A rejecting constraint whose
+    ``# guard`` comment names the key-dial helper is to be deleted (a delete_constraint op);
+    any other is named with its kind and feeder (as measure's acceptance move reads it) for
+    measure to give the edit (a measure op, as when acceptance is fine)."""
     rel = _rel(p, root)
     floor = harness.COMMON_TARGETS["acceptance_min"]
     acceptance = n_records / attempts if attempts else 0.0
+    go = [[{"op": "measure", "path": rel, "slot": slot}]]
     if acceptance >= floor or not failures:
-        return f"measure {rel} for the pass/fail report"
+        return f"measure {rel} for the pass/fail report", go
     guards = harness._guards(p)
     key = harness._key_helper(defn, cell, params)
     helper = key["helper"] if key else defn.key_dial.helper_for(cell)
@@ -802,12 +853,12 @@ def _sample_next(p, root, params, defn, defs, cell, slot, n_records, attempts, f
         if helper and helper in guards.get(c, ()) and harness._flat(c) not in causes:
             return (
                 f'delete the constraint "{c}" (its comment says guard {helper}, the key dial '
-                f"helper you moved; SKILL step 7) and no other line of rejected_by, then sample "
-                f"{rel} again"
-            )
+                f"helper you moved; hand repair step H2) and no other line of rejected_by, then "
+                f"sample {rel} again"
+            ), [[{"op": "delete_constraint", "expr": c}]]
     info = harness.rejection(params, defn, defs, cell, slot, guards, failures, attempts)
     if info is None:
-        return f"measure {rel} for the pass/fail report"
+        return f"measure {rel} for the pass/fail report", go
     of = f" of {info['of']}" if info.get("of") else ""
     fed = f"; {info['feeder']} feeds it most" if info.get("feeder") else ""
     kind = {"household": "household constraint", "selector": "outcome selector"}.get(
@@ -815,9 +866,9 @@ def _sample_next(p, root, params, defn, defs, cell, slot, n_records, attempts, f
     )
     return (
         f'acceptance {round(acceptance, 3):g} < {floor:g}: "{info["constraint"]}" rejects '
-        f"{info['share']:.0%} ({kind}{of}{fed}). Delete nothing here (SKILL step 7): "
+        f"{info['share']:.0%} ({kind}{of}{fed}). Delete nothing here (hand repair step H2): "
         f"measure {rel}, whose next_moves[0] names the edit"
-    )
+    ), go
 
 
 # ---------------------------------------------------------------- measure
@@ -841,10 +892,12 @@ def measure(
         work, scenarios: the workspace root and definitions folder (defaults as for plan).
 
     Returns ok (true when status is pass), status, failed (each failing check with its value
-    and bound), warnings, next_moves (what to change for each failed check) and the measured
-    rates, misses, leaks and metrics. The report is also saved under work/<CODE>/reports/.
+    and bound), warnings, next_moves (what to change for each failed check), next_edits (the
+    same moves as ops, DESIGN.md "Structured edits"; next_edits[0] always, the others when
+    they fit) and the measured rates, misses, leaks and metrics. The report is also saved
+    under work/<CODE>/reports/, with every move's next_edits.
     stalled lists each check that failed in this file's previous report too and closed less
-    than a fifth of the gap to its bound since (the repair loop's "did not move").
+    than a fifth of the gap to its bound since (the or-rule's "did not move"; autotune reads it).
     When it fails, apply next_moves[0] to the file and measure again; when it passes, next
     names the following step in order (P1, P2, P3, the composite, then the cell's rows),
     measuring a slot file that exists and deriving one that does not."""
@@ -856,16 +909,16 @@ def measure(
             next="name the file <CELL>_P<n>.yaml or pass slot",
         )
     try:
-        report = harness.measure(
-            p, slot, code=code, cell=cell, draws=int(draws), engine=_engine(), definitions=defs
-        )
+        kw = dict(code=code, cell=cell, draws=int(draws), engine=_engine(), definitions=defs)
+        full = harness.measure(p, slot, all_edits=True, **kw)  # every move's edits
+        report = harness.measure(p, slot, **kw)  # the same report (cached), trimmed to size
     except ValueError as e:
         raise ToolError(str(e)) from e
     folder = root / code / REPORTS
     folder.mkdir(parents=True, exist_ok=True)
     saved = folder / f"{p.stem}.json"
     stalled = _stalled(saved, report)
-    saved.write_text(json.dumps(report, indent=1) + "\n")
+    saved.write_text(json.dumps(full, indent=1) + "\n")
     out = {"ok": report["status"] == "pass", "saved": _rel(saved, root), **report}
     if stalled:
         out["stalled"] = stalled
@@ -964,10 +1017,10 @@ def _after_pass(defn: Definition, defs: dict, cell: str, slot: str, root: Path) 
         if s != slot and not _passed(root, code, cell, s):
             return f"measure {code}/{cell}_{s}.yaml (no passing report yet)"
     return (
-        f"{cell}'s {', '.join(slots)} pass: rewrite each candidate's header as tuning notes "
-        f"(SKILL step 15), then return the cell's rows (step 16). A cell-tuner stops there; "
-        f"the main agent, once every cell has its rows, writes notes.md (step 17) before "
-        f"assemble {code} --no-write (step 18)"
+        f"{cell}'s {', '.join(slots)} pass: autotune {code} {cell} --slots <the slots you "
+        f"repaired by hand> writes their header notes and returns the cell's rows (SKILL step "
+        f"7); once every cell has its rows, write notes.md (step 9) before assemble {code} "
+        f"--no-write (step 10)"
     )
 
 
@@ -1268,19 +1321,7 @@ def _derive_band(
     }
 
 
-def _replace_constraint(entry: list[str], new: str) -> list[str]:
-    """A constraint entry with its expression replaced; comment lines and the trailing comment
-    are kept."""
-    out, done = [], False
-    for line in entry:
-        if cells._is_comment(line) or not line.strip():
-            out.append(line)
-        elif not done:
-            code, comment = cells._split_comment(line)
-            indent = code[: len(code) - len(code.lstrip())]
-            out.append(f"{indent}- {json.dumps(new)}{comment}")
-            done = True
-    return out
+_replace_constraint = edits.replace_constraint  # derive's constraint rewriting (edits.py)
 
 
 def _write_slot(
@@ -1331,15 +1372,7 @@ def _write_slot(
     return result
 
 
-def _new_leaf(entry: list[str], leaf: dict, comment: str | None) -> list[str]:
-    """``cells._replace_leaf``, with the trailing comment replaced when ``comment`` is given."""
-    out = cells._replace_leaf(entry, leaf)
-    if comment is None or not out:
-        return out
-    code, old = cells._split_comment(out[-1])
-    column = len(code) + len(old) - len(old.lstrip()) if old else len(code) + 2
-    out[-1] = (code.ljust(column) if len(code) < column - 1 else code + "  ") + comment
-    return out
+_new_leaf = edits.new_leaf  # derive's helper-line rewriting, shared with apply_ops
 
 
 _NUMBER = re.compile(r"(?<![A-Za-z_0-9.])-?\d+(?:\.\d+)?")
@@ -1431,8 +1464,9 @@ def derive(
     the dial on the slot's side; other scenarios' isolation stays. P2 raises P1's outcome
     selector by 4 years; P3 drops this scenario's cause constraints, and drops the selectors
     when the label expects the near miss to last. An existing file is kept unless overwrite.
-    Returns the file, the helper's new band and the constraints dropped, raised and added.
-    Next: measure the file."""
+    Returns the file, the helper's new band, the constraints dropped, raised and added, and
+    ops: those body edits as structured ops (DESIGN.md, "Structured edits"). Next: measure
+    the file."""
     defn, defs = _definition(code, scenarios)
     cell = _cell(defn, cell)
     slot = harness._slot(slot)
@@ -1506,12 +1540,14 @@ def derive(
     )
     engine = _engine()
 
+    def comment_for(b: dict) -> str | None:
+        drawn = b["band"] if b["fit"] is None else b["dial"]  # what the written helper draws
+        return _stale_comment(text, helper, defn, slot, drawn)
+
     def draft(b: dict) -> str:
         header = _derive_header(defn, cell, slot, perm, key, b, plan)
-        drawn = b["band"] if b["fit"] is None else b["dial"]  # what the written helper draws
-        comment = _stale_comment(text, helper, defn, slot, drawn)
         drop, add, raised = set(plan["drop"]), plan["add"], plan["raise"]
-        return _write_slot(text, header, perm, helper, b["leaf"], drop, add, raised, comment)
+        return _write_slot(text, header, perm, helper, b["leaf"], drop, add, raised, comment_for(b))
 
     def quick(b: dict) -> dict:
         return harness.quick_rates(yaml.safe_load(draft(b)), defn, engine, **QUICK)
@@ -1552,8 +1588,29 @@ def derive(
     if plan["isolation"]:
         out["kept_isolation"] = list(plan["isolation"])
     out["outcome_selectors"] = plan["selectors"]
+    held = [str(c) for c in params.get("constraints") or []]
+    out["ops"] = _derive_ops(helper, band["leaf"], comment_for(band), plan, held)
     out["next"] = f"measure {rel}"
     return out
+
+
+def _derive_ops(
+    helper: str, leaf: dict, comment: str | None, plan: dict, held: list[str]
+) -> list[dict]:
+    """The body edits derive made to P1 (DESIGN.md, "Structured edits"): the helper's new
+    leaf (with its new comment when P1's was stale), then the constraints dropped, raised and
+    added (a dropped one once per line of P1, ``held``, that holds it). ``edits.apply_ops``
+    makes the same body from P1; the header and the permutation are derive's own rewrite,
+    not ops."""
+    ops = [{"op": "set", "name": helper, "spec": leaf}]
+    if comment is not None:
+        ops[0]["comment"] = comment
+    ops += [
+        {"op": "delete_constraint", "expr": c} for c in plan["drop"] for _ in range(held.count(c))
+    ]
+    ops += [{"op": "replace_constraint", "old": o, "new": n} for o, n in plan["raise"].items()]
+    ops += [{"op": "add_constraint", "expr": c} for c in plan["add"]]
+    return ops
 
 
 def _deeper_band(defn: Definition, params: dict, helper: str, leaf: dict, band: dict, k: int):
@@ -1777,7 +1834,8 @@ def assemble(
     Fills each marker in work/<CODE>/notes.md with its block, built from the candidates and
     the definition, and writes skills/retirement-scenario-synth/references/<catalog> (the
     definition's catalog, default <id>.md). Other scenarios' blocks are taken from the current
-    catalog file. Returns status (unchanged, changed or new), the blocks that changed, and
+    catalog file. Returns status (unchanged, changed or new), the blocks that changed,
+    prose_changed (true when the text outside the blocks changed, and for a new catalog) and
     next: build the code. An error names the block or candidate at fault."""
     defn, defs = _definition(code, scenarios)
     root = workspace(work)
@@ -1798,14 +1856,21 @@ def assemble(
             f"{_rel(notes, root)} marks every {defn.code} cell NOT BUILT "
             f"({', '.join(not_built)}): there is no block to assemble and no spec to build",
             next=(
-                "stop: skip assemble, build and check (steps 19-21) and report each cell's "
-                "rows and its NOT BUILT reason (step 22)"
+                "stop: skip assemble, build and check (steps 11-13) and report each cell's "
+                "rows and its NOT BUILT reason (step 14)"
             ),
         )
     if not mine and not not_built:
         raise ToolError(
             f"{_rel(notes, root)} has no <!-- BLOCK {defn.code} CELL --> marker",
             next="add one marker per cell, as plan writes them",
+        )
+    todo = _prose_todo(root, defn, mine)
+    if todo:
+        raise ToolError(
+            f"{', '.join(todo)} still hold a header line marked {PROSE_TODO}, which would go "
+            "into the catalog as it is",
+            next="write those lines in words (SKILL step 8), then assemble again",
         )
     template, refreshed, lacking = _refresh(template, current, defn.code)
     if lacking:
@@ -1848,7 +1913,7 @@ def assemble(
     out["written"] = write and status != "unchanged"
     out["blocks_changed"] = sorted(k for k in old.keys() | new.keys() if old.get(k) != new.get(k))
     prose = [catalog.FENCE.sub("", x) for x in (current or "", text)]
-    out["prose_changed"] = current is not None and prose[0] != prose[1]
+    out["prose_changed"] = prose[0] != prose[1]  # a new catalog's prose is all new
     if refreshed:
         out["refreshed"] = refreshed
     if lost:
@@ -1870,6 +1935,73 @@ def assemble(
     return out
 
 
+def _prose_todo(root: Path, defn: Definition, keys: list[str]) -> list[str]:
+    """The candidates the markers ``keys`` assemble whose header still has a line autotune
+    marked PROSE_TODO (the household in words), as workspace paths."""
+    files = []
+    for key in keys:
+        if "-7" in key:
+            cells_ = [key.split("-7-", 1)[1]] if "-7-" in key else [c.cell for c in defn.composites]
+            files += [root / defn.code / f"{c}_P7.yaml" for c in cells_]
+        else:
+            cell = key.split(" ", 1)[1]
+            files += [root / defn.code / f"{cell}_P{n}.yaml" for n in (1, 2, 3)]
+    out = []
+    for path in files:
+        try:
+            lines = path.read_text().splitlines()
+        except OSError:
+            continue
+        head = itertools.takewhile(lambda x: not x.strip() or x.lstrip().startswith("#"), lines)
+        if any(PROSE_TODO in x for x in head):
+            out.append(_rel(path, root))
+    return out
+
+
+# ---------------------------------------------------------------- autotune
+
+
+@_tool
+def autotune(
+    code: str,
+    cell: str,
+    slots: list[str] | None = None,
+    max_rounds: int = 8,
+    draws: int = 80,
+    work: str | None = None,
+    scenarios: str | None = None,
+    overwrite: bool = False,
+) -> dict:
+    """Tune one cell's candidates in code: the measure -> next_edits loop of SKILL step 5.
+
+    Args:
+        code: the scenario's two-letter code.
+        cell: the cell, e.g. WS or PS-H.
+        slots: the slots to tune, from P1, P2, P3 and P7, as a list or a comma-separated
+            string such as "P2,P3". Default (left out): P1, P2 and P3, plus P7 on a
+            composite's cell.
+        max_rounds: stop rule 1's limit, rounds (measures after the first) per slot, the
+            round lines already in the file's header included (default 8).
+        draws: records drawn per seed for each measure, over seeds 1-3 (default 80).
+        work, scenarios: the workspace root and definitions folder (defaults as for plan).
+        overwrite: derive P2 and P3 (and copy P7) afresh even when the file exists and
+            autotune did not write it (default false: such a file is measured as it is).
+
+    A plan-written P1 first gets step 6 (the key helper on its bad side, the causes) and the
+    guard deletes sample names. Then each slot is measured and next_edits[0]'s first option
+    applied, round by round (the second option when the or-rule says), until it passes or a
+    stop rule of SKILL.md ends it; P2 and P3 are derived from P1 and P7 copied from it unless
+    the file exists. Each round adds a "# Round n (Px): ..." header line; a passing file it
+    edited gets its header notes (a Household line marked TODO prose is left to you), a slot
+    it could not build the line "# NOT BUILT: <reason>". Returns rows (per slot: status pass,
+    not_built with its reason, or not_reached; rounds, fire, outcome, acceptance, leaks,
+    rides_along, report), prose (the header lines to write), log (every round, in
+    <CODE>/reports/<CELL>_autotune.json) and next."""
+    from . import autotune as tuner
+
+    return tuner.run(code, cell, slots, max_rounds, draws, work, scenarios, overwrite)
+
+
 # ---------------------------------------------------------------- build
 
 
@@ -1883,7 +2015,8 @@ def build(code: str) -> dict:
     Runs the range builder for this code only (benchmark/ranges/build.py --only CODE): writes
     benchmark/ranges/specs/<CODE>-<n>-<CELL>.md, _record_params.yaml and _label.yaml, updates
     the code's rows of manifest.csv, and runs check_output.py on each spec. Returns specs
-    (id -> pass or fail), the validator output of failures, and skipped cells with no
+    (id -> pass or fail), folder (where they are: <folder>/<id>.md, <id>_record_params.yaml
+    and <id>_label.yaml), the validator output of failures, and skipped cells with no
     catalog block. Next: check the code with the light checker."""
     from benchmark.ranges import build as builder
 
@@ -1898,7 +2031,7 @@ def build(code: str) -> dict:
             str(e),
             next=(
                 "stop and report: build reads only benchmark/scenarios/, where the owner puts "
-                "the definition (SKILL step 20)"
+                "the definition (SKILL step 12)"
             ),
         ) from e
     rows = result["rows"]
@@ -1910,6 +2043,7 @@ def build(code: str) -> dict:
     failed = {p: out.strip().splitlines()[:4] for p, out in result["output"].items()}
     specs = {r["permutation"]: r["validator"] for r in rows}
     out = {"ok": result["failures"] == 0, "code": code, "built": len(rows), "specs": specs}
+    out["folder"] = _rel(SPECS)
     bad = {p: v for p, v in failed.items() if specs.get(p) == "fail"}
     warned = {p: v for p, v in failed.items() if specs.get(p) == "pass"}
     if bad:
@@ -1991,10 +2125,13 @@ def check(code: str, draws: int = 50) -> dict:
         draws: records drawn per spec (default 50, as the committed checker results).
 
     Returns one row per spec: verdict (ok, weak, fails, too clear, no draws), fire (the
-    primary's fire rate; P8 adds needs_data), notes (unexpected tests, narrow ranges),
-    success_p50 and net_to_heir_p50 from the configured engine; then summary and ok (true
-    when every verdict is ok). For a spec that is not ok, measure its candidate in the
-    workspace and follow next_moves."""
+    primary's fire rate; P8 adds needs_data), notes (narrow ranges, and "unexpected" tests:
+    any test the spec's label does not list that fires in 30% or more of draws, such as a
+    side test measure reports under rides_along or a P1 secondary measure allows on P2 and
+    P3; notes never change the verdict), success_p50 and net_to_heir_p50 from the configured
+    engine; then summary and ok (true when every verdict is ok). Its fire comes from one
+    seed's draws, measure's from three, so the two can differ by sampling alone. For a spec
+    that is not ok, measure its candidate in the workspace and follow next_moves."""
     code = str(code).strip().upper()
     ids = _spec_ids(code)
     if not ids:
@@ -2037,6 +2174,7 @@ TOOLS = {
     "sample": sample,
     "measure": measure,
     "derive": derive,
+    "autotune": autotune,
     "assemble": assemble,
     "build": build,
     "check": check,

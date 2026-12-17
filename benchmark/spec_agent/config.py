@@ -8,10 +8,10 @@ Set one of:
 
 Optional:
 
-    SPEC_AGENT_SUBAGENT_MODEL   the cell-tuner subagent's model, in the same form as
+    SPEC_AGENT_SUBAGENT_MODEL   the general-purpose subagent's model, in the same form as
                                 SPEC_AGENT_MODEL; with a factory it is handed to the factory as
-                                ``settings.model`` (``settings.role == "cell-tuner"``). Unset: the
-                                cell-tuner uses the main agent's model.
+                                ``settings.model`` (``settings.role == "subagent"``). Unset: the
+                                subagent uses the main agent's model.
     SPEC_AGENT_MAX_TOKENS       max output tokens per model call
     SPEC_AGENT_TEMPERATURE      sampling temperature
 
@@ -35,7 +35,7 @@ TEMPERATURE_ENV = "SPEC_AGENT_TEMPERATURE"
 ENV_VARS = (MODEL_ENV, FACTORY_ENV, SUBAGENT_MODEL_ENV, MAX_TOKENS_ENV, TEMPERATURE_ENV)
 
 AGENT = "agent"
-CELL_TUNER = "cell-tuner"
+SUBAGENT = "subagent"
 
 # The environment variable each provider's client reads its key from, for `doctor` (which says
 # only whether it is set).
@@ -75,7 +75,7 @@ class Settings:
     subagent_model: str | None = None
     max_tokens: int | None = None
     temperature: float | None = None
-    # Which model a factory is asked for: "agent" or "cell-tuner".
+    # Which model a factory is asked for: "agent" or "subagent".
     role: str = AGENT
 
     @classmethod
@@ -109,8 +109,8 @@ class Settings:
         return bool(self.model or self.factory)
 
     def for_role(self, role: str) -> Settings:
-        """The settings a factory gets for ``role``: the cell-tuner's carry its own model."""
-        if role == CELL_TUNER:
+        """The settings a factory gets for ``role``: the subagent's carry its own model."""
+        if role == SUBAGENT:
             return replace(self, role=role, model=self.subagent_model or self.model)
         return replace(self, role=role)
 
@@ -157,7 +157,7 @@ def load_factory(spec: str):
 
 
 def chat_model(settings: Settings, role: str = AGENT):
-    """The chat model for ``role`` ("agent" or "cell-tuner"). Builds the client only: no call
+    """The chat model for ``role`` ("agent" or "subagent"). Builds the client only: no call
     is made, so a missing key shows up at the first model call, not here."""
     from langchain_core.language_models import BaseChatModel
 
@@ -175,7 +175,7 @@ def chat_model(settings: Settings, role: str = AGENT):
                 f"{FACTORY_ENV}={s.factory!r} returned {type(model).__name__}, not a BaseChatModel"
             )
         return model
-    var = SUBAGENT_MODEL_ENV if role == CELL_TUNER and settings.subagent_model else MODEL_ENV
+    var = SUBAGENT_MODEL_ENV if role == SUBAGENT and settings.subagent_model else MODEL_ENV
     if not s.model:
         raise ConfigError(MISSING)
     provider, _, name = s.model.partition(":")
@@ -197,7 +197,7 @@ def chat_model(settings: Settings, role: str = AGENT):
 
 
 def models(settings: Settings):
-    """(agent model, cell-tuner model or None when it shares the agent's)."""
+    """(agent model, subagent model or None when it shares the agent's)."""
     main = chat_model(settings, AGENT)
-    sub = chat_model(settings, CELL_TUNER) if settings.subagent_model else None
+    sub = chat_model(settings, SUBAGENT) if settings.subagent_model else None
     return main, sub

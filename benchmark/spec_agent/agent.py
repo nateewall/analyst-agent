@@ -9,16 +9,16 @@
   tools cannot leave it) and the workspace at ``/benchmark/work/`` (its own
   ``FilesystemBackend`` when the workspace is elsewhere); offloaded tool results and history
   go under ``/benchmark/work/.spec_agent/``;
-- the nine typed tools (``tools.make_tools``) with ``work`` bound to the workspace;
+- the ten typed tools (``tools.make_tools``) with ``work`` bound to the workspace; the main
+  agent tunes each cell with one ``autotune`` call (the tuning loop runs in code);
 - no shell: a ``FilesystemBackend`` has no ``execute``;
 - file-tool permissions: writes only under ``/benchmark/work/``; ``.git``, ``.venv`` and
   ``.env`` files unreadable. The typed tools write the catalog and the specs themselves;
-- a ``cell-tuner`` subagent with ``measure``, ``sample``, ``derive``, the file tools and the
-  same skills, for one cell's P1, P2 and P3;
-- a ``general-purpose`` subagent of our own, which replaces deepagents' default of that name
-  (deepagents adds its default only when no subagent has the name): the run's typed tools
-  except ``assemble`` and ``build``, the file tools, the skills and a short prompt for side
-  tasks. Both subagents get the main agent's file permissions.
+- one subagent, a ``general-purpose`` of our own, which replaces deepagents' default of that
+  name (deepagents adds its default only when no subagent has the name): the run's typed tools
+  except ``assemble``, ``build`` and ``autotune``, the file tools, the skills, the main agent's
+  file permissions and a short prompt for side tasks (a search, a sample, a hand repair's
+  measure). No subagent tunes a cell.
 
 ``make_graph(config)`` is the factory ``langgraph dev`` calls: it reads the model from the
 config's ``configurable`` (``model``, ``subagent_model``) or the environment (``config.py``)
@@ -44,10 +44,9 @@ from .tools import WORK_MOUNT, make_tools
 REPO = kit.REPO
 SKILLS = "/benchmark/skills/"
 ARTIFACTS = WORK_MOUNT + ".spec_agent/"  # offloaded tool results and conversation history
-CELL_TUNER = "cell-tuner"
-CELL_TUNER_TOOLS = ("measure", "sample", "derive")
 GENERAL_PURPOSE = "general-purpose"  # the name deepagents' default subagent has
 WRITING_TOOLS = ("assemble", "build")  # the typed tools that write outside the workspace
+MAIN_ONLY = (*WRITING_TOOLS, "autotune")  # the typed tools no subagent gets
 # Never read, at any depth: .git and .venv folders and every name that starts with .env (.env,
 # .env.local, .envrc, an .env.d folder), the names the typed tools refuse (tools._hidden).
 UNREADABLE = (
@@ -80,33 +79,22 @@ def make_backend(repo_root: Path, work_dir: Path) -> CompositeBackend:
     return CompositeBackend(default=repo, routes=routes, artifacts_root=ARTIFACTS)
 
 
-def cell_tuner(tools: Iterable[BaseTool], model: Any = None) -> SubAgent:
-    """The cell-tuner subagent: measure, sample and derive plus the file tools and skills."""
+def general_purpose(tools: Iterable[BaseTool], model: Any = None) -> SubAgent:
+    """Our ``general-purpose`` subagent, in place of deepagents' default (which would get every
+    tool of the main agent and a generic prompt): the given typed tools except MAIN_ONLY (the
+    two that write outside the workspace and autotune), the file tools, the skills and
+    ``model`` (default: the main agent's)."""
     spec: SubAgent = {
-        "name": CELL_TUNER,
-        "description": prompts.CELL_TUNER_DESCRIPTION,
-        "system_prompt": prompts.CELL_TUNER_PROMPT,
-        "tools": [t for t in tools if t.name in CELL_TUNER_TOOLS],
+        "name": GENERAL_PURPOSE,
+        "description": prompts.GENERAL_PURPOSE_DESCRIPTION,
+        "system_prompt": prompts.GENERAL_PURPOSE_PROMPT,
+        "tools": [t for t in tools if t.name not in MAIN_ONLY],
         "skills": [SKILLS],
         "permissions": permissions(),
     }
     if model is not None:
         spec["model"] = model
     return spec
-
-
-def general_purpose(tools: Iterable[BaseTool]) -> SubAgent:
-    """Our ``general-purpose`` subagent, in place of deepagents' default (which would get every
-    tool of the main agent and a generic prompt): the given typed tools except the two that
-    write outside the workspace, the file tools, the skills and the main agent's model."""
-    return {
-        "name": GENERAL_PURPOSE,
-        "description": prompts.GENERAL_PURPOSE_DESCRIPTION,
-        "system_prompt": prompts.GENERAL_PURPOSE_PROMPT,
-        "tools": [t for t in tools if t.name not in WRITING_TOOLS],
-        "skills": [SKILLS],
-        "permissions": permissions(),
-    }
 
 
 def build_agent(
@@ -128,8 +116,8 @@ def build_agent(
         work_dir: the scenario_kit workspace (default ``SCENARIO_KIT_WORK`` or
             ``benchmark/work``); created if missing.
         checkpointer: a LangGraph checkpointer, for threads that outlive one call.
-        subagent_model: the cell-tuner's model (default: ``model``).
-        tools: the typed tools to expose, by name (default all nine; leave out ``assemble``
+        subagent_model: the general-purpose subagent's model (default: ``model``).
+        tools: the typed tools to expose, by name (default all ten; leave out ``assemble``
             and ``build`` for a run that writes nothing outside the workspace).
         name: the graph's name.
     """
@@ -141,7 +129,7 @@ def build_agent(
         model=model,
         tools=typed,
         system_prompt=prompts.SYSTEM_PROMPT,
-        subagents=[cell_tuner(typed, subagent_model), general_purpose(typed)],
+        subagents=[general_purpose(typed, subagent_model)],
         skills=[SKILLS],
         permissions=permissions(),
         backend=make_backend(repo, work),

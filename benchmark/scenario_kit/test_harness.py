@@ -16,6 +16,7 @@ from benchmark.scenario_kit import catalog, cells, harness
 from benchmark.scenario_kit import definition as D
 from benchmark.scenario_kit.engine import ENV_VAR
 from benchmark.scenario_kit.engines.mccheck_lite import MccheckLiteEngine, make_engine
+from benchmark.scenario_kit.test_edits import check_move
 
 SHORTFALL = D.SKILL_DIR / "references" / "shortfall.md"
 EXAMPLE = D.SKILL_DIR.parent / "scenario-spec-builder" / "examples" / "EX.yaml"
@@ -37,6 +38,53 @@ def defs():
 @pytest.fixture(scope="module")
 def engine():
     return make_engine()
+
+
+# The move functions these tests call directly (the others they reach through measure).
+CALLED = ("_move_leak", "_move_level", "_dial_amount", "_band_on_helper")
+
+
+@pytest.fixture(autouse=True)
+def moves_make_their_edits(monkeypatch, tmp_path):
+    """Every move a test here builds carries the ops its text names, and they make exactly
+    that edit on the candidate (``test_edits.check_move``): each measured report's moves and
+    the move functions the tests call directly (also where the harness calls them inside a
+    move). Copies are checked by their words only (no workspace here)."""
+    path = tmp_path / "moved" / "candidate.yaml"
+
+    def check(text, params) -> None:
+        if not text:
+            return
+        if params is not None:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(yaml.safe_dump(params, sort_keys=False, width=1000))
+        check_move(text, harness._edits(text), path if params is not None else None)
+
+    measured = harness._moves
+
+    def moves(run, report, checks):
+        texts, entries = measured(run, report, checks)
+        assert all(type(t) is str for t in texts) and len(entries) == len(texts)
+        for text, options in zip(texts, entries, strict=True):
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(yaml.safe_dump(run.params, sort_keys=False, width=1000))
+            check_move(text, options, path)
+        return texts, entries
+
+    monkeypatch.setattr(harness, "_moves", moves)
+    for name in CALLED:
+        fn = getattr(harness, name)
+
+        def called(*args, _fn=fn, **kwargs):
+            out = _fn(*args, **kwargs)
+            run = next(
+                (getattr(a, "run", a) for a in args if hasattr(a, "params") or hasattr(a, "run")),
+                None,
+            )
+            check(out, getattr(run, "params", None))
+            return out
+
+        monkeypatch.setattr(harness, name, called)
 
 
 def with_helper(defs, code="LS", helper="_dial_save", **changes):
@@ -1110,3 +1158,171 @@ def test_a_catalog_quiet_edit_that_does_not_quiet_the_leak_is_not_offered(ws, de
     most = sum("income_floor_gap" in r["leaks"] for r in es_run.rows) / len(es_run.rows)
     kept, n = harness._quiet_share(es_run, "income_floor_gap", "fix annuity_ok at false")
     assert n >= harness.QUIET_ROWS and kept < harness.QUIET_KEEP * most
+
+
+# ---------------------------------------------------------------- autotune's scale validation
+
+
+def ub_from_template(dial, extra=(), drop=("bridge_years() <= 1",)) -> dict:
+    """UB's P1 from the PS cell template, as plan writes it, with the key helper ``dial``,
+    ``extra`` constraints added and the guard ``drop`` deleted (hand repair step H2)."""
+    ub = D.load_all()["UB"]
+    text = cells.make_candidate(
+        "PS", {"_dial_ret_age": dial}, [*ub.cause, *extra], permutation="UB-1-PS", claim=ub.id
+    )
+    params = yaml.safe_load(text)
+    params["constraints"] = [c for c in params["constraints"] if c not in drop]
+    return params
+
+
+def test_cell_bounds_are_the_templates_own_age_and_year_bounds():
+    params = ub_from_template({"uniform_int": [55, 58]})
+    bounds = harness.cell_bounds("PS", params["constraints"])
+    assert "age(2026) >= 55 and age(2026) <= 63" in bounds
+    assert "retirement_year >= 2026 and retirement_year <= 2031" in bounds
+    assert not any("guard" in c or c.startswith("retirement_age()") for c in bounds)
+    assert harness.cell_bounds("PS", ["bridge_years() >= 3"]) == []  # only bounds it holds
+    assert harness.cell_bounds("XX", params["constraints"]) == []
+
+
+def test_step_h1_keeps_the_household_in_its_cell(defs):
+    """Validation (UB from the PS template): step H1 set _dial_ret_age to 51-54, which puts
+    every household under the PS cell's age 55; it now moves the dial only as far as the cell
+    allows (55-58)."""
+    from benchmark.scenario_kit import tools
+
+    params = ub_from_template({"choice": [64, 65, 66, 67]}, drop=())
+    (option,) = tools.step6_options(defs["UB"], defs, "PS", params)
+    assert option == [
+        {
+            "op": "set",
+            "name": "_dial_ret_age",
+            "spec": {"uniform_int": [55, 58]},
+            "comment": "# UB key dial (line 3)",
+        }
+    ]
+
+
+def test_a_cell_bound_is_never_deleted(engine):
+    """Validation (UB): with the dial under the cell's ages, the acceptance move deleted "age
+    (2026) >= 55 and age(2026) <= 63". The cell's own bound is never deleted: here the key
+    helper feeds it, so the move is a stop."""
+    params = ub_from_template({"uniform_int": [51, 54]})
+    report = harness.measure(params, "P1", engine=engine, **FAST)
+    (move,) = report["next_moves"][:1]
+    assert '"age(2026) >= 55 and age(2026) <= 63" rejects 100%' in move
+    assert "the PS cell's own bound, which no move deletes" in move
+    assert move.endswith("stop rule 3, report it to the owner")
+    assert report["next_edits"][0] == [[{"op": "stop", "rule": 3, "reason": move}]]
+
+
+def test_a_dial_at_the_cells_edge_is_a_stop_not_a_shift_in_the_dials_units(engine):
+    """Validation (UB round 5): with _dial_ret_age at the cell's edge (55-58) the selector's
+    acceptance move said "raise bridge_years() by about 2" and shifted _dial_ret_age up by 2,
+    the wrong way and in bridge_years() units; rounds 5 and 6 then swung it back and forth. A
+    helper that cannot take the dial further inside the cell is a stop."""
+    sel = [
+        "median_depletion_year() <= claim_year() + 4",
+        "median_depletion_year() >= birth_year + 72",
+    ]
+    params = ub_from_template({"uniform_int": [55, 58]}, sel)
+    report = harness.measure(params, "P1", engine=engine, **FAST)
+    move = report["next_moves"][0]
+    assert move.startswith('acceptance 0 < 0.05: "median_depletion_year() <= claim_year() + 4"')
+    assert "_dial_ret_age already draws 55-58, the edge of where it keeps " in move
+    assert move.endswith(
+        "the household would leave its PS cell: stop rule 3, report it to the owner"
+    )
+    assert "raise bridge_years()" not in " ".join(report["next_moves"])
+
+
+def test_a_lower_depletion_bound_is_raised_and_a_held_screen_form_tightened():
+    """Validation (UB): the fire move added a new lower bound each round (+66, +67, +63, +68)
+    and re-added a screen form the candidate held. The binding lower bound is raised in place,
+    and a held screen form is tightened by how far the engine's depletion lies past it."""
+    held = [
+        "median_depletion_year() >= birth_year + 66",
+        "median_depletion_year() > birth_year + 70",
+        "median_depletion_year() <= birth_year + 90",
+    ]
+    assert harness._lower_selector(held) == (held[1], 70.0)
+    assert harness._lower_selector(held[2:]) is None
+
+    def row(year):
+        return {"rec": {"birth_year": 1960, "planning_year": 2055}, "base": Year(year)}
+
+    rows = [row(y) for y in (2052, 2053, 2054, None, 2049)]
+    assert harness._tighten(held[2], rows) == ("median_depletion_year() <= birth_year + 86", 3.5)
+    assert harness._tighten(held[0], [row(2020)]) == (
+        "median_depletion_year() >= birth_year + 72",
+        6.0,
+    )
+    assert harness._tighten("retirement_age() >= 55", rows) is None
+    assert harness._tighten(held[2], [row(2040)]) is None  # nothing fails it
+    # Validation (UB PM): once tightened, the screen form is still held, so the move tightens
+    # it again rather than adding the original form back.
+    screen = "median_depletion_year() <= claim_year() + 5"
+    tightened = ["retirement_age() >= 55", "median_depletion_year() <= claim_year() + 4"]
+    assert harness._held_screen(tightened, screen) == tightened[1]
+    assert harness._held_screen([*tightened, screen], screen) == screen
+    assert harness._held_screen(tightened[:1], screen) is None
+    assert harness._held_screen(tightened, None) is None
+
+
+class Year:
+    def __init__(self, year):
+        self.depletion_year = year
+
+
+def test_an_engine_that_breaks_the_protocol_is_not_the_candidates_fault(ws):
+    """Validation: with an engine whose end_balances are empty, the move blamed the candidate.
+    It now names the engine and is a stop that is not a hand repair."""
+    from benchmark.scenario_kit.test_engine import FakeEngine
+
+    params = yaml.safe_load((ws / "LB/WS_P1.yaml").read_text())
+    report = harness.measure(params, "P1", engine=FakeEngine(), **FAST)
+    assert report["failed"] == [{"check": "errors", "value": 60, "max": 0}]
+    (move,) = report["next_moves"]
+    assert move.startswith(
+        "the engine fake 0 returned an Evaluation whose end_balances lack 'pre', 'roth', "
+        "'taxable', 'hsa', 'inherited' on 60 draws: the candidate is not at fault"
+    )
+    assert report["next_edits"] == [[[{"op": "stop", "rule": None, "reason": move}]]]
+
+
+def test_the_partners_isolation_in_a_p7_is_deleted(ws, defs, engine):
+    """Validation (ES-7-PS from P1): P7 kept UB's guard "bridge_years() <= 1" and the
+    acceptance move called it a UB cause. A constraint that keeps the composite's partner
+    healthy is deleted."""
+    params = yaml.safe_load((ws / "ES/PS_P7.yaml").read_text())
+    params["constraints"].append("bridge_years() <= 1")
+    report = harness.measure(params, "P7", engine=engine, **FAST)
+    assert report["next_moves"][0] == (
+        'acceptance 0 < 0.05: "bridge_years() <= 1" rejects 100% (UB isolation): the composite '
+        "needs UB's cause: delete it"
+    )
+    assert report["next_edits"][0] == [[{"op": "delete_constraint", "expr": "bridge_years() <= 1"}]]
+    ub = defs["UB"]
+    assert harness._keeps_healthy(ub, "bridge_years() <= 2")
+    assert not harness._keeps_healthy(ub, "bridge_years() <= 4")
+    assert not harness._keeps_healthy(ub, "bridge_years() >= 3")
+
+
+def test_a_ratio_key_helper_never_goes_below_zero(ws, defs, engine):
+    """Rebuild after the validation (LB PM from the template, max_rounds 10): the fire move set
+    _dial_bal to -0.114 to 0.036, a negative balance. A helper in the units of a dial that is
+    never negative stops at 0: it moves down to 0 once, then the move is a stop."""
+    lb = defs["LB"]
+    kd = lb.key_dial
+    params = lb_p1(ws, {"_bal": {"uniform": [0.05, 0.2]}})
+    run = harness._Run(lb, defs, "WS", "P1", engine, params)
+    moved = harness._helper_range(run, kd, "_bal", "bad", None, "P1", shift=-0.2)
+    assert moved is not None and moved[1] == (0.0, 0.15), moved
+    params = lb_p1(ws, {"_bal": {"uniform": [0.0, 0.15]}})
+    run = harness._Run(lb, defs, "WS", "P1", engine, params)
+    run.key = {"helper": "_bal"}
+    assert harness._helper_range(run, kd, "_bal", "bad", None, "P1", shift=-0.2) is None
+    assert run.blocked == "_bal already draws 0-0.15, from balance_ratio()'s floor 0"
+    ctx = harness._Ctx(run, {}, {"check": "fire_rate", "value": 0.5, "min": 0.8})
+    move = harness._key_to_bad(ctx, shift=-0.2)
+    assert move == f"{run.blocked}: stop rule 3, report it to the owner"

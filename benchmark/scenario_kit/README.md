@@ -1,12 +1,12 @@
 # scenario_kit
 
-`scenario_kit` turns a scenario definition (`benchmark/scenarios/<CODE>.yaml`) into benchmark range specs. Code measures every candidate and decides pass or fail; the agent (or you) edits the candidate files and follows the moves the reports name. The design contract, with every interface, is [`DESIGN.md`](DESIGN.md).
+`scenario_kit` turns a scenario definition (`benchmark/scenarios/<CODE>.yaml`) into benchmark range specs. Code measures every candidate and decides pass or fail, and `autotune` applies the moves the reports name, one cell per call; the agent (or you) drafts definitions, decides about a cell autotune could not build, and writes the prose. The design contract, with every interface, is [`DESIGN.md`](DESIGN.md).
 
 Run everything from the repository root with `python3 -B`.
 
 ## The tools
 
-Nine typed tools share one workspace. Each is a plain function in `tools.py` that returns a short JSON-safe dict, and each is a CLI subcommand that prints that dict:
+Ten typed tools share one workspace. Each is a plain function in `tools.py` that returns a short JSON-safe dict, and each is a CLI subcommand that prints that dict:
 
 ```bash
 python3 -B -m benchmark.scenario_kit <tool> [args]
@@ -16,12 +16,13 @@ python3 -B -m benchmark.scenario_kit <tool> --help
 | Tool | Does |
 | --- | --- |
 | `lint_definition CODE_OR_PATH` | Checks a definition: errors and warnings, each naming the key at fault; a warning names each cell whose template cannot put the key dial on its bad side. A clean draft in the workspace: `next` says stop and report, for the owner to copy it to `benchmark/scenarios/` |
-| `plan CODE` | The cells × slots the builder will make, plus a skeleton: `<CELL>_P1.yaml` per cell from the cell templates (every dial healthy) and `notes.md`, the catalog template. A cell whose template cannot reach the key dial's bad side is listed in `out_of_reach` and not tuned (its rows are `not_built`). Never overwrites a file |
+| `plan CODE` | The cells × slots the builder will make, plus a skeleton: `<CELL>_P1.yaml` per cell from the cell templates (every dial healthy) and `notes.md`, the catalog template. A cell whose template cannot reach the key dial's bad side is listed in `out_of_reach` and not tuned (its rows are `not_built`). `step6_edits` gives the first edits (the key helper on the bad side, the causes) as ops per new P1. Never overwrites a file |
 | `unpack CODE` | For a scenario already in a catalog (`shortfall.md` holds LS, ES, LB, UB and UE): its candidates and `notes.md` |
+| `autotune CODE CELL [--slots P1,P2] [--max-rounds 8] [--overwrite]` | Tunes one cell in code: in a P1 `plan` wrote, the key helper to its bad side, the causes and the guard deletes `sample` names; then per slot (P1, P2, P3, plus P7 on a composite's cell) `measure` and `next_edits[0]` round by round, with one `# Round n (Px): ...` header line each, until it passes or a stop rule of the skill ends it. P2 and P3 come from `derive`, P7 from a copy of P1, unless the file exists and autotune did not write it (`--overwrite` remakes it). Writes the header notes of each passing file it edited (a Household line marked `TODO prose` is left for the agent) and `# NOT BUILT: <reason>` on a slot it stopped. Returns one row per slot (`pass`, `not_built` with its reason and stop `rule`, `not_reached`); every round of every call is in `<CODE>/reports/<CELL>_autotune.json`. A slot whose header ends with a stop's `# NOT BUILT:` line is not tuned past it. Same files, same result |
 | `sample PATH [--n 5]` | A few drawn records with the key dial, the screen values and every step of the test. Under 0.05 acceptance its `next` names the moved helper's guard to delete, or the constraint that rejects most draws and says to `measure` |
-| `measure PATH [--slot P1] [--draws 80]` | The harness report: `status`, `failed` checks and `next_moves`, each a concrete edit (most move the key helper's range, `set _bal to 0.35-0.45 (now 0.85-0.95)`; `key_helper` names it, from the definition or inferred from the draws); side tests such as `tax_torpedo` ride along and never fail. Saved under `<CODE>/reports/`. On a pass, `next` is the next slot in order (P1, P2, P3, P7, then the cell's rows) |
+| `measure PATH [--slot P1] [--draws 80]` | The harness report: `status`, `failed` checks and `next_moves`, each a concrete edit (most move the key helper's range, `set _bal to 0.35-0.45 (now 0.85-0.95)`; `key_helper` names it, from the definition or inferred from the draws); side tests such as `tax_torpedo` ride along and never fail. `next_edits` holds the same moves as structured ops (one list of options per move; `edits.apply_ops(path, option)` makes one). Saved under `<CODE>/reports/` with every move's ops. On a pass, `next` is the next slot in order (P1, P2, P3, P7, then the cell's rows) |
 | `derive CODE CELL P2\|P3 [--overwrite]` | A P2 or P3 draft from P1 with the key dial's helper (named, or inferred from P1's draws) moved into the slot's band: P2 one whole step or about 5% past the line (deeper, up to 3 steps, when a quick sample says it would fire under 45% there; `fire_estimate` and `acceptance_estimate` in the result), P3 the near miss. When no draw of the result passes its constraints it writes nothing and `next` names the alternative helper and range. Drops only the helper's guards, its own cause bounds on P3 and the other slot's side; keeps other scenarios' isolation. An existing file is kept unless `--overwrite` |
-| `assemble CODE [--no-write] [--drop LB:WS]` | Writes the catalog file the definition names (`catalog`, default `<id>.md`) from `notes.md` and the candidates. A committed block that `notes.md` marks NOT BUILT or omits is an error unless `--drop` names it |
+| `assemble CODE [--no-write] [--drop LB:WS]` | Writes the catalog file the definition names (`catalog`, default `<id>.md`) from `notes.md` and the candidates. A committed block that `notes.md` marks NOT BUILT or omits is an error unless `--drop` names it, and so is a candidate header that still holds a `TODO prose` line |
 | `build CODE` | Builds and validates the code's specs only (`build.py --only CODE`) |
 | `check CODE [--draws 50]` | Runs the light checker on the code's built specs, one row per spec with metrics |
 
@@ -42,14 +43,12 @@ The workspace holds one folder per scenario, `<CODE>/`, with `<CELL>_P1.yaml`, `
 ```bash
 python3 -B -m benchmark.scenario_kit lint_definition ZZ        # scenarios/ZZ.yaml (a draft: lint its path)
 python3 -B -m benchmark.scenario_kit plan ZZ
-# edit work/ZZ/WS_P1.yaml: move the key dial to its bad side, add the cause constraint
-python3 -B -m benchmark.scenario_kit sample ZZ/WS_P1.yaml      # acceptance; next: a guard to delete
-python3 -B -m benchmark.scenario_kit measure ZZ/WS_P1.yaml     # repeat until status is pass
-python3 -B -m benchmark.scenario_kit derive ZZ WS P2           # key_dial.helper, or inferred
-python3 -B -m benchmark.scenario_kit measure ZZ/WS_P2.yaml
-python3 -B -m benchmark.scenario_kit derive ZZ WS P3
-python3 -B -m benchmark.scenario_kit measure ZZ/WS_P3.yaml
-# ... every cell, and <CELL>_P7.yaml for each composite; then write the prose in notes.md
+python3 -B -m benchmark.scenario_kit autotune ZZ WS            # P1, P2, P3 (and P7): rows per slot
+python3 -B -m benchmark.scenario_kit autotune ZZ PS            # ... one call per cell
+# a not_built row: its reason goes to the owner, or (a "hand repair" reason) edit the file as
+#   references/tuning.md says, then: autotune ZZ WS --slots P2,P3
+# then the TODO prose header lines, the NOT BUILT markers and the prose in notes.md
+python3 -B -m benchmark.scenario_kit assemble ZZ --no-write
 python3 -B -m benchmark.scenario_kit assemble ZZ
 python3 -B -m benchmark.scenario_kit build ZZ                  # needs scenarios/ZZ.yaml
 python3 -B -m benchmark.scenario_kit check ZZ
@@ -59,8 +58,8 @@ python3 -B -m benchmark.scenario_kit check ZZ
 
 ```bash
 python3 -B -m benchmark.scenario_kit unpack LB
-python3 -B -m benchmark.scenario_kit measure LB/WS_P2.yaml
-# edit, measure again ...
+python3 -B -m benchmark.scenario_kit autotune LB WS            # measures; repairs a failing slot
+python3 -B -m benchmark.scenario_kit measure LB/WS_P2.yaml     # one report, by hand
 python3 -B -m benchmark.scenario_kit assemble LB --no-write    # preview: which blocks change
 python3 -B -m benchmark.scenario_kit assemble LB
 python3 -B -m benchmark.scenario_kit build LB

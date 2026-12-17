@@ -30,8 +30,8 @@ import yaml
 
 from benchmark.mccheck_lite import sampler
 
+from . import cells, feeders, metrics, rules
 from . import definition as scenario_definition
-from . import feeders, metrics, rules
 from .definition import Definition, KeyDial
 from .engine import CannotRepresent, Engine, Fix, load_engine
 
@@ -237,6 +237,17 @@ def allowed_leaks(defn: Definition, cell: str, slot: str, defs: dict) -> set[str
     return present
 
 
+def label_lists(defn: Definition, cell: str, slot: str, defs: dict) -> set[str]:
+    """The ids this slot's own label lists as present (``allowed_leaks`` without what only
+    P1's label lists): build's P3 label does not carry P1's secondaries, so a P3 leak that
+    ``allowed_leaks`` allows through P1 is on neither list of the P3 label, and the light
+    checker notes it as unexpected."""
+    here = defn.label_secondary(cell, slot)
+    present = {s["id"] for s in here if s.get("expected") != "absent"}
+    p1_only = {s["id"] for s in defn.label_secondary(cell, "P1")} - present
+    return allowed_leaks(defn, cell, slot, defs) - p1_only
+
+
 def _sample(params: dict, n: int, seed: int):
     key = (json.dumps(params, default=repr), n, seed)
     if key in _SAMPLES:
@@ -391,6 +402,7 @@ class _Run:
     failures: dict = field(default_factory=dict)
     rows: list = field(default_factory=list)  # one dict per projected draw
     errors: list = field(default_factory=list)  # draws the engine or the test fails on
+    blocked: str | None = None  # why a key-dial move would take the household out of its cell
     leak_counts: dict = field(default_factory=dict)
     metric_rows: list = field(default_factory=list)
     twin_causes: dict = field(default_factory=dict)  # code -> short twin draws with its cause
@@ -459,6 +471,14 @@ def _measure_records(run: _Run, records: list) -> None:
         rec = _filled(values, hidden)
         try:
             base = engine.evaluate(rec)
+        except Exception as e:  # noqa: BLE001 - CannotRepresent, or a record it cannot read
+            run.errors.append(f"{type(e).__name__}: {e}")
+            continue
+        gap = _protocol_gap(base)  # a record cannot cause this: the engine breaks its protocol
+        if gap:
+            run.errors.append(f"{ENGINE_FAULT} {_engine_name(engine)} returned {gap}")
+            continue
+        try:
             info = rules.explain(defn, values, hidden, engine, base=base)
             row_metrics = metrics.record_metrics(rec, base, engine, defn.heir_rate)
         except Exception as e:  # noqa: BLE001 - CannotRepresent, or an expression that fails
@@ -479,6 +499,32 @@ def _measure_records(run: _Run, records: list) -> None:
         for name in _checker_fires(values, hidden, checker):
             run.leak_counts[name] = run.leak_counts.get(name, 0) + 1
             info["leaks"].add(name)
+
+
+ENGINE_FAULT = "the engine"  # an errors move that is the engine's fault starts with this
+END_BALANCES = ("pre", "roth", "taxable", "hsa", "inherited")  # Evaluation.end_balances keys
+
+
+def _engine_name(engine: Engine) -> str:
+    return (
+        f"{getattr(engine, 'name', type(engine).__name__)} {getattr(engine, 'version', '')}".strip()
+    )
+
+
+def _protocol_gap(base) -> str | None:
+    """What a base Evaluation lacks against the Engine protocol (DESIGN.md: ``shortfall``, a
+    ``depletion_year``, ``end_balances`` with pre, roth, taxable, hsa and inherited), or
+    None: a record cannot cause that, so it is reported as the engine's fault."""
+    missing = [
+        k for k in ("rows", "shortfall", "depletion_year", "end_balances") if not hasattr(base, k)
+    ]
+    if missing:
+        return f"an Evaluation without {', '.join(missing)}"
+    balances = base.end_balances if isinstance(base.end_balances, dict) else {}
+    lacking = [k for k in END_BALANCES if k not in balances]
+    if lacking:
+        return f"an Evaluation whose end_balances lack {', '.join(repr(k) for k in lacking)}"
+    return None
 
 
 def _fires(defn: Definition, values: dict, hidden: dict, engine: Engine, base) -> bool:
@@ -713,6 +759,153 @@ def _metric_summary(rows: list[dict]) -> dict:
             k: (None if v is None else round(v, nd) if nd else round(v)) for k, v in stats.items()
         }
     return out
+
+
+# ---------------------------------------------------------------- structured edits
+
+
+class Said(str):
+    """A move's text together with the edits it names. ``options`` are the alternatives in
+    the order the text gives them ("; or", ", or delete it"), each a list of ops (DESIGN.md,
+    "Structured edits"). It is a ``str``, so the text reads and compares as before. The phrase
+    builders return one, and the moves join them with ``_cat``, ``_either`` and ``_both``, so
+    an op is written by the same call that writes its words."""
+
+    options: list
+
+    def __new__(cls, text: str = "", options=()):
+        obj = super().__new__(cls, text)
+        obj.options = [[dict(op) for op in option] for option in options]
+        return obj
+
+
+def _opts(phrase) -> list:
+    return phrase.options if isinstance(phrase, Said) else []
+
+
+def _do(text: str, *ops: dict) -> Said:
+    """One option: the text names exactly these ops."""
+    return Said(text, [list(ops)])
+
+
+def _stop(text: str, rule: int | None = 3) -> Said:
+    """A stop: ``rule`` is the SKILL stop rule the text names (3), or None for a move that
+    names no edit code can make (a candidate that cannot be sampled, a shift of the dial with
+    no helper). ``_moves`` sets the reason to the whole move text."""
+    return Said(text, [[{"op": "stop", "rule": rule}]])
+
+
+def _cat(*parts) -> Said:
+    """Text pieces joined as written; the options are those of the one piece that has any
+    (heads and tails are plain strings)."""
+    carried = [p for p in parts if _opts(p)]
+    if len(carried) > 1:
+        raise ValueError("_cat joins one phrase that carries edits; use _either or _both")
+    return Said("".join(str(p) for p in parts), _opts(carried[0]) if carried else ())
+
+
+def _either(*phrases, sep: str = "; or ") -> Said:
+    """Alternatives, in the order written: ``a; or b`` (``a or delete it``)."""
+    return Said(sep.join(str(p) for p in phrases), [o for p in phrases for o in _opts(p)])
+
+
+def _both(a: Said, b: Said, sep: str = " and ") -> Said:
+    """One option that makes both edits: ``draw x from A-B and add the header line "..."``."""
+    (first,), (second,) = _opts(a), _opts(b)
+    return Said(f"{a}{sep}{b}", [first + second])
+
+
+def _retext(phrase: Said, text: str) -> Said:
+    """The same edits under reworded text (``set h to the near-miss band A-B``)."""
+    return Said(text, _opts(phrase))
+
+
+def _written(x: float, step: float | None, integer: bool):
+    """A bound exactly as a move writes it (``_span``), as a number: the op and the text agree
+    to the last digit."""
+    text = (_exact(x) if step is None else _num(x, step)).replace(",", "")
+    value = float(text)
+    return int(round(value)) if integer or re.fullmatch(r"-?\d+", text) else value
+
+
+def _set_op(name: str, info: dict | None, lo: float, hi: float, step=None, comment=None) -> dict:
+    """``{op: set, name, spec}`` for a helper or field drawn from ``lo``-``hi`` as the text
+    writes it: ``{uniform_int: [A, B]}`` when it draws whole numbers (``info["integer"]``),
+    ``{uniform: [A, B]}`` otherwise, ``{fixed: A}`` for one number."""
+    integer = bool(info and info.get("integer"))
+    a, b = _written(lo, step, integer), _written(hi, step, integer)
+    spec = {"fixed": a} if a == b else {("uniform_int" if integer else "uniform"): [a, b]}
+    op = {"op": "set", "name": name, "spec": spec}
+    if comment:
+        op["comment"] = comment
+    return op
+
+
+def _add_op(expr: str) -> dict:
+    return {"op": "add_constraint", "expr": str(expr)}
+
+
+def _del_op(expr: str) -> dict:
+    return {"op": "delete_constraint", "expr": str(expr)}
+
+
+def _with_age(c: str, age: float) -> str:
+    """An outcome selector with its age replaced: ``birth_year + 94`` becomes ``+ <age>``."""
+    m = _SELECTOR_AGE.search(c)
+    sign = "+" if age >= 0 else "-"
+    return (
+        c[: m.start(2)] + sign + c[m.end(2) : m.start(3)] + f"{abs(float(age)):g}" + c[m.end(3) :]
+    )
+
+
+def _age_op(c: str, age: float) -> dict:
+    return {"op": "replace_constraint", "old": str(c), "new": _with_age(c, age)}
+
+
+def _shift_op(run, by: float) -> dict:
+    """``{op: shift, name, by}``: both bounds of the key helper moved by ``by`` (the dial's
+    units, as the text writes it: ``lower <expr> by about 0.05`` is -0.05). ``name`` is the
+    run's key helper, or None for the helper the header's ``KEY DIAL:`` line names."""
+    written = float(_g(abs(by)).replace(",", ""))
+    name = getattr(run, "helper", None) if run is not None else None
+    return {"op": "shift", "name": name, "by": written if by > 0 else -written}
+
+
+def _header(line: str) -> Said:
+    """``add the header line "<line>"`` and its op."""
+    return _do(f'add the header line "{line}"', {"op": "header", "line": line})
+
+
+def _literal(text: str):
+    """A value as a move writes it after ``fix <field> at``: true, false, a whole or a real
+    number, else the text."""
+    low = text.strip().lower()
+    if low in ("true", "false"):
+        return low == "true"
+    try:
+        value = float(text.replace(",", ""))
+    except ValueError:
+        return text.strip()
+    return int(value) if re.fullmatch(r"-?[\d,]+", text.strip()) else value
+
+
+def _quiet_said(params: dict, edit: str) -> Said:
+    """A ``CHECKER_QUIET`` edit (``fix <field> at <v>``, ``draw <field> from <a>-<b>``, ``add
+    the constraint <expr>``) as a phrase with its op."""
+    m = re.match(r"^fix (\w+) at (.+)$", edit)
+    if m:
+        return _do(edit, {"op": "set", "name": m.group(1), "spec": {"fixed": _literal(m.group(2))}})
+    d = re.match(r"^draw (\w+) from (-?[\d.,]+)(?:-| to )(-?[\d.,]+)$", edit)
+    if d:
+        lo, hi = _literal(d.group(2)), _literal(d.group(3))
+        info = _drawn(params, d.group(1))
+        whole = isinstance(lo, int) and isinstance(hi, int)
+        info = {"integer": info["integer"] if info is not None else whole}
+        return _do(edit, _set_op(d.group(1), info, lo, hi, 1 if info["integer"] else None))
+    c = re.match(r"^add the constraint (.+)$", edit)
+    if c:
+        return _do(edit, _add_op(c.group(1)))
+    raise ValueError(f"not a quiet edit: {edit!r}")
 
 
 # ---------------------------------------------------------------- helper ranges for moves
@@ -1034,7 +1227,7 @@ def _set(
     (whole numbers for an integer helper; with ``clamp`` a non-negative helper stays
     non-negative; with ``domain`` both bounds stay inside it, a record field's range from
     ``_domain``), or None when it does not change. ``now`` is the range as the file writes
-    it (``_now``)."""
+    it (``_now``). The text is a ``Said`` carrying the set op."""
     lo, hi = info["lo"], info["hi"]
     if clamp and lo >= 0 > nlo:
         nlo, nhi = 0.0, (0.0 if lo == hi else max(hi - lo, step))
@@ -1046,7 +1239,8 @@ def _set(
         nlo, nhi = int(round(nlo)), int(round(nhi))
     if nlo > nhi or (nlo, nhi) == (lo, hi):
         return None
-    return f"set {helper} to {_span(nlo, nhi, step)} (now {_now(info)})", (nlo, nhi)
+    text = f"set {helper} to {_span(nlo, nhi, step)} (now {_now(info)})"
+    return _do(text, _set_op(helper, info, nlo, nhi, step)), (nlo, nhi)
 
 
 def _bad_edge(run: _Run, kd: KeyDial, step: float, slot=None) -> float:
@@ -1103,7 +1297,91 @@ def _helper_range(
         k = max(1, math.ceil(round(abs(moved) / step, 9)))
         delta = math.copysign(k * step, moved)
         nlo, nhi = lo + delta, hi + delta
+    if toward == "bad" and nlo < 0 <= lo and _in_units(run.params, kd, helper):
+        dial = [v for v in _dial_values(run, kd, rows) if v is not None]
+        if dial and min(dial) >= 0:  # a ratio that is never negative: its floor is 0
+            if lo <= 0:
+                run.blocked = f"{helper} already draws {_span(lo, hi)}, from {kd.expr}'s floor 0"
+                return None
+            nlo, nhi = 0.0, min(width, hi)
+    if toward == "bad":
+        kept = _in_cell(run, kd, helper, info, nlo, nhi, step)
+        if kept is None:
+            return None
+        nlo, nhi = kept
     return _set(helper, info, nlo, nhi, step, domain=_domain(run.params, kd, helper))
+
+
+CELL_DRAWS = 200  # unconstrained draws that find where a helper keeps the cell's own bounds
+_CELL_NAMES = re.compile(r"\bage\(|\bretirement_year\b|\bbirth_year\b")
+
+
+def cell_bounds(cell: str, constraints: list[str]) -> list[str]:
+    """The cell template's own bounds on the household that ``constraints`` hold: its
+    constraints that are not ``# guard`` lines and bound the age or the retirement year (PS
+    and PM: ``age(2026) >= 55 and age(2026) <= 63`` and the retirement window). A move never
+    takes the household out of them, and never deletes one."""
+    try:
+        base = cells.base_cell(cell)
+        template = [str(c) for c in cells.load_template(base).get("constraints") or []]
+        guards = _guards(cells.template_path(base))
+    except Exception:  # noqa: BLE001 - not a template cell
+        return []
+    held = {_flat(c) for c in constraints}
+    return [c for c in template if c not in guards and _flat(c) in held and _CELL_NAMES.search(c)]
+
+
+def _in_cell(run: _Run, kd: KeyDial, helper: str, info: dict, nlo: float, nhi: float, step):
+    """``(nlo, nhi)`` shifted, keeping its width, into the helper values where the cell's
+    own bounds (``cell_bounds``) pass, over CELL_DRAWS unconstrained draws of the window from
+    the new range to the current one (an end moves only where a bound rejects draws past it);
+    None, with ``run.blocked`` saying why, when that leaves the range where it is or the key
+    dial is not on its bad side there (in half the draws). Unchanged without bounds."""
+    bounds = cell_bounds(run.cell, run.constraints())
+    if not bounds:
+        return nlo, nhi
+    both = " and ".join(f"({c})" for c in bounds)
+    window = (min(nlo, info["lo"]), max(nhi, info["hi"]))
+    probe = _probe(run.params, helper, window)
+    hv = _try(feeders.helper_values, probe, helper, CELL_DRAWS, default=[])
+    ok = _try(feeders.series, probe, both, CELL_DRAWS, default=[])
+    inside = [x for x, p in zip(hv, ok, strict=False) if x is not None and p]
+    leave = f"the household would leave its {cells.base_cell(run.cell)} cell"
+    if len(inside) < 3:
+        run.blocked = f"no {helper} value from {_span(*window)} keeps {_flat_and(bounds)}: {leave}"
+        return None
+    out = [x for x, p in zip(hv, ok, strict=False) if x is not None and not p]
+    clo, chi = window  # an end moves only where a bound rejects draws beyond it
+    if any(x < min(inside) for x in out):
+        clo = _snap(min(inside), step, math.ceil)
+    if any(x > max(inside) for x in out):
+        chi = _snap(max(inside), step, math.floor)
+    width = nhi - nlo
+    if nlo < clo:
+        nlo, nhi = clo, min(clo + width, chi)
+    elif nhi > chi:
+        nlo, nhi = max(chi - width, clo), chi
+    if (_snap(nlo, step, round), _snap(nhi, step, round)) == (info["lo"], info["hi"]):
+        run.blocked = (
+            f"{helper} already draws {_span(info['lo'], info['hi'])}, the edge of where it keeps "
+            f"{_flat_and(bounds)} ({_span(clo, chi, step)}): {leave}"
+        )
+        return None
+    dial = _try(
+        feeders.series, _probe(run.params, helper, (nlo, nhi)), kd.expr, CELL_DRAWS, default=[]
+    )
+    vals = [v for v in dial if v is not None]
+    if not vals or sum(kd.is_bad(v) for v in vals) < 0.5 * len(vals):
+        run.blocked = (
+            f"{helper} keeps {_flat_and(bounds)} only at {_span(clo, chi, step)}, where "
+            f"{kd.expr} is not {_ctx_side(kd)}: {leave}"
+        )
+        return None
+    return nlo, nhi
+
+
+def _flat_and(bounds: list[str]) -> str:
+    return " and ".join(f'"{c}"' for c in bounds)
 
 
 def _nudge(run: _Run, kd: KeyDial, helper: str, toward: str, stay_bad: bool = False):
@@ -1163,10 +1441,11 @@ def _band_on_helper(run: _Run, kd: KeyDial, helper: str, band) -> str | None:
         return None
     text = _span(lo, hi)
     if in_units:
-        return moved[0].replace(f"set {helper} to ", f"set {helper} to the near-miss band ", 1)
-    return (
-        f"{moved[0]}, which puts {kd.expr} in the near-miss band {text} (a fit over the "
-        "candidate's draws)"
+        near = moved[0].replace(f"set {helper} to ", f"set {helper} to the near-miss band ", 1)
+        return _retext(moved[0], near)
+    return _cat(
+        moved[0],
+        f", which puts {kd.expr} in the near-miss band {text} (a fit over the candidate's draws)",
     )
 
 
@@ -1211,20 +1490,24 @@ def _closer(run: _Run, kd: KeyDial, here: float | None):
 
 
 def _dial_amount(kd: KeyDial, vals: list, toward: str, run: _Run, slot=None) -> str:
-    """'lower <expr> by about X (p50 now Y)': the dial-only move, at least one step. When no
+    """'lower <expr> by about X (p50 now Y)': the dial-only move, at least one step, with its
+    shift op (both bounds of the key helper moved by X that way; tuning.md's move table). When no
     draw computes the dial there is nothing to move: a stop."""
     below = kd.bad_side == "below"
     up = (toward == "healthy") == below
     verb = "raise" if up else "lower"
     if not vals:
-        return f"{kd.expr} cannot be computed on any draw: stop rule 3, report it to the owner"
+        return _stop(
+            f"{kd.expr} cannot be computed on any draw: stop rule 3, report it to the owner"
+        )
     edge, excl = _edge(run, kd, toward, slot)
     far = _p(vals, 5 if up else 95)
     whole = all(float(v).is_integer() for v in vals) and float(kd.line).is_integer()
     step = feeders.resolution(min(vals + [kd.line]), max(vals + [kd.line]), whole)
     by = abs(edge - far) + (step if excl else 0) if (edge > far) == up else step
     by = feeders.snap(max(1, math.ceil(round(by / step, 9))) * step, step)
-    return f"{verb} {kd.expr} by about {_g(by)} (p50 now {_g(_p(vals, 50))})"
+    text = f"{verb} {kd.expr} by about {_g(by)} (p50 now {_g(_p(vals, 50))})"
+    return _do(text, _shift_op(run, by if up else -by))
 
 
 def _feeder_for(run: _Run, other: Definition) -> str | None:
@@ -1247,7 +1530,7 @@ def _hold_healthy(run: _Run, other: Definition, rows=None) -> str | None:
     if not moved:
         return None
     sign = ">=" if kd.bad_side == "below" else "<="
-    return f"{moved[0]}, {other.code}'s healthy side ({kd.expr} {sign} {kd.healthy:g})"
+    return _cat(moved[0], f", {other.code}'s healthy side ({kd.expr} {sign} {kd.healthy:g})")
 
 
 def _selector(constraints: list[str]) -> tuple[str, str, float] | None:
@@ -1327,22 +1610,33 @@ def _key_to_bad(ctx: _Ctx, rows=None, shift=None) -> str | None:
     record field's edge (``_pinned``): never a move past the field's range."""
     run, kd = ctx.run, ctx.defn.key_dial
     if run.helper:
+        run.blocked = None
         moved = _helper_range(run, kd, run.helper, "bad", rows, run.slot, shift)
         if moved:
-            return f"{moved[0]}, so {kd.expr} sits {ctx.side()}"
+            return _cat(moved[0], f", so {kd.expr} sits {ctx.side()}")
+        if run.blocked:
+            return _stop(f"{run.blocked}: stop rule 3, report it to the owner")
         if _pinned(run, kd, run.helper):
             return None
+        if not _in_units(run.params, kd, run.helper):  # a shift in the dial's units misleads
+            return _stop(
+                f"{run.helper} does not take {kd.expr} further {ctx.side()} (a fit over the "
+                "candidate's draws): stop rule 3, report it to the owner"
+            )
     probed = _reach_move(ctx)
     if probed:
         return probed
     vals = _dial_values(run, kd, rows)
     if shift is not None and vals:
         verb = "lower" if shift < 0 else "raise"
-        return f"{verb} {kd.expr} by about {_g(abs(shift))} (p50 now {_g(_p(vals, 50))})"
-    return f"move {kd.expr} further {ctx.side()}: " + _dial_amount(kd, vals, "bad", run, run.slot)
+        text = f"{verb} {kd.expr} by about {_g(abs(shift))} (p50 now {_g(_p(vals, 50))})"
+        return _do(text, _shift_op(run, abs(shift) if shift > 0 else -abs(shift)))
+    return _cat(
+        f"move {kd.expr} further {ctx.side()}: ", _dial_amount(kd, vals, "bad", run, run.slot)
+    )
 
 
-def _to_bad(ctx: _Ctx, rows=None, shift=None) -> str:
+def _to_bad(ctx: _Ctx, rows=None, shift=None) -> Said:
     """The key dial moved to its bad side: on the helper's range when the helper is known
     ('set _sr to 0.04-0.10 (now 0.17-0.23)'), else on the dial ('lower savings_rate() by
     about 0.05'); a stop when the helper already sits at its record field's edge."""
@@ -1350,7 +1644,19 @@ def _to_bad(ctx: _Ctx, rows=None, shift=None) -> str:
     if move is not None:
         return move
     pinned = _pinned(ctx.run, ctx.defn.key_dial, ctx.run.helper)
-    return f"{pinned}: stop rule 3, report it to the owner"
+    return _stop(f"{pinned}: stop rule 3, report it to the owner")
+
+
+def bad_side_move(defn: Definition, cell: str, params: dict, defs=None) -> Said:
+    """Hand repair step H1's helper edit for a planned P1, which autotune makes (``plan``'s
+    ``step6_edits``): the key helper's range moved to the key dial's bad side as measure's
+    moves write it (``_to_bad`` over the candidate's unconstrained draws: past the line by the
+    definition's margin, keeping its width), else the helper ``reach``'s probe moves there,
+    else a stop."""
+    defs = _definitions(defs) if defs is not None else {defn.code: defn}
+    run = _Run(defn, defs, cell, "P1", None, params)  # type: ignore[arg-type]
+    run.key = _key_helper(defn, cell, params)
+    return _to_bad(_Ctx(run, {}, {"check": "fire_rate", "value": 0.0, "min": 0.0}))
 
 
 def _reach_move(ctx: _Ctx) -> str | None:
@@ -1363,14 +1669,15 @@ def _reach_move(ctx: _Ctx) -> str | None:
         return None
     found = reach(run.params, kd)
     if found is None:
-        return f"{out_of_reach(run.params, kd)}: stop rule 3, report it to the owner"
+        return _stop(f"{out_of_reach(run.params, kd)}: stop rule 3, report it to the owner")
     if found["helper"] is None:
         return None
-    (lo, hi), info = found["band"], found["info"]
-    return (
-        f"set {found['helper']} to {_span(lo, hi, found['step'])} (now "
+    (lo, hi), info, step = found["band"], found["info"], found["step"]
+    return _do(
+        f"set {found['helper']} to {_span(lo, hi, step)} (now "
         f"{_now(info)}), where {kd.expr} sits {ctx.side()} in "
-        f"{_pct(found['share'])} of {REACH_DRAWS} unconstrained draws"
+        f"{_pct(found['share'])} of {REACH_DRAWS} unconstrained draws",
+        _set_op(found["helper"], info, lo, hi, step),
     )
 
 
@@ -1401,10 +1708,11 @@ def _selector_down(ctx: _Ctx) -> str:
             if age >= last
             else ""
         )
-        return f'lower its age from {age:g} to {new} in "{c}"{why}'
+        return _do(f'lower its age from {age:g} to {new} in "{c}"{why}', _age_op(c, new))
     ages = [r["age"] for r in ctx.hits() if r["age"] is not None]
     age = int(round(_p(ages, 50))) if len(ages) >= MIN_HITS else int(last - 2)
-    return f"add the constraint median_depletion_year() <= birth_year + {min(age, int(last - 2))}"
+    expr = f"median_depletion_year() <= birth_year + {min(age, int(last - 2))}"
+    return _do(f"add the constraint {expr}", _add_op(expr))
 
 
 def _deepen(ctx: _Ctx, rows: list) -> str | None:
@@ -1441,33 +1749,51 @@ def _move_fire_low(ctx: _Ctx) -> str:
         reasons.append((m["fix"], "fix"))
     reasons = sorted((r for r in reasons if r[0]), key=lambda x: -x[0])
     if not reasons:
-        return f"{head}: {_to_bad(ctx, ctx.misses())}"
+        return _cat(f"{head}: ", _to_bad(ctx, ctx.misses()))
     share, step = reasons[0]
     lead = f"{head}; {_pct(share)} of misses"
     kd = ctx.defn.key_dial
     if step == "gate":
         need = "retirement_year >= 2026" if ctx.defn.gate == "working" else "retirement_year < 2026"
-        return f"{lead} fail the {ctx.defn.gate} gate: hold {need}"
+        return _do(f"{lead} fail the {ctx.defn.gate} gate: hold {need}", _add_op(need))
     if step.startswith("cause"):
         expr = ctx.defn.cause[int(step[5:])]
         rows = [r for r in ctx.misses() if r["causes"][int(step[5:])] is False]
         if _flat(kd.expr) in _flat(expr):
-            return f"{lead} have {expr} false: {_to_bad(ctx, rows)}"
-        return f'{lead} have {expr} false: add the constraint "{expr}"'
+            return _cat(f"{lead} have {expr} false: ", _to_bad(ctx, rows))
+        return _do(f'{lead} have {expr} false: add the constraint "{expr}"', _add_op(expr))
     if step == "outcome":
         rows = [r for r in ctx.misses() if r["outcome"] is False]
         deepen, select = _deepen(ctx, rows), _selector_down(ctx)
         if deepen is None:  # the key dial is at its record field's edge: only a selector
             pinned = _pinned(ctx.run, kd, ctx.run.helper)
-            return f"{lead} last to planning_year, and {pinned}: {select}"
+            return _cat(f"{lead} last to planning_year, and {pinned}: ", select)
         first, second = (select, deepen) if ctx.run.slot == "P2" else (deepen, select)
-        return f"{lead} last to planning_year: {first}; or {second}"
+        return _cat(f"{lead} last to planning_year: ", _either(first, second))
     if step.startswith("condition"):
-        expr = ctx.defn.conditions[int(step[9:])]
+        j = int(step[9:])
+        expr = ctx.defn.conditions[j]
         screen = _screen_condition(expr)
+        held = _held_screen(ctx.run.constraints(), screen)
+        if held is not None:  # the screen holds it; the engine's projection does not
+            rows = [r for r in ctx.misses() if r["conditions"][j] is False]
+            tight = _tighten(held, rows)
+            if tight is not None:
+                new, gap = tight
+                return _do(
+                    f"{lead} fail the condition {expr}, though the candidate holds its screen "
+                    f"form (the engine runs out p50 {_g(gap)} years later than it allows): "
+                    f'tighten it: "{held}" becomes "{new}"',
+                    {"op": "replace_constraint", "old": held, "new": new},
+                )
+            return _stop(
+                f'{lead} fail the condition {expr}, though the candidate holds "{held}": '
+                "stop rule 3, report it to the owner"
+            )
         if screen:
-            return f'{lead} fail the condition {expr}: add the constraint "{screen}"'
-        return (
+            text = f'{lead} fail the condition {expr}: add the constraint "{screen}"'
+            return _do(text, _add_op(screen))
+        return _stop(
             f"{lead} fail the condition {expr}, which no constraint can hold (it reads the "
             "projection): stop rule 3, report it to the owner"
         )
@@ -1478,12 +1804,92 @@ def _move_fire_low(ctx: _Ctx) -> str:
     left = (
         f" (the fix leaves p50 {_pct(ratio)}, needs <= {_pct(ctx.defn.fix_share)})" if ratio else ""
     )
-    lead = (
-        f"{lead} run out too deeply{ages} for the fix to halve the shortfall{left}: add the "
-        f"constraint median_depletion_year() >= birth_year + {_selector_late(ctx, deep)}"
-    )
+    age = _selector_late(ctx, deep)
+    late = f"median_depletion_year() >= birth_year + {age}"
+    too_deep = f"{lead} run out too deeply{ages} for the fix to halve the shortfall{left}: "
+    low = _lower_selector(ctx.run.constraints())
+    if low is None:
+        lead = _do(f"{too_deep}add the constraint {late}", _add_op(late))
+    elif age > low[1]:  # one window: its lower bound raised, never a second bound added
+        c, was = low
+        lead = _do(f'{too_deep}raise its age from {was:g} to {age} in "{c}"', _age_op(c, age))
+    else:
+        lead = None
     closer = _closer(ctx.run, kd, _p([r["dial"] for r in deep_rows], 50))
-    return f"{lead}; or {closer[0]}, closer to {kd.line:g}" if closer else lead
+    closer = _cat(closer[0], f", closer to {kd.line:g}") if closer else None
+    if lead is None:
+        if closer is not None:
+            return _cat(f"{too_deep}the window's lower bound already holds them: ", closer)
+        return _stop(
+            f'{too_deep}the window\'s lower bound "{low[0]}" already holds them and the key '
+            "helper cannot get closer: stop rule 3, report it to the owner"
+        )
+    return _either(lead, closer) if closer else lead
+
+
+def _lower_selector(constraints: list[str]) -> tuple[str, float] | None:
+    """The binding lower bound of a depletion window (``median_depletion_year() >=
+    birth_year + A``, the highest A), as ``(constraint, A)``, or None."""
+    found = []
+    for c in constraints:
+        m = _SELECTOR_AGE.search(c)
+        if m and m.group(1) in (">=", ">"):
+            found.append((c, float(m.group(3)) * (1 if m.group(2) == "+" else -1)))
+    return max(found, key=lambda x: x[1]) if found else None
+
+
+_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _held_screen(constraints: list[str], screen: str | None) -> str | None:
+    """The constraint that holds a condition's screen form: the form itself, or the form with
+    its numbers changed (a tightened one: ``... <= claim_year() + 4`` for ``+ 5``)."""
+    if not screen:
+        return None
+    shape = _NUMBER.sub("#", _flat(screen))
+    exact = next((c for c in constraints if _flat(c) == _flat(screen)), None)
+    return exact or next((c for c in constraints if _NUMBER.sub("#", _flat(c)) == shape), None)
+
+
+def _tighten(held: str, rows: list) -> tuple[str, float] | None:
+    """A depletion condition's screen form ``median_depletion_year() <= <expr> + k`` (or
+    ``>=``) moved by the p50 of how far the engine's depletion year (the planning year + 1
+    for a household that lasts) lies past ``<expr> + k`` in the draws that fail it, rounded up
+    to whole years: ``(new constraint, gap)``; None when it is not of that form or nothing
+    fails."""
+    try:
+        node = ast.parse(held, mode="eval").body
+    except SyntaxError:
+        return None
+    if not (isinstance(node, ast.Compare) and len(node.ops) == 1) or _flat(
+        ast.unparse(node.left)
+    ) != _flat(_SELECTOR):
+        return None
+    op = _OPS.get(type(node.ops[0]))
+    right = node.comparators[0]
+    if op is None or not isinstance(right, ast.BinOp) or _const(right.right) is None:
+        return None
+    sign = 1 if isinstance(right.op, ast.Add) else -1 if isinstance(right.op, ast.Sub) else 0
+    if not sign:
+        return None
+    k = sign * _const(right.right)
+    gaps = []
+    for r in rows:
+        rec = r["rec"]
+        year = r["base"].depletion_year
+        year = rec["planning_year"] + 1 if year is None else year
+        bound = _try(_value, ast.unparse(right), rec)
+        if bound is not None:
+            gaps.append(year - bound if op in ("<", "<=") else bound - year)
+    gaps = [g for g in gaps if g > 0]
+    if not gaps:
+        return None
+    gap = _p(gaps, 50)
+    by = max(1, math.ceil(gap))
+    k = k - by if op in ("<", "<=") else k + by
+    base = ast.unparse(right.left)
+    new = f"{_SELECTOR} {op} {base} {'+' if k >= 0 else '-'} {abs(k):g}"
+    return new, gap
 
 
 def _selector_late(ctx: _Ctx, deep: list) -> int:
@@ -1540,10 +1946,11 @@ def _outcome_feeder(run: _Run):
         if slices and min(slices)[0] < rate - 0.05:
             r_, nlo, nhi = min(slices)
             span = _span(nlo, nhi, step)
-            return (
-                f"draw {name} from {span} (now {now}), where P2 fires in {_pct(r_)} of draws, "
-                f"and {_narrowing_line(name, span, 'P2', 'fires less there')}"
+            draw = _do(
+                f"draw {name} from {span} (now {now}), where P2 fires in {_pct(r_)} of draws",
+                _set_op(name, info, nlo, nhi, step),
             )
+            return _both(draw, _narrowing_line(name, span, "P2", "fires less there"), ", and ")
     half = max(step, _snap((hi - lo) / 2, step, math.ceil))
     moved = _set(
         name, info, lo - half if rho > 0 else lo + half, hi - half if rho > 0 else hi + half, step
@@ -1551,9 +1958,10 @@ def _outcome_feeder(run: _Run):
     if moved is None:
         return None
     span = _span(*moved[1], step)
-    return (
-        f"{moved[0]}, which shrinks the shortfall (rho {rho:+.2f}), and add the header line "
-        f'"# Widening, stated: {name} {span} because P2 fires in every draw at {now}."'
+    return _both(
+        _cat(moved[0], f", which shrinks the shortfall (rho {rho:+.2f})"),
+        _header(f"# Widening, stated: {name} {span} because P2 fires in every draw at {now}."),
+        ", and ",
     )
 
 
@@ -1564,16 +1972,21 @@ def _raise_by(age: float, last: float) -> float | None:
     return new if new > age else None
 
 
-def _raise_text(age: float, last: float) -> str:
+def _raise_text(c: str, age: float, last: float) -> Said:
+    """The selector ``c`` raised by SELECTOR_STEP years (to the planning age at most), or
+    deleted: two options, or the deletion alone when it is at the planning age already."""
     new = _raise_by(age, last)
+    delete = _do("delete it", _del_op(c))
     if new is None:
-        return "delete it"
+        return delete
     if new == age + SELECTOR_STEP:
-        return f"raise its age by {SELECTOR_STEP} years (to birth_year + {new:g}) or delete it"
-    return (
+        text = f"raise its age by {SELECTOR_STEP} years (to birth_year + {new:g})"
+        return _either(_do(text, _age_op(c, new)), delete, sep=" or ")
+    text = (
         f"raise its age from {age:g} to {new:g} (the planning age: at {last:g} every draw "
-        "counts as running out), or delete it"
+        "counts as running out)"
     )
+    return _either(_do(text, _age_op(c, new)), delete, sep=", or ")
 
 
 def _move_fire_high(ctx: _Ctx) -> str:
@@ -1585,16 +1998,19 @@ def _move_fire_high(ctx: _Ctx) -> str:
         where = f"{_pct(bad or 0)} of draws sit {ctx.side()}; hits p50 {_g(here)}"
         moved = run.helper and _band_on_helper(run, kd, run.helper, kd.near_miss)
         if moved:
-            return f"{head}: the near miss must not fire ({where}); {moved}"
-        return (
+            return _cat(f"{head}: the near miss must not fire ({where}); ", moved)
+        return _do(
             f"{head}: the near miss must not fire ({where}); derive {ctx.defn.code} {run.cell} "
-            "P3 with overwrite"
+            "P3 with overwrite",
+            {"op": "derive", "slot": "P3", "overwrite": True},
         )
     if run.slot != "P2":
         closer = _closer(run, kd, here)
         if closer:
-            return f"{head}: {closer[0]}, closer to {kd.line:g}, so fewer draws sit past it"
-        return (
+            return _cat(
+                f"{head}: ", closer[0], f", closer to {kd.line:g}, so fewer draws sit past it"
+            )
+        return _stop(
             f"{head}: {kd.expr} cannot get closer to {kd.line:g}: stop rule 3, report it to the "
             "owner"
         )
@@ -1604,29 +2020,31 @@ def _move_fire_high(ctx: _Ctx) -> str:
     near = here is not None and abs(here - kd.line) <= NEXT_TO_LINE * abs(kd.line) + 1e-9
     if sel and near:
         c, _op, age = sel
-        return (
+        return _cat(
             f"{head} with {kd.expr} already next to {kd.line:g} (hits p50 {_g(here)}): the "
-            f'outcome selector "{c}" forces the shortfall; {_raise_text(age, last)}'
+            f'outcome selector "{c}" forces the shortfall; ',
+            _raise_text(c, age, last),
         )
     options = []
     closer = _closer(run, kd, here)
     if closer:
-        options.append(f"{closer[0]}, closer to {kd.line:g}")
+        options.append(_cat(closer[0], f", closer to {kd.line:g}"))
     if sel and _raise_by(sel[2], last) is not None:
         new = _raise_by(sel[2], last)
-        options.append(f'raise its age from {sel[2]:g} to {new:g} in "{sel[0]}"')
+        text = f'raise its age from {sel[2]:g} to {new:g} in "{sel[0]}"'
+        options.append(_do(text, _age_op(sel[0], new)))
     feeder = _outcome_feeder(run)
     if feeder:
         options.append(feeder)
     if not options:
-        return (
+        return _stop(
             f"{head}: P2 must be borderline, and neither {kd.expr} nor another drawn helper "
             "can move the shortfall: stop rule 3, report fire_rate to the owner"
         )
     lead = f"{head}: P2 must be borderline"
     if not closer:
         lead += f" and {run.helper or kd.expr} cannot get closer to {kd.line:g}"
-    return f"{lead}; " + "; or ".join(options[:2])
+    return _cat(f"{lead}; ", _either(*options[:2]))
 
 
 def _move_fire(ctx: _Ctx) -> str:
@@ -1635,9 +2053,10 @@ def _move_fire(ctx: _Ctx) -> str:
 
 def _move_hidden_fire(ctx: _Ctx) -> str:
     cell, code = ctx.run.cell, ctx.defn.code
-    return (
+    return _do(
         f"{ctx.head()}: P8 is built by build from {cell}_P1.yaml with its P8 field hidden; "
-        f"measure {code}/{cell}_P1.yaml as P1 and repair it there, then build {code}"
+        f"measure {code}/{cell}_P1.yaml as P1 and repair it there, then build {code}",
+        {"op": "measure", "path": f"{code}/{cell}_P1.yaml", "slot": "P1"},
     )
 
 
@@ -1649,16 +2068,16 @@ def _move_outcome(ctx: _Ctx) -> str:
     head = f"{ctx.head()}: the near miss must last"
     options = []
     if not any(_flat(c) == _flat(LASTS) for c in run.constraints()):
-        options.append(f"add the constraint {LASTS}")
+        options.append(_do(f"add the constraint {LASTS}", _add_op(LASTS)))
     moved = run.helper and _nudge(run, kd, run.helper, "healthy")
     if moved:
-        options.append(f"{moved[0]}, further on the healthy side")
+        options.append(_cat(moved[0], ", further on the healthy side"))
     if not options:
-        return (
+        return _stop(
             f"{head}, and the candidate already holds {LASTS}: stop rule 3, report "
             "outcome_rate to the owner"
         )
-    return f"{head}; " + "; or ".join(options)
+    return _cat(f"{head}; ", _either(*options))
 
 
 def _move_needs_data(ctx: _Ctx) -> str:
@@ -1666,16 +2085,17 @@ def _move_needs_data(ctx: _Ctx) -> str:
     field_ = defn.p8_field(run.cell)
     head, cell = ctx.head(), run.cell
     if field_ not in rules.fields_read(defn, run.engine):
-        return (
+        return _stop(
             f"{head}: the hidden field {field_} does not decide the claim: the cause must read "
             f"{field_} (slots.P8 or cell_options.p8): stop rule 3, report it to the owner"
         )
     if (run.params.get("fields") or {}).get(field_) != {"missing": True}:
-        return (
+        return _do(
             f"{head}: this is not a built P8; build {defn.code} makes {defn.code}-8-{cell} from "
-            f"{cell}_P1.yaml by hiding {field_}: measure {defn.code}/{cell}_P1.yaml as P1 instead"
+            f"{cell}_P1.yaml by hiding {field_}: measure {defn.code}/{cell}_P1.yaml as P1 instead",
+            {"op": "measure", "path": f"{defn.code}/{cell}_P1.yaml", "slot": "P1"},
         )
-    return (
+    return _stop(
         f"{head}: the hidden field {field_} does not decide the claim in every draw: the "
         f"cause must read {field_}: stop rule 3, report it to the owner"
     )
@@ -1691,13 +2111,17 @@ def _move_partner(ctx: _Ctx) -> str:
     if moved:
         how = moved[0]
     elif helper:
-        how = f"set {helper} to its range in {p1} ({partner.code}'s bad side)"
-    else:
-        how = (
-            f"copy the helper on the KEY DIAL line of {p1} into this file with its range "
-            f"({partner.code}'s bad side)"
+        how = _do(
+            f"set {helper} to its range in {p1} ({partner.code}'s bad side)",
+            {"op": "copy", "name": helper, "from": p1},
         )
-    return f"{ctx.head()}: the composite needs {partner.code} too; {how}"
+    else:
+        how = _do(
+            f"copy the helper on the KEY DIAL line of {p1} into this file with its range "
+            f"({partner.code}'s bad side)",
+            {"op": "copy", "name": None, "from": p1},
+        )
+    return _cat(f"{ctx.head()}: the composite needs {partner.code} too; ", how)
 
 
 # ---------------------------------------------------------------- checker leaks
@@ -1875,11 +2299,12 @@ def _quiet_slice(run: _Run, test: str, most: float):
         return None
     rate, name, nlo, nhi, info, step = best
     span = _span(nlo, nhi, step)
-    text = (
+    draw = _do(
         f"draw {name} from {span} (now {_span(info['lo'], info['hi'])}), where {test} fires in "
-        f"{_pct(rate)} of draws, and {_narrowing_line(name, span, test, 'fires less there')}"
+        f"{_pct(rate)} of draws",
+        _set_op(name, info, nlo, nhi, step),
     )
-    return text, rate
+    return _both(draw, _narrowing_line(name, span, test, "fires less there"), ", and "), rate
 
 
 def _move_leak(ctx: _Ctx) -> str:
@@ -1908,18 +2333,20 @@ def _move_leak(ctx: _Ctx) -> str:
         ]
         todo = [t for t in todo if t not in idle]
         adds = [t for t in adds if t not in idle]
-        edits = [t for t in todo if not t.startswith("add the constraint")]
+        edits = [
+            _quiet_said(ctx.run.params, t) for t in todo if not t.startswith("add the constraint")
+        ]
         sliced = _quiet_slice(ctx.run, leak, ctx.check["value"])
         edits += [sliced[0]] if sliced else []
-        edits += [t for t in adds if blocked[t] is None]
+        edits += [_quiet_said(ctx.run.params, t) for t in adds if blocked[t] is None]
         if edits:
-            return f"{head}: " + "; or ".join(edits[:2])
+            return _cat(f"{head}: ", _either(*edits[:2]))
         clash = next(((t, c) for t, c in blocked.items() if c is not None), None)
         if clash:
             rule = clash[0][len("add the constraint ") :]
-            return f'{head}: its quiet rule {rule} contradicts "{clash[1]}": {stop}'
+            return _stop(f'{head}: its quiet rule {rule} contradicts "{clash[1]}": {stop}')
         if done:
-            return f"{head}: the candidate already holds {'; '.join(done)}: {stop}"
+            return _stop(f"{head}: the candidate already holds {'; '.join(done)}: {stop}")
         if idle:
             why = "; ".join(
                 f"{t} (the draws that hold it fire it in {_pct(shares[t][0])})"
@@ -1927,14 +2354,19 @@ def _move_leak(ctx: _Ctx) -> str:
                 else f"{t} (only {shares[t][1]} of {rows} draws hold it)"
                 for t in idle
             )
-            return f"{head}: the catalog's edits leave it firing here: {why}: {stop}"
+            return _stop(f"{head}: the catalog's edits leave it firing here: {why}: {stop}")
         if leak in CHECKER_QUIET:
-            return f"{head}: the catalog keeps {leak} quiet only as a label secondary: {stop}"
-        return f"{head}: the catalog lists no edit that keeps {leak} quiet: {stop}"
+            return _stop(
+                f"{head}: the catalog keeps {leak} quiet only as a label secondary: {stop}"
+            )
+        return _stop(f"{head}: the catalog lists no edit that keeps {leak} quiet: {stop}")
     have = {_flat(c) for c in held}
     missing = [c for c in other.isolation if _flat(c) not in have and not _contradicts(held, c)]
     add = (
-        f"add {other.code}'s isolation as constraints: " + "; ".join(f'"{c}"' for c in missing)
+        _do(
+            f"add {other.code}'s isolation as constraints: " + "; ".join(f'"{c}"' for c in missing),
+            *[_add_op(c) for c in missing],
+        )
         if missing
         else None
     )
@@ -1946,11 +2378,11 @@ def _move_leak(ctx: _Ctx) -> str:
         clash = _contradicts(held, hold)
         if clash:
             quoted = f'"{clash}"'
-            return f"{head}: {other.code}'s isolation {hold} contradicts {quoted}: {stop}"
+            return _stop(f"{head}: {other.code}'s isolation {hold} contradicts {quoted}: {stop}")
         if not any(_flat(c) == _flat(hold) for c in held):
-            return f"{head}: add the constraint {hold}"
-        return f"{head}: the candidate already holds {other.code}'s isolation: {stop}"
-    return f"{head}: " + "; or ".join(options)
+            return _do(f"{head}: add the constraint {hold}", _add_op(hold))
+        return _stop(f"{head}: the candidate already holds {other.code}'s isolation: {stop}")
+    return _cat(f"{head}: ", _either(*options))
 
 
 # ---------------------------------------------------------------- levels and the twin
@@ -1966,19 +2398,19 @@ def _move_level(ctx: _Ctx) -> str:
     metric = name.split(".", 1)[0]
     if v is None:
         if metric == "depletion_age":
-            return f"{name} has no value (no draw runs out): {_to_bad(ctx)}"
-        return f"{name} has no value on any draw: stop rule 3, report the level to the owner"
+            return _cat(f"{name} has no value (no draw runs out): ", _to_bad(ctx))
+        return _stop(f"{name} has no value on any draw: stop rule 3, report the level to the owner")
     bound, verb = (lo, "raise") if lo is not None and v < lo else (hi, "lower")
     toward = "bad" if (verb == "raise") == (metric in UP_ON_BAD) else "healthy"
     head = f"{name} = {_g(v)} is outside its level ({'min' if verb == 'raise' else 'max'} "
     head += f"{_g(bound)}): to {verb} it"
     moved = run.helper and _nudge(run, kd, run.helper, toward, stay_bad=run.slot != "P3")
     if moved:
-        return f"{head}, {moved[0]}, a tenth of its width toward the {toward} side"
+        return _cat(f"{head}, ", moved[0], f", a tenth of its width toward the {toward} side")
     pinned = toward == "bad" and _pinned(run, kd, run.helper)
     if pinned:
-        return f"{name} = {_g(v)} is outside its level, and {pinned}: stop rule 3"
-    return f"{name} = {_g(v)} is outside its level and no key helper moves it: stop rule 3"
+        return _stop(f"{name} = {_g(v)} is outside its level, and {pinned}: stop rule 3")
+    return _stop(f"{name} = {_g(v)} is outside its level and no key helper moves it: stop rule 3")
 
 
 def _move_twin(ctx: _Ctx) -> str:
@@ -1991,12 +2423,14 @@ def _move_twin(ctx: _Ctx) -> str:
     defs = ctx.run.defs
     named = [defs[c] for c, _k in causes if defs[c].isolation][:2]
     if named:
-        iso = "; ".join(f'"{c}"' for d in named for c in d.isolation)
+        exprs = [c for d in named for c in d.isolation]
+        iso = "; ".join(f'"{c}"' for c in exprs)
         who = " and ".join(d.code for d in named)
         move = _hold_healthy(ctx.run, named[0], ctx.run.rows)
-        first = f"{move}; or add the constraints {iso}" if move else f"add the constraints {iso}"
-        return f"{head}: {who}'s cause holds there too; {first}"
-    return (
+        add = _do(f"add the constraints {iso}", *[_add_op(c) for c in exprs])
+        first = _either(move, add) if move else add
+        return _cat(f"{head}: {who}'s cause holds there too; ", first)
+    return _stop(
         f"{head}: something besides {ctx.defn.key_dial.expr} drives the shortfall (the twin "
         "has no outcome selector): stop rule 3, report twin_outcome_rate to the owner"
     )
@@ -2029,6 +2463,21 @@ def _classify(run: _Run, c: str) -> tuple[str, Definition | None]:
         if d.code != run.defn.code and on(d, [d.key_dial.expr, *d.isolation]):
             return ("partner" if d.code in partners else "isolation"), d
     return "household", None
+
+
+def _keeps_healthy(other: Definition, c: str) -> bool:
+    """True when constraint ``c`` holds ``other``'s key dial on its healthy side (its
+    isolation, or a comparison of its dial that excludes the bad side)."""
+    if _flat(c) in {_flat(x) for x in other.isolation}:
+        return True
+    kd = other.key_dial
+    t = _threshold(c, kd.expr)
+    if t is None:
+        return False
+    op, x = t
+    if kd.bad_side == "below":
+        return op in (">", ">=") and x >= kd.line
+    return op in ("<", "<=") and x <= kd.line
 
 
 def _calls(expr: str) -> set[str]:
@@ -2070,8 +2519,14 @@ def _passing(run: _Run, name: str, info: dict, c: str) -> str:
     return "" if band is None else _span(band[0], band[1], _step(info))
 
 
-def _narrowing_line(name: str, span: str, c: str, why: str = "rejects the rest") -> str:
-    return f"add the header line \"# Narrowing, stated: {name} {span} because '{c}' {why}.\""
+def _narrowing_line(name: str, span: str, c: str, why: str = "rejects the rest") -> Said:
+    return _header(f"# Narrowing, stated: {name} {span} because '{c}' {why}.")
+
+
+def _draw_said(name: str, info: dict, band: tuple[float, float], step: float, tail: str = ""):
+    """``draw <name> from A-B<tail>`` with its set op (the band as the text writes it)."""
+    span = _span(band[0], band[1], step)
+    return _do(f"draw {name} from {span}{tail}", _set_op(name, info, band[0], band[1], step))
 
 
 def _pass_rate(params: dict, c: str, n: int = 200) -> float:
@@ -2116,9 +2571,10 @@ def _culprit_move(ctx: _Ctx, head: str, c: str) -> str | None:
     span = _span(lo, hi, step)
     lead = f"{head}: {name} is fixed at {_g(v)}, where no draw passes it; it passes at {span}"
     if key and run.slot in ("P2", "P3"):
-        return (
+        return _do(
             f"{lead}, which moves the key dial off the {run.slot} band: derive "
-            f"{ctx.defn.code} {run.cell} {run.slot} with overwrite names the alternative"
+            f"{ctx.defn.code} {run.cell} {run.slot} with overwrite names the alternative",
+            {"op": "derive", "slot": run.slot, "overwrite": True},
         )
     kd = ctx.defn.key_dial
     bad = [
@@ -2127,8 +2583,12 @@ def _culprit_move(ctx: _Ctx, head: str, c: str) -> str | None:
         if v is not None
     ]
     if key and bad and sum(bad) < 0.5 * len(bad):  # P1's key dial would leave its bad side
-        return f"{lead}, where {kd.expr} leaves its bad side ({ctx.side()}): delete the constraint"
-    return f"{lead}: draw {name} from {span}"
+        return _do(
+            f"{lead}, where {kd.expr} leaves its bad side ({ctx.side()}): delete the constraint",
+            _del_op(c),
+        )
+    wide = _drawn(_probe(run.params, name, (lo, hi)), name)  # how the probe drew it
+    return _cat(f"{lead}: ", _draw_said(name, wide, (lo, hi), step))
 
 
 def _narrowing(run: _Run, c: str, n: int = 1000):
@@ -2175,24 +2635,24 @@ def _second_line(run: _Run, c: str) -> str:
     fed = _feeds(run, c)
     if fed is None or fed[0] == run.helper:
         why = "only the key dial helper feeds it" if fed else "no drawn helper or field feeds it"
-        return f"{why}: stop rule 3, report it to the owner"
+        return _stop(f"{why}: stop rule 3, report it to the owner")
     name, info = fed
     now = _span(info["lo"], info["hi"])
     band = _passing_band(run, name, info, c)
     if band is None:
-        return (
+        return _stop(
             f"{name} feeds it, draws {now} and never passes it: stop rule 3, report it to the owner"
         )
     passes = _span(band[0], band[1], _step(info))
     share = (band[1] - band[0]) / (info["hi"] - info["lo"]) if info["hi"] > info["lo"] else 1.0
     if share < NARROW_SLICE:
-        return (
+        return _stop(
             f"{name} feeds it, draws {now} and passes it only at {passes} ({_pct(share)} of its "
             "range): stop rule 3, report it to the owner"
         )
-    return (
-        f"{name} feeds it, draws {now}, passes it at {passes}: draw {name} from {passes} and "
-        f"{_narrowing_line(name, passes, c)}"
+    return _cat(
+        f"{name} feeds it, draws {now}, passes it at {passes}: ",
+        _both(_draw_said(name, info, band, _step(info)), _narrowing_line(name, passes, c)),
     )
 
 
@@ -2212,7 +2672,7 @@ def _move_acceptance(ctx: _Ctx) -> str:
     run, kd = ctx.run, ctx.defn.key_dial
     worst = sorted(run.failures.items(), key=lambda kv: -kv[1])
     if not worst:
-        return (
+        return _stop(
             f"{ctx.head()}: no constraint rejects a draw, so the leaves themselves fail to "
             "sample: stop rule 3, report acceptance to the owner"
         )
@@ -2224,37 +2684,50 @@ def _move_acceptance(ctx: _Ctx) -> str:
     p50 = _p(_dial_values(run, kd), 50)
     sits = f"{kd.expr} sits on the healthy side (p50 {_g(p50)}; bad {ctx.side()})"
     if kind == "guard":
-        return f"{head}: it guards {run.helper}, the key dial helper you moved: delete it"
+        return _do(
+            f"{head}: it guards {run.helper}, the key dial helper you moved: delete it", _del_op(c)
+        )
     if kind in ("selector", "cause") and (healthy_dial or kind == "cause"):
         what = "outcome selector" if kind == "selector" else f"{ctx.defn.code} cause"
         if healthy_dial and run.slot == "P3":
-            return f"{head} ({what}): P3's {kd.expr} belongs on the healthy side: delete it"
+            return _do(
+                f"{head} ({what}): P3's {kd.expr} belongs on the healthy side: delete it",
+                _del_op(c),
+            )
         if healthy_dial:
             to_bad = _to_bad(ctx)
             if "stop rule 3" in to_bad:
-                return f"{head} ({what}): {to_bad}"
-            return f"{head} ({what}) because {sits}: first {to_bad}"
+                return _cat(f"{head} ({what}): ", to_bad)
+            return _cat(f"{head} ({what}) because {sits}: first ", to_bad)
         fed = _feeds(run, c)
         if fed:
             name, info = fed
-            passes = _passing(run, name, info, c)
+            band = _passing_band(run, name, info, c)
             now = _span(info["lo"], info["hi"])
-            if not passes:
-                return f"{head} ({what}): {name} feeds it and draws {now}: {_to_bad(ctx)}"
-            edit = f"draw {name} from {passes}"
+            if band is None:
+                return _cat(f"{head} ({what}): {name} feeds it and draws {now}: ", _to_bad(ctx))
+            passes = _span(band[0], band[1], _step(info))
+            edit = _draw_said(name, info, band, _step(info))
             if name != run.helper:
-                edit += " and " + _narrowing_line(name, passes, c)
-            return f"{head} ({what}): {name} feeds it, draws {now}, passes it at {passes}: {edit}"
-        return f"{head} ({what}): {_to_bad(ctx)}"
+                edit = _both(edit, _narrowing_line(name, passes, c))
+            return _cat(
+                f"{head} ({what}): {name} feeds it, draws {now}, passes it at {passes}: ", edit
+            )
+        return _cat(f"{head} ({what}): ", _to_bad(ctx))
     if kind == "selector":
-        return f"{head} (outcome selector): {_selector_move(run, c)}"
+        return _cat(f"{head} (outcome selector): ", _selector_move(run, c))
+    if kind == "partner" and run.slot == "P7" and _keeps_healthy(other, c):
+        return _do(
+            f"{head} ({other.code} isolation): the composite needs {other.code}'s cause: delete it",
+            _del_op(c),
+        )
     if kind in ("isolation", "partner"):
         toward = "healthy" if kind == "isolation" else "bad"
         okd = other.key_dial
         label = f"{other.code} isolation" if kind == "isolation" else f"{other.code} cause"
         side = "its healthy side" if kind == "isolation" else "its bad side"
         if kind == "isolation" and _flat(okd.expr) not in _flat(c):
-            return f"{head} ({label}): {_second_line(run, c)}"
+            return _cat(f"{head} ({label}): ", _second_line(run, c))
         helper = _feeder_for(run, other)
         if helper is None:
             fed = _feeds(run, c)
@@ -2263,33 +2736,56 @@ def _move_acceptance(ctx: _Ctx) -> str:
         if moved and not _goes(run, okd, helper, moved[1], toward):
             moved = None  # placing the range at the edge would move it the other way
         if moved:
-            return f"{head} ({label}): {moved[0]}, {side}"
-        return (
+            return _cat(f"{head} ({label}): ", moved[0], f", {side}")
+        return _stop(
             f"{head} ({label}): no drawn helper moves {okd.expr} to {side}: stop rule 3, "
             "report it to the owner"
         )
     house = f"{head} (household constraint)"
     fed = _feeds(run, c)
-    passes = _passing(run, fed[0], fed[1], c) if fed else ""
-    if not passes:
+    band = _passing_band(run, fed[0], fed[1], c) if fed else None
+    if _flat(c) in {_flat(x) for x in cell_bounds(run.cell, run.constraints())}:
+        base = cells.base_cell(run.cell)
+        if fed is None or band is None or fed[0] == run.helper:
+            why = f"{fed[0]}, the key helper, feeds it" if fed else "no drawn helper feeds it"
+            return _stop(
+                f"{house}, the {base} cell's own bound, which no move deletes: {why}: stop "
+                "rule 3, report it to the owner"
+            )
+        name, info = fed
+        passes = _span(band[0], band[1], _step(info))
+        return _cat(
+            f"{house}, the {base} cell's own bound: {name} draws "
+            f"{_span(info['lo'], info['hi'])} and passes it at {passes}: ",
+            _both(_draw_said(name, info, band, _step(info)), _narrowing_line(name, passes, c)),
+        )
+    if band is None:
         culprit = _culprit_move(ctx, house, c)
         if culprit:
             return culprit
     if fed is None:
-        return f"{house}: no drawn helper or field feeds it: delete it"
+        return _do(f"{house}: no drawn helper or field feeds it: delete it", _del_op(c))
     name, info = fed
     now = _span(info["lo"], info["hi"])
-    if not passes:
-        return f"{house}: {name} draws {now} and never passes it: delete it"
-    lo, hi = _passing_band(run, name, info, c)
+    if band is None:
+        return _do(f"{house}: {name} draws {now} and never passes it: delete it", _del_op(c))
+    lo, hi = band
+    passes = _span(lo, hi, _step(info))
     share = (hi - lo) / (info["hi"] - info["lo"]) if info["hi"] > info["lo"] else 1.0
-    narrow = f"draw {name} from {passes} and {_narrowing_line(name, passes, c)}"
+    narrow = _both(_draw_said(name, info, band, _step(info)), _narrowing_line(name, passes, c))
     if share < NARROW_SLICE:
-        return (
-            f"{house}: {name} draws {now} and passes it only at {passes} ({_pct(share)} of "
-            f"its range): delete the constraint; or {narrow}"
+        return _either(
+            _do(
+                f"{house}: {name} draws {now} and passes it only at {passes} ({_pct(share)} of "
+                f"its range): delete the constraint",
+                _del_op(c),
+            ),
+            narrow,
         )
-    return f"{house}: {name} draws {now} and passes it at {passes}: {narrow}; or delete it"
+    return _cat(
+        f"{house}: {name} draws {now} and passes it at {passes}: ",
+        _either(narrow, _do("delete it", _del_op(c))),
+    )
 
 
 def rejection(
@@ -2340,43 +2836,54 @@ def _selector_move(run: _Run, c: str) -> str:
     if m is None or age is None or (lasts is not None and age >= lasts):
         side = f"the draws with {kd.expr} {_ctx_side(kd)}"
         if run.slot == "P2" and m is not None:
-            raise_ = _raise_text(float(m.group(3)), lasts if lasts is not None else 96.0)
+            raise_ = _raise_text(c, float(m.group(3)), lasts if lasts is not None else 96.0)
             narrow = _narrowing(run, c)
             if narrow is None:
-                return f"{side} last: {raise_}"
+                return _cat(f"{side} last: ", raise_)
             name, lo, hi, lift, info = narrow
             span = _span(lo, hi, _step(info))
-            return (
-                f"{side} mostly last; it passes {lift:.1f}x as often at {name} {span}: draw "
-                f"{name} from {span} (now {_span(info['lo'], info['hi'])}) and "
-                f"{_narrowing_line(name, span, c, 'passes there')}; or {raise_}"
+            now = f" (now {_span(info['lo'], info['hi'])})"
+            draw = _draw_said(name, info, (lo, hi), _step(info), now)
+            return _either(
+                _cat(
+                    f"{side} mostly last; it passes {lift:.1f}x as often at {name} {span}: ",
+                    _both(draw, _narrowing_line(name, span, c, "passes there")),
+                ),
+                raise_,
             )
         ctx = _Ctx(run, {}, {"check": "acceptance", "value": 0, "min": 0})
         step = kd.margin() or 1.0
         shift = -step if kd.bad_side == "below" else step
         moved = _key_to_bad(ctx, shift=shift)
         if moved is not None:
-            return f"{side} last: {moved}"
+            return _cat(f"{side} last: ", moved)
         side += f" last, and {_pinned(run, kd, run.helper)}"
         narrow = _narrowing(run, c) if m is not None else None
         if narrow is None:
-            return (
+            return _stop(
                 f"{side}: no household slice passes it more often: {kd.expr} does not run "
                 "this household short: stop rule 3, report it to the owner"
             )
         name, lo, hi, lift, info = narrow
         span = _span(lo, hi, _step(info))
-        return (
-            f"{side}; it passes {lift:.1f}x as often at {name} {span}: draw {name} from {span} "
-            f"(now {_span(info['lo'], info['hi'])}) and "
-            f"{_narrowing_line(name, span, c, 'passes there')}"
+        now = f" (now {_span(info['lo'], info['hi'])})"
+        return _cat(
+            f"{side}; it passes {lift:.1f}x as often at {name} {span}: ",
+            _both(
+                _draw_said(name, info, (lo, hi), _step(info), now),
+                _narrowing_line(name, span, c, "passes there"),
+            ),
         )
     op, n = m.group(1), float(m.group(3))
     new = math.ceil(age) if op in ("<=", "<") else math.floor(age)
     verb = "raise" if new > n else "lower"
-    return (
-        f"draws with {kd.expr} {_ctx_side(kd)} run out at p50 age {_g(age)}: {verb} its age from "
-        f"{n:g} to {new:g}, or delete it"
+    return _cat(
+        f"draws with {kd.expr} {_ctx_side(kd)} run out at p50 age {_g(age)}: ",
+        _either(
+            _do(f"{verb} its age from {n:g} to {new:g}", _age_op(c, new)),
+            _do("delete it", _del_op(c)),
+            sep=", or ",
+        ),
     )
 
 
@@ -2387,15 +2894,23 @@ def _ctx_side(kd: KeyDial) -> str:
 def _move_errors(ctx: _Ctx) -> str:
     first = ctx.run.errors[0] if ctx.run.errors else ""
     n = ctx.check["value"]
-    return (
+    engine = next((e for e in ctx.run.errors if e.startswith(ENGINE_FAULT)), None)
+    if engine is not None:  # the engine breaks its protocol: no edit to the candidate helps
+        return _stop(
+            f"{_short(engine, 160)} on {n} draws: the candidate is not at fault; fix the engine "
+            "SCENARIO_KIT_ENGINE names (DESIGN.md, Engine protocol) or report it to the owner",
+            None,
+        )
+    return _stop(
         f"{n} draws cannot be evaluated ({_short(first, 110)}): fix the fields or "
-        "expressions it names"
+        "expressions it names",
+        None,
     )
 
 
 def _move_sample(ctx: _Ctx) -> str:
     why = _short(str(ctx.check["value"]), 140)
-    return f"the candidate cannot be sampled ({why}): fix the range spec"
+    return _stop(f"the candidate cannot be sampled ({why}): fix the range spec", None)
 
 
 # Check name (before any ":") -> the function that writes its next move.
@@ -2414,8 +2929,23 @@ MOVES: dict[str, Callable[[_Ctx], str]] = {
 }
 
 
-def _moves(run: _Run, report: dict, checks: list[dict]) -> list[str]:
-    out = []
+def _edits(move) -> list:
+    """A move's options (``Said.options``), each stop's reason set to the move's text. A move
+    that carries no edits is one stop with no rule: it names no edit code can make."""
+    options = _opts(move) or [[{"op": "stop", "rule": None}]]
+    out = [[dict(op) for op in option] for option in options]
+    for option in out:
+        for op in option:
+            if op["op"] == "stop" and not op.get("reason"):
+                op["reason"] = str(move)
+    return out
+
+
+def _moves(run: _Run, report: dict, checks: list[dict]) -> tuple[list[str], list[list]]:
+    """``(next_moves, next_edits)``: each failed check's move text, and the same move's edits
+    (``_edits``), one entry per move in the same order."""
+    out: list[str] = []
+    edits: list[list] = []
     for check in checks:
         fn = MOVES.get(check["check"].split(":", 1)[0])
         if fn is None:
@@ -2423,10 +2953,13 @@ def _moves(run: _Run, report: dict, checks: list[dict]) -> list[str]:
         try:
             move = fn(_Ctx(run, report, check))
         except Exception as e:  # noqa: BLE001 - a move that cannot be written names the check
-            move = f"{check['check']} failed; no move could be written ({type(e).__name__})"
+            move = _stop(
+                f"{check['check']} failed; no move could be written ({type(e).__name__})", None
+            )
         if move and move not in out:
-            out.append(move)
-    return out[:MAX_MOVES]
+            out.append(str(move))
+            edits.append(_edits(move))
+    return out[:MAX_MOVES], edits[:MAX_MOVES]
 
 
 # ---------------------------------------------------------------- checks
@@ -2526,6 +3059,7 @@ def measure(
     seeds=(1, 2, 3),
     engine: Engine | None = None,
     definitions=None,
+    all_edits: bool = False,
 ) -> dict:
     """The harness report for one candidate (a record_params path or dict) in one slot.
 
@@ -2535,7 +3069,11 @@ def measure(
     code -> Definition or an iterable of them (default ``definition.load_all()``); every other
     definition is a leak test. Same arguments, same report. Raises ValueError for a slot the
     harness does not measure, an unknown code or cell, or a candidate that cannot be read;
-    a candidate that cannot be sampled comes back as a failed report."""
+    a candidate that cannot be sampled comes back as a failed report.
+
+    The report is trimmed under MAX_CHARS (``_fit``), which can leave out the edits of every
+    move after the first; ``all_edits`` returns the same report with every move's edits
+    (``next_edits`` as long as ``next_moves``), which ``tools.measure`` saves."""
     slot = _slot(slot)
     defs = _definitions(definitions)
     params, name, path = _load(candidate)
@@ -2561,12 +3099,11 @@ def measure(
     )
     if key in _REPORTS:
         _REPORTS.move_to_end(key)
-        return copy.deepcopy(_REPORTS[key])
-    report = _measure(params, name, defn, defs, cell, slot, draws, seeds, engine, guards)
-    _REPORTS[key] = copy.deepcopy(report)
-    while len(_REPORTS) > _CACHE_SIZE:
-        _REPORTS.popitem(last=False)
-    return report
+    else:
+        _REPORTS[key] = _measure(params, name, defn, defs, cell, slot, draws, seeds, engine, guards)
+        while len(_REPORTS) > _CACHE_SIZE:
+            _REPORTS.popitem(last=False)
+    return _fit(copy.deepcopy(_REPORTS[key]), all_edits)
 
 
 def _measure(params, name, defn, defs, cell, slot, draws, seeds, engine, guards) -> dict:
@@ -2579,13 +3116,15 @@ def _measure(params, name, defn, defs, cell, slot, draws, seeds, engine, guards)
         msg = _short(f"{type(e).__name__}: {e}", 300)
         check = dict(check="sample", value=msg)
         report = {**head, "status": "fail", "failed": [check], "warnings": []}
-        report["next_moves"] = [_move_sample(_Ctx(run, report, check))]
+        move = _move_sample(_Ctx(run, report, check))
+        report["next_moves"], report["next_edits"] = [str(move)], [_edits(move)]
         return report
     run.records = len(records)
     run.key = _key_helper(defn, cell, params)
     _measure_records(run, records)
     rows = run.rows
     report: dict = {**head, "status": "pass", "failed": [], "warnings": [], "next_moves": []}
+    report["next_edits"] = []
     report["draws"] = len(rows)
     report["acceptance"] = _r(len(records) / run.attempts) if run.attempts else 0.0
     report["fire_rate"] = _r(_rate(rows, lambda r: r["fired"] is True))
@@ -2636,18 +3175,23 @@ def _measure(params, name, defn, defs, cell, slot, draws, seeds, engine, guards)
     report["status"] = "fail" if failed else "pass"
     report["failed"] = failed
     report["warnings"] = [_warning_text(w, run, report) for w in warn]
-    report["next_moves"] = _moves(run, report, failed)
-    return _fit({k: v for k, v in report.items() if v is not None})
+    report["next_moves"], report["next_edits"] = _moves(run, report, failed)
+    return {k: v for k, v in report.items() if v is not None}
 
 
-def _fit(report: dict) -> dict:
-    """Trim the report until its JSON is under MAX_CHARS: the metrics' p10 and p90 first,
-    then leaks past the top four, shorter later moves, fewer moves and warnings, then the
-    metrics. ``next_moves[0]`` stays whole: its header line or range is the edit."""
+def _fit(report: dict, all_edits: bool = False) -> dict:
+    """Trim the report until its JSON is under MAX_CHARS: the edits of every move after the
+    first (``next_edits`` keeps ``next_edits[0]``; ``all_edits`` puts the rest back after the
+    trimming, for the report file ``tools.measure`` saves), then the metrics' p10 and p90,
+    leaks past the top four, shorter later moves, fewer moves and warnings, then the metrics.
+    ``next_moves[0]`` and its edits stay whole: its header line or range is the edit."""
 
     def size() -> int:
         return len(json.dumps(report))
 
+    edits = report.get("next_edits") or []
+    if size() >= MAX_CHARS and len(edits) > 1:
+        report["next_edits"] = edits[:1]
     if size() >= MAX_CHARS and "metrics" in report:
         report["metrics"] = {
             k: {s: v for s, v in st.items() if s in ("rate", "p50")}
@@ -2665,6 +3209,10 @@ def _fit(report: dict) -> dict:
         report["warnings"].pop()
     if size() >= MAX_CHARS:
         report.pop("metrics", None)
+    if "next_edits" in report:  # one entry per move left; the first is always whole
+        report["next_edits"] = (edits if all_edits else report["next_edits"])[
+            : len(report["next_moves"])
+        ]
     return report
 
 
