@@ -5,35 +5,16 @@ description: "Build benchmark range specs for a retirement scenario from its def
 
 # Scenario spec builder
 
-You turn a **scenario definition** into tuned **candidate files**, one per household cell and
-slot, and from them a catalog section that the range builder turns into specs. **Code decides
-every pass or fail.** You edit files and follow the `next_moves` the tools give you. You never
-judge a rate yourself.
-
-What you produce:
-
-- `<work>/<CODE>/<CELL>_P1.yaml`, `_P2.yaml`, `_P3.yaml` per cell (and `_P7.yaml` per composite):
-  full `record_params` files whose header comments are the tuning notes;
-- `<work>/<CODE>/notes.md`: the catalog prose, with one marker per block;
-- through `assemble`, `build` and `check`: the catalog file in
-  `skills/retirement-scenario-synth/references/`, the specs in `benchmark/ranges/specs/`, and a
-  light-checker verdict per spec;
-- a final report table (step 22).
-
-## Inputs
-
-- **The definition**, `benchmark/scenarios/<CODE>.yaml`: the test (cause, outcome, fixes), the
-  key dial, the isolation line, the cells, the slots and the label secondaries. Every field is in
-  `references/definition.md`; `examples/EX.yaml` is a small worked example.
-- **Personas**: the definition's `personas` pick the household cells (WS, WM, PS, PM). Each cell
-  starts from a template whose ranges are the persona's (`benchmark/scenario_kit/cells/`).
-- **Metric levels** (optional): the definition's `levels`, such as "success probability p50 at
-  most 0.6 on P1". The harness checks them; see `references/metrics.md`.
-- **Engine**: `SCENARIO_KIT_ENGINE` (default: the light checker's projection). Reports name it.
+You turn a **scenario definition** (`benchmark/scenarios/<CODE>.yaml`) into tuned candidate
+files, `<CODE>/<CELL>_P1.yaml`, `_P2.yaml`, `_P3.yaml` (and `_P7.yaml`) per household cell,
+plus the catalog prose in `<CODE>/notes.md`; `assemble`, `build` and `check` turn them into
+specs. **Code decides every pass or fail.** You make the edits the tools name and never judge
+a rate yourself. Fields: `references/definition.md`; a worked example: `examples/`. The engine
+is `SCENARIO_KIT_ENGINE` (default the light checker's projection); reports name it.
 
 ## Tools
 
-Nine tools, the same as typed tools and as a CLI (`python3 -B -m benchmark.scenario_kit <tool>`
+The same nine tools are typed tools and a CLI (`python3 -B -m benchmark.scenario_kit <tool>`
 from the repository root). Every result is short JSON: `ok` first, `next` last.
 
 | Tool call | CLI | Does |
@@ -43,14 +24,13 @@ from the repository root). Every result is short JSON: `ok` first, `next` last.
 | `unpack(code)` | `unpack LB` | for a scenario already in a catalog: its candidates and `notes.md` |
 | `sample(path, n=5)` | `sample EX/WS_P1.yaml` | a few draws with the key dial and every step of the test |
 | `measure(path)` | `measure EX/WS_P1.yaml` | the pass/fail report: `status`, `failed`, `next_moves` |
-| `derive(code, cell, slot)` | `derive EX WS P2` | a P2 or P3 draft from P1 |
-| `assemble(code, write)` | `assemble EX --no-write` | the catalog file from `notes.md` and the candidates |
-| `build(code)` | `build EX` | the code's specs, validated (`benchmark/scenarios` only) |
+| `derive(code, cell, slot)` | `derive EX WS P2` | a P2 or P3 file from P1 (never overwrites) |
+| `assemble(code, write, drop)` | `assemble EX --no-write` | the catalog file from `notes.md` and the candidates |
+| `build(code)` | `build EX` | the code's specs, validated (reads `benchmark/scenarios` only) |
 | `check(code)` | `check EX` | the light checker on the built specs |
 
-**Paths.** Tools take candidate paths relative to the workspace: `EX/WS_P1.yaml`. File tools
-need the workspace folder in front: in the deep agent `/benchmark/work/EX/WS_P1.yaml`; in a
-shell `benchmark/work/EX/WS_P1.yaml`, or the folder `SCENARIO_KIT_WORK` (or `--work DIR`) sets.
+**Paths.** Tools take workspace paths (`EX/WS_P1.yaml`); file tools need the workspace in
+front: `/benchmark/work/EX/WS_P1.yaml` in the deep agent, else `SCENARIO_KIT_WORK`'s folder.
 
 ## Procedure
 
@@ -58,197 +38,186 @@ Do the steps in order. Each step is one tool call or one file edit.
 
 **A. Set up (main agent)**
 
-1. Read the definition file. If there is none, draft one from `references/definition.md` and
-   `examples/EX.yaml` into `<work>/<CODE>/definition.yaml`, `lint_definition` that path, and
-   stop: the person reviews it and copies it to `benchmark/scenarios/`.
-2. `lint_definition CODE`. Fix errors that are format or typos. An error in a line, cause,
-   fix, target or label entry is the person's decision: stop and ask. Warnings may stay; "does
-   not list <CODE>" is expected for a new code until the owner adds it to `check_output.py`.
-3. `plan CODE`. If the result says a catalog already holds the code, call `unpack CODE` instead.
-4. Read `plan` in the result: the cells, and per cell the slots the builder makes. You write
-   P1, P2 and P3 for every cell, and P7 on a composite's cell. `build` makes P5 and P8 from P1:
-   never write those.
+1. Read `benchmark/scenarios/<CODE>.yaml`. If there is none, draft one from
+   `references/definition.md` and `examples/EX.yaml` into `<CODE>/definition.yaml` in the
+   workspace, `lint_definition <CODE>/definition.yaml`, fix its errors there, then stop and
+   report the path and the lint result: the owner copies it to `benchmark/scenarios/<CODE>.yaml`
+   (`plan`, which lint's `next` names, fails until then).
+2. `lint_definition CODE`. Fix format errors and typos; an error in a line, cause, fix,
+   target or label is the owner's: stop and ask. Warnings may stay ("check_output.py does not
+   list <CODE>; it accepts <CODE> ..." is expected: `build` reads a new code from its file).
+3. `plan CODE`. If its `next` is `unpack CODE` (a catalog holds the code), `unpack CODE`.
+4. Read `plan` in the result: per cell, the slots the builder makes. You write P1, P2 and P3
+   for every cell, and P7 on a composite's cell. `build` makes P5 and P8 from P1.
 5. Give each cell to a `cell-tuner` subagent (section "Delegating"), or do steps 6-16 yourself,
    one cell at a time.
 
 **B. One cell (cell-tuner)**
 
-6. Edit `<CELL>_P1.yaml` so the key dial sits on its bad side (skip steps 6-7 for an unpacked
-   cell). The header's `KEY DIAL:` line names the expression, the line and the helper.
+6. Edit `<CELL>_P1.yaml` so the key dial sits on its bad side (skip steps 6-7 when `unpack`
+   wrote the file). The header's `KEY DIAL:` line names the expression, the line and the
+   helper (`(inferred)` when the definition names none for the cell).
    - Set the helper's range on the bad side: at least 10% past the line for a ratio (LS saves
      0.03-0.09 under 0.15), 1 to 3 whole years for an age (EX retires at 59-61 under 62).
-   - End the helper's line with a comment that names the dial and its line, not the side:
-     `# EX key dial (line 62)`. Derive keeps it on P2 and P3, where the side changes.
+   - End the helper's line with `# <CODE> key dial (line <line>)`, not the side: derive keeps
+     the comment on P2 and P3, where the side changes.
    - Add each `cause` expression of the definition as a constraint, exactly as written.
 7. `sample <CODE>/<CELL>_P1.yaml`. If `acceptance` is under 0.05 and `rejected_by` names a
-   constraint whose comment says `guard <the helper you moved>`, delete that constraint (it
-   held your dial healthy) and sample again. Never delete a guard of another helper: EX's
-   sample also named `savings_need_ratio() <= 0.42`, a `_dial_spend` guard, and it stayed.
+   constraint whose comment says `guard <the helper you moved>`, delete that constraint and
+   sample again. Delete no other constraint here, whatever sample's `next` says: `measure`
+   names the edit for any other one.
 8. `measure <CODE>/<CELL>_P1.yaml`.
-9. Not `pass`: run the repair loop (next section) until it passes or a stop rule ends the cell.
-10. `derive CODE CELL P2`; skip it when `_P2.yaml` exists (`unpack` wrote it). Without
-    `key_dial.helper` it errors: copy P1 to `_P2.yaml`, set `permutation: <CODE>-2-<CELL>` and
-    move the helper by hand, as the error's `next` says.
+9. Not `pass`: run the repair loop (next section) until it passes or a stop rule ends the slot.
+10. `derive CODE CELL P2`, unless `_P2.yaml` exists (unpack wrote it; measure's `next` then
+    says `measure`). If derive errors, do its `next`: copy P1 to `_P2.yaml`, set `permutation:
+    <CODE>-2-<CELL>` and set the helper it names to the bad side, within 5% of the line.
 11. `measure <CODE>/<CELL>_P2.yaml`, then the repair loop.
-12. `derive CODE CELL P3`; skip it when `_P3.yaml` exists, as in step 10.
+12. `derive CODE CELL P3`, as in step 10 (by hand: `<CODE>-3-<CELL>`, `key_dial.near_miss`).
 13. `measure <CODE>/<CELL>_P3.yaml`, then the repair loop.
-14. Only if the definition lists a composite on this cell: copy P1 to `<CELL>_P7.yaml`, set
-    `permutation: <CODE>-7-<CELL>`, move the partner's key dial helper to its bad side (as in
-    the partner's own P1 for this cell), then `measure <CODE>/<CELL>_P7.yaml` and loop.
-15. Rewrite each candidate's header as tuning notes (section "Header notes"). Comments do not
-    change a measure; do not edit anything below the header in this step.
-16. Return one row per slot (step 22's columns) and every not-buildable reason.
+14. Only on a composite's cell: if `<CELL>_P7.yaml` does not exist, copy P1 to it, set
+    `permutation: <CODE>-7-<CELL>` and move the partner's key-dial helper to its bad side as
+    measure's `next` says. Then `measure <CODE>/<CELL>_P7.yaml` and loop.
+15. Rewrite the header of each file you edited or derived as tuning notes (section "Header
+    notes"). Leave an unpacked file you did not edit as it is. Change nothing below the header.
+16. Return one row per slot: `cell`, `slot`, `status` (`pass`, `not_built` with its `reason`,
+    or `not_reached` for slots after a not-built one), `rounds`, `fire`, `outcome`,
+    `acceptance`, `leaks` (>= 0.10) and `report`, every number from that slot's last report.
 
 **C. Catalog (main agent)**
 
-17. Write the prose in `notes.md` (section "Prose").
-18. `assemble CODE` with `write` false (`--no-write`). On an error, fix what it names (usually a
-    missing `_P2` or `_P3` file) and repeat this step.
+17. In `notes.md`: for each `not_built` row, replace `<!-- BLOCK <CODE> <CELL> -->` with
+    `<!-- NOT BUILT <CODE> <CELL>: <reason>; last report <report> -->`. Then write the prose
+    (section "Prose").
+18. `assemble CODE` with `write` false (`--no-write`). On an error do its `next` and repeat,
+    except "holds committed blocks that assembling would drop" (an already built cell
+    failed): stop and report. Pass `drop` only when the owner asked to remove that cell.
 19. `assemble CODE`. It writes the catalog file the definition names.
-20. `build CODE`. If validation says the code or id is unknown, stop: the owner must add
-    `CODE: id` to `CLAIMS` (and the code to `CELL_CLAIMS`) in `check_output.py`.
-21. `check CODE`. For each spec that is not `ok`, `measure` the file its `next` names and run
-    the repair loop; those rounds count toward that slot's limit. A P5 or P8 spec comes from P1:
-    repair P1, then repeat steps 19-21.
+20. `build CODE`. It reads only `benchmark/scenarios/`; if it says the code is unknown, the
+    definition is not there yet: stop and report.
+21. `check CODE`. For a row that is not `ok`, `measure` the file its `next` names and run the
+    repair loop (the rounds count toward that slot's limit), then repeat steps 19-21; a P5 or
+    P8 move sends you to P1. If `measure` passes that file, do not edit: report both results
+    as a question for the owner (check: 50 draws on its own seed; measure: 80 x 3).
 22. Report a table, one row per cell and slot:
 
     | cell | slot | status | rounds | fire | outcome | acceptance | leaks >= 10% | report |
     | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-    | WS | P1 | pass | 2 | 0.99 | 0.99 | 0.35 | shortfall_risk 1.00 (listed) | EX/reports/WS_P1.json |
+    | WS | P1 | pass | 2 | 0.9 | 0.9 | 0.923 | shortfall_risk 1.0 (listed) | EX/reports/WS_P1.json |
 
-    Then the `build` result (built, failed, skipped), the `check` verdicts, each not-buildable
-    cell with its reason, and each question for the definition's owner. Ask one when a passing
-    report shows: P2 `outcome_rate` over 0.90 while the definition marks the P2 outcome marginal
-    (`outcome_marginal`); a leak of 0.30 or more that passes only because a label lists it; a P1
-    warning that a generic fix halves over 90% of hits; a P8 hidden field the cause does not read.
+    Then `build` (built, failed, skipped), the `check` verdicts, each not-built cell and its
+    reason, each "rides along in N% of draws" warning (the owner's ride-along run labels it),
+    and a question for the owner for: a P2 `outcome_rate` over 0.90 while P2's outcome is
+    marked marginal; a passing leak of 0.30 or more that a label lists; a P1 warning that a
+    generic fix halves over 90% of hits; `check` and `measure` disagreeing.
 
 ## The repair loop
 
 One round is one edit, then one `measure` of the same file:
 
 1. `status` is `pass`: the slot is done.
-2. Read `failed[0]` and `next_moves[0]`. The moves come in the order of `failed`.
-3. Make the edit `next_moves[0]` asks for: one or two changes (one helper range, one
-   constraint). Take its first option unless it says "by about 0", or you took that option last
-   round and the value did not move toward its bound; then take the option after "or".
+2. Read `failed[0]` and `next_moves[0]` (the moves follow the order of `failed`).
+3. Make the edit `next_moves[0]` names, as the table below turns it into an edit. Take its
+   first option (the text before "; or" or ", or"). Take the option after "or" only when you
+   took the first one for the same check last round and its value did not move toward its bound.
 4. Add one header line: `# Round <n> (<slot>): <check> <value> vs <bound>: <what you changed>.`
 5. `measure` the file again.
 
-Turning a move into an edit:
-
 | The move says | You edit |
 | --- | --- |
-| move `<dial>` (helper `_x`) further below/above `<line>`: lower/raise it by about D | shift both bounds of `_x` by D in that direction; keep the width |
-| add the constraint `<expr>` | append `- "<expr>"` under `constraints`, exactly as quoted |
-| add `<CODE>`'s isolation as constraints | append each quoted expression |
-| draw `<dial>` from the near-miss band | set the helper to that band (`derive` did this for P3) |
-| move `<dial>` back toward `<line>` by about D ... or widen its range across the line (P2 too clear) | first round: move the helper's bound farthest from the line toward it by D, rounding toward the line (EX: 59-61 by 1.5 gives 61). If `fire_rate` did not drop: an outcome selector is forcing the shortfall, so raise its age by 4 (`<= birth_year + 88` to `+ 92`) or delete it. Widen across the line only when there is no selector, and then delete the side constraint `derive` added |
-| the near miss must last: `median_depletion_year() > planning_year` (P3) | append it, or delete a selector that forces the shortfall |
-| fix or draw a named field (`annuity_ok`, `target_asset_mix`, `balance_roth`) to quiet a leak | edit exactly those fields; this is the one case where you change a field |
-| acceptance: "`<c>`" rejects N% | widen the helper ranges that feed `<c>`, or relax `<c>` |
-| list it as a secondary / a cell secondary | a definition change: stop the cell (stop rule 3) |
-| hide `<field>` (P8) | `build` makes P8: report it; never write `{missing: true}` |
+| `set <h> to <A-B> (now <C-D>)`; `set <h> to the near-miss band <A-B>` | helper `<h>`: `{uniform: [A, B]}`, `{uniform_int: [A, B]}` if it draws whole numbers, `{fixed: A}` for one number; keep its comment |
+| `draw <name> from <A-B>` (after `passes it at <A-B>`, or a checker test's hint) | helper or field `<name>` the same way |
+| `add the constraint <expr>` (quoted or not); `add <expr>` (a checker test's hint); `fail the <gate> gate: hold <expr>` | append `- "<expr>"` under `constraints`, exactly as written (`magi_2026()`: 133000 in WS and PS, 222000 in WM and PM) |
+| `add <CODE>'s isolation as constraints: "<c>"; "<c2>"`; `add the constraints "<c>"` | append each quoted expression |
+| `"<c>" rejects N%: ...: delete it` | delete constraint `<c>` |
+| `raise its age by 4 years (to birth_year + <N>) or delete it`; `raise its age from <old> to <N>, or delete it` (or `lower`) | in that selector, `birth_year + <old>` becomes `birth_year + <N>` |
+| `lower <expr> by about <X> (p50 now <Y>)` (or `raise`); `move <dial> back toward <line> by about <X>` | shift both bounds of the key helper (`key_helper`, else the `KEY DIAL:` line's) by X that way |
+| a move of a dial with no numbers (`move <dial> further from <line> on the healthy side`, `... as in its P1 for this cell`, `... with the helper that feeds it`) | shift that helper's range a tenth of its width that way (a whole year for an age); for a partner, copy its range from the partner's own P1 of this cell |
+| `fix <field> at <v>` or `to <v>` (`fill the base deferral room, or fix ...`: the fix); `keep ss_age at 66 or later`; `retire at 59 or later`; `keep ages under 50` | `<field>: {fixed: <v>}`; append `- "ss_age >= 66"`; append `- "retirement_age() >= 59"`; set the age helper's top to 49 with a Narrowing line |
+| `hold <expr> at <v> or better with a constraint` | append `- "<expr> >= <v>"`, or `<=` when `<v>` is under that scenario's line |
+| `<metric>.<stat> = <V> is outside its level: lower it ...` (or `raise`) | to lower success or net to heir, the key helper a tenth of its width further to the bad side; to raise them, toward the line |
+| `P8 is built by build ...: measure <CODE>/<CELL>_P1.yaml as P1`; `this is not a built P8` | measure that P1 and repair it there; `build` remakes P8 |
+| `draws cannot be evaluated (<msg>)`; `cannot be sampled (<why>)` | fix the leaf or expression the message names |
+| `list it as a secondary` as the only option; `report to the owner`; `something besides <expr> drives the shortfall`; a level still outside after 2 rounds | a definition change: stop rule 3 |
 
-A move that asks for a constraint the cause contradicts (a guard you deleted in step 7, such as
-UB's `bridge_years() <= 1` for an early exit) would reject every draw. Do not add it: take the
-move's other option, else the next failed check's move.
+Never add back a guard you deleted in step 7 (EX's `bridge_years() <= 1`): it rejects every
+draw; take the move's other option, else stop rule 3. `sample <file>` shows why draws miss
+(each draw's key dial, causes, outcome, fix ratio); it judges nothing.
 
-Use `sample <file>` when you cannot see why draws miss: it shows each draw's key dial, causes,
-outcome and fix ratio. It judges nothing.
-
-**Stop rules.** Stop a slot, and with it the cell, when:
+**Stop rules.** Stop a slot, and the cell's later slots, when:
 
 1. 8 rounds (8 measures after the first) have not reached `pass`;
 2. the same check failed 3 rounds in a row and both options of its move were tried;
-3. the only move left changes the definition: a secondary to list, a line, a target or a fix;
-4. `acceptance` stays under 0.05 after 2 rounds of relaxing.
+3. the only move left changes the definition (a secondary to list, a line, a target, a fix, a
+   level) or contradicts a cause;
+4. `acceptance` stays under 0.05 after 2 rounds of its moves.
 
-Then record the cell as **not buildable**: in `notes.md` replace `<!-- BLOCK <CODE> <CELL> -->`
-with `<!-- NOT BUILT <CODE> <CELL>: <reason>; last report <CODE>/reports/<file>.json -->`
-(`build` then skips the cell and lists it), add `# NOT BUILT: <reason>` to the candidate's
-header, and keep the files. The reason names the check, its last value and bound, and what you
-tried. A cell needs P1, P2 and P3 all passing to be built.
+Then add `# NOT BUILT: <reason>` (the check, its last value and bound, what you tried) to that
+candidate's header and keep the files. Its row is `not_built`, later slots `not_reached`. The
+main agent writes the `notes.md` marker (step 17); `build` then skips the cell (P1, P2 and P3
+must all pass).
 
 ## Editing a candidate
 
 A candidate is a complete `record_params` file: header comments, then `permutation`, `claim`,
 `persona`, `as_of`, `record_version`, `helpers`, `fields` (all 30) and `constraints`.
 
-- **Change only helper ranges and constraints**, plus the header, and a field only when a move
+- Change only helper ranges and constraints, plus the header, and a field only when a move
   names it. A helper leaf is `{uniform: [a, b]}`, `{uniform_int: [a, b]}`, `{fixed: v}` or
   `{choice: [..], weights: [..]}`; bounds are numbers, never expressions.
-- **Keep all 30 fields** and their expressions: they are the household construction.
-- Never change `permutation`, `claim`, `persona`, `as_of`, `record_version` or `state`, and never
-  write `{missing: true}`.
-- Keep a line's trailing comment; update a range it quotes.
-- Narrowing the household (ages, salary) is allowed when stated: add
-  `# Narrowing, stated: <range> because <reason>.` Going past the cell's own range (the
-  template header gives it) needs `# Widening, stated: ...` and a sentence in the prose.
+- Keep all 30 fields and their expressions: they are the household construction.
+- Never change `claim`, `persona`, `as_of`, `record_version` or `state`, or `permutation`
+  except in a copy of P1 you make by hand (steps 10, 12, 14). Never write `{missing: true}`.
+- Keep a line's trailing comment; update a range it quotes. Narrowing the household is
+  allowed when stated (`# Narrowing, stated: <range> because <reason>.`); widening past the
+  cell's range needs `# Widening, stated: ...` and a sentence in the prose.
 
 ## Header notes
 
-The comment lines above `permutation:` become the catalog block's tuning notes. In step 15
-replace plan's instruction lines ("Every dial still sits in its healthy band...") with:
+The comments above `permutation:` become the catalog block's notes. In step 15 replace
+plan's instruction lines ("Every dial still sits in its healthy band...") with:
 
 ```
 # EX-1-WS  early_exit, working single, P1 textbook.
 # Household: <what the cell draws, in words, with its ranges>.
-# Key dial: _dial_ret_age 59-61 (retirement_age() under 62).
-# Selector: median_depletion_year() <= birth_year + 88 (<why measure asked for it>).
+# Key dial: _dial_ret_age 57-59 (retirement_age() under 62).
+# Selector: none (or the selector and why measure asked for it).
 # Isolation: <guards kept; guards deleted and why>.
-# Measured (measure, mccheck_lite 1, 80 draws x 3 seeds): fire 0.99, acceptance 0.35,
-# twin outcome 0.07.
-# Rides along: shortfall_risk 1.00 (listed), income_floor_gap 0.23.
-# Limitation: a 5% spending cut also halves 0.44 of hits (alternatives).
-# Round 1 (P1): fire_rate 0.571 vs min 0.8: added the selector.
+# Measured (measure, mccheck_lite 1, 80 draws x 3 seeds): fire 0.9, acceptance 0.923,
+# twin outcome 0.067 (or: twin n/a, <its reason>).
+# Leaks: shortfall_risk 1.0 (listed). Rides along: tax_torpedo 0.329.
+# Limitation: a 5% spending cut also halves 0.319 of hits (alternatives).
+# Round 1 (P1): fire_rate 0.571 vs min 0.8: set _dial_ret_age to 58-60 (was 59-61).
 ```
 
-Copy numbers from the latest report of that file; say which tool and engine gave them. Keep the
-round lines. P2 and P3 headers start with `derive`'s lines; add the same kinds of notes below.
+Copy numbers from the file's latest report, with tool and engine. Keep the round lines. P2
+and P3 headers start with `derive`'s lines; add the same kinds of notes below them.
 
 ## Delegating
 
-When a `cell-tuner` subagent is available, start one per cell and run them in parallel. Give
-each: the code, the cell, the workspace folder, "follow steps 6-16 and the repair loop of
-scenario-spec-builder", the slots to tune (P1, P2, P3, plus P7 when a composite sits on the
-cell) and "return step 16's rows" (or the JSON object its own prompt asks for, with the same
-numbers). A tuner edits only its own cell's files and never `notes.md`, the definition or
-anything outside the workspace. The main agent waits for all rows, then does steps 17-22. When
-`assemble` and `build` are not among your tools (a tune-only run), stop after step 16 and
-report.
+Start one `cell-tuner` per cell, in parallel, with: the code, the cell, the workspace, the
+slots (P1, P2, P3, plus P7 on a composite's cell), "follow steps 6-16 and the repair loop of
+scenario-spec-builder; return step 16's rows". A tuner edits only its cell's files, never
+`notes.md` or the definition. Wait for all rows, then do steps 17-22. Without `assemble` and
+`build` among your tools (a tune-only run), stop after step 16 and report.
 
 ## Prose
 
-Replace `notes.md`'s `<!-- prose: ... -->` placeholder with short paragraphs: construction,
-key dial bands per slot, selectors, isolation, rides along, P5, P8, limitations. The model is
-`benchmark/skills/retirement-scenario-synth/references/shortfall.md` (the LS to UE sections).
-
-- **Only facts a tool reported.** Every rate comes from a report or a `check` row, with its
-  source: "(measure, WS P1, 80 draws x 3 seeds, mccheck_lite 1)".
-- **Scope every rate** to the cells and slots it was measured on. Write "every record" only
-  when every report shows it. Rates from 50 draws move by about 7 points between runs.
-- **Say what a label claims**: the cause is over its line and its fix halves the median-path
-  shortfall; not that it is the only fix. A P1 `alternatives` share is a limitation to state.
-- **State exceptions**: any narrowing or widening, a loosened avoid rule, a not-buildable cell.
-- Keep the headings and markers plan wrote, write no YAML blocks, and leave other scenarios'
-  sections as they are.
+Replace `notes.md`'s `<!-- prose: ... -->` placeholder with short paragraphs (construction,
+key dial per slot, selectors, isolation, rides along, P5, P8, limitations), as the LS to UE
+sections of `retirement-scenario-synth/references/shortfall.md` do. Only facts a tool
+reported, each rate with its source and scope: "(measure, WS P1, 80 draws x 3 seeds,
+mccheck_lite 1)". A label claims the cause is over its line and its fix halves the shortfall,
+not that it is the only fix: state the P1 `alternatives` share, any narrowing or widening and
+each not-built cell. Keep the headings and markers; write no YAML; leave other sections alone.
 
 ## Never do
 
-- Never edit built specs (`benchmark/ranges/specs/`), labels, `manifest.csv` or the catalog
-  files in `references/` by hand: `assemble` and `build` write them.
-- Never change a definition's lines, cause, fixes, targets, levels or label entries to make a
-  cell pass. Stop and report instead.
-- Never widen a persona's or cell's ranges silently.
-- Never claim a rate, a pass or a cause the tools did not report; never round a fail into a pass.
-- Never write P5 or P8 files, `{missing: true}` or a state flip: `build` makes them.
-- Never measure with fewer draws than the default to make a slot pass.
+- Never edit built specs, labels, `manifest.csv`, `ride_alongs.yaml` or the catalog files in
+  `references/` by hand, and never write P5 or P8 files, `{missing: true}` or a state flip.
+- Never change a definition to make a cell pass, or widen a cell's ranges silently.
+- Never claim a rate, a pass or a cause the tools did not report, and never measure with fewer
+  than the default draws.
 
-## References
-
-- `references/definition.md`: every definition field, the expression namespace, isolation, key
-  dial bands, LS annotated.
-- `references/tuning.md`: symptom -> move table from the five shortfall drivers.
-- `references/metrics.md`: shortfall, success probability, net to heir, levels, other engines.
-- `references/procedure-checklist.md`: the steps as a checklist to tick.
-- `examples/`: the made-up EX scenario and a measured walk-through of one cell.
+References: `references/definition.md` (fields, expressions, isolation, key dial and helper),
+`references/tuning.md` (reading a report, symptoms, lessons), `references/metrics.md` (metrics,
+levels, other engines), `references/procedure-checklist.md` (steps to tick), `examples/`.

@@ -1097,6 +1097,7 @@ def build_specs(only=None, skill=None, out=None, echo=print) -> dict:
         echo("no catalog block, skipped: " + ", ".join(missing))
     ride = load_ride_alongs(here / "ride_alongs.yaml")
     check = skill / "scripts" / "check_output.py"
+    scenarios = str(scenario_definition.SCENARIO_DIR)
     rows, failures, output = [], 0, {}
     for code, slot, cell in plan(cat, comp):
         if only is not None and code != only:
@@ -1117,8 +1118,10 @@ def build_specs(only=None, skill=None, out=None, echo=print) -> dict:
         (out / f"{perm}.md").write_text(md)
         (out / f"{perm}_record_params.yaml").write_text(dump(params))
         (out / f"{perm}_label.yaml").write_text(dump(label))
+        # the validator reads the same definitions folder as the builder (for the codes its
+        # CLAIMS does not hard-code), whatever $SCENARIO_KIT_SCENARIOS or --skill says
         r = subprocess.run(
-            [sys.executable, "-B", str(check), str(out / f"{perm}.md")],
+            [sys.executable, "-B", str(check), str(out / f"{perm}.md"), "--scenarios", scenarios],
             capture_output=True,
             text=True,
         )

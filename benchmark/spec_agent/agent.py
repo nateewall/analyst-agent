@@ -14,7 +14,11 @@
 - file-tool permissions: writes only under ``/benchmark/work/``; ``.git``, ``.venv`` and
   ``.env`` files unreadable. The typed tools write the catalog and the specs themselves;
 - a ``cell-tuner`` subagent with ``measure``, ``sample``, ``derive``, the file tools and the
-  same skills, for one cell's P1, P2 and P3.
+  same skills, for one cell's P1, P2 and P3;
+- a ``general-purpose`` subagent of our own, which replaces deepagents' default of that name
+  (deepagents adds its default only when no subagent has the name): the run's typed tools
+  except ``assemble`` and ``build``, the file tools, the skills and a short prompt for side
+  tasks. Both subagents get the main agent's file permissions.
 
 ``make_graph(config)`` is the factory ``langgraph dev`` calls: it reads the model from the
 config's ``configurable`` (``model``, ``subagent_model``) or the environment (``config.py``)
@@ -42,6 +46,7 @@ SKILLS = "/benchmark/skills/"
 ARTIFACTS = WORK_MOUNT + ".spec_agent/"  # offloaded tool results and conversation history
 CELL_TUNER = "cell-tuner"
 CELL_TUNER_TOOLS = ("measure", "sample", "derive")
+GENERAL_PURPOSE = "general-purpose"  # the name deepagents' default subagent has
 WRITING_TOOLS = ("assemble", "build")  # the typed tools that write outside the workspace
 UNREADABLE = ("/.git/**", "/.venv/**", "/**/.env", "/**/.env.*")
 
@@ -73,10 +78,25 @@ def cell_tuner(tools: Iterable[BaseTool], model: Any = None) -> SubAgent:
         "system_prompt": prompts.CELL_TUNER_PROMPT,
         "tools": [t for t in tools if t.name in CELL_TUNER_TOOLS],
         "skills": [SKILLS],
+        "permissions": permissions(),
     }
     if model is not None:
         spec["model"] = model
     return spec
+
+
+def general_purpose(tools: Iterable[BaseTool]) -> SubAgent:
+    """Our ``general-purpose`` subagent, in place of deepagents' default (which would get every
+    tool of the main agent and a generic prompt): the given typed tools except the two that
+    write outside the workspace, the file tools, the skills and the main agent's model."""
+    return {
+        "name": GENERAL_PURPOSE,
+        "description": prompts.GENERAL_PURPOSE_DESCRIPTION,
+        "system_prompt": prompts.GENERAL_PURPOSE_PROMPT,
+        "tools": [t for t in tools if t.name not in WRITING_TOOLS],
+        "skills": [SKILLS],
+        "permissions": permissions(),
+    }
 
 
 def build_agent(
@@ -111,7 +131,7 @@ def build_agent(
         model=model,
         tools=typed,
         system_prompt=prompts.SYSTEM_PROMPT,
-        subagents=[cell_tuner(typed, subagent_model)],
+        subagents=[cell_tuner(typed, subagent_model), general_purpose(typed)],
         skills=[SKILLS],
         permissions=permissions(),
         backend=make_backend(repo, work),

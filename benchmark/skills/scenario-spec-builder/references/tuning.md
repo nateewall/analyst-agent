@@ -15,26 +15,28 @@ ones recorded there or in the review of that work. "80 x 3" means 80 draws on ea
 | `outcome_rate` | share of draws whose household runs short on the median path |
 | `misses` | over the draws that do not fire: the share failing the `gate`, each `cause`, the `outcome`, each `condition`, or the `fix` (with `fix_ratio_p50`, the shortfall the best fix leaves) |
 | `key_dial` | p10, p50, p90 of the key dial over the draws |
-| `leaks` | other tests firing in 0.10 or more of draws; 0.30 fails unless a label lists it |
+| `key_helper` | the helper the moves are written on: the definition's `key_dial.helper` for the cell (`source: definition`), else the drawn helper that tracks the dial best (`source: inferred`, with `rho`); missing when none does, and the moves then name the dial |
+| `leaks` | tests that are not side tests, firing in 0.10 or more of draws; 0.30 fails unless a label lists it |
+| `rides_along` | side tests (`tax_torpedo`, `bracket_usage`, `rmd_pressure`, `niit`, `irmaa_cross`, `hsa_gap`, `earnings_test`) firing in 0.10 or more: never a failure, whatever the rate |
 | `alternatives` (P1) | share of hits that 5% less spending or two more working years also halve |
-| `twin` (P1) | the same candidate with the key dial redrawn healthy: it must run short in at most 0.30 |
-| `warnings` | do not fail the slot; write them into the notes |
+| `twin` (P1) | the same candidate with the key helper redrawn from `near_miss`: `ok` when it runs short in at most 0.30, else `fail`; `n/a` (with a `reason`) when the helper is not in the dial's units, the cell is two-cause, or the redraw does not put the dial in the band. `n/a` never fails |
+| `warnings` | do not fail the slot; write them into the notes. A side test in 0.70 or more of draws that no label lists is one: "rides along in N% of draws: build adds it as a secondary via ride_alongs.yaml" (that file is the owner's ride-along run of the light checker) |
 
 ## Symptom -> move
 
 | The report shows | It usually means | Move | Seen in |
 | --- | --- | --- | --- |
-| `fire_rate` low, `misses.outcome` near 1 | the dial is bad but the household still lasts | an outcome selector, `median_depletion_year() <= birth_year + A` with A from the move; or the dial further out | LS WS P1 (about 55% run short without one); LB P1 (40-50% working, 60-80% pre-retiree); EX WS P1 (57%) |
+| `fire_rate` low, `misses.outcome` near 1 | the dial is bad but the household still lasts | the key helper further out (the move's first option), or an outcome selector `median_depletion_year() <= birth_year + A` with A from the move | LS WS P1 (about 55% run short without one); LB P1 (40-50% working, 60-80% pre-retiree); EX WS P1 (57% at 59-61, 90% at 57-59) |
 | `fire_rate` low, `misses.fix` high, `fix_ratio_p50` over `fix_share` | the household runs out too early for one fix to halve the shortfall | a lower bound, `median_depletion_year() >= birth_year + A`, making a window; or the dial back toward the line | LS PS first round (27% short with no cause test firing, out at 80-86) |
 | `fire_rate` low, a `misses.cause` that is not the key dial | the second line is not held | add that cause as a constraint | ES needs `savings_need_ratio() > 0.45` as well as spending over 0.80 |
 | `fire_rate` low, `misses.condition` | the path condition fails | add its screen form (`depletion_year` becomes `median_depletion_year()`) | UB: money gone by `claim_year() + 5` |
-| P2 `fire_rate` over 0.90, `outcome_rate` about equal | a selector forces the shortfall, so every accepted draw fires | loosen the selector (LS P2: out by 95 instead of 90) or drop it | LS P2; EX WS P2 (0.996 at + 88, 0.883 at + 92) |
+| P2 `fire_rate` over 0.90, `outcome_rate` about equal | a selector forces the shortfall, so every accepted draw fires | `derive` already raised P1's selector by 4 years; the move raises it 4 more or deletes it | LS P2: out by 95 instead of 90 |
 | P2 `fire_rate` under 0.30 | the borderline sits in one corner of the cell | narrow P2 to that corner and say so | LB working P2: 1-6% until narrowed to ages 40-50, last working age 64, need near 0.42 (about 20%) |
 | P3 `fire_rate` over 0.30 | the band is too close to the line | draw the helper from `near_miss` | |
 | P3 `outcome_rate` over 0.30 | the near miss still runs short | drop selectors that force the shortfall; add `median_depletion_year() > planning_year` | LS WS P3 has no selector |
 | `twin_outcome_rate` over 0.30 | something besides the key dial drives the shortfall | the other definitions' isolation, as the move names; if that cannot hold, it is a two-cause cell (a definition change) | LS PS and PM first round, rebuilt as two-cause with LB |
 | warning: a generic fix halves over 90% of hits | the shortfall is late and small: any lever of about a salary-year halves it | write it as a limitation; consider a window that keeps earlier shortfalls | LS PS: a 5% spending cut halved 97-100% of hits |
-| `key_dial` p50 piled at one end | the selector rejects part of the band | weight the helper back toward uniform (`choice` with `weights`) and state it | LS WS and WM weight ages and retirement ages; EX WS P1 sits at 59 |
+| `key_dial` p50 piled at one end | the selector rejects part of the band | weight the helper back toward uniform (`choice` with `weights`) and state it | LS WS and WM weight ages and retirement ages |
 | `acceptance` under 0.05 | one constraint rejects nearly every draw | see "Acceptance" below | |
 
 ## Outcome selectors and depletion windows
@@ -85,10 +87,12 @@ P2 fires in 0.30 to 0.90 of draws. Find out *where* the borderline sits, and say
 
 ## P8: the hidden field must decide the claim
 
-`build` makes P8 from P1 by hiding `slots.P8` (or the cell's `p8`). Measure the built spec's
-`_record_params.yaml` after `build`.
+`build` makes P8 from P1 by hiding `slots.P8` (or the cell's `p8`); you never write it. When
+`check` flags a P8 row, its moves send you to the cell's P1: repair P1, then assemble and build
+again. A P8 move never asks you to write `{missing: true}`.
 
-- `needs_data_rate` under 0.99: the test does not read the field; pick one it reads.
+- `needs_data_rate` under 0.99: the test does not read the field; the owner picks one it reads
+  (a definition change).
 - Reading the field is not enough: the visible fields must not settle the claim. ES first hid
   `health_expenses` everywhere; with health set to 0, ES still fired in 54% to 90% of the non-H
   draws, so their `needs_data` label was false. ES now hides `expenses` and keeps
@@ -109,6 +113,9 @@ The shortfall drivers hold each other healthy with these constraints (the templa
 - retirement_age() >= 55           # not UE
 ```
 
+- `derive` keeps every other scenario's isolation constraint, even one tagged `# guard` of the
+  key helper: the WS template's `retirement_age() >= 55  # guard _dial_ret_age: not UE` stays
+  on EX's P2 and P3.
 - Margins matter. LB's first round drew spending that followed the balance, and 12% to 62% of
   households still ran out with the balance raised to 0.80 of the multiple. Drawing spending
   independently, with the need at 0.34-0.42 (working) or 0.23-0.34 (pre-retirees), fixed it.
@@ -120,8 +127,11 @@ The shortfall drivers hold each other healthy with these constraints (the templa
 
 ## Acceptance
 
-- A guard on the dial you moved rejects everything: `sample` names it; delete it (SKILL step 7).
-- A tight selector: widen the window by a year or two, or accept a warning under 0.20.
+- A guard on the helper you moved rejects everything: `sample` names it; delete it (SKILL step
+  7). Guards of other helpers and other scenarios' isolation stay: the acceptance move names the
+  helper that feeds them instead.
+- A tight selector: the move gives the age where the bad-dial draws run out; under 0.20 is a
+  warning, not a failure.
 - The MAGI cap cuts off high earners who save a lot (see below).
 - Some cells are narrow by nature: ES PS-H and PM-H pass about 28% to 42% of P1 and P8 draws;
   UE's `balance_ratio() <= 1.8` realism cap costs 20% to 35%. State such costs.
@@ -186,7 +196,10 @@ The shortfall drivers hold each other healthy with these constraints (the templa
 - A rate in a label note or the prose is scoped to the slots and cells it was measured on.
   "Every UE record lists `early_access`" was wrong for P3; "most P1 and P2 specs use a
   selector" was 14 of 36. Count before you generalize.
-- Ride-along tax tests (`tax_torpedo`, `bracket_usage`, `rmd_pressure`, `niit`) are left to the
-  checker, which adds any that fire in 70% or more of a spec's draws. Do not list them yourself.
+- Side tests (`tax_torpedo`, `bracket_usage`, `rmd_pressure`, `niit`, and the light checker's
+  other ride-alongs `irmaa_cross`, `hsa_gap`, `earnings_test`) never fail a measure: they are
+  reported under `rides_along`. Any that fires in 70% or more of a spec's draws is added to its
+  label as a secondary by `build`, from `ride_alongs.yaml` (the owner's ride-along run of the
+  light checker); measure warns about it. Do not list them yourself.
 - Rates from 50 draws move by about 7 points: the review's "LS-2-WS bracket_usage 50%" was 40%
   at 400 draws. Quote the draws with every rate.

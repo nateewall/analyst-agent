@@ -1,7 +1,7 @@
 # WORKED EXAMPLE ONLY. EX (early_exit) is a made-up scenario that shows the definition format
-# on one small case. It is not a benchmark claim: it is not in benchmark/scenarios/, the light
-# checker and check_output.py do not know it, and nothing is built from it. To try the skill
-# on it, copy it into a scratch scenarios folder (see examples/README.md).
+# on one small case. It is not a benchmark claim and never goes in this repository's
+# benchmark/scenarios/, the only folder build, check_output.py and the light checker read. To
+# try the skill on it, copy it into scratch folders (see examples/README.md).
 code: EX
 id: early_exit
 title: Early exit

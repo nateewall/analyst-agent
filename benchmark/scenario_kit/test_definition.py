@@ -174,6 +174,34 @@ def test_lint_key_dial_line_counts_as_bad_when_marked(defs):
     assert lint_data(data, others)["errors"] == []
 
 
+def test_key_dial_helper_is_one_name_or_a_cell_map(defs, ls_data):
+    kd = defs["LB"].key_dial
+    assert kd.helper == {"WS": "_bal", "WM": "_bal", "PS": "_bal", "PM": "_bal"}
+    assert kd.helper_for("WS") == "_bal" and kd.helper_for("WS-H") is None
+    assert kd.helper_for(None) is None
+    assert kd.margin() == pytest.approx(0.05)  # healthy 0.80 against the line 0.75
+    # the maps checked by hand: each helper draws the dial in its own units on P1
+    assert defs["LS"].key_dial.helper_for("PM") == "_sr"
+    assert defs["UE"].key_dial.helper == {"WS": "_ret_age", "WM": "_ret_age"}
+    assert set(defs["ES"].key_dial.helper) == {"WS", "WM", "PS", "PM"}  # not the -H cells
+    assert defs["UB"].key_dial.helper is None  # bridge_years() is derived: inferred per candidate
+    one = D.KeyDial.model_validate({**defs["LS"].key_dial.model_dump(), "helper": "_dial_save"})
+    assert one.helper_for("WS") == one.helper_for(None) == "_dial_save"
+    ls_data["key_dial"]["helper"] = {"WS": "_dial_save"}
+    assert lint_data(ls_data)["errors"] == []
+
+
+def test_lint_per_cell_helper_map(ls_data):
+    ls_data["key_dial"]["helper"] = {"WS": "dial_save", "XY": "_sr", "PS": "_sr"}
+    out = lint_data(ls_data)
+    assert has(out["errors"], "key_dial.helper.WS: 'dial_save' is not a range-spec helper name")
+    # an entry for a cell the definition does not list is unused (a copy narrowed to fewer cells)
+    assert has(out["warnings"], "key_dial.helper.XY: ignored, XY is not in cells")
+    assert not has(out["errors"], "key_dial.helper.XY") and not has(out["errors"], "helper.PS")
+    ls_data["key_dial"]["helper"] = "dial_save"
+    assert has(lint_data(ls_data)["errors"], "key_dial.helper: 'dial_save' is not")
+
+
 def test_lint_identity_errors(defs, ls_data):
     other = defs["ES"].model_copy(update={"code": "LS", "id": "low_savings_rate", "source": "x"})
     errors = lint_data(ls_data, [other])["errors"]
@@ -251,6 +279,19 @@ def test_lint_targets_levels_and_heir_rate(ls_data):
     assert has(out["errors"], "levels[3].slots: 'P0' is not a slot")
     assert has(out["warnings"], "levels[4]: no min or max")
     assert has(out["errors"], "heir_rate")
+
+
+def test_targets_side_tests(defs, ls_data):
+    assert defs["LS"].side_tests() is None  # the harness's default list
+    ls_data["targets"] = {"side_tests": ["tax_torpedo", "niit"], "P1": {"leak_max": 0.04}}
+    assert lint_data(ls_data)["errors"] == []
+    assert D.Definition.model_validate(ls_data).side_tests() == ["tax_torpedo", "niit"]
+    ls_data["targets"] = {"side_tests": ["tax_torpedo", "no_such_test"]}
+    assert has(lint_data(ls_data)["errors"], "targets.side_tests: 'no_such_test' is not")
+    ls_data["targets"] = {"side_tests": {"P1": 0.5}}
+    assert has(lint_data(ls_data)["errors"], "targets.side_tests: expected a list")
+    ls_data["targets"] = {"P1": ["tax_torpedo"]}
+    assert has(lint_data(ls_data)["errors"], "targets.P1: expected a mapping")
 
 
 # ---------------------------------------------------------------- port: the built specs

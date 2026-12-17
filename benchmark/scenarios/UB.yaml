@@ -36,6 +36,8 @@ key_dial:
     The catalog's cells hold a 10 to 13 year bridge and dial bridge funding instead: _fund,
     savings at retirement over bridge years times spending, with its line near 0.985 single
     and 0.975 married (P3 at 1.09-1.28 single, 1.08-1.19 married).
+  # No helper: bridge_years() is derived from _ret_age and ss_age in both cells, so no single
+  # drawn helper is in its units; the harness infers one per candidate (key_helper).
 isolation: "bridge_years() <= 1"
 opportunities:
   - action: delay_retirement

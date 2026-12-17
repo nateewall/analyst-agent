@@ -251,7 +251,8 @@ def list_tools(_args: argparse.Namespace) -> int:
         print(f"    {tool.description.splitlines()[0]}")
     print(
         "\nThe agent also has the file tools ls, read_file, write_file, edit_file, delete, glob "
-        "and grep (writes only under /benchmark/work/) and task (the cell-tuner subagent)."
+        "and grep (writes only under /benchmark/work/) and task (the cell-tuner and "
+        "general-purpose subagents)."
     )
     return 0
 

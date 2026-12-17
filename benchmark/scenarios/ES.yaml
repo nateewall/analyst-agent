@@ -34,6 +34,9 @@ key_dial:
     The cause also needs savings_need_ratio() over 0.45 (isolation holds it at 0.42 or less).
     P2 dials spending 0.5% to 12% over the binding line, max(0.80 x salary, Social Security +
     0.45 x salary), which keeps the P2 salary spread the same as P1's.
+  # _spend draws spending_ratio() itself in the WS, WM, PS and PM P1s. PS-H and PM-H are left
+  # out: their P1s draw _over, the share over the binding line, so spending_ratio() is derived.
+  helper: {WS: _spend, WM: _spend, PS: _spend, PM: _spend}
 isolation:
   - "spending_ratio() <= 0.76"
   - "savings_need_ratio() <= 0.42"

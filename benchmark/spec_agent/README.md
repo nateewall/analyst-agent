@@ -17,7 +17,10 @@ What it is made of (`agent.py`):
 - file tools on the repository (`FilesystemBackend`, `virtual_mode=True`), with writes allowed
   only under `/benchmark/work/`; no shell;
 - a `cell-tuner` subagent that tunes one cell's P1, P2 and P3 with `measure`, `sample`, `derive`
-  and file edits, and returns a JSON status per slot.
+  and file edits, and returns a JSON row per slot (`pass`, `not_built` with its reason, or
+  `not_reached`); it never edits `notes.md`, so the main agent writes the `NOT BUILT` marker;
+- a `general-purpose` subagent of its own in place of deepagents' default: the typed tools
+  except `assemble` and `build`, the file tools and a short prompt for side tasks.
 
 ## Setup
 
@@ -27,6 +30,11 @@ From the repository root:
 uv sync --group spec-agent
 uv run --group spec-agent python -m benchmark.spec_agent doctor
 ```
+
+`uv.lock` resolves one version per package for every group, so this group's deepagents moves
+some main dependencies forward (`langchain-core`, `langgraph`, `langchain-anthropic`,
+`langsmith`; `tenacity` down): which bound forces each is in
+`benchmark/scenario_kit/DESIGN.md`, "Deep agent", **Dependencies**.
 
 `doctor` prints the resolved configuration (variable values, and only whether a provider key is
 set, never its value), the engine, the skills it loads and whether the graph builds. It exits 1
@@ -89,7 +97,10 @@ also saved under `<work>/<CODE>/reports/`, so the files show where a run stopped
 Start with `--tune-only` on one cell of a scenario that is already in a catalog (`LB`, `LS`,
 `ES`, `UB`, `UE`): the agent unpacks it, measures and repairs, and touches only the workspace.
 A full run (without `--tune-only`) ends with `assemble`, `build` and `check`, which write the
-catalog and the code's specs; review them with `git diff` before committing.
+catalog and the code's specs; review them with `git diff` before committing. A new scenario
+needs only its definition in `benchmark/scenarios/`: the validator `build` runs reads the new
+code from that file, so no Python changes. Without a definition the agent drafts one in the
+workspace and stops (below).
 
 ## Using your own model gateway
 
@@ -156,18 +167,21 @@ uv run --group studio --group spec-agent langgraph dev
 | --- | --- | --- |
 | Read (file tools) | the whole repository at `/` | `.git/`, `.venv/`, `.env` files |
 | Write (file tools) | `/benchmark/work/`, the workspace wherever it is on disk | anything else: a write or edit elsewhere returns "permission denied" |
-| Typed tools | `plan`, `unpack`, `derive`, `measure` write in the workspace; `assemble` writes `skills/retirement-scenario-synth/references/<catalog>`; `build` writes `benchmark/ranges/specs/<CODE>-*` and the code's rows of `manifest.csv` | point a tool at another workspace (`work` and `scenarios` are bound, not arguments) |
+| Typed tools | `plan`, `unpack`, `derive`, `measure` write in the workspace; `assemble` writes `skills/retirement-scenario-synth/references/<catalog>`; `build` writes `benchmark/ranges/specs/<CODE>-*` and the code's rows of `manifest.csv`; `sample` and `measure` read candidates in the workspace; `lint_definition` reads a code or a definition in the workspace, `benchmark/scenarios/` or the skill's `examples/` | point a tool at another workspace (`work` and `scenarios` are bound, not arguments); read any other file: `..`, `.git`, `.venv`, `.env*` and paths or links leading elsewhere are refused with a short JSON error |
 | Run | the typed tools, the file tools, `task` | a shell (`FilesystemBackend` has no `execute`), the network beyond the model provider |
 
 - Definitions are read-only to the agent. For a scenario with no definition it drafts one at
   `/benchmark/work/<CODE>/definition.yaml`, lints it there and stops; a person copies it to
   `benchmark/scenarios/`.
 - Paths: the typed tools take workspace paths (`LB/WS_P1.yaml`); the file tools see the same
-  file as `/benchmark/work/LB/WS_P1.yaml`. The tool wrappers accept either form.
+  file as `/benchmark/work/LB/WS_P1.yaml`. The tool wrappers accept either form, show paths in
+  results the way the file tools do, and drop the file's text from a parse error about a file
+  outside the workspace.
 - Tool results that are too long, and summarized conversation history, are offloaded to
   `<work>/.spec_agent/`; threads are kept in `<work>/.spec_agent/threads.sqlite`.
-- deepagents also offers its `general-purpose` subagent through `task`; it has the main
-  agent's tools and the same file permissions.
+- deepagents adds its own `general-purpose` subagent (all the main agent's tools, a generic
+  prompt) unless one of that name is passed, so the agent passes its own: no `assemble` or
+  `build`, the same file permissions, a prompt for side tasks only.
 - Kit tool calls run one at a time even when the model asks for several at once (they share
   caches and reload the light checker's modules).
 
@@ -183,11 +197,12 @@ These are estimates from the skill's procedure, not measurements on a live model
 - **A whole scenario** adds about 10 to 20 calls on the main agent (lint, plan or unpack, the
   prose in `notes.md`, two `assemble` calls, `build`, `check`) plus one cell-tuner per cell.
 - **Context**: the cell-tuner's prompt carries the skills list, its `SKILL.md` once read (about
-  250 lines) and a report of at most 2,000 characters per measure, so a call is typically 10k
+  225 lines) and a report of at most 2,000 characters per measure, so a call is typically 10k
   to 30k input tokens, most of it a repeated prefix that prompt caching covers where the
   provider supports it.
-- **Wall time**: on the light engine one `measure` at the default 80 draws x 3 seeds takes 2 to
-  4 seconds (DESIGN.md, "Harness"); model latency dominates.
+- **Wall time**: on the light engine one `measure` at the default 80 draws x 3 seeds takes 2.5
+  to 5 seconds (DESIGN.md, "Harness"), up to about 15 when a candidate accepts almost no draws;
+  model latency dominates.
 
 ## Tests
 
@@ -195,10 +210,13 @@ These are estimates from the skill's procedure, not measurements on a live model
 uv run --group spec-agent python -m pytest benchmark/spec_agent -q
 ```
 
-`test_agent.py` (about 4 seconds, no network, no key) drives the real graph with a scripted
+`test_agent.py` (about 5 seconds, no network, no key) drives the real graph with a scripted
 fake chat model through `lint_definition`, `plan`, a skill read, `measure` on a temporary
 workspace, an edit under `/benchmark/work/`, a refused write outside it, a refused read of
-`.git`, a bad argument (short error JSON), and the cell-tuner via `task`; it checks that both
-skills are in the system prompt, the tool wrappers mirror the kit, the model configuration and
-its errors, `make_graph` and the `langgraph.json` entry, and the CLI (`tools`, `doctor`, `run`
-with a resumed thread, rejected targets).
+`.git`, a bad argument (short error JSON), the cell-tuner and the `general-purpose` subagent
+via `task`, and a definition drafted and linted in the workspace; it checks that both skills
+are in the system prompt, the prompts against the skill's steps and stop rules, the typed
+tools' path rules (each refusal, a link out of the workspace included) and that no text of a
+file outside the workspace reaches a result, the tool wrappers mirror the kit, the model
+configuration and its errors, `make_graph` and the `langgraph.json` entry, and the CLI
+(`tools`, `doctor`, `run` with a resumed thread, rejected targets).

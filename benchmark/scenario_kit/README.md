@@ -19,9 +19,9 @@ python3 -B -m benchmark.scenario_kit <tool> --help
 | `plan CODE` | The cells × slots the builder will make, plus a skeleton: `<CELL>_P1.yaml` per cell from the cell templates (every dial healthy) and `notes.md`, the catalog template. Never overwrites a file |
 | `unpack CODE` | For a scenario already in a catalog (`shortfall.md` holds LS, ES, LB, UB and UE): its candidates and `notes.md` |
 | `sample PATH [--n 5]` | A few drawn records with the key dial, the screen values and every step of the test |
-| `measure PATH [--slot P1] [--draws 80]` | The harness report: `status`, `failed` checks, `next_moves`; saved under `<CODE>/reports/` |
-| `derive CODE CELL P2\|P3` | A P2 or P3 draft from P1 with the key dial's helper moved into the slot's band |
-| `assemble CODE [--no-write]` | Writes the catalog file the definition names (`catalog`, default `<id>.md`) from `notes.md` and the candidates |
+| `measure PATH [--slot P1] [--draws 80]` | The harness report: `status`, `failed` checks and `next_moves`, each a concrete edit (most move the key helper's range, `set _bal to 0.35-0.45 (now 0.85-0.95)`; `key_helper` names it, from the definition or inferred from the draws); side tests such as `tax_torpedo` ride along and never fail. Saved under `<CODE>/reports/`. On a pass, `next` is the next slot in order (P1, P2, P3, P7, then the cell's rows) |
+| `derive CODE CELL P2\|P3 [--overwrite]` | A P2 or P3 draft from P1 with the key dial's helper (named, or inferred from P1's draws) moved into the slot's band: P2 one whole step or about 5% past the line, P3 the near miss. Drops only the helper's guards, its own cause bounds on P3 and the other slot's side; keeps other scenarios' isolation. An existing file is kept unless `--overwrite` |
+| `assemble CODE [--no-write] [--drop LB:WS]` | Writes the catalog file the definition names (`catalog`, default `<id>.md`) from `notes.md` and the candidates. A committed block that `notes.md` marks NOT BUILT or omits is an error unless `--drop` names it |
 | `build CODE` | Builds and validates the code's specs only (`build.py --only CODE`) |
 | `check CODE [--draws 50]` | Runs the light checker on the code's built specs, one row per spec with metrics |
 
@@ -40,17 +40,18 @@ The workspace holds one folder per scenario, `<CODE>/`, with `<CELL>_P1.yaml`, `
 ### A new scenario
 
 ```bash
-python3 -B -m benchmark.scenario_kit lint_definition ZZ        # write scenarios/ZZ.yaml first
+python3 -B -m benchmark.scenario_kit lint_definition ZZ        # scenarios/ZZ.yaml (a draft: lint its path)
 python3 -B -m benchmark.scenario_kit plan ZZ
 # edit work/ZZ/WS_P1.yaml: move the key dial to its bad side, add the cause constraint
+python3 -B -m benchmark.scenario_kit sample ZZ/WS_P1.yaml      # acceptance; rejected_by
 python3 -B -m benchmark.scenario_kit measure ZZ/WS_P1.yaml     # repeat until status is pass
-python3 -B -m benchmark.scenario_kit derive ZZ WS P2           # needs key_dial.helper
+python3 -B -m benchmark.scenario_kit derive ZZ WS P2           # key_dial.helper, or inferred
 python3 -B -m benchmark.scenario_kit measure ZZ/WS_P2.yaml
 python3 -B -m benchmark.scenario_kit derive ZZ WS P3
 python3 -B -m benchmark.scenario_kit measure ZZ/WS_P3.yaml
 # ... every cell, and <CELL>_P7.yaml for each composite; then write the prose in notes.md
 python3 -B -m benchmark.scenario_kit assemble ZZ
-python3 -B -m benchmark.scenario_kit build ZZ                  # check_output.py must list ZZ
+python3 -B -m benchmark.scenario_kit build ZZ                  # needs scenarios/ZZ.yaml
 python3 -B -m benchmark.scenario_kit check ZZ
 ```
 
@@ -66,7 +67,9 @@ python3 -B -m benchmark.scenario_kit build LB
 python3 -B -m benchmark.scenario_kit check LB
 ```
 
-`unpack` writes the whole catalog into `notes.md` with only this code's blocks as markers. `assemble` takes the other codes' blocks from the current catalog file, so an older `notes.md` never undoes another scenario's change. An unchanged workspace assembles back to the catalog byte for byte.
+`unpack` writes the whole catalog into `notes.md` with only this code's blocks as markers. `assemble` takes the other codes' blocks from the current catalog file, so an older `notes.md` never undoes another scenario's change. An unchanged workspace assembles back to the catalog byte for byte. A cell of this code that the catalog holds is never dropped silently: to remove it on purpose, mark it NOT BUILT in `notes.md` and run `assemble LB --drop LB:WS` (repeat `--drop` for more).
+
+`scripts/check_output.py` (the validator `build` runs) accepts a code it does not hard-code from its definition file in `benchmark/scenarios/` (id, cells, claim order after its own claims), so a new scenario builds without editing Python. Its hard-coded claims stay authoritative: `lint_definition` errors when a definition gives one of them another id. Run standalone, it takes `--scenarios DIR` (default `$SCENARIO_KIT_SCENARIOS`, else `benchmark/scenarios`).
 
 ## Plugging in your own engine
 

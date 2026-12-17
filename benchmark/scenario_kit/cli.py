@@ -3,7 +3,8 @@
 Each tool in ``tools.TOOLS`` is a subcommand (``lint_definition`` may also be written
 ``lint-definition``). Arguments without a default are positional, in the function's order;
 the others are options: ``--draws 40``, ``--work DIR``, a flag for a boolean that defaults to
-false (``--overwrite``) and ``--no-<name>`` for one that defaults to true (``--no-write``).
+false (``--overwrite``), ``--no-<name>`` for one that defaults to true (``--no-write``), and a
+repeatable option for a list (``--drop LB:WS --drop LB:PM``, or ``--drop LB:WS,LB:PM``).
 The result is printed as JSON; the exit status is 1 when its ``ok`` is false.
 
     python3 -B -m benchmark.scenario_kit lint_definition LB
@@ -11,6 +12,7 @@ The result is printed as JSON; the exit status is 1 when its ``ok`` is false.
     python3 -B -m benchmark.scenario_kit measure LB/WS_P1.yaml --draws 40
     python3 -B -m benchmark.scenario_kit derive LB WS P3
     python3 -B -m benchmark.scenario_kit assemble LB --no-write
+    python3 -B -m benchmark.scenario_kit assemble LB --drop LB:WS
 """
 
 from __future__ import annotations
@@ -48,6 +50,9 @@ def parser() -> argparse.ArgumentParser:
                 p.add_argument(flag, dest=param.name, action=action)
             elif isinstance(default, int):
                 p.add_argument(f"--{param.name}", type=int, default=default)
+            elif "list" in str(param.annotation):
+                # repeat it or separate with commas: --drop LB:WS --drop LB:PM, --drop LB:WS,LB:PM
+                p.add_argument(f"--{param.name}", action="append", default=default)
             else:
                 p.add_argument(f"--{param.name}", default=default)
     return ap

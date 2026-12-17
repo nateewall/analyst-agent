@@ -9,8 +9,26 @@ you change it only when that person says so (see SKILL.md, "Never do").
 `lint_definition CODE` (or a path) checks it: errors must be fixed, warnings may stay. The
 model rejects unknown keys, so a misspelled key is an error, not a silent default.
 
-Contents: the fields; the expression namespace; how isolation works; choosing key dial bands;
-LS annotated. A complete small example is `../examples/EX.yaml`.
+Contents: drafting one; the fields; the expression namespace; how isolation works; choosing
+key dial bands; LS annotated. A complete small example is `../examples/EX.yaml`.
+
+## Drafting a new definition
+
+When the person asks for a scenario that has no file yet (SKILL step 1):
+
+1. Copy `../examples/EX.yaml` to `<CODE>/definition.yaml` in the workspace (the deep agent:
+   `/benchmark/work/<CODE>/definition.yaml`) and drop its "WORKED EXAMPLE" comment.
+2. Set `code`, `id`, `title`, `summary`, `cause_text`, `line_text`, `fix_text` and `catalog`
+   (`<id>.md`) from the request; `personas` (and `cells`) for who it applies to.
+3. Write the test: `cause` with the key dial against its line, `outcome`, `fixes`.
+4. Set `key_dial` (below: line, side, `healthy`, `near_miss`, and `helper`, the template dial
+   in the dial's units) and `isolation` (the dial held at `healthy`).
+5. Labels: `opportunities` (each fix as a label action, as EX does), `secondary` (a
+   `median_shortfall` outcome carries `median_shortfall` and `shortfall_risk` present),
+   `p3_secondary`, `slots` (`P5` one cell, `P8` a field the cause reads).
+6. `lint_definition <CODE>/definition.yaml`, fix each error in that file, and stop: report the
+   path and the lint result. The person copies it to `benchmark/scenarios/<CODE>.yaml`; until
+   then `plan` cannot read it.
 
 ## The fields
 
@@ -21,7 +39,7 @@ Types: `str`, `float`, `bool`, `expr` (an expression string, next section), `lis
 
 | Key | Type | Default | Meaning | Example |
 | --- | --- | --- | --- | --- |
-| `code` | str, two capitals | required | Spec ids start with it (`LS-1-WS`). Not a `claims.md` claim or another definition's code. `check_output.py` must list it before built specs validate (a lint warning until then). | `code: LS` |
+| `code` | str, two capitals | required | Spec ids start with it (`LS-1-WS`). Not a `claims.md` claim or another definition's code. `check_output.py` accepts a code it does not hard-code from its definition file in `benchmark/scenarios/` (a lint warning says so); no Python edit. A code or id it hard-codes must keep its pairing (a lint error otherwise). | `code: LS` |
 | `id` | str, `snake_case` | required | The test id used in labels and by the checker. Not an existing checker test. | `id: low_savings_rate` |
 | `title` | str | required | Short name. | `title: Low savings rate` |
 | `summary` | str | required | One or two sentences: cause, outcome, fix. Shown in the catalog and to agents. | see LS below |
@@ -63,7 +81,7 @@ is skipped, never truncated.
 | `key_dial.line_is_bad` | bool | `false` | True when the line itself counts as bad (UB: a bridge of 3 or more). | `line_is_bad: true` |
 | `key_dial.healthy` | float | required | Where other scenarios hold this dial (the isolation margin). Must be on the healthy side. | `healthy: 0.165` |
 | `key_dial.near_miss` | `[lo, hi]` | required | The P3 band, on the healthy side; `derive` draws it. | `near_miss: [0.165, 0.195]` |
-| `key_dial.helper` | str `_name` | none | The candidate helper that draws this number in its own units. Needed by `derive` and the healthy twin. | `helper: _dial_save` |
+| `key_dial.helper` | `_name`, or a map cell -> `_name` | none | The candidate helper that draws this number in its own units: one name for every cell, or one per cell. A cell without one gets the drawn helper that tracks the dial best, inferred per candidate (the report's `key_helper`, `source: inferred`). `derive`, the moves and the healthy twin use it. | `helper: _dial_ret_age`; `helper: {WS: _bal, WM: _bal}` |
 | `key_dial.note` | str | none | How the catalog's cells really dial it, when that differs. | UB's `_fund` note |
 | `isolation` | expr or list of expr | `[]` | Constraints another scenario's spec adds to hold this cause healthy, with its margin. | `isolation: "savings_rate() >= 0.165"` |
 
@@ -97,13 +115,14 @@ is skipped, never truncated.
 | Key | Type | Default | Meaning | Example |
 | --- | --- | --- | --- | --- |
 | `targets.<SLOT>.<key>` | share in [0, 1] | the harness defaults | Overrides a harness target: `fire_min`, `fire_max`, `needs_data_min`, `hidden_fire_min`, `acceptance_min`, `leak_max`, `outcome_max`. | `targets: {P2: {fire_max: 0.85}}` |
+| `targets.side_tests` | list of test ids | the harness's side tests | Replaces the tests that ride along instead of leaking (default `tax_torpedo`, `bracket_usage`, `rmd_pressure`, `niit`, `irmaa_cross`, `hsa_gap`, `earnings_test`). | `side_tests: [tax_torpedo]` |
 | `levels` | list of `{metric, stat, min, max, slots}` | `[]` | Metric levels a slot's summary must meet (`metrics.md`). | `- {metric: success_probability, stat: p50, max: 0.6, slots: [P1]}` |
 | `heir_rate` | float in [0, 1] | `0.24` | The heir's tax rate on pre-tax, inherited IRA and HSA money in `net_to_heir`. | `heir_rate: 0.24` |
 
 Harness defaults: P1, P5 and P7 fire at least 0.80; P2 fires 0.30 to 0.90; P3 fires at most 0.30
 and runs short in at most 0.30 of draws (unless its secondaries list `median_shortfall` present);
 P8 needs data in 0.99 and its hidden household fires in 0.80; acceptance at least 0.05; any
-unlisted leak under 0.30.
+unlisted leak under 0.30. Side tests never fail: they are reported under `rides_along`.
 
 ## The expression namespace
 
@@ -145,12 +164,15 @@ reads as that cause's near miss too.
 - `measure` runs every other definition's test on each draw. A test that fires in 0.30 or more
   of draws and that no label entry lists fails as `leak:<id>`; its move quotes that
   definition's `isolation` constraints. Leaks from 0.10 are reported.
-- Light-checker claim tests that are not definitions (`income_floor_gap`, `rmd_pressure`,
-  `bracket_usage` ...) leak the same way; their moves quote the catalog's usual way to keep each
-  quiet.
-- The **healthy twin** (P1 only) redraws `key_dial.helper` from `near_miss`, drops the cause
+- Light-checker claim tests that are not definitions (`income_floor_gap`, `shortfall_risk`,
+  `early_access` ...) leak the same way; their moves quote the catalog's usual way to keep each
+  quiet. Side tests (`tax_torpedo`, `bracket_usage`, `rmd_pressure` ...) ride along instead and
+  never fail.
+- The **healthy twin** (P1 only) redraws the key helper from `near_miss`, drops the cause
   constraints and the outcome selectors, and must run short in at most 0.30 of draws. If it runs
   short more, another cause is driving the shortfall; the move names whose isolation to add.
+  It is `n/a` (never a failure) when the helper is not in the dial's units (UB's `_ret_age`),
+  on a two-cause cell, or when the redraw does not land the dial in the band.
 - Isolation that cannot hold (an early exit always opens a bridge) must rest on another step of
   the other test failing: EX keeps UB quiet because its money lasts past `claim_year() + 5`.
   Write that down in the definition's `key_dial.note` and the prose.
@@ -167,13 +189,16 @@ reads as that cause's near miss too.
   boundary by one or two steps (UE `[55, 56]`, EX `[62, 63]`, UB `[2, 2]`). Both ends must be
   healthy (lint checks).
 - **P2's band** is not in the definition: `derive` draws within 5% of the line on its bad side
-  (`[0.1425, 0.15]` for LS). For a whole-number helper 5% can span several values (EX: 59-61);
-  the repair loop then narrows it.
-- **`helper`** names the template dial in the dial's own units, so that `derive` and the twin
-  can move it: `_dial_save` (savings_rate), `_dial_spend` (spending_ratio), `_dial_bal`
-  (balance_ratio), `_dial_ret_age` (retirement_age), `_dial_claim_gap` (years to the claim, PS
-  and PM). The five ported definitions set none; their cells dial custom helpers (`_sr`,
-  `_bal`, `_fund`), and their P2 and P3 were written by hand.
+  (`[0.1425, 0.15]` for LS), starting a step past P1's range when P1 ends next to the line. A
+  whole-number helper gets the one whole number next to the line (EX: `{fixed: 61}`). P2 also
+  raises P1's outcome selectors by 4 years, so the outcome stays marginal.
+- **`helper`** names the helper in the dial's own units, so that `derive`, the moves and the
+  twin can move it: for a new scenario the template dial, `_dial_save` (savings_rate),
+  `_dial_spend` (spending_ratio), `_dial_bal` (balance_ratio), `_dial_ret_age` (retirement_age),
+  `_dial_claim_gap` (years to the claim, PS and PM). The ported definitions map their cells'
+  own helpers: LS `_sr`, LB `_bal`, ES `_spend` (WS, WM, PS, PM), UE `_ret_age` (WS, WM). ES's
+  PS-H and PM-H (`_over`, a share over the binding line) and UB (`bridge_years()` comes from
+  `_ret_age` and `ss_age`) have none: the harness infers one, and the twin there is `n/a`.
 - When the cells dial something else than `expr` (UB dials bridge funding, `_fund`), say so in
   `key_dial.note`.
 
@@ -206,6 +231,7 @@ key_dial:
   bad_side: below
   healthy: 0.165                  # 10% past the line: what ES, LB, UB, UE specs hold
   near_miss: [0.165, 0.195]       # P3: 10% to 30% past the line
+  helper: {WS: _sr, WM: _sr, PS: _sr, PM: _sr}   # the cells' own helper that draws savings_rate()
 isolation: "savings_rate() >= 0.165"
 opportunities:                    # sized by assemble from P1 and P2 draws
   - action: raise_savings

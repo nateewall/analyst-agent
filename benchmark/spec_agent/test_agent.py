@@ -1,7 +1,8 @@
 """Checks for the spec agent with a scripted fake chat model (no network, no key): the real
 graph runs the typed tools (JSON out), loads both skills into the system prompt, refuses
-writes outside /benchmark/work/, and runs the cell-tuner subagent through the task tool; the
-tool wrappers, the model configuration and the CLI. Run with:
+writes outside /benchmark/work/, and runs the cell-tuner and our general-purpose subagent
+through the task tool; the prompts against the skill, the typed tools' path rules, the tool
+wrappers, the model configuration and the CLI. Run with:
 
     uv run --group spec-agent python -m pytest benchmark/spec_agent -q
 """
@@ -12,12 +13,17 @@ import asyncio
 import importlib
 import inspect
 import json
+import re
 
 import pytest
 
 pytest.importorskip("deepagents")
 
 import yaml  # noqa: E402
+from deepagents.middleware.subagents import (  # noqa: E402
+    DEFAULT_GENERAL_PURPOSE_DESCRIPTION,
+    GENERAL_PURPOSE_SUBAGENT,
+)
 from langchain_core.language_models import BaseChatModel  # noqa: E402
 from langchain_core.messages import AIMessage, SystemMessage, ToolMessage  # noqa: E402
 from langchain_core.outputs import ChatGeneration, ChatResult  # noqa: E402
@@ -43,6 +49,7 @@ class ScriptedModel(BaseChatModel):
     script: list = Field(default_factory=list)
     calls: list = Field(default_factory=list)  # the messages of each call
     tool_sets: list = Field(default_factory=list)  # tool names per bind_tools call
+    descriptions: dict = Field(default_factory=dict)  # tool name -> its last bound description
 
     @property
     def _llm_type(self) -> str:
@@ -50,6 +57,7 @@ class ScriptedModel(BaseChatModel):
 
     def bind_tools(self, tools, **kwargs):
         self.tool_sets.append([t.name if isinstance(t, BaseTool) else t.get("name") for t in tools])
+        self.descriptions.update({t.name: t.description for t in tools if isinstance(t, BaseTool)})
         return self
 
     def _generate(self, messages, stop=None, run_manager=None, **kwargs):
@@ -121,10 +129,26 @@ def tool_results(messages) -> dict[str, list[str]]:
 # ---------------------------------------------------------------- the graph
 
 
+def draft_definition(code: str) -> str:
+    """A definition the agent could draft: TB under another code and id."""
+    data = yaml.safe_load((D.SCENARIO_DIR / "LB.yaml").read_text())
+    data.pop("catalog")
+    data.update(code=code, id="queued_draft", title="Queued draft", cell_options={})
+    data.update(personas=["working_single"], cells=["WS"])
+    return yaml.safe_dump(data, sort_keys=False)
+
+
 def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
     work = tmp_path / "work"
     call = Calls()
-    tuner_reply = '{"code": "TB", "cell": "WS", "slots": {"P1": {"status": "not reached"}}}'
+    draft = draft_definition("QQ")
+    tuner_reply = json.dumps(
+        {
+            "code": "TB",
+            "cell": "WS",
+            "rows": [{"cell": "WS", "slot": "P1", "status": "not_reached"}],
+        }
+    )
     model = ScriptedModel(
         script=[
             call("lint_definition", code_or_path="TB"),
@@ -145,6 +169,14 @@ def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
             call("sample", path="TB/WS_P1.yaml", n=2),
             call("write_file", file_path="/benchmark/ranges/specs/TB.md", content="x\n"),
             AIMessage(content=tuner_reply),
+            # the main agent again: a drafted definition, linted where it was written
+            call("write_file", file_path="/benchmark/work/QQ/definition.yaml", content=draft),
+            call("lint_definition", code_or_path="/benchmark/work/QQ/definition.yaml"),
+            call("task", subagent_type="general-purpose", description="Lint TB; report it."),
+            # the general-purpose subagent's turns
+            call("lint_definition", code_or_path="TB"),
+            call("write_file", file_path="/benchmark/scenarios/QQ.yaml", content=draft),
+            AIMessage(content="TB lints clean."),
             # the main agent again
             AIMessage(content="Report: TB WS P1 not reached."),
         ]
@@ -157,6 +189,12 @@ def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
     # The typed tools ran and returned JSON.
     lint = json.loads(results["lint_definition"][0])
     assert lint["ok"] and lint["code"] == "TB" and list(lint)[-1] == "next"
+    # A draft lints in the workspace, and the next step is to stop for the owner.
+    drafted = json.loads(results["lint_definition"][1])
+    assert drafted["ok"] and drafted["code"] == "QQ"
+    assert drafted["definition"] == "/benchmark/work/QQ/definition.yaml"
+    assert drafted["next"].startswith("stop and report") and "QQ.yaml" in drafted["next"]
+    assert (work / "QQ" / "definition.yaml").read_text() == draft
     plan = json.loads(results["plan"][0])
     assert plan["ok"] and plan["written"] == ["TB/WS_P1.yaml", "TB/notes.md"]
     assert plan["workspace"] == "/benchmark/work"  # the folder the file tools use
@@ -181,6 +219,7 @@ def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
     assert "Successfully replaced" in results["edit_file"][0]
     assert "# Dials (agent):" in (work / "TB" / "WS_P1.yaml").read_text()
     assert "permission denied for write on /benchmark/scenarios/ZZ.yaml" in results["write_file"][0]
+    assert "Updated file /benchmark/work/QQ/definition.yaml" in results["write_file"][1]
     assert not (agent.REPO / "benchmark" / "scenarios" / "ZZ.yaml").exists()
     assert "permission denied for read" in results["read_file"][1]
 
@@ -191,8 +230,29 @@ def test_the_graph_runs_tools_skills_permissions_and_the_cell_tuner(tmp_path):
     assert text_of(tuner_call[1]) == "TB WS: tune P1."
     tuner_tools = {n for names in model.tool_sets for n in names if "plan" not in names}
     assert tuner_tools == FILE_TOOLS | {"measure", "sample", "derive"}
-    assert results["task"] == [tuner_reply]
+    assert results["task"][0] == tuner_reply
     assert not (agent.REPO / "benchmark" / "ranges" / "specs" / "TB.md").exists()
+
+    # Our general-purpose subagent replaced deepagents' default: its prompt, no task tool, the
+    # typed tools except assemble and build, and the same write rule.
+    gp = [i for i, c in enumerate(model.calls) if text_of(c[0]).startswith("You do one")]
+    assert len(gp) == 3 and len(model.tool_sets) == len(model.calls)
+    prompt = text_of(model.calls[gp[0]][0])
+    assert prompt.startswith(prompts.GENERAL_PURPOSE_PROMPT.splitlines()[0])
+    assert "/benchmark/skills/scenario-spec-builder/SKILL.md" in prompt
+    assert set(model.tool_sets[gp[0]]) == FILE_TOOLS | set(kit.TOOLS) - set(agent.WRITING_TOOLS)
+    gp_results = tool_results(model.calls[gp[-1]])  # its conversation, as its last call saw it
+    assert json.loads(gp_results["lint_definition"][0])["ok"]
+    assert (
+        "permission denied for write on /benchmark/scenarios/QQ.yaml" in gp_results["write_file"][0]
+    )
+    assert not (agent.REPO / "benchmark" / "scenarios" / "QQ.yaml").exists()
+    assert results["task"][1] == "TB lints clean."
+    listing = model.descriptions["task"]  # the task tool lists both subagents, no default one
+    assert f"- {agent.GENERAL_PURPOSE}: {prompts.GENERAL_PURPOSE_DESCRIPTION}" in listing
+    assert (
+        f"- {agent.CELL_TUNER}: " in listing and DEFAULT_GENERAL_PURPOSE_DESCRIPTION not in listing
+    )
 
     # The main agent: the nine typed tools, the file tools and task; no shell.
     assert set(model.tool_sets[0]) == FILE_TOOLS | {"task"} | set(kit.TOOLS)
@@ -212,6 +272,55 @@ def test_tune_only_tools_and_workspace_in_the_repository(tmp_path):
     assert agent.ARTIFACTS.startswith("/benchmark/work/")
     with pytest.raises(ValueError, match="unknown tools"):
         agent.build_agent(model, work_dir=tmp_path / "w", tools=["measure", "shell"])
+
+
+def test_subagents_have_restricted_tools_and_replace_the_default(tmp_path):
+    # deepagents adds its own general-purpose subagent unless one of that name is passed.
+    assert agent.GENERAL_PURPOSE == GENERAL_PURPOSE_SUBAGENT["name"]
+    typed = agent_tools.make_tools(tmp_path / "w")
+    gp, tuner = agent.general_purpose(typed), agent.cell_tuner(typed)
+    assert gp["name"] == agent.GENERAL_PURPOSE
+    assert gp["system_prompt"] == prompts.GENERAL_PURPOSE_PROMPT
+    names = [n for n in kit.TOOLS if n not in agent.WRITING_TOOLS]
+    assert [t.name for t in gp["tools"]] == names
+    assert {t.name for t in tuner["tools"]} == set(agent.CELL_TUNER_TOOLS)
+    assert gp["tools"][0] is typed[0]  # the same path-checked wrappers, bound to the workspace
+    for spec in (gp, tuner):
+        assert spec["permissions"] == agent.permissions() and spec["skills"] == [agent.SKILLS]
+        assert "model" not in spec  # no model given: both run on the main agent's model
+    assert agent.cell_tuner(typed, model="m")["model"] == "m"
+    # a tune-only run: no writing tool reaches either subagent
+    tune_only = agent_tools.make_tools(tmp_path / "w", names=names)
+    assert [t.name for t in agent.general_purpose(tune_only)["tools"]] == names
+
+
+def test_prompts_match_the_skill():
+    skill = (kit.REPO / "benchmark/skills/scenario-spec-builder/SKILL.md").read_text()
+    # The cell-tuner's steps are the skill's "B. One cell" section, 6 to 16.
+    section = skill.split("**B. One cell (cell-tuner)**")[1].split("**C. ")[0]
+    steps = [int(n) for n in re.findall(r"^(\d+)\. ", section, re.M)]
+    assert f"{min(steps)}-{max(steps)}" == prompts.TUNER_STEPS == "6-16"
+    tuner = prompts.CELL_TUNER_PROMPT
+    assert f"steps {prompts.TUNER_STEPS}," in tuner and "6-15" not in tuner
+    assert "Never\nedit notes.md" in tuner and "# NOT BUILT: <reason>" in tuner
+    assert '"not_built"' in tuner and '"not_reached"' in tuner
+    rows = json.loads(tuner.split("you were given:\n")[1].split("\nStatus is")[0])
+    assert rows["rows"][1] == {
+        "cell": "WS",
+        "slot": "P2",
+        "status": "not_built",
+        "rounds": 8,
+        "reason": "fire_rate 0.21 vs min 0.3 after 8 rounds",
+        "report": "LB/reports/WS_P2.json",
+    }
+    # The main agent writes the marker the skill's stop rules describe, and drafts definitions
+    # where it can write.
+    marker = "<!-- NOT BUILT <CODE> <CELL>: <reason>; last report"
+    assert marker in skill and marker in prompts.SYSTEM_PROMPT
+    assert "<!-- BLOCK <CODE> <CELL> -->" in prompts.SYSTEM_PROMPT
+    main = " ".join(prompts.SYSTEM_PROMPT.split())
+    assert "write it to /benchmark/work/<CODE>/definition.yaml, run lint_definition" in main
+    assert "Then stop and report" in main and "benchmark/scenarios/<CODE>.yaml" in main
 
 
 # ---------------------------------------------------------------- the tool wrappers
@@ -238,35 +347,137 @@ def test_tools_mirror_the_kit_signatures_and_docstrings(tmp_path):
     assert args["work"] == args["scenarios"]  # "work, scenarios: ..." names both
 
 
-def test_tool_paths_errors_and_bound_workspace(tmp_path):
+def refusal(tool, **args) -> dict:
+    """A tool's result for a refused path: ``ok`` false, an error and a next step."""
+    out = json.loads(tool.invoke(args))
+    assert list(out) == ["ok", "error", "next"] and out["ok"] is False, out
+    return out
+
+
+def test_tool_paths_map_to_the_workspace_and_the_definitions(tmp_path):
     work, repo = tmp_path / "work", kit.REPO
     (work / "TB").mkdir(parents=True)
     (work / "TB" / "WS_P1.yaml").write_text("x: 1\n")
+    (work / "QQ").mkdir()
+    (work / "QQ" / "definition.yaml").write_text(draft_definition("QQ"))
     paths = agent_tools.Paths(work=work, repo=repo)
-    assert paths.to_kit("/benchmark/work/TB/WS_P1.yaml") == str(work / "TB" / "WS_P1.yaml")
-    assert paths.to_kit("benchmark/work/TB/WS_P1.yaml") == str(work / "TB" / "WS_P1.yaml")
-    assert paths.to_kit("TB/WS_P1.yaml") == str(work / "TB" / "WS_P1.yaml")
-    assert paths.to_kit("LB") == "LB" and paths.to_kit("TB/WS_P2.yaml") == "TB/WS_P2.yaml"
-    assert paths.to_kit("/benchmark/scenarios/LB.yaml") == str(repo / "benchmark/scenarios/LB.yaml")
-    assert paths.to_kit(str(repo / "README.md")) == str(repo / "README.md")
-    with pytest.raises(ValueError, match=r"'\.\.'"):
-        paths.to_kit("/benchmark/work/../../etc/passwd")
+    cand, defn = agent_tools.CANDIDATE, agent_tools.DEFINITION
+    p1 = str(work / "TB" / "WS_P1.yaml")
+    for given in ("/benchmark/work/TB/WS_P1.yaml", "benchmark/work/TB/WS_P1.yaml", "TB/WS_P1.yaml"):
+        assert paths.to_kit(given, cand) == p1
+    assert paths.to_kit(p1, cand) == p1  # a host path in the workspace, as a result printed it
+    assert paths.to_kit("LB", defn) == "LB"  # a code is the kit's to look up
+    lb = str(repo / "benchmark/scenarios/LB.yaml")
+    assert paths.to_kit("/benchmark/scenarios/LB.yaml", defn) == lb
+    assert paths.to_kit("benchmark/scenarios/LB.yaml", defn) == lb
+    ex = "/benchmark/skills/scenario-spec-builder/examples/EX.yaml"
+    assert paths.to_kit(ex, defn) == str(repo / ex.lstrip("/"))
+    draft = str(work / "QQ" / "definition.yaml")
+    assert paths.to_kit("/benchmark/work/QQ/definition.yaml", defn) == draft
+    assert paths.to_kit("QQ/definition.yaml", defn) == draft
+    # a link inside the workspace to a committed definition stays readable
+    (work / "QQ" / "lb.yaml").symlink_to(repo / "benchmark/scenarios/LB.yaml")
+    assert paths.to_kit("QQ/lb.yaml", defn) == str(work / "QQ" / "lb.yaml")
 
     tools = {t.name: t for t in agent_tools.make_tools(work)}
-    out = json.loads(tools["measure"].invoke({"path": "/benchmark/work/../x.yaml"}))
-    assert out == {
-        "ok": False,
-        "error": "ValueError: /benchmark/work/../x.yaml: '..' is not allowed in a path",
-        "next": "check the arguments of measure",
-    }
-    missing = json.loads(tools["measure"].invoke({"path": "TB/XX_P1.yaml"}))
-    assert missing["ok"] is False and "error" in missing
+    linted = json.loads(tools["lint_definition"].invoke({"code_or_path": "QQ/definition.yaml"}))
+    assert linted["ok"] and linted["definition"] == "/benchmark/work/QQ/definition.yaml"
+    assert linted["next"] == agent_tools.DRAFT_NEXT.format(code="QQ")
+    committed = json.loads(tools["lint_definition"].invoke({"code_or_path": "TB"}))
+    assert committed["next"].startswith("plan TB")  # only a workspace draft stops the run
     bad = json.loads(tools["sample"].invoke({"path": "TB/WS_P1.yaml", "n": "lots"}))
     assert not bad["ok"] and bad["error"].startswith("bad arguments for sample: n:")
     # work is bound to the agent's workspace, whatever the model passes
     planned = json.loads(tools["plan"].invoke({"code": "TB", "work": str(tmp_path / "other")}))
     assert planned["ok"] and (work / "TB" / "notes.md").exists()
     assert not (tmp_path / "other").exists()
+
+
+def test_tool_paths_outside_their_folders_are_refused(tmp_path):
+    work, repo = tmp_path / "work", kit.REPO
+    (work / "TB").mkdir(parents=True)
+    (work / "TB" / "WS_P1.yaml").write_text("x: 1\n")
+    secret = tmp_path / "secret.yaml"
+    secret.write_text("api_key: [\n  sk-not-for-the-model\n")
+    (work / "TB" / "WS_P2.yaml").symlink_to(secret)  # a link out of the workspace
+    (work / "TB" / "def.yaml").symlink_to(secret)
+    (work / ".env").write_text("TOKEN=sk-not-for-the-model\n")
+    tools = {t.name: t for t in agent_tools.make_tools(work)}
+    measure, lint = tools["measure"], tools["lint_definition"]
+    cand, defn = agent_tools.NEXT[agent_tools.CANDIDATE], agent_tools.NEXT[agent_tools.DEFINITION]
+
+    out = refusal(measure, path="/benchmark/work/../x.yaml")
+    assert out["error"] == "/benchmark/work/../x.yaml: '..' is not allowed in a path"
+    assert out["next"] == cand
+    for given in ("/.git/config", ".git/HEAD", "/.venv/pyvenv.cfg", "/.env", "/.env.example"):
+        out = refusal(measure, path=given)
+        assert out["error"] == f"{given}: .git, .venv and .env files are not readable"
+        assert refusal(lint, code_or_path=given)["next"] == defn
+    assert refusal(measure, path="/benchmark/work/.env")["error"].endswith("not readable")
+    out = refusal(measure, path="/etc/passwd")
+    assert out == {
+        "ok": False,
+        "error": "/etc/passwd is outside /benchmark/work/: nothing was read",
+        "next": cand,
+    }
+    for given in ("README.md", "/benchmark/ranges/manifest.csv", "/etc/passwd"):
+        out = refusal(lint, code_or_path=given)
+        assert out["error"] == f"{given} is outside the definition folders: nothing was read"
+        assert out["next"] == defn
+    out = refusal(measure, path="/benchmark/scenarios/LB.yaml")  # a definition is no candidate
+    assert out["error"].endswith("is outside /benchmark/work/: nothing was read")
+    # links that lead out of the workspace
+    out = refusal(measure, path="TB/WS_P2.yaml")
+    assert (
+        out["error"]
+        == "TB/WS_P2.yaml is a link to a file outside /benchmark/work/: nothing was read"
+    )
+    out = refusal(lint, code_or_path="/benchmark/work/TB/def.yaml")
+    assert "a link to a file outside the definition folders" in out["error"]
+    # a built spec: the next step names the workspace candidate it comes from
+    spec = "benchmark/ranges/specs/LB-{}-WS_record_params.yaml"
+    assert refusal(measure, path=spec.format(2))["next"].startswith("measure LB/WS_P2.yaml")
+    assert refusal(measure, path="/" + spec.format(8))["next"] == (
+        "measure LB/WS_P1.yaml: build makes the P8 spec from P1"
+    )
+    # a candidate the workspace does not hold
+    out = refusal(measure, path="TB/WS_P3.yaml")
+    assert out == {
+        "ok": False,
+        "error": "no candidate file /benchmark/work/TB/WS_P3.yaml",
+        "next": "derive TB WS P3, then measure TB/WS_P3.yaml",
+    }
+    out = refusal(measure, path="TB/PS_P1.yaml")
+    assert out["next"] == "pass a candidate that exists: TB/WS_P1.yaml"  # not the link
+    assert refusal(measure, path="ZZ/WS_P1.yaml")["next"].startswith("run plan or unpack")
+    assert refusal(measure, path=" ")["error"] == "no path given for the candidate"
+    # nothing of a refused file reaches a result
+    for given in ("TB/WS_P2.yaml", "/benchmark/work/.env", str(secret)):
+        for name in ("measure", "sample"):
+            assert "sk-not-for-the-model" not in tools[name].invoke({"path": given})
+        assert "sk-not-for-the-model" not in lint.invoke({"code_or_path": given})
+    with pytest.raises(agent_tools.Refused, match="not readable"):
+        agent_tools.Paths(work=work, repo=repo).to_kit("/.git/config")
+
+
+def test_parse_errors_hide_the_text_of_files_outside_the_workspace(tmp_path):
+    work = tmp_path / "work"
+    (work / "TB").mkdir(parents=True)
+    (work / "TB" / "WS_P1.yaml").write_text("helpers:\n\tworkspace-text\n")
+    folder = tmp_path / "scenarios"
+    folder.mkdir()
+    (folder / "XX.yaml").write_text("code: XX\nsecret: [\n  sk-not-for-the-model\n")
+    tools = {t.name: t for t in agent_tools.make_tools(work, scenarios=str(folder))}
+    for text in (
+        tools["lint_definition"].invoke({"code_or_path": "XX"}),
+        tools["plan"].invoke({"code": "XX"}),  # every tool loads the definitions folder
+    ):
+        assert "sk-not-for-the-model" not in text and "secret" not in text
+        assert "XX.yaml: cannot read (not valid YAML at line 4, column 1; text not shown)" in text
+    # the agent's own candidate keeps the parser's excerpt, to fix it
+    own = json.loads(tools["measure"].invoke({"path": "TB/WS_P1.yaml"}))
+    assert own["error"].startswith("/benchmark/work/TB/WS_P1.yaml: cannot read the candidate")
+    assert "workspace-text" in own["error"]
 
 
 # ---------------------------------------------------------------- configuration

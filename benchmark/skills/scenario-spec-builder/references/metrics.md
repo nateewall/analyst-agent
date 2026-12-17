@@ -73,11 +73,12 @@ levels:
   `level:<metric>.<stat>` with its value and bound, and its move says to raise or lower it by
   about the relative distance, "with the dials". A level with no value (no draw has the metric)
   fails too.
-- Turning a level into an edit: a success level moves with how far over the line the key dial
-  sits and with the outcome selector; `net_to_heir` moves with spending and the balance. Make
-  one change, measure, and read the new value.
-- Levels are the person's requirements. If a level cannot be met without breaking the cause,
-  stop the cell and report the level, its value and what you tried.
+- Turning a level into an edit (SKILL's move table): to lower `success_probability` or
+  `net_to_heir`, move the key helper a tenth of its width further to the bad side; to raise
+  them, toward the line. One change, then measure and read the new value.
+- Levels are the person's requirements. If a level is still outside after 2 rounds, or cannot
+  be met without breaking the cause, stop the slot and report the level, its value and what
+  you tried.
 
 ## Plugging in another Monte Carlo engine
 
@@ -105,8 +106,9 @@ What changes with another engine:
   (`"<name> <version>"`).
 - **Stays on the light checker:** the screen functions inside candidate constraints
   (`median_depletion_year()` is the screen's flat 2.6% real projection), the light checker's own
-  claim tests that `measure` counts as leaks (`income_floor_gap`, `rmd_pressure` ...), and
-  `check`'s verdicts (`mccheck_lite.run.check_spec`).
+  claim tests that `measure` counts as leaks (`income_floor_gap`, `shortfall_risk` ...) and its
+  side tests that ride along (`tax_torpedo`, `rmd_pressure` ...), and `check`'s verdicts
+  (`mccheck_lite.run.check_spec`).
 - **Expect retuning.** Selectors were set against the light engine; a full Monte Carlo engine
   will move depletion ages by a few years. Read `outcome_rate` and `misses` and run the repair
   loop again; the moves already quote the hits' depletion ages under the configured engine.

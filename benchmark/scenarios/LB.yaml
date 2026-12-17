@@ -28,6 +28,8 @@ key_dial:
   bad_side: below
   healthy: 0.80
   near_miss: [0.83, 0.97]
+  # _bal draws balance_ratio() itself (balance against the age multiple) in every cell's P1
+  helper: {WS: _bal, WM: _bal, PS: _bal, PM: _bal}
 isolation: "balance_ratio() >= 0.80"
 opportunities:
   - action: raise_savings

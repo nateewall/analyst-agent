@@ -32,6 +32,8 @@ key_dial:
   healthy: 55
   near_miss: [55, 56]
   note: P3 separates at 55 or 56, so the Rule of 55 leaves no penalized years.
+  # _ret_age draws retirement_age() itself in both cells' P1 (P3 draws it as _sep)
+  helper: {WS: _ret_age, WM: _ret_age}
 isolation: "retirement_age() >= 55"
 opportunities:
   - action: delay_retirement

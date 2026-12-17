@@ -7,19 +7,24 @@ model cannot point a tool at another workspace. Every tool returns a JSON string
 dict); a bad argument or any exception comes back as ``{"ok": false, "error", "next"}``,
 never a traceback.
 
-Paths. The kit takes workspace paths (``LB/WS_P1.yaml``) or repository paths. The agent's file
-tools show the repository at ``/`` and the workspace at ``/benchmark/work/``, so a path argument
-may also be one of those virtual paths: ``/benchmark/work/LB/WS_P1.yaml`` becomes the workspace
-file, ``/benchmark/scenarios/LB.yaml`` the repository file. Any other absolute path outside the
-workspace and the repository is read as a repository path, and a path with ``..`` is refused.
-``plan`` and ``unpack`` report the workspace folder as ``workspace``; the tools here report it
-as ``/benchmark/work``, the folder the file tools put in front of a workspace path.
+Paths. The file tools show the repository at ``/`` and the workspace at ``/benchmark/work/``;
+a path argument may be written that way, as a workspace path (``LB/WS_P1.yaml``) or as a
+repository path (``benchmark/scenarios/LB.yaml``). Before the kit sees it, the wrapper checks
+where the path leads, links resolved: a candidate (``sample``, ``measure``) must be a file in
+the workspace; a definition (``lint_definition``) a two-letter code, or a file in the
+workspace, ``benchmark/scenarios/`` (and the configured definitions folder) or the
+scenario-spec-builder skill's ``examples/``. A path with ``..``, a ``.git``, ``.venv`` or
+``.env*`` part, or one that leads anywhere else (a link out of the workspace included) is
+refused as ``{"ok": false, "error", "next"}`` and nothing is read. Results show the workspace
+as ``/benchmark/work`` and the repository as ``/``, and a "cannot read" error about a file
+outside the workspace keeps the line and column but not the file's text.
 """
 
 from __future__ import annotations
 
 import inspect
 import json
+import os
 import re
 import threading
 from collections.abc import Callable, Iterable
@@ -33,9 +38,31 @@ from pydantic import Field, ValidationError, create_model
 from benchmark.scenario_kit import tools as kit
 
 WORK_MOUNT = "/benchmark/work/"  # where the file tools see the workspace
+SCENARIOS = "benchmark/scenarios"  # committed definitions, read-only to the agent
+EXAMPLES = "benchmark/skills/scenario-spec-builder/examples"  # the skill's example definition
 HIDDEN = ("work", "scenarios")  # kit arguments the agent binds
-PATH_ARGS = ("path", "code_or_path")
-PATH_NOTE = " A /benchmark/work/... path (as the file tools show it) works too."
+CANDIDATE, DEFINITION = "candidate", "definition"
+PATH_ARGS = {"path": CANDIDATE, "code_or_path": DEFINITION}  # argument -> what it names
+PATH_NOTE = {
+    CANDIDATE: " A /benchmark/work/... path (as the file tools show it) works too; a file "
+    "outside the workspace is refused.",
+    DEFINITION: f" A definition file must be under {WORK_MOUNT}, /{SCENARIOS}/ or /{EXAMPLES}/.",
+}
+NEXT = {
+    CANDIDATE: f"pass a candidate under {WORK_MOUNT} as <CODE>/<CELL>_P<n>.yaml, e.g. "
+    "LB/WS_P1.yaml",
+    DEFINITION: f"pass a two-letter code (LB), or a definition file under {WORK_MOUNT} "
+    f"(<CODE>/definition.yaml), /{SCENARIOS}/ or /{EXAMPLES}/",
+}
+DRAFT_NEXT = (
+    "stop and report: the draft lints clean; the owner copies it to "
+    f"/{SCENARIOS}/{{code}}.yaml, and plan {{code}} works only after that"
+)
+_CODE = re.compile(r"[A-Za-z]{2}")  # a two-letter code, as lint_definition takes it
+_SPEC = re.compile(r"([A-Z]{2})-(\d)-([A-Z]{2}(?:-[A-Z]+)?)_record_params")  # a built spec
+_SLOT_FILE = re.compile(r"(\w+)/([\w-]+)_P([23])\.yaml")  # a P2 or P3 candidate
+_UNREADABLE = re.compile(r"(?s)(?P<head>.*?): cannot read(?P<what> the candidate)? \((?P<why>.*)\)")
+_MARK = re.compile(r"line (\d+), column (\d+)")
 # Kit tools change caches and files and the light checker reloads modules, so calls run one
 # at a time even when the model asks for several at once.
 _LOCK = threading.Lock()
@@ -84,32 +111,141 @@ def split_doc(doc: str) -> tuple[str, dict[str, str]]:
     return _paragraphs(body), args
 
 
+class Refused(ValueError):
+    """A path argument the wrapper does not hand to the kit; ``next`` says what to pass."""
+
+    def __init__(self, message: str, next: str):
+        super().__init__(message)
+        self.next = next
+
+
+def _hidden(parts: Iterable[str]) -> bool:
+    return any(p in (".git", ".venv") or p.startswith(".env") for p in parts)
+
+
+def _inside(path: Path, root: Path) -> bool:
+    return path == root or path.is_relative_to(root)
+
+
 @dataclass(frozen=True)
 class Paths:
-    """The workspace root and the repository root the file tools show at ``/``."""
+    """The workspace root, the repository root the file tools show at ``/`` and the configured
+    definitions folder (``None``: the kit's default, read when a tool runs)."""
 
     work: Path
     repo: Path
+    scenarios: Path | None = None
 
-    def to_kit(self, value: str) -> str:
-        """A path argument as the kit takes it (see the module docstring)."""
-        text = str(value).strip()
-        if ".." in Path(text).parts:
-            raise ValueError(f"{text}: '..' is not allowed in a path")
+    def roots(self, kind: str) -> list[Path]:
+        """The folders a ``kind`` path may lead into, workspace first, as absolute paths."""
+        roots = [self.work]
+        if kind == DEFINITION:
+            configured = kit.scenarios_dir(self.scenarios)
+            roots += [self.repo / SCENARIOS, Path(configured), self.repo / EXAMPLES]
+        return [Path(os.path.abspath(r)) for r in roots]
+
+    def show(self, path: Path) -> str:
+        """A host path as the file tools show it."""
+        for root, mount in ((self.work, WORK_MOUNT), (self.repo, "/")):
+            if _inside(path, root):
+                return mount + path.relative_to(root).as_posix()
+        return str(path)
+
+    def locate(self, text: str) -> Path:
+        """The host path a path argument names, before any check."""
         for prefix in (WORK_MOUNT, WORK_MOUNT.lstrip("/")):
             if text == prefix.rstrip("/"):
-                return str(self.work)
+                return self.work
             if text.startswith(prefix):
-                return str(self.work / text[len(prefix) :])
-        if not text.startswith("/"):
-            # A code or a repository path stays as it is; a workspace path is made absolute,
-            # since lint_definition reads relative paths against the default workspace.
-            return str(self.work / text) if (self.work / text).is_file() else text
-        real = Path(text)
-        for root in (self.work, self.repo):
-            if real.resolve().is_relative_to(root.resolve()):
-                return text
-        return str(self.repo / text.lstrip("/"))
+                return self.work / text[len(prefix) :]
+        if text.startswith("/"):
+            real = Path(text)  # a host path the kit printed, else a path under /
+            if any(_inside(real, r) for r in (self.work, self.repo, *self.roots(DEFINITION))):
+                return real
+            return self.repo / text.lstrip("/")
+        for base in (self.work, self.repo):
+            if (base / text).exists():
+                return base / text
+        return self.work / text
+
+    def to_kit(self, value: str, kind: str = CANDIDATE) -> str:
+        """A path argument as the kit takes it: a two-letter code as given (``DEFINITION``),
+        else the absolute path of a file it may read. Raises ``Refused`` otherwise."""
+        text = str(value).strip()
+        if kind == DEFINITION and _CODE.fullmatch(text):
+            return text
+        if not text:
+            raise Refused(f"no path given for the {kind}", NEXT[kind])
+        if ".." in Path(text).parts:
+            raise Refused(f"{text}: '..' is not allowed in a path", NEXT[kind])
+        if _hidden(Path(text).parts):
+            raise Refused(f"{text}: .git, .venv and .env files are not readable", NEXT[kind])
+        path = Path(os.path.abspath(self.locate(text)))
+        roots = self.roots(kind)
+        root = next((r for r in roots if _inside(path, r)), None)
+        real = path.resolve()
+        real_root = next((r.resolve() for r in roots if _inside(real, r.resolve())), None)
+        if root is None or real_root is None:
+            where = (
+                f"outside {WORK_MOUNT}" if kind == CANDIDATE else "outside the definition folders"
+            )
+            what = "a link to a file " if root is not None else ""
+            raise Refused(f"{text} is {what}{where}: nothing was read", self._next(kind, real))
+        if _hidden(path.relative_to(root).parts) or _hidden(real.relative_to(real_root).parts):
+            raise Refused(f"{text}: .git, .venv and .env files are not readable", NEXT[kind])
+        if kind == CANDIDATE and not real.is_file():
+            raise Refused(f"no candidate file {self.show(path)}", self._missing(path, root))
+        return str(path)
+
+    def in_work(self, value: str) -> bool:
+        """Whether a ``to_kit`` result is a file in the workspace (not a code)."""
+        return Path(value).is_absolute() and _inside(Path(value).resolve(), self.work.resolve())
+
+    def _next(self, kind: str, path: Path) -> str:
+        """What to pass instead of a refused path: for a built spec, the workspace candidate
+        it comes from."""
+        m = _SPEC.fullmatch(path.stem)
+        if kind == CANDIDATE and m:
+            code, slot, cell = m.groups()
+            if slot in ("5", "8"):
+                return f"measure {code}/{cell}_P1.yaml: build makes the P{slot} spec from P1"
+            return f"measure {code}/{cell}_P{slot}.yaml, the candidate this spec was built from"
+        return NEXT[kind]
+
+    @staticmethod
+    def _missing(path: Path, work: Path) -> str:
+        """The next step for a candidate the workspace does not hold."""
+        rel = path.relative_to(work).as_posix()
+        m = _SLOT_FILE.fullmatch(rel)
+        if m and (work / m[1] / f"{m[2]}_P1.yaml").is_file():
+            return f"derive {m[1]} {m[2]} P{m[3]}, then measure {rel}"
+        folder = path if path.is_dir() else path.parent
+        files = [f for f in folder.glob("*_P*.yaml") if _inside(f.resolve(), work.resolve())]
+        have = sorted(f.relative_to(work).as_posix() for f in files)
+        if have:
+            return "pass a candidate that exists: " + ", ".join(have[:12])
+        return "run plan or unpack for the scenario first, then pass <CODE>/<CELL>_P1.yaml"
+
+    def clean(self, value: Any) -> Any:
+        """A tool result for the model: host paths shown as the file tools show them, and no
+        text of a file outside the workspace in a "cannot read" error."""
+        if isinstance(value, dict):
+            return {k: self.clean(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [self.clean(v) for v in value]
+        if not isinstance(value, str):
+            return value
+        m = _UNREADABLE.fullmatch(value)
+        if m:
+            path = Path(m["head"].rsplit(": ", 1)[-1])
+            if not (path.is_absolute() and _inside(path.resolve(), self.work.resolve())):
+                marks = _MARK.findall(m["why"])
+                where = f"not valid YAML at line {marks[-1][0]}, column {marks[-1][1]}"
+                why = where if marks else "not a readable YAML file"
+                value = f"{m['head']}: cannot read{m['what'] or ''} ({why}; text not shown)"
+        for root, mount in ((self.work, WORK_MOUNT), (self.repo, "/")):
+            value = re.sub(re.escape(str(root)) + r"(?![\w-]|\.\w)/?", mount, value)
+        return value
 
 
 def _error(message: str, next: str) -> str:
@@ -143,7 +279,7 @@ def make_tool(
     for p in params:
         text = arg_docs.get(p.name, "")
         if p.name in PATH_ARGS:
-            text += PATH_NOTE
+            text += PATH_NOTE[PATH_ARGS[p.name]]
         default = ... if p.default is inspect.Parameter.empty else p.default
         fields[p.name] = (p.annotation, Field(default, description=text.strip() or None))
     schema = create_model(f"{name}_args", **fields)
@@ -152,16 +288,23 @@ def make_tool(
 
     def run(**kwargs: Any) -> str:
         try:
-            for key in PATH_ARGS:
+            draft = False  # a definition drafted in the workspace, not yet in the scenarios
+            for key, kind in PATH_ARGS.items():
                 if kwargs.get(key) is not None:
-                    kwargs[key] = paths.to_kit(kwargs[key])
+                    kwargs[key] = paths.to_kit(kwargs[key], kind)
+                    draft = kind == DEFINITION and paths.in_work(kwargs[key])
             with _LOCK:
                 result = fn(**kwargs, **bound)
             if isinstance(result, dict) and "workspace" in result:
                 result["workspace"] = WORK_MOUNT.rstrip("/")
-            return json.dumps(result)
+            if draft and result.get("ok"):
+                result["next"] = DRAFT_NEXT.format(code=result.get("code") or "<CODE>")
+            return json.dumps(paths.clean(result))
+        except Refused as e:
+            return _error(str(e), e.next)
         except Exception as e:  # noqa: BLE001 - a tool result, never a traceback
-            return _error(f"{type(e).__name__}: {e}", f"check the arguments of {name}")
+            message = paths.clean(f"{type(e).__name__}: {e}")
+            return _error(message, f"check the arguments of {name}")
 
     return StructuredTool.from_function(
         func=run,
@@ -182,7 +325,9 @@ def make_tools(
     the kit's workspace (``SCENARIO_KIT_WORK`` or ``benchmark/work``), ``repo_root`` to the
     repository that holds the kit, ``scenarios`` to the kit's default definitions folder."""
     paths = Paths(
-        work=Path(work_dir or kit.workspace()).resolve(), repo=Path(repo_root or kit.REPO).resolve()
+        work=Path(work_dir or kit.workspace()).resolve(),
+        repo=Path(repo_root or kit.REPO).resolve(),
+        scenarios=Path(scenarios).resolve() if scenarios else None,
     )
     wanted = list(kit.TOOLS) if names is None else list(names)
     unknown = [n for n in wanted if n not in kit.TOOLS]

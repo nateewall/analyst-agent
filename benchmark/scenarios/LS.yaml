@@ -27,6 +27,8 @@ key_dial:
   bad_side: below
   healthy: 0.165          # 10% past the line
   near_miss: [0.165, 0.195]
+  # _sr draws savings_rate() itself (match and HSA included) in every cell's P1
+  helper: {WS: _sr, WM: _sr, PS: _sr, PM: _sr}
 isolation: "savings_rate() >= 0.165"
 opportunities:
   - action: raise_savings

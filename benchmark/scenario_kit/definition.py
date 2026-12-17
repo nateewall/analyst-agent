@@ -67,6 +67,9 @@ _BANNED_NODES = {
     ast.Yield: "yield",
     ast.YieldFrom: "yield",
 }
+# targets key that lists the side tests (checker tests that ride along, never leak)
+SIDE_TESTS_KEY = "side_tests"
+_HELPER = re.compile(r"_[A-Za-z0-9_]+")
 _YEAR = re.compile(r"([a-z_0-9]+)(?:\s*[+-]\s*\d+)?")
 _CATALOG = re.compile(r"[a-z0-9][a-z0-9_.-]*\.md")
 # references/ files build.py reads in their own format, never as a definition's catalog
@@ -118,13 +121,27 @@ class KeyDial(_Model):
     near_miss: list[float] = Field(min_length=2, max_length=2)
     note: str | None = None
     # The candidate helper that draws this number in the dial's own units (``_dial_save`` in
-    # the cell templates). The harness's healthy twin redraws it from ``near_miss``.
-    helper: str | None = None
+    # the cell templates): one name for every cell, or a mapping cell -> name for cells that
+    # draw it differently (a cell left out has none). The harness's healthy twin redraws it
+    # from ``near_miss``; see helper_for().
+    helper: str | dict[str, str] | None = None
 
     def is_bad(self, value: float) -> bool:
         if self.bad_side == "below":
             return value < self.line or (self.line_is_bad and value == self.line)
         return value > self.line or (self.line_is_bad and value == self.line)
+
+    def helper_for(self, cell: str | None) -> str | None:
+        """The key-dial helper in one cell: ``helper`` when it is one name, else the mapping's
+        entry for the cell (None when the cell is not listed, or no cell is given)."""
+        if isinstance(self.helper, dict):
+            return self.helper.get(cell) if cell is not None else None
+        return self.helper
+
+    def margin(self) -> float:
+        """How far past the line the definition holds the dial healthy: ``|line - healthy|``
+        (0 when the healthy value is the line itself)."""
+        return abs(self.line - self.healthy)
 
 
 class Opportunity(_Model):
@@ -201,7 +218,9 @@ class Definition(_Model):
     slots: Slots = Slots()
     cell_options: dict[str, CellOptions] = {}
     composites: list[Composite] = []
-    targets: dict[str, dict[str, float]] = {}
+    # {slot: {key: share}} over the harness defaults, and ``side_tests``: the checker tests
+    # reported as riding along instead of leaking (default harness.SIDE_TESTS).
+    targets: dict[str, dict[str, float] | list[str]] = {}
     levels: list[Level] = []
     heir_rate: float = 0.24
     source: str | None = Field(default=None, exclude=True)  # the file it was loaded from
@@ -223,6 +242,12 @@ class Definition(_Model):
         return self
 
     # ------------------------------------------------------------ build settings
+    def side_tests(self) -> list[str] | None:
+        """``targets.side_tests`` when the definition sets it, else None (the harness's
+        default)."""
+        tests = self.targets.get(SIDE_TESTS_KEY)
+        return list(tests) if isinstance(tests, list) else None
+
     def catalog_file(self) -> str:
         """The file name, in the skill's ``references/``, of the catalog that holds this
         scenario's cell and composite blocks: ``catalog``, else ``<id>.md``."""
@@ -494,11 +519,26 @@ def lint(defn: Definition, others=()) -> dict:
             errors.append(f"code: {defn.code} is also defined in {o.source}")
         if o.id == defn.id:
             errors.append(f"id: {defn.id} is also used by {o.code} ({o.source})")
+    # check_output.py's hard-coded CLAIMS stay authoritative; a code it does not hard-code is
+    # accepted from the definition file itself (as this id, after the hard-coded claims)
     validator = validator_claims()
-    if validator.get(defn.code) != defn.id:
+    hard = validator.get(defn.code)
+    owner = next((c for c, i in validator.items() if i == defn.id and c != defn.code), None)
+    if hard is not None and hard != defn.id:
+        errors.append(
+            f"code: scripts/check_output.py hard-codes {defn.code} as {hard}, not {defn.id}; "
+            f"set id: {hard} or choose another code"
+        )
+    if owner is not None and defn.id not in claims.values():
+        errors.append(
+            f"id: scripts/check_output.py hard-codes {defn.id} as {owner}; "
+            f"set code: {owner} or choose another id"
+        )
+    if hard is None and owner is None:
         warnings.append(
-            f"code: scripts/check_output.py does not list {defn.code} as {defn.id}; "
-            "built specs fail validation until it does"
+            f"code: scripts/check_output.py does not list {defn.code}; it accepts {defn.code} "
+            f"as {defn.id} from this definition file while the file is in benchmark/scenarios "
+            "(the folder build reads)"
         )
 
     if defn.catalog is not None and (
@@ -563,10 +603,16 @@ def lint(defn: Definition, others=()) -> dict:
     for v in (lo, hi):
         if kd.is_bad(v):
             errors.append(f"key_dial.near_miss: {v:g} sits on the bad side ({side})")
-    if kd.helper is not None and not re.fullmatch(r"_[A-Za-z0-9_]+", kd.helper):
-        errors.append(
-            f"key_dial.helper: {kd.helper!r} is not a range-spec helper name (one starting with _)"
-        )
+    helpers = kd.helper.items() if isinstance(kd.helper, dict) else [(None, kd.helper)]
+    for cell, name in helpers:
+        where = "key_dial.helper" + (f".{cell}" if cell is not None else "")
+        if name is not None and not _HELPER.fullmatch(str(name)):
+            errors.append(
+                f"{where}: {name!r} is not a range-spec helper name (one starting with _)"
+            )
+        if cell is not None and cell not in defn.cells:
+            # a copied definition narrowed to fewer cells keeps a harmless, unused entry
+            warnings.append(f"{where}: ignored, {cell} is not in cells ({', '.join(defn.cells)})")
 
     # opportunities and label entries
     for where, opp in defn._all_opportunities():
@@ -619,8 +665,19 @@ def lint(defn: Definition, others=()) -> dict:
 
     # targets, levels, heir rate
     for slot, target in defn.targets.items():
+        if slot == SIDE_TESTS_KEY:
+            if not isinstance(target, list):
+                errors.append(f"targets.{slot}: expected a list of checker test ids")
+                continue
+            for t in target:
+                if t not in ids:
+                    errors.append(f"targets.{slot}: {t!r} is not a checker test or scenario id")
+            continue
         if slot not in SLOTS:
-            errors.append(f"targets.{slot}: not a slot ({', '.join(SLOTS)})")
+            errors.append(f"targets.{slot}: not a slot ({', '.join(SLOTS)} or {SIDE_TESTS_KEY})")
+        if not isinstance(target, dict):
+            errors.append(f"targets.{slot}: expected a mapping of target keys to shares")
+            continue
         for key, v in target.items():
             if key not in TARGET_KEYS:
                 errors.append(f"targets.{slot}.{key}: unknown ({', '.join(sorted(TARGET_KEYS))})")
