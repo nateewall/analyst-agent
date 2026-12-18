@@ -451,6 +451,7 @@ def owl_engines(settings: object | None = None) -> Engines:
         contract_version=ENGINE_CONTRACT_VERSION,
         counterfactual=OwlCounterfactualEngines(cores, version, simulator_version),
         planning_date=day.isoformat() if day else None,
+        replay_rules="owl_replay",
     )
 
 

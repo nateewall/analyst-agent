@@ -30,6 +30,7 @@ What the checks do not read, and leave to the judge stage: whether a meaning is 
 and a label reworded beyond its first word.
 """
 
+import functools
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -37,7 +38,7 @@ from typing import Any
 
 from ..contracts import Claim, ExplanationPacket, Frozen, Requirement
 
-GUARD_POLICY_VERSION = "placeholder-2"
+GUARD_POLICY_VERSION = "placeholder-3"
 
 # Placeholder vocabulary table: severity and certainty words the agent may not use.
 BANNED_WORDS = (
@@ -261,6 +262,7 @@ def mentions(t: str) -> list[Mention]:
     return out
 
 
+@functools.lru_cache(maxsize=4096)
 def _figure_key(display: str) -> tuple[float, str] | None:
     found = mentions(canon(display))
     return (found[0].value, found[0].unit) if found else None
@@ -270,7 +272,12 @@ def _figure_key(display: str) -> tuple[float, str] | None:
 
 # A sentence ends at ". " only when the dot is not inside a number; a line break ends one.
 _SENT_SPLIT = re.compile(r"(?<!\d)[.!?]+(?=\s|$)|(?<=\d)\.(?=\s+[A-Z])|\n+")
-_SEGMENT_SPLIT = re.compile(r";|,?\s+\b(?:but|while|whereas|although|though|however)\b|\s+-\s+", I)
+# The whitespace before a joining word starts at a comma or after a non-space, so a long
+# run of blanks is not searched once per blank.
+_SEGMENT_SPLIT = re.compile(
+    r";|(?:,\s+|(?<![\s,])\s+)\b(?:but|while|whereas|although|though|however)\b|(?<!\s)\s+-\s+",
+    I,
+)
 
 
 def _spans(t: str, splitter: re.Pattern) -> list[tuple[int, int]]:
@@ -1581,12 +1588,22 @@ def _plan_attribution(t: str, sayable: list[Claim], packet: ExplanationPacket) -
         pair(m, 1, 2, "optimized", "to/from")
     for m in re.finditer(rf"{fig}\s+(?:for|under|in|on|with|of) the {plan} plan\b", t, I):
         single(m, 1, _PLAN_ROLE[m.group(2).lower()], "after")
-    before = rf"\bthe {plan} plan(?:'s)?:?((?:\s+(?!from\b|to\b)[A-Za-z',]+){{0,6}}):?\s+{fig}"
+    # Within a line: a bullet's figure is not tied to the plan that ends the line before.
+    before = (
+        rf"\bthe {plan} plan(?:'s)?[:,]?((?:[^\S\n]+(?!from\b|to\b)[A-Za-z',]+){{0,6}}):?"
+        rf"[^\S\n]+{fig}"
+    )
     for m in re.finditer(before, t, I):
         if re.search(r"\b(?:from|to|against|versus|vs|compared)\b", m.group(2), I):
             continue
+        # A joining word starts another clause ("the base plan, though severity is 5.5%").
+        if re.search(r"\b(?:but|while|whereas|although|though|however)\b", m.group(2), I):
+            continue
         ahead = t[max(0, m.start() - 20) : m.start()]
         if re.search(r"\bthan\s+(?:under\s+|for\s+|in\s+|with\s+|on\s+)?$", ahead, I):
+            continue
+        # A count of years ("in 11 of 11 years") is a part of the figure before it.
+        if re.match(r"\s+of\s+[\d,]+\s+(?:years?|paths?)\b", t[m.end(3) :], I):
             continue
         single(m, 3, _PLAN_ROLE[m.group(1).lower()], "before")
     # "Base plan: 40.6%", "Optimized - 41.8%", "41.8% (optimized)".
@@ -1745,29 +1762,73 @@ def _result_first(t: str, lower: str, packet: ExplanationPacket) -> GuardCheck:
     return GuardCheck(name="result_first", passed=ok)
 
 
-def output_guard(
-    text: str, packet: ExplanationPacket, caller_text: tuple[str, ...] = ()
-) -> GuardDecision:
-    """The strict decision on ``text``, with the lenient one beside it."""
-    rewrites: dict[str, int] = {}
-    t = canon(text or "", rewrites)
-    lower = t.lower()
-    sayable = [c for c in packet.claims if c.tag != "never_say"]
-    must = list(packet.tagged("must_say"))
-    banned = [w for w in BANNED_WORDS if w in lower]
-    relayed = [
-        x for x in caller_text if len(x.strip()) >= _MIN_RELAY_LENGTH and x.strip().lower() in lower
+def _merged(name: str, parts: list[GuardCheck], extra: list[dict] | None = None) -> GuardCheck:
+    """One check from its reading of each section and of the text outside them."""
+    items = tuple(i for c in parts for i in c.items) + tuple(extra or ())
+    detail = ", ".join(c.detail for c in parts if c.detail)
+    return GuardCheck(
+        name=name, passed=not items and all(c.passed for c in parts), detail=detail, items=items
+    )
+
+
+def _phase_checks(
+    t: str, lower: str, packet: ExplanationPacket, sayable: list[Claim], must: list[Claim]
+) -> tuple[GuardCheck, ...]:
+    """Placeholder-3 on a packet with phase claims: the changed checks read by section,
+    then the six new ones (`guard_phases`)."""
+    from . import guard_phases as P
+
+    phases = P.phase_claims(sayable)
+    secs = P.find_sections(t, packet, sayable)
+    regions = P._regions(t, secs, sayable)
+
+    provenance = _number_provenance(P.mask_phase_labels(t, phases), sayable)
+    ranges = [
+        {"number": text, "at": at, "reason": "not a span"} for text, at in P.year_ranges(t, sayable)
     ]
-    checks = (
-        GuardCheck(name="not_empty", passed=bool(t.strip())),
-        _number_provenance(t, sayable),
-        _must_say_present(t, must),
+    provenance = _merged("number_provenance", [provenance], ranges)
+
+    must_check = _Check("must_say_present")
+    for claim in must:
+        if claim.kind == "phase":
+            missing, unmet, absent = P.must_say_in_sections(t, claim, secs)
+        else:
+            missing = [a for a in claim.anchors if not _present(t, a)]
+            unmet = [r.name for r in claim.requires if not requirement_met(t, r)]
+            absent = False
+        if missing or unmet or absent:
+            item = dict(claim=claim.claim_id, kind=claim.kind, anchors=missing, requires=unmet)
+            if absent:
+                item["section"] = "missing"
+            item["strict_only"] = not missing and not absent and unmet == ["none_remain"]
+            must_check.fail(**item)
+    bridged = P.mask_bridge(t, secs)
+    # Inside a section, a figure its phase claim holds is judged by its line's direction
+    # (`line_directions`), not by a plan-level claim that holds the same value.
+    direction = _merged(
+        "direction_words",
+        [
+            _direction_words(P.mask_bridge(P.mask_own_figures(text, scope[0]), secs), scope, packet)
+            if scope[0].kind == "phase"
+            else _direction_words(P.mask_bridge(text, secs), scope, packet)
+            for text, scope in regions
+        ],
+        P.line_directions(t, secs, sayable, packet),
+    )
+    attribution = _merged(
+        "plan_attribution", [_plan_attribution(text, scope, packet) for text, scope in regions]
+    )
+    banned = [w for w in BANNED_WORDS + P.RISK_WORDS if w in lower]
+    banned += [f"bare {w}" for w in P.bare_risk(t, sayable, packet)]
+    return (
+        provenance,
+        must_check.done(", ".join(i["claim"] for i in must_check.items)),
         _forbidden_phrases(t, sayable),
         _never_say_absent(lower, packet),
-        _threshold_language(t),
-        _status_words(t, packet),
-        _direction_words(t, sayable, packet),
-        _plan_attribution(t, sayable, packet),
+        _threshold_language(P.mask_bracket_law(t)),
+        _status_words(bridged, packet),
+        direction,
+        attribution,
         _options(t, packet),
         _result_first(t, lower, packet),
         GuardCheck(
@@ -1776,8 +1837,60 @@ def output_guard(
             detail=", ".join(banned),
             items=tuple({"word": w} for w in banned),
         ),
-        GuardCheck(name="no_caller_relay", passed=not relayed),
+        P.phase_scope(t, secs, sayable),
+        P.cause_words(t, secs, sayable),
+        P.valence_words(t, secs, sayable, packet),
+        P.tag_scope(t, secs, sayable, packet),
+        P.measure_binding(t, secs, sayable, packet),
+        P.label_words(t, secs, sayable),
     )
+
+
+def output_guard(
+    text: str, packet: ExplanationPacket, caller_text: tuple[str, ...] = ()
+) -> GuardDecision:
+    """The strict decision on ``text``, with the lenient one beside it. A packet with
+    phase claims is read by section (`guard_phases`); one without is judged as
+    placeholder-2 judged it."""
+    rewrites: dict[str, int] = {}
+    t = canon(text or "", rewrites)
+    lower = t.lower()
+    sayable = [c for c in packet.claims if c.tag != "never_say"]
+    must = list(packet.tagged("must_say"))
+    relayed = [
+        x for x in caller_text if len(x.strip()) >= _MIN_RELAY_LENGTH and x.strip().lower() in lower
+    ]
+    relay = GuardCheck(name="no_caller_relay", passed=not relayed)
+    if any(c.kind == "phase" and c.span for c in sayable):
+        found = _phase_checks(t, lower, packet, sayable, must)
+        checks = (
+            GuardCheck(name="not_empty", passed=bool(t.strip())),
+            *found[:11],
+            relay,
+            *found[11:],
+        )
+    else:
+        banned = [w for w in BANNED_WORDS if w in lower]
+        checks = (
+            GuardCheck(name="not_empty", passed=bool(t.strip())),
+            _number_provenance(t, sayable),
+            _must_say_present(t, must),
+            _forbidden_phrases(t, sayable),
+            _never_say_absent(lower, packet),
+            _threshold_language(t),
+            _status_words(t, packet),
+            _direction_words(t, sayable, packet),
+            _plan_attribution(t, sayable, packet),
+            _options(t, packet),
+            _result_first(t, lower, packet),
+            GuardCheck(
+                name="vocabulary",
+                passed=not banned,
+                detail=", ".join(banned),
+                items=tuple({"word": w} for w in banned),
+            ),
+            relay,
+        )
     return GuardDecision(
         passed=all(c.passed for c in checks),
         policy_version=GUARD_POLICY_VERSION,

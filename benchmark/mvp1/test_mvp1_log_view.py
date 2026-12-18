@@ -1,7 +1,11 @@
 """The log viewer: text alignment, claim matching, guard pins, and a page over a real log.
 
 The page-level tests run six records through Owl with the offline faulty policy (one
-record per fault, no model call), so they skip when Owl is not installed.
+record per fault, no model call), so they skip when Owl is not installed. That log is
+written with packet 1, as the paid slice of 2026-12-14 was (the Owl engines with no
+replay rules named), since the viewer must still load such a log; a short packet-2 log
+checks what build step 6 changed (the six new checks, the code-written reply with its
+table). The viewer's packet-2 pages are build step 7.
 """
 
 from __future__ import annotations
@@ -18,11 +22,11 @@ import pytest
 
 from analyst_agent.contracts import ExplanationPacket
 from analyst_agent.explain import guard as G
-from analyst_agent.explain.render import plain_render, standard_honest_reply
+from analyst_agent.explain.render import code_written_prose, plain_render, standard_honest_reply
 from analyst_agent.harness.run import guard_record
 from analyst_agent.logs import read_log
 from analyst_agent.weaknesses import interim as I
-from benchmark.mvp1 import baseline
+from benchmark.mvp1 import baseline, guard_seeds
 from benchmark.mvp1 import log_view as V
 
 # One record per fault, in `baseline.FAULTS` order (a run gives record i fault i % 6).
@@ -142,6 +146,10 @@ def test_the_code_written_reply_is_an_exact_join_of_the_statements():
     assert V.claim_spans("One.  Two words.", claims) is None
     assert V.claim_spans("One. Two words. Extra.", claims) is None
     assert V.claim_spans("", []) == {}
+    # Packet 2's: a blank line between statements, then the phase table.
+    two = "One.\n\nTwo words.\n\n| table |"
+    assert V.claim_spans(two, claims, "\n\n", "\n\n| table |") == {"a": (0, 4), "b": (6, 16)}
+    assert V.claim_spans(two, claims, "\n\n") is None
 
 
 def test_the_word_diff_shows_kept_added_and_left_out_words():
@@ -275,6 +283,17 @@ CHECKS = (
     "vocabulary",
     "no_caller_relay",
 )
+# Placeholder-3 on a packet with phases (packet 2): the first eleven, no_caller_relay,
+# then six more.
+PHASE_CHECKS = (
+    *CHECKS,
+    "phase_scope",
+    "cause_words",
+    "valence_words",
+    "tag_scope",
+    "measure_binding",
+    "label_words",
+)
 
 
 def test_every_guard_check_has_words_for_its_items(faulty_log):
@@ -284,8 +303,8 @@ def test_every_guard_check_has_words_for_its_items(faulty_log):
         if r.kind == "reply_attempt"
         for c in (r.body.get("guard") or {}).get("checks", [])
     }
-    assert names == set(CHECKS)  # the guard's 13 checks, as logged
-    for name in CHECKS:
+    assert names == set(CHECKS)  # the guard's 13 checks on packet 1, as logged
+    for name in PHASE_CHECKS:
         assert not V.describe(name, {}).startswith("{")
     for r in read_log(faulty_log):
         if r.kind != "reply_attempt":
@@ -309,11 +328,81 @@ def test_every_guard_check_has_words_for_its_items(faulty_log):
 
 @pytest.fixture(scope="module")
 def faulty_log(tmp_path_factory):
+    """A packet-1 log: the Owl engines with no replay rules named are served packet 1.
+    The workers are forked, so they keep the patched engines."""
     pytest.importorskip("owlplanner")
     out = tmp_path_factory.mktemp("view")
-    summary = baseline.run("v", policy="faulty", ids=IDS, workers=3, out_dir=out, argv=[])
+    with pytest.MonkeyPatch.context() as mp:
+        owl = baseline._engines
+        mp.setattr(baseline, "_engines", lambda: dataclasses.replace(owl(), replay_rules=None))
+        summary = baseline.run("v", policy="faulty", ids=IDS, workers=3, out_dir=out, argv=[])
     assert summary["run"] == len(IDS)
-    return out / "v.jsonl"
+    log = out / "v.jsonl"
+    assert {r.manifest.packet for r in read_log(log)} == {"1"}
+    return log
+
+
+@pytest.fixture(scope="module")
+def packet_2_log(tmp_path_factory):
+    """The first three faults (a plain reply, a status flipped, a figure changed) on
+    packet 2, as the harness now serves the Owl engines."""
+    pytest.importorskip("owlplanner")
+    out = tmp_path_factory.mktemp("view2")
+    summary = baseline.run("v2", policy="faulty", ids=IDS[:3], workers=3, out_dir=out, argv=[])
+    assert summary["run"] == 3
+    return out / "v2.jsonl"
+
+
+def test_a_packet_2_log_loads_with_its_reply_and_words_for_every_item(packet_2_log):
+    records = read_log(packet_2_log)
+    assert {r.manifest.packet for r in records} == {"2.4"}
+    names = {
+        c["name"]
+        for r in records
+        if r.kind == "reply_attempt"
+        for c in (r.body.get("guard") or {}).get("checks", [])
+    }
+    assert names == set(PHASE_CHECKS)
+    for r in records:
+        if r.kind != "reply_attempt":
+            continue
+        assert r.body["table"].startswith("| |")
+        labels = {c["claim_id"]: c.get("label") for c in r.body["packet"]["claims"]}
+        for check in r.body["guard"]["checks"]:
+            for item in check.get("items") or []:
+                said = V.describe(check["name"], item, labels.get(item.get("claim")))
+                assert "None" not in said and not said.startswith("{"), (check["name"], item)
+    data = V.view_log(records, source=packet_2_log.name)
+    outcomes = {row["plan_id"]: row["outcome"] for row in data["list"]}
+    assert outcomes == dict(zip(IDS[:3], OUTCOMES[:3], strict=True))
+    for group in V.requests(records):
+        # The code-written reply, rebuilt or as sent: the prose, then the table, exactly.
+        table = group["by"][("reply_attempt", None, None)]["table"]
+        plan = _plan(data, group["plan_id"])
+        assert plan["code_rebuild_matches"] and plan["code_exact"], plan["plan_id"]
+        assert plan["code_text"].endswith("\n\n" + table)
+
+
+def test_every_seeded_phase_error_gets_words_for_its_items_and_a_page(packet_2_log):
+    """Each canary seed on the packet-2 log's plans, guarded and logged as the harness
+    does: every failed item reads in words, and the plan's page still builds."""
+    seen = set()
+    for plan_id in IDS[:3]:
+        group, packet = _answered(packet_2_log, plan_id)
+        labels = {c.claim_id: c.label for c in packet.claims}
+        text = code_written_prose(packet)
+        for name, (seed, _checks) in guard_seeds.SEEDS.items():
+            seeded = seed(text, packet)
+            if seeded is None or seeded == text:
+                continue
+            view, decision = _reguard(group, seeded)
+            assert not decision.passed and view["claims"], name
+            for check in guard_record(decision)["checks"]:
+                for item in check.get("items") or []:
+                    said = V.describe(check["name"], item, labels.get(item.get("claim")))
+                    assert "None" not in said and not said.startswith("{"), (name, item)
+                    seen.add(check["name"])
+    assert set(PHASE_CHECKS[-6:]) <= seen, set(PHASE_CHECKS[-6:]) - seen
 
 
 @pytest.fixture(scope="module")

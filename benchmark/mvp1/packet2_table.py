@@ -1,12 +1,13 @@
-"""Packet 2, its code-written reply and the phase table on every MVP1 record (cashflow
-phases, build step 5), measured beside packet 1 and not served.
+"""Packet 2, its code-written reply and the phase table on every MVP1 record, as the
+harness serves them (cashflow phases, build step 5; served from build step 6).
 
 Each record runs as the harness runs it: the Owl engines on market set ``loop-v0``, the
 interim weakness library and the scripted policy (no model call), into an in-memory log.
-The harness still builds, guards and sends packet 1. The table takes the comparison and
-the optimize run the harness handed to packet 1's builder, builds packet 2 from them
-with the Owl replay's rule words, renders it and runs guard ``placeholder-2`` on it
-directly. For each answered record it keeps:
+The harness builds packet 2 with the Owl replay's rule words, guards the prose with
+``placeholder-3`` and appends the phase table. The table keeps the packet and the table
+the harness served, builds packet 1 from what the harness handed packet 2's builder (to
+measure what packet 2 adds), and runs the guard on the code-written texts directly. For
+each answered record it keeps:
 
 - the claims by kind and tag, and the phases said must-say and may-say;
 - the prose load: how many numbers the prose must hold, every number in a must-say
@@ -17,9 +18,11 @@ directly. For each answered record it keeps:
 - the sizes: the claims payload a model would be sent (`_claims_payload`, of packet 1
   and of packet 2), the code-written prose, the phase table, the code-written reply
   (the prose, then the table) and the plain prose (every sayable claim in code's words);
-- guard ``placeholder-2``'s strict and lenient decisions on the code-written prose and
-  on the plain prose, with the checks that failed. The table is not judged: the harness
-  appends it after the guard has passed the prose;
+- the guard's strict and lenient decisions on the code-written prose and on the plain
+  prose, with the checks that failed. The table is not judged: the harness appends it
+  after the guard has passed the prose;
+- the canary: each seeded error of `guard_seeds` that fits the plan, with the checks
+  that blocked it and whether one of the checks meant to catch it is among them;
 - a leak scan of the plain prose, the table and the reply: no protected term, nothing
   the guard's ``threshold_language`` check reads as a rule's line, and no single year's
   figure printed in a tagged phase (a one-year span's figures, the amount short in a
@@ -29,16 +32,18 @@ directly. For each answered record it keeps:
   which tag_table's bound check covers;
 - packet 1's sizes and fields (claims by kind and tag, the need, the options, what
   reads worse, each weakness's status and direction) against those the committed
-  `packet_table.json` holds, on the records it holds, kept on each row as it runs.
+  `packet_table.json` holds (packet 1's last record, from before the switch), on the
+  records it holds, kept on each row as it runs.
 
-The guard's failures are the work list for step 6, not a reason to change the reply.
 Writes ``packet2_table.json`` and ``packet2_table.md`` next to this file and exits
-non-zero when a leak is found or packet 1 differs from the committed table.
+non-zero when a leak is found, packet 1 differs from the committed table, a check
+blocks the code-written prose or the plain prose, or a seed fits a plan and none of its
+checks blocks it.
 
     OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.packet2_table --draws 14
     uv run python -m benchmark.mvp1.packet2_table --markdown-only   # rewrite the .md only
 
-No model tokens; about twelve minutes on three workers.
+No model tokens; about twenty minutes on three workers.
 """
 
 from __future__ import annotations
@@ -53,7 +58,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from . import records
+from . import guard_seeds, records
 from .convert import ConvertRefused, record_to_plan
 from .packet_table import _decision, _mmm_cell, _versions_line
 from .phase_table import _deps, _engines
@@ -194,8 +199,8 @@ def _one(rid: str) -> dict:
     import analyst_agent.harness.run as harness
     from analyst_agent import Analyst
     from analyst_agent.agent.llm import _claims_payload
+    from analyst_agent.explain.claims import build_packet
     from analyst_agent.explain.guard import THRESHOLD_LANGUAGE, output_guard
-    from analyst_agent.explain.packet2 import OWL_REPLAY, build_packet2
     from analyst_agent.explain.render import (
         code_written_prose,
         code_written_reply,
@@ -211,35 +216,36 @@ def _one(rid: str) -> dict:
         plan = record_to_plan(records.record(rid), rid, spec=spec).plan
     except ConvertRefused as error:
         return row | {"status": "convert_refused", "note": str(error)}
-    # What the harness hands packet 1's builder, kept as it is handed over.
+    # What the harness hands packet 2's builder, kept as it is handed over.
     handed: dict = {}
-    build = harness.build_packet
+    build = harness.build_packet2
 
     def kept(comparison, **kwargs):
         handed.update(kwargs, comparison=comparison)
         return build(comparison, **kwargs)
 
-    harness.build_packet = kept
+    harness.build_packet2 = kept
     try:
         response = Analyst(_deps()).run(plan)
     finally:
-        harness.build_packet = build
+        harness.build_packet2 = build
     committed = _committed_packet_1()
     row["packet_1_committed"] = rid in committed
     if response.status != "answered":
         return row | {"status": response.reason_code, "note": response.note}
-    first, comparison = response.claims, handed["comparison"]
+    packet, comparison = response.claims, handed["comparison"]
     if comparison != response.comparison:
-        raise AssertionError(f"{rid}: packet 1 was built from another comparison")
-    packet = build_packet2(
+        raise AssertionError(f"{rid}: packet 2 was built from another comparison")
+    table = phase_table(comparison)
+    if response.table != table or not response.text.endswith(f"\n\n{table}"):
+        raise AssertionError(f"{rid}: the reply does not end with the phase table")
+    first = build_packet(
         comparison,
         request_id=handed["request_id"],
-        packet_id=f"{handed['request_id']}-p2",
+        packet_id=handed["packet_id"],
         market_set=handed["market_set"],
         optimization=handed["optimization"],
-        rule_words=OWL_REPLAY,
     )
-    table = phase_table(comparison)
     prose = code_written_prose(packet)
     plain = " ".join(c.statement for c in packet.claims if c.tag != "never_say")
     reply = code_written_reply(packet, table)
@@ -288,6 +294,8 @@ def _one(rid: str) -> dict:
         "packet_1_equal": None if rid not in committed else packet_1 == committed[rid],
         "guard": {name: _decision(d) for name, d in judged.items()},
         "failed_items": {name: _failed_items(d) for name, d in judged.items()},
+        "checks": [c.name for c in judged["prose"].checks],
+        "canary": guard_seeds.run(packet),
         "leaks": {
             "protected": sum(term.lower() in scanned for term in PROTECTED_TERMS),
             "rule_line": sum(bool(p.search(scanned)) for p in THRESHOLD_LANGUAGE),
@@ -425,13 +433,46 @@ def totals(rows: list[dict]) -> dict:
             "equal": sum(r["packet_1_equal"] is True for r in answered),
             "committed": sum(r["packet_1_committed"] for r in rows),
         },
+        "canary": canary(answered),
+    }
+
+
+def canary(answered: list[dict]) -> dict:
+    """Per check, on how many plans the code-written prose and the plain prose pass it;
+    per seed, the checks meant to catch it, on how many plans it fits, on how many one
+    of them blocks it, and every check that blocked it."""
+    checks = list(dict.fromkeys(c for r in answered for c in r["checks"]))
+    seeds = {}
+    for name, (_, meant) in guard_seeds.SEEDS.items():
+        fits = [r["canary"][name] for r in answered if name in r["canary"]]
+        seeds[name] = {
+            "meant": sorted(meant),
+            "applied": len(fits),
+            "caught": sum(f["caught"] for f in fits),
+            "blocked_by": dict(sorted(Counter(c for f in fits for c in f["failed"]).items())),
+            "missed": [
+                r["record_id"]
+                for r in answered
+                if not r["canary"].get(name, {"caught": True})["caught"]
+            ],
+        }
+    return {
+        "checks": {
+            check: {
+                text: sum(check not in r["guard"][text]["failed"] for r in answered)
+                for text in TEXTS
+            }
+            for check in checks
+        },
+        "seeds": seeds,
     }
 
 
 def problems(rows: list[dict]) -> list[str]:
-    """What makes the run fail: a leak, packet 1 unlike the committed table, or a
-    record the committed table answered that is no longer answered. The guard's
-    verdicts are step 6's work list and fail nothing here."""
+    """What makes the run fail: a leak, packet 1 unlike the committed table, a record
+    the committed table answered that is no longer answered, a check that blocks the
+    code-written prose or the plain prose, or a seed that fits a plan and that none of
+    its checks blocks (the adoption rule of build step 6)."""
     out = []
     for r in rows:
         if r["status"] != "answered":
@@ -443,6 +484,14 @@ def problems(rows: list[dict]) -> list[str]:
                 out.append(f"{r['record_id']}: {r['leaks'][name]} {name} leak(s)")
         if r["packet_1_equal"] is False:
             out.append(f"{r['record_id']}: packet 1 differs from the committed packet table")
+        for text in TEXTS:
+            if r["guard"][text]["failed"]:
+                out.append(f"{r['record_id']}: the {text} text fails {r['guard'][text]['failed']}")
+        for name, seed in r["canary"].items():
+            if not seed["caught"]:
+                out.append(
+                    f"{r['record_id']}: seed {name} not caught (blocked by {seed['failed']})"
+                )
     return out
 
 
@@ -464,8 +513,8 @@ def _legend() -> list[str]:
         "may-say. Tagged: phases that name a weakness.",
         "- **Numbers the prose must hold**: every number in a must-say claim's anchors, "
         "and in the texts its required phrases must sit beside, which the guard's "
-        "`must_say_present` requires; a span gives its two years. Packet 1 is what is sent "
-        "today. Packet 2 is split into the plan-level claims (the "
+        "`must_say_present` requires; a span gives its two years. Packet 1 is what was "
+        "sent before build step 6. Packet 2 is split into the plan-level claims (the "
         "headline, the need, what reads worse, the stress claims, the weaknesses, the "
         "disclosures) and those the phases and the roll-up add. Median / 90th percentile "
         "(nearest rank) / most, per plan.",
@@ -476,9 +525,12 @@ def _legend() -> list[str]:
         "code's words), of the phase table code prints, of the code-written reply (the "
         "prose, then the table) and of the plain prose (every sayable claim in code's "
         "words). Min / median / max.",
-        "- **Guard**: guard `placeholder-2`'s strict and lenient decisions on the "
-        "code-written prose and the plain prose. Packet 2 is not served until step 6's "
-        "guard `placeholder-3`; what fails here is its work list.",
+        "- **Guard**: the guard's strict and lenient decisions on the code-written prose and "
+        "the plain prose. A check is switched on only when both pass it on every plan.",
+        "- **Canary**: each planted error is one edit a reworded reply could make to the "
+        "code-written prose; it fits a plan that holds what it edits. Caught: one of the "
+        "checks meant to catch it blocks it. Blocked by: every check that blocked it, over "
+        "the plans it fits. The rule-line check is shown as rule-line wording.",
         "- **Leak scan**: the plain prose, the table and the reply hold no protected term "
         "and nothing the guard reads as stating a rule's line, and a tagged phase prints no "
         "single year's figure (a one-year span, the amount short in a single year, the year "
@@ -489,7 +541,8 @@ def _legend() -> list[str]:
         "- **Packet 1**: the sizes of packet 1's payload, code-written reply and plain "
         "render, and its fields (claims by kind and tag, the need, the options, what reads "
         "worse, each weakness's status and direction), against the committed "
-        "`packet_table.json`, on the records it holds.",
+        "`packet_table.json` (packet 1's last record, from before the switch), on the "
+        "records it holds.",
     ]
 
 
@@ -498,7 +551,16 @@ def _word(passed: bool) -> str:
 
 
 def _counts(d: dict) -> str:
-    return ", ".join(f"{k} {v:,}" for k, v in d.items()) or "none"
+    return ", ".join(f"{_shown(k)} {v:,}" for k, v in d.items()) or "none"
+
+
+# A committed table never prints the word the rule-line check is named by; it is shown
+# by what it reads.
+_SHOWN = {"threshold_language": "rule-line wording"}
+
+
+def _shown(check: str) -> str:
+    return _SHOWN.get(check, check)
 
 
 def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None) -> str:
@@ -508,9 +570,9 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "# Packet 2, its code-written reply and the phase table on each MVP1 record",
         "",
         f"Owl plans pinned to {planning_date}; market set `{MARKET_SET}`; the interim weakness "
-        "library; the scripted policy, so no model was called; packet 2 built beside "
-        "packet 1 with the Owl replay's rule words and not served; written by "
-        "`benchmark/mvp1/packet2_table.py`." + _versions_line(versions),
+        "library; the scripted policy, so no model was called; packet 2 served with the Owl "
+        "replay's rule words; written by `benchmark/mvp1/packet2_table.py`."
+        + _versions_line(versions),
         "",
         *_legend(),
         "",
@@ -566,7 +628,7 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         failed = _counts(g["failed"])
         where = ", ".join(g["records"]) or "none"
         lines.append(
-            f"| Guard `placeholder-2` on the {name} | strict {g['strict']} of {n}, lenient "
+            f"| Guard on the {name} | strict {g['strict']} of {n}, lenient "
             f"{g['lenient']} of {n}; checks failed: {failed}; records: {where} |"
         )
     lines += [
@@ -578,6 +640,27 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         f"| Packet 1 | the same sizes and fields as the committed packet table on "
         f"{p1['equal']} of the {p1['compared']} records it holds ({p1['committed']} "
         "committed) |",
+        "",
+        "## Canary",
+        "",
+        f"Each check on the code-written texts, over the {n} plans:",
+        "",
+        "| Check | Code-written prose passes | Plain prose passes |",
+        "|---|---:|---:|",
+        *(
+            f"| `{_shown(check)}` | {c['prose']} of {n} | {c['plain']} of {n} |"
+            for check, c in t["canary"]["checks"].items()
+        ),
+        "",
+        "Each planted error, on the plans it fits:",
+        "",
+        "| Error | Meant to be caught by | Fits | Caught | Blocked by |",
+        "|---|---|---:|---:|---|",
+        *(
+            f"| {name} | {', '.join(f'`{_shown(c)}`' for c in seed['meant'])} | "
+            f"{seed['applied']} | {seed['caught']} | {_counts(seed['blocked_by'])} |"
+            for name, seed in t["canary"]["seeds"].items()
+        ),
         "",
         "## Records",
         "",
@@ -597,7 +680,7 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
             f"| {r['record_id']} | {ph['total']} ({ph['must_say']}, {ph['tagged']}) | "
             f"{r['claims']['total']} ({r['claims']['must_say']}) | {ld['today']}, {ld['plan']}, "
             f"{ld['added']} | {sz['payload_1']:,}, {sz['payload_2']:,} | {sz['prose']:,} | "
-            f"{sz['table']:,} | {guard} | {', '.join(failed) or 'none'} |"
+            f"{sz['table']:,} | {guard} | {', '.join(map(_shown, failed)) or 'none'} |"
         )
     return "\n".join(lines) + "\n"
 

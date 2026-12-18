@@ -64,6 +64,10 @@ class PlanResponse(Frozen):
     comparison: Comparison | None = None
     claims: ExplanationPacket | None = None
     # Set only after the output guard passes it, or replaced by the code-written reply.
+    # With phases, the prose and then the phase table, which code prints and the guard
+    # does not read.
     text: str | None = None
+    # The phase table alone (Markdown), as appended to ``text``; None without phases.
+    table: str | None = None
     standard_reply_used: bool = False
     run_ids: tuple[str, ...] = ()

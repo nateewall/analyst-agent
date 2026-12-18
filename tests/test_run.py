@@ -178,4 +178,69 @@ def test_a_status_word_that_contradicts_the_comparison_sends_the_code_written_re
     assert "Severe shortfalls: resolved." in response.text
     decision = deps.log.of("guard_decision")[0].body
     assert list(decision["failed"]) == ["status_words"]
-    assert decision["policy_version"] == "placeholder-2"
+    assert decision["policy_version"] == "placeholder-3"
+
+
+# packet 2 served (cashflow phases, build step 6) -------------------------------------
+
+
+def _phased_engines(rules="owl_replay"):
+    """The stub with two yearly rows on each simulation, so the comparison has phases,
+    and the Owl replay's rules named."""
+    from test_llm_policy import _a_year
+
+    class WithYears(StubEngine):
+        def simulate(self, plan, solution, market_set):
+            result = super().simulate(plan, solution, market_set)
+            years = (_a_year(), _a_year(year=2027, plan_year=1, bracket_room=None))
+            return result.model_copy(update={"yearly": years})
+
+    engine = WithYears()
+    return Engines(engine, engine, replay_rules=rules)
+
+
+def test_with_phases_packet_two_is_served_and_the_table_follows_the_guarded_prose():
+    deps = demo_deps(engines=_phased_engines())
+    response = Analyst(deps).run(job_loss_at_58())
+    assert (response.status, response.standard_reply_used) == ("answered", False)
+    assert any(c.kind == "phase" for c in response.claims.claims)
+    assert response.table is not None and response.table.startswith("| | Optimized | Base |")
+    prose = response.text[: -len("\n\n" + response.table)]
+    assert response.text == prose + "\n\n" + response.table
+    # The guard read the prose alone, and passed it.
+    attempt = deps.log.of("reply_attempt")[0].body
+    assert attempt["text"] == prose and attempt["table"] == response.table
+    assert attempt["guard"]["strict"] and attempt["guard"]["policy_version"] == "placeholder-3"
+    assert attempt["guard"]["text_chars"] == len(prose)
+    assert deps.log.of("final_output")[0].body["text"] == response.text
+    # Packet 2 and its claims' version.
+    assert deps.log.of("reply_attempt")[0].manifest.packet == "2.4"
+
+
+def test_a_blocked_wording_of_packet_two_sends_the_code_written_prose_then_the_table():
+    from analyst_agent.explain.render import code_written_reply
+
+    deps = demo_deps(engines=_phased_engines(), policy=FixedWording("The plan is 99% better."))
+    response = Analyst(deps).run(job_loss_at_58())
+    assert response.standard_reply_used
+    assert response.text == code_written_reply(response.claims, response.table)
+    attempt = deps.log.of("reply_attempt")[0].body
+    assert attempt["code_written_because"] == "blocked"
+    assert attempt["code_written_guard"]["strict"]
+
+
+def test_engines_that_name_no_replay_rules_are_served_packet_one():
+    deps = demo_deps(engines=_phased_engines(rules=None))
+    response = Analyst(deps).run(job_loss_at_58())
+    assert response.status == "answered"
+    assert not any(c.kind == "phase" for c in response.claims.claims)
+    # Packet 1 has no phase claims, so no table follows, though the comparison has phases.
+    assert response.comparison.phases and response.table is None
+    assert deps.log.of("reply_attempt")[0].body["table"] is None
+    # And the manifest says so.
+    assert {r.manifest.packet for r in deps.log.records} == {"1"}
+
+
+def test_replay_rules_with_no_words_stop_the_run():
+    with pytest.raises(HarnessError, match="no words for the replay rules"):
+        Analyst(demo_deps(engines=_phased_engines(rules="other"))).run(job_loss_at_58())

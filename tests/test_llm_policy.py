@@ -73,8 +73,10 @@ def test_the_payload_is_compact_and_names_each_claims_kind():
 
     _, model, response = run()
     system, user = model.seen[0]
-    assert PROMPTS_VERSION == "0.3.1"
+    assert PROMPTS_VERSION == "0.4.0"
     assert "Do not state any line, cutoff or level at which a weakness counts." in system.content
+    assert "When the claims include phase claims, code prints a table" in system.content
+    assert "keeps those years in the sentence that gives its figures" in system.content
     payload = json.loads(user.content)
     assert user.content == json.dumps(payload, separators=(",", ":"))
     claims = payload["claims"]
@@ -86,7 +88,8 @@ def test_the_payload_is_compact_and_names_each_claims_kind():
         "base plan.",
         "figures": ["74%", "61%"],
     }
-    # Only what the model words: no headline flag, anchors, roles or requirements.
+    # Only what the model words: no headline flag, anchors, roles or requirements. The
+    # stub's comparison has no phases, so no claim has lines.
     assert all(set(c) <= {"id", "kind", "tag", "statement", "figures"} for c in claims)
     assert "figures" not in next(c for c in claims if c["kind"] == "recommendation")
     assert [c["id"] for c in claims] == [
@@ -133,8 +136,8 @@ def _a_year(**values) -> TaxYear:
 def test_the_yearly_rows_reach_neither_the_packet_nor_the_model():
     # SimulateResult.yearly is logged, not reported (MVP1 step 3): the same run with and
     # without rows sends the model the same messages and says the same thing. Since
-    # build step 2 the comparison also holds the phases built from the rows; nothing in
-    # the packet reads them yet.
+    # build step 2 the comparison also holds the phases built from the rows; the stub
+    # names no replay rules, so it is served packet 1, which does not read them.
     class WithYears(StubEngine):
         def simulate(self, plan, solution, market_set):
             result = super().simulate(plan, solution, market_set)
@@ -178,3 +181,41 @@ def test_the_yearly_rows_reach_neither_the_packet_nor_the_model():
     assert "1234.56" not in json.dumps([r.body for r in others], default=str)
     blank = [r.body for r in plain.log.of("engine_run") if r.body["run_kind"] == "simulate"]
     assert [r["yearly"] for r in blank] == [[], []]
+
+
+def test_with_phases_the_payload_sends_each_line_as_its_noun_and_two_figures():
+    # Packet 2 served (cashflow phases, build step 6): a phase's and the roll-up's lines
+    # reach the model as their noun and the two plans' displays, nothing else.
+    from test_run import _phased_engines
+
+    model = FakeModel(seen=[])
+    deps = demo_deps(engines=_phased_engines(), policy=LLMPolicy(model))
+    response = Analyst(deps).run(job_loss_at_58())
+    assert response.status == "answered"
+    payload = json.loads(model.seen[0][1].content)
+    claims = payload["claims"]
+    assert all(set(c) <= {"id", "kind", "tag", "statement", "figures", "lines"} for c in claims)
+    phase = next(c for c in claims if c["kind"] == "phase")
+    served = next(c for c in response.claims.claims if c.claim_id == phase["id"])
+    assert phase["lines"] == [
+        {"noun": x.noun, "optimized": x.optimized.display, "base": x.base.display}
+        for x in served.lines
+    ]
+    assert all(set(x) == {"noun", "optimized", "base"} for c in claims for x in c.get("lines", []))
+    assert "lines" in next(c for c in claims if c["kind"] == "rollup")
+    # No label, status, direction, role, requirement, forbid, tag or placement.
+    text = model.seen[0][1].content
+    for key in (
+        '"labels"',
+        '"status"',
+        '"direction"',
+        '"roles"',
+        '"requires"',
+        '"forbids"',
+        '"tags"',
+        '"placements"',
+        '"moved"',
+        '"must_say"',
+        '"group"',
+    ):
+        assert key + ":" not in text, key

@@ -6,6 +6,7 @@ from .agent.prompts import PROMPTS_VERSION
 from .contracts import Manifest
 from .explain.claims import PACKET_VERSION
 from .explain.guard import GUARD_POLICY_VERSION
+from .explain.packet2 import SERVED_PACKET2
 from .harness.deps import Deps
 from .phases.rules import COMPARISON_RULES_VERSION
 
@@ -27,7 +28,9 @@ def build_manifest(deps: Deps) -> Manifest:
         weaknesses=deps.weaknesses.version,
         weakness_contract=deps.weaknesses.contract_version,
         guard_policy=GUARD_POLICY_VERSION,
-        packet=PACKET_VERSION,
+        # The packet the harness serves: packet 2 to engines that name their replay
+        # rules, packet 1 to the rest.
+        packet=SERVED_PACKET2 if deps.engines.replay_rules is not None else PACKET_VERSION,
         planning_date=deps.engines.planning_date,
         comparison_rules=COMPARISON_RULES_VERSION,
     )

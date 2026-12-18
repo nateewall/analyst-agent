@@ -89,7 +89,7 @@ A table tool is run the same way and writes its `.json` and `.md` beside itself,
 example:
 
 ```bash
-OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.packet_table --workers 3
+OMP_NUM_THREADS=1 uv run --group owl python -m benchmark.mvp1.packet2_table --draws 14 --workers 4
 ```
 
 The planning date is pinned (`config.DEFAULT_PLANNING_DATE`); do not change it.
@@ -682,9 +682,9 @@ seeds:
 [the spec](cashflow-phases.md#labels-the-most-impactful-change-the-strongest-markets-savings-by-account)
 designs them: in each changed phase, the change that adds the most to the plan's goal,
 sized by a replay with that change taken out; and four account lines under Savings held
-at each phase end. Built into packet 2 beside packet 1, still not served. Step 6 builds
-`placeholder-3` and switches to packet 2, so the label's sentences must exist before it;
-step 6 adds their guard check and seeds.
+at each phase end. Built into packet 2 beside packet 1; step 6 built `placeholder-3` and
+switched to packet 2, so the label's sentences had to exist before it, and step 6 added
+their guard check and seeds.
 
 **The owner's decisions.** Taken on 2026-12-17: L1 (a), so `ACCOUNT_SPLIT_SHOWN` is True
 and the heirs' tax rate joins the key assumptions; L2 (a); and, on the word to start
@@ -982,6 +982,87 @@ correct text and catches per seeded error.
 
 **Done when** the suite is green with packet 2 served, and the canary section shows every
 adopted check passing correct text and catching its seeds.
+
+**Built 2026-12-18.** Every check is adopted. On all 252 plans the code-written prose and
+the plain prose pass all nineteen checks, each of the 46 planted errors is blocked by a
+check meant to catch it on every plan it fits (`packet2_table.md`, section Canary), and
+six truthful rewordings (`guard_seeds.REWORDINGS`: a "because" for code's "as", "Even
+so", "Next," before a span, a dash in a span, a phase as a heading and bullets, a lone
+year at a neighbouring phase's edge) pass. The
+guard's phase reading is `explain/guard_phases.py` (sections, measures and the six new
+checks), called from `_phase_checks` in `explain/guard.py`; a packet with no phase claim
+gets the thirteen checks of `placeholder-2`, unchanged but for `plan_attribution`'s comma
+(below). The harness serves packet 2 to
+engines that name their replay rules (`Engines.replay_rules`: `owl_replay` for Owl, whose
+words are `packet2.RULE_WORDS`); the stub names none and is served packet 1, with no
+table, and the manifest records which (`packet` `2.4`, packet 2 with its own version, or
+`1`). The tests are `tests/test_guard_phases.py` (new), `tests/test_run.py`,
+`tests/test_llm_policy.py`, `tests/test_packet2.py` (on the Owl records the served packet
+is the one rebuilt beside it, and every planted error that fits is caught),
+`benchmark/mvp1/test_mvp1_reports.py` and `benchmark/mvp1/test_mvp1_log_view.py`. Choices
+made in the code and pinned by those tests:
+
+- Step 5c is not built, so its parts wait for it: the market word family, the `markets`
+  claim's anchors and forbid, and its planted errors.
+- The risk forms are not added to `BANNED_WORDS`. They are `guard_phases.RISK_WORDS`,
+  read by `vocabulary` with "risk" alone outside its labels on a packet with phases only,
+  so a packet-1 reply is judged as before.
+- The planted errors are `benchmark/mvp1/guard_seeds.py`: the spec's eight, some in two
+  forms (a weakness invented in a list and as "the X weakness", a tag moved, copied or
+  said plainly, a total given "a year" in the roll-up and in a phase), the label's
+  eleven with both other goals, three for savings by account, the two risk forms, and
+  those the step's review added: a span's words exchanged or dropped, a wrong
+  direction verb or a direction turned round after "Even so", a yearly figure said in
+  total, a bracket swapped (also where a plan has no taxable income), a cause swapped or
+  put on the roll-up, a later phase's line in the roll-up under earlier years, and the
+  label after the phases, in other rank words, as a ratio, ranked plan-wide or without
+  its scope, or said of tax before or after its figure. "A balance
+  said while the split is withheld" has no planted error: a withheld balance is in no
+  claim, so `number_provenance` blocks it.
+- A section runs from its span to the next span, the opening words of a plan-level claim,
+  or a weakness label not tagged in that phase. A sentence that points back ("here",
+  "these years", "this phase", "these conversions") stays in its section, so a tag
+  copied into a later paragraph is still judged there. Within a line only a plan-level
+  term at a sentence's head ends a section, and a sentence holding a value only its
+  phase holds never does; a phase's opening line alone (a heading) never ends.
+- `measure_binding` also reads a line's two figures in order: where a noun's lines hold a
+  pair one way round, the pair said the other way round fails, unless "base" sits before
+  it in the clause.
+- `plan_attribution` ties a figure to the plan named just before it across a comma ("the
+  base plan, 40.6%"), within a line, but not across a joining word ("the base plan,
+  though shortfall severity is 5.5%") and not when the figure starts a count of years
+  ("the base plan, in N of N years").
+- A rank word with no change as its subject ("neither adds the most") passes, and "fell
+  short" is no direction. A rank keeps its phase's scope in its clause ("Of the changes
+  in these years", the span or the label), and a ratio of changes always fails.
+- A line told in spans is sent with its span in its noun ("Pre-tax withdrawals through
+  2042", "from 2043"; packet 2's version 4), and a span line's figure keeps a year of its
+  own span in its clause or sentence.
+- Where two lines that moved apart hold the same figure, the noun before the direction
+  word picks the line; a line that moved less than a change may also be called what its
+  two figures show. "Even so" is no cause.
+- A phase opened again after its section ended is a section of its own. Outside the
+  sections, a figure only phases hold may not sit in a sentence whose years none of
+  those phases covers.
+- The fallback on a packet with phases is the code-written prose, then the table
+  (`code_written_reply`). The table is appended after the guard and never judged; the
+  harness logs it apart in `reply_attempt` as `table`.
+- `packet2_table` keeps its name and gains the canary; `packet_table` is retired, not
+  replaced: its committed `.json` and `.md` stay as packet 1's last record, and running
+  it stops with a message unless `--markdown-only`. `label_table` hooks the served
+  packet. From here a packet, guard or prompts bump reruns `packet2_table` and
+  `label_table`.
+- Known and left as they are, from the step's adversarial review: a cause in words no
+  list holds ("because Social Security is smaller") passes, for the judge stage; a
+  phase opened mid-sentence or in brackets ("Full benefits (2033 to 2038; ...)") and a
+  status said before a colon in other words ("What is new under the optimized plan:")
+  are blocked although true, so the reply falls back to code's; a yearly figure said as
+  a total in words the lists do not hold ("across these years"), a weakness on a line of
+  its own with no pointer word, rank words outside the closed lists and rarer direction
+  verbs ("are cut", "edge up") pass.
+- `log_view.py` describes the six new checks and rebuilds packet 2's code-written reply
+  with its table. Its tests keep a packet-1 log (the Owl engines with no replay rules
+  named) and add a short packet-2 log; the viewer's packet-2 pages are step 7.
 
 ### Step 7: the viewer and scoring
 
@@ -1290,8 +1371,11 @@ percentile / most, per plan, where three figures are given.
 
 ## What happens to packet 1
 
-- Packet 1 and guard `placeholder-2` serve until the switch at step 6, then are
-  retired. Their committed tables are replaced by the reruns.
+- Packet 1 and guard `placeholder-2` served until the switch at step 6. Packet 1 is
+  still served to engines that name no replay rules (the stub), and judged by the
+  thirteen checks as before. `packet_table`'s committed tables stay as packet 1's last
+  record; the tables that hook the harness (`packet2_table`, `label_table`) were rerun
+  on packet 2.
 - The paid slice of 2026-12-14 (ten plans, packet 1) is the "before" record. Its log is
   not in the repository; the viewer must still load such a log.
 - The other 242 plans of that run are not run on packet 1.

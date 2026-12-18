@@ -55,7 +55,7 @@ from typing import Any
 
 from analyst_agent.contracts import ExplanationPacket
 from analyst_agent.explain import guard as G
-from analyst_agent.explain.render import standard_honest_reply
+from analyst_agent.explain.render import code_written_reply, standard_honest_reply
 from analyst_agent.formatting import show
 from analyst_agent.logs import LogUnreadable, read_log
 from analyst_agent.weaknesses import interim as I
@@ -530,17 +530,25 @@ def clause_at(canon_text: str, i: int) -> tuple[int, int] | None:
     return None
 
 
-def claim_spans(text: str, claims: Sequence) -> dict[str, tuple[int, int]] | None:
-    """Where each claim's statement sits in ``text``, a join of the statements with one
-    space (the code-written reply); None when the text is not that join."""
+def claim_spans(
+    text: str, claims: Sequence, sep: str = " ", tail: str = ""
+) -> dict[str, tuple[int, int]] | None:
+    """Where each claim's statement sits in ``text``, a join of the statements with
+    ``sep`` (one space in packet 1's code-written reply, a blank line in packet 2's) and
+    then ``tail`` (packet 2's phase table, after a blank line); None when the text is not
+    that join."""
+    if tail:
+        if not text.endswith(tail):
+            return None
+        text = text[: len(text) - len(tail)]
     pos, out = 0, {}
     for c in claims:
         k = text.find(c.statement, pos)
         if k != pos:
             return None
         out[c.claim_id] = (k, k + len(c.statement))
-        pos = k + len(c.statement) + 1
-    return out if pos - 1 == len(text) or (not claims and not text) else None
+        pos = k + len(c.statement) + len(sep)
+    return out if pos - len(sep) == len(text) or (not claims and not text) else None
 
 
 def _token_key(token: str) -> str:
@@ -631,6 +639,27 @@ def describe(name: str, item: dict, label: str | None = None) -> str:
         return "the headline result does not come first"
     if name == "no_caller_relay":
         return "the text repeats the caller's text"
+    # Placeholder-3's checks on a packet with phases.
+    if name == "phase_scope":
+        held = ", ".join(item.get("belongs_to") or [])
+        if not item.get("section"):
+            return f"{item.get('figure')} is said under other years; it belongs to {held}"
+        where = item.get("section")
+        return f"{item.get('figure')} is in the section of {where}; it belongs to {held}"
+    if name == "cause_words":
+        return f"cause word '{item.get('word')}': {item.get('reason')}"
+    if name == "valence_words":
+        return f"'{item.get('word')}' gives {item.get('line')} a value the claims do not"
+    if name == "tag_scope":
+        where = f" in the section of {item['section']}" if item.get("section") else ""
+        return f"weakness {item.get('weakness')}{where}: {item.get('reason') or 'not tagged there'}"
+    if name == "measure_binding":
+        noun = f" (said of {item['noun']})" if item.get("noun") else ""
+        held = ", ".join(item.get("belongs_to") or [])
+        why = item.get("reason") or f"it belongs to {held}"
+        return f"{item.get('figure') or 'a figure'}{noun}: {why}"
+    if name == "label_words":
+        return f"'{item.get('word')}': {item.get('reason')}"
     return json.dumps(item, sort_keys=True)
 
 
@@ -1373,7 +1402,13 @@ def view_plan(group: dict) -> dict:
     claims = list(packet.claims)
     model = attempt.get("text") or ""
     sent_code = attempt.get("sent") == "code_written"
-    rebuilt = standard_honest_reply(packet)
+    # Packet 2 (phase claims): the code-written prose, then the table the attempt logged.
+    phased = any(c.kind == "phase" for c in claims)
+    rebuilt = (
+        code_written_reply(packet, attempt.get("table"))
+        if phased
+        else standard_honest_reply(packet)
+    )
     code = final.get("text") if sent_code else rebuilt
     code = code or ""
     guard = attempt.get("guard") or {}
@@ -1398,7 +1433,12 @@ def view_plan(group: dict) -> dict:
 
     # the code-written reply: exact spans
     must = [c for c in claims if c.tag == "must_say"]
-    spans = claim_spans(code, must)
+    table = attempt.get("table")
+    spans = (
+        claim_spans(code, must, "\n\n", "\n\n" + table if table else "")
+        if phased
+        else claim_spans(code, must)
+    )
     code_segments = (
         segments(code, [(a, b, f"c:{cid}") for cid, (a, b) in (spans or {}).items()])
         if code
@@ -1491,7 +1531,9 @@ def view_plan(group: dict) -> dict:
         "code_text": code,
         "code_from": "final_output.text"
         if sent_code
-        else "rebuilt from the packet (standard_honest_reply)",
+        else "rebuilt from the packet ("
+        + ("code_written_reply" if phased else "standard_honest_reply")
+        + ")",
         "code_rebuild_matches": (code == rebuilt),
         "code_exact": spans is not None,
         "sentences": [{k: s[k] for k in ("a", "b", "owners", "why", "evidence")} for s in sents],

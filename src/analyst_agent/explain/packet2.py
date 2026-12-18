@@ -1,7 +1,8 @@
 """Packet 2: the claims of the cashflow-phase explanation (build step 5).
 
-Built and measured beside packet 1; the harness still serves packet 1 until step 6. It
-keeps every claim kind of packet 1 and adds, from the comparison's phases:
+Built and measured beside packet 1 at step 5; the harness serves it since step 6 (to
+engines that name their replay rules, `RULE_WORDS`). It keeps every claim kind of
+packet 1 and adds, from the comparison's phases:
 
 - one ``phase`` claim per phase, in time order: its span, its lead decision against the
   base plan, the base plan's withdrawal order for those years, its impact (the bracket,
@@ -71,12 +72,18 @@ from .claims import (
     build_packet,
     library_words_fit,
 )
-from .guard import _anchor_pattern
+from .guard import _anchor_pattern, output_guard
+from .render import code_written_prose, plain_render
 
 # The version of packet 2's claims. Raise it whenever the same comparison would give a
 # different packet 2.
 # 3 (step 5b): the most impactful label, its disclosure and method, and the account lines.
-PACKET2_VERSION = "3"
+# 4 (step 6): a span line's noun names its span ("Pre-tax withdrawals through 2042").
+PACKET2_VERSION = "4"
+# The packet on the manifest of a run whose engines name their replay rules: packet 2,
+# served since cashflow phases build step 6, with its claims' version (packet 1's claims
+# when a comparison has no phases).
+SERVED_PACKET2 = f"2.{PACKET2_VERSION}"
 
 NO_CAUSE = "The run does not show which change in the plan leads to this."
 AVERAGE_PATH = (
@@ -1634,9 +1641,12 @@ def _sides_in_code_words(sides) -> str | None:
     return text + "."
 
 
-def _closings(comparison: Comparison, primary: MetricChange) -> dict[str, tuple[str, ...]]:
+def _closings(
+    comparison: Comparison, primary: MetricChange, with_words: bool = True
+) -> dict[str, tuple[str, ...]]:
     """Each weakness claim's last sentences: which side of its measure moved (the
-    library's words where they fit, else code's), then where its change is."""
+    library's words where they fit and ``with_words``, else code's), then where its
+    change is."""
     spans = {p.phase_id: span_of(p) for p in comparison.phases}
     judged = tags.judge(
         comparison.weaknesses,
@@ -1652,7 +1662,7 @@ def _closings(comparison: Comparison, primary: MetricChange) -> dict[str, tuple[
         closing: list[str] = []
         placement = placed.get(wid)
         if placement is not None and placement.sides:
-            if placement.sides_text and library_words_fit(change, primary):
+            if with_words and placement.sides_text and library_words_fit(change, primary):
                 closing.append(placement.sides_text)
             elif (said := _sides_in_code_words(placement.sides)) is not None:
                 closing.append(said)
@@ -1676,6 +1686,7 @@ def _build2(
     market_set: str,
     optimization: RunRecord | None,
     rule_words: RuleWords,
+    with_words: bool = True,
 ) -> ExplanationPacket:
     packet = _Packet()
     primary = _headline(packet, comparison)
@@ -1693,7 +1704,7 @@ def _build2(
     _rollup(packet, comparison)
     _readings(packet, comparison)
     _unfunded(packet, comparison)
-    _weaknesses(packet, comparison, primary, True, _closings(comparison, primary))
+    _weaknesses(packet, comparison, primary, with_words, _closings(comparison, primary, with_words))
     _remaining(packet, comparison)
     _disclosure(packet, primary, market_set)
     outcomes = [
@@ -1746,9 +1757,9 @@ def build_packet2(
     a comparison with phases needs them, since every phase states the base plan's order.
 
     A library's words on a weakness are used where they pass the guard in their own
-    claims, as in packet 1. Nothing else is dropped for the guard: where placeholder-2
-    blocks the code-written prose, that is measured as step 6's work, not a reason to
-    weaken the reply."""
+    claims, as in packet 1; and if the code-written prose or the plain prose would still
+    be blocked, the packet leaves every library word out, as packet 1 does. Nothing else
+    is dropped for the guard."""
     if not comparison.phases:
         return build_packet(
             comparison,
@@ -1759,14 +1770,32 @@ def build_packet2(
         )
     if rule_words is None:
         raise ValueError("a comparison with phases needs the replay's rule words")
-    return _build2(comparison, request_id, packet_id, market_set, optimization, rule_words)
+    packet = _build2(comparison, request_id, packet_id, market_set, optimization, rule_words)
+    if _passes2(packet):
+        return packet
+    plain = _build2(comparison, request_id, packet_id, market_set, optimization, rule_words, False)
+    return plain if _passes2(plain) else packet
+
+
+def _passes2(packet: ExplanationPacket) -> bool:
+    """Whether packet 2's code-written prose and plain prose pass the guard."""
+    return all(
+        output_guard(text, packet).passed
+        for text in (code_written_prose(packet), plain_render(packet))
+    )
+
+
+# The replay rules' words, by the name an engine package gives them (`Engines.replay_rules`).
+RULE_WORDS: dict[str, RuleWords] = {"owl_replay": OWL_REPLAY}
 
 
 __all__ = [
     "NO_CAUSE",
     "OWL_REPLAY",
     "PACKET2_VERSION",
+    "RULE_WORDS",
     "RuleWords",
+    "SERVED_PACKET2",
     "build_packet2",
     "opening",
     "span_of",

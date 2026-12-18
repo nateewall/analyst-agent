@@ -1,9 +1,10 @@
 """The most impactful label and savings by account (cashflow phases, build step 5b) on
-every MVP1 record, built into packet 2 beside packet 1 and not served.
+every MVP1 record, built into packet 2 (which the harness serves since build step 6,
+under guard placeholder-3).
 
 Each record runs as the harness runs it: the Owl engines on market set ``loop-v0``, the
 interim weakness library and the scripted policy (no model call), into an in-memory log.
-The table keeps the comparison the harness handed packet 1's builder, the undo replays'
+The table keeps the comparison the harness handed the packet builder, the undo replays'
 handle the compare step asked for (`engines.base.undo_replays_of`) and the seconds that
 step took, and reads, for each answered record:
 
@@ -24,10 +25,11 @@ step took, and reads, for each answered record:
   on the paths both versions fund, of what heirs keep with the change less without it.
 - **The packet**: the prose load (numbers the must-say claims make the prose hold, and
   their required phrases) with the labels and without them (the comparison's replay
-  links taken out); guard ``placeholder-2``'s decisions on the code-written prose and
-  the plain prose, with the checks that failed, and on the code-written reply (the prose
-  and the phase table, whose label row is new; the design column holds the reply's count
-  at step 5's commit; step 6's guard reads a table by section);
+  links taken out); the guard's decisions on the code-written prose and the plain
+  prose, with the checks that failed, and on the code-written reply (the prose and the
+  phase table, whose label row is new; the design column holds the reply's count at
+  step 5's commit; since build step 6 the harness appends the table after the guard,
+  which never reads it, so this count is measured, not gated);
   and packet 2's leak scan (`packet2_table`'s).
 - **Savings by account**: at each phase end, the four account lines (printed, moved,
   under $1,000), the account the plans differ most on, whether the rounded parts add to
@@ -534,7 +536,7 @@ def _one(rid: str) -> dict:
     handles: list = []
     seconds: list[float] = []
     simulated: list = []
-    build, undo_step, undo_of = harness.build_packet, harness._undo, harness.undo_replays_of
+    build, undo_step, undo_of = harness.build_packet2, harness._undo, harness.undo_replays_of
 
     def kept_build(comparison, **kwargs):
         handed.update(kwargs, comparison=comparison)
@@ -553,18 +555,18 @@ def _one(rid: str) -> dict:
         handles.append(handle)
         return handle
 
-    harness.build_packet, harness._undo = kept_build, timed_undo
+    harness.build_packet2, harness._undo = kept_build, timed_undo
     harness.undo_replays_of = kept_undo_of
     deps = _deps()
     try:
         response = Analyst(deps).run(plan)
     finally:
-        harness.build_packet, harness._undo, harness.undo_replays_of = build, undo_step, undo_of
+        harness.build_packet2, harness._undo, harness.undo_replays_of = build, undo_step, undo_of
     if response.status != "answered":
         return row | {"status": response.reason_code, "note": response.note}
     comparison = handed["comparison"]
     if comparison != response.comparison:
-        raise AssertionError(f"{rid}: packet 1 was built from another comparison")
+        raise AssertionError(f"{rid}: packet 2 was built from another comparison")
     handle = handles[0] if handles else None
     goal = None if handle is None else handle.goal
     row |= {
@@ -953,8 +955,8 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         "# The most impactful label and savings by account on each MVP1 record",
         "",
         f"Owl plans pinned to {planning_date}; market set `{MARKET_SET}`; the interim weakness "
-        "library; the scripted policy, so no model was called; packet 2 built beside "
-        "packet 1 with the Owl replay's rule words and not served; written by "
+        "library; the scripted policy, so no model was called; packet 2 built with the Owl "
+        "replay's rule words, as the harness serves it since build step 6; written by "
         "`benchmark/mvp1/label_table.py`."
         + _versions_line(versions)
         + (f" Undo replays `{versions['undo']}`." if versions else ""),
@@ -1081,15 +1083,17 @@ def _markdown(rows: list[dict], planning_date: str, versions: dict | None = None
         ("plain", "plain prose", f"at least {d['guard']}"),
         (
             "reply",
-            "code-written reply, with the table",
-            f"{d['guard_reply_before']} of 252 at step 5's commit",
+            "code-written reply, with the table (since step 6 the harness guards the prose "
+            "and appends the table)",
+            f"measured, not gated: {d['guard_reply_before']} of 252 at step 5's commit",
         ),
     ):
         g = t["guard"][text]
+        records = "all" if len(g["records"]) == t["answered"] else ", ".join(g["records"])
         lines.append(
-            f"| Guard `placeholder-2` on the {name} | | strict {g['strict']} of "
+            f"| Guard on the {name} | | strict {g['strict']} of "
             f"{t['answered']}, lenient {g['lenient']}; failed: {_counts(g['failed'])}; "
-            f"records: {', '.join(g['records']) or 'none'} | {design} |"
+            f"records: {records or 'none'} | {design} |"
         )
     leaks = t["leaks"]
     lines += [

@@ -5,13 +5,15 @@
     3 Simulate   engine            run that strategy on the same market set
     4 Compare    library + code    find the optimized plan's weaknesses, compare the two plans
                                    and, from their yearly rows, cut them into phases
-    5 Explain    code + agent      build the locked claims; the agent words them
+    5 Explain    code + agent      build the locked claims (packet 2); the agent words them
     6 Guard      code              check the wording; send the code-written reply if it
-                                   fails, the model declined, or the call failed
+                                   fails, the model declined, or the call failed; then
+                                   append the phase table, which the guard does not read
 
 The harness attaches the market set and seed and makes every call. The agent acts
 only at step 5, and only to word claims that code wrote. Step 6 logs each wording in
-full (`reply_attempt`): the packet, the text, every guard check and what was sent.
+full (`reply_attempt`): the packet, the text, the table, every guard check and what
+was sent.
 """
 
 import hashlib
@@ -31,7 +33,9 @@ from ..engines import CannotRepresent
 from ..engines.base import path_trace_of, undo_replays_of
 from ..explain.claims import build_packet
 from ..explain.guard import GuardDecision, output_guard
-from ..explain.render import standard_honest_reply
+from ..explain.packet2 import RULE_WORDS, build_packet2
+from ..explain.render import code_written_prose, standard_honest_reply
+from ..explain.table import phase_table
 from ..phases import PhaseInputError, effects, from_runs, tags
 from ..phases.rules import COMPARISON_RULES_VERSION
 from ..placeholders import MARKET_SETS, METRICS
@@ -378,13 +382,20 @@ class Harness:
 
     def explain(self, state: RunState) -> dict[str, Any]:
         envelope = state.envelope
+        rules = self.deps.engines.replay_rules
+        if rules is not None and rules not in RULE_WORDS:
+            raise HarnessError(f"no words for the replay rules {rules!r}")
         # The optimize run says what the plan was solved for and the need it is judged at.
-        packet = build_packet(
+        # Packet 2 is packet 1 for a comparison without phases; engines that name no
+        # replay rules (the stub) get packet 1, since a phase states the base plan's order.
+        build = build_packet2 if rules is not None else build_packet
+        packet = build(
             state.comparison,
             request_id=envelope.request_id,
             packet_id=f"{envelope.request_id}-p1",
             market_set=envelope.market_set,
             optimization=state.runs.get(state.optimization) if state.optimization else None,
+            **({"rule_words": RULE_WORDS[rules]} if rules is not None else {}),
         )
         # The analyst agent words the explanation, with the agent persona. A call that
         # fails is a wording with its error and no text: the code-written reply is sent.
@@ -420,7 +431,8 @@ class Harness:
     def guard(self, state: RunState) -> dict[str, Any]:
         """Check the last text before a person reads it. Wording the strict decision
         blocks, a declined request and a failed call are replaced by the code-written
-        reply, which must pass it."""
+        reply, which must pass it. The phase table is appended after, unread by the
+        guard: code prints it from the comparison."""
         packet, wording = state.packet, state.wording
         started = time.monotonic()
         decision = output_guard(state.text or "", packet)
@@ -435,9 +447,13 @@ class Harness:
             else None
         )
         text, fallback = state.text, None
+        # Packet 2's code-written prose is one paragraph a claim, then its table; packet
+        # 1's is one paragraph, with no table.
+        phased = any(c.kind == "phase" for c in packet.claims)
         if because is not None:
-            text = standard_honest_reply(packet)
+            text = code_written_prose(packet) if phased else standard_honest_reply(packet)
             fallback = output_guard(text, packet)
+        table = phase_table(state.comparison) if phased else None
         self._log(
             state,
             "guard_decision",
@@ -460,8 +476,10 @@ class Harness:
             payload_hash=text_hash(_claims_payload(packet)),
             packet=packet.model_dump(mode="json"),
             model=wording.model,
-            # The model's text in full, sent or not.
+            # The model's text in full, sent or not, and the table appended to the prose
+            # sent.
             text=wording.text,
+            table=table,
             declined=wording.declined,
             declined_text=wording.declined_text,
             error=wording.error,
@@ -486,6 +504,7 @@ class Harness:
         return {
             "guard_decision": decision,
             "text": text,
+            "table": table,
             "standard_reply_used": because is not None,
         }
 
@@ -507,7 +526,8 @@ class Harness:
                 plan_id=envelope.plan.plan_id,
                 comparison=state.comparison,
                 claims=state.packet,
-                text=state.text,
+                text=state.text if state.table is None else f"{state.text}\n\n{state.table}",
+                table=state.table,
                 standard_reply_used=state.standard_reply_used,
                 run_ids=tuple(state.runs),
             )

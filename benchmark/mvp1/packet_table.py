@@ -1,5 +1,11 @@
 """The explanation packet and the output guard on every MVP1 record (MVP1 step 5).
 
+Retired at cashflow phases build step 6, when the harness began serving packet 2
+(`packet2_table` measures it). The committed `packet_table.json` and `.md` stay as packet
+1's last record, under prompts 0.3.1 and guard `placeholder-2`: `packet2_table` checks
+packet 1 against them, and the paid slice of 2026-12-14 was worded from that packet.
+A full run is refused; ``--markdown-only`` still rewrites the page from the JSON.
+
 Each record runs as the harness runs it: the Owl engines on market set ``loop-v0``, the
 interim weakness library and the scripted policy, which words the claims as code wrote
 them (no model call), into an in-memory log. For each answered record the table keeps:
@@ -50,6 +56,9 @@ TEXTS = ("scripted", "reply")
 # A status word as the claims code writes it, and what the status canary puts instead.
 FLIP = {"resolved": "still present", "remaining": "resolved", "new": "resolved"}
 SIZES = ("payload", "reply", "plain")
+# The system prompt's size under prompts 0.3.1, as the committed table records it: the
+# prompts moved on at build step 6, so a retired table no longer reads the live one.
+PACKET_1_SYSTEM_PROMPT = 2_596
 
 
 def stress_paths() -> int:
@@ -233,9 +242,7 @@ def _mmm(values: list) -> dict | None:
 
 
 def totals(rows: list[dict]) -> dict:
-    """The table's totals, from its rows and the advisor system prompt."""
-    from analyst_agent.agent.prompts import render_prompt
-
+    """The table's totals, from its rows and packet 1's advisor system prompt size."""
     answered = [r for r in rows if r["status"] == "answered"]
     by_kind: Counter = Counter()
     by_tag: Counter = Counter()
@@ -296,7 +303,7 @@ def totals(rows: list[dict]) -> dict:
         "sizes": {name: _mmm([r["sizes"][name] for r in answered]) for name in SIZES}
         | {
             "payload_total": sum(r["sizes"]["payload"] for r in answered),
-            "system_prompt": len(render_prompt("advisor")),
+            "system_prompt": PACKET_1_SYSTEM_PROMPT,
         },
         "guard": {
             text: {
@@ -544,6 +551,8 @@ def main(argv: list[str] | None = None) -> int:
         help="rewrite packet_table.md from packet_table.json without running",
     )
     args = parser.parse_args(argv)
+    if not args.markdown_only:
+        parser.error("retired at build step 6: the harness serves packet 2 (see packet2_table)")
     if args.markdown_only:
         saved = json.loads((HERE / "packet_table.json").read_text())
         (HERE / "packet_table.md").write_text(

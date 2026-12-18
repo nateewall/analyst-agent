@@ -154,9 +154,12 @@ def _declined(reply: AIMessage) -> bool:
 
 def _claims_payload(packet: ExplanationPacket) -> str:
     """What the model sees, as compact JSON: each sayable claim's id, kind, tag,
-    statement and figures (left out when it has none), and the never-say terms once
-    each. The kind says which claim leads. What the guard reads (anchors, roles,
-    required phrases) never reaches the model."""
+    statement and figures (left out when it has none), its lines (a phase's, the
+    roll-up's or a stress claim's: each its noun and both plans' figures, left out when
+    it has none), and
+    the never-say terms once each. The kind says which claim leads. What the guard reads
+    (anchors, roles, required phrases, how a line moved, its group, whether it is
+    must-say, a weakness's placement) never reaches the model."""
     claims = []
     for c in packet.claims:
         if c.tag == "never_say":
@@ -164,6 +167,11 @@ def _claims_payload(packet: ExplanationPacket) -> str:
         item = {"id": c.claim_id, "kind": c.kind, "tag": c.tag, "statement": c.statement}
         if c.figures:
             item["figures"] = [f.display for f in c.figures]
+        if c.lines:
+            item["lines"] = [
+                {"noun": x.noun, "optimized": x.optimized.display, "base": x.base.display}
+                for x in c.lines
+            ]
         claims.append(item)
     never = list(dict.fromkeys(a for c in packet.tagged("never_say") for a in c.anchors))
     return json.dumps({"claims": claims, "never_say": never}, separators=(",", ":"))

@@ -176,6 +176,9 @@ uv run --env-file .env analyst-agent run path/to/plan.json --live --log
 
 The model makes one call per run. If it declines, its wording fails the guard, or the
 call fails, the reader gets the code-written reply instead, and the log records why.
+With the Owl engines the claims are the explanation by cashflow phase
+([cashflow phases](docs/agent-spec/cashflow-phases.md)): the model words them, and code
+prints the phase table after the wording, outside the guard and the model.
 Each wording is logged in full on the `reply_attempt` record: the packet, the text, every
 guard check, what was sent, tokens, cost and latency. The scaffold uses no tracing service; leave
 `LANGSMITH_TRACING` unset, since LangChain traces on its own when it is set.
@@ -316,10 +319,12 @@ Not built:
 - **Scoring code over the run's logs.** Stage 2 of the prototype plan. `benchmark/mvp1/`
   has the converter from the retiree benchmark records to Owl cases, reports over the
   144 records, among them the interim weakness rules' scores (`weakness_table.md`) and
-  the explanation packet and guard on each record (`packet_table.md`), over the 252
-  records the path outcomes (`path_table.md`), the cashflow phases of each record
-  (`phase_table.md`), the weaknesses named in them (`tag_table.md`) and what reads worse
-  or larger with its basis (`worse_table.md`), and a runner
+  packet 1 and its guard on each record (`packet_table.md`, kept as packet 1's last
+  record), over the 252 records the path outcomes (`path_table.md`), the cashflow phases
+  of each record (`phase_table.md`), the weaknesses named in them (`tag_table.md`), what
+  reads worse or larger with its basis (`worse_table.md`), each phase's most impactful
+  change (`label_table.md`) and packet 2, the packet the Owl engines are served, with its
+  guard and the guard's canary (`packet2_table.md`), and a runner
   that runs the records into a log (`baseline.py`, logs in `logs/`, kept out of git)
   with a reader that totals the guard's decisions from it (`baseline_report.py`), and
   an internal page to look at a log plan by plan (`log_view.py`).

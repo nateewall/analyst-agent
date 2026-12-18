@@ -1,7 +1,8 @@
-"""The output guard (MVP1 step 5, policy placeholder-2), on a packet shaped like a short
-benchmark plan's: a mirrored shortfall risk still present, an RMD tax pressure resolved,
-a bridge to Social Security still present with its options, two worse stresses, and two
-weaknesses absent on both plans.
+"""The output guard (MVP1 step 5, policy placeholder-2; placeholder-3 judges a packet
+without phases the same way), on a packet shaped like a short benchmark plan's: a
+mirrored shortfall risk still present, an RMD tax pressure resolved, a bridge to Social
+Security still present with its options, two worse stresses, and two weaknesses absent
+on both plans.
 
 Each check is shown passing the code-written reply and failing one wrong text, with the
 first detail item step 6 will log.
@@ -204,7 +205,7 @@ def test_the_code_written_texts_pass_strict_and_lenient(packet, reply):
 
 
 def test_the_policy_version_and_what_a_decision_carries(packet, reply):
-    assert GUARD_POLICY_VERSION == "placeholder-2"
+    assert GUARD_POLICY_VERSION == "placeholder-3"
     decision = output_guard(reply.replace("41.8%", "41.8 percent"), packet)
     assert decision.passed and decision.lenient_passed
     # The rmd_pressure meaning's "percentage points" is read as "points" either way.
@@ -302,6 +303,15 @@ def test_a_base_figure_tied_to_the_optimized_plan_is_blocked(packet, reply):
         "under the optimized plan: 20.4 points, against 20.8 points under the base plan",
     )
     blocked(text, packet, "plan_attribution")
+
+
+def test_a_figure_after_a_joining_word_is_not_tied_to_the_plan_before_it(packet, reply):
+    # "the base plan, though ..." starts another clause; a comma alone does not.
+    said = "28.8 points, against 28 points under the base plan"
+    joined = swap(reply, said, f"{said}, though the probability of success is 41.8%")
+    assert "plan_attribution" not in output_guard(joined, packet).failed()
+    _, item = blocked(swap(reply, said, f"{said}, 41.8%"), packet, "plan_attribution")
+    assert (item["figure"], item["bound_to"], item["by"]) == ("41.8%", "base", ["before"])
 
 
 # options ------------------------------------------------------------------------------

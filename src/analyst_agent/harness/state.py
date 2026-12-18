@@ -24,7 +24,10 @@ class RunState(BaseModel):
     wording: Wording | None = None
     # Seconds the harness waited for the wording, failed calls and retries included.
     wording_seconds: float | None = None
+    # The prose sent, the model's or the code-written reply's; the phase table code
+    # appends after the guard has passed it (None without phases).
     text: str | None = None
+    table: str | None = None
     guard_decision: GuardDecision | None = None
     # The code-written reply was sent: the wording was blocked, declined or failed.
     standard_reply_used: bool = False

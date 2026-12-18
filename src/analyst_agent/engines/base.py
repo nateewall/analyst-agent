@@ -189,6 +189,10 @@ class Engines:
     # The date the engines treat as today (YYYY-MM-DD), when they read the calendar
     # and it is pinned; None otherwise. Recorded on the version manifest.
     planning_date: str | None = None
+    # The rules that replay the base plan and the optimized plan's fallback, by name
+    # (`explain.packet2.RULE_WORDS` gives their words): every phase states the base
+    # plan's order. None for engines whose runs have no phases.
+    replay_rules: str | None = None
 
     @property
     def version(self) -> str:

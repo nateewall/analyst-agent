@@ -499,10 +499,10 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
     assert not any(y["roth_conversion"] for y in years[0])
     assert any(y["roth_conversion"] > 0 for y in years[1])
 
-    # ... and reach nothing else: the same run on a simulator that drops them compares
-    # and says the same (with Owl's figures, an unfunded rate of zero among them). The
-    # comparison's phases, built from the rows since build step 2, are the exception;
-    # nothing in the packet reads them yet.
+    # ... and reach only the phases: the same run on a simulator that drops them compares
+    # the same (with Owl's figures, an unfunded rate of zero among them). The comparison's
+    # phases are built from the rows (build step 2), and since step 6 packet 2 words them,
+    # so without the rows the reply opens the same but has no phase claims.
     class WithoutYears:
         def __init__(self, inner):
             self.inner, self.version = inner, inner.version
@@ -531,9 +531,14 @@ def test_a_full_run_on_owl_is_answered(monkeypatch):
         exclude=phase_fields
     )
     assert response.comparison.phases and not plain.comparison.phases
-    ids = {"request_id", "packet_id"}  # each run's own
-    assert plain.claims.model_dump(exclude=ids) == response.claims.model_dump(exclude=ids)
-    assert plain.text == response.text
+    opening = ("headline", "need", "recommendation")
+    first = [c.model_dump(exclude={"claim_id"}) for c in plain.claims.claims[:3]]
+    assert [c["kind"] for c in first] == list(opening)
+    assert first == [c.model_dump(exclude={"claim_id"}) for c in response.claims.claims[:3]]
+    kinds = [c.kind for c in response.claims.claims]
+    assert "phase" in kinds and "phase" not in {c.kind for c in plain.claims.claims}
+    lead = " ".join(c["statement"] for c in first)
+    assert plain.text.startswith(lead) and response.text.startswith(lead)
     stripped = [r.body for r in plain_deps.log.of("engine_run") if r.body["run_kind"] == "simulate"]
     assert [run["yearly"] for run in stripped] == [[], []]
 

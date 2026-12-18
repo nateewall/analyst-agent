@@ -24,6 +24,7 @@ from analyst_agent.weaknesses import INTERIM_LIBRARY_VERSION
 from analyst_agent.weaknesses.interim import Facts, RowsError
 from benchmark.mvp1 import (
     decision_effects,
+    guard_seeds,
     label_table,
     need_table,
     packet2_table,
@@ -536,15 +537,18 @@ def test_no_table_or_doc_states_how_many_rmd_years_the_rule_reads():
         assert not any(phrase in text for phrase in said), path
 
 
-def test_the_packet_table_ran_the_codes_versions(pinned):
+def test_the_packet_table_is_packet_ones_last_record():
+    # Retired at build step 6: the harness serves packet 2. Its committed table stays as
+    # packet 1's record, under the versions it ran on; a full run is refused.
     versions = _saved("packet_table")["versions"]
-    assert versions == packet_table.table_versions()
-    assert (versions["prompts"], versions["guard_policy"], versions["weaknesses"]) == (
+    assert (versions["prompts"], versions["guard_policy"], versions["packet"]) == (
         "0.3.1",
         "placeholder-2",
-        "interim-0.4",
+        "1",
     )
-    assert versions["weakness_contract"] == "0.5.0"
+    assert (versions["weaknesses"], versions["weakness_contract"]) == ("interim-0.4", "0.5.0")
+    with pytest.raises(SystemExit):
+        packet_table.main([])
 
 
 # path_table ----------------------------------------------------------------------------
@@ -966,10 +970,13 @@ def test_the_packet2_table_ran_the_codes_engine_and_rules_on_every_record(pinned
 
     saved = _saved("packet2_table")
     assert saved["versions"] == packet2_table.table_versions()
-    # The harness still serves packet 1 under guard placeholder-2.
-    assert (saved["versions"]["packet"], saved["versions"]["guard_policy"]) == (
-        "1",
-        "placeholder-2",
+    # The harness serves packet 2 (its own version 4) under guard placeholder-3 (build
+    # step 6).
+    versions = saved["versions"]
+    assert (versions["packet"], versions["guard_policy"], versions["prompts"]) == (
+        "2.4",
+        "placeholder-3",
+        "0.4.0",
     )
     assert [r["record_id"] for r in saved["rows"]] == records.record_ids(saved["draws"])
     assert saved["draws"] == 14
@@ -1002,14 +1009,29 @@ def test_packet_2_leaks_nothing_and_leaves_packet_1_as_committed():
     assert not any(term in md for term in PROTECTED_TERMS)
 
 
-def test_placeholder_2_passes_packet_2s_code_written_texts_but_for_step_6s_work_list():
-    # The one failure is a value coincidence placeholder-2 cannot key apart: "the same"
-    # next to a figure equal to one in the list of what reads better. Step 6's guard
-    # keys figures by section and measure.
-    guard = _saved("packet2_table")["totals"]["guard"]
+def test_every_check_passes_the_code_written_texts_and_catches_its_seeds():
+    # The adoption rule of build step 6: each check passes the code-written prose and the
+    # plain prose on every plan, and each seeded error is blocked by a check meant to
+    # catch it on every plan it fits.
+    totals = _saved("packet2_table")["totals"]
+    n = totals["answered"]
     for text in packet2_table.TEXTS:
-        assert guard[text]["records"] == ["IV-5_r4"], text
-        assert guard[text]["failed"] == {"direction_words": 1}, text
+        assert totals["guard"][text]["strict"] == n, text
+    canary = totals["canary"]
+    assert set(canary["checks"]) >= {
+        "phase_scope",
+        "cause_words",
+        "valence_words",
+        "tag_scope",
+        "measure_binding",
+        "label_words",
+    }
+    for check, passed in canary["checks"].items():
+        assert passed == {"prose": n, "plain": n}, check
+    assert set(canary["seeds"]) == set(guard_seeds.SEEDS)
+    for name, seed in canary["seeds"].items():
+        assert seed["applied"] > 0, name
+        assert seed["caught"] == seed["applied"] and seed["missed"] == [], name
 
 
 # label_table ---------------------------------------------------------------------------
@@ -1060,11 +1082,10 @@ def test_every_label_has_its_self_check_and_every_account_line_adds_up():
     assert readers["off"]["base"]["plans"] <= label_table.DESIGN["readers_split_off"]
     for side in ("base", "optimized"):
         assert readers["on"][side]["plans"] >= readers["off"][side]["plans"]
-    # The code-written prose and the plain prose pass placeholder-2 on at least the plans
+    # The code-written prose and the plain prose pass the guard on at least the plans
     # they passed before the labels. The reply with the table is measured, not gated:
-    # placeholder-2 reads a table's small counts as the plans' own figures, which step 6's
-    # guard closes by reading a table by section and measure. The reply holds the prose,
-    # so it fails wherever the prose does.
+    # since step 6 the harness guards the prose alone and adds the table after. The reply
+    # holds the prose, so it fails wherever the prose does.
     guard = totals["guard"]
     for text in ("prose", "plain"):
         assert guard[text]["strict"] >= label_table.DESIGN["guard"], text

@@ -632,8 +632,8 @@ On 2026-12-17 the owner asked for three additions:
 This section is the design for all three. It came from three independent proposals, a
 judge's merge, an adversarial review and a second measurement on the 252 plans. It is
 build steps 5b and 5c of the plan, before step 6. Step 5b, the label and savings by
-account, is built (2026-12-17) into packet 2, beside packet 1 and not served; step 5c,
-the strongest markets, is not. The owner's decisions it needs are listed
+account, is built (2026-12-17) into packet 2, which the harness serves since step 6
+(2026-12-18); step 5c, the strongest markets, is not. The owner's decisions it needs are listed
 [at its end](#decisions-these-additions-need).
 
 In short:
@@ -1163,10 +1163,10 @@ Packet 1 is retired. Version 2 keeps every claim kind of packet 1 and adds:
 | `stress` (replaces `metric_worse` for a stress risk) | Must-say when the reading is larger or the plan funds fewer paths under the stress | The two readings and the funded counts |
 | `markets` (designed, step 5c) | Must-say when the strongest or weakest markets test fires | The group, the count of paths both plans fund, the path-by-path gap or the funded counts, and the pointer to the named change or the no-cause sentence |
 
-A claim gains records beneath it, which the guard reads. The model is sent what it is
-sent today: each claim's statement and the displays of its figures, which for a phase
-claim are its lines' figures. How a line moved, its group and its must-say flag are not
-sent.
+A claim gains records beneath it, which the guard reads. The model is sent each claim's
+statement and the displays of its figures, as with packet 1, and for a phase, roll-up
+or stress claim its lines, each as its noun and its two figures, the optimized plan's
+first. How a line moved, its group and its must-say flag are not sent.
 
 - **Line**: a measure, its noun, both plans' figures with their run ids, how it moved
   (`higher`, `lower`, `same`), its group and whether it is must-say.
@@ -1217,7 +1217,7 @@ the opening, the result, what reads worse and the weaknesses. The owner ruled th
 fallback out on 2026-12-15: the model words the whole packet, so a prose load the model
 cannot hold is met by changing what is must-say, not by code printing the sections.
 
-Built in step 5 beside packet 1, and not served
+Built in step 5 beside packet 1, and served since step 6
 ([`packet2_table.md`](../../benchmark/mvp1/packet2_table.md)), counting each number in a
 must-say claim's anchors and in the text its required phrases must sit beside, which the
 guard requires: packet 1 holds a median of 11 (90th percentile 16, most 22); the phases
@@ -1333,6 +1333,20 @@ Measured at design time on a draft of this packet, today's guard passed 233 of 2
 correct code-written replies, and missed every seeded figure under the wrong phase,
 added cause, neutral line called worse and invented weakness. That is the case for
 `placeholder-3`.
+
+**As built in step 6.** All nineteen checks are adopted: on the 252 plans the
+code-written prose and the plain prose pass every one, and each planted error is
+blocked, where it fits, by a check meant for it (`benchmark/mvp1/packet2_table.md`).
+Step 5c is not built, so the market family, the `markets` claim's parts and its planted
+errors wait for it. The risk forms are read on a packet with phases only, as a list of
+their own beside `BANNED_WORDS`, so a packet-1 reply is judged as before. A sentence that
+points back ("here", "these years", "this phase", "these conversions") stays in its
+phase's section. A line told in spans is sent with its span in its noun ("Pre-tax
+withdrawals through 2042", "from 2043"), and its figures keep a year of that span in
+their sentence. A rank keeps its phase's scope ("Of the changes in these years", the span
+or the label). Outside the sections, a figure only phases hold is not said under years
+none of those phases covers. The manifest records packet 2 with its own version
+(`2.4`), so a change to packet 2 shows on every record.
 
 ## Contracts and versions
 

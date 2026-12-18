@@ -1,6 +1,6 @@
 """Packet 2 (build step 5): the phase claims, the roll-up, what reads worse or larger,
 the weakness closings, the phase table and the code-written reply. Built and measured
-beside packet 1; the harness still serves packet 1.
+beside packet 1 at build step 5; the harness serves packet 2 since build step 6.
 
 Most tests copy a synthetic phase set (from `tests/test_phases.py`) onto the stub demo
 comparison. The last ones run benchmark records through the harness with the Owl engines
@@ -119,7 +119,7 @@ def test_without_phases_packet_two_is_packet_one_and_there_is_no_table():
     assert phase_table(comparison) is None
     packet = packet2(comparison)
     assert code_written_reply(packet, None) == code_written_prose(packet)
-    assert PACKET2_VERSION == "3"
+    assert PACKET2_VERSION == "4"
 
 
 # the phase claim ------------------------------------------------------------------------
@@ -284,6 +284,11 @@ def test_a_swap_with_the_account_running_out_is_said_in_two_spans():
     assert [(s.line_id, s.optimized.display, s.base.display, s.moved) for s in spans] == [
         ("pretax_withdrawal@2026", "$30,000 a year", "$50,000 a year", "lower"),
         ("pretax_withdrawal@2031", "$30,000 a year", "$0 a year", "higher"),
+    ]
+    # Each span's noun names its span as the phase table does (build step 6).
+    assert [s.noun for s in spans] == [
+        "Pre-tax withdrawals through 2030",
+        "Pre-tax withdrawals from 2031",
     ]
     empty = next(k for k in claim.links if k.link_id == "account_empty")
     assert empty.about == "base" and empty.sentence.startswith("From 2031 the base plan")
@@ -1618,8 +1623,8 @@ def _guarded(packet):
     return verdict
 
 
-def test_packet_two_is_version_3():
-    assert PACKET2_VERSION == "3"
+def test_packet_two_is_version_4():
+    assert PACKET2_VERSION == "4"
 
 
 def test_the_conversions_label_is_said_after_the_decisions_with_its_effect():
@@ -2019,8 +2024,8 @@ RECORDS = ("IV-1_r0", "BU-1_r0", "BR-7_r3", "SR-1_r4", "SR-5_r10")
 
 @pytest.fixture(scope="module")
 def owl_packets():
-    """Each record through the harness as the benchmark runs it, with packet 2 built
-    beside the packet the harness served."""
+    """Each record through the harness as the benchmark runs it, with packet 2 rebuilt
+    here beside the packet the harness served."""
     pytest.importorskip("owlplanner")
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
@@ -2072,15 +2077,39 @@ def owl_packets():
             optimization=record,
             rule_words=OWL_REPLAY,
         )
-        out[rid] = (comparison, packet, response.claims)
+        out[rid] = (comparison, packet, response)
     return out
 
 
 @pytest.mark.parametrize("rid", RECORDS)
+def test_on_real_records_each_seeded_error_is_caught(owl_packets, rid):
+    from benchmark.mvp1 import guard_seeds
+
+    _, packet, _ = owl_packets[rid]
+    # Only the seeds that fit this packet are applied; each one applied must be caught.
+    results = guard_seeds.run(packet)
+    assert results and set(results) <= set(guard_seeds.SEEDS)
+    missed = [name for name, r in results.items() if not r["caught"]]
+    assert not missed, missed
+
+
+@pytest.mark.parametrize("rid", RECORDS)
+def test_on_real_records_each_truthful_rewording_passes(owl_packets, rid):
+    from benchmark.mvp1 import guard_seeds
+
+    _, packet, _ = owl_packets[rid]
+    reworded = guard_seeds.reworded(packet)
+    assert reworded and set(reworded) <= set(guard_seeds.REWORDINGS)
+    assert not {name: failed for name, failed in reworded.items() if failed}
+
+
+@pytest.mark.parametrize("rid", RECORDS)
 def test_on_real_records_the_code_written_reply_passes_and_leaks_nothing(owl_packets, rid):
-    comparison, packet, served = owl_packets[rid]
-    # The harness still serves packet 1.
-    assert all(c.kind != "phase" for c in served.claims)
+    comparison, packet, response = owl_packets[rid]
+    # The harness serves packet 2: the claims rebuilt here, and the table after the text.
+    assert response.claims.claims == packet.claims
+    assert response.table == phase_table(comparison)
+    assert response.text.endswith("\n\n" + response.table)
     prose = code_written_prose(packet)
     verdict = output_guard(prose, packet)
     assert verdict.passed, [c for c in verdict.checks if not c.passed]

@@ -61,9 +61,9 @@ class Line(Frozen):
     """One line of a phase, the roll-up or a stress reading, beneath its claim: the
     measure (a `phases.rules.LINES` id, ``bracket``, a swap's span as
     ``"{line}@{first year}"``, a roll-up or stress id), its noun as code says it at the
-    start of a sentence, both plans' figures with their run ids, how it moved, its group
-    and whether the prose must give it. The guard reads it; the model is sent only the
-    figures' displays."""
+    start of a sentence (a span's with its span), both plans' figures with their run ids,
+    how it moved, its group and whether the prose must give it. The guard reads it; the
+    model is sent only its noun and the figures' displays."""
 
     line_id: str
     noun: str

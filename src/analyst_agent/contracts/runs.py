@@ -249,8 +249,8 @@ class SimulateResult(Frozen):
     estate on the mean path (`MeanPathEstate`), from a simulator that reports them (the
     Owl replay); None otherwise.
     All three are logged, and the comparison's cashflow phases are built from them
-    (`analyst_agent.phases`); nothing in the explanation packet or the model's prompt
-    reads them yet.
+    (`analyst_agent.phases`); since build step 6 packet 2 words those phases for the
+    model and the code-written reply.
     """
 
     plan_id: str

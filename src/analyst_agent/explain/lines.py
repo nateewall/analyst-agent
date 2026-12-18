@@ -196,9 +196,11 @@ def short_amount_shown(count: float, tagged: bool) -> bool:
 
 def span_lines(prefix: str, swap: Swap, runs: dict[str, str]) -> list[Line]:
     """A swap told in two spans: one line a span, each a yearly average over its
-    years, ``"{line}@{first year}"``."""
+    years, ``"{line}@{first year}"``, its noun naming its span as the phase table does
+    ("Pre-tax withdrawals through 2042", "Pre-tax withdrawals from 2043")."""
     out = []
-    for span in swap.spans:
+    for k, span in enumerate(swap.spans):
+        when = f"through {span.last_year}" if k == 0 else f"from {span.first_year}"
         change = rules.line(
             f"{swap.line_id}@{span.first_year}",
             "decision",
@@ -213,7 +215,7 @@ def span_lines(prefix: str, swap: Swap, runs: dict[str, str]) -> list[Line]:
         out.append(
             Line(
                 line_id=change.line_id,
-                noun=NOUNS[swap.line_id],
+                noun=f"{NOUNS[swap.line_id]} {when}",
                 optimized=optimized,
                 base=base,
                 moved=change.moved,
